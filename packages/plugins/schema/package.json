@@ -1,0 +1,83 @@
+{
+  "name": "@cdlab996/lowcode-plugin-schema",
+  "version": "2.0.0",
+  "description": "LowCode Engine designer plugin: view and edit the schema of the current page.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine",
+    "lowcode-plugin"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/plugins/schema",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/plugins/schema"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./dist/index.mjs"
+    },
+    "./editor": {
+      "default": "./dist/editor.mjs"
+    },
+    "./locale": {
+      "default": "./dist/locale.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*"
+  },
+  "devDependencies": {
+    "@alifd/next": "catalog:shared",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*",
+    "@types/react": "catalog:react",
+    "monaco-editor": "0.52.2",
+    "react": "catalog:react",
+    "tsdown": "catalog:dev"
+  },
+  "peerDependencies": {
+    "@alifd/next": "^1.19.0",
+    "@cdlab996/lowcode-types": "workspace:^",
+    "react": "^16.8.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./editor": {
+        "types": "./dist/editor.d.mts",
+        "default": "./dist/editor.mjs"
+      },
+      "./locale": {
+        "types": "./dist/locale.d.mts",
+        "default": "./dist/locale.mjs"
+      },
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

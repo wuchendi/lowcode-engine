@@ -1,0 +1,26 @@
+# 20261203-1000-plugins-strict Type-check the official plugins in strict mode
+
+- **status**: pending
+- **priority**: P3
+- **owner**: (unassigned)
+- **createdAt**: 2026-12-03 10:00
+
+## Description
+
+base-monaco-editor, components-pane, datasource-pane, schema and inject
+type-check with `strict: false` (upstream did not use strict). Fix their
+null checks and the xstate / Formily typings of datasource-pane, then drop
+the overrides from their tsconfig.
+
+## ActiveForm
+
+Type-checking the official plugins in strict mode
+
+## Dependencies
+
+- **blocked by**: (none)
+- **blocks**: (none)
+
+## Notes
+
+Found during 20261203-0820-react-app.

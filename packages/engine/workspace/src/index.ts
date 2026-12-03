@@ -1,0 +1,7 @@
+export type { IWorkspace } from './workspace'
+export { Workspace } from './workspace'
+export * from './window'
+export * from './layouts/workbench'
+export type { IResource } from './resource'
+export { Resource } from './resource'
+export type { IViewContext } from './context/view-context'

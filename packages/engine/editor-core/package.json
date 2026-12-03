@@ -1,0 +1,86 @@
+{
+  "name": "@cdlab996/lowcode-editor-core",
+  "version": "2.0.0",
+  "description": "Editor core of the LowCode Engine: editor, setters, hotkeys, intl and shared widgets.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/engine/editor-core",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/engine/editor-core"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./index.css": "./dist/index.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@cdlab996/lowcode-types": "workspace:*",
+    "@cdlab996/lowcode-utils": "workspace:*",
+    "classnames": "catalog:shared",
+    "debug": "catalog:shared",
+    "events": "catalog:shared",
+    "intl-messageformat": "catalog:shared",
+    "lodash": "catalog:shared",
+    "mobx": "catalog:shared",
+    "mobx-react": "catalog:shared",
+    "power-di": "catalog:shared",
+    "store": "catalog:shared"
+  },
+  "devDependencies": {
+    "@alifd/next": "catalog:shared",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@tsdown/css": "catalog:dev",
+    "@types/debug": "catalog:shared",
+    "@types/lodash": "catalog:shared",
+    "@types/react": "catalog:react",
+    "@types/react-dom": "catalog:react",
+    "@types/store": "catalog:shared",
+    "less": "catalog:dev",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
+    "tsdown": "catalog:dev"
+  },
+  "peerDependencies": {
+    "@alifd/next": "^1.19.0",
+    "react": "^16.8.0",
+    "react-dom": "^16.8.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./index.css": "./dist/index.css",
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

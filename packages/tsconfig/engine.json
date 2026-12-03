@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "React with mobx legacy decorators",
+  "extends": "./base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": true,
+    "strictPropertyInitialization": false,
+    "noUncheckedSideEffectImports": false,
+    "customConditions": ["source"]
+  }
+}

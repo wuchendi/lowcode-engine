@@ -1,0 +1,74 @@
+{
+  "name": "@cdlab996/lowcode-plugin-zh-en",
+  "version": "2.0.0",
+  "description": "LowCode Engine designer plugin: switch the designer between Chinese and English.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine",
+    "lowcode-plugin"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/plugins/zh-en",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/plugins/zh-en"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./dist/index.mjs"
+    },
+    "./index.css": "./dist/index.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-editor-core": "workspace:*",
+    "@cdlab996/lowcode-engine": "workspace:*",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*",
+    "@cdlab996/lowcode-utils": "workspace:*",
+    "@tsdown/css": "catalog:dev",
+    "@types/react": "catalog:react",
+    "less": "catalog:dev",
+    "react": "catalog:react",
+    "sass": "catalog:dev",
+    "tsdown": "catalog:dev"
+  },
+  "peerDependencies": {
+    "@cdlab996/lowcode-editor-core": "workspace:^",
+    "@cdlab996/lowcode-engine": "workspace:^",
+    "@cdlab996/lowcode-types": "workspace:^",
+    "@cdlab996/lowcode-utils": "workspace:^",
+    "react": "^16.8.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./index.css": "./dist/index.css",
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

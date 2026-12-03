@@ -1,0 +1,68 @@
+{
+  "name": "@cdlab996/lowcode-types",
+  "version": "2.0.0",
+  "description": "Types of the LowCode Engine.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/engine/types",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/engine/types"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@cdlab996/lowcode-datasource-types": "workspace:*",
+    "events": "catalog:shared",
+    "strict-event-emitter-types": "catalog:shared"
+  },
+  "devDependencies": {
+    "@alifd/next": "catalog:shared",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@types/react": "catalog:react",
+    "react": "catalog:react",
+    "tsdown": "catalog:dev"
+  },
+  "peerDependencies": {
+    "@alifd/next": "^1.19.0",
+    "react": "^16.8.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

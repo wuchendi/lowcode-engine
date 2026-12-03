@@ -1,0 +1,1028 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`React Renderer > render basic case 1`] = `
+<div
+  className="lce-page lce-test"
+  style={
+    {
+      "padding": "0 5px 0 5px",
+    }
+  }
+>
+  <div
+    __id="node_dockcy8n9xed"
+    __inner__={
+      {
+        "condition": true,
+        "hidden": undefined,
+      }
+    }
+    className="next-box"
+    style={
+      {
+        "backgroundColor": "rgba(31,56,88,0.1)",
+        "flexDirection": "column",
+        "flexWrap": "nowrap",
+        "msFlexDirection": "column",
+        "msFlexWrap": "none",
+        "padding": "12px 12px 12px 12px",
+      }
+    }
+  >
+    <div
+      __id="node_dockcy8n9xee"
+      __inner__={
+        {
+          "condition": true,
+          "hidden": undefined,
+        }
+      }
+      className="next-box"
+      style={
+        {
+          "backgroundColor": "#ffffff",
+          "flexDirection": "column",
+          "flexWrap": "nowrap",
+          "msFlexDirection": "column",
+          "msFlexWrap": "none",
+          "padding": "12px 12px 12px 12px",
+        }
+      }
+    >
+      <nav
+        __id="node_dockcy8n9xef"
+        __inner__={
+          {
+            "condition": true,
+            "hidden": undefined,
+          }
+        }
+        aria-label="Breadcrumb"
+        style={
+          {
+            "position": "relative",
+          }
+        }
+      >
+        <ul
+          className="next-breadcrumb"
+        >
+          <li
+            className="next-breadcrumb-item"
+          >
+            <span
+              __id="node_dockcy8n9xeg"
+              __inner__={
+                {
+                  "condition": true,
+                  "hidden": undefined,
+                }
+              }
+              className="next-breadcrumb-text"
+            >
+              首页
+            </span>
+            <span
+              className="next-breadcrumb-separator"
+            >
+              <i
+                className="next-icon next-icon-arrow-right next-medium next-breadcrumb-icon-sep"
+                style={{}}
+              />
+            </span>
+          </li>
+          <li
+            className="next-breadcrumb-item"
+          >
+            <span
+              __id="node_dockcy8n9xei"
+              __inner__={
+                {
+                  "condition": true,
+                  "hidden": undefined,
+                }
+              }
+              className="next-breadcrumb-text"
+            >
+              品质中台
+            </span>
+            <span
+              className="next-breadcrumb-separator"
+            >
+              <i
+                className="next-icon next-icon-arrow-right next-medium next-breadcrumb-icon-sep"
+                style={{}}
+              />
+            </span>
+          </li>
+          <li
+            className="next-breadcrumb-item"
+          >
+            <span
+              __id="node_dockcy8n9xek"
+              __inner__={
+                {
+                  "condition": true,
+                  "hidden": undefined,
+                }
+              }
+              className="next-breadcrumb-text"
+            >
+              商家品质页面管理
+            </span>
+            <span
+              className="next-breadcrumb-separator"
+            >
+              <i
+                className="next-icon next-icon-arrow-right next-medium next-breadcrumb-icon-sep"
+                style={{}}
+              />
+            </span>
+          </li>
+          <li
+            className="next-breadcrumb-item"
+          >
+            <span
+              __id="node_dockcy8n9xem"
+              __inner__={
+                {
+                  "condition": true,
+                  "hidden": undefined,
+                }
+              }
+              aria-current="page"
+              className="next-breadcrumb-text activated"
+            >
+              质检知识条配置
+            </span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div
+      __id="node_dockcy8n9xeo"
+      __inner__={
+        {
+          "condition": true,
+          "hidden": undefined,
+        }
+      }
+      className="next-box"
+      style={
+        {
+          "backgroundColor": "#ffffff",
+          "flexDirection": "column",
+          "flexWrap": "nowrap",
+          "marginTop": "12px",
+          "msFlexDirection": "column",
+          "msFlexWrap": "none",
+        }
+      }
+    >
+      <form
+        __events={[]}
+        __id="node_dockcy8n9xep"
+        __inner__={
+          {
+            "condition": true,
+            "hidden": undefined,
+          }
+        }
+        className="next-form next-inline next-medium"
+        onSubmit={[Function]}
+        role="form"
+        style={
+          {
+            "marginLeft": "12px",
+            "marginRight": "12px",
+            "marginTop": "12px",
+          }
+        }
+      >
+        <div
+          __id="node_dockcy8n9xeq"
+          __inner__={
+            {
+              "condition": true,
+              "hidden": undefined,
+            }
+          }
+          className="next-form-item next-left next-medium"
+          style={
+            {
+              "marginBottom": "0",
+            }
+          }
+        >
+          <div
+            className="next-form-item-label"
+          >
+            <label>
+              类目名：
+            </label>
+          </div>
+          <div
+            className="next-form-item-control"
+          >
+            <span
+              aria-haspopup={true}
+              className="next-select next-select-trigger next-select-single next-medium next-inactive next-no-search"
+              onClick={[Function]}
+              onKeyDown={[Function]}
+              onMouseDown={[Function]}
+              onMouseEnter={[Function]}
+              onMouseLeave={[Function]}
+              style={
+                {
+                  "width": "150px",
+                }
+              }
+            >
+              <span
+                className="next-input next-medium next-select-inner"
+              >
+                <span
+                  className="next-select-values next-input-text-field"
+                >
+                  <span
+                    className="next-select-trigger-search"
+                  >
+                    <input
+                      __id="node_dockcy8n9xer"
+                      __inner__={
+                        {
+                          "condition": true,
+                          "hidden": undefined,
+                        }
+                      }
+                      aria-expanded="false"
+                      aria-label="select"
+                      autoComplete="off"
+                      disabled={false}
+                      height="100%"
+                      onBlur={[Function]}
+                      onChange={[Function]}
+                      onCompositionEnd={[Function]}
+                      onCompositionStart={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      placeholder="请选择"
+                      readOnly={true}
+                      role="combobox"
+                      size="1"
+                      tabIndex={0}
+                      value=""
+                    />
+                    <span
+                      aria-hidden={true}
+                    >
+                      <span>
+                        请选择
+                      </span>
+                      <span
+                        style={
+                          {
+                            "display": "inline-block",
+                            "width": 1,
+                          }
+                        }
+                      >
+                         
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span
+                  className="next-input-control"
+                  onClick={[Function]}
+                >
+                  <span
+                    aria-hidden={true}
+                    className="next-select-arrow"
+                    onClick={[Function]}
+                  >
+                    <i
+                      className="next-icon next-icon-arrow-down next-medium next-select-symbol-fold"
+                      style={{}}
+                    />
+                  </span>
+                </span>
+              </span>
+              <span
+                aria-live="polite"
+                className="next-sr-only"
+              >
+                
+              </span>
+            </span>
+             
+             
+          </div>
+        </div>
+        <div
+          __id="node_dockcy8n9xes"
+          __inner__={
+            {
+              "condition": true,
+              "hidden": undefined,
+            }
+          }
+          className="next-form-item next-left next-medium"
+          style={
+            {
+              "marginBottom": "0",
+            }
+          }
+        >
+          <div
+            className="next-form-item-label"
+          >
+            <label>
+              项目类型：
+            </label>
+          </div>
+          <div
+            className="next-form-item-control"
+          >
+            <span
+              aria-haspopup={true}
+              className="next-select next-select-trigger next-select-single next-medium next-inactive next-no-search"
+              onClick={[Function]}
+              onKeyDown={[Function]}
+              onMouseDown={[Function]}
+              onMouseEnter={[Function]}
+              onMouseLeave={[Function]}
+              style={
+                {
+                  "width": "200px",
+                }
+              }
+            >
+              <span
+                className="next-input next-medium next-select-inner"
+              >
+                <span
+                  className="next-select-values next-input-text-field"
+                >
+                  <span
+                    className="next-select-trigger-search"
+                  >
+                    <input
+                      __id="node_dockcy8n9xet"
+                      __inner__={
+                        {
+                          "condition": true,
+                          "hidden": undefined,
+                        }
+                      }
+                      aria-expanded="false"
+                      aria-label="select"
+                      autoComplete="off"
+                      disabled={false}
+                      height="100%"
+                      onBlur={[Function]}
+                      onChange={[Function]}
+                      onCompositionEnd={[Function]}
+                      onCompositionStart={[Function]}
+                      onFocus={[Function]}
+                      onKeyDown={[Function]}
+                      placeholder="请选择"
+                      readOnly={true}
+                      role="combobox"
+                      size="1"
+                      tabIndex={0}
+                      value=""
+                    />
+                    <span
+                      aria-hidden={true}
+                    >
+                      <span>
+                        请选择
+                      </span>
+                      <span
+                        style={
+                          {
+                            "display": "inline-block",
+                            "width": 1,
+                          }
+                        }
+                      >
+                         
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span
+                  className="next-input-control"
+                  onClick={[Function]}
+                >
+                  <span
+                    aria-hidden={true}
+                    className="next-select-arrow"
+                    onClick={[Function]}
+                  >
+                    <i
+                      className="next-icon next-icon-arrow-down next-medium next-select-symbol-fold"
+                      style={{}}
+                    />
+                  </span>
+                </span>
+              </span>
+              <span
+                aria-live="polite"
+                className="next-sr-only"
+              >
+                
+              </span>
+            </span>
+             
+             
+          </div>
+        </div>
+        <div
+          __id="node_dockcy8n9xeu"
+          __inner__={
+            {
+              "condition": true,
+              "hidden": undefined,
+            }
+          }
+          className="next-form-item next-left next-medium"
+          style={
+            {
+              "marginBottom": "0",
+            }
+          }
+        >
+          <div
+            className="next-form-item-label"
+          >
+            <label>
+              项目 ID：
+            </label>
+          </div>
+          <div
+            className="next-form-item-control"
+          >
+            <span
+              className="next-input next-medium"
+              style={
+                {
+                  "width": "200px",
+                }
+              }
+            >
+              <input
+                __id="node_dockcy8n9xev"
+                __inner__={
+                  {
+                    "condition": true,
+                    "hidden": undefined,
+                  }
+                }
+                autoComplete="off"
+                disabled={false}
+                height="100%"
+                onBlur={[Function]}
+                onChange={[Function]}
+                onCompositionEnd={[Function]}
+                onCompositionStart={[Function]}
+                onFocus={[Function]}
+                onKeyDown={[Function]}
+                readOnly={false}
+                value=""
+              />
+            </span>
+             
+             
+          </div>
+        </div>
+        <div
+          __id="node_dockcy8n9xew"
+          __inner__={
+            {
+              "condition": true,
+              "hidden": undefined,
+            }
+          }
+          className="next-btn-group"
+        >
+          <button
+            __id="node_dockcy8n9xex"
+            __inner__={
+              {
+                "condition": true,
+                "hidden": undefined,
+              }
+            }
+            className="next-btn next-medium next-btn-primary"
+            disabled={false}
+            onClick={[Function]}
+            onMouseUp={[Function]}
+            style={
+              {
+                "margin": "0 5px 0 5px",
+              }
+            }
+            type="submit"
+          >
+            <span
+              className="next-btn-helper"
+            >
+              搜索
+            </span>
+          </button>
+          <button
+            __id="node_dockcy8n9xe10"
+            __inner__={
+              {
+                "condition": true,
+                "hidden": undefined,
+              }
+            }
+            className="next-btn next-medium next-btn-normal"
+            disabled={false}
+            onClick={[Function]}
+            onMouseUp={[Function]}
+            style={
+              {
+                "margin": "0 5px 0 5px",
+              }
+            }
+            type="reset"
+          >
+            <span
+              className="next-btn-helper"
+            >
+              清空
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+    <div
+      __id="node_dockcy8n9xe1f"
+      __inner__={
+        {
+          "condition": true,
+          "hidden": undefined,
+        }
+      }
+      className="next-box"
+      style={
+        {
+          "backgroundColor": "#ffffff",
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "nowrap",
+          "justifyContent": "flex-end",
+          "msFlexDirection": "column",
+          "msFlexWrap": "none",
+          "paddingBottom": "24px",
+        }
+      }
+    >
+      <button
+        __events={
+          [
+            {
+              "name": "onClick",
+              "relatedEventName": "onClick",
+              "type": "componentEvent",
+            },
+          ]
+        }
+        __id="node_dockd5nrh9p4"
+        __inner__={
+          {
+            "condition": true,
+            "hidden": undefined,
+          }
+        }
+        className="next-btn next-medium next-btn-primary"
+        disabled={false}
+        onClick={[Function]}
+        onMouseUp={[Function]}
+        style={{}}
+        type="button"
+      >
+        <span
+          className="next-btn-helper"
+        >
+          新建配置
+        </span>
+      </button>
+    </div>
+    <div
+      __id="node_dockd5nrh9p5"
+      __inner__={
+        {
+          "condition": true,
+          "hidden": undefined,
+        }
+      }
+      className="next-box"
+      style={
+        {
+          "flexDirection": "column",
+          "flexWrap": "nowrap",
+          "msFlexDirection": "column",
+          "msFlexWrap": "none",
+        }
+      }
+    >
+      <div
+        __id="node_dockjielosj1"
+        __inner__={
+          {
+            "condition": true,
+            "hidden": undefined,
+          }
+        }
+        actionBar={
+          [
+            {
+              "title": "新增",
+              "type": "primary",
+            },
+            {
+              "title": "编辑",
+            },
+          ]
+        }
+        actionColumn={
+          [
+            {
+              "callback": [Function],
+              "device": [
+                "desktop",
+              ],
+              "title": "编辑",
+            },
+            {
+              "callback": [Function],
+              "mode": "EDIT",
+              "title": "保存",
+            },
+          ]
+        }
+        actionFixed="right"
+        actionHidden={false}
+        actionTitle="操作"
+        actionType="link"
+        actionWidth={180}
+        className="next-table next-table-medium"
+        data={
+          [
+            {
+              "age": 15000,
+              "email": "aaa@abc.com",
+              "id": "1",
+              "name": "王小",
+            },
+            {
+              "age": 25000,
+              "email": "bbb@abc.com",
+              "id": "2",
+              "name": "王中",
+            },
+            {
+              "age": 35000,
+              "email": "ccc@abc.com",
+              "id": "3",
+              "name": "王大",
+            },
+          ]
+        }
+        maxWebShownActionCount={2}
+        showActionBar={true}
+        showMiniPager={true}
+        style={{}}
+      >
+        <div
+          className="next-table-column-resize-proxy"
+        />
+        <table
+          role="table"
+          style={
+            {
+              "width": undefined,
+            }
+          }
+        >
+          <colgroup>
+            <col
+              style={
+                {
+                  "width": 200,
+                }
+              }
+            />
+            <col
+              style={
+                {
+                  "width": 200,
+                }
+              }
+            />
+            <col
+              style={
+                {
+                  "width": 200,
+                }
+              }
+            />
+          </colgroup>
+          <thead
+            className="next-table-header"
+          >
+            <tr>
+              <th
+                className="next-table-cell next-table-header-node"
+                role="gridcell"
+                rowSpan={1}
+                style={
+                  {
+                    "textAlign": "center",
+                  }
+                }
+              >
+                <div
+                  className="next-table-cell-wrapper"
+                  data-next-table-col={0}
+                >
+                  姓名
+                </div>
+              </th>
+              <th
+                className="next-table-cell next-table-header-node"
+                role="gridcell"
+                rowSpan={1}
+                style={
+                  {
+                    "textAlign": "center",
+                  }
+                }
+              >
+                <div
+                  className="next-table-cell-wrapper"
+                  data-next-table-col={1}
+                >
+                  年龄
+                </div>
+              </th>
+              <th
+                className="next-table-cell next-table-header-node"
+                role="gridcell"
+                rowSpan={1}
+                style={
+                  {
+                    "textAlign": "center",
+                  }
+                }
+              >
+                <div
+                  className="next-table-cell-wrapper"
+                  data-next-table-col={2}
+                >
+                  邮箱
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody
+            className="next-table-body"
+          >
+            <tr>
+              <td
+                colSpan={3}
+              >
+                <div
+                  className="next-table-empty"
+                  style={
+                    {
+                      "left": 0,
+                      "overflow": "hidden",
+                      "position": "sticky",
+                      "width": -1,
+                    }
+                  }
+                >
+                  没有数据
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div
+        __id="node_dockd5nrh9pg"
+        __inner__={
+          {
+            "condition": true,
+            "hidden": undefined,
+          }
+        }
+        className="next-box"
+        style={
+          {
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "nowrap",
+            "justifyContent": "flex-end",
+            "msFlexDirection": "column",
+            "msFlexWrap": "none",
+          }
+        }
+      >
+        <div
+          __id="node_dockd5nrh9pf"
+          __inner__={
+            {
+              "condition": true,
+              "hidden": undefined,
+            }
+          }
+          className="next-pagination next-medium next-normal"
+          style={{}}
+        >
+          <div
+            className="next-pagination-pages"
+          >
+            <button
+              aria-label="上一页，当前第1页"
+              className="next-btn next-medium next-btn-normal next-pagination-item next-prev"
+              disabled={true}
+              onClick={[Function]}
+              onMouseUp={[Function]}
+              type="button"
+            >
+              <i
+                className="next-icon next-icon-arrow-left next-xs next-btn-icon next-icon-first next-pagination-icon-prev"
+                style={{}}
+              />
+              <span
+                className="next-btn-helper"
+              >
+                上一页
+              </span>
+            </button>
+            <div
+              className="next-pagination-list"
+            >
+              <button
+                aria-label="第1页，共10页"
+                className="next-btn next-medium next-btn-normal next-pagination-item next-current"
+                disabled={false}
+                onClick={[Function]}
+                onMouseUp={[Function]}
+                type="button"
+              >
+                <span
+                  className="next-btn-helper"
+                >
+                  1
+                </span>
+              </button>
+              <button
+                aria-label="第2页，共10页"
+                className="next-btn next-medium next-btn-normal next-pagination-item"
+                disabled={false}
+                onClick={[Function]}
+                onMouseUp={[Function]}
+                type="button"
+              >
+                <span
+                  className="next-btn-helper"
+                >
+                  2
+                </span>
+              </button>
+              <button
+                aria-label="第3页，共10页"
+                className="next-btn next-medium next-btn-normal next-pagination-item"
+                disabled={false}
+                onClick={[Function]}
+                onMouseUp={[Function]}
+                type="button"
+              >
+                <span
+                  className="next-btn-helper"
+                >
+                  3
+                </span>
+              </button>
+              <button
+                aria-label="第4页，共10页"
+                className="next-btn next-medium next-btn-normal next-pagination-item"
+                disabled={false}
+                onClick={[Function]}
+                onMouseUp={[Function]}
+                type="button"
+              >
+                <span
+                  className="next-btn-helper"
+                >
+                  4
+                </span>
+              </button>
+              <i
+                className="next-icon next-icon-ellipsis next-medium next-pagination-ellipsis next-pagination-icon-ellipsis"
+                style={{}}
+              />
+              <button
+                aria-label="第10页，共10页"
+                className="next-btn next-medium next-btn-normal next-pagination-item"
+                disabled={false}
+                onClick={[Function]}
+                onMouseUp={[Function]}
+                type="button"
+              >
+                <span
+                  className="next-btn-helper"
+                >
+                  10
+                </span>
+              </button>
+            </div>
+            <button
+              aria-label="下一页，当前第1页"
+              className="next-btn next-medium next-btn-normal next-pagination-item next-next"
+              disabled={false}
+              onClick={[Function]}
+              onMouseUp={[Function]}
+              type="button"
+            >
+              <span
+                className="next-btn-helper"
+              >
+                下一页
+              </span>
+              <i
+                className="next-icon next-icon-arrow-right next-xs next-btn-icon next-icon-last next-pagination-icon-next"
+                style={{}}
+              />
+            </button>
+            <span
+              className="next-pagination-display"
+            >
+              <em>
+                1
+              </em>
+              /
+              10
+            </span>
+            <span
+              className="next-pagination-jump-text"
+            >
+              到第
+            </span>
+            <span
+              className="next-input next-medium next-pagination-jump-input"
+            >
+              <input
+                aria-label="请输入跳转到第几页"
+                autoComplete="off"
+                disabled={false}
+                height="100%"
+                onBlur={[Function]}
+                onChange={[Function]}
+                onCompositionEnd={[Function]}
+                onCompositionStart={[Function]}
+                onFocus={[Function]}
+                onKeyDown={[Function]}
+                readOnly={false}
+                value=""
+              />
+            </span>
+            <span
+              className="next-pagination-jump-text"
+            >
+              页
+            </span>
+            <button
+              className="next-btn next-medium next-btn-normal next-pagination-jump-go"
+              disabled={false}
+              onClick={[Function]}
+              onMouseUp={[Function]}
+              type="button"
+            >
+              <span
+                className="next-btn-helper"
+              >
+                确定
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    componentId="node_dockd5nrh9pr"
+    componentName="ErrorComponent"
+  >
+    ErrorComponent Component Not Found
+  </div>
+</div>
+`;

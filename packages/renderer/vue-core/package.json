@@ -1,0 +1,83 @@
+{
+  "name": "@cdlab996/lowcode-vue-core",
+  "version": "2.0.0",
+  "description": "Vue-version independent core of the LowCode Engine Vue renderer and simulator.",
+  "keywords": [
+    "vue",
+    "lowcode",
+    "lowcode-engine"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/renderer/vue-core",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/renderer/vue-core"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./runtime": "./src/runtime.ts",
+    "./schema": "./src/shared/schema.ts",
+    "./designer": "./src/shared/designer-environment.ts",
+    "./simulator.css": "./src/simulator/simulator.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@cdlab996/lowcode-types": "workspace:*",
+    "intl-messageformat": "catalog:renderer"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-designer": "workspace:*",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "tsdown": "catalog:dev",
+    "vue": "catalog:vue3"
+  },
+  "peerDependencies": {
+    "vue": "^2.7.16 || ^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./runtime": {
+        "types": "./dist/runtime.d.mts",
+        "default": "./dist/runtime.mjs"
+      },
+      "./schema": {
+        "types": "./dist/schema.d.mts",
+        "default": "./dist/schema.mjs"
+      },
+      "./designer": {
+        "types": "./dist/designer.d.mts",
+        "default": "./dist/designer.mjs"
+      },
+      "./simulator.css": "./dist/simulator.css",
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

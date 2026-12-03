@@ -1,0 +1,7 @@
+{
+  "extends": "@cdlab996/lowcode-tsconfig/vue.json",
+  "compilerOptions": {
+    "noImplicitAny": true
+  },
+  "include": ["./src", "./typings", "./vite.config.ts", "./tests"]
+}

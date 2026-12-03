@@ -1,0 +1,92 @@
+{
+  "name": "@cdlab996/lowcode-react-simulator-renderer",
+  "version": "2.0.0",
+  "description": "React simulator renderer of the LowCode Engine: renders the designer canvas (window.SimulatorRenderer) with the React renderer.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine",
+    "react"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/renderer/react-simulator",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/renderer/react-simulator"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./dist/*": "./dist/*",
+    "./index.css": "./dist/index.css",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/js/react-simulator-renderer.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown && vite build",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@cdlab996/lowcode-designer": "workspace:*",
+    "@cdlab996/lowcode-react-renderer": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*",
+    "@cdlab996/lowcode-utils": "workspace:*",
+    "classnames": "catalog:shared",
+    "history": "catalog:react-renderer",
+    "lodash": "catalog:shared",
+    "mobx": "catalog:shared",
+    "mobx-react": "catalog:shared",
+    "react-router": "catalog:react-renderer"
+  },
+  "devDependencies": {
+    "@alifd/next": "catalog:shared",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@tsdown/css": "catalog:dev",
+    "@types/history": "catalog:react-renderer",
+    "@types/lodash": "catalog:shared",
+    "@types/react": "catalog:react",
+    "@types/react-dom": "catalog:react",
+    "@types/react-router": "catalog:react-renderer",
+    "@types/react-test-renderer": "catalog:react-renderer",
+    "less": "catalog:dev",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
+    "react-test-renderer": "catalog:react-renderer",
+    "tsdown": "catalog:dev",
+    "vite": "catalog:dev"
+  },
+  "peerDependencies": {
+    "@alifd/next": "^1.19.0",
+    "react": "^16.8.0",
+    "react-dom": "^16.8.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./dist/*": "./dist/*",
+      "./index.css": "./dist/index.css",
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

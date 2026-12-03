@@ -1,0 +1,50 @@
+{
+  "name": "@cdlab996/lowcode-designer-react",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Designer for the LowCode Engine with the React renderer and the Fusion materials.",
+  "license": "MIT",
+  "author": "wudi",
+  "scripts": {
+    "build": "vite build",
+    "dev": "nsl run -n lowcode-react -c -- vite preview --mode development --port NSL_PORT --strictPort",
+    "dev:bare": "vite preview --mode development --port 5578",
+    "dev:build": "vite build --watch --mode development",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "preview": "vite preview --port 5578"
+  },
+  "dependencies": {
+    "@cdlab996/lowcode-plugin-components-pane": "workspace:*",
+    "@cdlab996/lowcode-plugin-datasource-pane": "workspace:*",
+    "@cdlab996/lowcode-plugin-manual": "workspace:*",
+    "@cdlab996/lowcode-plugin-schema": "workspace:*",
+    "@cdlab996/lowcode-plugin-set-ref-prop": "workspace:*",
+    "@cdlab996/lowcode-plugin-simulator-select": "workspace:*",
+    "@cdlab996/lowcode-plugin-undo-redo": "workspace:*",
+    "@cdlab996/lowcode-plugin-zh-en": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*",
+    "@cdlab996/lowcode-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@alifd/next": "catalog:plugins",
+    "@alifd/theme-lowcode-light": "0.2.1",
+    "@alilc/lowcode-materials": "1.2.1",
+    "@cdlab996/lowcode-engine": "workspace:*",
+    "@cdlab996/lowcode-engine-ext-vue": "workspace:*",
+    "@cdlab996/lowcode-react-renderer": "workspace:*",
+    "@cdlab996/lowcode-react-simulator-renderer": "workspace:*",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@types/react": "catalog:react",
+    "@types/react-dom": "catalog:react",
+    "events": "^3.3.0",
+    "less": "catalog:dev",
+    "lodash": "catalog:materials",
+    "moment": "^2.31.0",
+    "monaco-editor": "0.52.2",
+    "prop-types": "^15.8.1",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
+    "sass": "catalog:dev",
+    "vite": "catalog:dev"
+  }
+}

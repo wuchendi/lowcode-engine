@@ -1,0 +1,87 @@
+name: Deploy designers
+
+# Deploys the designers (apps/designer-vue/dist and apps/designer-react/dist,
+# static sites) to Cloudflare Pages, one project each. Manual: Actions ->
+# Deploy designers -> Run workflow (pick the branch to deploy; main is the
+# production branch).
+#
+# Setup (repository settings):
+# - secret CLOUDFLARE_API_TOKEN: API token with "Account / Cloudflare Pages /
+#   Edit"
+# - secret CLOUDFLARE_ACCOUNT_ID
+# - variables CLOUDFLARE_PAGES_PROJECT_VUE (default "lowcode-vue") and
+#   CLOUDFLARE_PAGES_PROJECT_REACT (default "lowcode-react"), optional: the
+#   Pages projects, created on the first deploy
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-designers
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Cloudflare Pages (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: vue
+            project: lowcode-vue
+          - app: react
+            project: lowcode-react
+    env:
+      PROJECT: ${{ (matrix.app == 'vue' && vars.CLOUDFLARE_PAGES_PROJECT_VUE) || (matrix.app == 'react' && vars.CLOUDFLARE_PAGES_PROJECT_REACT) || matrix.project }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      # The secrets reach only the steps that need them (not the install
+      # scripts of the dependencies)
+      - name: Check the Cloudflare settings
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # Also builds the packages (prepare)
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build designer
+        run: pnpm build:designer:${{ matrix.app }}
+
+      # Fails when the project exists already: then the deploy goes on
+      - name: Create the Pages project if missing
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          pnpm dlx wrangler@4 pages project create "$PROJECT"
+          --production-branch main || true
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          pnpm dlx wrangler@4 pages deploy apps/designer-${{ matrix.app }}/dist
+          --project-name "$PROJECT"
+          --branch "$BRANCH"
+          --commit-hash "$GITHUB_SHA"

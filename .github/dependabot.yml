@@ -1,0 +1,61 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /packages/tools/create-lowcode/template/vue2
+      - /packages/tools/create-lowcode/template/vue3
+    schedule:
+      interval: weekly
+    groups:
+      # One pull request for the tooling, upgraded together
+      tooling:
+        dependency-type: development
+    ignore:
+      # Major versions are chosen per target: the Vue 2 packages stay on the
+      # last releases supporting Vue 2 (vue 2.7, vue-router 3, element-ui,
+      # vant 2, ant-design-vue 1). Majors are upgraded by hand.
+      - dependency-name: vue
+        update-types: [version-update:semver-major]
+      - dependency-name: vue-router
+        update-types: [version-update:semver-major]
+      - dependency-name: vant
+        update-types: [version-update:semver-major]
+      - dependency-name: ant-design-vue
+        update-types: [version-update:semver-major]
+      - dependency-name: element-ui
+        update-types: [version-update:semver-major]
+      - dependency-name: element-plus
+        update-types: [version-update:semver-major]
+      # The engine and Fusion run on React 16; React is upgraded by hand
+      - dependency-name: react
+        update-types: [version-update:semver-major]
+      - dependency-name: react-dom
+        update-types: [version-update:semver-major]
+      - dependency-name: react-is
+        update-types: [version-update:semver-major]
+      - dependency-name: "@types/react"
+        update-types: [version-update:semver-major]
+      - dependency-name: "@types/react-dom"
+        update-types: [version-update:semver-major]
+      - dependency-name: "@testing-library/react"
+        update-types: [version-update:semver-major]
+      - dependency-name: "@alifd/next"
+        update-types: [version-update:semver-major]
+      # Inherited lines of the engine, upgraded with React
+      - dependency-name: mobx
+        update-types: [version-update:semver-major]
+      - dependency-name: mobx-react
+        update-types: [version-update:semver-major]
+      # The engine pins 9, the renderer uses 12: majors are upgraded by hand
+      - dependency-name: intl-messageformat
+        update-types: [version-update:semver-major]
+      # Pinned: 0.53 changed the AMD build the designer serves and 0.55 moved
+      # `languages.typescript` (0.x minors break)
+      - dependency-name: monaco-editor
+        update-types: [version-update:semver-major, version-update:semver-minor]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

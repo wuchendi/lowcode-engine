@@ -1,0 +1,79 @@
+{
+  "name": "@cdlab996/lowcode-plugin-base-monaco-editor",
+  "version": "2.0.0",
+  "description": "Monaco editor component of the LowCode Engine designer plugins, loaded on demand.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine",
+    "lowcode-plugin"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/plugins/base-monaco-editor",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/plugins/base-monaco-editor"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./dist/index.mjs"
+    },
+    "./helper": {
+      "default": "./dist/helper.mjs"
+    },
+    "./index.css": "./dist/index.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@monaco-editor/loader": "^1.7.0",
+    "classnames": "catalog:shared"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@tsdown/css": "catalog:dev",
+    "@types/lodash": "catalog:shared",
+    "@types/react": "catalog:react",
+    "lodash": "catalog:shared",
+    "monaco-editor": "0.52.2",
+    "react": "catalog:react",
+    "sass": "catalog:dev",
+    "tsdown": "catalog:dev"
+  },
+  "peerDependencies": {
+    "react": "^16.8.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./helper": {
+        "types": "./dist/helper.d.mts",
+        "default": "./dist/helper.mjs"
+      },
+      "./index.css": "./dist/index.css",
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

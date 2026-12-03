@@ -1,0 +1,13 @@
+{
+  "extends": "@cdlab996/lowcode-tsconfig/node.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "./vitest.config.ts",
+    "./bump.config.ts",
+    "./packages/engine/engine/vite.config.ts",
+    "./packages/renderer/react/vite.config.ts",
+    "./packages/renderer/react-simulator/vite.config.ts"
+  ]
+}

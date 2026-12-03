@@ -1,0 +1,61 @@
+{
+  "name": "@cdlab996/lowcode-material-builder",
+  "version": "2.0.0",
+  "description": "Vite-based build and dev server for LowCode Engine component materials.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine",
+    "lowcode-material",
+    "vite"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/tools/material-builder",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/tools/material-builder"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "bin": {
+    "lowcode-material": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@types/node": "catalog:dev",
+    "tsdown": "catalog:dev",
+    "vite": "catalog:dev",
+    "vue": "catalog:vue2-7"
+  },
+  "peerDependencies": {
+    "vite": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=24.15"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

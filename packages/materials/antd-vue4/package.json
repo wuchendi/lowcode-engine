@@ -1,0 +1,43 @@
+{
+  "name": "@cdlab996/lowcode-materials-antd-vue4",
+  "version": "2.0.0",
+  "description": "Ant Design Vue 4 materials for the LowCode Engine (Vue 3).",
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/materials/antd-vue4",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/materials/antd-vue4"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "unpkg": "./dist/index.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "lowcode-material build --clean",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build",
+    "start": "lowcode-material dev"
+  },
+  "dependencies": {
+    "ant-design-vue": "4.2.6"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-material-builder": "workspace:*",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*",
+    "vite": "catalog:dev",
+    "vue": "catalog:vue3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

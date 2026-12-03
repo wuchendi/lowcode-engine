@@ -1,0 +1,20 @@
+import { Component } from 'react'
+import classNames from 'classnames'
+import { observer } from '@cdlab996/lowcode-editor-core'
+import type { Area } from '../area'
+import type { Panel } from '../widget/panel'
+import type { Widget } from '../widget/widget'
+
+@observer
+export default class MainArea extends Component<{
+  area: Area<any, Panel | Widget>
+}> {
+  render() {
+    const { area } = this.props
+    return (
+      <div className={classNames('lc-main-area engine-workspacepane')}>
+        {area.container.items.map((item) => item.content)}
+      </div>
+    )
+  }
+}

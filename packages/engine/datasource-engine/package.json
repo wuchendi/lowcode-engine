@@ -1,0 +1,80 @@
+{
+  "name": "@cdlab996/lowcode-datasource-engine",
+  "version": "2.0.0",
+  "description": "Data source engine of the LowCode Engine: runs the data sources of a schema (interpret) or of generated code (runtime).",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/engine/datasource-engine",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/engine/datasource-engine"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./interpret": {
+      "source": "./src/interpret/index.ts",
+      "default": "./dist/interpret.mjs"
+    },
+    "./runtime": {
+      "source": "./src/runtime/index.ts",
+      "default": "./dist/runtime.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@cdlab996/lowcode-datasource-types": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*",
+    "lodash": "catalog:shared"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@types/lodash": "catalog:shared",
+    "@types/sinon": "catalog:dev",
+    "sinon": "catalog:dev",
+    "tsdown": "catalog:dev"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./interpret": {
+        "types": "./dist/interpret.d.mts",
+        "default": "./dist/interpret.mjs"
+      },
+      "./runtime": {
+        "types": "./dist/runtime.d.mts",
+        "default": "./dist/runtime.mjs"
+      },
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

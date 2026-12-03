@@ -1,0 +1,50 @@
+{
+  "name": "@cdlab996/lowcode-engine-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "LowCode Engine: the designer engine (React), its designer plugins, React and Vue (2.7 / 3) renderers, designer apps, materials and tooling.",
+  "homepage": "https://github.com/wuchendi/lowcode-engine",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" build",
+    "build:designer": "pnpm -r --filter \"./apps/*\" build",
+    "build:designer:react": "pnpm -C apps/designer-react build",
+    "build:designer:vue": "pnpm -C apps/designer-vue build",
+    "check:publint": "pnpm -r --filter \"./packages/**\" --filter \"!@cdlab996/lowcode-tsconfig\" exec publint --strict",
+    "clean": "bash ./scripts/clean.sh",
+    "dev": "node scripts/dev.mjs",
+    "format": "biome format --write",
+    "lint": "biome check",
+    "lint:type": "pnpm build && pnpm -r lint:type && tsc -p ./tsconfig.node.json && tsc -p ./e2e/tsconfig.json",
+    "prepare": "pnpm build",
+    "release": "bumpp",
+    "test": "vitest --run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:dev",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@playwright/test": "catalog:dev",
+    "@testing-library/jest-dom": "catalog:dev",
+    "@testing-library/react": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "bumpp": "catalog:dev",
+    "jsdom": "catalog:dev",
+    "publint": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=24.15"
+  }
+}
