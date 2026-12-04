@@ -74,11 +74,11 @@ catalogs:
     dayjs: ^1.11.23
   # React renderer and simulator (the official 1.x lines)
   react-renderer:
-    "@types/history": ^4.7.11
+    "@types/history": ^5.0.0
     "@types/react-router": ^5.1.20
     "@types/react-test-renderer": ^18.3.2
     fetch-jsonp: ^1.4.0
-    history: ^4.10.1
+    history: ^5.3.0
     react-router: ^5.3.4
     react-test-renderer: ^18.3.1
     whatwg-fetch: ^3.6.20
