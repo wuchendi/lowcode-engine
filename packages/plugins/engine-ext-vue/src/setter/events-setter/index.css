@@ -1,5 +1,4 @@
 .event-body {
-  padding: 0 10px 0 10px;
   position: relative;
   min-height: 450px;
 }
@@ -59,7 +58,7 @@
   overflow-x: hidden;
   position: absolute;
   top: 67px;
-  left: 10px;
+  left: 0;
   z-index: 10;
 }
 .event-body .event-table {

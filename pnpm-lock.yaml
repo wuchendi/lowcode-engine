@@ -419,116 +419,7 @@ importers:
         specifier: catalog:dev
         version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
 
-  apps/designer-react:
-    dependencies:
-      '@cdlab996/lowcode-plugin-code-editor':
-        specifier: workspace:*
-        version: link:../../packages/plugins/code-editor
-      '@cdlab996/lowcode-plugin-components-pane':
-        specifier: workspace:*
-        version: link:../../packages/plugins/components-pane
-      '@cdlab996/lowcode-plugin-datasource-pane':
-        specifier: workspace:*
-        version: link:../../packages/plugins/datasource-pane
-      '@cdlab996/lowcode-plugin-inject':
-        specifier: workspace:*
-        version: link:../../packages/plugins/inject
-      '@cdlab996/lowcode-plugin-manual':
-        specifier: workspace:*
-        version: link:../../packages/plugins/manual
-      '@cdlab996/lowcode-plugin-project':
-        specifier: workspace:*
-        version: link:../../packages/plugins/project
-      '@cdlab996/lowcode-plugin-schema':
-        specifier: workspace:*
-        version: link:../../packages/plugins/schema
-      '@cdlab996/lowcode-plugin-set-doc-url':
-        specifier: workspace:*
-        version: link:../../packages/plugins/set-doc-url
-      '@cdlab996/lowcode-plugin-set-ref-prop':
-        specifier: workspace:*
-        version: link:../../packages/plugins/set-ref-prop
-      '@cdlab996/lowcode-plugin-simulator-select':
-        specifier: workspace:*
-        version: link:../../packages/plugins/simulator-select
-      '@cdlab996/lowcode-plugin-undo-redo':
-        specifier: workspace:*
-        version: link:../../packages/plugins/undo-redo
-      '@cdlab996/lowcode-plugin-zh-en':
-        specifier: workspace:*
-        version: link:../../packages/plugins/zh-en
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../../packages/engine/types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../../packages/engine/utils
-    devDependencies:
-      '@ant-design/icons':
-        specifier: catalog:ui
-        version: 6.3.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cdlab996/lowcode-engine':
-        specifier: workspace:*
-        version: link:../../packages/engine/engine
-      '@cdlab996/lowcode-engine-ext-vue':
-        specifier: workspace:*
-        version: link:../../packages/plugins/engine-ext-vue
-      '@cdlab996/lowcode-materials-antd':
-        specifier: workspace:*
-        version: link:../../packages/materials/antd
-      '@cdlab996/lowcode-react-renderer':
-        specifier: workspace:*
-        version: link:../../packages/renderer/react
-      '@cdlab996/lowcode-react-simulator-renderer':
-        specifier: workspace:*
-        version: link:../../packages/renderer/react-simulator
-      '@cdlab996/lowcode-style':
-        specifier: workspace:*
-        version: link:../../packages/style
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../packages/tsconfig
-      '@tailwindcss/vite':
-        specifier: catalog:dev
-        version: 4.3.5(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
-      '@types/react':
-        specifier: catalog:react
-        version: 18.3.32
-      '@types/react-dom':
-        specifier: catalog:react
-        version: 18.3.7(@types/react@18.3.32)
-      antd:
-        specifier: catalog:ui
-        version: 6.7.2(moment@2.31.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      dayjs:
-        specifier: catalog:ui
-        version: 1.11.23
-      events:
-        specifier: ^3.3.0
-        version: 3.3.0
-      lodash:
-        specifier: catalog:materials
-        version: 4.18.1
-      monaco-editor:
-        specifier: 0.52.2
-        version: 0.52.2
-      prop-types:
-        specifier: ^15.8.1
-        version: 15.8.1
-      react:
-        specifier: catalog:react
-        version: 18.3.1
-      react-dom:
-        specifier: catalog:react
-        version: 18.3.1(react@18.3.1)
-      tailwindcss:
-        specifier: catalog:dev
-        version: 4.3.5
-      vite:
-        specifier: catalog:dev
-        version: 8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/designer-vue:
+  apps/designer:
     dependencies:
       '@cdlab996/lowcode-plugin-code-editor':
         specifier: workspace:*
@@ -588,6 +479,9 @@ importers:
       '@cdlab996/lowcode-engine-ext-vue':
         specifier: workspace:*
         version: link:../../packages/plugins/engine-ext-vue
+      '@cdlab996/lowcode-materials-antd':
+        specifier: workspace:*
+        version: link:../../packages/materials/antd
       '@cdlab996/lowcode-materials-antd-vue1':
         specifier: workspace:*
         version: link:../../packages/materials/antd-vue1
@@ -606,6 +500,12 @@ importers:
       '@cdlab996/lowcode-materials-vant4':
         specifier: workspace:*
         version: link:../../packages/materials/vant4
+      '@cdlab996/lowcode-react-renderer':
+        specifier: workspace:*
+        version: link:../../packages/renderer/react
+      '@cdlab996/lowcode-react-simulator-renderer':
+        specifier: workspace:*
+        version: link:../../packages/renderer/react-simulator
       '@cdlab996/lowcode-style':
         specifier: workspace:*
         version: link:../../packages/style
@@ -627,6 +527,9 @@ importers:
       '@types/react':
         specifier: catalog:react
         version: 18.3.32
+      '@types/react-dom':
+        specifier: catalog:react
+        version: 18.3.7(@types/react@18.3.32)
       antd:
         specifier: catalog:ui
         version: 6.7.2(moment@2.31.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -1686,9 +1589,6 @@ importers:
       '@types/react':
         specifier: catalog:react
         version: 18.3.32
-      '@types/react-color':
-        specifier: ^3.0.13
-        version: 3.0.13(@types/react@18.3.32)
       antd:
         specifier: catalog:ui
         version: 6.7.2(moment@2.31.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -1710,9 +1610,6 @@ importers:
       react:
         specifier: catalog:react
         version: 18.3.1
-      react-color:
-        specifier: ^2.19.3
-        version: 2.19.3(react@18.3.1)
       react-dom:
         specifier: catalog:react
         version: 18.3.1(react@18.3.1)
@@ -2573,11 +2470,6 @@ packages:
   '@formatjs/intl-localematcher@0.2.25':
     resolution: {integrity: sha512-YmLcX70BxoSopLFdLr1Ds99NdlTI2oWoLbaUW2M406lxOIPzE1KQhRz2fPUkq34xVZQaihCoU29h0KK7An3bhA==}
 
-  '@icons/material@0.2.4':
-    resolution: {integrity: sha512-QPcGmICAPbGLGb6F/yNf/KzKqvFx8z5qx3D1yFqVAjoFmXK35EgyW+cJ57Te3CNsmzblwtzakLGFqHPqrfb4Tw==}
-    peerDependencies:
-      react: '*'
-
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
 
@@ -3218,11 +3110,6 @@ packages:
   '@types/prop-types@15.7.15':
     resolution: {integrity: sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==}
 
-  '@types/react-color@3.0.13':
-    resolution: {integrity: sha512-2c/9FZ4ixC5T3JzN0LP5Cke2Mf0MKOP2Eh0NPDPWmuVH3NjPyhEjqNMQpN1Phr5m74egAy+p2lYNAFrX1z9Yrg==}
-    peerDependencies:
-      '@types/react': '*'
-
   '@types/react-copy-to-clipboard@5.0.7':
     resolution: {integrity: sha512-Gft19D+as4M+9Whq1oglhmK49vqPhcLzk8WfvfLvaYMIPYanyfLy0+CwFucMJfdKoSFyySPmkkWn8/E6voQXjQ==}
 
@@ -3239,11 +3126,6 @@ packages:
 
   '@types/react@18.3.32':
     resolution: {integrity: sha512-hKTeN+STHjfr2eS1uLImPsGpmIQD5SD8DUTQ+14zSne5CTwRpYh25ggOKG/pFIs2r0JmNYrSv4ZqIL07ipSvOA==}
-
-  '@types/reactcss@1.2.13':
-    resolution: {integrity: sha512-gi3S+aUi6kpkF5vdhUsnkwbiSEIU/BEJyD7kBy2SudWBUuKmJk8AQKE0OVcQQeEy40Azh0lV6uynxlikYIJuwg==}
-    peerDependencies:
-      '@types/react': '*'
 
   '@types/semver@7.8.0':
     resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
@@ -4326,9 +4208,6 @@ packages:
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
 
-  material-colors@1.2.6:
-    resolution: {integrity: sha512-6qE4B9deFBIa9YSpOc9O0Sgc43zTeVYbgDT5veRKSlB2+ZuHNoVVxA1L/ckMUayV9Ay9y7Z/SZCLcGteW9i7bg==}
-
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
@@ -4591,11 +4470,6 @@ packages:
   raf@3.4.1:
     resolution: {integrity: sha512-Sq4CW4QhwOHE8ucn6J34MqtZCeWFP2aQSmrlroYgqAV1PjStIhJXxYuTgUIfkEk7zTLjmIjLmU5q+fbD1NnOJA==}
 
-  react-color@2.19.3:
-    resolution: {integrity: sha512-LEeGE/ZzNLIsFWa1TMe8y5VYqr7bibneWmvJwm1pCn/eNmrabWDh659JSPn9BuaMpEfU83WTOJfnCcjDZwNQTA==}
-    peerDependencies:
-      react: '*'
-
   react-copy-to-clipboard@5.1.1:
     resolution: {integrity: sha512-s+HrzLyJBxrpGTYXF15dTgMjAJpEPZT/Yp6NytAtZMRngejxt6Pt5WrfFxLAcsqUDU6sY1Jz6tyHwIicE1U2Xg==}
     peerDependencies:
@@ -4660,11 +4534,6 @@ packages:
   react@18.3.1:
     resolution: {integrity: sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==}
     engines: {node: '>=0.10.0'}
-
-  reactcss@1.2.3:
-    resolution: {integrity: sha512-KiwVUcFu1RErkI97ywr8nvx8dNOpT03rbnma0SSalTYjkrPYaEajR4a/MRt6DZ46K6arDRbWMNHF+xH7G7n/8A==}
-    peerDependencies:
-      react: '*'
 
   read-cache@1.0.2:
     resolution: {integrity: sha512-/peqiBB/n07gQGLsWaHho3WfvUyRscw0gYTsEFMhrIe/nWLkYaf5SbKYjGYqtRV3aPwykJgF2VEMo1ac4bnsGA==}
@@ -5520,10 +5389,6 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@icons/material@0.2.4(react@18.3.1)':
-    dependencies:
-      react: 18.3.1
-
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -6157,11 +6022,6 @@ snapshots:
 
   '@types/prop-types@15.7.15': {}
 
-  '@types/react-color@3.0.13(@types/react@18.3.32)':
-    dependencies:
-      '@types/react': 18.3.32
-      '@types/reactcss': 1.2.13(@types/react@18.3.32)
-
   '@types/react-copy-to-clipboard@5.0.7':
     dependencies:
       '@types/react': 18.3.32
@@ -6183,10 +6043,6 @@ snapshots:
     dependencies:
       '@types/prop-types': 15.7.15
       csstype: 3.2.4
-
-  '@types/reactcss@1.2.13(@types/react@18.3.32)':
-    dependencies:
-      '@types/react': 18.3.32
 
   '@types/semver@7.8.0': {}
 
@@ -7356,8 +7212,6 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  material-colors@1.2.6: {}
-
   math-intrinsics@1.1.0: {}
 
   memoize-one@6.0.0: {}
@@ -7575,17 +7429,6 @@ snapshots:
     dependencies:
       performance-now: 2.1.0
 
-  react-color@2.19.3(react@18.3.1):
-    dependencies:
-      '@icons/material': 0.2.4(react@18.3.1)
-      lodash: 4.18.1
-      lodash-es: 4.18.1
-      material-colors: 1.2.6
-      prop-types: 15.8.1
-      react: 18.3.1
-      reactcss: 1.2.3(react@18.3.1)
-      tinycolor2: 1.6.0
-
   react-copy-to-clipboard@5.1.1(react@18.3.1):
     dependencies:
       copy-to-clipboard: 3.3.3
@@ -7656,11 +7499,6 @@ snapshots:
   react@18.3.1:
     dependencies:
       loose-envify: 1.4.0
-
-  reactcss@1.2.3(react@18.3.1):
-    dependencies:
-      lodash: 4.18.1
-      react: 18.3.1
 
   read-cache@1.0.2: {}
 

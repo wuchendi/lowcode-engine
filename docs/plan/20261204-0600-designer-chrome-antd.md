@@ -1,6 +1,6 @@
 # 20261204-0600-designer-chrome-antd Designer chrome on antd components
 
-- **status**: in_progress
+- **status**: completed
 - **createdAt**: 2026-12-04 06:00
 - **approvedAt**: 2026-12-04 06:05
 - **relatedTask**: 20261204-0600-designer-chrome-antd
@@ -64,4 +64,27 @@ grid itself (flex layout).
   mask). The array setter keeps its drag-sort list of antd buttons.
 - Checks: lint, lint:type, 1275 unit tests, publint, 54 E2E, screenshot
   pass.
-- Left: phase 3 (outline tree on antd `Tree`), phase 4 (style setter).
+- Phase 3 done. The outline tree is an antd `Tree` (flat rows, block nodes;
+  slots, condition groups and the modal view are heading rows). The
+  engine's drag and drop stays: `PaneController` reads the geometry of the
+  flat rows (`helper/rows.ts`: a node's subtree is its row and the deeper
+  rows after it), and `Insertion` draws the drop line over the tree. The
+  tree re-renders on a frame-batched change event of the tree model. Rename
+  uses antd `Input`. `tree-node.tsx` and `tree-branches.tsx` removed.
+  Checks: lint, lint:type, 1276 unit tests, publint, 57 E2E (new
+  `e2e/react/outline.spec.ts`: select, hide / show, drag reorder), screenshot
+  pass.
+- Phase 4 done. Style setter: rows on the settings pane's inline field grid
+  (72px label + 8px, the label in the primary color when its style is
+  set); one value per row (width / height, size / line height), multi-value
+  rows put their names inside the inputs (`InputNumber` prefix: X / Y, blur,
+  spread, the radius corners, the background size and offsets); radios
+  fill their row (`Radio.Group block`); colors are an antd `Input` with an
+  antd `ColorPicker` prefix (any CSS color can still be typed; the props
+  tab's color setter too, `react-color` removed); the background position
+  and border side pickers are grids of antd `Button`s; sliders pair with a
+  fixed-width number; the CSS code editor is framed like an input with its
+  bar (wrapping lines); the box model diagrams keep their drawing in antd's
+  primary background colors. E2E `e2e/react/style-setter.spec.ts` (sizes,
+  font, alignment, opacity, color pick / clear, margin, background color).
+  Checks: lint, lint:type, 1276 unit tests, publint, 64 E2E.

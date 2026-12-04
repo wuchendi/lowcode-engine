@@ -7,7 +7,6 @@ import Section from '../../components/section'
 import { addUnit, isEmptyValue } from '../../utils'
 import type { onStyleChange, StyleData } from '../../utils/types'
 import { intlLocal } from './locale'
-import './index.css'
 
 function stringOf(value: unknown) {
   return value == null ? null : String(value)
@@ -55,39 +54,32 @@ export default (props: fontProps) => {
 
   return (
     <Section title={fontConfig.title} className="font-style-container">
-      <div className="inner-row-contaienr">
-        <div className="row-item">
-          <span className="row-item-title">{fontConfig.fontSize}</span>
-          <NumberInput
-            max={100}
-            min={0}
-            styleKey="fontSize"
-            {...props}
-            style={{ marginRight: '10px', width: '100%' }}
-            useComputedStyle={true}
-          />
-        </div>
-        <div className="row-item">
-          <span className="row-item-title">{fontConfig.lineHeight}</span>
-          <NumberInput
-            min={0}
-            styleKey="lineHeight"
-            {...props}
-            style={{ width: '100%' }}
-            useComputedStyle={true}
-          />
-        </div>
-      </div>
+      <Row title={fontConfig.fontSize} styleKey="fontSize" {...props}>
+        <NumberInput
+          max={100}
+          min={0}
+          styleKey="fontSize"
+          {...props}
+          useComputedStyle={true}
+        />
+      </Row>
+      <Row title={fontConfig.lineHeight} styleKey="lineHeight" {...props}>
+        <NumberInput
+          min={0}
+          styleKey="lineHeight"
+          {...props}
+          useComputedStyle={true}
+        />
+      </Row>
 
       <Row
         title={fontConfig.fontWeight.title}
         styleData={styleData}
-        styleKey=""
+        styleKey="fontWeight"
         onStyleChange={onStyleChange}
       >
         <Select
           options={fontWeight.dataList}
-          style={{ width: '100%' }}
           value={styleData.fontWeight}
           allowClear
           onChange={(val) =>
@@ -98,12 +90,11 @@ export default (props: fontProps) => {
       <Row
         title={fontConfig.fontFamily}
         styleData={styleData}
-        styleKey=""
+        styleKey="fontFamily"
         onStyleChange={onStyleChange}
       >
         <Select
           options={propsConfig.fontFamilyList}
-          style={{ width: '100%' }}
           value={styleData.fontFamily}
           allowClear
           onChange={(val) =>
@@ -112,12 +103,8 @@ export default (props: fontProps) => {
         />
       </Row>
 
-      <Row title={fontConfig.color} styleKey="" {...props}>
-        <ColorInput
-          styleKey={'color'}
-          {...props}
-          inputWidth="100%"
-        ></ColorInput>
+      <Row title={fontConfig.color} styleKey="color" {...props}>
+        <ColorInput styleKey="color" {...props} />
       </Row>
 
       <Row
@@ -128,24 +115,24 @@ export default (props: fontProps) => {
       />
 
       <Row title={fontConfig.opacity} styleKey="opacity" {...props}>
-        <div className="opacity-container">
-          <Slider
-            style={{ marginRight: '7px' }}
-            value={hasOpacity ? opacity * 100 : 0}
-            onChange={(val) => onNumberChange('opacity', Number(val) / 100)}
-          />
-          <InputNumber
-            value={hasOpacity ? Math.floor(opacity * 100) : undefined}
-            max={100}
-            min={0}
-            onChange={(val) =>
-              onNumberChange(
-                'opacity',
-                isEmptyValue(val) ? null : Number(val) / 100,
-              )
-            }
-          />
-        </div>
+        <Slider
+          className="ext-slider"
+          value={hasOpacity ? opacity * 100 : 0}
+          onChange={(val) => onNumberChange('opacity', Number(val) / 100)}
+        />
+        <InputNumber
+          className="ext-slider-input"
+          value={hasOpacity ? Math.floor(opacity * 100) : undefined}
+          max={100}
+          min={0}
+          suffix="%"
+          onChange={(val) =>
+            onNumberChange(
+              'opacity',
+              isEmptyValue(val) ? null : Number(val) / 100,
+            )
+          }
+        />
       </Row>
     </Section>
   )

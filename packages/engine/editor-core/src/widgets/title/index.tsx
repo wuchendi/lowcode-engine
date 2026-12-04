@@ -8,7 +8,7 @@ import type {
   IPublicTypeTitleConfig,
   IPublicTypeTitleProps,
 } from '@cdlab996/lowcode-types'
-import { Tooltip } from 'antd'
+import { Tooltip, Typography } from 'antd'
 import { intl } from '../../intl'
 import './title.css'
 
@@ -42,7 +42,12 @@ function splitLabelByKeywords(label: string, keywords: string): string[] {
   return fragments
 }
 
-export class Title extends Component<IPublicTypeTitleProps> {
+export class Title extends Component<
+  IPublicTypeTitleProps,
+  { truncated: boolean }
+> {
+  state = { truncated: false }
+
   constructor(props: any) {
     super(props)
     this.handleClick = this.handleClick.bind(this)
@@ -83,6 +88,18 @@ export class Title extends Component<IPublicTypeTitleProps> {
       ))
     }
 
+    if (this.props.ellipsis) {
+      return (
+        <Typography.Text
+          className="lc-title-txt"
+          ellipsis={{
+            onEllipsis: (truncated) => this.setState({ truncated }),
+          }}
+        >
+          {labelToRender}
+        </Typography.Text>
+      )
+    }
     return <span className="lc-title-txt">{labelToRender}</span>
   }
 
@@ -127,12 +144,26 @@ export class Title extends Component<IPublicTypeTitleProps> {
         {this.renderLabel(_title.label)}
       </span>
     )
-    if (!tip?.children) return content
+    // a cut label shows in full, above the tip
+    const fullLabel =
+      this.props.ellipsis && this.state.truncated ? intl(_title.label) : null
+    let tipContent = tip?.children ? intl(tip.children as ReactNode) : null
+    if (fullLabel && tipContent === fullLabel) tipContent = null
+    if (!fullLabel && !tipContent) return content
     return (
       <Tooltip
-        title={intl(tip.children as ReactNode)}
-        placement={tip.direction ?? 'top'}
-        classNames={{ root: tip.className }}
+        title={
+          fullLabel && tipContent ? (
+            <>
+              <div>{fullLabel}</div>
+              <div>{tipContent}</div>
+            </>
+          ) : (
+            fullLabel || tipContent
+          )
+        }
+        placement={tip?.direction ?? 'top'}
+        classNames={{ root: tip?.className }}
       >
         {content}
       </Tooltip>

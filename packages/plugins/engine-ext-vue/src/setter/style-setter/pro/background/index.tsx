@@ -1,4 +1,4 @@
-import { Input, InputNumber, Slider } from 'antd'
+import { Button, Input, InputNumber, Slider } from 'antd'
 import React, { useEffect, useState } from 'react'
 import ColorInput from '../../components/color-input'
 import Icon from '../../components/icon'
@@ -230,7 +230,10 @@ export default (props: fontProps) => {
   const opacity = Number(styleData.opacity)
   const hasOpacity = !isEmptyValue(styleData.opacity) && !Number.isNaN(opacity)
   return (
-    <Section title={backgroundConfig.title} className="font-style-container">
+    <Section
+      title={backgroundConfig.title}
+      className="background-style-container"
+    >
       <Row
         title={backgroundType.title}
         dataList={backgroundType.dataList}
@@ -241,26 +244,30 @@ export default (props: fontProps) => {
       />
 
       {bgType == 'color' && (
-        <Row title={' '} styleKey="" {...props}>
-          <ColorInput
-            styleKey={'backgroundColor'}
-            {...props}
-            inputWidth="100%"
-          />
+        <Row
+          title={backgroundConfig.color}
+          styleKey="backgroundColor"
+          {...props}
+        >
+          <ColorInput styleKey="backgroundColor" {...props} />
         </Row>
       )}
 
       {bgType == 'bgImg' && (
-        <Row title={' '} styleKey="" {...props}>
+        <Row
+          title={backgroundConfig.image}
+          styleKey="backgroundImage"
+          {...props}
+        >
           <Input
             prefix={<Icon type="icon-suffix-url" />}
             placeholder={backgroundConfig.inputPlaceholder}
-            style={{ width: '100%' }}
             value={backToBgImgUrl(styleData.backgroundImage)}
             onChange={(e) => onBgImageChange(e.target.value)}
           />
         </Row>
       )}
+
       {bgType == 'bgImg' && (
         <>
           <Row
@@ -272,111 +279,86 @@ export default (props: fontProps) => {
             value={bgSizeType}
           />
           {bgSizeType == backgroundSizeMap.default && (
-            <div className="inner-row-contaienr-bgsize">
-              <div className="row-item">
-                <span className="row-item-title">{backgroundConfig.width}</span>
-                <NumberInput
-                  style={{ marginRight: '4px' }}
-                  min={0}
-                  styleKey="backgroundSize"
-                  {...props}
-                  unit={['px', '%']}
-                  onChangeFunction={(styleKey, val, unit) =>
-                    onBgSizeChange(styleKey, val, unit, styleData, 'width')
-                  }
-                  multiProp={0}
-                  defaultPlaceholder={'auto'}
-                />
-              </div>
-              <div className="row-item">
-                <span className="row-item-title">
-                  {backgroundConfig.height}
-                </span>
-                <NumberInput
-                  styleKey="backgroundSize"
-                  min={0}
-                  {...props}
-                  unit={['px', '%']}
-                  onChangeFunction={(styleKey, val, unit) =>
-                    onBgSizeChange(styleKey, val, unit, styleData, 'height')
-                  }
-                  multiProp={1}
-                  defaultPlaceholder={'auto'}
-                />
-              </div>
-            </div>
+            <Row title=" " styleKey="backgroundSize" {...props}>
+              <NumberInput
+                min={0}
+                styleKey="backgroundSize"
+                {...props}
+                prefix={backgroundConfig.width}
+                unit={['px', '%']}
+                onChangeFunction={(styleKey, val, unit) =>
+                  onBgSizeChange(styleKey, val, unit, styleData, 'width')
+                }
+                multiProp={0}
+                defaultPlaceholder={'auto'}
+              />
+              <NumberInput
+                min={0}
+                styleKey="backgroundSize"
+                {...props}
+                prefix={backgroundConfig.height}
+                unit={['px', '%']}
+                onChangeFunction={(styleKey, val, unit) =>
+                  onBgSizeChange(styleKey, val, unit, styleData, 'height')
+                }
+                multiProp={1}
+                defaultPlaceholder={'auto'}
+              />
+            </Row>
           )}
-          <Row title={backgroundPosition.title} styleKey="border" {...props}>
-            <div className="background-position-container">
-              <div className="background-position-container-left">
-                {backgroundPosition.dataList.map((item) => {
-                  return (
-                    <div
-                      className={
-                        bgPositionType === item.title ? 'sel-icon' : ''
-                      }
-                      onClick={() => {
-                        setBgPositionType(item.title)
-                        onStyleChange([
-                          {
-                            styleKey: 'backgroundPosition',
-                            value: item.position,
-                          },
-                        ])
-                      }}
-                    >
-                      <Icon
-                        className="background-position-icon"
-                        type={item.icon}
-                      />
-                    </div>
+          <Row
+            title={backgroundPosition.title}
+            styleKey="backgroundPosition"
+            {...props}
+          >
+            <div className="ext-position-grid">
+              {backgroundPosition.dataList.map((item) => (
+                <Button
+                  key={item.title}
+                  size="small"
+                  aria-label={item.title}
+                  color={bgPositionType === item.title ? 'primary' : 'default'}
+                  variant={bgPositionType === item.title ? 'filled' : 'text'}
+                  icon={<Icon type={item.icon} />}
+                  onClick={() => {
+                    setBgPositionType(item.title)
+                    onStyleChange([
+                      { styleKey: 'backgroundPosition', value: item.position },
+                    ])
+                  }}
+                />
+              ))}
+            </div>
+            <div className="ext-position-values">
+              <NumberInput
+                styleKey="backgroundPosition"
+                {...props}
+                prefix={backgroundConfig.left}
+                unit={['px', '%']}
+                onChangeFunction={(styleKey, val, unit) =>
+                  onBgPositionChange(
+                    styleKey,
+                    val,
+                    unit,
+                    styleData,
+                    'horizontal',
                   )
-                })}
-              </div>
-
-              <div className="background-position-container-right">
-                <div className="background-position-left">
-                  <span>{backgroundConfig.left}</span>
-                  <NumberInput
-                    style={{ marginLeft: '10px' }}
-                    styleKey="backgroundPosition"
-                    {...props}
-                    unit={['px', '%']}
-                    onChangeFunction={(styleKey, val, unit) =>
-                      onBgPositionChange(
-                        styleKey,
-                        val,
-                        unit,
-                        styleData,
-                        'horizontal',
-                      )
-                    }
-                    multiProp={0}
-                    defaultPlaceholder={'auto'}
-                  />
-                </div>
-                <div className="background-position-top">
-                  <span>{backgroundConfig.top}</span>
-                  <NumberInput
-                    style={{ marginLeft: '10px' }}
-                    min={-10}
-                    styleKey="backgroundPosition"
-                    {...props}
-                    unit={['px', '%']}
-                    onChangeFunction={(styleKey, val, unit) =>
-                      onBgPositionChange(
-                        styleKey,
-                        val,
-                        unit,
-                        styleData,
-                        'verticle',
-                      )
-                    }
-                    multiProp={1}
-                    defaultPlaceholder={'auto'}
-                  />
-                </div>
-              </div>
+                }
+                multiProp={0}
+                defaultPlaceholder={'auto'}
+              />
+              <NumberInput
+                min={-10}
+                styleKey="backgroundPosition"
+                {...props}
+                prefix={backgroundConfig.top}
+                unit={['px', '%']}
+                onChangeFunction={(styleKey, val, unit) =>
+                  onBgPositionChange(styleKey, val, unit, styleData, 'verticle')
+                }
+                multiProp={1}
+                defaultPlaceholder={'auto'}
+              />
             </div>
           </Row>
           <Row
@@ -391,35 +373,30 @@ export default (props: fontProps) => {
       )}
 
       <Row title={backgroundConfig.opacity} styleKey="opacity" {...props}>
-        <div className="opacity-container">
-          <Slider
-            disabled={isCssVarBind(styleData.opacity)}
-            style={{
-              marginLeft: '10px',
-              marginRight: '10px',
-              width: '104px',
-            }}
-            value={hasOpacity ? opacity * 100 : 0}
-            onChange={(val) => onOpacityChange('opacity', Number(val) / 100)}
-          />
-          <InputNumber
-            value={
-              hasOpacity && !isCssVarBind(styleData.opacity)
-                ? Math.floor(opacity * 100)
-                : undefined
-            }
-            disabled={isCssVarBind(styleData.opacity)}
-            max={100}
-            min={0}
-            onChange={(val) =>
-              onOpacityChange(
-                'opacity',
-                isEmptyValue(val) ? null : Number(val) / 100,
-              )
-            }
-            suffix="%"
-          />
-        </div>
+        <Slider
+          className="ext-slider"
+          disabled={isCssVarBind(styleData.opacity)}
+          value={hasOpacity ? opacity * 100 : 0}
+          onChange={(val) => onOpacityChange('opacity', Number(val) / 100)}
+        />
+        <InputNumber
+          className="ext-slider-input"
+          value={
+            hasOpacity && !isCssVarBind(styleData.opacity)
+              ? Math.floor(opacity * 100)
+              : undefined
+          }
+          disabled={isCssVarBind(styleData.opacity)}
+          max={100}
+          min={0}
+          onChange={(val) =>
+            onOpacityChange(
+              'opacity',
+              isEmptyValue(val) ? null : Number(val) / 100,
+            )
+          }
+          suffix="%"
+        />
       </Row>
     </Section>
   )

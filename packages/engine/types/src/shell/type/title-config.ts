@@ -23,6 +23,11 @@ export interface IPublicTypeTitleProps {
   onClick?: () => void
   match?: boolean
   keywords?: string
+
+  /**
+   * One line: a cut label shows in full in the tooltip
+   */
+  ellipsis?: boolean
 }
 
 /**

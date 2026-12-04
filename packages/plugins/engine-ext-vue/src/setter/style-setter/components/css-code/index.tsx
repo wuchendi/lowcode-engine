@@ -3,9 +3,8 @@ import type {
   IEditorInstance,
   IGeneralManacoEditorProps,
 } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
-import { Button } from 'antd'
+import { Button, Flex, Typography } from 'antd'
 import * as React from 'react'
-import Icon from '../../components/icon'
 import { parseToCssCode, parseToStyleData } from '../../utils'
 import type { StyleData } from '../../utils/types'
 import { intlLocal } from './locale'
@@ -33,12 +32,14 @@ const defaultEditorOption = {
     enabled: false,
   },
   options: {
+    // long declarations wrap: no horizontal scrollbar in the narrow pane
+    wordWrap: 'on',
     lineNumbers: 'off',
     fixedOverflowWidgets: true,
     automaticLayout: true,
     glyphMargin: false,
     folding: false,
-    lineDecorationsWidth: 0,
+    lineDecorationsWidth: 10,
     lineNumbersMinChars: 0,
     hover: {
       enabled: false,
@@ -124,16 +125,13 @@ export default class CssCode extends React.Component<CodeProps> {
     }
 
     return (
-      <div>
-        <div
-          style={{
-            marginBottom: '5px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
+      <div className="ext-css-code">
+        <Flex
+          className="ext-css-code-bar"
+          justify="space-between"
+          align="center"
         >
-          <Icon type="icon-CSS" />
+          <Typography.Text type="secondary">CSS</Typography.Text>
           <Button
             type="primary"
             onClick={this.styleSave}
@@ -142,7 +140,7 @@ export default class CssCode extends React.Component<CodeProps> {
           >
             {cssConfig.save}
           </Button>
-        </div>
+        </Flex>
         {this.state.cssCode && (
           <MonacoEditor
             value={cssCode}

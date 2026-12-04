@@ -1,6 +1,20 @@
-.radiogroup-style {
-  white-space: nowrap;
-  display: flex;
-  flex-wrap: wrap;
+.lowcode-setter-style-v2 .radiogroup-style {
   flex: 1;
+  min-width: 0;
+}
+.lowcode-setter-style-v2 .radiogroup-style .ant-radio-button-wrapper {
+  min-width: 0;
+  padding-inline: 4px;
+}
+/* Icon options: centered in the button, not on the text baseline */
+.lowcode-setter-style-v2 .radiogroup-style .ant-radio-button-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }

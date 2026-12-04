@@ -155,9 +155,6 @@ body {
   right: 0;
   overflow: visible;
 }
-.lc-titled-panel .lc-outline-tree-container {
-  border-top: 1px solid var(--color-line-normal, rgba(31, 56, 88, 0.1));
-}
 .lc-panel {
   height: 100%;
   width: 100%;
@@ -407,7 +404,6 @@ body {
   position: absolute;
   right: 12px;
   top: calc(var(--pane-title-height, 48px) / 2 - 12px);
-  height: auto;
   z-index: 2;
 }
 .lc-workbench .lc-workbench-body .lc-pane-icon-close .lc-icon,
@@ -431,19 +427,7 @@ body {
   position: absolute;
   right: 40px;
   top: calc(var(--pane-title-height, 48px) / 2 - 12px);
-  height: auto;
   z-index: 2;
-}
-.lc-workbench .lc-workbench-body .lc-pane-icon-fix svg,
-.lc-workspace-workbench .lc-workbench-body .lc-pane-icon-fix svg,
-.lc-workbench .lc-workspace-workbench-body .lc-pane-icon-fix svg,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-pane-icon-fix svg,
-.lc-workbench .lc-workbench-body .lc-pane-icon-float svg,
-.lc-workspace-workbench .lc-workbench-body .lc-pane-icon-float svg,
-.lc-workbench .lc-workspace-workbench-body .lc-pane-icon-float svg,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-pane-icon-float svg {
-  vertical-align: middle;
-  color: var(--color-icon-pane);
 }
 .lc-workbench .lc-workbench-body .lc-left-float-pane,
 .lc-workspace-workbench .lc-workbench-body .lc-left-float-pane,
@@ -1521,4 +1505,15 @@ body {
   .lc-workspace-workbench-window {
   position: relative;
   height: 100%;
+}
+
+/* Thin scrollbars, as on ant.design (`scrollbar-width` is not inherited) */
+.lc-workbench,
+.lc-workbench *,
+.lc-workspace-workbench,
+.lc-workspace-workbench *,
+.ant-modal-wrap *,
+.ant-popover *,
+.ant-dropdown * {
+  scrollbar-width: thin;
 }

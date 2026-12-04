@@ -66,7 +66,7 @@ class UndoRedo extends PureComponent<IProps, IState> {
   render(): React.ReactNode {
     const { undoEnable, redoEnable } = this.state
     return (
-      <Space size={8} className="lowcode-plugin-undo-redo">
+      <Space.Compact className="lowcode-plugin-undo-redo">
         <Tooltip title="撤销" placement="bottom">
           <Button
             icon={<UndoOutlined />}
@@ -81,7 +81,7 @@ class UndoRedo extends PureComponent<IProps, IState> {
             disabled={!redoEnable}
           />
         </Tooltip>
-      </Space>
+      </Space.Compact>
     )
   }
 }
@@ -102,7 +102,7 @@ const plugin = (ctx: IPublicModelPluginContext) => {
         content: UndoRedo,
         props: {
           align: 'right',
-          width: 88,
+          width: 64,
         },
       })
     },

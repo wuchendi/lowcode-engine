@@ -94,8 +94,8 @@ test('sets a style with the style setter', async ({ page }) => {
   await settingsTab(page, '样式')
 
   const width = page
-    .locator('.lc-settings-main .layout-style-container .row-item', {
-      hasText: '宽度',
+    .locator('.lc-settings-main .layout-style-container .row-container', {
+      has: page.locator('.row-title', { hasText: '宽度' }),
     })
     .locator('.ant-input-number-input')
   await width.fill('120')

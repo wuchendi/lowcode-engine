@@ -1,6 +1,6 @@
 # 20261204-0600-designer-chrome-antd Designer chrome on antd components
 
-- **status**: in_progress
+- **status**: completed
 - **priority**: P1
 - **owner**: claude/session-20261203
 - **createdAt**: 2026-12-04 06:00

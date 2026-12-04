@@ -205,7 +205,11 @@ export class Field extends Component<FieldProps> {
     const head = (
       <div className="lc-field-title">
         {createValueState(valueState, this.handleClear)}
-        <Title title={title || ''} onClick={this.clickHandler} />
+        <Title
+          title={title || ''}
+          onClick={this.clickHandler}
+          ellipsis={display === 'inline'}
+        />
         <InlineTip position="top">{tipContent}</InlineTip>
       </div>
     )
@@ -228,6 +232,7 @@ export class Field extends Component<FieldProps> {
           id={id}
         >
           <Collapse
+            className="lc-group-collapse"
             size="small"
             ghost
             activeKey={isAccordion && collapsed ? [] : ['body']}

@@ -46,8 +46,7 @@ export default (props: layoutProps) => {
         dataList={displayDataList}
         styleKey="display"
         {...props}
-        longTitle={true}
-      ></Row>
+      />
 
       {styleData['display'] === 'flex' && (
         <>
@@ -55,28 +54,24 @@ export default (props: layoutProps) => {
             title={flexDirection.title}
             dataList={flexDirection.dataList}
             styleKey="flexDirection"
-            longTitle={true}
             {...props}
           />
           <Row
             title={justifyContent.title}
             dataList={justifyContent.dataList}
             styleKey="justifyContent"
-            longTitle={true}
             {...props}
           />
           <Row
             title={alignItems.title}
             dataList={alignItems.dataList}
             styleKey="alignItems"
-            longTitle={true}
             {...props}
           />
           <Row
             title={flexWrap.title}
             dataList={flexWrap.dataList}
             styleKey="flexWrap"
-            longTitle={true}
             {...props}
           />
         </>
@@ -90,30 +85,26 @@ export default (props: layoutProps) => {
       />
 
       {isShowWidthHeight && (
-        <div className="inner-row-contaienr">
-          <div className="row-item">
-            <span className="row-item-title">{layoutConfig.width}</span>
+        <>
+          <Row title={layoutConfig.width} styleKey="width" {...props}>
             <NumberInput
-              style={{ marginRight: '10px', width: '100%' }}
               min={0}
               styleKey="width"
               {...props}
               unit={['px', '%']}
               useComputedStyle={true}
             />
-          </div>
-          <div className="row-item">
-            <span className="row-item-title">{layoutConfig.height}</span>
+          </Row>
+          <Row title={layoutConfig.height} styleKey="height" {...props}>
             <NumberInput
-              styleKey="height"
               min={0}
+              styleKey="height"
               {...props}
-              style={{ width: '100%' }}
               unit={['px', '%']}
               useComputedStyle={true}
             />
-          </div>
-        </div>
+          </Row>
+        </>
       )}
     </Section>
   )

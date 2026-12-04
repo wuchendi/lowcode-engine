@@ -45,23 +45,24 @@
 .lc-setter-mixed.lc-block-setter > .lc-setter-actions {
   transform: none;
 }
-.lc-block-field > .lc-field-body > .lc-setter-mixed {
+/* Groups (antd Collapse): the actions sit in the group's header */
+.lc-block-field .ant-collapse-body > .lc-field-body > .lc-setter-mixed,
+.lc-accordion-field .ant-collapse-body > .lc-field-body > .lc-setter-mixed {
   position: static;
   margin-right: 0;
 }
-.lc-block-field > .lc-field-body > .lc-setter-mixed > .lc-setter-actions {
-  position: absolute;
-  right: 12px;
+.lc-block-field
+  .ant-collapse-body
+  > .lc-field-body
+  > .lc-setter-mixed
+  > .lc-setter-actions,
+.lc-accordion-field
+  .ant-collapse-body
+  > .lc-field-body
+  > .lc-setter-mixed
+  > .lc-setter-actions {
+  right: 16px;
   top: 0;
-  height: 32px;
-  transform: none;
-}
-.lc-accordion-field > .lc-field-body > .lc-setter-mixed {
-  position: static;
-  margin-right: 0;
-}
-.lc-accordion-field > .lc-field-body > .lc-setter-mixed > .lc-setter-actions {
-  right: 36px;
-  top: 4px;
+  height: 38px;
   transform: none;
 }

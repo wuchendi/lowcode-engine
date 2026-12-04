@@ -64,4 +64,6 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [x] [**20261204-0300-react-designer-parity Bring the React designer to the features of the Vue designer**](20261204-0300-react-designer-parity.md) `2026-12-04`
 - [ ] [**20261204-0300-dev-watch Rebuild the engine, renderers and plugins in `pnpm dev`**](20261204-0300-dev-watch.md) `2026-12-04`
 - [x] [**20261204-0400-react-function-source Function component syntax in the React source panel**](20261204-0400-react-function-source.md) `2026-12-04`
-- [-] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `2026-12-04`
+- [x] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `2026-12-04`
+- [ ] [**20261204-0800-react-codegen React project generation**](20261204-0800-react-codegen.md) `2026-12-04`
+- [x] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `2026-12-04`

@@ -947,3 +947,140 @@ selector, the docks, block / accordion fields (`Collapse`), the components
 pane (`Collapse`, `Card.Grid`), the simulator size switch (`Segmented`), the
 outline filter and the event / variable binding dialogs. Verified: lint,
 lint:type, 1275 unit tests, publint, 54 E2E.
+
+## 2026-12-04 07:20 [progress]
+
+Small fixes: the material generator reads the setters of a prop from the
+members of its union only (`boolean | { delay: number, icon: ReactNode }` is
+a boolean or an object: Button `loading` is a switch), and the string a
+ReactNode allows comes after the declared types; inline setting labels are
+one line (`Title` `ellipsis`, antd `Typography`), a cut label shows in full
+in its tooltip. Task `add-endpoint` marked deleted (no detail file).
+
+## 2026-12-04 07:50 [progress]
+
+20261204-0600-designer-chrome-antd, phase 3: the outline tree renders with
+antd `Tree`; the engine's drag and drop and drop line work on its flat rows.
+Added outline E2E (select, hide / show, drag reorder). Verified: lint,
+lint:type, 1276 unit tests, publint, 57 E2E.
+
+## 2026-12-04 08:50 [progress]
+
+20261204-0820-single-designer: `apps/designer-vue` and `apps/designer-react`
+are one app, `apps/designer`, whose top bar switches the canvas between
+Vue 2.7, Vue 3 and React (`?runtime=vue2|vue3|react`, default `vue3`; the
+switch saves the project and reloads, each runtime keeps its own project).
+`pnpm dev` (nsl name `lowcode`) and `pnpm build:designer` replace the per-app
+scripts; Playwright runs every project against one server (5577); the
+deploy publishes one Pages project. `?vue=2|3` is gone. Verified: lint,
+lint:type, 1276 unit tests, publint, 58 E2E.
+
+## 2026-12-04 09:00 [decision]
+
+The designer deploys to the Cloudflare Pages project `lowcode-engine`
+(`https://lowcode-engine.pages.dev/`, created on the first deploy;
+`CLOUDFLARE_PAGES_PROJECT` overrides it). The `lowcode-vue` and
+`lowcode-react` projects are no longer deployed.
+
+## 2026-12-04 09:10 [decision]
+
+The designer opens the React runtime by default (`?runtime=` absent);
+`?runtime=vue3` / `?runtime=vue2` open the Vue ones.
+
+## 2026-12-04 09:20 [progress]
+
+Undo / redo in the top bar: one antd `Space.Compact` button group.
+
+## 2026-12-04 09:30 [progress]
+
+Panel pin / close buttons: antd icon-only buttons (`icon`), square 24px;
+the workbench CSS no longer sets their height to `auto`.
+
+## 2026-12-04 09:40 [progress]
+
+Outline pane spacing: no rule between the filter and the tree; the filter
+sits under the panel title (`0 16px 16px`), the tree below it with 12px
+sides.
+
+## 2026-12-04 09:50 [pitfall]
+
+`.lc-title` (editor-core `title.css`) sets `line-height: initial
+!important`: inside an antd row whose height comes from its line height
+(the outline's `Tree` rows), a title container shrinks to the text and sits
+at the top. The outline gives its row titles the tree's title height
+(`--ant-tree-title-height`).
+
+## 2026-12-04 10:20 [progress]
+
+Designer chrome alignment pass (scripted: every icon / text of the chrome
+against the vertical center of its antd row, in the three runtimes, every
+dock panel and settings tab; plus screenshots of the panes and dialogs):
+group fields (antd `Collapse`) line up with the inline fields (16px sides);
+the mixed setter's rules follow the `Collapse` DOM again (its variable
+switch overflowed the pane in block fields); the events setter loses its
+own 10px inset; the style setter's icon radios are centered; the variable
+dialog's list fits its labels; Monaco editors show no current-line box or
+overview ruler marks unless focused.
+
+## 2026-12-04 10:20 [pitfall]
+
+Setter CSS written against the engine's old field DOM
+(`.lc-block-field > .lc-field-body`) silently stops matching when the
+field renders through antd (`.ant-collapse-body > .lc-field-body`). After
+changing a field's markup, grep the setters' CSS for the old selectors.
+
+## 2026-12-04 10:50 [progress]
+
+The React runtime declares the `Page` meta (style and className supports)
+like the Vue assets: the page has its 样式 tab again. E2E: the page's style
+tab, and no horizontal overflow in any settings tab (it failed before the
+group-field fix).
+
+## 2026-12-04 10:50 [pitfall]
+
+`pnpm dev` writes a development build into `apps/designer/dist` (no
+`/runtime/` copies; its preview serves them). An E2E preview of the same
+directory breaks while it runs: build the E2E copy elsewhere
+(`vite build --outDir ../../.tmp/e2e-dist`, `vite preview --outDir ...`).
+
+## 2026-12-04 11:00 [progress]
+
+Settings group headers (block / accordion fields) on the tinted background
+with top and bottom rules, like the components pane's categories; their
+variable switch is centered in the 38px header.
+
+## 2026-12-04 11:15 [pitfall]
+
+antd 6.7 renamed the Tabs internals: `.ant-tabs-content-holder` is
+`.ant-tabs-body-holder > .ant-tabs-body > .ant-tabs-content`, and there is
+no `.ant-tabs-tabpane`. CSS written for the old names silently stops
+matching: the components pane lost its scroll container. Fixed (also the
+search results list), with an E2E that scrolls both.
+
+## 2026-12-04 11:40 [progress]
+
+One look for the designer's collapsible groups: `lc-group-collapse`
+(editor-skeleton field CSS: tinted header between rules, arrow first, 16px
+sides) on the setting groups, the components pane categories (their card
+flat under the header) and the style setter's sections (spanning the pane).
+Scrollbars of the designer chrome and its popups are thin
+(`scrollbar-width: thin`, as on ant.design). The style setter's margin box
+side inputs fit the pane (40px, centered on their strip).
+
+## 2026-12-04 11:55 [progress]
+
+Group headers: no rounded corner (antd rounds the last item's header with
+a more specific selector; the rule doubles its class), and single rules:
+the first group under a tab bar drops its top rule, the components grid's
+top line covers its category's bottom rule, and between categories the
+header's top rule takes the grid's last line.
+
+## 2026-12-04 12:40 [progress]
+
+20261204-0600-designer-chrome-antd, phase 4 (done): the style setter's
+editors on antd: rows on the settings pane's field grid, one value per row,
+input prefixes for multi-value rows, full-width radio groups, antd
+`ColorPicker` (as the prefix of a free-text input; also the color setter,
+`react-color` dropped), button grids for the background position and the
+border sides, a framed CSS editor. Verified: lint, lint:type, 1276 unit
+tests, publint, 64 E2E (new style setter E2E).

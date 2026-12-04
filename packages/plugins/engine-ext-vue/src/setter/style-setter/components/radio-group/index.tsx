@@ -44,10 +44,10 @@ export default (props: radioProps) => {
   return (
     <div className="radiogroup-style">
       <RadioGroup
+        block
         value={value}
         optionType="button"
         onChange={(e) => onRadioChange(styleKey, e.target.value)}
-        aria-labelledby="groupId"
       >
         {dataList &&
           dataList.map((item: RadioItem) => (

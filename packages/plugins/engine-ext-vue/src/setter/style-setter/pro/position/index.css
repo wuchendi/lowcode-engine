@@ -19,7 +19,7 @@
   height: 0;
   border-left: 30px solid transparent;
   border-right: 30px solid transparent;
-  border-top: 30px solid #d6e4ff;
+  border-top: 30px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
@@ -39,7 +39,7 @@
   padding: 0;
 }
 .position-box-container .top-div:hover {
-  border-top: 30px solid #bfd4fb;
+  border-top: 30px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .position-box-container .right-div {
   position: absolute;
@@ -49,7 +49,7 @@
   width: 0;
   border-top: 30px solid transparent;
   border-bottom: 30px solid transparent;
-  border-right: 30px solid #d6e4ff;
+  border-right: 30px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
@@ -75,7 +75,7 @@
   padding: 0 13px;
 }
 .position-box-container .right-div:hover {
-  border-right: 30px solid #bfd4fb;
+  border-right: 30px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .position-box-container .bottom-div {
   position: absolute;
@@ -85,7 +85,7 @@
   height: 0;
   border-left: 30px solid transparent;
   border-right: 30px solid transparent;
-  border-bottom: 30px solid #d6e4ff;
+  border-bottom: 30px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
@@ -105,7 +105,7 @@
   padding: 0;
 }
 .position-box-container .bottom-div:hover {
-  border-bottom: 30px solid #bfd4fb;
+  border-bottom: 30px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .position-box-container .left-div {
   position: absolute;
@@ -115,7 +115,7 @@
   width: 0;
   border-top: 30px solid transparent;
   border-bottom: 30px solid transparent;
-  border-left: 30px solid #d6e4ff;
+  border-left: 30px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
@@ -141,5 +141,5 @@
   padding: 0 13px;
 }
 .position-box-container .left-div:hover {
-  border-left: 30px solid #bfd4fb;
+  border-left: 30px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }

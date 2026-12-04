@@ -89,6 +89,10 @@ export const INITIAL_OPTIONS: oEditor.IStandaloneEditorConstructionOptions = {
   scrollBeyondLastLine: false,
   fixedOverflowWidgets: false,
   snippetSuggestions: 'top',
+  // No current-line box or overview ruler marks in an unfocused editor
+  renderLineHighlightOnlyWhenFocus: true,
+  overviewRulerBorder: false,
+  hideCursorInOverviewRuler: true,
   scrollbar: {
     vertical: 'auto',
     horizontal: 'auto',

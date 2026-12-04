@@ -8,11 +8,10 @@
 }
 
 .ext-css-variable-ghost {
-  width: 70px;
-  line-height: 42px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65));
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 12px;
-  color: #666;
-  overflow: hidden;
 }

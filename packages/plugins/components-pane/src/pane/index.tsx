@@ -223,7 +223,7 @@ export default class ComponentPane extends React.Component<
       return (
         <div
           ref={this.registerAdditive}
-          className="tw:overflow-y-auto tw:overflow-x-hidden"
+          className="tw:min-h-0 tw:flex-1 tw:overflow-y-auto tw:overflow-x-hidden"
         >
           {filter.map((group) => {
             const { categories } = group

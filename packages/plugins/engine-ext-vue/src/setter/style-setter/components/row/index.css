@@ -1,41 +1,37 @@
-.row-container {
+/* A label column of 72px + 8px gap: the settings pane's inline field grid */
+.lowcode-setter-style-v2 .row-container {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  margin-bottom: 10px;
+  gap: 8px;
+  min-height: 32px;
+  margin-bottom: 12px;
 }
-.row-container .title-contaienr {
-  width: 50px;
-  flex-direction: row;
-  line-height: 1;
+.lowcode-setter-style-v2 .row-container:last-child {
+  margin-bottom: 0;
 }
-.row-container .title-contaienr-long {
-  width: 55px;
-  flex-direction: row;
-  line-height: 1;
+.lowcode-setter-style-v2 .row-title {
+  flex: none;
+  width: 72px;
+  overflow: hidden;
+  color: var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65));
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.row-container .title-text {
-  color: rgba(0, 0, 0, 0.6);
-  font-size: 12px;
+.lowcode-setter-style-v2 .row-title.active {
+  color: var(--ant-color-primary, #1677ff);
 }
-.row-container .title-text-active {
-  color: #5584ff;
-  font-size: 12px;
-}
-.row-container .content-container {
-  display: flex;
-  flex-wrap: wrap;
-  flex: 1;
-}
-.row-container .content-container .ant-radio-group {
-  display: flex;
-  flex: 1;
-}
-
-.row-container .content-container .ant-radio-button-wrapper {
+.lowcode-setter-style-v2 .row-content {
   display: flex;
   flex: 1;
   align-items: center;
-  justify-content: center;
-  padding: 0 4px;
+  gap: 8px;
+  min-width: 0;
+}
+.lowcode-setter-style-v2 .row-content > .ant-input-number,
+.lowcode-setter-style-v2 .row-content > .ant-select,
+.lowcode-setter-style-v2 .row-content > .ant-input,
+.lowcode-setter-style-v2 .row-content > .ant-input-affix-wrapper,
+.lowcode-setter-style-v2 .row-content > .ant-color-picker-trigger {
+  flex: 1;
+  min-width: 0;
 }

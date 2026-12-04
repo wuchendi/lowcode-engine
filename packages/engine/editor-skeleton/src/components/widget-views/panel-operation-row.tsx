@@ -53,13 +53,14 @@ export default class PanelOperationRow extends Component<{ panel: Panel }> {
                 size="small"
                 className="lc-pane-icon-fix"
                 onClick={this.setDisplay.bind(this)}
-              >
-                {areaName === 'leftFloatArea' ? (
-                  <PushpinOutlined />
-                ) : (
-                  <PushpinFilled />
-                )}
-              </Button>
+                icon={
+                  areaName === 'leftFloatArea' ? (
+                    <PushpinOutlined />
+                  ) : (
+                    <PushpinFilled />
+                  )
+                }
+              />
             )}
             <Button
               type="text"
@@ -68,9 +69,8 @@ export default class PanelOperationRow extends Component<{ panel: Panel }> {
               onClick={() => {
                 area && area.setVisible(false)
               }}
-            >
-              <CloseOutlined />
-            </Button>
+              icon={<CloseOutlined />}
+            />
           </Fragment>
         )}
       </Fragment>

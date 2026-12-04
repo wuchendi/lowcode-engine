@@ -1,24 +1,8 @@
-.layout-style-container .inner-row-contaienr {
-  display: flex;
-  flex-direction: row;
-  margin-top: 10px;
-}
-.layout-style-container .inner-row-contaienr .row-item {
-  display: flex;
-  flex: 1;
-  flex-direction: row;
-  align-items: center;
-  min-width: 0;
-}
-.layout-style-container .inner-row-contaienr .row-item-title {
-  flex-shrink: 0;
-  width: 38px;
-  margin-right: 3px;
-}
 .layout-style-container .layout-box-container {
   position: relative;
   width: 100%;
   height: 150px;
+  margin-bottom: 12px;
 }
 .layout-style-container .layout-box-container .ext-box-input {
   border: none;
@@ -38,12 +22,12 @@
   height: 0;
   border-left: 20px solid transparent;
   border-right: 20px solid transparent;
-  border-top: 20px solid #d6e4ff;
+  border-top: 20px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 .layout-style-container .layout-box-container .margin-top-div.css-var-bind {
-  border-top: 20px solid #bcd1fa;
+  border-top: 20px solid var(--ant-color-primary-border, #91caff);
 }
 .layout-style-container .layout-box-container .margin-top-div .ext-box-input {
   position: absolute;
@@ -65,7 +49,7 @@
   padding: 0;
 }
 .layout-style-container .layout-box-container .margin-top-div:hover {
-  border-top: 20px solid #bfd4fb;
+  border-top: 20px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .layout-style-container .layout-box-container .margin-right-div {
   position: absolute;
@@ -75,12 +59,12 @@
   width: 0;
   border-top: 20px solid transparent;
   border-bottom: 20px solid transparent;
-  border-right: 20px solid #d6e4ff;
+  border-right: 20px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 .layout-style-container .layout-box-container .margin-right-div.css-var-bind {
-  border-right: 20px solid #bcd1fa;
+  border-right: 20px solid var(--ant-color-primary-border, #91caff);
 }
 .layout-style-container .layout-box-container .margin-right-div .ext-box-input {
   position: absolute;
@@ -99,16 +83,16 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -20px;
+  left: -10px;
   margin: auto;
-  width: 60px;
+  width: 40px;
   height: 20px;
   line-height: 20px;
   text-align: center;
-  padding: 0 8px;
+  padding: 0 2px;
 }
 .layout-style-container .layout-box-container .margin-right-div:hover {
-  border-right: 20px solid #bfd4fb;
+  border-right: 20px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .layout-style-container .layout-box-container .margin-bottom-div {
   position: absolute;
@@ -118,12 +102,12 @@
   height: 0;
   border-left: 20px solid transparent;
   border-right: 20px solid transparent;
-  border-bottom: 20px solid #d6e4ff;
+  border-bottom: 20px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 .layout-style-container .layout-box-container .margin-bottom-div.css-var-bind {
-  border-bottom: 20px solid #bcd1fa;
+  border-bottom: 20px solid var(--ant-color-primary-border, #91caff);
 }
 .layout-style-container
   .layout-box-container
@@ -147,7 +131,7 @@
   padding: 0;
 }
 .layout-style-container .layout-box-container .margin-bottom-div:hover {
-  border-bottom: 20px solid #bfd4fb;
+  border-bottom: 20px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .layout-style-container .layout-box-container .margin-left-div {
   position: absolute;
@@ -157,12 +141,12 @@
   width: 0;
   border-top: 20px solid transparent;
   border-bottom: 20px solid transparent;
-  border-left: 20px solid #d6e4ff;
+  border-left: 20px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 .layout-style-container .layout-box-container .margin-left-div.css-var-bind {
-  border-left: 20px solid #bcd1fa;
+  border-left: 20px solid var(--ant-color-primary-border, #91caff);
 }
 .layout-style-container .layout-box-container .margin-left-div .ext-box-input {
   position: absolute;
@@ -181,16 +165,16 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  right: -20px;
+  right: -10px;
   margin: auto;
-  width: 60px;
+  width: 40px;
   height: 20px;
   line-height: 20px;
   text-align: center;
-  padding: 0 8px;
+  padding: 0 2px;
 }
 .layout-style-container .layout-box-container .margin-left-div:hover {
-  border-left: 20px solid #bfd4fb;
+  border-left: 20px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .layout-style-container .layout-box-container .padding-top-div {
   position: absolute;
@@ -200,12 +184,12 @@
   height: 0;
   border-left: 20px solid transparent;
   border-right: 20px solid transparent;
-  border-top: 20px solid #d6e4ff;
+  border-top: 20px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 .layout-style-container .layout-box-container .padding-top-div.css-var-bind {
-  border-top: 20px solid #bcd1fa;
+  border-top: 20px solid var(--ant-color-primary-border, #91caff);
 }
 .layout-style-container .layout-box-container .padding-top-div .ext-box-input {
   position: absolute;
@@ -227,7 +211,7 @@
   padding: 0;
 }
 .layout-style-container .layout-box-container .padding-top-div:hover {
-  border-top: 20px solid #bfd4fb;
+  border-top: 20px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .layout-style-container .layout-box-container .padding-bottom-div {
   position: absolute;
@@ -237,12 +221,12 @@
   height: 0;
   border-left: 20px solid transparent;
   border-right: 20px solid transparent;
-  border-bottom: 20px solid #d6e4ff;
+  border-bottom: 20px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 .layout-style-container .layout-box-container .padding-bottom-div.css-var-bind {
-  border-bottom: 20px solid #bcd1fa;
+  border-bottom: 20px solid var(--ant-color-primary-border, #91caff);
 }
 .layout-style-container
   .layout-box-container
@@ -267,7 +251,7 @@
   padding: 0;
 }
 .layout-style-container .layout-box-container .padding-bottom-div:hover {
-  border-bottom: 20px solid #bfd4fb;
+  border-bottom: 20px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .layout-style-container .layout-box-container .padding-right-div {
   position: absolute;
@@ -277,12 +261,12 @@
   width: 0;
   border-top: 20px solid transparent;
   border-bottom: 20px solid transparent;
-  border-right: 20px solid #d6e4ff;
+  border-right: 20px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 .layout-style-container .layout-box-container .padding-right-div.css-var-bind {
-  border-right: 20px solid #bcd1fa;
+  border-right: 20px solid var(--ant-color-primary-border, #91caff);
 }
 .layout-style-container
   .layout-box-container
@@ -313,7 +297,7 @@
   padding: 0 5px;
 }
 .layout-style-container .layout-box-container .padding-right-div:hover {
-  border-right: 20px solid #bfd4fb;
+  border-right: 20px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .layout-style-container .layout-box-container .padding-left-div {
   position: absolute;
@@ -323,12 +307,12 @@
   width: 0;
   border-top: 20px solid transparent;
   border-bottom: 20px solid transparent;
-  border-left: 20px solid #d6e4ff;
+  border-left: 20px solid var(--ant-color-primary-bg, #e6f4ff);
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 .layout-style-container .layout-box-container .padding-left-div.css-var-bind {
-  border-left: 20px solid #bcd1fa;
+  border-left: 20px solid var(--ant-color-primary-border, #91caff);
 }
 .layout-style-container .layout-box-container .padding-left-div .ext-box-input {
   position: absolute;
@@ -356,7 +340,7 @@
   padding: 0 5px;
 }
 .layout-style-container .layout-box-container .padding-left-div:hover {
-  border-left: 20px solid #bfd4fb;
+  border-left: 20px solid var(--ant-color-primary-bg-hover, #bae0ff);
 }
 .ext-css-layout-input {
   position: absolute;

@@ -33,6 +33,8 @@ interface numberProps {
     unit?: string,
   ) => void
   multiProp?: number // 属性值包含多项是的项序号
+  /** What the value is, inside the input (`X`, an icon). */
+  prefix?: React.ReactNode
 }
 
 export default (props: numberProps) => {
@@ -49,6 +51,7 @@ export default (props: numberProps) => {
     onChangeFunction,
     multiProp,
     defaultPlaceholder,
+    prefix,
   } = props
 
   const [placeholder, setPlaceholder] = useState(defaultPlaceholder)
@@ -156,6 +159,7 @@ export default (props: numberProps) => {
           ? onChangeFunction(styleKey, val, curUnit)
           : onNumberChange(styleKey, val, curUnit)
       }}
+      prefix={prefix}
       suffix={getInnerAfter || undefined}
       placeholder={placeholder}
     />

@@ -10,15 +10,35 @@
   margin: 0;
   padding: 0 16px;
 }
-.lowcode-component-tabs > .ant-tabs-content-holder {
+.lowcode-component-tabs > .ant-tabs-body-holder {
   flex: 1;
+  min-height: 0;
   overflow: hidden;
 }
-.lowcode-component-tabs .ant-tabs-content,
-.lowcode-component-tabs .ant-tabs-tabpane {
+.lowcode-component-tabs .ant-tabs-body {
   height: 100%;
 }
-.lowcode-component-tabs .ant-tabs-tabpane {
+.lowcode-component-tabs .ant-tabs-content {
+  height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
+}
+/* The first category sits on the tab bar's line */
+.lowcode-component-tabs
+  .ant-tabs-content
+  > div
+  > .lc-group-collapse:first-child
+  > .ant-collapse-item
+  > .ant-collapse-header {
+  border-top: 0;
+}
+/*
+ * Between categories the header keeps its top rule: the grid's last row may
+ * not span the pane, and its bottom line falls on that rule
+ */
+.lowcode-component-category.lc-group-collapse
+  + .lowcode-component-category
+  > .ant-collapse-item
+  > .ant-collapse-header {
+  border-top: 1px solid var(--ant-color-border-secondary, #f0f0f0);
 }

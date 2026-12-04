@@ -634,7 +634,8 @@ export default class VariableBindDialog extends Component<
               >
                 <Menu
                   mode="inline"
-                  style={{ width: 130 }}
+                  inlineIndent={12}
+                  style={{ width: 140, flex: 'none' }}
                   selectedKeys={selParentVariable ? [selParentVariable] : []}
                   onClick={({ key }) => this.onVariableItemClick(key)}
                   items={Object.keys(variableListMap).map((key) => ({

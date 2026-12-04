@@ -5,6 +5,8 @@
   "height": "高",
   "left": "左",
   "top": "顶",
+  "color": "背景色",
+  "image": "背景图",
   "opacity": "透明度",
   "backgroundType": {
     "title": "背景",

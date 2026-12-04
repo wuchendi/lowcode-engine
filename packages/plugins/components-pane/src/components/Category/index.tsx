@@ -10,10 +10,9 @@ interface Props {
 export default function Category({ name, children }: Props) {
   return (
     <Collapse
-      className="lowcode-component-category"
+      className="lowcode-component-category lc-group-collapse"
       size="small"
-      bordered={false}
-      expandIconPlacement="end"
+      ghost
       defaultActiveKey={['category']}
       items={[
         {
