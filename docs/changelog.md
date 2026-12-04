@@ -1169,3 +1169,11 @@ compatibility.
 Monaco 0.58's `editor.main.js` appends `editor.main.css` and resolves without
 waiting for it: an editor created right after `loader.init()` renders
 unstyled (visible textarea, raw text) until the stylesheet arrives.
+
+## 2026-12-04 20:15 [progress]
+
+20261204-1910-interaction-bugfixes: Monaco is created after `editor.main.css`
+has loaded; ArraySetter addresses items by their current position; shell
+skeleton `on*` listeners return working disposers; removing a page purges
+the document (History reaction, emitter, React schema style); pinning a panel
+keeps its content mounted; the source panel follows outside document changes.

@@ -1,6 +1,6 @@
 # 20261204-1910-interaction-bugfixes Interaction and lifecycle defects found by the audit
 
-- **status**: pending
+- **status**: completed
 - **priority**: P1
 - **owner**: (unassigned)
 - **createdAt**: 2026-12-04 19:10
@@ -43,3 +43,9 @@ Fixing interaction and lifecycle defects
 
 Audit 20261204-1900. Item 1 is superseded later by the ESM Monaco of
 20261204-1910-engine-legacy-removal; it ships first because users see it.
+
+Completed 2026-12-04: items 1-6 fixed with regression tests (item 4 also
+clears all EventBus listeners on `removeAllListeners()` and removes the React
+renderer's schema `<style>` on unmount). Deferred, out of this task: the
+ArraySetter `sortable.tsx` `locate()` loop on a zero-height card; removed
+ArraySetter items are `remove()`d but not `purge()`d.
