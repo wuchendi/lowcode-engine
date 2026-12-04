@@ -108,7 +108,10 @@ export class EventBus implements IEventBus {
     return this.eventEmitter.setMaxListeners(n)
   }
   removeAllListeners(event?: string | symbol): any {
-    return this.eventEmitter.removeAllListeners(event)
+    // `events` clears every event only when called with no argument at all
+    return event === undefined
+      ? this.eventEmitter.removeAllListeners()
+      : this.eventEmitter.removeAllListeners(event)
   }
 }
 

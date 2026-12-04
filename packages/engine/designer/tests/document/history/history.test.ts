@@ -288,6 +288,26 @@ describe('History', () => {
     expect(mockDataFn).toHaveBeenCalledTimes(1)
   })
 
+  it('destroy() removes the statechange and cursor listeners', () => {
+    const history = new History<Node>(
+      () => tree.toObject(),
+      () => {},
+    )
+    const onStateChange = vi.fn()
+    const onChangeCursor = vi.fn()
+    history.onStateChange(onStateChange)
+    history.onChangeCursor(onChangeCursor)
+
+    history.destroy()
+    // @ts-expect-error
+    history.emitter.emit('statechange')
+    // @ts-expect-error
+    history.emitter.emit('cursor')
+
+    expect(onStateChange).not.toHaveBeenCalled()
+    expect(onChangeCursor).not.toHaveBeenCalled()
+  })
+
   it('sleep & wakeup', async () => {
     const mockRedoFn = vi.fn()
     const history = new History<Node>(

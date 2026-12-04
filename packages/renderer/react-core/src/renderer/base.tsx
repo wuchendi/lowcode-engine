@@ -245,6 +245,8 @@ export default function baseRendererFactory(): IBaseRenderComponent {
 
     async componentWillUnmount(...args: any[]) {
       this.__executeLifeCycleMethod('componentWillUnmount', args)
+      this.__styleElement?.remove()
+      this.__styleElement = undefined
       this.__debug(`componentWillUnmount - ${this.props?.__schema?.fileName}`)
     }
 
