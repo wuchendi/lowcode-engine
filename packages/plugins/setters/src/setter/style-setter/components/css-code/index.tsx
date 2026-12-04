@@ -20,7 +20,7 @@ type EditorDidMount = NonNullable<IGeneralManacoEditorProps['editorDidMount']>
 
 const defaultEditorOption = {
   readOnly: false,
-  folding: true, // 默认开启折叠代码功能
+  folding: true, // Enable code folding by default
   wordWrap: 'off',
   formatOnPaste: true,
   fontSize: 12,
@@ -69,7 +69,7 @@ export default class CssCode extends React.Component<CodeProps> {
     const { cssCode } = this.state
     const { onStyleDataChange } = this.props
     const newStyleData = parseToStyleData(cssCode)
-    // 检查是否和原来的styleData完全相同
+    // Check whether it is identical to the original styleData
     if (newStyleData) {
       onStyleDataChange(newStyleData)
       this.setState({
@@ -89,7 +89,7 @@ export default class CssCode extends React.Component<CodeProps> {
       })
     }
   }
-  // 高度缓存
+  // Cached height
   prevHeight = 80
   render() {
     const { cssCode, isCanSave, height } = this.state
@@ -104,7 +104,7 @@ export default class CssCode extends React.Component<CodeProps> {
       })
       editor.onDidChangeModelDecorations(() => {
         updateEditorHeight()
-        // 控制刷新频率
+        // Throttle refreshes
         requestAnimationFrame(updateEditorHeight)
       })
       const updateEditorHeight = () => {
@@ -120,7 +120,7 @@ export default class CssCode extends React.Component<CodeProps> {
           editor.layout()
         }
       }
-      // 挂载时先适配高度
+      // Fit the height on mount
       updateEditorHeight()
     }
 

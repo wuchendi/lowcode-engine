@@ -58,9 +58,9 @@ export function createDocumentInstance(
   context: ProjectContext,
   host: BuiltinSimulatorHost,
 ): DocumentInstance {
-  /** 记录单个节点的组件实例列表 */
+  /** Component instances of each node */
   const instancesMap = new Map<string, ComponentInstance[]>()
-  /** 记录 vue 组件实例和组件 uid 的映射关系 */
+  /** Map from Vue component instance to component uid */
   const vueInstanceMap = new Map<number, ComponentInstance>()
 
   const timestamp = ref(Date.now())

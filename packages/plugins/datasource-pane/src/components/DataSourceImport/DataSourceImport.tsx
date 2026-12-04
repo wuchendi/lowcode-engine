@@ -1,6 +1,6 @@
 /**
- * 源码导入插件
- * @todo editor 关联 types，并提供详细的出错信息
+ * Source import plugin
+ * @todo link editor types and provide detailed error messages
  */
 
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
@@ -57,7 +57,7 @@ export class DataSourceImport extends PureComponent<
 
       if (!isCodeValid) reject(new Error('导入格式有误'))
 
-      // 只 resolve 通过 schema 校验的数据
+      // Resolve only the data that passes schema validation
       resolve(this.deriveValue(JSON.parse(code)))
     })
   }
@@ -82,7 +82,7 @@ export class DataSourceImport extends PureComponent<
 
     let result = value
     if (_isPlainObject(result)) {
-      // 如果是对象则转化成数组
+      // Convert an object into an array
       result = [result]
     } else if (!_isArray(result)) {
       return []
@@ -99,15 +99,15 @@ export class DataSourceImport extends PureComponent<
 
       if (!dataSourceType) return false
 
-      // 向下兼容
+      // Backward compatibility
       if (dataSourceType.schema) {
-        // 校验失败的数据源，给予用户提示
+        // Notify the user about data sources that failed validation
         const validate = ajv.compile(dataSourceType.schema)
         const valid = validate(dataSource)
         if (!valid) console.warn(validate.errors)
         return valid
       } else {
-        // 用户不传入 schema 校验规则，默认返回 true
+        // Without a user-supplied schema validator, default to true
         return true
       }
     })

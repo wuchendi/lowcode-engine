@@ -8,7 +8,7 @@ import type {
 } from './'
 
 /**
- * 复合类型
+ * Composite type
  */
 export type IPublicTypeCompositeValue =
   | IPublicTypeJSONValue

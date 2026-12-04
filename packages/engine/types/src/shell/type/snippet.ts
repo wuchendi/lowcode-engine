@@ -1,21 +1,21 @@
 import type { IPublicTypeNodeSchema } from './'
 
 /**
- * 可用片段
+ * Available snippets
  *
- * 内容为组件不同状态下的低代码 schema (可以有多个)，用户从组件面板拖入组件到设计器时会向页面 schema 中插入 snippets 中定义的组件低代码 schema
+ * Low-code schemas of the component in different states (there can be several); dragging the component from the panel into the designer inserts the schema defined in snippets into the page schema
  */
 export interface IPublicTypeSnippet {
   /**
-   * 组件分类 title
+   * Component category title
    */
   title?: string
   /**
-   * snippet 截图
+   * Snippet screenshot
    */
   screenshot?: string
   /**
-   * 待插入的 schema
+   * Schema to insert
    */
   schema?: IPublicTypeNodeSchema
 }

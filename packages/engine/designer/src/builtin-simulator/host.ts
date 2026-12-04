@@ -85,14 +85,14 @@ export interface DeviceStyleProps {
 }
 
 export interface BuiltinSimulatorProps {
-  // 从 documentModel 上获取
+  // Taken from the documentModel
   // suspended?: boolean;
   designMode?: 'live' | 'design' | 'preview' | 'extend' | 'border'
   device?: 'mobile' | 'iphone' | string
   deviceClassName?: string
   environment?: Asset
-  // @TODO 补充类型
-  /** @property 请求处理器配置 */
+  // @TODO add types
+  /** @property request handler config */
   requestHandlersMap?: any
   extraEnvironment?: Asset
   library?: LibraryItem[]
@@ -163,7 +163,7 @@ export class BuiltinSimulatorHost
   readonly i18nConsumer: ResourceConsumer
 
   /**
-   * 是否为画布自动渲染
+   * Whether the canvas renders automatically
    */
   autoRender = true
 
@@ -188,14 +188,14 @@ export class BuiltinSimulatorHost
   }
 
   get designMode(): 'live' | 'design' | 'preview' {
-    // renderer 依赖
-    // TODO: 需要根据 design mode 不同切换鼠标响应情况
+    // renderer dependency
+    // TODO: switch mouse handling according to the design mode
     return this.get('designMode') || 'design'
   }
 
   get requestHandlersMap(): any {
-    // renderer 依赖
-    // TODO: 需要根据 design mode 不同切换鼠标响应情况
+    // renderer dependency
+    // TODO: switch mouse handling according to the design mode
     return this.get('requestHandlersMap') || null
   }
 
@@ -228,7 +228,7 @@ export class BuiltinSimulatorHost
   }
 
   get componentsMap() {
-    // renderer 依赖
+    // renderer dependency
     return this.designer.componentsMap
   }
 
@@ -323,7 +323,7 @@ export class BuiltinSimulatorHost
     })
 
     engineConfig.onGot('appHelper', (data) => {
-      // appHelper被config.set修改后触发injectionConsumer.consume回调
+      // Fires the injectionConsumer.consume callback after appHelper is changed via config.set
       this._appHelper = data
     })
 
@@ -332,7 +332,7 @@ export class BuiltinSimulatorHost
     transactionManager.onStartTransaction(() => {
       this.stopAutoRepaintNode()
     }, IPublicEnumTransitionType.REPAINT)
-    // 防止批量调用 transaction 时，执行多次 rerender
+    // Avoid multiple rerenders when transaction is called in batches
     const rerender = debounce(this.rerender.bind(this), 28)
     transactionManager.onEndTransaction(() => {
       rerender()
@@ -374,7 +374,7 @@ export class BuiltinSimulatorHost
   }
 
   /**
-   * 有 Renderer 进程连接进来，设置同步机制
+   * A Renderer process has connected; set up synchronization
    */
   connect(
     renderer: BuiltinSimulatorRenderer,
@@ -501,19 +501,19 @@ export class BuiltinSimulatorHost
       ),
     ]
 
-    // wait 准备 iframe 内容、依赖库注入
+    // wait for the iframe content and library injection
     const renderer = await createSimulator(this, iframe, vendors)
 
     // TODO: !!! thinkof reload onloa
 
-    // wait 业务组件被第一次消费，否则会渲染出错
+    // wait for the first consumption of business components, otherwise rendering fails
     await this.componentsConsumer.waitFirstConsume()
 
-    // wait 运行时上下文
+    // wait for the runtime context
     await this.injectionConsumer.waitFirstConsume()
 
     if (Object.keys(this.asyncLibraryMap).length > 0) {
-      // 加载异步 Library
+      // Load async libraries
       await renderer.loadAsyncLibrary(this.asyncLibraryMap)
       Object.keys(this.asyncLibraryMap).forEach((key) => {
         delete this.asyncLibraryMap[key]
@@ -541,7 +541,7 @@ export class BuiltinSimulatorHost
     const libraryAsset: AssetList = this.buildLibrary(library)
     await this.renderer?.load(libraryAsset)
     if (Object.keys(this.asyncLibraryMap).length > 0) {
-      // 加载异步 Library
+      // Load async libraries
       await this.renderer?.loadAsyncLibrary(this.asyncLibraryMap)
       Object.keys(this.asyncLibraryMap).forEach((key) => {
         delete this.asyncLibraryMap[key]
@@ -568,7 +568,7 @@ export class BuiltinSimulatorHost
     const doc = this.contentDocument!
 
     // TODO: think of lock when edit a node
-    // 事件路由
+    // Event routing
     doc.addEventListener(
       'mousedown',
       (downEvent: MouseEvent) => {
@@ -594,11 +594,11 @@ export class BuiltinSimulatorHost
           nodeInst?.node || focusNode,
           downEvent,
         )
-        // 如果找不到可点击的节点，直接返回
+        // No clickable node found; return directly
         if (!node) {
           return
         }
-        // 触发 onMouseDownHook 钩子
+        // Fire the onMouseDownHook hook
         const onMouseDownHook =
           node.componentMeta.advanced.callbacks?.onMouseDownHook
         if (onMouseDownHook) {
@@ -607,9 +607,9 @@ export class BuiltinSimulatorHost
         const rglNode = node?.getParent()
         const isRGLNode = rglNode?.isRGLContainer
         if (isRGLNode) {
-          // 如果拖拽的是磁铁块的右下角 handle，则直接跳过
+          // Skip directly when dragging the bottom-right handle of a tile block
           if (downTarget?.classList.contains('react-resizable-handle')) return
-          // 禁止多选
+          // Disable multi-select
           isMulti = false
           designer.dragon.emitter.emit('rgl.switch', {
             action: 'start',
@@ -617,23 +617,23 @@ export class BuiltinSimulatorHost
           })
         } else {
           // stop response document focus event
-          // 禁止原生拖拽
+          // Prevent native dragging
           downEvent.stopPropagation()
           downEvent.preventDefault()
         }
         // if (!node?.isValidComponent()) {
-        //   // 对于未注册组件直接返回
+        //   // Return directly for unregistered components
         //   return;
         // }
         const isLeftButton = downEvent.which === 1 || downEvent.button === 0
         const checkSelect = (e: MouseEvent) => {
           doc.removeEventListener('mouseup', checkSelect, true)
-          // 取消移动;
+          // Cancel the move;
           designer.dragon.emitter.emit('rgl.switch', {
             action: 'end',
             rglNode,
           })
-          // 鼠标是否移动 ? - 鼠标抖动应该也需要支持选中事件，偶尔点击不能选中，磁帖块移除 shaken 检测
+          // Did the mouse move? - Mouse jitter should still allow selection (a click sometimes failed to select), so tile blocks skip the shaken check
           if (!isShaken(downEvent, e) || isRGLNode) {
             let { id } = node
             designer.activeTracker.track({ node, instance: nodeInst?.instance })
@@ -645,7 +645,7 @@ export class BuiltinSimulatorHost
             ) {
               selection.remove(id)
             } else {
-              // TODO: 避免选中 Page 组件，默认选中第一个子节点；新增规则 或 判断 Live 模式
+              // TODO: avoid selecting the Page component and select its first child by default; add a rule or check Live mode
               if (
                 node.isPage() &&
                 node.getChildren()?.notEmpty() &&
@@ -688,7 +688,7 @@ export class BuiltinSimulatorHost
               ignoreUpSelected = true
             }
             focusNode?.id && selection.remove(focusNode.id)
-            // 获得顶层 nodes
+            // Get the top-level nodes
             nodes = selection.getTopNodes()
           } else if (selection.containsNode(node, true)) {
             nodes = selection.getTopNodes()
@@ -742,13 +742,13 @@ export class BuiltinSimulatorHost
           '.ant-switch',
           '.ant-upload',
           '.ant-picker-calendar',
-          '.editor-container', // 富文本组件
+          '.editor-container', // rich text component
         ]
         const ignoreSelectors =
           customizeIgnoreSelectors?.(defaultIgnoreSelectors, e) ||
           defaultIgnoreSelectors
         const ignoreSelectorsString = ignoreSelectors.join(',')
-        // 提供了 customizeIgnoreSelectors 的情况下，忽略 isFormEvent() 判断
+        // When customizeIgnoreSelectors is provided, skip the isFormEvent() check
         if (
           (!customizeIgnoreSelectors && isFormEvent(e)) ||
           target?.closest(ignoreSelectorsString)
@@ -764,7 +764,7 @@ export class BuiltinSimulatorHost
   }
 
   /**
-   * 设置悬停处理
+   * Set up hover handling
    */
   setupDetecting() {
     const doc = this.contentDocument!
@@ -847,7 +847,7 @@ export class BuiltinSimulatorHost
           node.componentMeta.rootSelector,
         )?.find(
           (item) =>
-            // 可能是 [null];
+            // May be [null];
             item && item.contains(targetElement),
         ) as HTMLElement
         if (!rootElement) {
@@ -1132,7 +1132,7 @@ export class BuiltinSimulatorHost
   }
 
   /**
-   * 通过 DOM 节点获取节点，依赖 simulator 的接口
+   * Get the node from a DOM node, relying on the simulator interface
    */
   getNodeInstanceFromElement(
     target: Element | null,
@@ -1226,7 +1226,7 @@ export class BuiltinSimulatorHost
     }
 
     const notMyEvent = e.originalEvent.view?.document !== this.contentDocument
-    // fix canvasX canvasY : 当前激活文档画布坐标系
+    // fix canvasX canvasY: coordinate system of the currently active document canvas
     if (notMyEvent || !('canvasX' in e) || !('canvasY' in e)) {
       const l = this.viewport.toLocalPoint({
         clientX: e.globalX,
@@ -1236,7 +1236,7 @@ export class BuiltinSimulatorHost
       e.canvasY = l.clientY
     }
 
-    // fix target : 浏览器事件响应目标
+    // fix target: browser event target
     if (!e.target || notMyEvent) {
       if (!isNaN(e.canvasX!) && !isNaN(e.canvasY!)) {
         e.target = this.contentDocument?.elementFromPoint(
@@ -1246,7 +1246,7 @@ export class BuiltinSimulatorHost
       }
     }
 
-    // 事件已订正
+    // Event has been fixed
     e.fixed = true
     return e
   }
@@ -1430,11 +1430,11 @@ export class BuiltinSimulatorHost
         break
       }
 
-      // 标记子节点最顶
+      // Mark as the top-most child
       if (minTop === null || rect.top < minTop) {
         minTop = rect.top
       }
-      // 标记子节点最底
+      // Mark as the bottom-most child
       if (maxBottom === null || rect.bottom > maxBottom) {
         maxBottom = rect.bottom
       }
@@ -1498,7 +1498,7 @@ export class BuiltinSimulatorHost
   }
 
   /**
-   * 查找合适的投放容器
+   * Find a suitable drop container
    */
   getDropContainer(e: ILocateEvent): DropContainer | null {
     const { target, dragObject } = e
@@ -1611,7 +1611,7 @@ export class BuiltinSimulatorHost
   }
 
   /**
-   * 控制接受
+   * Control acceptance
    */
   handleAccept({ container }: DropContainer, e: ILocateEvent): boolean {
     const { dragObject } = e
@@ -1634,7 +1634,7 @@ export class BuiltinSimulatorHost
   }
 
   /**
-   * 查找邻近容器
+   * Find the nearest container
    */
   getNearByContainer(
     { container, instance }: DropContainer,

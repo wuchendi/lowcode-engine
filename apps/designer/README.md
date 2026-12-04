@@ -11,26 +11,58 @@ the designer reloads with the other runtime):
 - `/?runtime=vue2` — Vue 2.7 canvas with the element-ui, vant2 and
   antd-vue1 materials
 
-The designer itself is a React app and is the same for all: the parameter
+The designer itself is a React 19 app and is the same for all: the parameter
 picks the renderer and simulator bundles (`/runtime/{vue2,vue3,react}/`),
-the materials, the sample project, the storage keys and the source panel
-syntax (`src/runtime.ts`, `src/project.ts`). Vue-only: the `v-loading`
-setting and code generation. Add `client=pc` for the desktop Vue canvas
-(mobile by default).
+the materials, the sample project, the storage keys, the source panel
+syntax and the code generation target (`src/runtime.ts`, `src/project.ts`,
+`src/plugins/registry.ts`). Vue-only: the `v-loading` setting and the help
+button of the left bar, which opens the
+[usage guide](https://wcd.pages.dev/posts/lowcode-engine-vue-guide/)
+(Chinese). Add `client=pc` for the desktop Vue canvas (mobile by default).
 
-Using it is described in the
-[usage guide](https://wcd.pages.dev/posts/lowcode-engine-vue-guide/) (Chinese),
-which the help button of the left bar opens.
-
-## Run
+## Run, build, preview
 
 ```bash
-pnpm dev    # from the repository root (needs nsl)
+pnpm dev              # from the repository root (needs nsl)
+pnpm build:designer   # from the repository root: apps/designer/dist
 
 # without nsl: a watch build, and `vite preview` of it on port 5577
 pnpm -C apps/designer dev:build
 pnpm -C apps/designer dev:bare
+
+# the production build, then `vite preview` of it on port 5577
+pnpm -C apps/designer build
+pnpm -C apps/designer preview
 ```
+
+`pnpm dev` is `turbo watch dev:build dev --filter=@cdlab996/lowcode-designer-app`:
+the app's watch build (`vite build --watch --mode development`) and
+`vite preview` of it through `nsl run -n lowcode` (the designer at
+`http://lowcode.localhost:<port>`), with the workspace packages the app
+depends on rebuilt when their sources change. The page is a build, not a
+Vite dev server: reload to see a change.
+
+## How the runtimes are hosted
+
+The designer page loads the engine and its globals as scripts
+(`index.html`): `React`, `ReactDOM`, `_`, `dayjs`, `antd`, `icons`, then
+`LowCodeEngine` (the engine's UMD bundle) and `LowCodeEngineExt` (the
+setters). `vite.config.mts` (with `scripts/vite/designer.ts`) maps the app's
+imports of these packages to the globals, so the app and the plugins share
+them. The canvas is an iframe with its own renderer:
+
+- React: `/runtime/react/simulator.js` (`@cdlab996/lowcode-react-renderer`),
+  which reads React and lodash from the page globals; the antd materials
+  bundle antd.
+- Vue 3 / Vue 2.7: `setupDesignerEnvironment` of `@cdlab996/lowcode-vue3`
+  (`src/editor.ts`) loads `/runtime/vue{3,2}/vue.js` into the canvas before
+  the simulator (`/runtime/vue{3,2}/simulator.js`) starts; the Vue materials
+  read `Vue` and `LCVueRenderer` from it.
+
+`preview.html` (`src/preview.ts`) loads the same files without the engine:
+the Vue preview `/runtime/vue{3,2}/vue.js` and `renderer.js`
+(`window.LCVueRenderer`), the React preview the vendor React, ReactDOM,
+lodash and `/runtime/react/renderer.js` (`window.LowCodeReactRenderer`).
 
 ## Self-hosted runtime
 
@@ -52,8 +84,8 @@ loads when a code editor first opens: `src/editor.ts` registers it with
 editors of the setters and the plugins share it. Only the languages the
 editors use ship: add one to `src/monaco.ts` when an editor starts using it.
 Only the material files the designer loads (`index.js`, `index.css`,
-`meta.js`, screenshots) are served and copied (`isPublished` in
-`vite.config.mts`).
+`meta.js`, `assets.json` for code generation, screenshots) are served and
+copied (`isPublished` in `vite.config.mts`).
 
 ## Pages
 
@@ -69,7 +101,7 @@ declared in the source panel (`props`, saved as `initProps`). Every component
 document is registered as a `devMode: 'lowCode'` component of the components
 pane (refreshed when it changes; not droppable into itself), so pages use it
 like a material component; the preview and code generation
-(`src/components/<Name>.vue`) include it.
+(`src/components/<Name>.vue` or `.jsx`) include it.
 
 Pages, low-code components, blocks, materials, the canvas locale and the top
 bar actions come from `@cdlab996/lowcode-plugin-project` (configured in
@@ -122,9 +154,11 @@ paste, delete).
 
 ## Data sources
 
-Data sources are `fetch` or `jsonp` (`jsonpCallback`: the callback query
-parameter, `callback` by default; `jsonpCallbackFunction`: a fixed function
-name, as `public/mock/info.jsonp.js` needs).
+Data sources are `fetch` or `jsonp` (the types are the `DataSourcePane`
+preference in `src/editor.ts`). In the Vue runtimes the JSONP form also has
+`jsonpCallback` (the callback query parameter, `callback` by default) and
+`jsonpCallbackFunction` (a fixed function name, as
+`public/mock/info.jsonp.js` needs).
 
 ## Materials added at runtime
 

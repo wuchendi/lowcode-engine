@@ -19,17 +19,17 @@ interface StyleSetterProps {
 
 export default class StyleSetterV2 extends React.PureComponent<StyleSetterProps> {
   static defaultProps = {
-    // 默认单位
+    // Default unit
     unit: 'px',
-    // 默认计算尺寸缩放
+    // Default size scaling
     placeholderScale: 1,
-    // 展示板块
+    // Visible sections
     showModuleList: ['background', 'border', 'font', 'layout', 'position'],
-    // 是否展示css源码编辑面板
+    // Whether to show the CSS source editor
     isShowCssCode: true,
-    // layout 配置面板
+    // layout panel config
     layoutPropsConfig: {
-      // display 展示列表
+      // display options
       showDisPlayList: ['inline', 'flex', 'block', 'inline-block', 'none'],
       isShowPadding: true,
       isShowMargin: true,
@@ -37,7 +37,7 @@ export default class StyleSetterV2 extends React.PureComponent<StyleSetterProps>
     },
 
     fontPropsConfig: {
-      // fontFamily列表
+      // fontFamily options
       fontFamilyList: [
         { value: 'Helvetica', label: 'Helvetica' },
         { value: 'Arial', label: 'Arial' },
@@ -45,7 +45,7 @@ export default class StyleSetterV2 extends React.PureComponent<StyleSetterProps>
       ],
     },
 
-    // position 配置面板
+    // position panel config
     positionPropsConfig: {
       isShowFloat: true,
       isShowClear: true,
@@ -64,7 +64,7 @@ export default class StyleSetterV2 extends React.PureComponent<StyleSetterProps>
   }
 
   /**
-   * style更改
+   * Style change
    * @param styleKey
    * @param value
    */

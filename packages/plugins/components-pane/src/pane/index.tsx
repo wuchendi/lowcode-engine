@@ -120,8 +120,8 @@ export default class ComponentPane extends React.Component<
   }
 
   /**
-   * 初始化组件列表
-   * TODO: 无副作用，可多次执行
+   * Initialize the component list
+   * TODO: side-effect free, safe to run multiple times
    */
   initComponentList() {
     const rawData = this.props.pluginContext.material.getAssets()

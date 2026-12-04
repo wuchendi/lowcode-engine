@@ -35,7 +35,7 @@ export default (props: layoutBoxProps) => {
   ) => {
     const value = String(input ?? '')
     if (value != '') {
-      // 判断是否是数字
+      // Check whether it is a number
       if (!isNaN(parseInt(value))) {
         onStyleChange([
           {

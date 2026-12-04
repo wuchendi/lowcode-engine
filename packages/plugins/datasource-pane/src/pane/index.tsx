@@ -40,7 +40,7 @@ export interface DataSourcePanePluginProps {
 }
 
 export interface DataSourcePanePluginState {
-  /** 面板是否打开 */
+  /** Whether the pane is open */
   active: boolean
   panelKey: number
   /** The document being edited */
@@ -81,7 +81,7 @@ export default class DataSourcePanePlugin extends PureComponent<
 
   constructor(props: DataSourcePanePluginProps) {
     super(props)
-    // 第一次 active 事件不会触发监听器
+    // The first active event does not trigger the listener
     this.state.active = true
 
     const { event } = this.props

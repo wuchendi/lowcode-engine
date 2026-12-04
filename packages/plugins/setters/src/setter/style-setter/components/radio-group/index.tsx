@@ -10,7 +10,7 @@ interface radioProps {
   dataList: Array<RadioItem>
   styleKey: string
   onStyleChange: onStyleChange
-  // 某些时候值并不是直接从StyleData中获取的，value值提供了外部定义的扩展
+  // Sometimes the value does not come from StyleData directly; value allows an external override
   value?: string | number
 }
 

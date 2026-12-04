@@ -201,14 +201,14 @@ export default function (
   metadata: IPublicTypeTransformedComponentMetadata,
 ): IPublicTypeTransformedComponentMetadata {
   const { configure = {} } = metadata
-  // TODO types后续补充
+  // TODO: add types later
   let extendsProps: any = null
   if (configure.props) {
     if (Array.isArray(configure.props)) {
       return metadata
     }
     const { isExtends, override = [] } = configure.props
-    // 不开启继承时，直接返回configure配置
+    // Without inheritance, return the configure config directly
     if (!isExtends) {
       return {
         ...metadata,
@@ -220,7 +220,7 @@ export default function (
     }
 
     extendsProps = {}
-    // 开启继承后，缓存重写内容的配置
+    // With inheritance, cache the overriding config
     override.forEach((prop: any) => {
       extendsProps[prop.name] = prop
     })
@@ -282,7 +282,7 @@ export default function (
       return
     }
 
-    // 存在覆盖配置时
+    // When an override config exists
     if (extendsProps) {
       if (name in extendsProps) {
         prop = extendsProps[name]

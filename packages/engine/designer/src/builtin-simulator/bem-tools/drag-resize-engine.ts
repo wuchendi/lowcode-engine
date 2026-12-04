@@ -5,7 +5,7 @@ import type { Designer, Point } from '../../designer'
 import type { ISimulatorHost } from '../../simulator'
 import { makeEventsHandler } from '../../utils/misc'
 
-// 拖动缩放
+// Drag to resize
 export default class DragResizeEngine {
   private emitter: IEventBus
 

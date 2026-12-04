@@ -34,7 +34,7 @@ export interface ILocateEvent extends IPublicModelLocateEvent {
   readonly type: 'LocateEvent'
 
   /**
-   * 激活的感应器
+   * Active sensor
    */
   sensor?: IPublicModelSensor
 }
@@ -100,7 +100,7 @@ function isDragEvent(e: any): e is DragEvent {
 }
 
 /**
- * Drag-on 拖拽引擎
+ * Drag-on drag engine
  */
 export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   private sensors: IPublicModelSensor[] = []
@@ -110,7 +110,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   key = Math.random()
 
   /**
-   * current active sensor, 可用于感应区高亮
+   * current active sensor, can be used to highlight the sensing area
    */
   private _activeSensor: IPublicModelSensor | undefined
 
@@ -166,10 +166,10 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   }
 
   /**
-   * boost your dragObject for dragging(flying) 发射拖拽对象
+   * boost your dragObject for dragging(flying)
    *
-   * @param dragObject 拖拽对象
-   * @param boostEvent 拖拽初始时事件
+   * @param dragObject the drag object
+   * @param boostEvent the event that starts the drag
    */
   boost(
     input: IDragObjectInput,
@@ -258,13 +258,13 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
 
       /* istanbul ignore next */
       if (isRGL) {
-        // 禁止被拖拽元素的阻断
+        // Prevent the dragged element from blocking events
         const nodeInst = dragObject.nodes![0]!.getDOMNode()
         if (nodeInst && nodeInst.style) {
           this.nodeInstPointerEvents = true
           nodeInst.style.pointerEvents = 'none'
         }
-        // 原生拖拽
+        // Native drag
         this.emitter.emit('rgl.sleeping', false)
         if (fromRglNode && fromRglNode.id === rglNode!.id) {
           designer.clearLocation()
@@ -349,7 +349,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
 
     // end-tail drag process
     const over = (e?: any) => {
-      // 禁止被拖拽元素的阻断
+      // Prevent the dragged element from blocking events
       if (this.nodeInstPointerEvents) {
         const nodeInst = dragObject.nodes![0]!.getDOMNode()
         if (nodeInst && nodeInst.style) {
@@ -358,14 +358,14 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
         this.nodeInstPointerEvents = false
       }
 
-      // 发送drop事件
+      // Emit the drop event
       if (e) {
         const { isRGL, rglNode } = getRGL(e)
         /* istanbul ignore next */
         if (isRGL && this._canDrop && this._dragging) {
           const tarNode = dragObject.nodes![0]!
           if (rglNode!.id !== tarNode.id) {
-            // 避免死循环
+            // Avoid an infinite loop
             this.emitter.emit('rgl.drop', {
               rglNode,
               node: tarNode,
@@ -376,7 +376,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
         }
       }
 
-      // 移除磁帖占位消息
+      // Remove the tile placeholder message
       this.emitter.emit('rgl.remove.placeholder')
 
       /* istanbul ignore next */
@@ -584,7 +584,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   }
 
   /**
-   * 设置拖拽态
+   * Set the dragging state
    */
   private setDraggingState(state: boolean) {
     cursor.setDragging(state)
@@ -594,7 +594,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   }
 
   /**
-   * 设置拷贝态
+   * Set the copy state
    */
   private setCopyState(state: boolean) {
     cursor.setCopy(state)
@@ -604,7 +604,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   }
 
   /**
-   * 清除所有态：拖拽态、拷贝态
+   * Clear all states: dragging and copy
    */
   private clearState() {
     cursor.release()
@@ -615,14 +615,14 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   // #endregion
 
   /**
-   * 添加投放感应区
+   * Add a drop sensor
    */
   addSensor(sensor: any) {
     this.sensors.push(sensor)
   }
 
   /**
-   * 移除投放感应
+   * Remove a drop sensor
    */
   removeSensor(sensor: any) {
     const i = this.sensors.indexOf(sensor)

@@ -1,4 +1,4 @@
-// TODO 抽离 renderItem
+// TODO extract renderItem
 
 import {
   CopyOutlined,
@@ -97,7 +97,6 @@ export class DataSourceListItem extends Component<DataSourceListItemProps> {
       this.props.onStartDrag?.(this.props.dataSource.id)
     }
     if (prevProps.isOver !== this.props.isOver && this.props.isOver) {
-      // console.log('is over 2', this.props.dataSource.id);
       this.props.onDragOver?.(this.props.dataSource.id)
     }
   }
@@ -123,7 +122,7 @@ export class DataSourceListItem extends Component<DataSourceListItemProps> {
       renderInfoTags = defaultRenderInfoTags,
     } = this.props
 
-    // 拖拽中，需要向右偏移 8p，避免覆盖
+    // While dragging, shift right by 8px to avoid overlapping
     const offsetStyle =
       mode === DataSourcePanelMode.SORTING ? { marginLeft: '8px' } : undefined
 
@@ -169,7 +168,7 @@ export class DataSourceListItem extends Component<DataSourceListItemProps> {
             {
               <div className={generateClassName('list-item-operations')}>
                 {operations?.map((operation) => {
-                  // TODO 获取不到 dataSourceTypes
+                  // TODO dataSourceTypes is unavailable here
                   // if (!this.context.dataSourceTypes?.find((i: any) => i.type === dataSource.type) && operation.type !== 'remove') return null;
                   return (
                     operation.visible && (

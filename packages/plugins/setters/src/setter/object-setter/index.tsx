@@ -75,9 +75,9 @@ function chainSetValue(
 ) {
   const originalSetValue = item.extraProps.setValue
   item.extraProps.setValue = (target, value) => {
-    // 调用子字段本身的 setValue
+    // Call the child field's own setValue
     originalSetValue?.(target, value)
-    // 调用父字段本身的 setValue
+    // Call the parent field's own setValue
     parentSetValue?.(target, value)
   }
 }

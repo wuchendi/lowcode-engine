@@ -151,7 +151,7 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
                 return {
                   visible: true,
                   title: '导出',
-                  // okText: '创建',
+                  // okText: 'Create',
                   target: 'export',
                   data: event.payload,
                 }
@@ -181,7 +181,7 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
                 target: 'idle',
                 actions: assign({
                   dataSourceList: ({ context, event }) => {
-                    // 直接 concat 会出现重复
+                    // A plain concat would produce duplicates
                     const filterDataSourceList = context.dataSourceList.filter(
                       (item) => {
                         return !event.payload.find(

@@ -1,8 +1,8 @@
 import type { IPublicTypeJSExpression } from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 
-// 1.渲染模式下，loop 是数组，则按照数组长度渲染组件
-// 2.设计模式下，loop 需要长度大于 0，按照循环模式渲染，防止无法设计的情况
+// 1. In live mode, if loop is an array, render the component once per item
+// 2. In design mode, loop must be non-empty to render as a loop, so the component stays designable
 export default function isUseLoop(
   loop: null | any[] | IPublicTypeJSExpression,
   isDesignMode: boolean,

@@ -5,7 +5,7 @@ import type {
 } from './'
 
 /**
- * @todo 待补充文档
+ * @todo add docs
  */
 export interface IPublicTypeTransformedComponentMetadata
   extends IPublicTypeComponentMetadata {

@@ -1,4 +1,4 @@
-// @todo 改成 hooks
+// @todo convert to hooks
 
 import { CloseOutlined, LeftOutlined } from '@ant-design/icons'
 import { isTitleConfig } from '@cdlab996/lowcode-utils'

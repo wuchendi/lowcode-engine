@@ -206,7 +206,7 @@ export class EngineConfig implements IEngineConfig {
   }
 
   /**
-   * 判断指定 key 是否有值
+   * Whether the given key has a value
    * @param key
    */
   has(key: string): boolean {
@@ -214,7 +214,7 @@ export class EngineConfig implements IEngineConfig {
   }
 
   /**
-   * 获取指定 key 的值
+   * Get the value of the given key
    * @param key
    * @param defaultValue
    */
@@ -223,7 +223,7 @@ export class EngineConfig implements IEngineConfig {
   }
 
   /**
-   * 设置指定 key 的值
+   * Set the value of the given key
    * @param key
    * @param value
    */
@@ -233,7 +233,7 @@ export class EngineConfig implements IEngineConfig {
   }
 
   /**
-   * 批量设值，set 的对象版本
+   * Set values in batch; the object version of set
    * @param config
    */
   setConfig(config: { [key: string]: any }) {
@@ -276,8 +276,8 @@ export class EngineConfig implements IEngineConfig {
   }
 
   /**
-   * 获取指定 key 的值，若此时还未赋值，则等待，若已有值，则直接返回值
-   *  注：此函数返回 Promise 实例，只会执行（fullfill）一次
+   * Get the value of the given key; waits until it is assigned, or returns it directly if it already has a value
+   *  Note: returns a Promise that is fulfilled only once
    * @param key
    * @returns
    */
@@ -292,7 +292,7 @@ export class EngineConfig implements IEngineConfig {
   }
 
   /**
-   * 获取指定 key 的值，函数回调模式，若多次被赋值，回调会被多次调用
+   * Get the value of the given key in callback style; the callback is called on every assignment
    * @param key
    * @param fn
    * @returns

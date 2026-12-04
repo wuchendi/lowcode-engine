@@ -44,7 +44,7 @@ export class SimulatorResizePane extends React.Component<{
   change = (device: string) => {
     const { project } = this.props.pluginContext
     const simulator = project.simulatorHost
-    // 切换画布
+    // Switch the canvas
     simulator?.set('device', device)
     const canvas = document.querySelector<HTMLElement>('.lc-simulator-canvas')
     if (canvas?.style) {
@@ -125,9 +125,9 @@ const plugin = (ctx: IPublicModelPluginContext) => {
   const SimulatorResizePaneRef = React.createRef<SimulatorResizePane>()
 
   return {
-    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    // Plugin init function, called right after the engine initializes
     init() {
-      // 往引擎增加工具条
+      // Add a toolbar item to the engine
       ctx.skeleton.add({
         area: 'topArea',
         name: 'SimulatorResizePane',

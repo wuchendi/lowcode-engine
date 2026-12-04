@@ -12,7 +12,7 @@ import type { DockConfig } from '../types'
 import type { IWidget } from './widget'
 
 /**
- * 带图标（主要）/标题（次要）的扩展
+ * Extension with an icon (primary) / title (secondary)
  */
 export class Dock implements IWidget {
   readonly isWidget = true

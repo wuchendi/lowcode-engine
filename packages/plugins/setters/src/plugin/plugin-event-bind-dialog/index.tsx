@@ -22,7 +22,7 @@ import { currentRoot, rootMethods } from '../../utils'
 const NEW_EVENT = '__new'
 
 const defaultParams = '{\n \t "testKey":123 \n}'
-// 模板变量占位
+// Template variable placeholder
 const tempPlaceHolder = '${extParams}'
 const tempPlaceHolderReg = /\$\{extParams\}/g
 
@@ -33,7 +33,7 @@ const defaultEditorOption = {
   width: '100%',
   readOnly: false,
   automaticLayout: true,
-  folding: true, // 默认开启折叠代码功能
+  folding: true, // Enable code folding by default
   lineNumbers: 'on',
   wordWrap: 'off',
   formatOnPaste: true,
@@ -157,7 +157,7 @@ export default class EventBindDialog extends Component<PluginProps> {
       selectedEventName: eventName,
     })
 
-    // 为空是新建事件
+    // Empty means a new event
     if (eventName === '') {
       this.initEventName()
     } else {
@@ -177,7 +177,7 @@ export default class EventBindDialog extends Component<PluginProps> {
   }
 
   /**
-   * 将paramStr包装成一个js对象，防止monaco格式报错
+   * Wrap paramStr into a JS object so monaco does not report format errors
    */
   formatParmaStr = (paramStr: string) => {
     if (!paramStr) {
@@ -210,7 +210,7 @@ export default class EventBindDialog extends Component<PluginProps> {
       } else {
         const leftIndex = formatTemp.indexOf('(')
         const rightIndex = formatTemp.indexOf(')')
-        // 提取括号中的参数列表
+        // Extract the parameter list inside the parentheses
         const paramList = formatTemp
           .substring(leftIndex + 1, rightIndex)
           .split(',')
@@ -222,7 +222,7 @@ export default class EventBindDialog extends Component<PluginProps> {
           return item
         })
 
-        // 重新join进去
+        // Join them back
 
         formatTemp = `${formatTemp.substring(0, leftIndex)}(${paramList.join(
           ',',
@@ -234,7 +234,7 @@ export default class EventBindDialog extends Component<PluginProps> {
   }
 
   formatEventName = (eventName: string) => {
-    // 支持绑定this.props.xxxx
+    // Support binding this.props.xxxx
     if (propEventsReg.test(eventName)) {
       return eventName.replace(/(this\.)|(\s+)/, '')
     }
@@ -270,12 +270,12 @@ export default class EventBindDialog extends Component<PluginProps> {
       this.bindEventName,
     )
 
-    // 选中的是新建事件 && 注册了sourceEditor面板
+    // A new event is selected && the sourceEditor panel is registered
     if (
       this.state.selectedEventName == '' &&
       !propEventsReg.test(formatEventName)
     ) {
-      // 判断面板是否处于激活状态
+      // Check whether the panel is active
       skeleton.showPanel('codeEditor')
       const formatTemp = this.formatTemplate(
         configEventData.template,
@@ -302,7 +302,6 @@ export default class EventBindDialog extends Component<PluginProps> {
   render() {
     const { selectedEventName, eventName, visiable, paramStr, useParams } =
       this.state
-    // console.log('selectedEventName:' + selectedEventName);
     return (
       <Modal
         open={visiable}

@@ -10,7 +10,7 @@ export function useRootCss(rendererProps: RendererProps) {
     style = null
   }
 
-  // 处理 css
+  // Handle css
   const apply = ([id, css]: [string | undefined, string | undefined]) => {
     if (style && style.getAttribute('data-id') !== (id ?? null)) {
       removeStyle()

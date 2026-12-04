@@ -20,69 +20,69 @@ export interface IBaseModelSettingField<
   Node,
 > {
   /**
-   * 获取设置属性的父设置属性
+   * Get the parent setting field
    */
   readonly parent: SettingTopEntry | SettingField
 
   /**
-   * 获取设置属性的 isGroup
+   * Get isGroup of the setting field
    */
   get isGroup(): boolean
 
   /**
-   * 获取设置属性的 id
+   * Get the id of the setting field
    */
   get id(): string
 
   /**
-   * 获取设置属性的 name
+   * Get the name of the setting field
    */
   get name(): string | number | undefined
 
   /**
-   * 获取设置属性的 key
+   * Get the key of the setting field
    */
   get key(): string | number | undefined
 
   /**
-   * 获取设置属性的 path
+   * Get the path of the setting field
    */
   get path(): (string | number)[]
 
   /**
-   * 获取设置属性的 title
+   * Get the title of the setting field
    */
   get title(): string
 
   /**
-   * 获取设置属性的 setter
+   * Get the setter of the setting field
    */
   get setter(): IPublicTypeSetterType | null
 
   /**
-   * 获取设置属性的 expanded
+   * Get expanded of the setting field
    */
   get expanded(): boolean
 
   /**
-   * 获取设置属性的 extraProps
+   * Get extraProps of the setting field
    */
   get extraProps(): IPublicTypeFieldExtraProps
 
   get props(): SettingTopEntry
 
   /**
-   * 获取设置属性对应的节点实例
+   * Get the node instance of the setting field
    */
   get node(): Node | null
 
   /**
-   * 获取顶级设置属性
+   * Get the top-level setting entry
    */
   get top(): SettingTopEntry
 
   /**
-   * 是否是 SettingField 实例
+   * Whether this is a SettingField instance
    */
   get isSettingField(): boolean
 
@@ -92,19 +92,19 @@ export interface IBaseModelSettingField<
   get componentMeta(): ComponentMeta | null
 
   /**
-   * 获取设置属性的 items
+   * Get the items of the setting field
    */
   get items(): Array<SettingField | IPublicTypeCustomView>
 
   /**
-   * 设置 key 值
+   * Set the key
    * @param key
    */
   setKey(key: string | number): void
 
   /**
-   * 设置值
-   * @param val 值
+   * Set the value
+   * @param val value
    */
   setValue(
     val: IPublicTypeCompositeValue,
@@ -112,90 +112,90 @@ export interface IBaseModelSettingField<
   ): void
 
   /**
-   * 设置子级属性值
-   * @param propName 子属性名
-   * @param value 值
+   * Set the value of a child prop
+   * @param propName child prop name
+   * @param value value
    */
   setPropValue(propName: string | number, value: any): void
 
   /**
-   * 清空指定属性值
+   * Clear the value of the given prop
    * @param propName
    */
   clearPropValue(propName: string | number): void
 
   /**
-   * 获取配置的默认值
+   * Get the configured default value
    * @returns
    */
   getDefaultValue(): any
 
   /**
-   * 获取值
+   * Get the value
    * @returns
    */
   getValue(): any
 
   /**
-   * 获取子级属性值
-   * @param propName 子属性名
+   * Get the value of a child prop
+   * @param propName child prop name
    * @returns
    */
   getPropValue(propName: string | number): any
 
   /**
-   * 获取顶层附属属性值
+   * Get the value of a top-level extra prop
    */
   getExtraPropValue(propName: string): any
 
   /**
-   * 设置顶层附属属性值
+   * Set the value of a top-level extra prop
    */
   setExtraPropValue(propName: string, value: any): void
 
   /**
-   * 获取设置属性集
+   * Get the props of the setting entry
    * @returns
    */
   getProps(): SettingTopEntry
 
   /**
-   * 是否绑定了变量
+   * Whether a variable is bound
    * @returns
    */
   isUseVariable(): boolean
 
   /**
-   * 设置绑定变量
+   * Set whether a variable is bound
    * @param flag
    */
   setUseVariable(flag: boolean): void
 
   /**
-   * 创建一个设置 field 实例
+   * Create a setting field instance
    * @param config
    * @returns
    */
   createField(config: IPublicTypeFieldConfig): SettingField
 
   /**
-   * 获取值，当为变量时，返回 mock
+   * Get the value; returns the mock value when bound to a variable
    * @returns
    */
   getMockOrValue(): any
 
   /**
-   * 销毁当前 field 实例
+   * Destroy this field instance
    */
   purge(): void
 
   /**
-   * 移除当前 field 实例
+   * Remove this field instance
    */
   remove(): void
 
   /**
-   * 设置 autorun
+   * Set up an autorun
    * @param action
    * @returns
    */

@@ -52,7 +52,7 @@ export function isDockConfig(obj: any): obj is DockConfig {
   return obj && /Dock$/.test(obj.type)
 }
 
-// 按钮弹窗扩展
+// Button popup extension
 export interface DialogDockConfig extends IDockBaseConfig {
   type: 'DialogDock'
   dialogProps?: {

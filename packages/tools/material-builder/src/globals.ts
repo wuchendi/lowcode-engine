@@ -4,7 +4,7 @@ import type { Plugin } from 'vite'
 export const PAGE_GLOBALS: Record<string, string> = {
   react: 'React',
   'react-dom': 'ReactDOM',
-  // React 18's UMD build carries createRoot
+  // The engine's `window.ReactDOM` (React 19) carries createRoot
   'react-dom/client': 'ReactDOM',
   lodash: '_',
 }

@@ -38,9 +38,9 @@ function isStandardComponent(componentMeta: IComponentMeta | null | undefined) {
 }
 
 /**
- * 判断 initialValue 是否为非空，非空条件：
- *  1. 当为 slot 结构时，value 为有长度的数组且 visible 不为 false
- *  2. 不为 slot 结构，为非 undefined / null 值
+ * Whether initialValue is non-empty, which means:
+ *  1. for a slot structure, value is a non-empty array and visible is not false
+ *  2. otherwise, value is not undefined / null
  * @param initialValue
  * @returns
  */
@@ -83,7 +83,7 @@ class SettingFieldView extends Component<
     if (display === 'entry') {
       runInAction(() => {
         stageName = `${field.getNode().id}_${field.name?.toString()}`
-        // 清除原 stage，不然 content 引用的一直是老的 field，导致数据无法得到更新
+        // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
         stages.container.remove(stageName)
         stages.add({
           type: 'Widget',
@@ -185,9 +185,9 @@ class SettingFieldView extends Component<
       }
     }
 
-    // 根据是否支持变量配置做相应的更改
+    // Adjust depending on whether variable binding is supported
     const supportVariable = this.field.extraProps?.supportVariable
-    // supportVariableGlobally 只对标准组件生效，vc 需要单独配置
+    // supportVariableGlobally only applies to standard components; vc must be configured separately
     const supportVariableGlobally =
       engineConfig.get('supportVariableGlobally', false) &&
       isStandardComponent(componentMeta)
@@ -204,7 +204,7 @@ class SettingFieldView extends Component<
     }
 
     if (setterType === 'MixedSetter') {
-      // VariableSetter 不单独使用
+      // VariableSetter is not used on its own
       if (
         Array.isArray(setterProps.setters) &&
         !setterProps.setters.includes('VariableSetter')
@@ -238,8 +238,8 @@ class SettingFieldView extends Component<
     ) {
       return
     }
-    // 当前 field 没有 value 值时，将 initialValue 写入 field
-    // 之所以用 initialValue，而不是 defaultValue 是为了保持跟 props.onInitial 的逻辑一致
+    // When the field has no value, write initialValue into it
+    // initialValue rather than defaultValue is used to stay consistent with props.onInitial
     const _initialValue =
       typeof initialValue === 'function'
         ? initialValue(this.field.internalToShellField())
@@ -354,7 +354,7 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
     if (display === 'entry') {
       runInAction(() => {
         stageName = `${field.getNode().id}_${field.name?.toString()}`
-        // 清除原 stage，不然 content 引用的一直是老的 field，导致数据无法得到更新
+        // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
         stages.container.remove(stageName)
         stages.add({
           type: 'Widget',

@@ -1,13 +1,13 @@
 export interface IPublicModelSimulatorRender {
   /**
-   * 画布组件列表
+   * Components available in the canvas
    */
   components: {
     [key: string]: any
   }
 
   /**
-   * 触发画布重新渲染
+   * Re-render the canvas
    */
   rerender: () => void
 }

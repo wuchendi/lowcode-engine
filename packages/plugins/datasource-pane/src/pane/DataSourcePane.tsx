@@ -1,5 +1,5 @@
 /**
- * 面板，先通过 Dialog 呈现
+ * Pane, rendered in a Dialog for now
  */
 
 import type {
@@ -30,19 +30,19 @@ import { initialPaneState } from '../utils/stateMachine'
 export interface DataSourcePaneProps {
   className?: string
   style?: React.CSSProperties
-  /** 数据源类型定义 */
+  /** Data source type definitions */
   dataSourceTypes?: DataSourceType[]
-  /** 导入插件 */
+  /** Import plugins */
   importPlugins?: DataSourcePaneImportPlugin[]
-  /** 默认的协议 */
+  /** Default schema */
   initialSchema?: DataSource
-  /** 协议变化事件处理 */
+  /** Schema change handler */
   onSchemaChange?: (schema: DataSource) => void
-  /** 导出事件处理 */
+  /** Export handler */
   onExport?: (dataSourceConfigList: DataSourceConfig[]) => void
   // TODO
   helpLink?: string
-  /** 渲染数据源信息标签 */
+  /** Renders the data source info tag */
   renderDataSourceInfoTags?: (
     dataSource: DataSourceConfig,
   ) => DataSourceInfoTag[]

@@ -56,7 +56,7 @@ function insertChildren(
 }
 
 /**
- * 获得合适的插入位置
+ * Get a suitable insertion position
  */
 function getSuitableInsertion(
   pluginContext: IPublicModelPluginContext,
@@ -199,7 +199,7 @@ function getSuitablePlaceForNode(
   }
 
   const focusNode = document?.focusNode
-  // 如果节点是模态框，插入到根节点下
+  // If the node is a modal, insert it under the root node
   if (node?.componentMeta?.isModal) {
     return { container: focusNode, ref }
   }
@@ -249,7 +249,7 @@ function getSuitablePlaceForNode(
   return null
 }
 
-// 注册默认的 setters
+// Register the default setters
 export const builtinHotkey = (ctx: IPublicModelPluginContext) => {
   return {
     init() {
@@ -481,8 +481,8 @@ export const builtinHotkey = (ctx: IPublicModelPluginContext) => {
         if (!selected || selected.length < 1) {
           return
         }
-        // TODO: 此处需要增加判断当前节点是否可被操作移动，原ve里是用 node.canOperating()来判断
-        // TODO: 移动逻辑也需要重新梳理，对于移动目标位置的选择，是否可以移入，需要增加判断
+        // TODO: check whether the current node can be moved; the old ve used node.canOperating() for this
+        // TODO: revisit the move logic; choosing the target position needs a check for whether the node can be moved in
 
         const firstNode = selected[0]
         const parent = firstNode?.parent
@@ -515,8 +515,8 @@ export const builtinHotkey = (ctx: IPublicModelPluginContext) => {
         if (!selected || selected.length < 1) {
           return
         }
-        // TODO: 此处需要增加判断当前节点是否可被操作移动，原ve里是用 node.canOperating()来判断
-        // TODO: 移动逻辑也需要重新梳理，对于移动目标位置的选择，是否可以移入，需要增加判断
+        // TODO: check whether the current node can be moved; the old ve used node.canOperating() for this
+        // TODO: revisit the move logic; choosing the target position needs a check for whether the node can be moved in
 
         const firstNode = selected[0]
         const parent = firstNode?.parent
@@ -557,8 +557,8 @@ export const builtinHotkey = (ctx: IPublicModelPluginContext) => {
         if (!selected || selected.length < 1) {
           return
         }
-        // TODO: 此处需要增加判断当前节点是否可被操作移动，原 ve 里是用 node.canOperating() 来判断
-        // TODO: 移动逻辑也需要重新梳理，对于移动目标位置的选择，是否可以移入，需要增加判断
+        // TODO: check whether the current node can be moved; the old ve used node.canOperating() for this
+        // TODO: revisit the move logic; choosing the target position needs a check for whether the node can be moved in
 
         const firstNode = selected[0]
         const parent = firstNode?.parent

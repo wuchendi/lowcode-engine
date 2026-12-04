@@ -40,11 +40,11 @@ export default (props: fontProps) => {
   const [bgSizeType, setBgSizeType] = useState<string | null>(null)
   const [bgRepeatType, setBgRepeatType] = useState<string | null>(null)
   const [bgPositionType, setBgPositionType] = useState<string>()
-  // 背景类型切换
+  // Background type change
   const onBgTypeChange = (styleDataList: StyleChange[]) => {
     setBgType(stringOf(styleDataList[0]?.value))
   }
-  // 背景图片切换
+  // Background image change
   const onBgImageChange = (value: string | number) => {
     onStyleChange([
       {
@@ -53,7 +53,7 @@ export default (props: fontProps) => {
       },
     ])
   }
-  // backgroundSize类型切换
+  // backgroundSize type change
   const onBgSizeTypeChange = (styleDataList: StyleChange[]) => {
     const backgroundSize = 'backgroundSize'
     onStyleChange([
@@ -75,7 +75,7 @@ export default (props: fontProps) => {
       }
     }
   }
-  // backgroundSize值切换
+  // backgroundSize value change
   const onBgSizeChange = (
     styleKey: string,
     value: number | null | undefined,
@@ -88,7 +88,7 @@ export default (props: fontProps) => {
     if (styleData) {
       let unifiedValue = unit ? addUnit(value, unit) : value
       if (unifiedValue === null || unifiedValue === undefined)
-        unifiedValue = 'auto' // 空样式默认为auto
+        unifiedValue = 'auto' // Empty style defaults to auto
       if (direction === 'width') {
         styleDataList = [
           {
@@ -96,7 +96,7 @@ export default (props: fontProps) => {
             value:
               unifiedValue !== 'auto' || height !== 'auto'
                 ? `${unifiedValue} ${height}`
-                : null, // 都为auto则删除样式
+                : null, // Remove the style when both are auto
           },
         ]
       } else {
@@ -113,7 +113,7 @@ export default (props: fontProps) => {
       onStyleChange(styleDataList)
     }
   }
-  // backgroundRepeat切换
+  // backgroundRepeat change
   const onBgRepeatChange = (styleDataList: StyleChange[]) => {
     if (styleDataList) {
       const value = styleDataList[0]?.value
@@ -127,7 +127,7 @@ export default (props: fontProps) => {
     }
   }
 
-  // backgroundPosition切换
+  // backgroundPosition change
   const onBgPositionChange = (
     styleKey: string,
     value: number | null | undefined,
@@ -139,10 +139,10 @@ export default (props: fontProps) => {
     let styleDataList: StyleChange[]
     if (styleData) {
       let unifiedValue = value == null ? '' : String(value)
-      // 正则匹配非0数字并加单位
+      // Append the unit to non-zero numbers
       if (/^-?[0-9]\d*$/.test(unifiedValue)) unifiedValue += unit ?? ''
       if (
-        unifiedValue.replace(/\s*/g, '') === '' // 空格和空字符串也为空值
+        unifiedValue.replace(/\s*/g, '') === '' // Whitespace and empty strings count as empty
       ) {
         unifiedValue = 'auto'
       }
@@ -170,7 +170,7 @@ export default (props: fontProps) => {
       onStyleChange(styleDataList)
     }
   }
-  // 透明度切换
+  // Opacity change
   const onOpacityChange = (
     styleKey: string,
     value: number | null,

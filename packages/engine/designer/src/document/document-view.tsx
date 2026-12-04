@@ -19,7 +19,7 @@ export class DocumentView extends Component<{ document: IDocumentModel }> {
           'lc-document-hidden': document.suspensed,
         })}
       >
-        {/* 这一层将来做缩放用途 */}
+        {/* This layer is reserved for future scaling */}
         <div className="lc-simulator-shell">
           <Simulator {...simulatorProps} />
         </div>

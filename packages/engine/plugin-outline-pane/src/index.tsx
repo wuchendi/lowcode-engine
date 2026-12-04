@@ -116,7 +116,7 @@ export const OutlinePlugin = (ctx: IPublicModelPluginContext, options: any) => {
         index: 1,
       })
 
-      // 处理 master pane 和 backup pane 切换
+      // Handle switching between the master pane and the backup pane
       const switchPanes = () => {
         const isDragging = canvas.dragon?.dragging
         const hasVisibleTreeBoard =

@@ -27,7 +27,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 增加一个面板实例
+   * Add a panel instance
    * @param config
    * @param extraConfig
    * @returns
@@ -47,7 +47,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 移除一个面板实例
+   * Remove a panel instance
    * @param config
    * @returns
    */
@@ -78,7 +78,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 显示面板
+   * Show a panel
    * @param name
    */
   showPanel(name: string) {
@@ -86,7 +86,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 隐藏面板
+   * Hide a panel
    * @param name
    */
   hidePanel(name: string) {
@@ -94,7 +94,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 显示 widget
+   * Show a widget
    * @param name
    */
   showWidget(name: string) {
@@ -110,7 +110,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 隐藏 widget
+   * Hide a widget
    * @param name
    */
   hideWidget(name: string) {
@@ -118,7 +118,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * disable widget，不可点击
+   * Disable a widget so it cannot be clicked
    * @param name
    */
   disableWidget(name: string) {
@@ -142,7 +142,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 监听 panel 显示事件
+   * Listen to the panel show event
    * @param listener
    * @returns
    */
@@ -179,7 +179,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 监听 panel 隐藏事件
+   * Listen to the panel hide event
    * @param listener
    * @returns
    */
@@ -194,7 +194,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 监听 widget 显示事件
+   * Listen to the widget show event
    * @param listener
    * @returns
    */
@@ -209,7 +209,7 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 
   /**
-   * 监听 widget 隐藏事件
+   * Listen to the widget hide event
    * @param listener
    * @returns
    */

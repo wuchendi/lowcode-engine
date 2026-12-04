@@ -2,7 +2,7 @@ import { SettingsPrimaryPane } from '@cdlab996/lowcode-editor-skeleton'
 import DesignerPlugin from '@cdlab996/lowcode-plugin-designer'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 
-// 注册默认的面板
+// Register the default panels
 export const defaultPanelRegistry = (editor: any) => {
   const fun = (ctx: IPublicModelPluginContext) => {
     return {

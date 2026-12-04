@@ -457,7 +457,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       const { engine } = this.context
       if (engine) {
         engine.props.onCompGetCtx(schema, this)
-        // 画布场景才需要每次渲染bind自定义方法
+        // Only the canvas needs custom methods re-bound on every render
         if (this.__designModeIsDesign) {
           this.__bindCustomMethods(this.props)
           this.__initDataSource(this.props)
@@ -498,11 +498,11 @@ export default function baseRendererFactory(): IBaseRenderComponent {
     }
 
     /**
-     * 将模型结构转换成react Element
+     * Convert the schema structure into a React element
      * @param originalSchema schema
      * @param originalScope scope
-     * @param parentInfo 父组件的信息，包含schema和Comp
-     * @param idx 为循环渲染的循环Index
+     * @param parentInfo Parent component info, including schema and Comp
+     * @param idx Loop index when rendering in a loop
      */
     __createVirtualDom = (
       originalSchema: IPublicTypeNodeData | IPublicTypeNodeData[] | undefined,
@@ -560,7 +560,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           )
         }
 
-        // @ts-expect-error 如果直接转换好了，可以返回
+        // @ts-expect-error Return it directly if already converted
         if (schema.$$typeof) {
           return schema
         }
@@ -573,7 +573,6 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           )
           return
         }
-        // 解析占位组件
         // A Fragment with children renders them inline; like other nodes, a
         // loop repeats them with the loop arguments in scope and the
         // condition is evaluated for each item
@@ -626,7 +625,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           components[schema.componentName] ||
           this.props.__container?.components?.[schema.componentName]
 
-        // 容器类组件的上下文通过props传递，避免context传递带来的嵌套问题
+        // Container component context is passed via props to avoid nesting issues with React context
         const otherProps: any = isFileSchema(schema)
           ? {
               __schema: schema,
@@ -676,27 +675,27 @@ export default function baseRendererFactory(): IBaseRenderComponent {
             ? true
             : this.__parseData(schema.condition, scope)
 
-        // DesignMode 为 design 情况下，需要进入 leaf Hoc，进行相关事件注册
+        // In design mode, go through the Leaf HOC to register the related events
         const displayInHook = this.__designModeIsDesign
         if (!condition && !displayInHook) {
           return null
         }
 
         let scopeKey = ''
-        // 判断组件是否需要生成scope，且只生成一次，挂在this.__compScopes上
+        // Check whether the component needs a scope; generate it only once and store it on this.__compScopes
         if (Comp.generateScope) {
           const key = this.__parseExpression(schema.props?.key, scope)
           if (key) {
-            // 如果组件自己设置key则使用组件自己的key
+            // Use the component's own key if it sets one
             scopeKey = key
           } else if (!schema.__ctx) {
-            // 在生产环境schema没有__ctx上下文，需要手动生成一个lceKey
+            // In production the schema has no __ctx, so generate an lceKey manually
             schema.__ctx = {
               lceKey: `lce${++scopeIdx}`,
             }
             scopeKey = schema.__ctx.lceKey
           } else {
-            // 需要判断循环的情况
+            // Account for loops
             scopeKey =
               schema.__ctx.lceKey + (idx !== undefined ? `_${idx}` : '')
           }
@@ -704,7 +703,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
             this.__compScopes[scopeKey] = Comp.generateScope(this, schema)
           }
         }
-        // 如果组件有设置scope，需要为组件生成一个新的scope上下文
+        // If the component sets a scope, create a new scope context for it
         if (scopeKey && this.__compScopes[scopeKey]) {
           const compSelf = { ...this.__compScopes[scopeKey] }
           compSelf.__proto__ = scope
@@ -736,7 +735,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
         )
 
         otherProps.ref = (ref: any) => {
-          this.$(props.fieldId || props.ref, ref) // 收集ref
+          this.$(props.fieldId || props.ref, ref) // Collect the ref
           const refProps = props.ref
           if (refProps && typeof refProps === 'string') {
             this[refProps] = ref
@@ -744,7 +743,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           ref && engine.props?.onCompGetRef(schema, ref)
         }
 
-        // scope需要传入到组件上
+        // Pass the scope to the component
         if (scopeKey && this.__compScopes[scopeKey]) {
           props.__scope = this.__compScopes[scopeKey]
         }
@@ -759,7 +758,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           (typeof idx === 'number' || typeof idx === 'string') &&
           !props.key
         ) {
-          // 仅当循环场景走这里
+          // Only reached in the loop case
           props.key = idx
         }
 
@@ -776,14 +775,14 @@ export default function baseRendererFactory(): IBaseRenderComponent {
         )
         const renderComp = (innerProps: any) =>
           engine.createElement(Comp, innerProps, child)
-        // 设计模式下的特殊处理
+        // Special handling in design mode
         if (
           engine &&
           [DESIGN_MODE.EXTEND, DESIGN_MODE.BORDER].includes(
             engine.props.designMode,
           )
         ) {
-          // 对于overlay,dialog等组件为了使其在设计模式下显示，外层需要增加一个div容器
+          // Components such as overlay and dialog need an outer div to be visible in design mode
           if (OVERLAY_LIST.includes(schema.componentName)) {
             const { ref, ...overlayProps } = otherProps
             return createElement(
@@ -795,7 +794,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
               renderComp({ ...props, ...overlayProps }),
             )
           }
-          // 虚拟dom显示
+          // Virtual DOM display
           if (componentInfo?.parentRule) {
             const parentList = componentInfo.parentRule.split(',')
             const {
@@ -809,7 +808,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
               props.__componentName = schema.componentName
               Comp = VisualDom
             } else {
-              // 若虚拟dom在正常的渲染上下文中，就不显示设计模式了
+              // If the virtual DOM is in a normal render context, skip the design-mode display
               props.__disableDesignMode = true
             }
           }
@@ -859,7 +858,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       }
       let children = condition ? getSchemaChildren(schema) : null
 
-      // @todo 补完这里的 Element 定义 @承虎
+      // @todo Complete the Element definition here
       let result: any = []
       if (children) {
         if (!Array.isArray(children)) {
@@ -937,7 +936,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
               loop: undefined,
               props: {
                 ...schema.props,
-                // 循环下 key 不能为常量，这样会造成 key 值重复，渲染异常
+                // In a loop the key must not be a constant, or duplicate keys break rendering
                 key: isJSExpression(schema.props?.key)
                   ? schema.props?.key
                   : null,
@@ -994,7 +993,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
 
       if (isJSExpression(props)) {
         props = this.__parseExpression(props, scope)
-        // 只有当变量解析出来为模型结构的时候才会继续解析
+        // Only keep parsing when the variable resolves to a schema structure
         if (!isNodeSchemaLike(props) && !isJSSlot(props)) {
           return props
         }
@@ -1015,7 +1014,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
         return parseReactNode(value, params)
       }
 
-      // 兼容通过componentInfo判断的情况
+      // Also support detection via componentInfo
       if (isNodeSchemaLike(props)) {
         const isReactNodeFunction = !!(
           propInfo?.type === 'ReactNode' && propInfo?.props?.type === 'function'

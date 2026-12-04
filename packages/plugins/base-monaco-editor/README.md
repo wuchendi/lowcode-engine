@@ -2,6 +2,40 @@
 
 Monaco editor component of the LowCode Engine designer plugins, loaded on demand.
 
+## Install
+
+```bash
+pnpm add @cdlab996/lowcode-plugin-base-monaco-editor
+```
+
+Peer dependencies: `monaco-editor` (`^0.58.0`), `react` (`^19.3.1`).
+
+## Exports
+
+- `.`: `SingleMonacoEditorComponent` (also the default export; the diff
+  editor is `SingleMonacoEditorComponent.MonacoDiffEditor`),
+  `setMonacoLoader`, `getMonaco` and the `Monaco` / `MonacoLoader` types.
+- `./helper`: the editor props types, `INITIAL_OPTIONS`, `useEditor`.
+- `./index.css`: the editor styles (the module also injects them on import).
+
+```tsx
+import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
+
+export function JsonEditor(props: {
+  code: string
+  onChange: (code: string) => void
+}) {
+  return (
+    <MonacoEditor
+      language="json"
+      value={props.code}
+      onChange={props.onChange}
+      height={300}
+    />
+  )
+}
+```
+
 ## Loading Monaco
 
 The first editor loads Monaco with `import('monaco-editor')` (ESM; the app

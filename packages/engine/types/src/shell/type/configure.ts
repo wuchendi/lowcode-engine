@@ -6,26 +6,26 @@ import type {
 } from './'
 
 /**
- * 编辑体验配置
+ * Editing experience config
  */
 export interface IPublicTypeConfigure {
   /**
-   * 属性面板配置
+   * Settings panel config
    */
   props?: IPublicTypeFieldConfig[]
 
   /**
-   * 组件能力配置
+   * Component capability config
    */
   component?: IPublicTypeComponentConfigure
 
   /**
-   * 通用扩展面板支持性配置
+   * Common extension panel support config
    */
   supports?: ConfigureSupport
 
   /**
-   * 高级特性配置
+   * Advanced feature config
    */
   advanced?: IPublicTypeAdvanced
 }

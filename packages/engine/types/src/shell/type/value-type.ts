@@ -1,71 +1,71 @@
 import type { IPublicTypeCompositeValue, IPublicTypeNodeData } from './'
 
 /**
- * 变量表达式
+ * Variable expression
  *
- * 表达式内通过 this 对象获取上下文
+ * The expression reads its context through this
  */
 export interface IPublicTypeJSExpression {
   type: 'JSExpression'
 
   /**
-   * 表达式字符串
+   * Expression string
    */
   value: string
 
   /**
-   * 模拟值
+   * Mock value
    *
-   * @todo 待标准描述
+   * @todo to be specified
    */
   mock?: any
 
   /**
-   * 源码
+   * Source code
    *
-   * @todo 待标准描述
+   * @todo to be specified
    */
   compiled?: string
 }
 
 /**
- * 事件函数类型
- * 保留与原组件属性、生命周期 ( React / 小程序) 一致的输入参数，并给所有事件函数 binding 统一一致的上下文（当前组件所在容器结构的 this 对象）
+ * Event function type
+ * Keeps the same parameters as the original component props and lifecycles (React / mini program), and binds every event function to the same context (the this of the container the component is in)
  */
 export interface IPublicTypeJSFunction {
   type: 'JSFunction'
 
   /**
-   * 函数定义，或直接函数表达式
+   * Function definition or function expression
    */
   value: string
 
   /**
-   * 源码
+   * Source code
    *
-   * @todo 待标准描述
+   * @todo to be specified
    */
   compiled?: string
 
   /**
-   * 模拟值
+   * Mock value
    *
-   * @todo 待标准描述
+   * @todo to be specified
    */
   mock?: any
 
   /**
-   * 额外扩展属性，如 extType、events
+   * Extra extension fields, e.g. extType, events
    *
-   * @todo 待标准描述
+   * @todo to be specified
    */
   [key: string]: any
 }
 
 /**
- * Slot 函数类型
+ * Slot function type
  *
- * 通常用于描述组件的某一个属性为 ReactNode 或 Function return ReactNode 的场景。
+ * Usually describes a prop that is a ReactNode or a function returning a ReactNode.
  */
 export interface IPublicTypeJSSlot {
   /**
@@ -74,40 +74,40 @@ export interface IPublicTypeJSSlot {
   type: 'JSSlot'
 
   /**
-   * @todo 待标准描述
+   * @todo to be specified
    */
   title?: string
 
   /**
-   * @todo 待标准描述
+   * @todo to be specified
    */
   id?: string
 
   /**
-   * 组件的某一个属性为 Function return ReactNode 时，函数的入参
+   * Parameters of the function when a prop is a function returning a ReactNode
    *
-   * 其子节点可以通过 this[参数名] 来获取对应的参数。
+   * Children read the parameters through this[paramName].
    */
   params?: string[]
 
   /**
-   * 具体的值。
+   * The concrete value.
    */
   value?: IPublicTypeNodeData[] | IPublicTypeNodeData
 
   /**
-   * 插槽是否启用，为 false 时视为未设置
+   * Whether the slot is enabled; false means it is not set
    */
   visible?: boolean
 
   /**
-   * @todo 待标准描述
+   * @todo to be specified
    */
   name?: string
 }
 
 /**
- * JSON 基本类型
+ * JSON primitive types
  */
 export type IPublicTypeJSONValue =
   | boolean

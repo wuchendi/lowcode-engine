@@ -8,7 +8,7 @@ import type {
 
 export interface IPublicTypeTitleProps {
   /**
-   * 标题内容
+   * Title content
    */
   title: IPublicTypeTitleContent
 
@@ -18,7 +18,7 @@ export interface IPublicTypeTitleProps {
   className?: string
 
   /**
-   * 点击事件
+   * Click handler
    */
   onClick?: () => void
   match?: boolean
@@ -31,31 +31,31 @@ export interface IPublicTypeTitleProps {
 }
 
 /**
- * 描述 props 的 setter title
+ * Setter title describing the props
  */
 export interface IPublicTypeTitleConfig {
   /**
-   * 文字描述
+   * Text label
    */
   label?: IPublicTypeI18nData | ReactNode
 
   /**
-   * hover 后的展现内容
+   * Content shown on hover
    */
   tip?: TipContent
 
   /**
-   * 文档链接，暂未实现
+   * Docs link, not implemented yet
    */
   docUrl?: string
 
   /**
-   * 图标
+   * Icon
    */
   icon?: IPublicTypeIconType
 
   /**
-   * CSS 类
+   * CSS class
    */
   className?: string
 }

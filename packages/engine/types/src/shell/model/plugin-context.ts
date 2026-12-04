@@ -17,7 +17,6 @@ import type { IPublicModelEngineConfig } from './'
 
 export interface IPublicModelPluginContext {
   /**
-   * 可通过该对象读取插件初始化配置
    * by using this, init options can be accessed from inside plugin
    */
   preference: IPluginPreferenceMananger

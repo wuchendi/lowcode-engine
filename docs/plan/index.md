@@ -31,40 +31,40 @@ Each plan is a single line linking to its detail file. All detailed information 
 
 ## Plans
 
-- [x] [**20261114-0001-create-lowcode-scaffold Re-introduce the create-lowcode scaffold**](20261114-0001-create-lowcode-scaffold.md) `2026-11-14`
-- [x] [**20261114-0118-simulator-incremental-assets Support incremental assets in the simulator renderer**](20261114-0118-simulator-incremental-assets.md) `2026-11-14`
-- [x] [**20261114-0209-dev-watch Rebuild workspace packages during designer development**](20261114-0209-dev-watch.md) `2026-11-14`
-- [x] [**20261114-0320-type-check-coverage Type-check tests and build configs**](20261114-0320-type-check-coverage.md) `2026-11-14`
-- [x] [**20261114-0334-tsconfig-package Shared tsconfig package**](20261114-0334-tsconfig-package.md) `2026-11-14`
-- [x] [**20261114-0403-composition-api-source Composition API in the source panel**](20261114-0403-composition-api-source.md) `2026-11-14`
-- [x] [**20261114-0437-vue-code-generator Vue code generation (phases 1-3)**](20261114-0437-vue-code-generator.md) `2026-11-14`
-- [x] [**20261114-0548-page-management Multi-page management in the designer**](20261114-0548-page-management.md) `2026-11-14`
-- [x] [**20261114-0633-codegen-cli Code generation CLI**](20261114-0633-codegen-cli.md) `2026-11-14`
-- [x] [**20261114-0633-designer-locale Designer Chinese / English switch**](20261114-0633-designer-locale.md) `2026-11-14`
-- [x] [**20261114-0633-blocks Blocks (reusable snippets)**](20261114-0633-blocks.md) `2026-11-14`
-- [x] [**20261114-0633-lowcode-components Low-code components**](20261114-0633-lowcode-components.md) `2026-11-14`
-- [x] [**20261114-0812-material-metas-docs Align the material metas with the component docs**](20261114-0812-material-metas-docs.md) `2026-11-14`
-- [x] [**20261114-1022-material-screenshots Component screenshots for the materials**](20261114-1022-material-screenshots.md) `2026-11-14`
-- [x] [**20261114-1419-audit-fixes Audit fixes: Leaf marker, Dependabot, release order, editor types, builds**](20261114-1419-audit-fixes.md) `2026-11-14`
-- [x] [**20261114-1419-repo-scripts-e2e Material scripts and E2E tests in the repository and CI**](20261114-1419-repo-scripts-e2e.md) `2026-11-14`
-- [x] [**20261114-1419-designer-self-host Designer without third-party CDN**](20261114-1419-designer-self-host.md) `2026-11-14`
-- [x] [**20261114-1419-designer-storage Designer storage interface and project export / import**](20261114-1419-designer-storage.md) `2026-11-14`
-- [x] [**20261114-1419-engine-ext-tests Tests for engine-ext-vue and no global switches**](20261114-1419-engine-ext-tests.md) `2026-11-14`
-- [x] [**20261114-1419-schema-semantics Shared schema semantics for the renderer and the code generator**](20261114-1419-schema-semantics.md) `2026-11-14`
-- [x] [**20261114-1419-renderer-without-leaf Render nodes without the Leaf wrapper**](20261114-1419-renderer-without-leaf.md) `2026-11-14`
-- [x] [**20261203-0232-modern-toolchain Rebuild the toolchain after lowcode-engine-vue**](20261203-0232-modern-toolchain.md) `2026-12-03`
-- [x] [**20261203-0420-fix-type-errors Fix the inherited type errors and type-check in CI**](20261203-0420-fix-type-errors.md) `2026-12-03`
-- [x] [**20261203-0640-merge-vue-repo Move lowcode-engine-vue into this repository**](20261203-0640-merge-vue-repo.md) `2026-12-03`
-- [x] [**20261203-0820-react-app React designer app and engine-first docs**](20261203-0820-react-app.md) `2026-12-03`
-- [x] [**20261203-1100-react-antd-roadmap React 18, Ant Design 6, React 19**](20261203-1100-react-antd-roadmap.md) `2026-12-03`
-- [x] [**20261203-1130-react-18 React 18, our code ready for React 19**](20261203-1130-react-18.md) `2026-12-03`
-- [x] [**20261203-1300-designer-ui-antd Designer UI on Ant Design 6 and Tailwind**](20261203-1300-designer-ui-antd.md) `2026-12-03`
-- [x] [**20261204-0047-redundancy-cleanup Remove deprecated APIs, compatibility branches and duplicated code**](20261204-0047-redundancy-cleanup.md) `2026-12-04`
-- [x] [**20261204-0153-react-source-panel Source panel for the React designer**](20261204-0153-react-source-panel.md) `2026-12-04`
-- [x] [**20261204-0300-react-designer-parity Bring the React designer to the features of the Vue designer**](20261204-0300-react-designer-parity.md) `2026-12-04`
-- [~] [**20261204-0300-dev-watch Rebuild the engine, renderers and plugins in `pnpm dev`**](20261204-0300-dev-watch.md) `2026-12-04`
-- [x] [**20261204-0400-react-function-source Function component syntax in the React source panel**](20261204-0400-react-function-source.md) `2026-12-04`
-- [x] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `2026-12-04`
-- [x] [**20261204-0800-react-codegen React project generation**](20261204-0800-react-codegen.md) `2026-12-04`
-- [x] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `2026-12-04`
-- [x] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `2026-12-04`
+- [d] [**20261114-0001-create-lowcode-scaffold Re-introduce the create-lowcode scaffold**](20261114-0001-create-lowcode-scaffold.md) `2026-11-14`
+- [d] [**20261114-0118-simulator-incremental-assets Support incremental assets in the simulator renderer**](20261114-0118-simulator-incremental-assets.md) `2026-11-14`
+- [d] [**20261114-0209-dev-watch Rebuild workspace packages during designer development**](20261114-0209-dev-watch.md) `2026-11-14`
+- [d] [**20261114-0320-type-check-coverage Type-check tests and build configs**](20261114-0320-type-check-coverage.md) `2026-11-14`
+- [d] [**20261114-0334-tsconfig-package Shared tsconfig package**](20261114-0334-tsconfig-package.md) `2026-11-14`
+- [d] [**20261114-0403-composition-api-source Composition API in the source panel**](20261114-0403-composition-api-source.md) `2026-11-14`
+- [d] [**20261114-0437-vue-code-generator Vue code generation (phases 1-3)**](20261114-0437-vue-code-generator.md) `2026-11-14`
+- [d] [**20261114-0548-page-management Multi-page management in the designer**](20261114-0548-page-management.md) `2026-11-14`
+- [d] [**20261114-0633-codegen-cli Code generation CLI**](20261114-0633-codegen-cli.md) `2026-11-14`
+- [d] [**20261114-0633-designer-locale Designer Chinese / English switch**](20261114-0633-designer-locale.md) `2026-11-14`
+- [d] [**20261114-0633-blocks Blocks (reusable snippets)**](20261114-0633-blocks.md) `2026-11-14`
+- [d] [**20261114-0633-lowcode-components Low-code components**](20261114-0633-lowcode-components.md) `2026-11-14`
+- [d] [**20261114-0812-material-metas-docs Align the material metas with the component docs**](20261114-0812-material-metas-docs.md) `2026-11-14`
+- [d] [**20261114-1022-material-screenshots Component screenshots for the materials**](20261114-1022-material-screenshots.md) `2026-11-14`
+- [d] [**20261114-1419-audit-fixes Audit fixes: Leaf marker, Dependabot, release order, editor types, builds**](20261114-1419-audit-fixes.md) `2026-11-14`
+- [d] [**20261114-1419-repo-scripts-e2e Material scripts and E2E tests in the repository and CI**](20261114-1419-repo-scripts-e2e.md) `2026-11-14`
+- [d] [**20261114-1419-designer-self-host Designer without third-party CDN**](20261114-1419-designer-self-host.md) `2026-11-14`
+- [d] [**20261114-1419-designer-storage Designer storage interface and project export / import**](20261114-1419-designer-storage.md) `2026-11-14`
+- [d] [**20261114-1419-engine-ext-tests Tests for engine-ext-vue and no global switches**](20261114-1419-engine-ext-tests.md) `2026-11-14`
+- [d] [**20261114-1419-schema-semantics Shared schema semantics for the renderer and the code generator**](20261114-1419-schema-semantics.md) `2026-11-14`
+- [d] [**20261114-1419-renderer-without-leaf Render nodes without the Leaf wrapper**](20261114-1419-renderer-without-leaf.md) `2026-11-14`
+- [d] [**20261203-0232-modern-toolchain Rebuild the toolchain after lowcode-engine-vue**](20261203-0232-modern-toolchain.md) `2026-12-03`
+- [d] [**20261203-0420-fix-type-errors Fix the inherited type errors and type-check in CI**](20261203-0420-fix-type-errors.md) `2026-12-03`
+- [d] [**20261203-0640-merge-vue-repo Move lowcode-engine-vue into this repository**](20261203-0640-merge-vue-repo.md) `2026-12-03`
+- [d] [**20261203-0820-react-app React designer app and engine-first docs**](20261203-0820-react-app.md) `2026-12-03`
+- [d] [**20261203-1100-react-antd-roadmap React 18, Ant Design 6, React 19**](20261203-1100-react-antd-roadmap.md) `2026-12-03`
+- [d] [**20261203-1130-react-18 React 18, our code ready for React 19**](20261203-1130-react-18.md) `2026-12-03`
+- [d] [**20261203-1300-designer-ui-antd Designer UI on Ant Design 6 and Tailwind**](20261203-1300-designer-ui-antd.md) `2026-12-03`
+- [d] [**20261204-0047-redundancy-cleanup Remove deprecated APIs, compatibility branches and duplicated code**](20261204-0047-redundancy-cleanup.md) `2026-12-04`
+- [d] [**20261204-0153-react-source-panel Source panel for the React designer**](20261204-0153-react-source-panel.md) `2026-12-04`
+- [d] [**20261204-0300-react-designer-parity Bring the React designer to the features of the Vue designer**](20261204-0300-react-designer-parity.md) `2026-12-04`
+- [d] [**20261204-0300-dev-watch Rebuild the engine, renderers and plugins in `pnpm dev`**](20261204-0300-dev-watch.md) `2026-12-04`
+- [d] [**20261204-0400-react-function-source Function component syntax in the React source panel**](20261204-0400-react-function-source.md) `2026-12-04`
+- [d] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `2026-12-04`
+- [d] [**20261204-0800-react-codegen React project generation**](20261204-0800-react-codegen.md) `2026-12-04`
+- [d] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `2026-12-04`
+- [d] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `2026-12-04`

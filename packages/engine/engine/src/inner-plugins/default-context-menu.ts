@@ -23,7 +23,7 @@ function getNodesSchema(nodes: IPublicModelNode[]) {
 
 async function getClipboardText(): Promise<IPublicTypeNodeSchema[]> {
   return new Promise((resolve, reject) => {
-    // 使用 Clipboard API 读取剪贴板内容
+    // Read the clipboard via the Clipboard API
     navigator.clipboard.readText().then(
       (text) => {
         try {
@@ -180,7 +180,7 @@ export const defaultContextMenu = (ctx: IPublicModelPluginContext) => {
           return nodes?.length === 1
         },
         disabled: (nodes = []) => {
-          // 获取粘贴数据
+          // Get the paste data
           const node = nodes?.[0]
           return !node.isContainerNode
         },

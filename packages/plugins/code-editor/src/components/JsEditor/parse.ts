@@ -301,7 +301,7 @@ export function parseCode(
   }
 
   const varCount = Object.keys(globalVars).length
-  // 初始化 module
+  // Initialize the module
   if (
     (varCount > 1 && 'defineComponent' in globalVars) ||
     (varCount > 0 && !('defineComponent' in globalVars))
@@ -340,7 +340,7 @@ export function parseCode(
     }
   }
 
-  // 处理组件内容
+  // Process the component body
   if (compNode != null) {
     for (const property of compNode.properties) {
       if (property.computed || property.shorthand) {
@@ -355,7 +355,7 @@ export function parseCode(
           if (value.type === 'ArrowFunctionExpression') {
             if (value.body.type === 'ObjectExpression') {
               /**
-               * // 解析箭头函数语法，且直接返回一个对象字面量
+               * // Parse arrow-function syntax that directly returns an object literal
                * ```js
                * {
                *    data: () => ({
@@ -372,7 +372,7 @@ export function parseCode(
               value.body.body[0].argument.type === 'ObjectExpression'
             ) {
               /**
-               * // 解析箭头函数语法，且直接返回一个对象字面量
+               * // Parse arrow-function syntax that directly returns an object literal
                * ```js
                * {
                *    data: () => {
@@ -393,7 +393,7 @@ export function parseCode(
             value.body.body[0].argument.type === 'ObjectExpression'
           ) {
             /**
-             * // 解析普通函数，且直接返回一个对象字面量
+             * // Parse a regular function that directly returns an object literal
              * ```js
              * {
              *    data() {

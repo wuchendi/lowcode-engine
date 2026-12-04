@@ -7,7 +7,7 @@ import { enUS, zhCN } from './locale'
 
 const plugin = (ctx: IPublicModelPluginContext, options: any) => {
   return {
-    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    // Plugin init function, called right after the engine initializes
     init() {
       const { intl, intlNode, getLocale } = ctx.common.utils.createIntl({
         'en-US': enUS,
@@ -16,7 +16,7 @@ const plugin = (ctx: IPublicModelPluginContext, options: any) => {
       Object.assign(ctx, { intl, intlNode, getLocale })
       const isProjectSchema = (options && options['isProjectSchema']) === true
 
-      // 往引擎增加面板
+      // Add a panel to the engine
       ctx.skeleton.add({
         area: 'leftArea',
         name: 'LowcodePluginSchema',

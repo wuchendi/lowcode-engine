@@ -23,7 +23,7 @@ const defaultEditorOption = {
   options: {
     readOnly: false,
     automaticLayout: true,
-    folding: true, // 默认开启折叠代码功能
+    folding: true, // Enable code folding by default
     lineNumbers: 'on',
     wordWrap: 'off',
     formatOnPaste: true,
@@ -114,7 +114,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
   }
 
   parseFunctionName = (functionString: string) => {
-    // 因为函数格式是固定的，所以可以按照字符换去匹配获取函数名
+    // The function format is fixed, so the name can be extracted by string matching
     return functionString.split('this.')[1]?.split('.')[0]
   }
 
@@ -130,7 +130,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
   }
 
   /**
-   * 渲染按钮(初始状态)
+   * Render the button (initial state)
    */
   renderButton = () => {
     return (
@@ -165,10 +165,10 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
   }
 
   /**
-   * 渲染绑定函数
+   * Render the bound function
    */
   renderBindFunction = () => {
-    // 解析函数名
+    // Parse the function name
     const functionName = this.parseFunctionName(this.props.value?.value ?? '')
     return (
       <div className="function-container">
@@ -192,7 +192,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
   }
 
   /**
-   * 渲染编辑函数按钮(可直接编辑函数内容)
+   * Render the edit-function button (edits the function body directly)
    */
   renderEditFunctionButton = () => {
     return (

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/indent */
 /**
- * 源码导入插件
- * @todo editor 关联 types，并提供详细的出错信息
+ * Source import plugin
+ * @todo link editor types and provide detailed error messages
  */
 
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
@@ -70,7 +70,7 @@ export class DataSourceExport extends PureComponent<
 
     let result = value
     if (_isPlainObject(result)) {
-      // 如果是对象则转化成数组
+      // Convert an object into an array
       result = [result]
     } else if (!_isArray(result)) {
       return []
@@ -87,15 +87,15 @@ export class DataSourceExport extends PureComponent<
 
       if (!dataSourceType) return false
 
-      // 向下兼容
+      // Backward compatibility
       if (dataSourceType.schema) {
-        // 校验失败的数据源，给予用户提示
+        // Notify the user about data sources that failed validation
         const validate = ajv.compile(dataSourceType.schema)
         const valid = validate(dataSource)
         if (!valid) console.warn(validate.errors)
         return valid
       } else {
-        // 用户不传入 schema 校验规则，默认返回 true
+        // Without a user-supplied schema validator, default to true
         return true
       }
     })

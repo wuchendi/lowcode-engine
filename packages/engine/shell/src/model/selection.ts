@@ -19,7 +19,7 @@ export class Selection implements IPublicModelSelection {
   }
 
   /**
-   * 返回选中的节点 id
+   * Ids of the selected nodes
    */
   get selected(): string[] {
     return this[selectionSymbol].selected
@@ -34,7 +34,7 @@ export class Selection implements IPublicModelSelection {
   }
 
   /**
-   * 选中指定节点（覆盖方式）
+   * Select the given node (replacing the selection)
    * @param id
    */
   select(id: string): void {
@@ -42,7 +42,7 @@ export class Selection implements IPublicModelSelection {
   }
 
   /**
-   * 批量选中指定节点们
+   * Select the given nodes in batch
    * @param ids
    */
   selectAll(ids: string[]): void {
@@ -50,7 +50,7 @@ export class Selection implements IPublicModelSelection {
   }
 
   /**
-   * 移除选中的指定节点
+   * Remove the given node from the selection
    * @param id
    */
   remove(id: string): void {
@@ -58,14 +58,14 @@ export class Selection implements IPublicModelSelection {
   }
 
   /**
-   * 清除所有选中节点
+   * Clear all selected nodes
    */
   clear(): void {
     this[selectionSymbol].clear()
   }
 
   /**
-   * 判断是否选中了指定节点
+   * Whether the given node is selected
    * @param id
    * @returns
    */
@@ -74,7 +74,7 @@ export class Selection implements IPublicModelSelection {
   }
 
   /**
-   * 选中指定节点（增量方式）
+   * Select the given node (adding to the selection)
    * @param id
    */
   add(id: string): void {
@@ -82,7 +82,7 @@ export class Selection implements IPublicModelSelection {
   }
 
   /**
-   * 获取选中的节点实例
+   * Get the selected node instances
    * @returns
    */
   getNodes(): IPublicModelNode[] {
@@ -98,7 +98,7 @@ export class Selection implements IPublicModelSelection {
   }
 
   /**
-   * 获取选区的顶层节点
+   * Get the top-level nodes of the selection
    * for example:
    *  getNodes() returns [A, subA, B], then
    *  getTopNodes() will return [A, B], subA will be removed

@@ -53,7 +53,7 @@ export function ContextMenu({
     return <>{children}</>
   }
 
-  // 克隆 children 并添加 onContextMenu 事件处理器
+  // Clone children and attach the onContextMenu handler
   const childrenWithContextMenu = React.Children.map(children, (child) =>
     React.cloneElement(
       child as React.ReactElement<{ onContextMenu?: typeof handleContextMenu }>,

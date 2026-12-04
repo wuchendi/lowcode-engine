@@ -20,7 +20,7 @@ function getComputePropertyValue(
 }
 
 /**
- * 获取提示属性值
+ * Get the placeholder value
  * @param field
  * @param property
  */
@@ -69,7 +69,7 @@ export function isEmptyValue(value: unknown) {
 }
 
 /**
- * 将驼峰写法改成xx-xx的css命名写法
+ * Convert camelCase to kebab-case CSS naming
  * @param styleKey
  */
 export function toLine(styleKey: string) {
@@ -81,7 +81,7 @@ export function toHump(name: string) {
 }
 
 /**
- * rgba转16进制
+ * Convert rgba to hex
  * @param color
  */
 export function hexify(color: string) {
@@ -125,14 +125,14 @@ export function parseToStyleData(cssCode: string) {
     for (const key in cssJsonData) {
       styleData[toHump(key)] = cssJsonData[key]
     }
-    // 转化key
+    // Convert the key
   } catch (e) {
     console.error(e)
   }
 
   return styleData
 }
-// 多参数样式解析单个参数
+// Parse a single part of a multi-value style
 export const parseValue = (
   styleValue: string | number | undefined,
   valueIndex: number,
@@ -144,7 +144,7 @@ export const parseValue = (
   return unifiedValue === 'auto' ? null : unifiedValue
 }
 
-// 去除一下单位
+// Strip the unit
 export const unifyValue = (value: string) => {
   if (/^-?\d+px$/.test(value)) {
     return value.replace('px', '')
@@ -152,10 +152,10 @@ export const unifyValue = (value: string) => {
   return value
 }
 
-// 规范手动输入的css样式
+// Normalize manually entered CSS
 export const unifyStyle = (value: string) => {
   if (!value) return
-  // 首部空格去除，多属性间重复空格合并
+  // Trim leading spaces and collapse repeated spaces between properties
   return value.trimStart().replace(/\s+/g, ' ')
 }
 

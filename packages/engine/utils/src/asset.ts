@@ -18,7 +18,7 @@ export { AssetLevel, AssetLevels, AssetType } from '@cdlab996/lowcode-types'
 
 import { createDefer } from './create-defer'
 import { isCSSUrl } from './is-css-url'
-// API 向下兼容
+// Backward-compatible API
 import { evaluate, load } from './script'
 
 export function isAssetItem(obj: any): obj is AssetItem {
@@ -307,13 +307,13 @@ export class AssetLoader {
     return isUrl ? load(content, scriptType) : evaluate(content, scriptType)
   }
 
-  // todo 补充类型
+  // todo: add types
   async loadAsyncLibrary(asyncLibraryMap: Record<string, any>) {
     const promiseList: any[] = []
     const libraryKeyList: any[] = []
     const pkgs: any[] = []
     for (const key in asyncLibraryMap) {
-      // 需要异步加载
+      // Needs async loading
       if (asyncLibraryMap[key].async) {
         promiseList.push(window[asyncLibraryMap[key].library])
         libraryKeyList.push(asyncLibraryMap[key].library)

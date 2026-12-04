@@ -27,9 +27,9 @@ export class Event implements IPublicApiEvent {
   }
 
   /**
-   * 监听事件
-   * @param event 事件名称
-   * @param listener 事件回调
+   * Listen to an event
+   * @param event event name
+   * @param listener event callback
    */
   on(event: string, listener: (...args: any[]) => void): IPublicTypeDisposable {
     if (isPluginEventName(event)) {
@@ -43,9 +43,9 @@ export class Event implements IPublicApiEvent {
   }
 
   /**
-   * 监听事件，会在其他回调函数之前执行
-   * @param event 事件名称
-   * @param listener 事件回调
+   * Listen to an event; runs before the other callbacks
+   * @param event event name
+   * @param listener event callback
    */
   prependListener(
     event: string,
@@ -62,18 +62,18 @@ export class Event implements IPublicApiEvent {
   }
 
   /**
-   * 取消监听事件
-   * @param event 事件名称
-   * @param listener 事件回调
+   * Stop listening to an event
+   * @param event event name
+   * @param listener event callback
    */
   off(event: string, listener: (...args: any[]) => void) {
     this[eventBusSymbol].off(event, listener)
   }
 
   /**
-   * 触发事件
-   * @param event 事件名称
-   * @param args 事件参数
+   * Emit an event
+   * @param event event name
+   * @param args event arguments
    * @returns
    */
   emit(event: string, ...args: any[]) {

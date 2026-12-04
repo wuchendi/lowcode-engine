@@ -71,7 +71,6 @@ export class DataSourceList extends PureComponent<
     this.serviceS = this.context?.stateService?.subscribe?.((state) => {
       this.setState({ current: state })
       /* if (state.value === 'idle') {
-          console.log('idle', this.props.dataSource);
           this.setState({
             dataSource: this.props.dataSource
           });
@@ -136,14 +135,12 @@ export class DataSourceList extends PureComponent<
   }
 
   handleStartDrag = (dragId: string) => {
-    // TODO 响应两次
-    // console.log('start drag', dragId);
+    // TODO fires twice
     this.setState({ dragId })
     // this.setState({ dataSource: this.state.dataSource.slice() });
   }
 
   handleDragOver = (dragOverId: string) => {
-    // console.log('drag over', dragOverId);
     this.setState(({ dataSource }) => {
       const nextDataSource = dataSource.slice()
       const fromItemIndex = nextDataSource.findIndex(

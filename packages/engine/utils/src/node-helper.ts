@@ -1,4 +1,4 @@
-// 仅使用类型
+// Types only
 import type { IPublicModelNode } from '@cdlab996/lowcode-types'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 
@@ -19,10 +19,10 @@ export const getClosestNode = <
 }
 
 /**
- * 判断节点是否可被点击
- * @param {Node} node 节点
- * @param {unknown} e 点击事件
- * @returns {boolean} 是否可点击，true表示可点击
+ * Whether the node can be clicked
+ * @param {Node} node node
+ * @param {unknown} e click event
+ * @returns {boolean} whether it can be clicked; true means clickable
  */
 export function canClickNode<Node = IPublicModelNode>(
   node: Node,

@@ -23,10 +23,10 @@ export default class LeftFloatPane extends Component<{
     const { area } = this.props
     const triggerClose = (e: any) => {
       if (!area.visible) return
-      // 当 MouseEvent 的 target 为「插入占位符」时，不关闭当前 panel
+      // Do not close the current panel when the MouseEvent target is the insertion placeholder
       if (e.originalEvent?.target?.classList.contains('insertion')) return
-      // 假如当前操作 target 祖先节点中有属性 data-keep-visible-while-dragging="true" 代表该 target 所属 panel
-      // 不希望 target 在 panel 范围内拖拽时关闭 panel
+      // If an ancestor of the target has data-keep-visible-while-dragging="true", the panel owning the target
+      // should not close while the target is dragged inside the panel
       const panelElem = e.originalEvent?.target.closest(
         'div[data-keep-visible-while-dragging="true"]',
       )
@@ -51,7 +51,7 @@ export default class LeftFloatPane extends Component<{
         if (this.shell?.contains(target)) {
           return true
         }
-        // 点击了 iframe 内容，算失焦
+        // Clicking inside the iframe counts as losing focus
         if (
           (
             document.querySelector(
@@ -68,15 +68,15 @@ export default class LeftFloatPane extends Component<{
         ) {
           return false
         }
-        // 点击设置区
+        // Clicked the settings area
         if (document.querySelector('.lc-right-area')?.contains(target)) {
           return false
         }
-        // 点击非编辑区域的popup/dialog,插件栏左侧等不触发失焦
+        // Clicking a popup/dialog outside the editing area, the left plugin bar, etc. does not blur
         if (!document.querySelector('.lc-workbench')?.contains(target)) {
           return true
         }
-        // 排除设置区，iframe 之后，都不算失焦
+        // Apart from the settings area and the iframe, nothing counts as losing focus
         if (document.querySelector('.lc-workbench-body')?.contains(target)) {
           return true
         }
@@ -101,8 +101,8 @@ export default class LeftFloatPane extends Component<{
     const { area } = this.props
     if (area.visible) {
       this.focusing?.active()
-      // 关闭当前fixed区域的面板
-      // TODO: 看看有没有更合适的地方
+      // Close the panel in the current fixed area
+      // TODO: find a better place for this
       const fixedContainer = area?.skeleton?.leftFixedArea?.container
       const currentFixed = fixedContainer?.current
       if (currentFixed) {

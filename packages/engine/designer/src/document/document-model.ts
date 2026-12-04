@@ -67,7 +67,7 @@ export class DocumentModel
       | 'detecting'
       | 'checkNesting'
       | 'getNodeById'
-      // 以下属性在内部的 document 中不存在
+      // The following properties do not exist on the internal document
       | 'exportSchema'
       | 'importSchema'
       | 'onAddNode'
@@ -82,27 +82,27 @@ export class DocumentModel
     >
 {
   /**
-   * 根节点 类型有：Page/Component/Block
+   * Root node; type is one of Page/Component/Block
    */
   rootNode: IRootNode | null
 
   /**
-   * 文档编号
+   * Document id
    */
   id: string = uniqueId('doc')
 
   /**
-   * 选区控制
+   * Selection control
    */
   readonly selection: ISelection = new Selection(this)
 
   /**
-   * 操作记录控制
+   * History control
    */
   readonly history: IHistory
 
   /**
-   * 模态节点管理
+   * Modal node management
    */
   modalNodesManager: IModalNodesManager
 
@@ -119,7 +119,7 @@ export class DocumentModel
   private emitter: IEventBus
 
   /**
-   * 模拟器
+   * Simulator
    */
   get simulator(): ISimulatorHost | null {
     return this.project.simulator
@@ -182,14 +182,14 @@ export class DocumentModel
   }
 
   /**
-   * 投放插入位置标记
+   * Drop insertion location marker
    */
   get dropLocation() {
     return this._dropLocation
   }
 
   /**
-   * 导出 schema 数据
+   * Export the schema data
    */
   get schema(): IPublicTypeRootSchema {
     return this.rootNode?.schema as any
@@ -200,21 +200,21 @@ export class DocumentModel
   private _suspensed = false
 
   /**
-   * 是否为非激活状态
+   * Whether it is inactive
    */
   get suspensed(): boolean {
     return this._suspensed || !this._opened
   }
 
   /**
-   * 与 suspensed 相反，是否为激活状态，这个函数可能用的更多一点
+   * Opposite of suspensed: whether it is active. Probably used more often
    */
   get active(): boolean {
     return !this._suspensed
   }
 
   /**
-   * 是否打开
+   * Whether it is open
    */
   get opened() {
     return this._opened
@@ -315,7 +315,7 @@ export class DocumentModel
   }
 
   /**
-   * 生成唯一 id
+   * Generate a unique id
    */
   nextId(possibleId: string | undefined): string {
     let id = possibleId
@@ -327,21 +327,21 @@ export class DocumentModel
   }
 
   /**
-   * 根据 id 获取节点
+   * Get a node by id
    */
   getNode(id: string): INode | null {
     return this._nodesMap.get(id) || null
   }
 
   /**
-   * 根据 id 获取节点
+   * Get a node by id
    */
   getNodeCount(): number {
     return this._nodesMap?.size
   }
 
   /**
-   * 是否存在节点
+   * Whether the node exists
    */
   hasNode(id: string): boolean {
     const node = this.getNode(id)
@@ -357,7 +357,7 @@ export class DocumentModel
   }
 
   /**
-   * 根据 schema 创建一个节点
+   * Create a node from a schema
    */
   createNode<T = INode, S = IPublicTypeNodeSchema>(data: S): T {
     let schema: any
@@ -377,7 +377,7 @@ export class DocumentModel
     /* istanbul ignore next */
     if (schema.id) {
       node = this.getNode(schema.id)
-      // TODO: 底下这几段代码似乎永远都进不去
+      // TODO: the code below seems to be unreachable
       if (node && node.componentName === schema.componentName) {
         if (node.parent) {
           node.internalSetParent(null, false)
@@ -407,7 +407,7 @@ export class DocumentModel
   }
 
   /**
-   * 插入一个节点
+   * Insert a node
    */
   insertNode(
     parent: INode,
@@ -419,7 +419,7 @@ export class DocumentModel
   }
 
   /**
-   * 插入多个节点
+   * Insert multiple nodes
    */
   insertNodes(
     parent: INode,
@@ -431,7 +431,7 @@ export class DocumentModel
   }
 
   /**
-   * 移除一个节点
+   * Remove a node
    */
   removeNode(idOrNode: string | INode) {
     let id: string
@@ -450,7 +450,7 @@ export class DocumentModel
   }
 
   /**
-   * 内部方法，请勿调用
+   * Internal method, do not call
    */
   internalRemoveAndPurgeNode(node: INode, useMutator = false) {
     if (!this.nodes.has(node)) {
@@ -465,7 +465,7 @@ export class DocumentModel
   }
 
   /**
-   * 包裹当前选区中的节点
+   * Wrap the nodes in the current selection
    */
   wrapWith(schema: IPublicTypeNodeSchema): INode | null {
     const nodes = this.selection.getTopNodes()
@@ -489,7 +489,7 @@ export class DocumentModel
   import(schema: IPublicTypeRootSchema, checkId = false) {
     const drillDownNodeId = this._drillDownNode?.id
     runWithGlobalEventOff(() => {
-      // TODO: 暂时用饱和式删除，原因是 Slot 节点并不是树节点，无法正常递归删除
+      // TODO: remove exhaustively for now, because Slot nodes are not tree nodes and cannot be removed recursively
       this.nodes.forEach((node) => {
         if (node.isRoot()) return
         this.internalRemoveAndPurgeNode(node, true)
@@ -510,7 +510,7 @@ export class DocumentModel
   }
 
   /**
-   * 导出节点数据
+   * Export node data
    */
   getNodeSchema(id: string): IPublicTypeNodeData | null {
     const node = this.getNode(id)
@@ -521,7 +521,7 @@ export class DocumentModel
   }
 
   /**
-   * 是否已修改
+   * Whether it has been modified
    */
   isModified(): boolean {
     return this.history.isSavePoint()
@@ -540,8 +540,8 @@ export class DocumentModel
   }
 
   /**
-   * 切换激活，只有打开的才能激活
-   * 不激活，打开之后切换到另外一个时发生，比如 tab 视图，切换到另外一个标签页
+   * Toggle activation; only an open document can be active
+   * Deactivation happens when switching to another open document, e.g. another tab in a tab view
    */
   private setSuspense(flag: boolean) {
     if (!this._opened && !flag) {
@@ -563,7 +563,7 @@ export class DocumentModel
   }
 
   /**
-   * 打开，已载入，默认建立时就打开状态，除非手动关闭
+   * Open (loaded); open by default on creation unless closed manually
    */
   open(): DocumentModel {
     const originState = this._opened
@@ -580,7 +580,7 @@ export class DocumentModel
   }
 
   /**
-   * 关闭，相当于 sleep，仍然缓存，停止一切响应，如果有发生的变更没被保存，仍然需要去取数据保存
+   * Close, similar to sleep: still cached but stops responding; unsaved changes still need to be fetched and saved
    */
   close(): void {
     this.setSuspense(true)
@@ -588,7 +588,7 @@ export class DocumentModel
   }
 
   /**
-   * 从项目中移除
+   * Remove from the project
    */
   remove() {
     this.designer.postEvent('document.remove', { id: this.id })
@@ -638,7 +638,7 @@ export class DocumentModel
   }
 
   /**
-   * 检查对象对父级的要求，涉及配置 parentWhitelist
+   * Check the object's requirements on its parent (parentWhitelist config)
    */
   checkNestingUp(parent: INode, obj: IPublicTypeNodeSchema | INode): boolean {
     if (isNode(obj) || isNodeSchema(obj)) {
@@ -654,7 +654,7 @@ export class DocumentModel
   }
 
   /**
-   * 检查投放位置对子级的要求，涉及配置 childWhitelist
+   * Check the drop location's requirements on its children (childWhitelist config)
    */
   checkNestingDown(parent: INode, obj: IPublicTypeNodeSchema | INode): boolean {
     const config = parent.componentMeta
@@ -667,7 +667,7 @@ export class DocumentModel
 
   getComponentsMap(extraComps?: string[]) {
     const componentsMap: IPublicTypeComponentsMap = []
-    // 组件去重
+    // Deduplicate components
     const exsitingMap: { [componentName: string]: boolean } = {}
     for (const node of this._nodesMap.values()) {
       const { componentName } = node || {}
@@ -687,7 +687,7 @@ export class DocumentModel
         }
       }
     }
-    // 合并外界传入的自定义渲染的组件
+    // Merge the externally provided custom-rendered components
     if (Array.isArray(extraComps)) {
       extraComps.forEach((componentName) => {
         if (componentName && !exsitingMap[componentName]) {
@@ -710,14 +710,14 @@ export class DocumentModel
   }
 
   /**
-   * 获取 schema 中的 utils 节点，当前版本不判断页面中使用了哪些 utils，直接返回资产包中所有的 utils
+   * Get the utils node of the schema. This version does not check which utils the page uses; it returns all utils in the asset package
    * @returns
    */
   getUtilsMap() {
     return this.designer?.editor?.get('assets')?.utils?.map((item: any) => ({
       name: item.name,
       type: item.type || 'npm',
-      // TODO 当前只有 npm 类型，content 直接设置为 item.npm，有 function 类型之后需要处理
+      // TODO: only the npm type exists now, so content is set to item.npm directly; handle it once a function type exists
       content: item.npm,
     }))
   }

@@ -53,8 +53,8 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
     setInjectServerHost(options.injectServerHost)
   }
 
-  // inject 已有的设计器插件
-  // 覆盖后续的插件注册逻辑，所有只有本插件后面注册的插件才可以支持 inject 逻辑
+  // Inject the already registered designer plugins
+  // Override the subsequent registration logic, so only plugins registered after this one support injection
   const originalRegister = plugins.register
   plugins.register = async function (
     plugin: IPublicTypePlugin,
@@ -79,12 +79,12 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
   }
 
   return {
-    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    // Plugin init function, called right after the engine initializes
     async init() {
-      // inject 新的设计器插件
+      // Inject new designer plugins
       const configMap = injectedPluginConfigMap
       if (configMap) {
-        // TODO 改为引擎的 onInit 事件
+        // TODO switch to the engine's onInit event
         setTimeout(async () => {
           for (const plugin of Object.values(configMap)) {
             if (plugin) {

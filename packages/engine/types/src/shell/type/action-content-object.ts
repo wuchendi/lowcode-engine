@@ -2,21 +2,21 @@ import type { IPublicModelNode } from '../model'
 import type { IPublicTypeIconType, TipContent } from './'
 
 /**
- * 动作描述
+ * Action description
  */
 export interface IPublicTypeActionContentObject {
   /**
-   * 图标
+   * Icon
    */
   icon?: IPublicTypeIconType
 
   /**
-   * 描述
+   * Description
    */
   title?: TipContent
 
   /**
-   * 执行动作
+   * Run the action
    */
   action?: (currentNode: IPublicModelNode) => void
 }

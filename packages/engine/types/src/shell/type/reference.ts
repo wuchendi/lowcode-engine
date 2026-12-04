@@ -1,36 +1,36 @@
 import type { EitherOr } from '../../utils'
 
 /**
- * 资源引用信息，Npm 的升级版本，
+ * Resource reference; an upgraded version of Npm
  */
 export type IPublicTypeReference = EitherOr<
   {
     /**
-     * 引用资源的 id 标识
+     * Id of the referenced resource
      */
     id: string
     /**
-     * 引用资源的包名
+     * Package name of the referenced resource
      */
     package: string
     /**
-     * 引用资源的导出对象中的属性值名称
+     * Property name in the exports of the referenced resource
      */
     exportName: string
     /**
-     * 引用 exportName 上的子对象
+     * Sub-object of exportName
      */
     subName: string
     /**
-     * 引用的资源主入口
+     * Main entry of the referenced resource
      */
     main?: string
     /**
-     * 是否从引用资源的导出对象中获取属性值
+     * Whether to read the property from the exports of the referenced resource
      */
     destructuring?: boolean
     /**
-     * 资源版本号
+     * Resource version
      */
     version: string
   },

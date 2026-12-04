@@ -157,7 +157,7 @@ export class SettingsPrimaryPane extends Component<
     const { settings } = this.main
     const editor = this.props.engineEditor
     if (!settings || !settings.first) {
-      // 未选中节点，提示选中 或者 显示根节点设置
+      // No node selected: prompt to select one, or show the root node settings
       return (
         <div className="lc-settings-main">
           <div className="lc-settings-notice">
@@ -167,7 +167,7 @@ export class SettingsPrimaryPane extends Component<
       )
     }
 
-    // 当节点被锁定，且未开启锁定后容器可设置属性
+    // The node is locked and container props are not settable after locking
     if (
       settings.isLocked &&
       !engineConfig.get('enableLockedNodeSetting', false)
@@ -191,7 +191,7 @@ export class SettingsPrimaryPane extends Component<
     }
 
     if (!settings.isSameComponent) {
-      // TODO: future support 获取设置项交集编辑
+      // TODO: future support for editing the intersection of setting items
       return (
         <div className="lc-settings-main">
           <div className="lc-settings-notice">

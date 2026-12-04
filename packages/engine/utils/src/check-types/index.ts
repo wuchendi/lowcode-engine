@@ -1,4 +1,4 @@
-// 此模块存放 @cdlab996/lowcode-types 中类型相关判断工具
+// Type guards for the types in @cdlab996/lowcode-types
 export * from './is-action-content-object'
 export * from './is-basic-prop-type'
 export * from './is-component-schema'

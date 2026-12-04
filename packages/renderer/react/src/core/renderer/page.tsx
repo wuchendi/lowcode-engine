@@ -27,7 +27,7 @@ export default function pageRendererFactory(): IBaseRenderComponent {
       snapshot: unknown,
     ) {
       const { __ctx } = this.props
-      // 当编排的时候修改 schema.state 值，需要将最新 schema.state 值 setState
+      // When schema.state is edited during design, setState with the latest schema.state
       if (
         JSON.stringify(prevProps.__schema.state) !=
         JSON.stringify(this.props.__schema.state)

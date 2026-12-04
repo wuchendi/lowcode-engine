@@ -22,7 +22,7 @@ export type SchemaPluginContext = IPublicModelPluginContext & {
 
 interface PluginCodeDiffProps {
   pluginContext: SchemaPluginContext
-  // 是否显示项目级 schema
+  // Whether to show the project-level schema
   showProjectSchema: boolean
 }
 

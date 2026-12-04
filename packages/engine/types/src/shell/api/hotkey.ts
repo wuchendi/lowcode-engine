@@ -6,7 +6,7 @@ import type {
 
 export interface IPublicApiHotkey {
   /**
-   * 获取当前快捷键配置
+   * Get the current hotkey config
    *
    * @experimental
    * @since v1.1.0
@@ -14,10 +14,9 @@ export interface IPublicApiHotkey {
   get callbacks(): IPublicTypeHotkeyCallbacks
 
   /**
-   * 绑定快捷键
    * bind hotkey/hotkeys,
-   * @param combos 快捷键，格式如：['command + s'] 、['ctrl + shift + s'] 等
-   * @param callback 回调函数
+   * @param combos hotkeys, e.g. ['command + s'], ['ctrl + shift + s']
+   * @param callback callback function
    * @param action
    */
   bind(
@@ -27,8 +26,8 @@ export interface IPublicApiHotkey {
   ): IPublicTypeDisposable
 
   /**
-   * 给指定窗口绑定快捷键
-   * @param window 窗口的 window 对象
+   * Bind hotkeys to the given window
+   * @param window the window object
    */
   mount(window: Window): IPublicTypeDisposable
 }

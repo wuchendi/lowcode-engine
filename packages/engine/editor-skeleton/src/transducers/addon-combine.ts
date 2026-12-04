@@ -11,7 +11,7 @@ export default function (
 ): IPublicTypeTransformedComponentMetadata {
   const { componentName, configure = {} } = metadata
 
-  // 如果已经处理过，不再重新执行一遍
+  // Skip if already processed
   if (configure.combined) {
     return metadata
   }
@@ -97,7 +97,7 @@ export default function (
       ),
     })
   }
-  //  通用设置
+  //  General settings
   let propsGroup = props ? [...props] : []
   const basicInfo: any = {}
   if (componentName === 'Slot') {
@@ -237,7 +237,7 @@ export default function (
               eventDataList.map((item) => {
                 field.parent.setPropValue(item.name, {
                   type: 'JSFunction',
-                  // 需要传下入参
+                  // Pass the arguments through
                   value: `function(){return this.${
                     item.relatedEventName
                   }.apply(this,Array.prototype.slice.call(arguments).concat([${

@@ -16,6 +16,6 @@ export interface IPublicTypeRegisteredSetter {
    */
   initialValue?: any | ((field: IPublicModelSettingField) => any)
   recommend?: boolean
-  // 标识是否为动态 setter，默认为 true
+  // whether this is a dynamic setter, defaults to true
   isDynamic?: boolean
 }

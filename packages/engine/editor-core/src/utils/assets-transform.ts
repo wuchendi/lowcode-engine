@@ -6,7 +6,7 @@ import type {
   IPublicTypeRemoteComponentDescription,
 } from '@cdlab996/lowcode-types'
 
-// TODO: 该转换逻辑未来需要消化掉
+// TODO: this transform should be absorbed eventually
 export function assetsTransform(assets: IPublicTypeAssetsJson) {
   const { components, packages } = assets
   const packageMaps = (packages || []).reduce(

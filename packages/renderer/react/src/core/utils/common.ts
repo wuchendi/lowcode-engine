@@ -67,11 +67,11 @@ export function getValue(obj: any, path: string, defaultValue = {}) {
 }
 
 /**
- * 用于处理国际化字符串
- * @param {*} key 语料标识
- * @param {*} values 字符串模版变量
- * @param {*} locale 国际化标识，例如 zh-CN、en-US
- * @param {*} messages 国际化语言包
+ * Resolve an i18n string
+ * @param {*} key message key
+ * @param {*} values template variables
+ * @param {*} locale locale, e.g. zh-CN, en-US
+ * @param {*} messages i18n messages
  */
 export function getI18n(
   key: string,
@@ -87,8 +87,8 @@ export function getI18n(
 }
 
 /**
- * 判断当前组件是否能够设置ref
- * @param {*} Comp 需要判断的组件
+ * Check whether the component accepts a ref
+ * @param {*} Comp component to check
  */
 export function canAcceptsRef(Comp: any) {
   const hasSymbol = typeof Symbol === 'function' && Symbol.for
@@ -146,7 +146,7 @@ export function transformStringToFunction(str: string) {
 }
 
 /**
- * 对象类型JSExpression，支持省略this
+ * Object-type JSExpression; this may be omitted
  * @param str expression in string form
  * @param self scope object
  * @returns funtion
@@ -186,7 +186,7 @@ function parseExpression(a: any, b?: any, c = false) {
     tarStr = tarStr.replace(/this(\W|$)/g, (_a: any, b: any) => `__self${b}`)
     tarStr = contextArr.join('\n') + tarStr
 
-    // 默认调用顶层窗口的parseObj, 保障new Function的window对象是顶层的window对象
+    // Use the top window's parseObj by default so new Function runs against the top-level window
     if (inSameDomain() && (window.parent as any).__newFunc) {
       return (window.parent as any).__newFunc(tarStr)(self)
     }
@@ -278,7 +278,7 @@ export function parseData(
   } else if (typeof schema === 'function') {
     return schema.bind(self)
   } else if (typeof schema === 'object') {
-    // 对于undefined及null直接返回
+    // Return undefined and null as is
     if (!schema) {
       return schema
     }

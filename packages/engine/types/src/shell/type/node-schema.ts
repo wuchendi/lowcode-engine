@@ -4,47 +4,47 @@ import type {
   IPublicTypePropsMap,
 } from './'
 
-// 转换成一个 .jsx 文件内 React Class 类 render 函数返回的 jsx 代码
+// converted to the jsx returned by the render function of a React class in a .jsx file
 /**
- * 搭建基础协议 - 单个组件树节点描述
+ * Base building protocol - a single component tree node
  */
 export interface IPublicTypeNodeSchema {
   id?: string
 
   /**
-   * 组件名称 必填、首字母大写
+   * Component name; required, capitalized
    */
   componentName: string
 
   /**
-   * 组件属性对象
+   * Component props
    */
   props?: {
     children?: IPublicTypeNodeData | IPublicTypeNodeData[]
   } & IPublicTypePropsMap // | PropsList;
 
   /**
-   * 渲染条件
+   * Render condition
    */
   condition?: IPublicTypeCompositeValue
 
   /**
-   * 循环数据
+   * Loop data
    */
   loop?: IPublicTypeCompositeValue
 
   /**
-   * 循环迭代对象、索引名称 ["item", "index"]
+   * Loop item and index names, e.g. ["item", "index"]
    */
   loopArgs?: [string, string]
 
   /**
-   * 子节点
+   * Children
    */
   children?: IPublicTypeNodeData | IPublicTypeNodeData[]
 
   /**
-   * 是否锁定
+   * Whether it is locked
    */
   isLocked?: boolean
 
@@ -56,6 +56,6 @@ export interface IPublicTypeNodeSchema {
   locked?: boolean
   hidden?: boolean
 
-  /** @experimental 编辑态内部使用 */
+  /** @experimental internal use in edit mode */
   __ctx?: any
 }

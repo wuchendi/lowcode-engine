@@ -27,53 +27,53 @@ export type IPublicTypeUtilItem =
   | IPublicTypeExternalUtils
 export type IPublicTypeUtilsMap = IPublicTypeUtilItem[]
 /**
- * 应用描述
+ * Application schema
  */
 
 export interface IPublicTypeProjectSchema<T = IPublicTypeRootSchema> {
   id?: string
   /**
-   * 当前应用协议版本号
+   * Protocol version of the application
    */
   version: string
   /**
-   * 当前应用所有组件映射关系
+   * Component mapping of the application
    */
   componentsMap: IPublicTypeComponentsMap
   /**
-   * 描述应用所有页面、低代码组件的组件树
-   * 低代码业务组件树描述
-   * 是长度固定为 1 的数组，即数组内仅包含根容器的描述（低代码业务组件容器类型）
+   * Component trees of all pages and low-code components of the application
+   * Low-code business component tree:
+   * an array of length 1 that holds only the root container (a low-code business component container)
    */
   componentsTree: T[]
   /**
-   * 国际化语料
+   * i18n messages
    */
   i18n?: IPublicTypeI18nMap
   /**
-   * 应用范围内的全局自定义函数或第三方工具类扩展
+   * Application-wide custom functions or third-party utilities
    */
   utils?: IPublicTypeUtilsMap
   /**
-   * 应用范围内的全局常量
+   * Application-wide constants
    */
   constants?: IPublicTypeJSONObject
   /**
-   * 应用范围内的全局样式
+   * Application-wide styles
    */
   css?: string
   /**
-   * 当前应用的公共数据源
+   * Shared data sources of the application
    */
   dataSource?: DataSource
   /**
-   * 当前应用配置信息
+   * Application config
    *
-   * TODO: 需要在后续版本中移除 `Record<string, unknown>` 类型签名
+   * TODO: remove the `Record<string, unknown>` signature in a later version
    */
   config?: IPublicTypeAppConfig & Record<string, unknown>
   /**
-   * 当前应用元数据信息
+   * Application metadata
    */
   meta?: Record<string, any>
 }

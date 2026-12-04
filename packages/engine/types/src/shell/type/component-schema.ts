@@ -1,7 +1,7 @@
 import type { IPublicTypeContainerSchema } from './'
 
 /**
- * 低代码业务组件容器
+ * Low-code business component container
  */
 
 export interface IPublicTypeComponentSchema extends IPublicTypeContainerSchema {

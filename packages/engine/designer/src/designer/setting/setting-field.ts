@@ -156,7 +156,7 @@ export class SettingField extends SettingPropEntry {
     this._items = []
   }
 
-  // 创建子配置项，通常用于 object/array 类型数据
+  // Create child setting items, usually for object/array data
   createField(config: IPublicTypeFieldConfig): ISettingField {
     this.settingFieldCollector?.(
       getSettingFieldCollectorKey(this.parent, config),

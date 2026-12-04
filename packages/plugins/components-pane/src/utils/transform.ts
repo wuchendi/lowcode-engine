@@ -64,7 +64,7 @@ export default function transform(raw: any, t: (input?: Text) => string) {
 
   const snippets: SnippetMeta[] = []
   const groups: SortedGroups[] = []
-  // 如果 assets 有 sort 属性，则表示为符合新协议规范的 assets
+  // If assets has a sort property, it follows the new protocol spec
   if (raw?.sort?.groupList && raw?.sort?.categoryList) {
     const map = {} as any
     groupList = raw.sort.groupList

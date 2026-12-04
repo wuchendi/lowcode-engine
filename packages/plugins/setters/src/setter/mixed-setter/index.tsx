@@ -238,7 +238,7 @@ export default class MixedSetter extends Component<
         return
       }
     } else {
-      // 变量类型直接设undefined会引起初始值变化
+      // Setting a variable type to undefined directly would change the initial value
       if (name !== this.used) {
         // reset value
         field.setValue(undefined)
@@ -249,14 +249,14 @@ export default class MixedSetter extends Component<
     }
 
     const usedSetter = this.setters.find((item) => item.name === usedName)
-    // 获取该setter的返回值类型
+    // Get this setter's value type
     const usedValueType = usedSetter?.valueType || ['string']
 
     const setter = this.setters.find((item) => item.name === name)
 
     const valueType = setter?.valueType || ['string']
 
-    // 两个 setter 的值类型相同时保留当前值
+    // Keep the current value when both setters share a value type
     const fieldValue = usedValueType.some((item) => valueType.includes(item))
       ? field.getValue()
       : undefined
@@ -358,7 +358,7 @@ export default class MixedSetter extends Component<
         ? intlNode('Binded: {expr}', { expr: field.getValue()?.value })
         : intlNode('Variable Binding')
       if (n === 1) {
-        // =1: 原地展示<当前绑定的值，点击调用 VariableSetter.show>，icon 高亮是否->isUseVaiable，点击 VariableSetter.show
+        // =1: show <the bound value, click calls VariableSetter.show> in place; icon highlight -> isUseVaiable; click calls VariableSetter.show
         setterContent = (
           <a
             onClick={() => {
@@ -369,7 +369,7 @@ export default class MixedSetter extends Component<
           </a>
         )
       } else {
-        // =2: 另外一个 Setter 原地展示，icon 高亮，点击弹出调用 VariableSetter.show
+        // =2: show the other setter in place, icon highlighted; click calls VariableSetter.show
         // FIXME! use variable placeholder setter
 
         const otherSetter = this.setters.find(
@@ -392,7 +392,7 @@ export default class MixedSetter extends Component<
         />
       )
     } else {
-      // >=3: 原地展示当前 setter<当前绑定的值，点击调用 VariableSetter.show>，icon tip 提示绑定的值，点击展示切换 Setter，点击其它 setter 直接切换，点击 Variable Setter-> VariableSetter.show
+      // >=3: show the current setter <the bound value, click calls VariableSetter.show> in place; the icon tip shows the bound value; click shows the setter switcher, clicking another setter switches to it, clicking Variable Setter -> VariableSetter.show
       const currentSetter =
         !this.used && field.isUseVariable()
           ? this.setters.find((item) => item.name === 'VariableSetter')

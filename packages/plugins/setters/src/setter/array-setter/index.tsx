@@ -21,8 +21,8 @@ interface ArraySetterState {
 }
 
 /**
- * onItemChange 用于 ArraySetter 的单个 index 下的数据发生变化，
- * 因此 target.path 的数据格式必定为 [propName1, propName2, arrayIndex, key?]。
+ * onItemChange handles a data change at a single index of ArraySetter,
+ * so target.path is always [propName1, propName2, arrayIndex, key?].
  * The index is the item's current key (kept equal to its position on remove
  * and sort), read at call time.
  *

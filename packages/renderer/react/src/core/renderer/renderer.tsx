@@ -167,7 +167,7 @@ export default function rendererFactory(): IRenderComponent {
       if (isEmpty(schema)) {
         return null
       }
-      // 兼容乐高区块模板
+      // Compatibility with Lego block templates
       if (schema.componentName !== 'Div' && !isFileSchema(schema)) {
         logger.error(
           'The root component name needs to be one of Page、Block、Component, please check the schema: ',

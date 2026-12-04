@@ -37,7 +37,7 @@ export default function addonRendererFactory(): IBaseRenderComponent {
         })
         return
       }
-      // 注册插件
+      // Register the addon
       this.addonKey = props.config.addonKey
       this.appHelper.addons = this.appHelper.addons || {}
       this.appHelper.addons[this.addonKey] = this
@@ -49,7 +49,7 @@ export default function addonRendererFactory(): IBaseRenderComponent {
 
     async componentWillUnmount() {
       super.componentWillUnmount?.apply(this, [...arguments] as any)
-      // 注销插件
+      // Unregister the addon
       const config = this.props.config || {}
       if (config && this.appHelper.addons) {
         delete this.appHelper.addons[config.addonKey]

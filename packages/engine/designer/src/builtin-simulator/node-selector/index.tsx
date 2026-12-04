@@ -32,7 +32,7 @@ export default class InstanceNodeSelector extends React.Component<
     })
   }
 
-  // 获取节点的父级节点（最多获取 5 层）
+  // Get the node's ancestors (at most 5 levels)
   getParentNodes = (node: INode) => {
     const parentNodes: any[] = []
     const focusNode = node.document?.focusNode

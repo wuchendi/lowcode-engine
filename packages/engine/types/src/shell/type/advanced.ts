@@ -7,32 +7,31 @@ import type {
 } from './'
 
 /**
- * 高级特性配置
+ * Advanced feature config
  */
 export interface IPublicTypeAdvanced {
   /**
-   * 配置 callbacks 可捕获引擎抛出的一些事件，例如 onNodeAdd、onResize 等
    * callbacks/hooks which can be used to do
    * things on some special ocations like onNodeAdd or onResize
    */
   callbacks?: IPublicTypeCallbacks
 
   /**
-   * 拖入容器时，自动带入 children 列表
+   * Children automatically added when dropped into a container
    */
   initialChildren?:
     | IPublicTypeNodeData[]
     | ((target: IPublicModelNode) => IPublicTypeNodeData[])
 
   /**
-   * 样式 及 位置，handle 上必须有明确的标识以便事件路由判断，或者主动设置事件独占模式
-   * NWSE 是交给引擎计算放置位置，ReactElement 必须自己控制初始位置
+   * Style and position: a handle must carry a clear marker for event routing, or claim exclusive event mode itself
+   * NWSE lets the engine compute the position; a ReactElement must control its own initial position
    *
-   * 用于配置设计器中组件 resize 操作工具的样式和内容
-   * - hover 时控制柄高亮
-   * - mousedown 时请求独占
-   * - dragstart 请求通用 resizing 控制 请求 hud 显示
-   * - drag 时 计算并设置效果，更新控制柄位置
+   * Configures the style and content of the component resize handles in the designer
+   * - highlight the handle on hover
+   * - request exclusive mode on mousedown
+   * - on dragstart, request generic resizing control and the HUD
+   * - on drag, compute and apply the effect and update the handle position
    */
   getResizingHandlers?: (currentNode: any) =>
     | Array<{
@@ -44,7 +43,7 @@ export interface IPublicTypeAdvanced {
     | ReactElement[]
 
   /**
-   * 是否绝对布局容器，还未进入协议
+   * Whether this is an absolute-layout container; not in the spec yet
    * @experimental not in spec yet
    */
   isAbsoluteLayoutContainer?: boolean
@@ -56,13 +55,13 @@ export interface IPublicTypeAdvanced {
   hideSelectTools?: boolean
 
   /**
-   * Live Text Editing：如果 children 内容是纯文本，支持双击直接编辑
+   * Live Text Editing: when children is plain text, double-click to edit it in place
    * @experimental not in spec yet
    */
   liveTextEditing?: IPublicTypeLiveTextEditingConfig[]
 
   /**
-   * TODO: 补充文档
+   * TODO: add docs
    * @experimental not in spec yet
    */
   view?: ComponentType<any>

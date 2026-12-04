@@ -105,7 +105,7 @@ export default class Viewport implements IViewport {
   private _scale = 1
 
   /**
-   * 缩放比例
+   * Scale ratio
    */
   get scale(): number {
     return this._scale
@@ -156,7 +156,7 @@ export default class Viewport implements IViewport {
   private _scrollTarget?: ScrollTarget
 
   /**
-   * 滚动对象
+   * Scroll target
    */
   get scrollTarget(): ScrollTarget | undefined {
     return this._scrollTarget

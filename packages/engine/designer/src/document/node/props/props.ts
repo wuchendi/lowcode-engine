@@ -81,7 +81,7 @@ export class Props
   readonly owner: INode
 
   /**
-   * 元素个数
+   * Number of elements
    */
   get size() {
     return this.items.length
@@ -234,17 +234,17 @@ export class Props
   }
 
   /**
-   * 根据 path 路径查询属性
+   * Query a prop by path
    *
-   * @param createIfNone 当没有的时候，是否创建一个
+   * @param createIfNone whether to create one if it does not exist
    */
   query(path: string, createIfNone = true): IProp | null {
     return this.get(path, createIfNone)
   }
 
   /**
-   * 获取某个属性，如果不存在，临时获取一个待写入
-   * @param createIfNone 当没有的时候，是否创建一个
+   * Get a prop; if it does not exist, get a temporary one to write to
+   * @param createIfNone whether to create one if it does not exist
    */
   get(path: string, createIfNone = false): IProp | null {
     let entry = path
@@ -271,7 +271,7 @@ export class Props
   }
 
   /**
-   * 删除项
+   * Delete an item
    */
   delete(prop: IProp): void {
     const i = this.items.indexOf(prop)
@@ -282,7 +282,7 @@ export class Props
   }
 
   /**
-   * 删除 key
+   * Delete a key
    */
   deleteKey(key: string): void {
     this.items = this.items.filter((item, i) => {
@@ -296,7 +296,7 @@ export class Props
   }
 
   /**
-   * 添加值
+   * Add a value
    */
   add(
     value: IPublicTypeCompositeValue | null,
@@ -310,14 +310,14 @@ export class Props
   }
 
   /**
-   * 是否存在 key
+   * Whether the key exists
    */
   has(key: string): boolean {
     return this.maps.has(key)
   }
 
   /**
-   * 迭代器
+   * Iterator
    */
   [Symbol.iterator](): { next(): { value: IProp } } {
     let index = 0
@@ -340,7 +340,7 @@ export class Props
   }
 
   /**
-   * 遍历
+   * Iterate
    */
   forEach(fn: (item: IProp, key: number | string | undefined) => void): void {
     this.items.forEach((item) => {
@@ -349,7 +349,7 @@ export class Props
   }
 
   /**
-   * 遍历
+   * Iterate
    */
   map<T>(fn: (item: IProp, key: number | string | undefined) => T): T[] | null {
     return this.items.map((item) => {
@@ -364,7 +364,7 @@ export class Props
   }
 
   /**
-   * 回收销毁
+   * Purge and destroy
    */
   purge() {
     if (this.purged) {
@@ -375,29 +375,29 @@ export class Props
   }
 
   /**
-   * 获取某个属性, 如果不存在，临时获取一个待写入
-   * @param createIfNone 当没有的时候，是否创建一个
+   * Get a prop; if it does not exist, get a temporary one to write to
+   * @param createIfNone whether to create one if it does not exist
    */
   getProp(path: string, createIfNone = true): IProp | null {
     return this.query(path, createIfNone) || null
   }
 
   /**
-   * 获取单个属性值
+   * Get a single prop value
    */
   getPropValue(path: string): any {
     return this.getProp(path, false)?.value
   }
 
   /**
-   * 设置单个属性值
+   * Set a single prop value
    */
   setPropValue(path: string, value: any) {
     this.getProp(path, true)!.setValue(value)
   }
 
   /**
-   * 获取 props 对应的 node
+   * Get the node owning these props
    */
   getNode() {
     return this.owner

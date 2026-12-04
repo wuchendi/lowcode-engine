@@ -24,9 +24,9 @@ export class Hotkey implements IPublicApiHotkey {
   }
 
   /**
-   * 绑定快捷键
-   * @param combos 快捷键，格式如：['command + s'] 、['ctrl + shift + s'] 等
-   * @param callback 回调函数
+   * Bind a hotkey
+   * @param combos hotkeys, e.g. ['command + s'], ['ctrl + shift + s']
+   * @param callback callback
    * @param action
    * @returns
    */
@@ -42,8 +42,8 @@ export class Hotkey implements IPublicApiHotkey {
   }
 
   /**
-   * 给指定窗口绑定快捷键
-   * @param window 窗口的 window 对象
+   * Bind hotkeys on the given window
+   * @param window the window object
    */
   mount(window: Window) {
     return this[hotkeySymbol].mount(window)

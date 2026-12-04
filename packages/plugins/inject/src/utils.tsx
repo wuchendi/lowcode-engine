@@ -30,7 +30,7 @@ window[jsonpFlag] = function addComponents(component) {
 let injectServerHost = '127.0.0.1'
 
 const searchParams = new URLSearchParams(window.location.search)
-// 是否需要开启 inject 逻辑
+// Whether injection is enabled
 
 export const needInject =
   searchParams.has('debug') || (window as any).injectConfig
@@ -39,7 +39,6 @@ let urlCache: any[] | null = null
 
 export function setInjectServerHost(finalInjectServerHost) {
   injectServerHost = finalInjectServerHost
-  console.log('inject server host', injectServerHost)
 }
 
 export interface InjectOptions {
@@ -53,7 +52,7 @@ export interface InjectedResource {
   module: any
 }
 
-// 获取 inject 资源的 url，格式：['url1', 'url2']
+// Get the inject resource urls, format: ['url1', 'url2']
 function getInjectUrls(
   resourceType,
   type = 'url',
@@ -153,7 +152,7 @@ function loadComponentFromSources(sources) {
   return Promise.all(sources.map((url) => promiseLoadScript(url)))
 }
 
-// 获取 inject 的资源，格式 [{name, module, pluginType}]
+// Get the inject resources, format: [{name, module, pluginType}]
 export async function getInjectedResource(
   type,
   injectOptions?: InjectOptions,
@@ -207,7 +206,7 @@ function envFilter(injects) {
     (window.pageConfig && window.pageConfig.device) ||
     'web'
   if (device === 'both') {
-    // 乐高有双端的能力，开启后 device 是 both
+    // Lego supports both platforms; when enabled, device is both
     device = /Mobile/.test(window.navigator.userAgent) ? 'mobile' : 'web'
   }
 
@@ -220,17 +219,17 @@ function envFilter(injects) {
 
   return injects.filter((item) => {
     if (env === 'design') {
-      // 设计器不需要注入组件的 view 和 vu
+      // The designer does not need to inject the view and vu of components
       if (['utils'].indexOf(item.type) >= 0) {
         return false
       }
-      // 注入指定的 prototype
+      // Inject the specified prototype
       if (item.type === 'prototype') {
         if (item.subType && item.subType !== prototypeKey) {
           return false
         }
         if (!item.subType && prototypeKey) {
-          // 看有没有对应的 prototype.js 如果没有则用默认的
+          // Use the matching prototype.js if present, otherwise the default one
           const proto = injects.find(
             (item2) =>
               item2.packageName === item.packageName &&
@@ -244,11 +243,11 @@ function envFilter(injects) {
       }
     }
     if (env === 'preview') {
-      // 预览不需要注入 prototype、vp、setter、pane
+      // Preview does not need to inject prototype, vp, setter or pane
       if (['prototype', 'plugin', 'setter', 'pane'].indexOf(item.type) >= 0) {
         return false
       }
-      // PC 端应用不需要加载 view.mobile
+      // PC apps do not need to load view.mobile
       if (
         device === 'web' &&
         item.type === 'view' &&
@@ -256,13 +255,13 @@ function envFilter(injects) {
       ) {
         return false
       }
-      // 移动端应用如果有 view.mobile 则不需要加载 view，否则还是加载 view
+      // Mobile apps load view.mobile instead of view when available, otherwise view
       if (
         device === 'mobile' &&
         item.type === 'view' &&
         item.subType !== 'mobile'
       ) {
-        // 看当前组件有没有 view.mobile
+        // Check whether the current component has view.mobile
         const viewMobile = injects.find(
           (item2) =>
             item2.packageName === item.packageName &&

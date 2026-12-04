@@ -66,7 +66,7 @@ export class Canvas implements IPublicApiCanvas {
   }
 
   /**
-   * 创建插入位置，考虑放到 dragon 中
+   * Create an insertion location; consider moving this into dragon
    */
   createLocation(
     locationData: IPublicTypeLocationData,

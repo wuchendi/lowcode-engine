@@ -23,7 +23,7 @@ interface fontProps {
 export default (props: fontProps) => {
   const { styleData, onStyleChange, fontPropsConfig } = props
   const defaultFontPropsConfig = {
-    // display 展示列表
+    // display options
     fontFamilyList: [
       { value: 'Helvetica', label: 'Helvetica' },
       { value: 'Arial', label: 'Arial' },
@@ -31,7 +31,7 @@ export default (props: fontProps) => {
     ],
   }
 
-  // 配置合并
+  // Merge the config
   const propsConfig = { ...defaultFontPropsConfig, ...fontPropsConfig }
 
   const { fontWeight, textAlign } = fontConfig

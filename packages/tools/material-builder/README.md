@@ -1,13 +1,25 @@
 # @cdlab996/lowcode-material-builder
 
-Builds [LowCode Engine](https://github.com/alibaba/lowcode-engine) component
-materials with Vite, for both the Vue 2.7 and the Vue 3 line.
+Builds LowCode Engine component materials with Vite: Vue 2.7, Vue 3 and
+React libraries (every material package of this repository builds with it).
 
-## Usage
+## Install
 
 ```bash
 pnpm add -D @cdlab996/lowcode-material-builder vite
 ```
+
+Peer dependency: `vite` (`^8.0.0`). Exports:
+
+- `.`: `lowcodeMaterial` (the Vite plugin that declares the options) and the
+  types `LowcodeMaterialOptions`, `LowcodeAssetsConfig`,
+  `LowcodeBuiltinAssets`, `LowcodeMaterialPlugin`, `LowcodeNpmInfo`.
+- `./globals`: `globals(map, { prebundle? })`, a Vite plugin that reads
+  modules from page globals, and `PAGE_GLOBALS` (`react`, `react-dom`,
+  `react-dom/client`, `lodash`).
+- bin `lowcode-material`.
+
+## Usage
 
 `vite.config.ts`:
 
@@ -21,7 +33,7 @@ export default defineConfig({
       // entry: 'src/index.ts',
       // metaDir: 'src',
       // sourceMap: true,
-      // assetsConfig: { baseUrl: 'https://unpkg.com/{name}@{version}' },
+      // assetsConfig: { baseUrl: 'https://example.com/{name}@{version}' },
     }),
   ],
 })
@@ -30,10 +42,20 @@ export default defineConfig({
 Add other Vite plugins (for example a Vue SFC plugin) and CSS options to the
 same config; the builder uses it for every output.
 
-```bash
-lowcode-material build [--clean] [--mode <mode>]
-lowcode-material dev [--host 127.0.0.1] [--port 9000] [--mode <mode>]
+```text
+Usage:
+  lowcode-material build [--clean] [--mode <mode>]
+  lowcode-material dev [--host <host>] [--port <port>] [--mode <mode>]
 ```
+
+`--clean` empties the output directory first; `dev` serves on `127.0.0.1`
+port `9000` by default; `-h` / `--help` prints the usage.
+
+`assetsConfig.baseUrl` is the URL of the published package, the output
+directory's path appended (`{name}`,
+`{version}` and `{origin}` are replaced; one URL per mode with an object).
+Set it to your own host: the default in `src/options.ts` is a public npm
+package CDN.
 
 ## Output
 

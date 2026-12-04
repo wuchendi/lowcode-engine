@@ -82,7 +82,7 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
   }
 }
 
-// 插件顺序问题 https://github.com/alibaba/lowcode-engine/issues/2159
+// Plugin order issue: https://github.com/alibaba/lowcode-engine/issues/2159
 const registerDocProp = () => {
   return {
     init() {

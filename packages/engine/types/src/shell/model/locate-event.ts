@@ -4,18 +4,18 @@ export interface IPublicModelLocateEvent {
   get type(): string
 
   /**
-   * 浏览器窗口坐标系
+   * Browser window coordinates
    */
   readonly globalX: number
   readonly globalY: number
 
   /**
-   * 原始事件
+   * Original event
    */
   readonly originalEvent: MouseEvent | DragEvent
 
   /**
-   * 浏览器事件响应目标
+   * Browser event target
    */
   target?: Element | null
 
@@ -24,12 +24,12 @@ export interface IPublicModelLocateEvent {
   canvasY?: number
 
   /**
-   * 事件订正标识，初始构造时，从发起端构造，缺少 canvasX,canvasY, 需要经过订正才有
+   * Fix-up flag: an event built by the initiator lacks canvasX/canvasY until it is fixed up
    */
   fixed?: true
 
   /**
-   * 激活或目标文档
+   * Active or target document
    */
   documentModel?: IPublicModelDocumentModel | null
 

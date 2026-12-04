@@ -41,7 +41,7 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
   }
 
   handleImportDataSourceMenuBtnClick = (importPluginName: string) => {
-    // TODO: 这个是什么
+    // TODO: what is this
     // @ts-expect-error
     this.props.onImport?.({
       name: importPluginName,

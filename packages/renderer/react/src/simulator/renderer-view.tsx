@@ -238,7 +238,7 @@ class Renderer extends Component<{
           viewProps.componentId = __id
           const leaf = documentInstance.getNode(__id) as Node
           viewProps._componentName = leaf?.componentName
-          // 如果是容器 && 无children && 高宽为空 增加一个占位容器，方便拖动
+          // For an empty container with no children and no size, add a placeholder to ease dragging
           if (
             !viewProps.dataSource &&
             leaf?.isContainer() &&

@@ -75,7 +75,7 @@ export default class ExpressionView extends PureComponent<
   onChange(value: string) {
     const realInputValue = value
     this.setState({ value: realInputValue })
-    // 默认加上变量表达式
+    // Prepend the variable expression by default
     this.t && clearTimeout(this.t)
     this.t = setTimeout(() => {
       this.props.onChange?.({
@@ -86,7 +86,7 @@ export default class ExpressionView extends PureComponent<
   }
 
   /**
-   * 获取AutoComplete数据源
+   * Get the AutoComplete data source
    * @param  {String}
    * @return {Array}
    */
@@ -112,7 +112,7 @@ export default class ExpressionView extends PureComponent<
   }
 
   /**
-   * 根据输入项进行筛选
+   * Filter by the input
    * @param  {String}
    * @param  {String}
    * @return {Boolen}
@@ -218,14 +218,14 @@ export default class ExpressionView extends PureComponent<
   }
 
   /**
-   * 获取Input输入框DOM节点
+   * Get the Input DOM node
    */
   findInputElement() {
     return this.expression.current?.getElementsByTagName('input')[0]
   }
 
   /**
-   * 获取光标位置
+   * Get the cursor position
    *
    */
   getInputCursorPosition() {

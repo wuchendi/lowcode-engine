@@ -89,12 +89,12 @@ export class Prop implements IProp, IPropParent {
   readonly owner: INode
 
   /**
-   * 键值
+   * Key
    */
   key: string | number | undefined
 
   /**
-   * 扩展值
+   * Extra value
    */
   spread: boolean
 
@@ -107,7 +107,7 @@ export class Prop implements IProp, IPropParent {
   private _type: ValueTypes = 'unset'
 
   /**
-   * 属性类型
+   * Prop type
    */
   get type(): ValueTypes {
     return this._type
@@ -116,7 +116,7 @@ export class Prop implements IProp, IPropParent {
   private _value: any = UNSET
 
   /**
-   * 属性值
+   * Prop value
    */
   get value(): IPublicTypeCompositeValue | UNSET {
     return this.export(IPublicEnumTransformStage.Serilize)
@@ -125,7 +125,7 @@ export class Prop implements IProp, IPropParent {
   private _code: string | null = null
 
   /**
-   * 获得表达式值
+   * Get the expression value
    */
   get code() {
     if (isJSExpression(this.value)) {
@@ -141,7 +141,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 设置表达式值
+   * Set the expression value
    */
   set code(code: string) {
     if (isJSExpression(this._value)) {
@@ -179,15 +179,15 @@ export class Prop implements IProp, IPropParent {
   private _items: IProp[] | null = null
 
   /**
-   * 作为一层缓存机制，主要是复用部分已存在的 Prop，保持响应式关系，比如：
-   * 当前 Prop#_value 值为 { a: 1 }，当调用 setValue({ a: 2 }) 时，所有原来的子 Prop 均被销毁，
-   * 导致假如外部有 mobx reaction（常见于 observer），此时响应式链路会被打断，
-   * 因为 reaction 监听的是原 Prop(a) 的 _value，而不是新 Prop(a) 的 _value。
+   * A cache layer that mainly reuses existing Props to keep reactivity. For example:
+   * when Prop#_value is { a: 1 } and setValue({ a: 2 }) is called, all old child Props are destroyed,
+   * so any external mobx reaction (commonly from observer) loses its reactive chain,
+   * because the reaction observes _value of the old Prop(a), not of the new Prop(a).
    */
   private _maps: Map<string | number, IProp> | null = null
 
   /**
-   * 构造 items 属性，同时构造 maps 属性
+   * Build the items prop and the maps prop together
    */
   private get items(): IProp[] | null {
     if (this._items) return this._items
@@ -247,7 +247,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 元素个数
+   * Number of elements
    */
   get size(): number {
     return this.items?.length || 0
@@ -309,7 +309,7 @@ export class Prop implements IProp, IPropParent {
     this.setupItems()
   }
 
-  // TODO: 先用调用方式触发子 prop 的初始化，后续须重构
+  // TODO: initialize child props through a call for now; refactor later
   setupItems() {
     return this.items
   }
@@ -343,7 +343,7 @@ export class Prop implements IProp, IPropParent {
       stage === IPublicEnumTransformStage.Render &&
       this.key === '___condition___'
     ) {
-      // 在设计器里，所有组件默认需要展示，除非开启了 enableCondition 配置
+      // In the designer every component is shown by default unless enableCondition is enabled
       if (engineConfig?.get('enableCondition') !== true) {
         return true
       }
@@ -450,7 +450,7 @@ export class Prop implements IProp, IPropParent {
     }
 
     this.dispose()
-    // setValue 的时候，如果不重新建立 items，items 的 setValue 没有触发，会导致子项的响应式逻辑不能被触发
+    // Without rebuilding items on setValue, items' setValue is not triggered and the children's reactivity breaks
     this.setupItems()
 
     if (oldValue !== this._value) {
@@ -498,7 +498,7 @@ export class Prop implements IProp, IPropParent {
   setAsSlot(data: IPublicTypeJSSlot) {
     this._type = 'slot'
     let slotSchema: IPublicTypeSlotSchema
-    // 当 data.value 的结构为 { componentName: 'Slot' } 时，复用部分 slotSchema 数据
+    // When data.value is shaped like { componentName: 'Slot' }, reuse part of the slotSchema data
     if (
       isPlainObject(data.value) &&
       isNodeSchema(data.value) &&
@@ -537,7 +537,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 取消设置值
+   * Unset the value
    */
   unset() {
     if (this._type !== 'unset') {
@@ -549,7 +549,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 是否未设置值
+   * Whether the value is unset
    */
   isUnset() {
     return this._type === 'unset'
@@ -582,8 +582,8 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 获取某个属性
-   * @param createIfNone 当没有的时候，是否创建一个
+   * Get a prop
+   * @param createIfNone whether to create one if it does not exist
    */
   get(path: string | number, createIfNone = true): IProp | null {
     const type = this._type
@@ -638,7 +638,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 从父级移除本身
+   * Remove itself from the parent
    */
   remove() {
     this.parent.delete(this)
@@ -646,7 +646,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 删除项
+   * Delete an item
    */
   delete(prop: IProp): void {
     /* istanbul ignore else */
@@ -663,7 +663,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 删除 key
+   * Delete a key
    */
   deleteKey(key: string): void {
     /* istanbul ignore else */
@@ -676,9 +676,9 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 添加值到列表
+   * Add a value to the list
    *
-   * @param force 强制
+   * @param force force
    */
   add(value: IPublicTypeCompositeValue, force = false): IProp | null {
     const type = this._type
@@ -695,9 +695,9 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 设置值到字典
+   * Set a value in the map
    *
-   * @param force 强制
+   * @param force force
    */
   set(
     key: string | number,
@@ -754,7 +754,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 是否存在 key
+   * Whether the key exists
    */
   has(key: string): boolean {
     if (this._type !== 'map') {
@@ -767,7 +767,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 回收销毁
+   * Purge and destroy
    */
   purge() {
     if (this.purged) {
@@ -786,7 +786,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 迭代器
+   * Iterator
    */
   [Symbol.iterator](): { next(): { value: IProp } } {
     let index = 0
@@ -809,7 +809,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 遍历
+   * Iterate
    */
   forEach(fn: (item: IProp, key: number | string | undefined) => void): void {
     const { items } = this
@@ -823,7 +823,7 @@ export class Prop implements IProp, IPropParent {
   }
 
   /**
-   * 遍历
+   * Iterate
    */
   map<T>(fn: (item: IProp, key: number | string | undefined) => T): T[] | null {
     const { items } = this

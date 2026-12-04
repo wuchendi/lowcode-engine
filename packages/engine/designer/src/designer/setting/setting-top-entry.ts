@@ -56,14 +56,14 @@ export class SettingTopEntry
   }
 
   /**
-   * 同样的
+   * Same type
    */
   get isSameComponent(): boolean {
     return this._isSame
   }
 
   /**
-   * 一个
+   * Single
    */
   get isSingle(): boolean {
     return this.nodes.length === 1
@@ -74,7 +74,7 @@ export class SettingTopEntry
   }
 
   /**
-   * 多个
+   * Multiple
    */
   get isMultiple(): boolean {
     return this.nodes.length > 1
@@ -168,14 +168,14 @@ export class SettingTopEntry
   }
 
   /**
-   * 获取当前属性值
+   * Get the current prop value
    */
   getValue(): any {
     return this.first?.propsData
   }
 
   /**
-   * 设置当前属性值
+   * Set the current prop value
    */
   setValue(val: any) {
     this.setProps(val)
@@ -183,7 +183,7 @@ export class SettingTopEntry
   }
 
   /**
-   * 获取子项
+   * Get a child item
    */
   get(propName: string | number): ISettingField | null {
     if (!propName) return null
@@ -194,7 +194,7 @@ export class SettingTopEntry
   }
 
   /**
-   * 设置子级属性值
+   * Set a child prop value
    */
   setPropValue(propName: string | number, value: any) {
     this.nodes.forEach((node) => {
@@ -203,7 +203,7 @@ export class SettingTopEntry
   }
 
   /**
-   * 清除已设置值
+   * Clear a set value
    */
   clearPropValue(propName: string | number) {
     this.nodes.forEach((node) => {
@@ -212,21 +212,21 @@ export class SettingTopEntry
   }
 
   /**
-   * 获取子级属性值
+   * Get a child prop value
    */
   getPropValue(propName: string | number): any {
     return this.first?.getProp(propName.toString(), true)?.getValue()
   }
 
   /**
-   * 获取顶层附属属性值
+   * Get a top-level extra prop value
    */
   getExtraPropValue(propName: string) {
     return this.first?.getExtraProp(propName, false)?.getValue()
   }
 
   /**
-   * 设置顶层附属属性值
+   * Set a top-level extra prop value
    */
   setExtraPropValue(propName: string, value: any) {
     this.nodes.forEach((node) => {
@@ -234,14 +234,14 @@ export class SettingTopEntry
     })
   }
 
-  // 设置多个属性值，替换原有值
+  // Set multiple prop values, replacing the existing ones
   setProps(data: object) {
     this.nodes.forEach((node) => {
       node.setProps(data as any)
     })
   }
 
-  // 设置多个属性值，和原有值合并
+  // Set multiple prop values, merging with the existing ones
   mergeProps(data: object) {
     this.nodes.forEach((node) => {
       node.mergeProps(data as any)

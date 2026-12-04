@@ -74,41 +74,41 @@ export interface ILocationLike {
 }
 
 export type IRendererAppHelper = Partial<{
-  /** 全局公共函数 */
+  /** Global utility functions */
   utils: Record<string, any>
 
-  /** 全局常量 */
+  /** Global constants */
   constants: Record<string, any>
 
-  /** react-router 的 location 实例 */
+  /** react-router location instance */
   location: ILocationLike
 
-  /** react-router 的 history 实例 */
+  /** react-router history instance */
   history: IHistoryLike
 
-  /** @experimental 内部使用 */
+  /** @experimental Internal use */
   logParams: Record<string, any>
 
-  /** @experimental 内部使用 */
+  /** @experimental Internal use */
   addons: Record<string, any>
 
-  /** @experimental 内部使用 */
+  /** @experimental Internal use */
   requestHandlersMap: DataSourceRequestHandlers
 }>
 
 /**
- * 渲染模块可用配置
+ * Options available to the renderer
  *
- * @see @todo @承虎
+ * @see @todo
  */
 export interface IRendererProps {
-  /** 符合低代码搭建协议的数据 */
+  /** Data conforming to the low-code building protocol */
   schema: IPublicTypeRootSchema | IPublicTypeNodeSchema
 
-  /** 组件依赖的实例 */
+  /** Instances the components depend on */
   components: Record<string, IGeneralComponent>
 
-  /** CSS 类名 */
+  /** CSS class name */
   className?: string
 
   /** style */
@@ -117,7 +117,7 @@ export interface IRendererProps {
   /** id */
   id?: string | number
 
-  /** 语言 */
+  /** Locale */
   locale?: string
 
   /**
@@ -125,45 +125,45 @@ export interface IRendererProps {
    * */
   messages?: Record<string, any>
 
-  /** 主要用于设置渲染模块的全局上下文，里面定义的内容可以在低代码中通过 this 来访问，比如 this.utils */
+  /** Global context of the renderer; its contents are accessible from low-code via this, e.g. this.utils */
   appHelper?: IRendererAppHelper
 
   /**
    * Components map, as described in the component description protocol.
    * Used while designing to improve the editing experience.
    *
-   * > 在生产环境下不需要设置
+   * > Not needed in production
    */
   componentsMap?: { [key: string]: any }
 
-  /** 设计模式，可选值：live、design */
+  /** Design mode: live or design */
   designMode?: string
 
-  /** 渲染模块是否挂起，当设置为 true 时，渲染模块最外层容器的 shouldComponentUpdate 将始终返回false，在下钻编辑或者多引擎渲染的场景会用到该参数。 */
+  /** Whether the renderer is suspended. When true, shouldComponentUpdate of the outermost container always returns false; used for drill-down editing and multi-engine rendering. */
   suspended?: boolean
 
-  /** 组件获取 ref 时触发的钩子 */
+  /** Hook called when a component ref is obtained */
   onCompGetRef?: (schema: IPublicTypeNodeSchema, ref: any) => void
 
-  /** 组件 ctx 更新回调 */
+  /** Callback for component ctx updates */
   onCompGetCtx?: (schema: IPublicTypeNodeSchema, ref: any) => void
 
-  /** 传入的 schema 是否有变更 */
+  /** Whether the incoming schema has changed */
   getSchemaChangedSymbol?: () => boolean
 
-  /** 设置 schema 是否有变更 */
+  /** Set whether the schema has changed */
   setSchemaChangedSymbol?: (symbol: boolean) => void
 
-  /** 自定义创建 element 的钩子 */
+  /** Custom hook for creating elements */
   customCreateElement?: (Component: any, props: any, children: any) => any
 
-  /** 渲染类型，标识当前模块是以什么类型进行渲染的 */
+  /** Render type of the current module */
   rendererName?: 'LowCodeRenderer' | 'PageRenderer' | string
 
-  /** 当找不到组件时，显示的组件 */
+  /** Component shown when a component is not found */
   notFoundComponent?: IGeneralComponent
 
-  /** 当组件渲染异常时，显示的组件 */
+  /** Component shown when a component fails to render */
   faultComponent?: IGeneralComponent
 
   /**  */
@@ -171,18 +171,18 @@ export interface IRendererProps {
     [prop: string]: IGeneralComponent
   }
 
-  /** 设备信息 */
+  /** Device info */
   device?: string
 
   /**
    * @default true
-   * JSExpression 是否只支持使用 this 来访问上下文变量
+   * Whether JSExpression may access context variables only via this
    */
   thisRequiredInJSE?: boolean
 
   /**
    * @default false
-   * 当开启组件未找到严格模式时，渲染模块不会默认给一个容器组件
+   * In strict not-found mode the renderer does not fall back to a default container component
    */
   enableStrictNotFoundMode?: boolean
 }
@@ -193,7 +193,7 @@ export interface IRendererState {
 }
 
 /**
- * 渲染内部模块可用配置
+ * Options available to internal renderer modules
  */
 export interface IBaseRendererProps {
   locale?: string
@@ -216,7 +216,7 @@ export interface IBaseRendererProps {
   getNode?: any
 
   /**
-   * 设备类型，默认值：'default'
+   * Device type, default: 'default'
    */
   device?: 'default' | 'mobile' | string
   componentName?: string

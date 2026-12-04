@@ -20,14 +20,14 @@ export class SettingTopEntry implements IPublicModelSettingTopEntry {
   }
 
   /**
-   * 返回所属的节点实例
+   * The node this entry belongs to
    */
   get node(): IPublicModelNode | null {
     return ShellNode.create(this[settingTopEntrySymbol].getNode())
   }
 
   /**
-   * 获取子级属性对象
+   * Get the child prop object
    * @param propName
    * @returns
    */
@@ -36,7 +36,7 @@ export class SettingTopEntry implements IPublicModelSettingTopEntry {
   }
 
   /**
-   * 获取指定 propName 的值
+   * Get the value of the given propName
    * @param propName
    * @returns
    */
@@ -45,7 +45,7 @@ export class SettingTopEntry implements IPublicModelSettingTopEntry {
   }
 
   /**
-   * 设置指定 propName 的值
+   * Set the value of the given propName
    * @param propName
    * @param value
    */

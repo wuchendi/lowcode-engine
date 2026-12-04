@@ -61,7 +61,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
   }
 
   componentDidMount() {
-    // 获取schema
+    // Get the schema
     const { value } = this.props
 
     const i18nPageDataList = this.transfromI18nData(project.exportSchema().i18n)
@@ -69,7 +69,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
     if (value && value.key) {
       i18nValue = this.setI18nValue(value.key, i18nPageDataList)
     }
-    // 对原始的i18n数据结构进行转化，方便页面输出
+    // Transform the raw i18n structure for rendering
     this.setState({
       i18nPageDataList: i18nPageDataList,
       i18nValue,
@@ -122,7 +122,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
     const i18nDataList =
       i18nPageDataList.find((item) => item.i18nkey === i18nkey)?.i18nDataList ??
       []
-    // 中文用于input展示
+    // Chinese is shown in the input
     const inputValue = i18nDataList.find(
       (item) => item.langKey === 'zh-CN',
     )?.i18nData
@@ -138,13 +138,13 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
     const { onChange } = this.props
     const i18nSchema = project.exportSchema().i18n ?? {}
     const newI18nKey = this.uniqueId('i18n')
-    // 将新的key添加到i18nSchema中
+    // Add the new key to i18nSchema
     for (const langKey in i18nSchema) {
       i18nSchema[langKey][newI18nKey] = ''
     }
 
     if (Object.keys(i18nSchema).length === 0) {
-      // i18n结构为空的话，默认建中文和英文
+      // If the i18n structure is empty, create Chinese and English by default
       i18nSchema['zh-CN'] = { [newI18nKey]: '你好' }
       i18nSchema['en-US'] = { [newI18nKey]: 'Hello' }
     }
@@ -221,7 +221,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
   }
 
   onSearchChange = (value: string) => {
-    // 联想的数据
+    // Suggestion data
     const i18nSearchDataList = this.state.i18nPageDataList.filter(
       (item) =>
         value !== '' &&

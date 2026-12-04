@@ -9,7 +9,7 @@ interface rowProps {
   /** The label; `' '` keeps the label column empty (a follow-up row). */
   title?: string
   children?: React.ReactNode
-  // 如果不传styleData的话，radiogroup就变成非受控组件
+  // Without styleData, the radio group becomes uncontrolled
   styleData?: StyleData
   dataList?: Array<RadioItem>
   styleKey: string
@@ -47,7 +47,7 @@ export default (props: rowProps) => {
           <RadioGroup
             {...props}
             dataList={dataList ?? []}
-            // 区分是style类型的值还是其他普通的值，从styleData获取的是对象
+            // Distinguish style values from plain values; values from styleData are objects
             value={typeof value != 'string' ? styleData?.[styleKey] : value}
           />
         )}

@@ -9,10 +9,10 @@ interface SelectSetterProps {
   defaultValue?: any
   options: any[]
   /**
-   * 展开后是否能搜索
+   * Whether the dropdown is searchable
    */
   showSearch?: boolean
-  // 是否可以清除
+  // Whether the value can be cleared
   hasClear?: boolean
 }
 

@@ -40,7 +40,7 @@ const defaultEditorOption = {
   options: {
     readOnly: false,
     automaticLayout: true,
-    folding: false, // 默认开启折叠代码功能
+    folding: false, // Code folding disabled
     lineNumbers: 'off',
     wordWrap: 'on',
     formatOnPaste: true,
@@ -119,14 +119,14 @@ export default class VariableBindDialog extends Component<
     helpText: intl('VariableHelp').replace(/\n/g, '<br>'),
     jsCode: '',
     searchValue: '',
-    variableListMap: {}, // 变量列表
-    selParentVariable: null, // 选中的父级变量
-    childrenVariableList: [], // 子级变量列表
-    field: null, // 编辑器全局变量
-    minimize: false, // 是否最小化
+    variableListMap: {}, // Variable list
+    selParentVariable: null, // Selected parent variable
+    childrenVariableList: [], // Child variable list
+    field: null, // Editor global variable
+    minimize: false, // Whether minimized
     autoExpandParent: true,
     expandedKeys: [],
-    maxTextSize: 0, // 绑定变量最大字符数
+    maxTextSize: 0, // Max characters of the bound variable
   }
 
   private monocoEditor: CodeEditor | null = null
@@ -164,18 +164,18 @@ export default class VariableBindDialog extends Component<
     this.setState({
       jsCode,
       searchValue: '',
-      variableListMap: {}, // 变量列表
-      selParentVariable: null, // 选中的父级变量
-      childrenVariableList: [], // 子级变量列表
-      minimize: false, // 是否最小化
+      variableListMap: {}, // Variable list
+      selParentVariable: null, // Selected parent variable
+      childrenVariableList: [], // Child variable list
+      minimize: false, // Whether minimized
       isOverFlowMaxSize: false,
-      // 配置的最大文本长度，默认为0，不控制
+      // Configured max text length; 0 (default) means unlimited
       maxTextSize: maxTextSize ? maxTextSize : 0,
     })
   }
 
   /**
-   * 获取methods数据源
+   * Get the methods data source
    * @param  {String}
    * @return {Array}
    */
@@ -187,7 +187,7 @@ export default class VariableBindDialog extends Component<
   }
 
   /**
-   * 获取AutoComplete数据源
+   * Get the AutoComplete data source
    * @param  {String}
    * @return {Array}
    */
@@ -221,7 +221,7 @@ export default class VariableBindDialog extends Component<
   }
 
   /**
-   * 通过子节点id查找节点path
+   * Find the node path by child node id
    * @param tree
    * @param func
    * @param field
@@ -248,7 +248,7 @@ export default class VariableBindDialog extends Component<
   }
 
   /**
-   * 循环遍历节点
+   * Traverse the nodes
    * @param dataSourceMap
    * @param treeList
    * @param parentKey key (path) of the parent node
@@ -270,7 +270,7 @@ export default class VariableBindDialog extends Component<
   }
 
   /**
-   * 获取数据源面板中的数据
+   * Get the data from the data source pane
    * @param  {String}
    * @return {Array}
    */
@@ -513,8 +513,8 @@ export default class VariableBindDialog extends Component<
       )
       // selectLabel = `this.state.${pathList.join('.')}`;
       /**
-       * NOTE: 为了兼容 Vue 框架，使用 this.xxx 代替 this.state.xxx
-       * 在 Vue 中访问 this.state.xxx 会导致语法错误
+       * NOTE: for Vue compatibility, use this.xxx instead of this.state.xxx
+       * Accessing this.state.xxx in Vue causes a syntax error
        */
       selectLabel = `this.${pathList.join('.')}`
     } else if (selParentVariable == 'methods') {
@@ -522,8 +522,8 @@ export default class VariableBindDialog extends Component<
     } else if (selParentVariable == 'dataSource') {
       // selectLabel = `this.state.${label}`;
       /**
-       * NOTE: 为了兼容 Vue 框架，使用 this.xxx 代替 this.state.xxx
-       * 在 Vue 中访问 this.state.xxx 会导致语法错误
+       * NOTE: for Vue compatibility, use this.xxx instead of this.state.xxx
+       * Accessing this.state.xxx in Vue causes a syntax error
        */
       selectLabel = `this.${key}`
     } else {

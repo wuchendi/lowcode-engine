@@ -8,7 +8,7 @@ import type {
 } from './'
 
 /**
- * 容器结构描述
+ * Container schema
  */
 export interface IPublicTypeContainerSchema extends IPublicTypeNodeSchema {
   /**
@@ -16,42 +16,42 @@ export interface IPublicTypeContainerSchema extends IPublicTypeNodeSchema {
    */
   componentName: string
   /**
-   * 文件名称
+   * File name
    */
   fileName: string
   /**
-   * @todo 待文档定义
+   * @todo to be documented
    */
   meta?: Record<string, unknown>
   /**
-   * 容器初始数据
+   * Initial container state
    */
   state?: {
     [key: string]: IPublicTypeCompositeValue
   }
   /**
-   * 自定义方法设置
+   * Custom methods
    */
   methods?: {
     [key: string]: IPublicTypeJSExpression | IPublicTypeJSFunction
   }
   /**
-   * 生命周期对象
+   * Lifecycle methods
    */
   lifeCycles?: {
-    // @todo 生命周期对象建议改为闭合集合
+    // @todo the lifecycle object should become a closed set
     [key: string]: IPublicTypeJSExpression | IPublicTypeJSFunction
   }
   /**
-   * 样式文件
+   * Styles
    */
   css?: string
   /**
-   * 异步数据源配置
+   * Async data source config
    */
   dataSource?: DataSource
   /**
-   * 低代码业务组件默认属性
+   * Default props of the low-code business component
    */
   defaultProps?: IPublicTypeCompositeObject
 }

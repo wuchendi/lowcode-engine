@@ -1,33 +1,33 @@
 /**
- * npm 源引入完整描述对象
+ * Full npm import description
  */
 export interface IPublicTypeNpmInfo {
   /**
-   * 源码组件名称
+   * Source component name
    */
   componentName?: string
   /**
-   * 源码组件库名
+   * Source package name
    */
   package: string
   /**
-   * 源码组件版本号
+   * Source package version
    */
   version?: string
   /**
-   * 是否解构
+   * Whether to destructure
    */
   destructuring?: boolean
   /**
-   * 源码组件名称
+   * Source component name
    */
   exportName?: string
   /**
-   * 子组件名
+   * Sub-component name
    */
   subName?: string
   /**
-   * 组件路径
+   * Component path
    */
   main?: string
 }

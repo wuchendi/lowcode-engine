@@ -138,7 +138,7 @@ export class DraggableLineView extends Component<{ panel: Panel }> {
       containerRef.style.width = `${width}px`
     }
 
-    // 抛出事件，对于有些需要 panel 插件随着 度变化进行再次渲染的，由panel插件内部监听事件实现
+    // Emit an event; panel plugins that must re-render when the width changes listen to it themselves
     const editor = this.props.panel.skeleton.editor
     editor?.eventBus.emit('dockpane.drag', width)
   }
@@ -146,7 +146,7 @@ export class DraggableLineView extends Component<{ panel: Panel }> {
   onDragChange(type: 'start' | 'end') {
     const editor = this.props.panel.skeleton.editor
     editor?.eventBus.emit('dockpane.dragchange', type)
-    // builtinSimulator 屏蔽掉 鼠标事件
+    // Block mouse events on builtinSimulator
     editor?.eventBus.emit(
       'designer.builtinSimulator.disabledEvents',
       type === 'start',
@@ -154,8 +154,8 @@ export class DraggableLineView extends Component<{ panel: Panel }> {
   }
 
   render() {
-    // left fixed 下不允许改变宽度
-    // 默认 关闭，通过配置开启
+    // Resizing is not allowed in left fixed mode
+    // Off by default, enabled via config
     const enableDrag = this.props.panel.config.props?.enableDrag
     const isRightArea = this.props.panel.config?.area === 'rightArea'
     if (
@@ -177,7 +177,7 @@ export class DraggableLineView extends Component<{ panel: Panel }> {
         onDragEnd={() => this.onDragChange('end')}
         maxIncrement={500}
         maxDecrement={0}
-        // TODO: 优化
+        // TODO: optimize
         // maxIncrement={dock.getMaxWidth() - this.cachedSize.width}
         // maxDecrement={this.cachedSize.width - dock.getWidth()}
       />
@@ -304,14 +304,14 @@ observer(PanelView)
 
 export class TabsPanelView extends Component<{
   container: WidgetContainer<Panel>
-  // shouldHideSingleTab: 一个布尔值，用于控制当 Tabs 组件只有一个标签时是否隐藏该标签。
+  // shouldHideSingleTab: whether to hide the tab when Tabs has only one tab.
   shouldHideSingleTab?: boolean
 }> {
   render() {
     const { container } = this.props
     const titles: ReactElement[] = []
     const contents: ReactElement[] = []
-    // 如果只有一个标签且 shouldHideSingleTab 为 true，则不显示 Tabs
+    // Do not render Tabs when there is only one tab and shouldHideSingleTab is true
     if (this.props.shouldHideSingleTab && container.items.length === 1) {
       contents.push(
         <PanelView

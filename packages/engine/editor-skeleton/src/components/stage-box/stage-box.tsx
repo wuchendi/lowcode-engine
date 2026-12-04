@@ -58,9 +58,9 @@ export default class StageBox extends Component<StageBoxProps> {
     const { shell } = this
 
     /**
-     * 向上层递归寻找 target
-     * @param node 节点
-     * @returns 节点的 dataset.stageTarget 信息
+     * Walk up the tree to find the target
+     * @param node node
+     * @returns the node's dataset.stageTarget
      */
     const getTarget = (node: HTMLElement | null): null | string => {
       if (

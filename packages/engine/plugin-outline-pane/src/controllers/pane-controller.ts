@@ -149,10 +149,10 @@ export class PaneController
       e.target = document.elementFromPoint(e.canvasX!, e.canvasY!)
     }
 
-    // documentModel : 目标文档
+    // documentModel: the target document
     e.documentModel = this.pluginContext.project.getCurrentDocument()
 
-    // 事件已订正
+    // The event has been fixed
     e.fixed = true
     return e
   }
@@ -181,7 +181,7 @@ export class PaneController
       return canMove
     })
 
-    // 如果拖拽的是 Node 才需要后面的判断，拖拽 data 不需要
+    // The checks below only apply when dragging a Node, not data
     if (
       isDragNodeObject(dragObject) &&
       (!operationalNodes || operationalNodes.length === 0)
@@ -418,7 +418,7 @@ export class PaneController
     }
 
     if (node.isSlotNode) {
-      // 是个插槽根节点
+      // A slot root node
       if (!treeNode.isContainer() && !treeNode.hasSlots()) {
         return canvas.createLocation({
           target: node.parent!,
@@ -538,7 +538,7 @@ export class PaneController
     const isContainer = treeNode.isContainer()
 
     if (container.isSlotNode && !treeNode.expanded) {
-      // 未展开，直接定位到内部第一个节点
+      // Not expanded: go straight to the first inner node
       if (isSlotContainer) {
         detail.index = null
         detail.focus = { type: 'slots' }
@@ -563,7 +563,7 @@ export class PaneController
           focusSlots = true
           items = treeNode.slots
         } else if (!isContainer) {
-          // 不在 slots 范围，又不是 container 的情况，高亮 slots 区
+          // Outside the slots and not a container: highlight the slots area
           detail.index = null
           detail.focus = { type: 'slots' }
           detail.valid = false

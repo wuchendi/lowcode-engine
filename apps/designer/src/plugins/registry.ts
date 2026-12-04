@@ -28,62 +28,62 @@ import { isVue, runtime } from '@/runtime'
 import RuntimeSwitch from './runtime-switch'
 
 export default async function registerPlugins() {
-  // Inject：支持调试功能
+  // Inject: debugging support
   await plugins.register(Inject)
 
-  // 高级设置面板中设置 ref-id
+  // Set ref-id in the advanced settings panel
   await plugins.register(SetRefPropPlugin)
 
-  // 高级面板中设置 v-loading 指令
+  // Set the v-loading directive in the advanced panel
   if (isVue) await plugins.register(DirectiveLoadingPlugin)
 
-  // 支持给每个组件注入 docUrl
+  // Inject a docUrl into every component
   await plugins.register(SetDocUrlPlugin)
 
-  // 加载默认的资产包、schema
+  // Load the default asset package and schema
   await plugins.register(projectPlugins.init)
 
-  // logo、运行时切换
+  // Logo and runtime switching
   if (projectPlugins.logo) await plugins.register(projectPlugins.logo)
   await plugins.register(RuntimeSwitch)
 
   await plugins.register(ComponentsPane)
 
-  // 页面管理：新建、切换、删除页面
+  // Page management: create, switch and delete pages
   await plugins.register(projectPlugins.pages)
 
-  // 组件文档注册为低代码组件
+  // Register component docs as low-code components
   await plugins.register(projectPlugins.lowCodeComponents)
 
-  // 区块：保存节点树，再从面板插入
+  // Blocks: save a node tree, then insert it from the panel
   await plugins.register(projectPlugins.blocks)
 
-  // 物料：按 assets.json 地址加载物料
+  // Materials: load materials from an assets.json URL
   await plugins.register(projectPlugins.materials)
 
-  // 注册数据源面板
+  // Register the data source panel
   await plugins.register(DataSourcePanePlugin)
 
-  // 注册源码面板
+  // Register the source code panel
   await plugins.register(CodeEditor, { framework: runtime })
 
-  // 注册 Schema 面板
+  // Register the schema panel
   await plugins.register(SchemaPlugin)
 
-  // 注册 使用手册（只有 Vue 运行时的指南）
+  // Register the user guide (Vue runtime guide only)
   if (isVue) {
     await plugins.register(ManualPlugin, {
       href: 'https://wcd.pages.dev/posts/lowcode-engine-vue-guide/',
     })
   }
 
-  // 画布切换
+  // Canvas switching
   await plugins.register(SimulatorSelectPlugin)
 
-  // 注册回退/前进
+  // Register undo/redo
   await plugins.register(UndoRedoPlugin)
 
-  // 出码：生成 Vue / React 项目
+  // Code generation: generate a Vue / React project
   await plugins.register(
     CodeGenerator,
     isVue
@@ -91,15 +91,15 @@ export default async function registerPlugins() {
       : { framework: 'react' },
   )
 
-  // 中英文切换
+  // Chinese/English switching
   await plugins.register(ZhEnPlugin)
 
-  // 画布语言切换（项目多语言文案）
+  // Canvas locale switching (project i18n copy)
   await plugins.register(projectPlugins.canvasLocale)
 
-  // 注册操作按钮（保存、导出、导入、重置、预览）
+  // Register action buttons (save, export, import, reset, preview)
   await plugins.register(projectPlugins.actions)
 
-  // 注册 Setter
+  // Register setters
   await plugins.register(Setters.plugin)
 }

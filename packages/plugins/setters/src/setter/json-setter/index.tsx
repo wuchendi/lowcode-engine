@@ -11,7 +11,7 @@ const defaultEditorOption = {
   height: '400px',
   readOnly: false,
   automaticLayout: true,
-  folding: true, // 默认开启折叠代码功能
+  folding: true, // Enable code folding by default
   lineNumbers: 'on',
   wordWrap: 'off',
   formatOnPaste: true,
@@ -65,7 +65,7 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
   }
 
   /**
-   * 渲染按钮
+   * Render the button
    */
   renderButton = (value: string) => {
     return !value ? (
@@ -102,7 +102,7 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
   }
 
   /**
-   * 渲染编辑函数按钮(可直接编辑函数内容)
+   * Render the edit button (edits the content directly)
    */
   renderEditFunctionButton = () => {
     return (

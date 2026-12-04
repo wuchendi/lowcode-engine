@@ -32,7 +32,7 @@ interface numberProps {
     value: number | null | undefined,
     unit?: string,
   ) => void
-  multiProp?: number // 属性值包含多项是的项序号
+  multiProp?: number // Index of the item when the value has multiple parts
   /** What the value is, inside the input (`X`, an icon). */
   prefix?: React.ReactNode
 }
@@ -89,7 +89,7 @@ export default (props: numberProps) => {
   const rawValue = styleData[styleKey]
   let value = unit ? removeUnit(rawValue) : rawValue
   let curUnit = unit ? getUnit(rawValue) || 'px' : ''
-  // 不加multiprop一样，加了单独处理
+  // Same without multiProp; with it, handle the part separately
   if (typeof multiProp === 'number') {
     const part = unifyStyle(String(rawValue ?? ''))?.split(' ')[multiProp]
     if (!part || part === 'auto') {
@@ -100,7 +100,7 @@ export default (props: numberProps) => {
       value = unit ? removeUnit(part) : part
     }
   }
-  // 空值显示为空，非数字显示为 0
+  // Show empty for empty values and 0 for non-numbers
   const numberValue =
     value === null
       ? undefined

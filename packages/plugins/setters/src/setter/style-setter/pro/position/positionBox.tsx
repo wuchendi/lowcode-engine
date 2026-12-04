@@ -26,7 +26,7 @@ export default (props: positionBoxProps) => {
   ) => {
     const value = String(input ?? '')
     if (value != '') {
-      // 判断是否是数字
+      // Check whether it is a number
       if (!isNaN(parseInt(value))) {
         onStyleChange([
           {
@@ -66,7 +66,7 @@ export default (props: positionBoxProps) => {
   }
 
   const onPositionTempleteChange = (styleDataList: StyleChange[]) => {
-    // 解析模板的值
+    // Parse the template value
     styleDataList.map((item) => {
       if (item.value == 'topLeft') {
         onStyleChange([

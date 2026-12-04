@@ -76,7 +76,7 @@ async function registryInnerPlugin(
   editor: IEditor,
   plugins: IPublicApiPlugins,
 ): Promise<void> {
-  // 注册一批内置插件
+  // Register the built-in plugins
   const componentMetaParserPlugin = componentMetaParser(designer)
   const defaultPanelRegistryPlugin = defaultPanelRegistry(editor)
   await plugins.register(OutlinePlugin, {}, { autoInit: true })

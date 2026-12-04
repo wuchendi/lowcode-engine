@@ -7,34 +7,34 @@ import type {
 
 export interface IPublicApiCommand {
   /**
-   * 注册一个新命令及其处理函数
+   * Register a new command and its handler
    */
   registerCommand(command: IPublicTypeCommand): void
 
   /**
-   * 注销一个已存在的命令
+   * Unregister an existing command
    */
   unregisterCommand(name: string): void
 
   /**
-   * 通过名称和给定参数执行一个命令，会校验参数是否符合命令定义
+   * Execute a command by name with the given arguments; the arguments are validated against the command definition
    */
   executeCommand(name: string, args?: IPublicTypeCommandHandlerArgs): void
 
   /**
-   * 批量执行命令，执行完所有命令后再进行一次重绘，历史记录中只会记录一次
+   * Execute commands in batch; repaints once after all commands finish and records a single history entry
    */
   batchExecuteCommand(
     commands: { name: string; args?: IPublicTypeCommandHandlerArgs }[],
   ): void
 
   /**
-   * 列出所有已注册的命令
+   * List all registered commands
    */
   listCommands(): IPublicTypeListCommand[]
 
   /**
-   * 注册错误处理回调函数
+   * Register an error handler callback
    */
   onCommandError(
     callback: (name: string, error: Error) => void,

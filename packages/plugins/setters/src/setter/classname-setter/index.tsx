@@ -43,7 +43,7 @@ export default class ClassNameView extends PureComponent<
           if (className.indexOf(':') >= 0) {
             className = item.substring(1, item.indexOf(':'))
           }
-          // 移除左右两边空格
+          // Trim leading and trailing spaces
           className = className.replace(/^\s*|\s*$/g, '')
           classNameList.push(className)
         }

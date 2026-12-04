@@ -1,7 +1,7 @@
 import type { IPublicTypeContainerSchema } from './'
 
 /**
- * 区块容器
+ * Block container
  */
 
 export interface IPublicTypeBlockSchema extends IPublicTypeContainerSchema {

@@ -18,11 +18,26 @@ pnpm install            # also builds every package via "prepare"
 pnpm dev                # the designer; ?runtime=vue2|vue3|react (or the top bar switch)
 ```
 
-`pnpm dev` (`turbo watch`) builds the designer in development mode on every
-change and serves it through nsl; when the sources of a workspace package the
-designer uses change, it rebuilds that package and the packages built on it. Open pages reload once a build is written. Without nsl, run
+`pnpm dev` runs `turbo watch dev:build dev --filter=@cdlab996/lowcode-designer-app`:
+it builds the designer in development mode on every change and serves the
+build through nsl (`vite preview`); when the sources of a workspace package
+the designer uses change, it rebuilds that package and the packages built on
+it. Open pages reload once a build is written. Without nsl, run
 `pnpm turbo watch dev:build --filter=@cdlab996/lowcode-designer-app` and
 `pnpm -C apps/designer dev:bare` (port 5577).
+
+## Workflow and commit style
+
+- Non-trivial work is tracked in `docs/task/` and planned in `docs/plan/`
+  (indexes: [docs/task/index.md](./docs/task/index.md),
+  [docs/plan/index.md](./docs/plan/index.md)); `docs/changelog.md` records
+  progress, decisions and pitfalls.
+- Commits follow Conventional Commits (`feat(renderer): ...`,
+  `fix(designer): ...`); mark breaking changes with `!` or
+  `BREAKING CHANGE:`. Code, comments, docs and commit messages are in
+  English; user-facing texts live in the locale files.
+- Before a commit: `pnpm lint && pnpm lint:type && pnpm test` (Biome, build +
+  type-check, Vitest); `pnpm format` fixes formatting.
 
 ## Scripts
 
@@ -58,14 +73,15 @@ included) form no cycles; pnpm warns when one appears.
 
 `vitest.config.ts` defines these projects:
 
-| Project        | Runs                                                                                                                                                                                                        | Environment, pool                         |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, plugin-command, plugin-outline-pane, utils) and the React renderer (react-core, react, react-simulator), each rooted in its package | jsdom (`engine-utils`: node), `vmThreads` |
-| `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter, plus the adapter's own suites                                                                     | jsdom, `vmThreads`                        |
-| `plugins`      | pure modules of the designer plugins                                                                                                                                                                        | node, forks                               |
-| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                                  | node, forks                               |
-| `materials`    | the metas of each material against its component library, and its README                                                                                                                                    | node, forks                               |
-| `tools`        | the code generator, the material builder and the scaffold                                                                                                                                                   | node, forks                               |
+| Project        | Runs                                                                                                                                                                                                                       | Environment, pool                         |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, engine, plugin-command, plugin-outline-pane, shell, utils) and the React renderer (react-core, react, react-simulator), each rooted in its package | jsdom (`engine-utils`: node), `vmThreads` |
+| `protocol`     | the protocol helpers and the data source core                                                                                                                                                                              | node, forks                               |
+| `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter; `vue2` also runs `packages/renderer/vue2/tests`                                                                  | jsdom, `vmThreads`                        |
+| `plugins`      | pure modules of the designer plugins                                                                                                                                                                                       | node, forks                               |
+| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                                                 | node, forks                               |
+| `materials`    | the metas of each material against its component library, and its README                                                                                                                                                   | node, forks                               |
+| `tools`        | the code generator, the material builder and the scaffold                                                                                                                                                                  | node, forks                               |
 
 A suite overrides its project's environment with a
 `// @vitest-environment node|jsdom` first line: pure-logic suites run in node,
@@ -99,12 +115,12 @@ Install the browser once with `pnpm exec playwright install chromium`.
 
 Versions are managed through catalogs in `pnpm-workspace.yaml`:
 
-- `react` — React 18 and its types.
+- `react` — React 19 and its types.
 - `shared` — dependencies of the engine packages (mobx,
-  `intl-messageformat` 9, lodash, ...).
-- `renderer` — `intl-messageformat` 12 of the Vue renderer core.
-- `react-renderer` — the React renderer and simulator (react-router 5,
-  history 4, fetch helpers) and their test renderer.
+  `intl-messageformat`, lodash, ...).
+- `renderer` — `intl-messageformat` of the Vue renderer core.
+- `react-renderer` — react-router 8 and history 5 of the React renderer and
+  simulator.
 - `vue2-7` / `vue3` — Vue and vue-router of each version.
 - `materials` — lodash, which the designer serves to its page (the setters read it as a global).
 - `ui` — antd, @ant-design/icons and dayjs of the designer UI.
@@ -143,11 +159,15 @@ no longer matches its package (`readme.cjs --check` reports the same).
 - `.github/workflows/ci.yml` runs lint, build + type-check, tests, publint and
   the designer builds on Node 24 and 26, and the E2E checks of the designer, for every push to
   `main` and every pull request.
-- Every public package carries the same version. `pnpm release` (bumpp,
-  `bump.config.ts`) bumps the root and `packages/*/*` manifests and the scaffold templates, commits,
-  tags `v<version>` and pushes.
+- Every public package carries the same version. `pnpm release` runs
+  bumpp with `bump.config.ts`: it bumps `package.json` and
+  `packages/*/*/package.json`, rewrites the `@cdlab996/lowcode-material-builder`
+  and `@cdlab996/lowcode-types` ranges in the scaffold templates
+  (`packages/tools/create-lowcode/template/vue{2,3}/package.json`), commits
+  all of it, tags `v<version>` and pushes. The globs do not cover
+  `packages/protocol/package.json`: bump it by hand until they do.
 - `.github/workflows/release.yml` runs on that tag: it checks that every
-  public package has the tag's version, runs the checks, and publishes all of
+  public `packages/*/*` package has the tag's version, runs the checks, and publishes all of
   them (`pnpm publish -r`, dependencies first, versions already on npm
   skipped) through trusted publishing (OIDC).
 - `pnpm check:publint` lints the packed manifests (exports, files, types); CI
@@ -162,7 +182,7 @@ site with no third-party requests. Serve it at the root of a domain (they use ro
 `/runtime/...`).
 
 `.github/workflows/deploy.yml` deploys it to Cloudflare Pages when run by
-hand (Actions -> Deploy designers -> Run workflow; the branch picked is the
+hand (Actions -> Deploy designer -> Run workflow; the branch picked is the
 Pages branch, `main` is production). It needs the repository secrets
 `CLOUDFLARE_API_TOKEN` (permission _Account / Cloudflare Pages / Edit_) and
 `CLOUDFLARE_ACCOUNT_ID`; the optional variable `CLOUDFLARE_PAGES_PROJECT`

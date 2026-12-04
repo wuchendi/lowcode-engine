@@ -105,7 +105,7 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
     return 'string'
   }
 
-  // @todo 需要再 bind 一次？
+  // @todo does this need another bind?
   handleChange = (value: any) => {
     const { type } = this.state
     if (type === 'json') {

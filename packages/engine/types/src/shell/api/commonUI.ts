@@ -88,26 +88,26 @@ export interface IPublicApiCommonUI {
   Icon: React.FC<IPublicTypeIconConfig>
 
   /**
-   * HelpTip 组件
+   * HelpTip component
    */
   get HelpTip(): React.FC<{
     help: IPublicTypeHelpTipConfig
 
     /**
-     * 方向
+     * Direction
      * @default 'top'
      */
     direction: IPublicTypeTipConfig['direction']
 
     /**
-     * 大小
+     * Size
      * @default 'small'
      */
     size: IPublicTypeIconConfig['size']
   }>
 
   /**
-   * Title 组件：标题，`tip` 以 antd Tooltip 展示
+   * Title component: a title whose `tip` is shown with an antd Tooltip
    */
   get Title(): React.ComponentClass<{
     title: IPublicTypeTitleContent | undefined

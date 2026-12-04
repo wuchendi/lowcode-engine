@@ -6,11 +6,11 @@ import './index.css'
 import { intl } from '../../locale'
 
 interface Template {
-  // 模板标签
+  // Template label
   label: string
-  // 模板ID
+  // Template ID
   value: string
-  // 模板内容
+  // Template content
   content: object
 }
 
@@ -29,7 +29,7 @@ export default class SlotSetter extends Component<{
   hideParams?: boolean
   onChange?: (value: SlotValue) => void
   onInitial?: () => void
-  // 是否支持设置入参
+  // Whether slot params can be set
   supportParams?: boolean
   templates: Template[]
 }> {
@@ -58,7 +58,7 @@ export default class SlotSetter extends Component<{
     })
   }
 
-  // 模板选择事件
+  // Template select handler
   private onTemplateChange = (value: unknown) => {
     const { onChange, templates } = this.props
     if (value === 'jsslot') {
@@ -110,7 +110,7 @@ export default class SlotSetter extends Component<{
 
     let switchComponent: React.ReactNode = null
     if (templates) {
-      // 模板场景下，使用下拉列表切换
+      // With templates, switch via a dropdown
       const templateName = value?.name || (isOpenSlot ? 'jsslot' : 'disable')
       switchComponent = (
         <Select
@@ -120,7 +120,7 @@ export default class SlotSetter extends Component<{
         />
       )
     } else {
-      // 标准场景下，使用开关进行切换
+      // Otherwise, switch via a toggle
       switchComponent = (
         <Switch
           checked={!!value}

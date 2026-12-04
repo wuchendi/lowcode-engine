@@ -76,7 +76,7 @@ export interface GeneratorButtonProps {
   intl: Intl
 }
 
-/** 出码: generates the project of the current schema, previews it and downloads it. */
+/** Code generation: generates the project of the current schema, previews it and downloads it. */
 export function GeneratorButton({
   ctx,
   framework,

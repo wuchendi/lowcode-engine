@@ -63,7 +63,7 @@ export default (props: fontProps) => {
       }
     }
 
-    // 判断圆角类型
+    // Determine the border-radius type
     if (styleData[borderRadiusMap.borderRadius]) {
       setSelBorderType(BorderRadiusType.fixedBorder)
     } else if (
@@ -74,7 +74,7 @@ export default (props: fontProps) => {
     ) {
       setSelBorderType(BorderRadiusType.partBorder)
     }
-    // 初始绑定样式
+    // Initial bound style
     if (styleData['boxShadow']) {
       const bgSizeArray = unifyStyle(String(styleData['boxShadow']))?.split(' ')
       if (bgSizeArray?.[0] === 'inset') {
@@ -93,7 +93,7 @@ export default (props: fontProps) => {
   }
 
   const onRangeChange = (styleKey: string, value: number, unit?: string) => {
-    // 需要清除partBorder的圆角设置，不然会冲突，容易遗漏
+    // Clear the partBorder radius settings to avoid conflicts; easy to miss
 
     onStyleChange([
       {
@@ -190,7 +190,7 @@ export default (props: fontProps) => {
     }
     onStyleChange([{ styleKey, value: bgSizeArray.join(' ') }])
   }
-  //insetShadow会在第一位插入inset字符串，使所有阴影样式的序号+1
+  //insetShadow prepends the inset keyword, shifting every shadow part index by 1
   const insetBoxShadowShift = shadow === 'insetShadow' ? 1 : 0
   return (
     <Section title={borderConfig.title} className="border-style-container">

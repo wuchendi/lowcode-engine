@@ -1,7 +1,7 @@
 import type { IPublicTypeContainerSchema } from './'
 
 /**
- * 页面容器
+ * Page container
  */
 export interface IPublicTypePageSchema extends IPublicTypeContainerSchema {
   componentName: 'Page'

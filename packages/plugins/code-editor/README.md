@@ -3,12 +3,27 @@
 Source panel for the LowCode Engine designer: the page's JavaScript and
 `index.css`, as a React class component or a Vue component.
 
+## Install
+
+```bash
+pnpm add @cdlab996/lowcode-plugin-code-editor
+```
+
+Peer dependencies: `@ant-design/icons` (`^6.3.4`), `antd` (`^6.7.2`),
+`react` (`^19.3.1`), `@cdlab996/lowcode-types`.
+
+## Usage
+
 ```ts
 import { plugins } from '@cdlab996/lowcode-engine'
 import CodeEditor from '@cdlab996/lowcode-plugin-code-editor'
 
 await plugins.register(CodeEditor, { framework: 'react' }) // or 'vue2', 'vue3'
 ```
+
+Exports: the plugin (default, plugin name `codeEditor`), `getFramework` and
+the `Framework`, `FrameworkName`, `SourceResult` types; `./style.css` holds
+the panel styles (the entry imports it).
 
 On save, the code is read into the root schema (`state`, `methods`,
 `lifeCycles`, `css`) and kept in `meta.originCode`. Code that cannot be read

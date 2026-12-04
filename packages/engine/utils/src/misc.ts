@@ -51,7 +51,7 @@ export function arrShallowEquals(arr1: any[], arr2: any[]): boolean {
 }
 
 /**
- * 判断当前 meta 是否从 vc prototype 转换而来
+ * Whether the meta was converted from a vc prototype
  * @param meta
  */
 export function executePendingFn(fn: () => void, timeout: number = 2000) {

@@ -21,7 +21,7 @@ export class Setters implements IPublicApiSetters {
   }
 
   /**
-   * 获取指定 setter
+   * Get the given setter
    * @param type
    * @returns
    */
@@ -30,7 +30,7 @@ export class Setters implements IPublicApiSetters {
   }
 
   /**
-   * 获取已注册的所有 settersMap
+   * Get the map of all registered setters
    * @returns
    */
   getSettersMap = (): Map<
@@ -43,7 +43,7 @@ export class Setters implements IPublicApiSetters {
   }
 
   /**
-   * 注册一个 setter
+   * Register a setter
    * @param typeOrMaps
    * @param setter
    * @returns

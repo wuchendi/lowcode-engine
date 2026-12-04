@@ -28,21 +28,21 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 返回当前 children 实例所属的节点实例
+   * The node that owns this children instance
    */
   get owner(): IPublicModelNode | null {
     return ShellNode.create(this[nodeChildrenSymbol].owner)
   }
 
   /**
-   * children 内的节点实例数
+   * Number of nodes in children
    */
   get size(): number {
     return this[nodeChildrenSymbol].size
   }
 
   /**
-   * 是否为空
+   * Whether it is empty
    * @returns
    */
   get isEmptyNode(): boolean {
@@ -57,7 +57,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 删除指定节点
+   * Delete the given node
    * delete the node
    * @param node
    */
@@ -66,9 +66,9 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 插入一个节点
-   * @param node 待插入节点
-   * @param at 插入下标
+   * Insert a node
+   * @param node the node to insert
+   * @param at the insertion index
    * @returns
    */
   insert(node: IPublicModelNode, at?: number | null): void {
@@ -76,7 +76,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 返回指定节点的下标
+   * Get the index of the given node
    * @param node
    * @returns
    */
@@ -85,7 +85,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组 splice 操作
+   * Like Array splice
    * @param start
    * @param deleteCount
    * @param node
@@ -104,7 +104,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 返回指定下标的节点
+   * Get the node at the given index
    * @param index
    * @returns
    */
@@ -113,7 +113,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 是否包含指定节点
+   * Whether it contains the given node
    * @param node
    * @returns
    */
@@ -122,7 +122,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组的 forEach
+   * Like Array forEach
    * @param fn
    */
   forEach(fn: (node: IPublicModelNode, index: number) => void): void {
@@ -132,7 +132,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组的 reverse
+   * Like Array reverse
    */
   reverse(): IPublicModelNode[] {
     return this[nodeChildrenSymbol].reverse().map((d) => {
@@ -141,7 +141,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组的 map
+   * Like Array map
    * @param fn
    */
   map<T = any>(fn: (node: IPublicModelNode, index: number) => T): T[] | null {
@@ -153,7 +153,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组的 every
+   * Like Array every
    * @param fn
    */
   every(fn: (node: IPublicModelNode, index: number) => boolean): boolean {
@@ -163,7 +163,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组的 some
+   * Like Array some
    * @param fn
    */
   some(fn: (node: IPublicModelNode, index: number) => boolean): boolean {
@@ -173,7 +173,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组的 filter
+   * Like Array filter
    * @param fn
    */
   filter(fn: (node: IPublicModelNode, index: number) => boolean): any {
@@ -185,7 +185,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组的 find
+   * Like Array find
    * @param fn
    */
   find(
@@ -199,7 +199,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 类似数组的 reduce
+   * Like Array reduce
    * @param fn
    */
   reduce(
@@ -212,7 +212,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 导入 schema
+   * Import a schema
    * @param data
    */
   importSchema(data?: IPublicTypeNodeData | IPublicTypeNodeData[]): void {
@@ -220,7 +220,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 导出 schema
+   * Export the schema
    * @param stage
    * @returns
    */
@@ -231,7 +231,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   }
 
   /**
-   * 执行新增、删除、排序等操作
+   * Apply add, remove, sort and similar operations
    * @param remover
    * @param adder
    * @param sorter

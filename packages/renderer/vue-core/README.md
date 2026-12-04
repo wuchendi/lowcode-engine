@@ -28,8 +28,8 @@ published package at the tsdown build in `dist`.
 | `./designer`      | `setupDesignerEnvironment(project, { vue })` for the designer page  |
 | `./simulator.css` | canvas styles                                                       |
 
-`vue` (`^2.7.16 || ^3.5.0`) is an optional peer dependency: `./designer` does not
-import it.
+`vue` (`^2.7.16 || ^3.5.47`) is an optional peer dependency: `./designer` does
+not import it.
 
 ## Layout
 
@@ -37,8 +37,9 @@ import it.
 src/
   adapter.ts        VueAdapter: the per-version operations (h, text, mount,
                     set/del, refs, model, directives, unmountedHook, route
-                    guards); set by
-                    the vue2 / vue3 packages with setAdapter()
+                    guards), set by the vue2 / vue3 packages with
+                    setAdapter(); RouterAdapter (simulator only), set with
+                    setRouterAdapter()
   context/          renderer context (design mode, components, getNode)
   renderer/
     renderer.ts     <Renderer>: picks the container renderer of the schema

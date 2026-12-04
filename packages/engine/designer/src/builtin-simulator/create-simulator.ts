@@ -1,4 +1,4 @@
-// NOTE: 仅用作类型标注，切勿作为实体使用
+// NOTE: for type annotations only; never use it as a value
 
 import type { AssetList } from '@cdlab996/lowcode-utils'
 import {

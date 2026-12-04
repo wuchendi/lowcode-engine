@@ -94,7 +94,6 @@ export default class EventsSetter extends Component<
   }
 
   componentDidMount() {
-    // console.log(this.state.eventDataList);
     this.initEventBtns()
 
     this.initEventList()
@@ -127,7 +126,7 @@ export default class EventsSetter extends Component<
   }
 
   /**
-   * 初始化事件按钮
+   * Initialize the event buttons
    */
   initEventBtns() {
     const { definition } = this.props
@@ -247,7 +246,7 @@ export default class EventsSetter extends Component<
   }
 
   /**
-   * 渲染事件信息
+   * Render the event info
    */
   renderEventInfoCell = (value, index, record) => {
     let eventTagText = ''
@@ -280,7 +279,7 @@ export default class EventsSetter extends Component<
   }
 
   /**
-   * 渲染事件操作项
+   * Render the event actions
    */
   renderEventOperateCell = (rowIndex, colIndex, record) => {
     return (
@@ -351,7 +350,7 @@ export default class EventsSetter extends Component<
   }
 
   onRelatedEventNameClick = (eventName: string) => {
-    // props 事件，不需要跳转
+    // Props event, no navigation needed
     if (/(this\.)?props\./.test(eventName)) {
       return
     }
@@ -399,7 +398,7 @@ export default class EventsSetter extends Component<
   ) => {
     const { eventDataList, eventList } = this.state
     let paramStr: string | undefined
-    let configEventData: EventItem | undefined // 配置的event信息
+    let configEventData: EventItem | undefined // Configured event info
     eventDataList.map((item) => {
       if (item.name == eventName) {
         paramStr = item.paramStr
@@ -458,8 +457,6 @@ export default class EventsSetter extends Component<
     } = this.state
     const showEventList =
       lifeCycleEventList.length > 0 ? lifeCycleEventList : eventList
-
-    // console.log('eventDataList', eventDataList);
 
     return (
       <div className="lc-block-setter event-body" onClick={this.closeEventMenu}>

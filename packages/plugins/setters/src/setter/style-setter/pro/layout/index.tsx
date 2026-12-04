@@ -16,7 +16,7 @@ interface layoutProps {
 const layoutConfig = intlLocal()
 
 const defaultLayoutPropsConfig = {
-  // display 展示列表
+  // display options
   showDisPlayList: ['inline', 'flex', 'block', 'inline-block', 'none'],
   isShowPadding: true,
   isShowMargin: true,
@@ -26,12 +26,12 @@ const defaultLayoutPropsConfig = {
 export default (props: layoutProps) => {
   const { onStyleChange, styleData, layoutPropsConfig, unit } = props
 
-  // 配置合并
+  // Merge the config
   const propsConfig = { ...defaultLayoutPropsConfig, ...layoutPropsConfig }
 
-  // 传入配置
+  // Provided config
   const { showDisPlayList, isShowWidthHeight } = propsConfig
-  // 静态配置
+  // Static config
   const { display, flexDirection, justifyContent, alignItems, flexWrap } =
     layoutConfig
 

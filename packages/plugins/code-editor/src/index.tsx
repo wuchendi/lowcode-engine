@@ -21,9 +21,9 @@ export interface CodeEditorOptions {
 const plugin = (ctx: IPublicModelPluginContext, options: CodeEditorOptions) => {
   const { project, skeleton, event, material } = ctx
   return {
-    // 插件对外暴露的数据和方法
+    // Data and methods exposed by the plugin
     exports: () => ({}),
-    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    // Plugin init function, called right after the engine initializes
     async init() {
       setupIntl(ctx)
       const schemaDock = skeleton.add({

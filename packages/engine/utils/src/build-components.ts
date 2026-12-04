@@ -89,8 +89,8 @@ function findComponent(
 }
 
 /**
- * 判断是否是一个混合组件，即 components 是一个对象，对象值是 React 组件
- * 示例：
+ * Whether this is a mixin component, i.e. components is an object whose values are React components
+ * Example:
  * {
  *    Button: ReactNode,
  *    Text: ReactNode,

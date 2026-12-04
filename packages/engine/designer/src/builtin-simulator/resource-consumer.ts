@@ -16,17 +16,17 @@ export type RendererConsumer<T> = (
   data: T,
 ) => Promise<any>
 
-// master 进程
-//  0. 初始化该对象，因为需要响应变更发生在 master 进程
-//  1. 提供消费数据或数据提供器，比如 Asset 资源，如果不是数据提供器，会持续提供
-//  2. 收到成功通知
-// renderer 进程
-//  1. 持续消费，并持续监听数据
-//  2. 消费
+// master process
+//  0. initialize this object, since changes must be handled in the master process
+//  1. provide the data or a data provider, e.g. Asset resources; if it is not a data provider, it keeps providing
+//  2. receive the success notification
+// renderer process
+//  1. keep consuming and keep listening to the data
+//  2. consume
 
-// 这里涉及俩个自定义项
-//  1. 被消费数据协议
-//  2. 消费机制（渲染进程自定 + 传递进入）
+// Two customization points are involved here
+//  1. the protocol of the consumed data
+//  2. the consumption mechanism (defined by the renderer process and passed in)
 
 export default class ResourceConsumer<T = any> {
   private emitter: IEventBus = createModuleEventBus('ResourceConsumer')
