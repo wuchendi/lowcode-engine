@@ -1249,3 +1249,10 @@ page-globals plugin in the material builder, `pnpm dev` on turbo watch.
 undefined) means no loop; any other non-array loop value renders nothing; a
 Fragment with children renders them inline with its condition and loop in
 every runtime and generator; a missing i18n message is '' everywhere.
+
+## 2026-12-05 01:30 [decision]
+
+Contract tests are the gate for engine lifecycles: every shell `on*`
+returns a working disposer (a guard test fails for a new one without a
+case), the outline tree releases its nodes and subscriptions, history import
+keeps modal visibility, shell document events are scoped to their document.
