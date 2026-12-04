@@ -12,6 +12,22 @@ export function collectErrors(page: Page) {
   return errors
 }
 
+/** Requests of the designer and its canvas to hosts other than `baseURL`. */
+export function collectExternalRequests(page: Page, baseURL?: string) {
+  const external = new Set<string>()
+  const { origin } = new URL(baseURL ?? '')
+  page.on('request', (request) => {
+    // Images of the page being designed are its content
+    const canvas = request.frame() !== page.mainFrame()
+    if (canvas && request.resourceType() === 'image') return
+    const url = new URL(request.url())
+    if (/^https?:$/.test(url.protocol) && url.origin !== origin) {
+      external.add(`${url.origin}${url.pathname}`)
+    }
+  })
+  return external
+}
+
 /** Opens a designer page in Chinese and waits for its canvas to render. */
 async function openCanvas(
   page: Page,

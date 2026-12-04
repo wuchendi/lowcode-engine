@@ -36,7 +36,6 @@
   ],
   "scripts": {
     "build": "vite build && tsc -p ./tsconfig.build.json",
-    "dev": "vite build --watch",
     "lint:type": "tsc -p ./tsconfig.json --noEmit",
     "prepack": "pnpm build"
   },

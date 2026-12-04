@@ -6,7 +6,7 @@ Monaco editor component of the LowCode Engine designer plugins, loaded on demand
 
 The first editor loads Monaco with `import('monaco-editor')` (ESM; the app
 bundles it and its workers, `monaco-editor` is a peer dependency). One Monaco
-serves the page: the copies of this package (the app, engine-ext and plugin
+serves the page: the copies of this package (the app, the setters and plugin
 bundles) share the loading promise on `window`. A page that bundles its own
 Monaco module (only the languages it uses) or whose scripts cannot resolve
 `monaco-editor` registers its loader once, before the first editor opens:

@@ -1,5 +1,8 @@
+import {
+  globals,
+  PAGE_GLOBALS,
+} from '@cdlab996/lowcode-material-builder/globals'
 import { defineConfig } from 'vite'
-import { globals, PAGE_GLOBALS } from '../../../scripts/vite/globals'
 import pkg from './package.json' with { type: 'json' }
 
 // The browser bundle: the whole engine as `window.LowCodeEngine`, with its

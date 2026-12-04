@@ -49,6 +49,7 @@
     "@cdlab996/lowcode-utils": "workspace:*"
   },
   "devDependencies": {
+    "@cdlab996/lowcode-material-builder": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",

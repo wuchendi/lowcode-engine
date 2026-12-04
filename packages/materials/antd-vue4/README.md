@@ -107,7 +107,7 @@ The `codegen` manifest is what the code generator
 
 ```bash
 pnpm -C packages/materials/antd-vue4 build   # dist/
-pnpm dev --watch antd-vue4   # from the repository root: rebuild on change, next to the designer
+pnpm dev   # from the repository root: rebuilds it on change, next to the designer
 ```
 
 ## License

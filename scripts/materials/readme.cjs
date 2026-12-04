@@ -94,7 +94,7 @@ function render(key) {
     ? '@cdlab996/lowcode-react-renderer'
     : `@cdlab996/lowcode-vue${info.vue}`
   const simulator = info.react
-    ? '@cdlab996/lowcode-react-simulator-renderer'
+    ? '@cdlab996/lowcode-react-renderer/simulator'
     : renderer
   const checks = info.react
     ? `- \`tests/meta.test.ts\` checks them against the components of that version
@@ -226,7 +226,7 @@ ${
 
 \`\`\`bash
 pnpm -C ${dir.slice(dir.indexOf('packages/'))} build   # dist/
-pnpm dev --watch ${dir.split('/').pop()}   # from the repository root: rebuild on change, next to the designer
+pnpm dev   # from the repository root: rebuilds it on change, next to the designer
 \`\`\`
 
 ## License

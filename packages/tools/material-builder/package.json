@@ -24,6 +24,11 @@
     ".": {
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
+    },
+    "./globals": {
+      "types": "./dist/globals.d.mts",
+      "source": "./src/globals.ts",
+      "default": "./dist/globals.mjs"
     }
   },
   "main": "./dist/index.mjs",
@@ -56,6 +61,16 @@
   },
   "publishConfig": {
     "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./globals": {
+        "types": "./dist/globals.d.mts",
+        "default": "./dist/globals.mjs"
+      }
+    },
     "registry": "https://registry.npmjs.org/"
   }
 }

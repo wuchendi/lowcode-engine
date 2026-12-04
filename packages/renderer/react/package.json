@@ -1,7 +1,7 @@
 {
   "name": "@cdlab996/lowcode-react-renderer",
   "version": "2.0.0",
-  "description": "React renderer of the LowCode Engine, also as a browser bundle (window.LowCodeReactRenderer).",
+  "description": "React renderer of the LowCode Engine (window.LowCodeReactRenderer) and its designer canvas, the simulator renderer (window.SimulatorRenderer); both also as browser bundles.",
   "keywords": [
     "lowcode",
     "lowcode-engine",
@@ -24,6 +24,11 @@
       "source": "./src/index.ts",
       "default": "./dist/index.mjs"
     },
+    "./simulator": {
+      "source": "./src/simulator/index.ts",
+      "default": "./dist/simulator.mjs"
+    },
+    "./index.css": "./dist/index.css",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
@@ -34,16 +39,29 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown && vite build",
+    "build": "tsdown && vite build && vite build --mode simulator",
     "lint:type": "tsc -p ./tsconfig.json --noEmit",
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@cdlab996/lowcode-renderer-core": "workspace:*",
-    "@cdlab996/lowcode-utils": "workspace:*"
+    "@cdlab996/lowcode-designer": "workspace:*",
+    "@cdlab996/lowcode-protocol": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*",
+    "@cdlab996/lowcode-utils": "workspace:*",
+    "classnames": "catalog:shared",
+    "history": "catalog:react-renderer",
+    "intl-messageformat": "catalog:shared",
+    "lodash": "catalog:shared",
+    "mobx": "catalog:shared",
+    "mobx-react": "catalog:shared",
+    "react-router": "catalog:react-renderer"
   },
   "devDependencies": {
+    "@cdlab996/lowcode-material-builder": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@testing-library/react": "catalog:dev",
+    "@tsdown/css": "catalog:dev",
+    "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
     "@types/react-test-renderer": "catalog:react-renderer",
@@ -64,6 +82,11 @@
         "types": "./dist/index.d.mts",
         "default": "./dist/index.mjs"
       },
+      "./simulator": {
+        "types": "./dist/simulator.d.mts",
+        "default": "./dist/simulator.mjs"
+      },
+      "./index.css": "./dist/index.css",
       "./dist/*": "./dist/*",
       "./package.json": "./package.json"
     },

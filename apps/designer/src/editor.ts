@@ -12,7 +12,7 @@ declare global {
   }
 }
 
-// Every code editor of the page (the plugins and engine-ext) loads this one,
+// Every code editor of the page (the plugins and the setters) loads this one,
 // also the page's `window.monaco` (the E2E checks read the editor models)
 setMonacoLoader(async () => {
   const monaco = await import('./monaco')

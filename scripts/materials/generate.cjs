@@ -93,17 +93,6 @@ for (const key of Object.keys(LIBS)) Object.assign(LIBS[key], LIBRARIES[key])
 
 const L = LIBS[lib]
 
-/** The version banner every material entry logs. */
-const BANNER = [
-  '',
-  'console.log(',
-  "  `%c ${packagesInfo.name} %c v`.concat(packagesInfo.version, ' '),",
-  "  'padding: 2px 1px; border-radius: 3px 0 0 3px; color: #fff; background: #5584ff; font-weight: bold;',",
-  "  'padding: 2px 1px; border-radius: 0 3px 3px 0; color: #fff; background: #42c02e; font-weight: bold;',",
-  ')',
-  '',
-]
-
 // ---------- browser globals for the libraries ----------
 const { JSDOM } = req('jsdom')
 const dom = new JSDOM('<!doctype html><html><body></body></html>', {
@@ -1071,19 +1060,14 @@ console.log(
 /** React: the exports the metas name; sub-components are statics (`Typography.Text`). */
 function writeReactEntry(list) {
   const names = [...new Set(list.map((s) => s.exportName))].sort()
-  const lines = [
-    "import packagesInfo from '../package.json'",
-    '',
-    `export { ${names.join(', ')} } from '${L.pkg}'`,
-    ...BANNER,
-  ]
+  const lines = [`export { ${names.join(', ')} } from '${L.pkg}'`, '']
   writeFileSync(join(dir, 'src', 'index.ts'), lines.join('\n'))
 }
 
 function writeVueEntry(out) {
   const top = out.filter((s) => !s.subName)
   const subs = out.filter((s) => s.subName)
-  const lines = [L.css, "import packagesInfo from '../package.json'"]
+  const lines = [L.css]
   if (subs.length)
     lines.push(
       `import { ${[...new Set(subs.map((s) => s.exportName))].sort().join(', ')} } from '${L.pkg}'`,
@@ -1103,7 +1087,7 @@ function writeVueEntry(out) {
   const directives = Object.entries(L.directives ?? {})
   if (directives.length) {
     lines.splice(
-      2,
+      1,
       0,
       `import { ${directives.map(([, exported]) => exported).join(', ')} } from '${L.pkg}'`,
     )
@@ -1112,6 +1096,6 @@ function writeVueEntry(out) {
       `export const directives = { ${directives.map(([name, exported]) => `${name}: ${exported}`).join(', ')} }`,
     )
   }
-  lines.push(...BANNER)
+  lines.push('')
   writeFileSync(join(dir, 'src', 'index.ts'), lines.join('\n'))
 }

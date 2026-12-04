@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { collectErrors, openDesigner } from './designer'
+import {
+  clearPage,
+  collectErrors,
+  collectExternalRequests,
+  openDesigner,
+} from './designer'
 
 for (const vue of [2, 3] as const) {
   test.describe(`Vue ${vue}`, () => {
@@ -17,17 +22,7 @@ for (const vue of [2, 3] as const) {
     })
 
     test('loads nothing from third-party hosts', async ({ page, baseURL }) => {
-      const external = new Set<string>()
-      const { origin } = new URL(baseURL ?? '')
-      page.on('request', (request) => {
-        // Images of the page being designed are its content
-        const canvas = request.frame() !== page.mainFrame()
-        if (canvas && request.resourceType() === 'image') return
-        const url = new URL(request.url())
-        if (/^https?:$/.test(url.protocol) && url.origin !== origin) {
-          external.add(`${url.origin}${url.pathname}`)
-        }
-      })
+      const external = collectExternalRequests(page, baseURL)
       await openDesigner(page, vue)
       // The panels with their own assets: component screenshots, the editor
       for (const panel of ['componentsPane', 'codeEditor']) {
@@ -37,6 +32,36 @@ for (const vue of [2, 3] as const) {
         )
         await page.waitForTimeout(2000)
       }
+      expect([...external]).toEqual([])
+    })
+
+    test('renders a vant icon with its bundled font', async ({
+      page,
+      baseURL,
+    }) => {
+      const external = collectExternalRequests(page, baseURL)
+      const frame = await openDesigner(page, vue)
+      await clearPage(page)
+      await page.evaluate(() => {
+        const doc = window.LowCodeEngine.project.currentDocument
+        doc.insertNode(doc.root, {
+          componentName: 'VanIcon',
+          props: { name: 'star' },
+        })
+      })
+      await expect(frame.locator('.lc-page .van-icon-star')).toBeVisible()
+      await expect
+        .poll(() =>
+          frame.evaluate(async () => {
+            await document.fonts.ready
+            return [...document.fonts]
+              .filter(
+                (font) => font.family.replace(/["']/g, '') === 'vant-icon',
+              )
+              .map((font) => font.status)
+          }),
+        )
+        .toContain('loaded')
       expect([...external]).toEqual([])
     })
 

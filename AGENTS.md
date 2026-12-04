@@ -97,17 +97,18 @@ playwright install chromium`, or the
   through `transformer: 'postcss'` and `@tailwindcss/postcss`. Style antd
   components through props and tokens: their runtime styles are unlayered.
 
-### React renderer (`packages/renderer/react*`)
+### React renderer (`packages/renderer/react`)
 
-- `react-core` is the renderer core (adapter over a React-like runtime),
-  `react` binds it to React, `react-simulator` renders the canvas.
+- One package, `@cdlab996/lowcode-react-renderer`: `src/core` is the
+  renderer core (adapter over a React-like runtime), `src/index.ts` binds it
+  to React, `src/simulator` (the `./simulator` entry) renders the canvas.
   The two browser bundles (`react-renderer.js`, `react-simulator-renderer.js`)
   read React and lodash from page globals; the canvas gets antd from the
   materials (`@cdlab996/lowcode-materials-antd`, which bundles it).
 - The renderer reads node schemas (children and the `children` slot or
   prop, loops, node validity, the root class names, i18n params) through
   `@cdlab996/lowcode-protocol`, like the React code generator. Extend
-  `react-core/tests/conformance` when adding a schema feature: it compares
+  `react/tests/core/conformance` when adding a schema feature: it compares
   the renderer with the generated page components.
 
 ### Vue renderer (`packages/renderer/vue*`)
@@ -140,7 +141,7 @@ playwright install chromium`, or the
   function components with JSX in `src/pages/*.jsx` (blocks in
   `src/components/*.jsx`), routes with `react-router` 8 (there is no
   `react-router-dom` 8). It must render like the React renderer:
-  `packages/renderer/react-core/tests/conformance` renders fixture pages
+  `packages/renderer/react/tests/core/conformance` renders fixture pages
   with the renderer and with the generated page modules and compares their
   DOM and behaviour.
 - Generated projects get the data source core as the protocol package builds
@@ -170,16 +171,16 @@ playwright install chromium`, or the
   `setMonacoLoader` in `src/editor.ts`) and loads on the first editor; only
   the languages imported there ship: add one when an editor uses a new
   language.
-- Browser bundles read page globals through `scripts/vite/globals.ts`
-  (`globals`, `PAGE_GLOBALS`); `material-builder` keeps its own copy (it is
-  published).
+- Browser bundles read page globals through
+  `@cdlab996/lowcode-material-builder/globals` (`globals`, `PAGE_GLOBALS`),
+  the one copy, shared with the material builds.
 - Pages, low-code components, blocks, materials, the canvas locale, save /
   export / import / reset / preview and project storage are one package,
   `@cdlab996/lowcode-plugin-project` (`createProjectPlugins`, per runtime),
   configured in `src/project.ts`; a feature of the project belongs there,
   not in the app.
-- Development uses the designer build (`pnpm dev` = build in watch mode +
-  preview), not the Vite dev server.
+- Development uses the designer build (`pnpm dev` = `turbo watch`: package
+  rebuilds, designer build in watch mode + preview), not the Vite dev server.
 
 ### Materials (`packages/materials`)
 

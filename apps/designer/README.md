@@ -5,7 +5,7 @@ serves three runtimes, switched in the top bar (the project is saved, then
 the designer reloads with the other runtime):
 
 - `/?runtime=react` (default) — React canvas
-  (`@cdlab996/lowcode-react-simulator-renderer`) with the antd 6 materials
+  (`@cdlab996/lowcode-react-renderer/simulator`) with the antd 6 materials
 - `/?runtime=vue3` — Vue 3 canvas with the element-plus, vant4 and
   antd-vue4 materials
 - `/?runtime=vue2` — Vue 2.7 canvas with the element-ui, vant2 and
@@ -37,7 +37,7 @@ pnpm -C apps/designer dev:bare
 The designer loads nothing from a CDN. The engine (the UMD bundle of
 `@cdlab996/lowcode-engine`, built in this repository), React, antd, dayjs,
 lodash are served from their packages under `/runtime/vendor/` and the Vue
-setters under `/runtime/engine-ext/`; `index.html` loads them as scripts and
+setters under `/runtime/setters/`; `index.html` loads them as scripts and
 `vite.config.mts` maps their imports to those globals. The fonts, images and
 icon scripts of these packages and the plugins live in the package that uses
 them and are bundled with it. The
@@ -49,7 +49,7 @@ build), so rebuild a package and reload to see a change.
 Monaco is bundled from its ESM build (`src/monaco.ts`, with its workers) and
 loads when a code editor first opens: `src/editor.ts` registers it with
 `setMonacoLoader` of `@cdlab996/lowcode-plugin-base-monaco-editor`, so the
-editors of engine-ext and the plugins share it. Only the languages the
+editors of the setters and the plugins share it. Only the languages the
 editors use ship: add one to `src/monaco.ts` when an editor starts using it.
 Only the material files the designer loads (`index.js`, `index.css`,
 `meta.js`, screenshots) are served and copied (`isPublished` in

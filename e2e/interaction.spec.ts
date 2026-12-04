@@ -61,7 +61,7 @@ for (const vue of [2, 3] as const) {
       })
       node.select()
     })
-    // The setter of the materials' `icon` props comes from engine-ext-vue,
+    // The setter of the materials' `icon` props comes from lowcode-setters,
     // with the icon set of the library and its font
     await page.locator('.lc-settings-main .lc-icon-setter input').click()
     const icons = page.locator('.lowcode-icon-list li i.van-icon')

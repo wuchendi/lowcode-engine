@@ -44,9 +44,9 @@ describe('locale files', () => {
       'packages/plugins/code-editor',
       'packages/plugins/code-generator',
       'packages/plugins/datasource-pane',
-      'packages/plugins/engine-ext-vue',
       'packages/plugins/project',
       'packages/plugins/schema',
+      'packages/plugins/setters',
       'packages/plugins/zh-en',
     ])
   })

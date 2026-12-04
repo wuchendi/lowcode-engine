@@ -25,7 +25,7 @@ options.
 | `base.json`   | everything (directly or through a preset)                                  | —                                                              |
 | `engine.json` | engine packages, React renderers, the official designer plugins            | automatic JSX runtime, class fields assigned                   |
 | `vue.json`    | renderer (core, vue2, vue3), materials                                     | `jsx: preserve`                                                |
-| `react.json`  | designer plugins, engine-ext-vue, the designer app                         | `jsx: react` (classic), unchecked side-effect imports (styles) |
+| `react.json`  | designer plugins, setters, the designer app                                | `jsx: react` (classic), unchecked side-effect imports (styles) |
 | `node.json`   | material builder, create-lowcode, root configs, the engine's `vite.config` | `types: ["node"]`, `lib: ES2023` (plus DOM)                    |
 
 The create-lowcode templates do not use it: generated projects stand alone.

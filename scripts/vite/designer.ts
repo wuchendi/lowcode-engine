@@ -12,8 +12,11 @@ import {
   sep,
 } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+  globals,
+  PAGE_GLOBALS,
+} from '@cdlab996/lowcode-material-builder/globals'
 import type { Connect, Plugin } from 'vite'
-import { globals, PAGE_GLOBALS } from './globals'
 
 /** The `packages` directory of the workspace. */
 export const packages = resolve(
@@ -40,12 +43,12 @@ export const DESIGNER_GLOBALS: Record<string, string> = {
   '@ant-design/icons': 'icons',
   dayjs: 'dayjs',
   '@cdlab996/lowcode-engine': 'LowCodeEngine',
-  '@cdlab996/lowcode-engine-ext-vue': 'LowCodeEngineExt',
+  '@cdlab996/lowcode-setters': 'LowCodeEngineExt',
 }
 
 /**
  * The runtime files the designer serves: the engine and its globals (React,
- * antd, dayjs, lodash) and engine-ext, resolved from the app at `from`.
+ * antd, dayjs, lodash) and the setters, resolved from the app at `from`.
  */
 export function commonRuntimeFiles(from: string): Record<string, string> {
   const files: Record<string, string> = {}
@@ -63,9 +66,9 @@ export function commonRuntimeFiles(from: string): Record<string, string> {
   for (const [name, [pkg, file]] of Object.entries(vendor)) {
     files[`runtime/vendor/${name}`] = packageFile(from, pkg, file)
   }
-  const ext = join(packages, 'plugins', 'engine-ext-vue', 'dist')
-  files['runtime/engine-ext/engine-ext.js'] = join(ext, 'engine-ext.js')
-  files['runtime/engine-ext/engine-ext.css'] = join(ext, 'engine-ext.css')
+  const setters = join(packages, 'plugins', 'setters', 'dist')
+  files['runtime/setters/setters.js'] = join(setters, 'setters.js')
+  files['runtime/setters/setters.css'] = join(setters, 'setters.css')
   return files
 }
 

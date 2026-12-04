@@ -19,7 +19,7 @@
     "build:designer": "pnpm -C apps/designer build",
     "check:publint": "pnpm -r --filter \"./packages/**\" --filter \"!@cdlab996/lowcode-tsconfig\" --filter \"!@cdlab996/lowcode-style\" exec publint --strict",
     "clean": "bash ./scripts/clean.sh",
-    "dev": "node scripts/dev.mjs",
+    "dev": "turbo watch dev:build dev --filter=@cdlab996/lowcode-designer-app",
     "format": "biome format --write",
     "lint": "biome check",
     "lint:type": "pnpm build && pnpm -r lint:type && tsc -p ./tsconfig.node.json && tsc -p ./e2e/tsconfig.json",
@@ -30,6 +30,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:dev",
+    "@cdlab996/lowcode-material-builder": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@playwright/test": "catalog:dev",
     "@testing-library/dom": "catalog:dev",
@@ -39,6 +40,7 @@
     "bumpp": "catalog:dev",
     "jsdom": "catalog:dev",
     "publint": "catalog:dev",
+    "turbo": "catalog:dev",
     "typescript": "catalog:dev",
     "vite": "catalog:dev",
     "vitest": "catalog:dev"

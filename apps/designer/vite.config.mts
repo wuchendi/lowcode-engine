@@ -39,23 +39,22 @@ function runtimeFiles(dev: boolean): Record<string, string> {
       ? join(packages, 'renderer/vue-core/src/simulator/simulator.css')
       : join(dist, 'simulator.css')
   }
-  const reactSimulator = packageFile(
+  const reactRenderer = packageFile(
     import.meta.url,
-    '@cdlab996/lowcode-react-simulator-renderer',
+    '@cdlab996/lowcode-react-renderer',
     'dist',
   )
   files['runtime/react/simulator.js'] = join(
-    reactSimulator,
+    reactRenderer,
     'js/react-simulator-renderer.js',
   )
   files['runtime/react/simulator.css'] = join(
-    reactSimulator,
+    reactRenderer,
     'css/react-simulator-renderer.css',
   )
-  files['runtime/react/renderer.js'] = packageFile(
-    import.meta.url,
-    '@cdlab996/lowcode-react-renderer',
-    'dist/js/react-renderer.js',
+  files['runtime/react/renderer.js'] = join(
+    reactRenderer,
+    'js/react-renderer.js',
   )
   for (const material of [
     'antd',

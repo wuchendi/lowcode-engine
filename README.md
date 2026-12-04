@@ -43,9 +43,9 @@ See [docs/architecture.md](./docs/architecture.md).
 | You want to                                | Install                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | build a designer                           | `@cdlab996/lowcode-engine` (API and `dist/js/engine-core.js`), plugins, a simulator renderer         |
-| design React pages                         | `@cdlab996/lowcode-react-simulator-renderer` (`dist/js/react-simulator-renderer.js`) on the canvas   |
+| design React pages                         | `@cdlab996/lowcode-react-renderer/simulator` (`dist/js/react-simulator-renderer.js`) on the canvas   |
 | render them in a page                      | `@cdlab996/lowcode-react-renderer` (also `dist/js/react-renderer.js`, `window.LowCodeReactRenderer`) |
-| design Vue pages                           | `@cdlab996/lowcode-vue3` / `-vue2` (`dist/simulator.umd.js`) and `@cdlab996/lowcode-engine-ext-vue`  |
+| design Vue pages                           | `@cdlab996/lowcode-vue3` / `-vue2` (`dist/simulator.umd.js`) and `@cdlab996/lowcode-setters`         |
 | render low-code pages in a Vue application | `@cdlab996/lowcode-vue3` or `@cdlab996/lowcode-vue2` (`dist/renderer.umd.js` without a bundler)      |
 | offer a Vue component library              | a `@cdlab996/lowcode-materials-*` package; your own with `pnpm create @cdlab996/lowcode`             |
 | turn a schema into a Vite + Vue project    | `@cdlab996/lowcode-code-generator` (API and `lowcode-codegen` CLI)                                   |
@@ -74,7 +74,7 @@ Every public package is released under the same version.
 `dist/js/engine-core.js` (UMD, global `LowCodeEngine`) and
 `dist/css/engine-core.css`. It reads `React`, `ReactDOM`, `PropTypes`, `antd`
 and `_` (lodash) from page globals. It registers no setters: register the
-plugin of `@cdlab996/lowcode-engine-ext-vue` (or your own setters).
+plugin of `@cdlab996/lowcode-setters` (or your own setters).
 
 ### Designer plugins
 
@@ -83,29 +83,22 @@ plugin of `@cdlab996/lowcode-engine-ext-vue` (or your own setters).
 | `@cdlab996/lowcode-plugin-components-pane`    | components pane                                        |
 | `@cdlab996/lowcode-plugin-datasource-pane`    | data source pane                                       |
 | `@cdlab996/lowcode-plugin-schema`             | view and edit the page schema                          |
-| `@cdlab996/lowcode-plugin-undo-redo`          | undo / redo buttons                                    |
 | `@cdlab996/lowcode-plugin-zh-en`              | Chinese / English switch                               |
-| `@cdlab996/lowcode-plugin-simulator-select`   | canvas device size                                     |
-| `@cdlab996/lowcode-plugin-set-ref-prop`       | ref id field in the advanced settings                  |
+| `@cdlab996/lowcode-plugin-essentials`         | ref id, `v-loading`, doc / help links, device, undo    |
 | `@cdlab996/lowcode-plugin-inject`             | inject local materials and plugins; `injectAssets`     |
 | `@cdlab996/lowcode-plugin-base-monaco-editor` | Monaco editor component of the plugins                 |
-| `@cdlab996/lowcode-plugin-manual`             | help link                                              |
-| `@cdlab996/lowcode-plugin-set-doc-url`        | component doc links                                    |
-| `@cdlab996/lowcode-engine-ext-vue`            | setters and event / variable binding panels            |
-| `@cdlab996/lowcode-plugin-directive-loading`  | `v-loading` setting (Vue)                              |
+| `@cdlab996/lowcode-setters`                   | setters and event / variable binding panels            |
 | `@cdlab996/lowcode-plugin-code-editor`        | page source panel (React, Vue)                         |
 | `@cdlab996/lowcode-plugin-project`            | pages, blocks, materials, save / import / export       |
 | `@cdlab996/lowcode-plugin-code-generator`     | 出码: generate and download a Vite + Vue project (Vue) |
 
 ### Renderers
 
-| Package                                      | Content                                                  |
-| -------------------------------------------- | -------------------------------------------------------- |
-| `@cdlab996/lowcode-renderer-core`            | React renderer core (page, block, component renderers)   |
-| `@cdlab996/lowcode-react-renderer`           | React renderer                                           |
-| `@cdlab996/lowcode-react-simulator-renderer` | React canvas (`window.SimulatorRenderer`)                |
-| `@cdlab996/lowcode-vue-core`                 | Vue renderer and simulator core                          |
-| `@cdlab996/lowcode-vue2`, `-vue3`            | Vue 2.7 / Vue 3 adapters, renderer and simulator bundles |
+| Package                            | Content                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| `@cdlab996/lowcode-react-renderer` | React renderer; `./simulator`: React canvas (`window.SimulatorRenderer`) |
+| `@cdlab996/lowcode-vue-core`       | Vue renderer and simulator core                                          |
+| `@cdlab996/lowcode-vue2`, `-vue3`  | Vue 2.7 / Vue 3 adapters, renderer and simulator bundles                 |
 
 The Vue renderer packages expose the same API for both versions:
 
@@ -156,7 +149,7 @@ packages/
   plugins/                designer plugins (React)
   protocol/               @cdlab996/lowcode-protocol (schema helpers, no dependencies)
   renderer/
-    react-core/ react/ react-simulator/   React renderer and canvas
+    react/                                React renderer and canvas
     vue-core/ vue2/ vue3/                 Vue renderer and canvas
   materials/              Vue component materials
   tools/                  code generator, material builder, scaffold

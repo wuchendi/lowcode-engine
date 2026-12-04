@@ -16,7 +16,7 @@ const page = window as Page
 
 /**
  * Registers how the page loads Monaco, before the first editor opens: every
- * copy of this package on the page (the app, engine-ext and plugin bundles
+ * copy of this package on the page (the app, the setters and plugin bundles
  * each carry one) then uses it. Without one, `monaco-editor` is imported.
  */
 export function setMonacoLoader(load: MonacoLoader) {

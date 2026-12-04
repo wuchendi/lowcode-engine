@@ -18,25 +18,18 @@ pnpm install            # also builds every package via "prepare"
 pnpm dev                # the designer; ?runtime=vue2|vue3|react (or the top bar switch)
 ```
 
-`pnpm dev` builds the designer in development mode on every change and
-serves it through nsl; it also rebuilds the Vue renderer bundles on change. Open pages reload once a build is written. Other packages
-are rebuilt on request:
-
-```bash
-pnpm dev --watch vant4,engine-ext-vue   # material directory names, engine-ext-vue, code-editor
-```
-
-The remaining packages (the engine, the React renderers, the other designer
-plugins, the material builder) need `pnpm build` (or `pnpm -C <package>
-build`) after a change. Without nsl, run `pnpm -C apps/designer dev:build`
-and `pnpm -C apps/designer dev:bare` (port 5577).
+`pnpm dev` (`turbo watch`) builds the designer in development mode on every
+change and serves it through nsl; when the sources of a workspace package the
+designer uses change, it rebuilds that package and the packages built on it. Open pages reload once a build is written. Without nsl, run
+`pnpm turbo watch dev:build --filter=@cdlab996/lowcode-designer-app` and
+`pnpm -C apps/designer dev:bare` (port 5577).
 
 ## Scripts
 
 | Command               | Description                                             |
 | --------------------- | ------------------------------------------------------- |
 | `pnpm build`          | Build all packages (the engine also its UMD bundle).    |
-| `pnpm dev`            | The designer in watch mode.                             |
+| `pnpm dev`            | The designer and its packages in watch mode.            |
 | `pnpm build:designer` | Build the designer (`apps/designer/dist`).              |
 | `pnpm lint`           | Biome lint and format check.                            |
 | `pnpm lint:type`      | Build, then type-check every package, configs and e2e.  |
@@ -65,14 +58,14 @@ included) form no cycles; pnpm warns when one appears.
 
 `vitest.config.ts` defines these projects:
 
-| Project        | Runs                                                                                                                                                                                           |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, plugin-command, utils) and the React renderers (react-core, react, react-simulator), each rooted in its package, jsdom |
-| `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter, plus the adapter's own suites                                                        |
-| `plugins`      | pure modules of the designer plugins                                                                                                                                                           |
-| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                     |
-| `materials`    | the metas of each material against its component library, and its README                                                                                                                       |
-| `tools`        | the code generator, the material builder and the scaffold                                                                                                                                      |
+| Project        | Runs                                                                                                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, plugin-command, utils) and the React renderer (react-core, react, react-simulator), each rooted in its package, jsdom |
+| `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter, plus the adapter's own suites                                                       |
+| `plugins`      | pure modules of the designer plugins                                                                                                                                                          |
+| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                    |
+| `materials`    | the metas of each material against its component library, and its README                                                                                                                      |
+| `tools`        | the code generator, the material builder and the scaffold                                                                                                                                     |
 
 A change to the core is done when both `vue2` and `vue3` pass.
 `packages/renderer/vue-core/tests/conformance` renders the same schemas with the

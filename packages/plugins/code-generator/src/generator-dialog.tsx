@@ -3,11 +3,6 @@ import type {
   FrameworkOptions,
   GeneratedProject,
 } from '@cdlab996/lowcode-code-generator'
-import {
-  generateProject,
-  materialPackages,
-  toZip,
-} from '@cdlab996/lowcode-code-generator'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
@@ -48,7 +43,22 @@ const styles = {
   code: { flex: 1, minWidth: 0 },
 } satisfies Record<string, React.CSSProperties>
 
-function download(files: Record<string, string>, name: string) {
+let generator: Promise<
+  typeof import('@cdlab996/lowcode-code-generator')
+> | null = null
+
+/** The generator (and fflate) load on first use, outside the designer's main chunk. */
+function loadGenerator() {
+  generator ??= import('@cdlab996/lowcode-code-generator').catch((error) => {
+    // Another click retries the load
+    generator = null
+    throw error
+  })
+  return generator
+}
+
+async function download(files: Record<string, string>, name: string) {
+  const { toZip } = await loadGenerator()
   const blob = new Blob([toZip(files) as BlobPart], { type: 'application/zip' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
@@ -80,6 +90,7 @@ export function GeneratorButton({
   const generate = async () => {
     setLoading(true)
     try {
+      const { generateProject, materialPackages } = await loadGenerator()
       const assets = (ctx.material.getAssets()?.packages ??
         []) as AssetPackage[]
       const result = await generateProject(
@@ -127,7 +138,7 @@ export function GeneratorButton({
         footer={
           <Button
             type="primary"
-            onClick={() => project && download(project.files, name)}
+            onClick={() => project && void download(project.files, name)}
           >
             {intl('DownloadZip')}
           </Button>

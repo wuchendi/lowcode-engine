@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsdown'
 
 export default defineConfig((options) => ({
-  entry: ['./src/index.ts', './src/cli.ts'],
+  entry: ['./src/index.ts', './src/cli.ts', './src/globals.ts'],
   format: ['esm'],
   platform: 'node',
   target: 'node24',

@@ -34,7 +34,7 @@ the render-prop and context ones (`App`, `ConfigProvider`, `Form.List`,
 
 The package ships browser builds; the designer loads them through
 `assets.json`. The canvas must run React 18 with the
-`@cdlab996/lowcode-react-simulator-renderer` simulator.
+`@cdlab996/lowcode-react-renderer/simulator` simulator.
 
 From a CDN (unpkg serves the published `dist`):
 
@@ -101,7 +101,7 @@ The scripts, the styles and `assets.json` also come minified (`.min`).
 
 ```bash
 pnpm -C packages/materials/antd build   # dist/
-pnpm dev --watch antd   # from the repository root: rebuild on change, next to the designer
+pnpm dev   # from the repository root: rebuilds it on change, next to the designer
 ```
 
 ## License

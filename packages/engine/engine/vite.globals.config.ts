@@ -1,5 +1,5 @@
+import { globals } from '@cdlab996/lowcode-material-builder/globals'
 import { defineConfig } from 'vite'
-import { globals } from '../../../scripts/vite/globals'
 
 /**
  * The page globals React 19 no longer ships as UMD builds:
