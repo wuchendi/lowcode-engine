@@ -1,6 +1,6 @@
 # 20261204-1910-package-consolidation Merge packages by responsibility and watch builds in dev
 
-- **status**: pending
+- **status**: completed
 - **priority**: P2
 - **owner**: (unassigned)
 - **createdAt**: 2026-12-04 19:10
@@ -51,3 +51,8 @@ Consolidating packages
 ## Notes
 
 Audit 20261204-1900.
+
+Completed 2026-12-04 (commit `refactor!: merge packages by responsibility and
+watch every package in dev`). Remaining non-banner `console.log` calls in
+datasource-pane `DataSourceList.tsx` and inject `utils.tsx` go to the test /
+docs cleanup. Dev builds of the vue2 / vue3 UMD bundles are minified too.

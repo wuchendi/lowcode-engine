@@ -1233,3 +1233,12 @@ font self-hosting, the two ArraySetter defects and lazy loading of the code
 generator in its plugin), 20261204-2200-codegen-parity (missing i18n
 messages, Fragment / Text / non-array loops in generated code), then
 test-overhaul and docs-rewrite once the packages are consolidated.
+
+## 2026-12-04 23:40 [progress]
+
+20261204-1910-package-consolidation: @cdlab996/lowcode-react-renderer
+(core + simulator), @cdlab996/lowcode-plugin-essentials (six small plugins),
+@cdlab996/lowcode-setters (was engine-ext-vue, no js-beautify), no version
+banners, ArraySetter zero-height loop and purge fixed, vant materials without
+the alicdn font fallback, code generator loaded lazily by its plugin, one
+page-globals plugin in the material builder, `pnpm dev` on turbo watch.
