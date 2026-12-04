@@ -4,7 +4,7 @@ import type { BuiltinSimulatorProps } from './host'
 import { BuiltinSimulatorHost } from './host'
 import { BemTools } from './bem-tools'
 import type { Project } from '../project'
-import './host.less'
+import './host.css'
 
 /*
   Simulator 模拟器，可替换部件，有协议约束，包含画布的容器，使用场景：当 Canvas 大小变化时，用来居中处理 或 定位 Canvas

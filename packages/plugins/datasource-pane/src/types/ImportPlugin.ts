@@ -5,7 +5,7 @@ import type { DataSourceType } from './DataSourceType'
 export interface DataSourcePaneImportPlugin {
   name: string
   title: string
-  component: React.ReactNode
+  component: React.ComponentType<any> | React.ReactNode
   componentProps?: DataSourcePaneImportPluginCustomProps
 }
 

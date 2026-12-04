@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react'
 import { Component } from 'react'
 
-class Leaf extends Component {
+class Leaf extends Component<{ children?: ReactNode }> {
   static displayName = 'Leaf'
 
   static componentMetadata = {

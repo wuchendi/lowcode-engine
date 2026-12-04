@@ -3,7 +3,7 @@ import type {
   IPublicTypeFieldConfig,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
-import { IconSlot } from '../icons/slot'
+import { BlockOutlined } from '@ant-design/icons'
 import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
 
 export default function (
@@ -108,7 +108,7 @@ export default function (
     } else if (typeof configure.component === 'object') {
       configure.component.isContainer = true
     }
-    basicInfo.icon = IconSlot
+    basicInfo.icon = BlockOutlined
     propsGroup = [
       {
         name: getConvertedExtraKey('title'),

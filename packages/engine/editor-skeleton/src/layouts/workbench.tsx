@@ -1,5 +1,5 @@
 import { Component } from 'react'
-import { observer, TipContainer } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-editor-core'
 import classNames from 'classnames'
 import type { ISkeleton } from '../skeleton'
 import TopArea from './top-area'
@@ -10,7 +10,7 @@ import Toolbar from './toolbar'
 import MainArea from './main-area'
 import BottomArea from './bottom-area'
 import RightArea from './right-area'
-import './workbench.less'
+import './workbench.css'
 import { SkeletonContext } from '../context'
 import type { EditorConfig, PluginClassSet } from '@cdlab996/lowcode-types'
 
@@ -48,7 +48,6 @@ export class Workbench extends Component<{
             </div>
             <RightArea area={skeleton.rightArea} />
           </div>
-          <TipContainer />
         </SkeletonContext.Provider>
       </div>
     )

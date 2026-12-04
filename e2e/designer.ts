@@ -12,10 +12,11 @@ export function collectErrors(page: Page) {
   return errors
 }
 
-/** Opens the designer in Chinese and waits for the canvas to render. */
-export async function openDesigner(
+/** Opens a designer page in Chinese and waits for its canvas to render. */
+async function openCanvas(
   page: Page,
-  vue: VueVersion,
+  url: string,
+  pageSelector: string,
 ): Promise<Frame> {
   await page.addInitScript(() =>
     localStorage.setItem(
@@ -23,17 +24,27 @@ export async function openDesigner(
       JSON.stringify({ locale: 'zh-CN' }),
     ),
   )
-  await page.goto(`/?vue=${vue}`)
+  await page.goto(url)
   const element = await page.waitForSelector(
     'iframe.lc-simulator-content-frame',
   )
   const frame = await element.contentFrame()
   if (!frame) throw new Error('No simulator frame')
-  await frame.waitForSelector('.lc-page')
+  await frame.waitForSelector(pageSelector)
   await page.waitForFunction(
     () => window.AliLowCodeEngine?.project.currentDocument?.root,
   )
   return frame
+}
+
+/** Opens the Vue designer. */
+export function openDesigner(page: Page, vue: VueVersion): Promise<Frame> {
+  return openCanvas(page, `/?vue=${vue}`, '.lc-page')
+}
+
+/** Opens the React designer. */
+export function openReactDesigner(page: Page, path = '/'): Promise<Frame> {
+  return openCanvas(page, path, '.lce-page')
 }
 
 /** Removes every node of the current page. */
@@ -44,6 +55,17 @@ export async function clearPage(page: Page) {
     root.children.forEach((child: { remove(): void }) => children.push(child))
     for (const child of children) child.remove()
   })
+}
+
+/** Dialogs of the designer (antd). */
+export const DIALOG = '.ant-modal'
+
+/** A button of an open dialog, by its text. */
+export function dialogButton(page: Page, text: string) {
+  return page.locator(
+    '.ant-modal-footer button, .ant-modal-confirm-btns button',
+    { hasText: text },
+  )
 }
 
 declare global {

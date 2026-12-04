@@ -1,6 +1,6 @@
 import { Component } from 'react'
 import classNames from 'classnames'
-import './index.less'
+import './index.css'
 
 export interface DraggableLineProps {
   onDrag: (l: number, e: any) => any

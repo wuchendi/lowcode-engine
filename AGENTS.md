@@ -28,8 +28,8 @@ work on them.
 
 ```bash
 pnpm install            # Node >= 24.15, pnpm 12; also builds every package ("prepare")
-pnpm dev                # Vue designer at http://lowcode-vue.localhost:<port> (needs nsl);
-                        # --app react: React designer at http://lowcode-react.localhost:<port>
+pnpm dev                # React designer at http://lowcode-react.localhost:<port> (needs nsl);
+pnpm dev:vue            # Vue designer at http://lowcode-vue.localhost:<port>
 pnpm lint               # Biome (formatting is part of the check)
 pnpm lint:type          # build, then type-check every package, root configs and e2e/
 pnpm test               # Vitest: engine-* projects (engine, React renderers), vue2, vue3,
@@ -52,9 +52,10 @@ playwright install chromium`, or the
 ### Engine (`packages/engine`)
 
 - The runtime contract of the browser bundle is fixed: global
-  `window.AliLowCodeEngine`, its `common.designerCabin` / `editorCabin` /
-  `skeletonCabin` objects, page globals `React`, `ReactDOM`, `PropTypes`,
-  `Next`, `moment`, `_`, and setters from `window.AliLowCodeEngineExt`.
+  `window.AliLowCodeEngine` (plugins use its public API only: `common`,
+  `commonUI`, `setters`, ...; no engine internals), page globals `React`,
+  `ReactDOM`, `PropTypes`, `antd`, `icons` (`@ant-design/icons`), `dayjs`,
+  `_`, and setters from `window.AliLowCodeEngineExt`.
   The designers, the plugins and the simulator renderers depend on it.
 - Import order is significant: packages import their own entry
   (`@cdlab996/lowcode-utils` inside utils, ...) and each other in cycles, so
@@ -70,11 +71,16 @@ playwright install chromium`, or the
   build, the React renderers) and to its `dist` otherwise (plugins, Vue
   packages, apps, like any consumer). Keep `exports` and
   `publishConfig.exports` in sync.
-- The engine runs on React 16 and Fusion (`@alifd/next`) 1.x; their majors
-  are upgraded by a dedicated task, not with tooling bumps.
-- No `@alilc/*` package is a dependency of the code; the only one left is
-  `@alilc/lowcode-materials`, the Fusion materials the React designer serves
-  as runtime files.
+- The engine UI is antd 6 (`window.antd`, themed and localized by the
+  engine's `ConfigProvider`); `commonUI` hands antd to plugins. String icons
+  (`icon: 'zujianku'`) are glyphs of the engine icon font
+  (`utils/src/icon-font.css`).
+- Styles are plain CSS (and Tailwind for new UI); no Less or Sass in the
+  repository.
+- React 18; our code avoids what React 19 removes: no `findDOMNode` (use `findDOMNode` from
+  `@cdlab996/lowcode-utils`, a fiber lookup), `createRoot` instead of
+  `render`, no `defaultProps` on function components.
+- No `@alilc/*` or Fusion (`@alifd/*`) package is a dependency.
 
 ### Designer plugins (`packages/plugins`)
 
@@ -83,13 +89,20 @@ playwright install chromium`, or the
   were written without `strictNullChecks`; four of them keep `strict: false`
   in their tsconfig. They consume the built engine (`customConditions: []`).
 - Plugins never import Vue; the ones that depend on it take it as an option.
+- Plugin UI is antd 6 (`window.antd` on the designer pages) and Tailwind
+  (`tw:` utilities from `@cdlab996/lowcode-style`) or plain CSS; no Less,
+  Sass or UnoCSS. A tsdown-built plugin with CSS sets `css.inject: true`,
+  otherwise its `dist/index.css` is never loaded; with Tailwind it builds CSS
+  through `transformer: 'postcss'` and `@tailwindcss/postcss`. Style antd
+  components through props and tokens: their runtime styles are unlayered.
 
 ### React renderer (`packages/renderer/react*`)
 
 - `react-core` is the renderer core (adapter over a React-like runtime),
-  `react` adds Fusion's ConfigProvider, `react-simulator` renders the canvas.
+  `react` binds it to React, `react-simulator` renders the canvas.
   The two browser bundles (`react-renderer.js`, `react-simulator-renderer.js`)
-  read React, Fusion, moment and lodash from page globals.
+  read React and lodash from page globals; the canvas gets antd from the
+  materials (`@cdlab996/lowcode-materials-antd`, which bundles it).
 
 ### Vue renderer (`packages/renderer/vue*`)
 
@@ -119,18 +132,22 @@ playwright install chromium`, or the
 ### Designers (`apps/designer-react`, `apps/designer-vue`)
 
 - No third-party CDN: the engine (`@cdlab996/lowcode-engine`'s UMD bundle),
-  React, Fusion, its theme, lodash, moment and Monaco are served from
-  packages (`vite.config.mts`, `runtimeFiles`); fonts, images and icon
-  scripts the packages load from alicdn (and, for the Fusion materials,
-  aliyuncs) are kept in each app's `public/vendor` and their URLs rewritten
+  React, antd, dayjs, lodash and Monaco are served from packages (each app's `vite.config.mts`, `runtimeFiles`, on the
+  shared `scripts/vite/designer.ts`); fonts, images and icon
+  scripts the packages load from alicdn are kept in each app's `public/vendor` and their URLs rewritten
   by file name. A new URL must be added there; the E2E checks fail on any
   third-party request.
 - Monaco loads on the first editor and only the languages listed in
-  `vite.config.mts` (`MONACO_LANGUAGES`, `MONACO_TOKENIZERS`) ship: add one
-  when an editor uses a new language.
-- The Vue designer saves projects through `ProjectStorage`
-  (`src/utils/project-storage.ts`); the React designer saves its page in
-  `localStorage` (`src/storage.ts`).
+  `vite.config.mts` (`isPublished`) ship: add one when an editor uses a new
+  language.
+- Browser bundles read page globals through `scripts/vite/globals.ts`
+  (`globals`, `PAGE_GLOBALS`); `material-builder` keeps its own copy (it is
+  published).
+- Pages, low-code components, blocks, materials, the canvas locale, save /
+  export / import / reset / preview and project storage are one package,
+  `@cdlab996/lowcode-plugin-project` (`createProjectPlugins`, per runtime),
+  shared by both designers (`src/project.ts`); a feature of the project
+  belongs there, not in one app.
 - Development uses the designer build (`pnpm dev` = build in watch mode +
   preview), not the Vite dev server.
 

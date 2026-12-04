@@ -1,25 +1,24 @@
-import { common } from '@cdlab996/lowcode-engine'
+import { TranslationOutlined } from '@ant-design/icons'
+import { common, commonUI } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelPluginContext,
   PluginProps,
 } from '@cdlab996/lowcode-types'
 import { PureComponent } from 'react'
-import { IconEn } from './icons/en'
-import { IconZh } from './icons/zh'
 import { intl } from './locale'
-import './index.less'
+import './index.css'
 
-const { editorCabin } = common
-const { globalLocale, Tip } = editorCabin
+const { utils } = common
+const { Tooltip } = commonUI
 
 class ZhEn extends PureComponent<PluginProps> {
   static displayName = 'LowcodeZhEn'
 
   state = {
-    locale: globalLocale.getLocale(),
+    locale: utils.getLocale(),
   }
 
-  private dispose = globalLocale.onChangeLocale((locale) => {
+  private dispose = utils.onChangeLocale((locale) => {
     this.setState({
       locale,
     })
@@ -33,15 +32,16 @@ class ZhEn extends PureComponent<PluginProps> {
   render() {
     const isZh = this.state.locale === 'zh-CN'
     return (
-      <div
-        className="lowcode-plugin-zh-en"
-        onClick={() => {
-          globalLocale.setLocale(isZh ? 'en-US' : 'zh-CN')
-        }}
-      >
-        {isZh ? <IconEn size={20} /> : <IconZh size={20} />}
-        <Tip direction="right">{intl('To Locale')}</Tip>
-      </div>
+      <Tooltip title={intl('To Locale')} placement="right">
+        <div
+          className="lowcode-plugin-zh-en"
+          onClick={() => {
+            utils.setLocale(isZh ? 'en-US' : 'zh-CN')
+          }}
+        >
+          <TranslationOutlined style={{ fontSize: 20 }} />
+        </div>
+      </Tooltip>
     )
   }
 }

@@ -1,13 +1,18 @@
-import { Button, Dialog, Icon } from '@alifd/next'
+import {
+  DeleteOutlined,
+  EditOutlined,
+  SettingOutlined,
+} from '@ant-design/icons'
 import { event, skeleton } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type {
   IPublicModelSettingField,
   IPublicTypeJSFunction,
 } from '@cdlab996/lowcode-types'
+import { Button, Modal } from 'antd'
 import { js_beautify } from 'js-beautify'
 import React, { PureComponent } from 'react'
-import './index.less'
+import './index.css'
 import { intl } from '../../locale'
 
 const SETTER_NAME = 'function-setter'
@@ -129,7 +134,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
    */
   renderButton = () => {
     return (
-      <Button size="small" type="normal" onClick={() => this.bindFunction()}>
+      <Button onClick={() => this.bindFunction()}>
         {intl('BindFunction')}
       </Button>
     )
@@ -177,15 +182,11 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
         >
           {functionName}
         </span>
-        <Icon
-          type="set"
-          size="medium"
+        <SettingOutlined
           className="funtion-operate-icon"
           onClick={() => this.bindFunction(true)}
         />
-        <Icon
-          type="ashbin"
-          size="medium"
+        <DeleteOutlined
           className="funtion-operate-icon"
           onClick={this.removeFunctionBind}
         />
@@ -199,8 +200,11 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
   renderEditFunctionButton = () => {
     return (
       <div>
-        <Button size="small" type="primary" onClick={this.openDialog}>
-          <Icon type="edit" />
+        <Button
+          type="primary"
+          icon={<EditOutlined />}
+          onClick={this.openDialog}
+        >
           {intl('EditFunction')}
         </Button>
       </div>
@@ -243,16 +247,16 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
         {renderFunction()}
 
         {value && value.value && (
-          <Dialog
-            visible={isShowDialog}
-            closeMode="close"
+          <Modal
+            open={isShowDialog}
+            centered
+            width={548}
+            destroyOnHidden
             title={intl('FunctionDialogTitle')}
-            locale={{ ok: intl('Ok'), cancel: intl('Cancel') }}
+            okText={intl('Ok')}
+            cancelText={intl('Cancel')}
             onCancel={this.closeDialog}
             onOk={this.onDialogOk}
-            onClose={() => {
-              this.closeDialog()
-            }}
           >
             <div style={{ width: '500px', height: '400px' }}>
               <MonacoEditor
@@ -262,7 +266,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
                 onChange={this.updateCode}
               />
             </div>
-          </Dialog>
+          </Modal>
         )}
       </div>
     )

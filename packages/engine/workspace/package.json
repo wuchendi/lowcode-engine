@@ -50,12 +50,11 @@
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@tsdown/css": "catalog:dev",
     "@types/react": "catalog:react",
-    "less": "catalog:dev",
     "react": "catalog:react",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "react": "^16.8.0"
+    "react": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",

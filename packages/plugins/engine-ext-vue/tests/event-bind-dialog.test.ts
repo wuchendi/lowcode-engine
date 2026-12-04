@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
+import './dom-setup'
 import { EventEmitter } from 'node:events'
 import * as React from 'react'
-import * as ReactDOM from 'react-dom'
-import { act } from 'react-dom/test-utils'
+import { act } from 'react'
+import type { Root } from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const engine = vi.hoisted(() => ({
@@ -46,6 +48,7 @@ const { default: EventBindDialog } = await import(
 const TEMPLATE = 'onClick(event,${extParams}){\n  console.log(event)\n}'
 
 let container: HTMLDivElement
+let root: Root
 
 function open(isEdit = false) {
   act(() => {
@@ -63,8 +66,11 @@ function open(isEdit = false) {
 
 function ok() {
   const button = [
-    ...document.querySelectorAll('.next-dialog-footer button'),
-  ].find((b) => b.textContent === '确定') as HTMLButtonElement
+    ...document.querySelectorAll('.ant-modal-footer button'),
+    // antd spaces out two Chinese characters without the engine's ConfigProvider
+  ].find(
+    (b) => b.textContent?.replace(/\s/g, '') === '确定',
+  ) as HTMLButtonElement
   act(() => button.click())
 }
 
@@ -73,37 +79,37 @@ beforeEach(() => {
   engine.panels.length = 0
   container = document.createElement('div')
   document.body.appendChild(container)
+  root = createRoot(container)
   act(() => {
-    ReactDOM.render(
+    root.render(
       React.createElement(EventBindDialog, {
         config: { pluginKey: 'eventBindDialog' },
       } as never),
-      container,
     )
   })
 })
 
 afterEach(() => {
-  ReactDOM.unmountComponentAtNode(container)
+  act(() => root.unmount())
   document.body.innerHTML = ''
 })
 
 describe('EventBindDialog', () => {
   it('lists the methods of the page and proposes the event name', () => {
     open()
-    const items = [...document.querySelectorAll('.select-item')].map(
-      (item) => item.textContent,
-    )
+    const items = [
+      ...document.querySelectorAll('.event-list .ant-menu-item'),
+    ].map((item) => item.textContent)
     expect(items).toContain('submit')
     const input = document.querySelector(
-      '.event-input-container input',
+      'input.event-name-input',
     ) as HTMLInputElement
     expect(input.value).toBe('onClick')
     // No props.xxx tip: Vue components emit events
-    const title = document.querySelector(
-      '.dialog-right-container .dialog-small-title',
-    )
-    expect(title?.querySelector('.next-icon-help')).toBeNull()
+    // the label of the event name
+    const label = input.closest('.ant-flex')?.firstElementChild
+    expect(label?.textContent).toBeTruthy()
+    expect(label?.querySelector('.anticon-question-circle')).toBeNull()
   })
 
   it('binds a new method and adds it to the source panel', async () => {
@@ -128,9 +134,9 @@ describe('EventBindDialog', () => {
 
   it('binds an existing method without adding one', async () => {
     open()
-    const submit = [...document.querySelectorAll('.select-item')].find(
-      (item) => item.textContent === 'submit',
-    ) as HTMLElement
+    const submit = [
+      ...document.querySelectorAll('.event-list .ant-menu-item'),
+    ].find((item) => item.textContent === 'submit') as HTMLElement
     act(() => submit.click())
     ok()
     expect(engine.emitted).toContainEqual([

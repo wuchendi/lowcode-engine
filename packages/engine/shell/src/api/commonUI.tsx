@@ -1,77 +1,84 @@
 import type {
   IPublicApiCommonUI,
   IPublicModelPluginContext,
+  IPublicModelSettingField,
+  IPublicModelSettingTopEntry,
   IPublicTypeContextMenuAction,
+  IPublicTypeCustomView,
 } from '@cdlab996/lowcode-types'
 import type { IEditor } from '@cdlab996/lowcode-editor-core'
+import { HelpTip, Title as InnerTitle } from '@cdlab996/lowcode-editor-core'
 import {
-  HelpTip,
-  Tip as InnerTip,
-  Title as InnerTitle,
-} from '@cdlab996/lowcode-editor-core'
-import {
-  Balloon,
   Breadcrumb,
   Button,
   Card,
   Checkbox,
   DatePicker,
-  Dialog,
   Divider,
   Dropdown,
   Form,
-  Icon,
   Input,
-  Loading,
-  Message,
-  Overlay,
+  InputNumber,
+  Modal,
   Pagination,
+  Popover,
   Radio,
-  Search,
   Select,
-  SplitButton,
-  Step,
+  Space,
+  Spin,
+  Steps,
   Switch,
-  Tab,
   Table,
+  Tabs,
+  Tooltip,
   Tree,
   TreeSelect,
   Upload,
-} from '@alifd/next'
+  message,
+} from 'antd'
+import {
+  createSettingFieldView,
+  PopupContext,
+} from '@cdlab996/lowcode-editor-skeleton'
+import { createIcon } from '@cdlab996/lowcode-utils'
 import { ContextMenu } from '../components/context-menu'
-import { editorSymbol } from '../symbols'
+import {
+  editorSymbol,
+  settingFieldSymbol,
+  settingTopEntrySymbol,
+} from '../symbols'
 import type { ReactElement } from 'react'
 
 export class CommonUI implements IPublicApiCommonUI {
   [editorSymbol]: IEditor
 
-  Balloon = Balloon
-  Breadcrumb = Breadcrumb
-  Button = Button
-  Card = Card
-  Checkbox = Checkbox
+  Breadcrumb: IPublicApiCommonUI['Breadcrumb'] = Breadcrumb
+  Button: IPublicApiCommonUI['Button'] = Button
+  Card: IPublicApiCommonUI['Card'] = Card
+  Checkbox: IPublicApiCommonUI['Checkbox'] = Checkbox
   DatePicker: IPublicApiCommonUI['DatePicker'] = DatePicker
-  Dialog = Dialog as any
-  Dropdown = Dropdown
-  Form = Form
-  Icon = Icon
-  Input = Input
-  Loading = Loading as any
-  Message = Message
-  Overlay: IPublicApiCommonUI['Overlay'] = Overlay
-  Pagination = Pagination
-  Radio = Radio
-  Search = Search
-  Select = Select
-  SplitButton = SplitButton as any
-  Step: IPublicApiCommonUI['Step'] = Step
-  Switch = Switch as any
-  Tab: IPublicApiCommonUI['Tab'] = Tab
-  Table = Table
-  Tree = Tree
-  TreeSelect = TreeSelect
-  Upload = Upload
-  Divider = Divider as any
+  Divider: IPublicApiCommonUI['Divider'] = Divider
+  Dropdown: IPublicApiCommonUI['Dropdown'] = Dropdown
+  Form: IPublicApiCommonUI['Form'] = Form
+  Input: IPublicApiCommonUI['Input'] = Input
+  InputNumber: IPublicApiCommonUI['InputNumber'] = InputNumber
+  Modal: IPublicApiCommonUI['Modal'] = Modal
+  Pagination: IPublicApiCommonUI['Pagination'] = Pagination
+  Popover: IPublicApiCommonUI['Popover'] = Popover
+  Radio: IPublicApiCommonUI['Radio'] = Radio
+  Select: IPublicApiCommonUI['Select'] = Select
+  Space: IPublicApiCommonUI['Space'] = Space
+  Spin: IPublicApiCommonUI['Spin'] = Spin
+  Steps: IPublicApiCommonUI['Steps'] = Steps
+  Switch: IPublicApiCommonUI['Switch'] = Switch
+  Table: IPublicApiCommonUI['Table'] = Table
+  Tabs: IPublicApiCommonUI['Tabs'] = Tabs
+  Tooltip: IPublicApiCommonUI['Tooltip'] = Tooltip
+  Tree: IPublicApiCommonUI['Tree'] = Tree
+  TreeSelect: IPublicApiCommonUI['TreeSelect'] = TreeSelect
+  Upload: IPublicApiCommonUI['Upload'] = Upload
+  message: IPublicApiCommonUI['message'] = message
+  Icon: IPublicApiCommonUI['Icon'] = (props) => <>{createIcon(props)}</>
 
   ContextMenu: ((props: {
     menus: IPublicTypeContextMenuAction[]
@@ -106,15 +113,25 @@ export class CommonUI implements IPublicApiCommonUI {
     this.ContextMenu = innerContextMenu
   }
 
-  get Tip() {
-    return InnerTip
-  }
-
   get HelpTip() {
     return HelpTip
   }
 
   get Title() {
     return InnerTitle
+  }
+
+  createSettingFieldView(
+    field: IPublicModelSettingField | IPublicTypeCustomView,
+    parent: IPublicModelSettingField | IPublicModelSettingTopEntry,
+    index?: number,
+  ) {
+    const inner = (target: any) =>
+      target?.[settingFieldSymbol] ?? target?.[settingTopEntrySymbol] ?? target
+    return createSettingFieldView(inner(field), inner(parent), index)
+  }
+
+  get PopupContext(): IPublicApiCommonUI['PopupContext'] {
+    return PopupContext as never
   }
 }

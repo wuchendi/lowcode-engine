@@ -420,7 +420,7 @@ export function leafWrapper(
       }
     }
 
-    componentWillReceiveProps(nextProps: any) {
+    UNSAFE_componentWillReceiveProps(nextProps: any) {
       let { componentId } = nextProps
       if (nextProps.__tag === this.props.__tag) {
         return null

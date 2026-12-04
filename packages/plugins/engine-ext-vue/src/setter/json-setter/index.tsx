@@ -1,8 +1,8 @@
-import { Button, Dialog, Icon } from '@alifd/next'
+import { EditOutlined } from '@ant-design/icons'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
+import { Button, Modal } from 'antd'
 import { js_beautify } from 'js-beautify'
 import React, { PureComponent } from 'react'
-import CustomIcon from '../../components/custom-icon'
 import { intl as packageIntl } from '../../locale'
 import { intl } from './locale'
 
@@ -69,12 +69,9 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
    */
   renderButton = (value: string) => {
     return !value ? (
-      <Button size="small" type="normal" onClick={this.openDialog}>
-        {intl('BindingData')}
-      </Button>
+      <Button onClick={this.openDialog}>{intl('BindingData')}</Button>
     ) : (
-      <Button size="small" type="primary" onClick={this.openDialog}>
-        <Icon type="edit" />
+      <Button type="primary" icon={<EditOutlined />} onClick={this.openDialog}>
         {intl('EditData')}
       </Button>
     )
@@ -91,9 +88,10 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
         onChange(JSON.parse(this.datasourceCode))
         this.closeDialog()
       } catch (e) {
-        Dialog.alert({
+        Modal.error({
           title: intl('FailedToSaveData'),
-          locale: { ok: packageIntl('Ok') },
+          okText: packageIntl('Ok'),
+          centered: true,
           content: e instanceof Error ? e.message : String(e),
         })
       }
@@ -109,8 +107,11 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
   renderEditFunctionButton = () => {
     return (
       <div>
-        <Button size="small" type="primary" onClick={this.openDialog}>
-          <CustomIcon type="icon-ic_edit" />
+        <Button
+          type="primary"
+          icon={<EditOutlined />}
+          onClick={this.openDialog}
+        >
           {intl('EditData')}
         </Button>
       </div>
@@ -124,22 +125,16 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
       <div>
         {this.renderButton(value)}
         {
-          <Dialog
-            visible={isShowDialog}
-            closeMode="close"
+          <Modal
+            open={isShowDialog}
+            centered
+            width={548}
+            destroyOnHidden
             title={intl('EditData')}
-            locale={{ ok: packageIntl('Ok'), cancel: packageIntl('Cancel') }}
+            okText={intl('Confirm')}
+            cancelText={intl('Cancel')}
             onCancel={this.closeDialog}
             onOk={this.onDialogOk}
-            onClose={() => {
-              this.closeDialog()
-            }}
-            cancelProps={{
-              children: intl('Cancel'),
-            }}
-            okProps={{
-              children: intl('Confirm'),
-            }}
           >
             <div style={{ width: '500px', height: '400px' }}>
               <MonacoEditor
@@ -149,7 +144,7 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
                 onChange={this.updateCode}
               />
             </div>
-          </Dialog>
+          </Modal>
         }
       </div>
     )

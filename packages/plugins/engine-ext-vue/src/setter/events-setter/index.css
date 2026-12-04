@@ -1,0 +1,88 @@
+.event-body {
+  padding: 0 10px 0 10px;
+  position: relative;
+  min-height: 450px;
+}
+.event-body .event-title {
+  height: 30px;
+  line-height: 30px;
+  margin-bottom: 10px;
+}
+.event-body .ant-radio-group {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+}
+.event-body .ant-table-cell {
+  padding: 12px 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+.event-body .ant-radio-button-wrapper {
+  -webkit-box-flex: 1;
+  -webkit-flex: auto;
+  -ms-flex: auto;
+  flex: auto;
+  text-align: center;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.event-body .event-cell {
+  padding-left: 25px;
+  position: relative;
+  font-size: 12px;
+}
+.event-body .event-type-tag {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 0;
+  top: -2px;
+  border-radius: 50%;
+  line-height: 20px;
+  text-align: center;
+  color: #fff;
+  background-color: #2077ff;
+}
+.event-body .related-icon {
+  margin-right: 5px;
+}
+.event-body .related-event-name {
+  color: #2077ff;
+  cursor: pointer;
+}
+.event-body .event-menu {
+  max-height: 300px;
+  overflow-x: hidden;
+  position: absolute;
+  top: 67px;
+  left: 10px;
+  z-index: 10;
+}
+.event-body .event-table {
+  margin-top: 20px;
+}
+.event-body .event-operate-icon {
+  cursor: pointer;
+}
+.event-body .event-operate-icon:hover {
+  color: #0079f2;
+}
+
+.event-body .event-menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.event-body .event-menu-helper {
+  color: #999;
+}
+
+.event-body .event-menu {
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}

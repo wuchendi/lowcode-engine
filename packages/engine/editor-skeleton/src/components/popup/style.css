@@ -1,0 +1,10 @@
+.lc-popup-placeholder {
+  position: fixed;
+  width: 0;
+  pointer-events: none;
+}
+.lc-ballon .lc-ballon-content {
+  max-height: 60vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}

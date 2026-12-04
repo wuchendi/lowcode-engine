@@ -1,4 +1,6 @@
-import { Icon, Menu } from '@alifd/next'
+import type { ConfigProviderProps, MenuProps } from 'antd'
+import { ConfigProvider, Dropdown } from 'antd'
+import { CheckOutlined } from '@ant-design/icons'
 import type {
   IPublicModelNode,
   IPublicModelPluginContext,
@@ -8,11 +10,14 @@ import type {
 import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
 import { Logger } from '@cdlab996/lowcode-utils'
 import classNames from 'classnames'
-import React from 'react'
-import './context-menu.scss'
+import type React from 'react'
+import { createRoot } from 'react-dom/client'
+import './context-menu.css'
 
 const logger = new Logger({ level: 'warn', bizName: 'utils' })
-const { Item, Divider, PopupItem } = Menu
+
+/** An item of the antd `Menu` of a context menu. */
+export type ContextMenuItem = NonNullable<MenuProps['items']>[number]
 
 const MAX_LEVEL = 2
 
@@ -54,11 +59,7 @@ const Tree = (props: {
         style={style}
       >
         {props.options.nodes?.[0].id === node.id ? (
-          <Icon
-            className="engine-context-menu-tree-selecte-icon"
-            size="small"
-            type="success"
-          />
+          <CheckOutlined className="engine-context-menu-tree-selecte-icon" />
         ) : null}
         {intl(node.title)}
       </div>
@@ -69,67 +70,67 @@ const Tree = (props: {
 
 let destroyFn: Function | undefined
 
-export function parseContextMenuAsReactNode(
+/** The antd `Menu` items of parsed context menu entries. */
+export function parseContextMenuAsItems(
   menus: IPublicTypeContextMenuItem[],
   options: IOptions,
-): React.ReactNode[] {
+): ContextMenuItem[] {
   const { common, commonUI } = options.pluginContext || {}
   const { intl = (title: any) => title } = common?.utils || {}
   const { HelpTip } = commonUI || {}
 
-  const children: React.ReactNode[] = []
+  const items: ContextMenuItem[] = []
   menus.forEach((menu, index) => {
+    const key = menu.name || String(index)
     if (menu.type === IPublicEnumContextMenuType.SEPARATOR) {
-      children.push(<Divider key={menu.name || index} />)
+      items.push({ type: 'divider', key })
       return
     }
 
     if (menu.type === IPublicEnumContextMenuType.MENU_ITEM) {
+      const className = classNames('engine-context-menu-item', {
+        disabled: menu.disabled,
+      })
       if (menu.items && menu.items.length) {
-        children.push(
-          <PopupItem
-            className={classNames('engine-context-menu-item', {
-              disabled: menu.disabled,
-            })}
-            key={menu.name}
-            label={
-              <div className="engine-context-menu-text">{intl(menu.title)}</div>
-            }
-          >
-            <Menu className="next-context engine-context-menu">
-              {parseContextMenuAsReactNode(menu.items, options)}
-            </Menu>
-          </PopupItem>,
-        )
+        items.push({
+          key,
+          className,
+          popupClassName: 'engine-context-menu',
+          label: (
+            <div className="engine-context-menu-text">{intl(menu.title)}</div>
+          ),
+          children: parseContextMenuAsItems(menu.items, options),
+        })
       } else {
-        children.push(
-          <Item
-            className={classNames('engine-context-menu-item', {
-              disabled: menu.disabled,
-            })}
-            disabled={menu.disabled}
-            onClick={() => {
-              menu.action?.()
-            }}
-            key={menu.name}
-          >
+        items.push({
+          key,
+          className,
+          disabled: menu.disabled,
+          onClick: () => {
+            menu.action?.()
+          },
+          label: (
             <div className="engine-context-menu-text">
               {menu.title ? intl(menu.title) : null}
               {menu.help ? (
                 <HelpTip size="xs" help={menu.help} direction="right" />
               ) : null}
             </div>
-          </Item>,
-        )
+          ),
+        })
       }
     }
 
     if (menu.type === IPublicEnumContextMenuType.NODE_TREE) {
-      children.push(<Tree node={options.nodes?.[0]} options={options} />)
+      items.push({
+        type: 'group',
+        key,
+        label: <Tree node={options.nodes?.[0]} options={options} />,
+      })
     }
   })
 
-  return children
+  return items
 }
 
 export function parseContextMenuProperties(
@@ -209,24 +210,19 @@ export function parseContextMenuProperties(
     )
 }
 
-let cachedMenuItemHeight: string | undefined
+/**
+ * The antd config of the designer (theme, locale), set by the engine: the
+ * context menu renders in its own root, outside the designer's provider.
+ */
+export const designerAntdConfig: ConfigProviderProps = {}
 
-function getMenuItemHeight() {
-  if (cachedMenuItemHeight) {
-    return cachedMenuItemHeight
-  }
-  const root = document.documentElement
-  const styles = getComputedStyle(root)
-  const menuItemHeight = styles
-    .getPropertyValue('--context-menu-item-height')
-    .trim()
-  cachedMenuItemHeight = menuItemHeight
-
-  return menuItemHeight
-}
-
+/**
+ * Opens a context menu at the mouse position (plus `offset`, e.g. the canvas
+ * position for an event of the canvas frame). Returns the function closing it;
+ * it also closes on an outside click, Escape or a click in the canvas frame.
+ */
 export function createContextMenu(
-  children: React.ReactNode[],
+  items: ContextMenuItem[],
   {
     event,
     offset = [0, 0],
@@ -237,41 +233,59 @@ export function createContextMenu(
 ) {
   event.preventDefault()
   event.stopPropagation()
+  destroyFn?.()
 
-  const viewportWidth = window.innerWidth
-  const viewportHeight = window.innerHeight
-  const dividerCount = React.Children.count(
-    children.filter(
-      (child) => React.isValidElement(child) && child.type === Divider,
-    ),
-  )
-  const popupItemCount = React.Children.count(
-    children.filter(
-      (child) =>
-        React.isValidElement(child) &&
-        (child.type === PopupItem || child.type === Item),
-    ),
-  )
-  const menuHeight =
-    popupItemCount * parseInt(getMenuItemHeight(), 10) + dividerCount * 8 + 16
-  const menuWidthLimit = 200
-  let x = event.clientX + offset[0]
-  let y = event.clientY + offset[1]
-  if (x + menuWidthLimit > viewportWidth) {
-    x = x - menuWidthLimit
-  }
-  if (y + menuHeight > viewportHeight) {
-    y = y - menuHeight
-  }
+  const x = event.clientX + offset[0]
+  const y = event.clientY + offset[1]
 
-  const menuInstance = Menu.create({
-    target: document.body,
-    offset: [x, y],
-    children,
-    className: 'engine-context-menu',
+  const container = document.createElement('div')
+  container.className = 'engine-context-menu-container'
+  document.body.appendChild(container)
+  const root = createRoot(container)
+
+  const onMouseDown = (e: MouseEvent) => {
+    if (!container.contains(e.target as Node)) destroy()
+  }
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') destroy()
+  }
+  const destroy = () => {
+    document.removeEventListener('mousedown', onMouseDown, true)
+    document.removeEventListener('keydown', onKeyDown, true)
+    window.removeEventListener('blur', destroy)
+    root.unmount()
+    container.remove()
+    if (destroyFn === destroy) destroyFn = undefined
+  }
+  // after the event that opens the menu
+  setTimeout(() => {
+    document.addEventListener('mousedown', onMouseDown, true)
+    document.addEventListener('keydown', onKeyDown, true)
+    // a click in the canvas frame takes the focus from the page
+    window.addEventListener('blur', destroy)
   })
 
-  destroyFn = (menuInstance as any).destroy
+  root.render(
+    <ConfigProvider {...designerAntdConfig}>
+      <Dropdown
+        open
+        menu={{
+          items,
+          selectable: false,
+          className: 'engine-context-menu',
+          // the anchor is a point: the menu would be as narrow as its labels
+          style: { minWidth: 160 },
+        }}
+        getPopupContainer={() => container}
+      >
+        <span
+          className="engine-context-menu-anchor"
+          style={{ left: x, top: y }}
+        />
+      </Dropdown>
+    </ConfigProvider>,
+  )
 
-  return destroyFn
+  destroyFn = destroy
+  return destroy
 }

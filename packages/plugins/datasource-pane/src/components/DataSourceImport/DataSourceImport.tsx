@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/indent */
 /**
  * 源码导入插件
  * @todo editor 关联 types，并提供详细的出错信息
@@ -9,12 +8,11 @@ import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import Ajv from 'ajv'
 import _isArray from 'lodash/isArray'
 import _isPlainObject from 'lodash/isPlainObject'
-import _last from 'lodash/last'
 import type { editor } from 'monaco-editor'
 import React, { PureComponent } from 'react'
 import type { DataSourcePaneImportPluginComponentProps } from '../../types'
 
-// import './import-plugins/code.scss';
+import './index.css'
 
 export interface DataSourceImportProps
   extends DataSourcePaneImportPluginComponentProps {
@@ -75,7 +73,6 @@ export class DataSourceImport extends PureComponent<
     )
     this.handleEditorDidMount = this.handleEditorDidMount.bind(this)
     this.handleEditorChange = this.handleEditorChange.bind(this)
-    this.handleComplete = this.handleComplete.bind(this)
   }
 
   deriveValue = (value: any) => {
@@ -114,27 +111,6 @@ export class DataSourceImport extends PureComponent<
         return true
       }
     })
-  }
-
-  /**
-   * 看代码是未使用到
-   * @deprecated
-   */
-  handleComplete = () => {
-    if (this.monacoRef) {
-      if (
-        !this.monacoRef
-          .getModelMarkers()
-          .find((marker: editor.IMarker) => marker.owner === 'json')
-      ) {
-        this.setState({ isCodeValid: true })
-        const model: any = _last(this.monacoRef.getModels())
-        if (!model) return
-        this.props.onImport?.(this.deriveValue(JSON.parse(model.getValue())))
-        return
-      }
-    }
-    this.setState({ isCodeValid: false })
   }
 
   handleEditorChange = (newValue: string) => {

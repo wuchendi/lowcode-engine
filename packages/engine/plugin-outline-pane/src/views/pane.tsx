@@ -1,8 +1,8 @@
 import { PureComponent } from 'react'
-import { Loading } from '@alifd/next'
+import { Spin } from 'antd'
 import type { PaneController } from '../controllers/pane-controller'
 import TreeView from './tree'
-import './style.less'
+import './style.css'
 import Filter from './filter'
 import type { TreeMaster } from '../controllers/tree-master'
 import type { Tree } from '../controllers/tree'
@@ -65,12 +65,14 @@ export class Pane extends PureComponent<
       return (
         <div className="lc-outline-pane">
           <p className="lc-outline-notice">
-            <Loading
+            <Spin
               style={{
                 display: 'block',
                 marginTop: '40px',
               }}
-              tip={this.props.treeMaster.pluginContext.intl('Initializing')}
+              description={this.props.treeMaster.pluginContext.intl(
+                'Initializing',
+              )}
             />
           </p>
         </div>

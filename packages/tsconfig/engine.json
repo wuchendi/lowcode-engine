@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "React with mobx legacy decorators",
+  "display": "React with mobx legacy decorators; Node types for `events` and `process.env`",
   "extends": "./base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
@@ -8,6 +8,7 @@
     "useDefineForClassFields": true,
     "strictPropertyInitialization": false,
     "noUncheckedSideEffectImports": false,
-    "customConditions": ["source"]
+    "customConditions": ["source"],
+    "types": ["node"]
   }
 }

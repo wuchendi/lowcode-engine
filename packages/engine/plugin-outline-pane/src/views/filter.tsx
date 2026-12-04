@@ -1,7 +1,8 @@
 import { PureComponent } from 'react'
-import './style.less'
-import { IconFilter } from '../icons/filter'
-import { Balloon, Checkbox, Divider, Search } from '@alifd/next'
+import './style.css'
+import { FilterOutlined } from '@ant-design/icons'
+import { SearchOutlined } from '@ant-design/icons'
+import { Button, Checkbox, Divider, Input, Popover, Space } from 'antd'
 import type TreeNode from '../controllers/tree-node'
 import type { Tree } from '../controllers/tree'
 import { FILTER_OPTIONS, matchTreeNode } from './filter-tree'
@@ -62,47 +63,46 @@ export default class Filter extends PureComponent<
     const checkAll = filterOps.length === FILTER_OPTIONS.length
 
     return (
-      <div className="lc-outline-filter">
-        <Search
-          hasClear
-          shape="simple"
+      <Space.Compact className="lc-outline-filter" block>
+        <Input
+          allowClear
+          prefix={<SearchOutlined />}
           placeholder={this.props.tree.pluginContext.intl('Filter Node')}
           className="lc-outline-filter-search-input"
           value={keywords}
-          onChange={this.handleSearchChange}
+          onChange={(e) => this.handleSearchChange(e.target.value)}
         />
-        <Balloon
-          v2
-          align="br"
-          closable={false}
-          triggerType="hover"
-          trigger={
-            <div className="lc-outline-filter-icon">
-              <IconFilter />
+        <Popover
+          placement="bottomRight"
+          trigger="hover"
+          content={
+            <div className="lc-outline-filter-options">
+              <Checkbox
+                checked={checkAll}
+                indeterminate={indeterminate}
+                onChange={this.handleCheckAll}
+              >
+                {this.props.tree.pluginContext.intlNode('Check All')}
+              </Checkbox>
+              <Divider style={{ margin: '8px 0' }} />
+              <Checkbox.Group
+                value={filterOps}
+                onChange={this.handleOptionChange}
+                options={FILTER_OPTIONS.map((op) => ({
+                  value: op.value,
+                  label: this.props.tree.pluginContext.intlNode(op.label),
+                }))}
+              />
             </div>
           }
         >
-          <Checkbox
-            checked={checkAll}
-            indeterminate={indeterminate}
-            onChange={this.handleCheckAll}
-          >
-            {this.props.tree.pluginContext.intlNode('Check All')}
-          </Checkbox>
-          <Divider />
-          <Checkbox.Group
-            value={filterOps}
-            direction="ver"
-            onChange={this.handleOptionChange}
-          >
-            {FILTER_OPTIONS.map((op) => (
-              <Checkbox id={op.value} value={op.value} key={op.value}>
-                {this.props.tree.pluginContext.intlNode(op.label)}
-              </Checkbox>
-            ))}
-          </Checkbox.Group>
-        </Balloon>
-      </div>
+          <Button
+            className="lc-outline-filter-icon"
+            type={filterOps.length ? 'primary' : 'default'}
+            icon={<FilterOutlined />}
+          />
+        </Popover>
+      </Space.Compact>
     )
   }
 }

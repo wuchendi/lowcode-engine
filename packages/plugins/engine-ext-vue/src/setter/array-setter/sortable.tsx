@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 import type { ReactElement } from 'react'
 import React, { Children, Component } from 'react'
-import './sortable.less'
+import './sortable.css'
 
 class Sortable extends Component<{
   className?: string

@@ -7,7 +7,6 @@ import type {
   IPublicTypeLocationDetail,
   IPublicTypeRect,
 } from '@cdlab996/lowcode-types'
-import { IPublicTypeLocationDetailType } from '@cdlab996/lowcode-types'
 
 export interface Point {
   clientX: number
@@ -21,20 +20,6 @@ export interface CanvasPoint {
 
 export type Rects = DOMRect[] & {
   elements: Array<Element | Text>
-}
-
-/**
- * @deprecated use same function in @cdlab996/lowcode-utils
- */
-export function isLocationData(obj: any): boolean {
-  return obj && obj.target && obj.detail
-}
-
-/**
- * @deprecated use same function in @cdlab996/lowcode-utils
- */
-export function isLocationChildrenDetail(obj: any): boolean {
-  return obj && obj.type === IPublicTypeLocationDetailType.Children
 }
 
 export function isRowContainer(container: Element | Text, win?: Window) {
@@ -147,30 +132,5 @@ export class DropLocation implements IDropLocation {
       source: this.source,
       event,
     })
-  }
-
-  /**
-   * @deprecated
-   * 兼容 vision
-   */
-  getContainer() {
-    return this.target
-  }
-
-  /**
-   * @deprecated
-   * 兼容 vision
-   */
-  getInsertion() {
-    if (!this.detail) {
-      return null
-    }
-    if (this.detail.type === 'Children') {
-      if (this.detail.index <= 0) {
-        return null
-      }
-      return this.target.children?.get(this.detail.index - 1)
-    }
-    return (this.detail as any)?.near?.node
   }
 }

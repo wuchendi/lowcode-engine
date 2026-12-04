@@ -1,8 +1,9 @@
-import { Button, Icon, Input, Search } from '@alifd/next'
+import { PlusOutlined, SearchOutlined } from '@ant-design/icons'
 import { project } from '@cdlab996/lowcode-engine'
 import type { IPublicTypeI18nMap } from '@cdlab996/lowcode-types'
+import { Button, Input, Popover } from 'antd'
 import React, { Component } from 'react'
-import './index.less'
+import './index.css'
 import { intl, isEnglish } from '../../locale'
 import lang from './lang.json'
 
@@ -268,7 +269,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
     const { isShowSearchPopUp, i18nValue, isShowBindDataPopUp } = this.state
     return (
       <div className="lowcode-setter-i18n">
-        <Input size="small" value={i18nValue.inputValue} />
+        <Input value={i18nValue.inputValue} />
 
         {!i18nValue.key ? (
           <div className="i18n-icon" onClick={this.showSearchPopUp}>
@@ -284,20 +285,26 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
         )}
         {isShowSearchPopUp && (
           <div className="popup-container">
-            <Search
-              onChange={this.onSearchChange}
-              popupContent={this.renderI18nList()}
-              type="normal"
-              shape="simple"
-              style={{ width: '195px' }}
-              placeholder={intl('SearchI18n')}
-            />
+            <Popover
+              open={this.state.i18nSearchDataList.length > 0}
+              placement="bottomLeft"
+              arrow={false}
+              styles={{ container: { padding: 0 } }}
+              content={this.renderI18nList()}
+            >
+              <Input
+                onChange={(e) => this.onSearchChange(e.target.value)}
+                prefix={<SearchOutlined />}
+                style={{ width: '195px' }}
+                placeholder={intl('SearchI18n')}
+              />
+            </Popover>
             <Button
               type="primary"
               className="new-i18n-button"
+              icon={<PlusOutlined />}
               onClick={this.createNewI18nItemData}
             >
-              <Icon type="add" />
               {intl('NewI18n')}
             </Button>
           </div>
@@ -312,10 +319,9 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
                 <div className="bind-item" key={i18nItem.langKey}>
                   <p>{langName(i18nItem.langKey)}</p>
                   <Input
-                    size="small"
                     value={i18nItem.i18nData}
-                    onChange={(value) =>
-                      this.i18nItemOnChange(String(value), i18nItem.langKey)
+                    onChange={(e) =>
+                      this.i18nItemOnChange(e.target.value, i18nItem.langKey)
                     }
                   />
                 </div>

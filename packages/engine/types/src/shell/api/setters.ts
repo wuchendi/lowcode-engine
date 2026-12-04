@@ -40,8 +40,6 @@ export interface IPublicApiSetters {
     setter?: IPublicTypeCustomView | IPublicTypeRegisteredSetter | undefined,
   ): void
 
-  /**
-   * @deprecated
-   */
+  /** Renders a setter (a registered name or a component) with the given props. */
   createSetterContent(setter: any, props: Record<string, any>): ReactNode
 }

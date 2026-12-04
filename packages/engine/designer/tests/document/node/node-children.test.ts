@@ -177,15 +177,6 @@ describe('NodeChildren 方法测试', () => {
     expect(found?.componentName).toBe('Button')
   })
 
-  it('concat', () => {
-    const firstBtn = doc.getNode('node_k1ow3cbn')!
-    const { children } = firstBtn.parent!
-
-    const ret = children.concat([doc.createNode({ componentName: 'Button' })])
-
-    expect(ret.length).toBe(3)
-  })
-
   it('reduce', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
     const { children } = firstBtn.parent!

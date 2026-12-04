@@ -35,7 +35,6 @@ import {
   getFileCssName,
   capitalizeFirstLetter,
   DataHelper,
-  isVariable,
   isJSSlot,
 } from '../utils'
 import type {
@@ -139,7 +138,8 @@ export default function baseRendererFactory(): IBaseRenderComponent {
     BORDER: 'border',
     PREVIEW: 'preview',
   }
-  const OVERLAY_LIST = ['Dialog', 'Overlay', 'Animate', 'ConfigProvider']
+  // antd overlays render nothing in place: a div keeps them selectable
+  const OVERLAY_LIST = ['Modal', 'Drawer']
   const DEFAULT_LOOP_ARG_ITEM = 'item'
   const DEFAULT_LOOP_ARG_INDEX = 'index'
   let scopeIdx = 0
@@ -302,18 +302,6 @@ export default function baseRendererFactory(): IBaseRenderComponent {
         args,
         this.props.thisRequiredInJSE,
       )
-    }
-
-    /**
-     * this method is for legacy purpose only, which used _ prefix instead of __ as private for some historical reasons
-     * @LEGACY
-     */
-    _getComponentView = (componentName: string) => {
-      const { __components } = this.props
-      if (!__components) {
-        return
-      }
-      return __components[componentName]
     }
 
     __bindCustomMethods = (props: IBaseRendererProps) => {
@@ -1003,27 +991,8 @@ export default function baseRendererFactory(): IBaseRenderComponent {
         }
       }
 
-      const handleI18nData = (innerProps: any) =>
-        innerProps[
-          innerProps.use || (this.getLocale && this.getLocale()) || 'zh-CN'
-        ]
-
-      // @LEGACY 兼容老平台设计态 i18n 数据
       if (isI18nData(props)) {
-        const i18nProp = handleI18nData(props)
-        if (i18nProp) {
-          props = i18nProp
-        } else {
-          return parseI18n(props, scope)
-        }
-      }
-
-      // @LEGACY 兼容老平台设计态的变量绑定
-      if (isVariable(props)) {
-        props = props.value
-        if (isI18nData(props)) {
-          props = handleI18nData(props)
-        }
+        return parseI18n(props, scope)
       }
 
       if (isJSFunction(props)) {
@@ -1246,10 +1215,6 @@ export default function baseRendererFactory(): IBaseRenderComponent {
 
     get location() {
       return this.appHelper?.location
-    }
-
-    get match() {
-      return this.appHelper?.match
     }
 
     render() {

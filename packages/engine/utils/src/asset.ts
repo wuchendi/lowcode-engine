@@ -85,36 +85,7 @@ export function mergeAssets(
     ]
   }
 
-  mergeAssetsComponentList(assets, incrementalAssets, 'componentList')
-  mergeAssetsComponentList(assets, incrementalAssets, 'bizComponentList')
-
   return assets
-}
-
-function mergeAssetsComponentList(
-  assets: IPublicTypeAssetsJson,
-  incrementalAssets: IPublicTypeAssetsJson,
-  listName: 'componentList' | 'bizComponentList',
-): void {
-  if (incrementalAssets[listName]) {
-    if (assets[listName]) {
-      // 根据title进行合并
-      incrementalAssets[listName]?.map((item) => {
-        let matchFlag = false
-        assets[listName]?.map((assetItem) => {
-          if (assetItem.title === item.title) {
-            assetItem.children = assetItem.children.concat(item.children)
-            matchFlag = true
-          }
-
-          return assetItem
-        })
-
-        !matchFlag && assets[listName]?.push(item)
-        return item
-      })
-    }
-  }
 }
 
 export class StylePoint {

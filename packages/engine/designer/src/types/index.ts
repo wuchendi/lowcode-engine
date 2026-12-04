@@ -1,5 +1,4 @@
 import {
-  compatibleLegaoSchema,
   getNodeSchemaById,
   isFormEvent,
   isNodeSchema,
@@ -12,7 +11,6 @@ export type NodeRemoveOptions = {
 export const utils = {
   isNodeSchema,
   isFormEvent,
-  compatibleLegaoSchema,
   getNodeSchemaById,
 }
 

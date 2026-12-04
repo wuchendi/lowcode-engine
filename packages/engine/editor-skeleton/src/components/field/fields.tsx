@@ -1,10 +1,9 @@
 /* eslint-disable react/no-unused-prop-types */
 
-import type { ErrorInfo, MouseEvent } from 'react'
+import type { ErrorInfo, MouseEvent, ReactNode } from 'react'
 import { Component } from 'react'
 import { isObject } from 'lodash'
 import classNames from 'classnames'
-import { Icon } from '@alifd/next'
 import { Title } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelEditor,
@@ -12,14 +11,17 @@ import type {
 } from '@cdlab996/lowcode-types'
 import type { PopupPipe } from '../popup'
 import { PopupContext } from '../popup'
-import './index.less'
+import './index.css'
 import InlineTip from './inlinetip'
 import { intl } from '../../locale'
+import { LeftOutlined, RightOutlined } from '@ant-design/icons'
+import { Collapse } from 'antd'
 import { Logger } from '@cdlab996/lowcode-utils'
 
 const logger = new Logger({ level: 'warn', bizName: 'skeleton:field' })
 
 export interface FieldProps {
+  children?: ReactNode
   className?: string
   meta?: { package: string; componentName: string } | string
   title?: IPublicTypeTitleContent | null
@@ -200,37 +202,56 @@ export class Field extends Component<FieldProps> {
     }
     const id = `${hostName}-${propName || (title as any)['en-US'] || (title as any)['zh-CN']}`
     const tipContent = this.getTipContent(propName!, tip)
+    const head = (
+      <div className="lc-field-title">
+        {createValueState(valueState, this.handleClear)}
+        <Title title={title || ''} onClick={this.clickHandler} />
+        <InlineTip position="top">{tipContent}</InlineTip>
+      </div>
+    )
+    const body = (
+      <div
+        key="body"
+        ref={(shell) => {
+          this.body = shell
+        }}
+        className="lc-field-body"
+      >
+        {children}
+      </div>
+    )
+    // Groups (block and accordion fields) are antd Collapse panels
+    if (display === 'block' || isAccordion) {
+      return (
+        <div
+          className={classNames(`lc-field lc-${display}-field`, className)}
+          id={id}
+        >
+          <Collapse
+            size="small"
+            ghost
+            activeKey={isAccordion && collapsed ? [] : ['body']}
+            onChange={isAccordion ? this.toggleExpand : undefined}
+            items={[
+              {
+                key: 'body',
+                label: head,
+                showArrow: isAccordion,
+                collapsible: isAccordion ? undefined : 'icon',
+                children: body,
+              },
+            ]}
+          />
+        </div>
+      )
+    }
     return (
       <div
-        className={classNames(`lc-field lc-${display}-field`, className, {
-          'lc-field-is-collapsed': isAccordion && collapsed,
-        })}
+        className={classNames(`lc-field lc-${display}-field`, className)}
         id={id}
       >
-        {display !== 'plain' && (
-          <div
-            className="lc-field-head"
-            onClick={isAccordion ? this.toggleExpand : undefined}
-          >
-            <div className="lc-field-title">
-              {createValueState(valueState, this.handleClear)}
-              <Title title={title || ''} onClick={this.clickHandler} />
-              <InlineTip position="top">{tipContent}</InlineTip>
-            </div>
-            {isAccordion && (
-              <Icon className="lc-field-icon" type="arrow-up" size="xs" />
-            )}
-          </div>
-        )}
-        <div
-          key="body"
-          ref={(shell) => {
-            this.body = shell
-          }}
-          className="lc-field-body"
-        >
-          {children}
-        </div>
+        {display !== 'plain' && <div className="lc-field-head">{head}</div>}
+        {body}
       </div>
     )
   }
@@ -296,7 +317,7 @@ export class PopupField extends Component<PopupFieldProps> {
             <div className="lc-field-title">
               <Title title={title} />
             </div>
-            <Icon className="lc-field-icon" type="arrow-left" size="xs" />
+            <LeftOutlined className="lc-field-icon" />
           </div>
         )}
       </div>
@@ -319,7 +340,7 @@ export class EntryField extends Component<EntryFieldProps> {
           <div className="lc-field-title">
             <Title title={title || ''} />
           </div>
-          <Icon className="lc-field-icon" type="arrow-right" size="xs" />
+          <RightOutlined className="lc-field-icon" />
         </div>
       </div>
     )

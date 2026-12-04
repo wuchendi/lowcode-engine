@@ -1,3 +1,5 @@
+import './tailwind.css'
+import './editor.css'
 import { init } from '@cdlab996/lowcode-engine'
 import registerPlugins from './plugins/registry'
 

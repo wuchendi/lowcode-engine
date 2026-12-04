@@ -1,0 +1,80 @@
+.radiogroup-style {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.radiogroup-style .ant-radio-group {
+  width: 100%;
+}
+
+.radiogroup-style .ant-radio-group {
+  display: flex;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.radiogroup-style .ant-radio-button-wrapper {
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.radiogroup-style-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.radiogroup-style .setter-choose-checked {
+  z-index: 11;
+  border: 1px solid var(--color-brand, #5584ff) !important;
+  color: var(--color-brand, #5584ff);
+}
+
+.radiogroup-style .setter-choose-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  line-height: 28px;
+  padding: 0 4px;
+  margin: 0 -1px 0 0;
+  border: 1px solid #d9dbde;
+  cursor: pointer;
+}
+
+.radiogroup-style .setter-choose-label:hover,
+.radiogroup-style .setter-choose-option:hover {
+  z-index: 10;
+  background-color: #f2f3f7;
+}
+
+.radiogroup-style .setter-choose-option {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 34px;
+  margin: 3px;
+  padding: 4px 0;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.radiogroup-style .setter-choose-option:hover {
+  border-color: rgba(69, 103, 255, 0.65);
+}
+
+.radiogroup-style .setter-choose-option .setter-choose-img {
+  width: 50px;
+  height: 24px;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}

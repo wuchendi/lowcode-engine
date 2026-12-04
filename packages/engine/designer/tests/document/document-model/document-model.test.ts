@@ -54,8 +54,6 @@ describe('document-model 测试', () => {
     doc.removeWillPurge(mockNode)
     expect(doc.willPurgeSpace).toHaveLength(0)
 
-    expect(doc.toData()).toMatchSnapshot()
-
     // 测试插入已存在的 id，id 将会被重置
     const formParentNode = doc.getNode('form').parent
     doc.insertNode(formParentNode, { id: 'form', componentName: 'Form' })
@@ -104,7 +102,7 @@ describe('document-model 测试', () => {
 
     doc.open()
     expect(doc.opened).toBeTruthy()
-    expect(doc.actived).toBeTruthy()
+    expect(doc.active).toBeTruthy()
     expect(doc.isModified).toBeTruthy()
     expect(doc.suspensed).toBeFalsy()
 
@@ -155,17 +153,6 @@ describe('document-model 测试', () => {
     expect(doc.getNodeSchema('page').id).toBe('page')
   })
 
-  it('export - with __isTopFixed__', () => {
-    formSchema.children[1].props.__isTopFixed__ = true
-    const doc = new DocumentModel(project, formSchema)
-
-    const schema = doc.export()
-    expect(schema.children).toHaveLength(3)
-    expect(schema.children[0].componentName).toBe('RootContent')
-    expect(schema.children[1].componentName).toBe('RootHeader')
-    expect(schema.children[2].componentName).toBe('RootFooter')
-  })
-
   describe('createNode', () => {
     it('same id && componentName', () => {
       const doc = new DocumentModel(project, formSchema)
@@ -198,46 +185,11 @@ describe('document-model 测试', () => {
     doc.setSuspense(false)
   })
 
-  it('registerAddon / getAddonData / exportAddonData', () => {
-    const doc = new DocumentModel(project)
-    expect(doc.getAddonData('a')).toBeUndefined()
-
-    doc.registerAddon('a', () => 'addon a')
-    doc.registerAddon('a', () => 'modified addon a')
-    doc.registerAddon('b', () => 'addon b')
-    doc.registerAddon('c', () => null)
-
-    ;['id', 'layout', 'params'].forEach((name) => {
-      expect(() => doc.registerAddon(name, () => {})).toThrow()
-    })
-
-    expect(doc.getAddonData('a')).toBe('modified addon a')
-    expect(doc.getAddonData('b')).toBe('addon b')
-
-    expect(doc.exportAddonData()).toEqual({
-      a: 'modified addon a',
-      b: 'addon b',
-    })
-  })
-
-  it('checkNesting / checkDropTarget / checkNestingUp / checkNestingDown', () => {
+  it('checkNesting / checkNestingUp / checkNestingDown', () => {
     designer.createComponentMeta(pageMeta)
     designer.createComponentMeta(formMeta)
     designer.createComponentMeta(otherMeta)
     const doc = new DocumentModel(project, formSchema)
-
-    expect(
-      doc.checkDropTarget(doc.getNode('page'), {
-        type: 'node',
-        nodes: [doc.getNode('form')],
-      }),
-    ).toBeTruthy()
-    expect(
-      doc.checkDropTarget(doc.getNode('page'), {
-        type: 'nodedata',
-        data: { componentName: 'Form' },
-      }),
-    ).toBeTruthy()
 
     expect(
       doc.checkNesting(doc.getNode('page'), {
@@ -292,28 +244,6 @@ describe('document-model 测试', () => {
     })
 
     const comps2 = doc.getComponentsMap(['Div'])
-  })
-
-  it('acceptRootNodeVisitor / getRootNodeVisitor', () => {
-    designer.createComponentMeta(divMeta)
-    designer.createComponentMeta(otherMeta)
-    const doc = new DocumentModel(project, formSchema)
-    const ret = doc.acceptRootNodeVisitor('getPageId', (root) => {
-      return 'page'
-    })
-    expect(ret).toBe('page')
-    expect(doc.getRootNodeVisitor('getPageId')).toBe('page')
-
-    // expect(doc.getComponentsMap(['Other'])).toEqual([
-    //   { componentName: 'Div', package: '@ali/vc-div' },
-    //   { componentName: 'Other', package: '@ali/vc-other' },
-    // ]);
-  })
-
-  it('deprecated methods', () => {
-    const doc = new DocumentModel(project, formSchema)
-    doc.refresh()
-    doc.onRefresh()
   })
 })
 

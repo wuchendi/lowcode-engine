@@ -349,9 +349,6 @@ export class SettingPropEntry implements ISettingPropEntry {
     }
   }
 
-  /**
-   * @deprecated
-   */
   valueChange(options: IPublicTypeSetValueOptions = {}) {
     this.emitter.emit('valuechange', options)
 

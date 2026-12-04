@@ -1,9 +1,9 @@
 // @todo 改成 hooks
 
+import type { ReactNode } from 'react'
 import { Component } from 'react'
 import classNames from 'classnames'
-import { IconArrow } from '../../icons/arrow'
-import { IconExit } from '../../icons/exit'
+import { CloseOutlined, LeftOutlined } from '@ant-design/icons'
 import type { Stage as StageWidget } from '../../widget/stage'
 import { isTitleConfig } from '@cdlab996/lowcode-utils'
 
@@ -79,15 +79,15 @@ export default class Stage extends Component<StageProps> {
 
     const stageBacker = stage?.hasBack() ? (
       <div className="skeleton-stagebox-stagebacker">
-        <IconArrow
+        <LeftOutlined
           className="skeleton-stagebox-stage-arrow"
-          size="medium"
           data-stage-target="stageback"
         />
-        <span className="skeleton-stagebox-stage-title">{newTitle}</span>
-        <IconExit
+        <span className="skeleton-stagebox-stage-title">
+          {newTitle as ReactNode}
+        </span>
+        <CloseOutlined
           className="skeleton-stagebox-stage-exit"
-          size="medium"
           data-stage-target="stageexit"
         />
       </div>

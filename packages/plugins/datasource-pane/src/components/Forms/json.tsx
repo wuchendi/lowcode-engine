@@ -1,20 +1,17 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import { connect } from '@formily/react'
 import _noop from 'lodash/noop'
 import React, { PureComponent } from 'react'
 // import { editor } from 'monaco-editor';
 
 export interface JSONProps {
   className?: string
-  value: Record<string, any>
+  value?: Record<string, any>
   onChange?: (val: any) => void
 }
 
 export interface JSONState {}
 
 export class JSONComp extends PureComponent<JSONProps, JSONState> {
-  static isFieldComponent = true
-
   static defaultProps = {
     onChange: _noop,
   }
@@ -45,4 +42,4 @@ export class JSONComp extends PureComponent<JSONProps, JSONState> {
   }
 }
 
-export const JSON = connect(JSONComp)
+export const JSON = JSONComp

@@ -1,6 +1,6 @@
-import { Radio } from '@alifd/next'
+import { Radio } from 'antd'
 import * as React from 'react'
-import './index.less'
+import './index.css'
 
 const RadioGroup = Radio.Group
 interface RadioGroupSetterProps {
@@ -78,20 +78,23 @@ export default class RadioGroupSetter extends React.PureComponent<
         }
       }
     })
-    const otherProps: { children?: React.ReactNode } = {}
     if (hasImg) {
-      otherProps.children = this.renderLabel(dataSource)
+      return (
+        <div className="radiogroup-style">
+          <div className="radiogroup-style-options">
+            {this.renderLabel(dataSource)}
+          </div>
+        </div>
+      )
     }
     return (
       <div className="radiogroup-style">
         <RadioGroup
-          size="small"
-          dataSource={dataSource}
-          shape="button"
+          optionType="button"
+          options={dataSource}
           value={value}
           disabled={disabled}
-          onChange={(val: any) => onChange(val)}
-          {...otherProps}
+          onChange={(e) => onChange(e.target.value)}
         />
       </div>
     )

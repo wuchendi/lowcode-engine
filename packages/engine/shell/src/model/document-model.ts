@@ -4,7 +4,6 @@ import type {
   INode as InnerNode,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicApiCanvas,
   IPublicApiProject,
   IPublicModelDetecting,
   IPublicModelDocumentModel,
@@ -29,7 +28,7 @@ import { Selection as ShellSelection } from './selection'
 import { Detecting as ShellDetecting } from './detecting'
 import { History as ShellHistory } from './history'
 import { DropLocation as ShellDropLocation } from './drop-location'
-import { Canvas as ShellCanvas, Project as ShellProject } from '../api'
+import { Project as ShellProject } from '../api'
 import { Prop as ShellProp } from './prop'
 import { ModalNodesManager } from './modal-nodes-manager'
 import { documentSymbol, editorSymbol, nodeSymbol } from '../symbols'
@@ -44,18 +43,12 @@ export class DocumentModel implements IPublicModelDocumentModel {
   detecting: IPublicModelDetecting
   history: IPublicModelHistory
 
-  /**
-   * @deprecated use canvas API instead
-   */
-  canvas: IPublicApiCanvas
-
   constructor(document: InnerDocumentModel) {
     this[documentSymbol] = document
     this[editorSymbol] = document.designer?.editor as IPublicModelEditor
     this.selection = new ShellSelection(document)
     this.detecting = new ShellDetecting(document)
     this.history = new ShellHistory(document)
-    this.canvas = new ShellCanvas(this[editorSymbol])
 
     this._focusNode = ShellNode.create(this[documentSymbol].focusNode)
   }

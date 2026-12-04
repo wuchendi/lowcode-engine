@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { createElement } from 'react'
 import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
-import './index.less'
+import './index.css'
 import { EntryField, Field, PlainField, PopupField } from './fields'
 
 export interface FieldProps {

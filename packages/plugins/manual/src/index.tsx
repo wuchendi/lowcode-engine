@@ -1,6 +1,7 @@
+import { QuestionCircleOutlined } from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import React from 'react'
 import { name, version } from '../package.json'
-import { IconQuestion } from './icon'
 
 interface Options {
   /**
@@ -28,7 +29,7 @@ const PluginManual = (
         type: 'PanelDock',
         props: {
           align: 'bottom',
-          icon: IconQuestion,
+          icon: <QuestionCircleOutlined />,
           description: { type: 'i18n', 'zh-CN': '如何使用', 'en-US': 'Help' },
           onClick() {
             window.open(href, target)?.focus()

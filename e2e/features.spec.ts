@@ -1,6 +1,11 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
-import { clearPage, collectErrors, openDesigner } from './designer'
+import {
+  clearPage,
+  collectErrors,
+  dialogButton,
+  openDesigner,
+} from './designer'
 
 const MESSAGES = {
   'zh-CN': { 'e2e.hello': '你好' },
@@ -125,7 +130,9 @@ for (const vue of [2, 3] as const) {
       const button = frame.locator('.lc-page .van-button')
       await expect(button).toContainText('你好')
       await page.locator('.lowcode-canvas-locale').click()
-      await page.getByRole('option', { name: 'English' }).click()
+      await page
+        .locator('.ant-select-item-option', { hasText: 'English' })
+        .click()
       await expect(button).toContainText('Hello')
     })
 
@@ -135,7 +142,9 @@ for (const vue of [2, 3] as const) {
       await openDesigner(page, vue)
       await i18nPage(page)
       await page.locator('.lowcode-canvas-locale').click()
-      await page.getByRole('option', { name: 'English' }).click()
+      await page
+        .locator('.ant-select-item-option', { hasText: 'English' })
+        .click()
       const [preview] = await Promise.all([
         page.waitForEvent('popup'),
         page.locator('.lc-top-area button', { hasText: '预览' }).click(),
@@ -165,7 +174,7 @@ for (const vue of [2, 3] as const) {
       await page.locator('.lc-top-area button', { hasText: '重置' }).click()
       await Promise.all([
         page.waitForEvent('load'),
-        page.locator('.next-dialog-footer button', { hasText: '确定' }).click(),
+        dialogButton(page, '确定').click(),
       ])
       const reset = await openDesigner(page, vue)
       await expect(reset.locator('.lc-page')).not.toContainText('Mine')

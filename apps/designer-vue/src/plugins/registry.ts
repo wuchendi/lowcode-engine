@@ -1,5 +1,5 @@
 import { plugins } from '@cdlab996/lowcode-engine'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import EngineExt from '@cdlab996/lowcode-engine-ext-vue'
 
 /**
  * More plugins can be found here
@@ -7,32 +7,23 @@ import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
  * https://github.com/cdLab996/lowcode-engine-demo-vue?tab=readme-ov-file#-credits
  */
 
+import CodeEditor from '@cdlab996/lowcode-plugin-code-editor'
 import CodeGenerator from '@cdlab996/lowcode-plugin-code-generator'
 // The pane of the 2.x plugin: registered here with our titles
-import ComponentsPane from '@cdlab996/lowcode-plugin-components-pane/pane'
+import ComponentsPane from '@cdlab996/lowcode-plugin-components-pane'
+import DataSourcePanePlugin from '@cdlab996/lowcode-plugin-datasource-pane'
 import DirectiveLoading from '@cdlab996/lowcode-plugin-directive-loading'
 import Inject from '@cdlab996/lowcode-plugin-inject'
 import ManualPlugin from '@cdlab996/lowcode-plugin-manual'
+import SchemaPlugin from '@cdlab996/lowcode-plugin-schema'
 import PluginSetDocUrlProp from '@cdlab996/lowcode-plugin-set-doc-url'
 import SetRefPropPlugin from '@cdlab996/lowcode-plugin-set-ref-prop'
 import SimulatorResizer from '@cdlab996/lowcode-plugin-simulator-select'
 import UndoRedoPlugin from '@cdlab996/lowcode-plugin-undo-redo'
-import CodeEditor from '@cdlab996/lowcode-plugin-vue-code-editor'
 import ZhEnPlugin from '@cdlab996/lowcode-plugin-zh-en'
-import { i18nTitle } from '@/locale'
+import { projectPlugins } from '@/project'
 import { vueVersion } from '@/version'
-import { Logo } from '../components/logo/logo'
-// setters
-import SetterPlugin from '../setters/index'
-import Actions from './actions'
-import BlocksPlugin from './blocks'
-import CanvasLocalePlugin from './canvas-locale'
-import DataSourcePanePlugin from './datasource'
-import ResourceInit from './init'
-import LowCodeComponentsPlugin from './lowcode-components'
-import MaterialsPlugin from './materials'
-import PagesPlugin from './pages'
-import SchemaPlugin from './schema'
+import VueVersionSwitch from './vue-version-switch'
 
 export default async function registerPlugins() {
   // Inject：支持调试功能
@@ -48,66 +39,33 @@ export default async function registerPlugins() {
   await plugins.register(PluginSetDocUrlProp)
 
   // 加载默认的资产包、schema
-  await plugins.register(ResourceInit)
+  await plugins.register(projectPlugins.init)
 
-  // 注册 logo 和组件面板
-  const builtinPluginRegistry = (ctx: IPublicModelPluginContext) => {
-    return {
-      name: 'builtin-plugin-registry',
-      init() {
-        const { skeleton, project } = ctx
-        skeleton.add({
-          area: 'topArea',
-          type: 'Widget',
-          name: 'logo',
-          content: Logo,
-          contentProps: {
-            logo: 'https://img.alicdn.com/imgextra/i4/O1CN013w2bmQ25WAIha4Hx9_!!6000000007533-55-tps-137-26.svg',
-            href: 'https://lowcode-engine.cn',
-          },
-          props: {
-            align: 'left',
-          },
-        })
+  // logo、Vue 版本切换
+  if (projectPlugins.logo) await plugins.register(projectPlugins.logo)
+  await plugins.register(VueVersionSwitch)
 
-        const componentsPane = skeleton.add({
-          area: 'leftArea',
-          type: 'PanelDock',
-          name: 'componentsPane',
-          content: ComponentsPane,
-          props: {
-            align: 'top',
-            icon: 'zujianku',
-            description: i18nTitle('组件库', 'Components'),
-          },
-        })
-        componentsPane?.disable?.()
-        project.onSimulatorRendererReady(() => {
-          componentsPane?.enable?.()
-        })
-      },
-    }
-  }
-  builtinPluginRegistry.pluginName = 'builtinPluginRegistry'
-  await plugins.register(builtinPluginRegistry)
+  await plugins.register(ComponentsPane)
 
   // 页面管理：新建、切换、删除页面
-  await plugins.register(PagesPlugin)
+  await plugins.register(projectPlugins.pages)
 
   // 组件文档注册为低代码组件
-  await plugins.register(LowCodeComponentsPlugin)
+  await plugins.register(projectPlugins.lowCodeComponents)
 
   // 区块：保存节点树，再从面板插入
-  await plugins.register(BlocksPlugin)
+  await plugins.register(projectPlugins.blocks)
 
   // 物料：按 assets.json 地址加载物料
-  await plugins.register(MaterialsPlugin)
+  await plugins.register(projectPlugins.materials)
 
   // 注册数据源面板
   await plugins.register(DataSourcePanePlugin)
 
   // 注册源码面板
-  await plugins.register(CodeEditor, { vue: vueVersion })
+  await plugins.register(CodeEditor, {
+    framework: vueVersion === 2 ? 'vue2' : 'vue3',
+  })
 
   // 注册 Schema 面板
   await plugins.register(SchemaPlugin)
@@ -131,11 +89,11 @@ export default async function registerPlugins() {
   await plugins.register(ZhEnPlugin)
 
   // 画布语言切换（项目多语言文案）
-  await plugins.register(CanvasLocalePlugin)
+  await plugins.register(projectPlugins.canvasLocale)
 
-  // 注册操作按钮（保存、预览）
-  await plugins.register(Actions)
+  // 注册操作按钮（保存、导出、导入、重置、预览）
+  await plugins.register(projectPlugins.actions)
 
   // 注册 Setter
-  await plugins.register(SetterPlugin)
+  await plugins.register(EngineExt.plugin)
 }

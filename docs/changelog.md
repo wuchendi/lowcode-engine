@@ -675,3 +675,275 @@ official `feat/runtime-2.0` branch is not a base (empty engine entry and
 React simulator); its React runtime and protocol types are candidates to
 take later. Tailwind (task 20261203-1030-tailwind) also removes UnoCSS from
 vue-code-editor.
+
+## 2026-12-03 12:30 [progress]
+
+20261203-0320-react-18: React, ReactDOM and react-is 18.3.1 (types 18),
+@testing-library/react 16, mobx-react 9; peer ranges `^18.0.0`. Our code no
+longer uses what React 19 removes: `createRoot` (inside `flushSync` where
+the engine relied on a synchronous mount: the workbench, the React canvas),
+a fiber lookup instead of `findDOMNode` (`findDOMNode` in
+`@cdlab996/lowcode-utils`, the React simulator's DOM lookup without fallback),
+`UNSAFE_` for the remaining legacy lifecycles, tests on `createRoot`,
+`React.act` and Testing Library's `fireEvent`. `react-dom/client` maps to the
+`ReactDOM` global (React 18's UMD build carries `createRoot`).
+datasource-pane drops the unused `@xstate/react`; Formily's array components
+get peer rules for React 18. Type changes of `@types/react` 18 (no implicit
+`children`, `ReactNode` without `{}`, `this.context` as `unknown`): explicit
+`children` props, `declare context`, casts where a title or tip config is
+rendered. Two React renderer snapshots changed (an empty text child
+serializes as a self-closing element). Checks: lint, lint:type, 1310 unit
+tests (no React warnings in the output), publint, both designers on React
+18.3.1 with 41 E2E checks.
+
+## 2026-12-03 14:30 [decision]
+
+antd 6's UMD build does not export `StyleProvider`, so antd's runtime
+styles cannot go into a cascade layer. antd stays unlayered; Tailwind
+(`@cdlab996/lowcode-style`, prefix `tw`, no preflight) covers layout and
+spacing and does not override antd components. Static `message` / `Modal`
+get the engine theme through `ConfigProvider.config({ holderRender })`.
+antd modals sit 100px from the top by default: use `centered` (the E2E
+check of the new page dialog expects a centered dialog).
+
+## 2026-12-03 14:30 [progress]
+
+20261203-1100-designer-ui-antd phases 0 and 1 (plan
+20261203-1300-designer-ui-antd): antd 6, @ant-design/icons 6, dayjs and
+Tailwind 4 on the designer pages; the engine mounts its workbench inside
+antd's `ConfigProvider` / `App`; the designers' app shells use antd and
+Tailwind. Fusion stays loaded until phase 5. Checks: lint, build,
+lint:type, tests, 41 E2E; screenshots compared.
+
+## 2026-12-03 18:00 [pitfall]
+
+The tsdown-built plugins (components pane, data source pane, simulator
+select, zh-en, inject, base Monaco editor) emitted `dist/index.css` but their
+JS never imported it, and no designer imported it either: their styles were
+missing in both designers since they were brought in. tsdown's
+`css.inject: true` keeps the import in the output. A plugin using Tailwind
+builds its CSS with `transformer: 'postcss'` and `@tailwindcss/postcss`;
+tsdown's PostCSS mode needs `postcss-import`, which tsdown does not declare
+(dev catalog). antd 6's tabs render `ant-tabs-body-holder` /
+`ant-tabs-body` / `ant-tabs-content`, not the 5.x `-content-holder` /
+`-tabpane` names.
+
+## 2026-12-03 18:00 [progress]
+
+20261203-1100-designer-ui-antd phase 2 (plugins): every plugin outside
+engine-ext-vue runs on antd; UnoCSS, Less, Sass and Formily left the
+plugins. BREAKING (datasource-pane): a data source type's `schema` is read
+as JSON Schema by the pane's own antd form (`type`, `title`, `required`,
+`default`, `enum`, `readOnly`, `x-display`, `x-component`,
+`x-component-props`, `x-expression`); Formily features (`x-reactions`,
+`x-decorator`, other components) are not supported, and params rows are no
+longer sortable. The codegen E2E check fails about 1 run in 12 on a
+`Canceled` page error from Monaco disposing an editor with a pending task
+(the preview remounts its editor per file).
+
+## 2026-12-03 20:00 [pitfall]
+
+engine-ext.js loads in the page head: anything creating DOM at module load
+fails (`document.body` is null). antd's `createFromIconfontCN` adds a script
+to the body, so the custom icon component creates it on first render. In
+jsdom, antd needs `ResizeObserver` and `matchMedia`
+(`packages/plugins/engine-ext-vue/tests/dom-setup.ts`), and without the
+engine's `ConfigProvider` antd spaces out two-character Chinese button
+labels (`确 定`). The designers' `vite preview` serves engine-ext from the
+copy made by the designer build: rebuild the designer to see a change.
+
+## 2026-12-03 20:00 [progress]
+
+20261203-1100-designer-ui-antd phase 3 (engine-ext-vue): the setters and the
+event / variable binding dialogs run on antd, no Less or Sass left in the
+package; the React designer's workbench fills the window (its settings pane
+was hidden). Checks: lint, lint:type, 1315 unit tests, 46 E2E.
+
+## 2026-12-03 22:00 [decision]
+
+BREAKING (engine, phase 4 of plan 20261203-1300-designer-ui-antd):
+`commonUI` exposes antd 6 components under their antd names (`Modal`,
+`Tabs`, `Spin`, `Popover`, `Tooltip`, `Steps`, `message`, ...) and an `Icon`
+of the engine icon font; the Fusion ones (`Balloon`, `Dialog`, `Loading`,
+`Message`, `Overlay`, `Search`, `SplitButton`, `Step`, `Tab`) are gone.
+`parseContextMenuAsReactNode` became `parseContextMenuAsItems` (antd `Menu`
+items) and `createContextMenu` takes those items. String icons render
+`<i class="lc-icon lc-icon-<name>">` (same glyph names as before). The
+setter popup ignores `hasMask` / `safeNode` (removed from `PopupExtProps`).
+
+## 2026-12-03 22:00 [pitfall]
+
+TypeScript 7 includes no `@types/*` package unless `types` lists it. The
+engine and the Vue renderer tests type-checked against Node's `events` /
+`process` only because Fusion's typings referenced `node`; removing Fusion
+broke them. The engine preset and the Vue renderer configs list
+`types: ["node"]`. Two copies of `@monaco-editor/loader` (designer app and
+engine-ext bundles) each inject the AMD loader when they start loading at
+the same time (`_amdLoaderGlobal` redeclared): base-monaco-editor shares
+one loading promise on `window`.
+
+## 2026-12-04 00:00 [progress]
+
+20261203-1100-designer-ui-antd and 20261203-1030-tailwind completed (plan
+20261203-1300-designer-ui-antd phase 5): the designer pages run without
+Fusion, its theme and moment; no Less or Sass left in the repository (all
+compiled to the equivalent CSS). The engine icon font now carries Fusion's
+base glyphs too (phase 4 missed them: close / help / arrow icons were
+blank). Designer load time (median of 3): Vue 3 1029 ms -> 937 ms, React
+762 ms -> 678 ms. Checks: lint, lint:type, 1321 unit tests, publint, 46 E2E.
+
+## 2026-12-04 02:00 [decision]
+
+BREAKING (React designer and renderers, task 20261203-1100-antd-materials):
+the React designer uses `@cdlab996/lowcode-materials-antd` (antd 6, antd's
+own component names: `Button`, `Typography.Text`); `@alilc/lowcode-materials`
+and every Fusion package are gone. The React renderer's adapter has no
+`setConfigProvider` / `getConfigProvider` and wraps no ConfigProvider; the
+design-mode overlay wrapper applies to `Modal` and `Drawer`. The canvas
+passes container children as React children (one child is not an array).
+engine-ext-vue drops `IconSetter` (Fusion icon names, no material uses it).
+The canvas click guard ignores antd form controls (`.ant-*`) instead of
+Fusion's. Deprecated antd components (`List`, the children forms of `items`
+/ `options` / `treeData`) and render-prop / context components get no meta.
+
+## 2026-12-04 02:00 [pitfall]
+
+The React canvas handed every container its children as an array, so antd
+components using `React.Children.only` (`Dropdown`) failed; and dropping the
+third `createElement` argument let a `children` of the props through to void
+elements (`input`): pass the children as arguments, `undefined` when there
+are none. The code generator preview remounted its Monaco editor per file
+(`key`), and a disposed editor with a pending task threw `Canceled`: it
+keeps one editor with one model per file (`path`).
+
+## 2026-12-04 02:00 [progress]
+
+20261203-1100-antd-materials completed: `@cdlab996/lowcode-materials-antd`
+with 102 component metas generated from the antd 6.7.2 docs
+(`scripts/materials`, `antd6`), prop and event names type-checked against
+antd (`tests/props.ts`), snippets, 91 screenshots, README; the React
+designer, its preview and the React renderers on it, renderer tests on
+library-free stand-in components; unused vendor files of both designers
+removed. Checks: lint, lint:type, unit tests, publint, 47 E2E (new: every
+antd snippet renders).
+
+## 2026-12-04 02:30 [progress]
+
+20261204-0047-redundancy-cleanup (plan 20261204-0047-redundancy-cleanup):
+removed every `@deprecated` engine member with its implementation, the
+engine cabins (`common.*Cabin`; plugins use `commonUI.Title` / `Tip` /
+`createSettingFieldView` / `PopupContext` and `common.utils` locale
+functions), the deprecated type guards and enums of `@cdlab996/lowcode-types`,
+and the compatibility paths for old engines and platforms: Legao schema
+conversion, Vision transducers / `prototype` / `isFromVC`, advanced
+`autoruns` / `initials` / `filters` / `isTopFixed`, node addons, the
+`componentList` assets protocol, numeric transform stages, the React
+renderer's legacy i18n / variable props, inject's `__inject*` URL flags,
+components-pane's old-engine branches. Deleted `docs/history.md`,
+`docs/migration.md` and the README background. Setters are registered once,
+by `AliLowCodeEngineExt.plugin`; the schema, data source and components
+plugins edit the current document and are registered directly by both
+designers; datasource-pane lost its dead and duplicated components. The page
+globals plugin and the designer runtime helpers live in `scripts/vite/`.
+Verified: lint, lint:type, 1267 unit tests, publint, 47 E2E.
+
+## 2026-12-04 02:30 [decision]
+
+Breaking for third-party plugins (accepted in the product-development
+stage): the engine registers no setters (register `AliLowCodeEngineExt.plugin`),
+`common.*Cabin` and all deprecated members are gone, the plugins' `./pane`,
+`./editor` and `./locale` entries are removed. `setters.createSetterContent`
+stays public: the mixed setter renders setters through it.
+
+## 2026-12-04 02:50 [progress]
+
+20261204-0153-antd-meta-quality: the material generator reads the backtick
+literal unions of the antd 5+ docs (`` `a` \| `b` ``, `Cascader.SHOW_*` as
+their values), keeps boolean / number defaults of props with several setters
+and drops `true` / `false` defaults of props without a boolean setter, and
+titles props without generic openings ("语法糖", "设置"). Regenerated the antd
+metas: 59 components with radio / select setters (was 21), no string
+booleans (Button `loading` no longer spins).
+
+## 2026-12-04 02:50 [progress]
+
+20261204-0153-react-source-panel (plan 20261204-0153-react-source-panel):
+`vue-code-editor` is now `@cdlab996/lowcode-plugin-code-editor` with
+`framework: 'react' | 'vue2' | 'vue3'`; the React designer gets a source panel
+(page class: `state` field, page methods, renderer lifecycles; plain
+JavaScript, JSX refused) on the same editor, CSS tab and save flow.
+Verified: lint, lint:type, 1275 unit tests, publint, 49 E2E.
+
+## 2026-12-04 02:50 [decision]
+
+The source panel's package and plugin names changed
+(`@cdlab996/lowcode-plugin-vue-code-editor` / `vueCodeEditor` ->
+`@cdlab996/lowcode-plugin-code-editor` / `codeEditor`) and `{ vue: 2 | 3 }`
+became `{ framework }`; no alias is kept.
+
+## 2026-12-04 03:40 [progress]
+
+20261204-0300-react-designer-parity (plan 20261204-0300-react-designer-parity):
+the project features of the Vue designer (pages, low-code components, blocks,
+materials, canvas locale, save / export / import / reset / preview, logo,
+project storage) are now `@cdlab996/lowcode-plugin-project`, used by both
+designers. The React designer gains them plus inject and set-doc-url, a
+two-page sample and a preview by page and locale with low-code components.
+The React simulator now routes documents whose file names are route paths.
+Verified: lint, lint:type, 1276 unit tests, publint, 54 E2E.
+
+## 2026-12-04 03:40 [decision]
+
+Project files are `lowcode-engine-project` with `runtime: 'react' | 'vue2' |
+'vue3'` (was `lowcode-engine-vue-project` with `vue`); old Vue files are not
+read. React code generation is a separate task (20261204-0330-react-codegen).
+
+## 2026-12-04 04:40 [progress]
+
+20261204-0400-designer-ui-consistency: the designer UI uses antd's default
+radius (the theme no longer sets `borderRadius: 3`; the engine's boxed controls
+follow at 6px) and `@ant-design/icons` for its chrome: left / top bars, panel
+headers, outline tree, canvas node toolbar, settings fields, setter actions
+and plugin panels. Removed the hand-written SVG icons of the designer,
+outline pane, skeleton and plugins and `SVGIcon`; `createIcon` sizes element
+and component icons by font size. The style setter keeps its icon font.
+
+## 2026-12-04 04:40 [progress]
+
+20261204-0400-react-function-source (plan 20261204-0400-react-function-source):
+the React source panel edits `export default function Page(props)` with
+`useState`, one mount `useEffect` (its cleanup on unmount), `usePage()` for
+the page context and functions; saved as the `state` / `lifeCycles` /
+`methods` the class-based renderer runs, page names rewritten to
+`this.<name>` (scope-aware), and written back the same way. Verified: lint,
+lint:type, 1275 unit tests, publint, 54 E2E.
+
+## 2026-12-04 05:00 [progress]
+
+Top bar and panel header alignment: undo / redo are two standard buttons
+(spaced like the other top bar buttons, not a compact group); the pin and
+close buttons of a panel are centred on its title line; the schema panel's
+save button is a primary button in a toolbar of the panel instead of being
+positioned over the panel header.
+
+## 2026-12-04 05:30 [progress]
+
+Designer panels: content aligned with the panel title at 16px (pages, blocks,
+materials, data source, components, source panel; title padding 16px);
+Tailwind spacing and text sizes in px in `@cdlab996/lowcode-style` (the
+engine's 12px root font size shrank the rem-based utilities by a quarter);
+the components pane's group tabs are antd `Tabs`; the data source pane drops
+its duplicated title, "新建" is primary and the other actions default buttons;
+the save buttons of the source and schema panels are both small primary
+buttons, the source panel's tabs line tabs.
+
+## 2026-12-04 06:50 [progress]
+
+20261204-0600-designer-chrome-antd, phases 1 and 2: the designer chrome
+uses antd components instead of the engine's hand-written widgets: tooltips
+(the `Tip` system, `data-tip` and `commonUI.Tip` removed), the settings
+popup, the context menu (now a `Dropdown` with the designer theme), the node
+selector, the docks, block / accordion fields (`Collapse`), the components
+pane (`Collapse`, `Card.Grid`), the simulator size switch (`Segmented`), the
+outline filter and the event / variable binding dialogs. Verified: lint,
+lint:type, 1275 unit tests, publint, 54 E2E.

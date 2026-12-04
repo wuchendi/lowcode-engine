@@ -1,13 +1,12 @@
-import { Button, Icon } from '@alifd/next'
+import { RedoOutlined, UndoOutlined } from '@ant-design/icons'
 import { project } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelPluginContext,
   IPublicTypeDisposable,
   PluginProps,
 } from '@cdlab996/lowcode-types'
+import { Button, Space, Tooltip } from 'antd'
 import React, { PureComponent } from 'react'
-
-import './index.scss'
 
 export interface IProps extends PluginProps {
   logo?: string
@@ -67,28 +66,22 @@ class UndoRedo extends PureComponent<IProps, IState> {
   render(): React.ReactNode {
     const { undoEnable, redoEnable } = this.state
     return (
-      <div className="lowcode-plugin-undo-redo">
-        <Button
-          size="medium"
-          data-tip="撤销"
-          data-dir="bottom"
-          onClick={this.handleUndoClick}
-          ghost
-          disabled={!undoEnable}
-        >
-          <Icon type="houtui" />
-        </Button>
-        <Button
-          size="medium"
-          data-tip="恢复"
-          data-dir="bottom"
-          onClick={this.handleRedoClick}
-          ghost
-          disabled={!redoEnable}
-        >
-          <Icon type="qianjin" />
-        </Button>
-      </div>
+      <Space size={8} className="lowcode-plugin-undo-redo">
+        <Tooltip title="撤销" placement="bottom">
+          <Button
+            icon={<UndoOutlined />}
+            onClick={this.handleUndoClick}
+            disabled={!undoEnable}
+          />
+        </Tooltip>
+        <Tooltip title="恢复" placement="bottom">
+          <Button
+            icon={<RedoOutlined />}
+            onClick={this.handleRedoClick}
+            disabled={!redoEnable}
+          />
+        </Tooltip>
+      </Space>
     )
   }
 }

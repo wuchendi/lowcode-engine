@@ -1,21 +1,18 @@
-import classNames from 'classnames'
-import cls from 'classnames/bind'
+import { Card } from 'antd'
 import React from 'react'
-import style from './index.module.scss'
-
-const cx = cls.bind(style)
 
 interface Props {
-  className?: string
+  children?: React.ReactNode
 }
 
-export default class List extends React.Component<Props> {
-  render() {
-    const { className } = this.props
-    return (
-      <div className={classNames(className, cx('cards'))}>
-        {this.props.children}
-      </div>
-    )
-  }
+/** The components of a category: the grid of an antd Card. */
+export default function List({ children }: Props) {
+  return (
+    <Card
+      variant="borderless"
+      styles={{ body: { display: 'flex', flexWrap: 'wrap', padding: 0 } }}
+    >
+      {children}
+    </Card>
+  )
 }

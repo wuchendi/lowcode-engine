@@ -135,10 +135,7 @@ export class Resource implements IBaseModelResource<IResource> {
   }
 
   get defaultViewName() {
-    return (
-      this.resourceTypeInstance.defaultViewName ||
-      this.resourceTypeInstance.defaultViewType
-    )
+    return this.resourceTypeInstance.defaultViewName
   }
 
   getEditorView(name: string) {

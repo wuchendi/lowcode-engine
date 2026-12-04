@@ -1,5 +1,5 @@
-import { NumberPicker, Select } from '@alifd/next'
 import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import { InputNumber, Select } from 'antd'
 import * as React from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -12,7 +12,7 @@ import {
   unifyStyle,
 } from '../../utils'
 import type { onStyleChange, StyleData } from '../../utils/types'
-import './index.less'
+import './index.css'
 
 interface numberProps {
   styleKey: string
@@ -119,18 +119,18 @@ export default (props: numberProps) => {
     })
     return (
       <Select
-        defaultValue="px"
-        style={{ width: '24px' }}
+        className="ext-number-unit"
+        variant="borderless"
+        size="small"
+        suffixIcon={null}
+        popupMatchSelectWidth={false}
         value={curUnit || 'px'}
-        autoWidth={false}
-        hasBorder={false}
-        hasArrow={false}
         onChange={(val) =>
           onChangeFunction
             ? onChangeFunction(styleKey, numberValue, String(val))
             : onNumberChange(styleKey, numberValue, String(val))
         }
-        dataSource={options}
+        options={options}
       />
     )
   }, [unit])
@@ -143,20 +143,20 @@ export default (props: numberProps) => {
     )
   }
   return (
-    <NumberPicker
+    <InputNumber
       style={style}
       className={className}
+      controls={false}
       value={numberValue}
       min={isEmptyValue(min) ? Number.MIN_SAFE_INTEGER : min}
       max={isEmptyValue(max) ? Number.MAX_SAFE_INTEGER : max}
       onChange={(input) => {
-        const val =
-          input === undefined || input === '' ? undefined : Number(input)
+        const val = input == null ? undefined : Number(input)
         return onChangeFunction
           ? onChangeFunction(styleKey, val, curUnit)
           : onNumberChange(styleKey, val, curUnit)
       }}
-      innerAfter={getInnerAfter}
+      suffix={getInnerAfter || undefined}
       placeholder={placeholder}
     />
   )

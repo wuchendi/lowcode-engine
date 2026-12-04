@@ -128,7 +128,7 @@ class TreeNodeChildren extends PureComponent<
     let groupContents: any[] = []
     let currentGrp: IPublicModelExclusiveGroup
     const { filterWorking, matchSelf, keywords } = this.state
-    const Title = this.props.treeNode.pluginContext.common.editorCabin.Title
+    const Title = this.props.treeNode.pluginContext.commonUI.Title
 
     const endGroup = () => {
       if (groupContents.length > 0) {
@@ -220,7 +220,7 @@ class TreeNodeSlots extends PureComponent<{
     if (!treeNode.hasSlots()) {
       return null
     }
-    const Title = this.props.treeNode.pluginContext.common.editorCabin.Title
+    const Title = this.props.treeNode.pluginContext.commonUI.Title
     return (
       <div
         className={classNames('tree-node-slots', {

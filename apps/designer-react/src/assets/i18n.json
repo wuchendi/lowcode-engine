@@ -1,0 +1,10 @@
+{
+  "zh-CN": {
+    "about.title": "关于",
+    "about.text": "这个页面的文案来自项目多语言，切换画布语言查看英文。"
+  },
+  "en-US": {
+    "about.title": "About",
+    "about.text": "The texts of this page are project messages: switch the canvas language to see them in Chinese."
+  }
+}

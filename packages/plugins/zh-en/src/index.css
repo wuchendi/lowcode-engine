@@ -1,0 +1,12 @@
+.lowcode-plugin-zh-en {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  cursor: pointer;
+  color: #8f9bb3;
+}
+
+.lowcode-plugin-zh-en:hover {
+  color: #1f3858;
+}

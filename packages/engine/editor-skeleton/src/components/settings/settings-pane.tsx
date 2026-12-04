@@ -18,7 +18,6 @@ import type { Skeleton, Stage } from '@cdlab996/lowcode-editor-skeleton'
 import type {
   IPublicApiSetters,
   IPublicTypeCustomView,
-  IPublicTypeDynamicProps,
 } from '@cdlab996/lowcode-types'
 import type {
   IComponentMeta,
@@ -147,11 +146,8 @@ class SettingFieldView extends Component<
     const { defaultValue } = extraProps
 
     const { setter } = this.field
-    let setterProps:
-      | ({
-          setters?: (ReactNode | string)[]
-        } & Record<string, unknown>)
-      | IPublicTypeDynamicProps = {}
+    // the setter's props: a config, a function of the field, or MixedSetter's
+    let setterProps: Record<string, any> = {}
     let setterType: any
     let initialValue: any = null
 
@@ -426,7 +422,7 @@ export function createSettingFieldView(
       return <SettingFieldView field={field as ISettingField} key={field.id} />
     }
   } else {
-    return createContent(field, { key: index, field: fieldEntry })
+    return createContent(field as ReactNode, { key: index, field: fieldEntry })
   }
 }
 

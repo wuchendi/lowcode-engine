@@ -12,11 +12,7 @@ import type {
   IPublicTypeNodeData,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import {
-  compatStage,
-  isNodeSchema,
-  shallowEqual,
-} from '@cdlab996/lowcode-utils'
+import { isNodeSchema, shallowEqual } from '@cdlab996/lowcode-utils'
 import { foreachReverse } from '../../utils/tree'
 import type { NodeRemoveOptions } from '../../types'
 
@@ -83,7 +79,6 @@ export class NodeChildren
   export(
     stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
   ): IPublicTypeNodeData[] {
-    stage = compatStage(stage)
     return this.children.map((node) => {
       const data = node.export(stage)
       if (node.isLeafNode && IPublicEnumTransformStage.Save === stage) {
@@ -135,14 +130,6 @@ export class NodeChildren
     if (!shallowEqual(children, originChildren)) {
       this.emitter.emit('change')
     }
-  }
-
-  /**
-   * @deprecated
-   * @param nodes
-   */
-  concat(nodes: INode[]) {
-    return this.children.concat(nodes)
   }
 
   /**

@@ -1,0 +1,401 @@
+.lc-outline-pane {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 200;
+}
+.lc-outline-pane > .lc-outline-tree-container {
+  top: 52px;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  position: absolute;
+  overflow: auto;
+}
+.lc-outline-pane > .lc-outline-tree-container.lc-hidden-outline-filter {
+  top: 0;
+}
+.lc-outline-pane > .lc-outline-filter {
+  padding: 12px 16px;
+}
+.lc-outline-tree {
+  overflow: hidden;
+  margin-bottom: 30px;
+  user-select: none;
+  overflow-x: auto;
+}
+.lc-outline-tree .tree-node-modal {
+  margin: 5px;
+  border: 1px solid var(--color-field-border, rgba(31, 56, 88, 0.2));
+  border-radius: 3px;
+  box-shadow: 0 1px 4px 0
+    var(--color-block-background-shallow, rgba(31, 56, 88, 0.15));
+}
+.lc-outline-tree .tree-node-modal .tree-node-modal-title {
+  position: relative;
+  background: var(--color-block-background-light, rgba(31, 56, 88, 0.04));
+  padding: 0 10px;
+  height: 32px;
+  line-height: 32px;
+  border-bottom: 1px solid var(--color-field-border, rgba(31, 56, 88, 0.2));
+}
+.lc-outline-tree
+  .tree-node-modal
+  .tree-node-modal-title
+  .tree-node-modal-title-visible-icon {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  cursor: pointer;
+}
+.lc-outline-tree
+  .tree-node-modal
+  .tree-pane-modal-content
+  > .tree-node-branches::before {
+  display: none;
+}
+.lc-outline-tree .tree-node-modal .tree-node-modal-radio,
+.lc-outline-tree .tree-node-modal .tree-node-modal-radio-active {
+  margin-right: 4px;
+  opacity: 0.8;
+  position: absolute;
+  top: 7px;
+  left: 6px;
+}
+.lc-outline-tree .tree-node-modal .tree-node-modal-radio-active {
+  color: var(--color-brand, #006cff);
+}
+.lc-outline-tree .tree-node-branches::before {
+  position: absolute;
+  display: block;
+  width: 0;
+  border-left: 1px solid transparent;
+  height: 100%;
+  top: 0;
+  left: 6px;
+  content: " ";
+  z-index: 2;
+  pointer-events: none;
+}
+.lc-outline-tree:hover .tree-node-branches::before {
+  border-left-color: var(--color-line-darken, #ddd);
+}
+.lc-outline-tree .insertion {
+  pointer-events: all !important;
+  border: 1px dashed var(--color-brand-light);
+  height: 30px;
+  box-sizing: border-box;
+  transform: translateZ(0);
+  transition: all 0.2s ease-in-out;
+}
+.lc-outline-tree .insertion.invalid {
+  border-color: var(--color-error, var(--color-function-error, red));
+  background-color: var(
+    --color-block-background-error,
+    rgba(240, 154, 154, 0.719)
+  );
+}
+.lc-outline-tree .condition-group-container {
+  border-bottom: 1px solid
+    var(--color-brown, var(--color-function-brown, #7b605b));
+  position: relative;
+}
+.lc-outline-tree .condition-group-container:before {
+  position: absolute;
+  display: block;
+  width: 0;
+  border-left: 0.5px solid
+    var(--color-brown, var(--color-function-brown, #7b605b));
+  height: 100%;
+  top: 0;
+  left: 0;
+  content: " ";
+  z-index: 2;
+}
+.lc-outline-tree .condition-group-container > .condition-group-title {
+  text-align: center;
+  background-color: var(--color-brown, var(--color-function-brown, #7b605b));
+  height: 14px;
+}
+.lc-outline-tree
+  .condition-group-container
+  > .condition-group-title
+  > .lc-title {
+  font-size: 12px;
+  transform: scale(0.8);
+  transform-origin: top;
+  color: var(--color-text-reverse, white);
+  text-shadow: 0 0 2px var(--color-block-background-shallow, black);
+  display: block;
+}
+.lc-outline-tree .tree-node-slots {
+  border-bottom: 1px solid
+    var(--color-purple, var(--color-function-purple, #905ebe));
+  position: relative;
+}
+.lc-outline-tree .tree-node-slots::before {
+  position: absolute;
+  display: block;
+  width: 0;
+  border-left: 0.5px solid
+    var(--color-purple, var(--color-function-purple, #905ebe));
+  height: 100%;
+  top: 0;
+  left: 0;
+  content: " ";
+  z-index: 2;
+}
+.lc-outline-tree .tree-node-slots > .tree-node-slots-title {
+  text-align: center;
+  background-color: var(--color-purple, var(--color-function-purple, #905ebe));
+  height: 14px;
+}
+.lc-outline-tree .tree-node-slots > .tree-node-slots-title > .lc-title {
+  font-size: 12px;
+  transform: scale(0.8);
+  transform-origin: top;
+  color: var(--color-text-reverse, white);
+  text-shadow: 0 0 2px black;
+  display: block;
+}
+.lc-outline-tree .tree-node-slots.insertion-at-slots {
+  padding-bottom: 30px;
+  border-bottom-color: var(
+    --color-error-dark,
+    var(--color-function-error-dark, #b63737)
+  );
+}
+.lc-outline-tree .tree-node-slots.insertion-at-slots > .tree-node-slots-title {
+  background-color: var(
+    --color-error-dark,
+    var(--color-function-error-dark, #b63737)
+  );
+}
+.lc-outline-tree .tree-node-slots.insertion-at-slots::before {
+  border-left-color: var(
+    --color-error-dark,
+    var(--color-function-error-dark, #b63737)
+  );
+}
+.lc-outline-tree .tree-node .tree-node-expand-btn {
+  width: 12px;
+  line-height: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  transition: color 200ms ease;
+  color: var(--color-icon-normal);
+  margin-right: 4px;
+}
+.lc-outline-tree .tree-node .tree-node-expand-btn:hover {
+  color: var(--color-icon-hover);
+}
+.lc-outline-tree .tree-node .tree-node-expand-btn > svg {
+  transform-origin: center;
+  transform: rotate(-90deg);
+  transition: transform 100ms ease;
+}
+.lc-outline-tree .tree-node .tree-node-expand-placeholder {
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+}
+.lc-outline-tree .tree-node .tree-node-icon {
+  transform: translateZ(0);
+  display: flex;
+  align-items: center;
+  margin-right: 4px;
+  color: var(--color-text);
+}
+.lc-outline-tree .tree-node .tree-node-icon > svg {
+  width: 16px;
+  height: 16px;
+}
+.lc-outline-tree .tree-node .tree-node-icon > svg * {
+  fill: var(--color-icon-normal, rgba(31, 56, 88, 0.4));
+}
+.lc-outline-tree .tree-node .tree-node-icon > img {
+  width: 16px;
+  height: 16px;
+}
+.lc-outline-tree .tree-node .tree-node-icon > img * {
+  fill: var(--color-icon-normal, rgba(31, 56, 88, 0.4));
+}
+.lc-outline-tree .tree-node .tree-node-title {
+  font-size: var(--font-size-text);
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-line-normal, rgba(31, 56, 88, 0.1));
+  display: flex;
+  align-items: center;
+  height: 30px;
+  box-sizing: border-box;
+  position: relative;
+  transform: translateZ(0);
+  padding-right: 5px;
+}
+.lc-outline-tree .tree-node .tree-node-title > :first-child {
+  margin-left: 2px;
+}
+.lc-outline-tree .tree-node .tree-node-title .tree-node-title-label {
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  overflow: visible;
+  margin-right: 5px;
+}
+.lc-outline-tree
+  .tree-node
+  .tree-node-title
+  .tree-node-title-label
+  .tree-node-title-input {
+  flex: 1;
+  border: 1px solid var(--color-brand-light);
+  background-color: var(--color-pane-background);
+  color: var(--color-text);
+  line-height: 18px;
+  padding: 2px;
+  outline: none;
+  margin-left: -3px;
+  border-radius: 2px;
+}
+.lc-outline-tree .tree-node .tree-node-title .tree-node-hide-btn,
+.lc-outline-tree .tree-node .tree-node-title .tree-node-lock-btn,
+.lc-outline-tree .tree-node .tree-node-title .tree-node-rename-btn,
+.lc-outline-tree .tree-node .tree-node-title .tree-node-delete-btn {
+  opacity: 0;
+  color: var(--color-text);
+  line-height: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+}
+.lc-outline-tree .tree-node .tree-node-title .tree-node-hide-btn:hover,
+.lc-outline-tree .tree-node .tree-node-title .tree-node-lock-btn:hover,
+.lc-outline-tree .tree-node .tree-node-title .tree-node-rename-btn:hover,
+.lc-outline-tree .tree-node .tree-node-title .tree-node-delete-btn:hover {
+  opacity: 1 !important;
+}
+.lc-outline-tree .tree-node .tree-node-title:hover .tree-node-hide-btn,
+.lc-outline-tree .tree-node .tree-node-title:hover .tree-node-lock-btn,
+.lc-outline-tree .tree-node .tree-node-title:hover .tree-node-rename-btn,
+.lc-outline-tree .tree-node .tree-node-title:hover .tree-node-delete-btn {
+  opacity: 0.5;
+}
+html.lc-cursor-dragging
+  .lc-outline-tree
+  .tree-node
+  .tree-node-title
+  .tree-node-hide-btn,
+html.lc-cursor-dragging
+  .lc-outline-tree
+  .tree-node
+  .tree-node-title
+  .tree-node-lock-btn,
+html.lc-cursor-dragging
+  .lc-outline-tree
+  .tree-node
+  .tree-node-title
+  .tree-node-rename-btn {
+  display: none;
+}
+.lc-outline-tree .tree-node .tree-node-title.editing > .tree-node-hide-btn,
+.lc-outline-tree .tree-node .tree-node-title.editing > .tree-node-lock-btn,
+.lc-outline-tree .tree-node .tree-node-title.editing > .tree-node-rename-btn,
+.lc-outline-tree .tree-node .tree-node-title.editing > .tree-node-delete-btn {
+  display: none;
+}
+.lc-outline-tree .tree-node .tree-node-title .tree-node-tag {
+  margin-left: 5px;
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+.lc-outline-tree .tree-node .tree-node-title .tree-node-tag.cond {
+  color: var(--color-error, var(--color-function-error, #b33406));
+}
+.lc-outline-tree .tree-node .tree-node-title .tree-node-tag.loop {
+  color: var(--color-success, var(--color-function-success, #67bbbb));
+}
+.lc-outline-tree .tree-node .tree-node-title .tree-node-tag.slot {
+  color: var(--color-purple, var(--color-function-purple, #d35ad3));
+}
+.lc-outline-tree .tree-node.is-root > .tree-node-title {
+  padding-left: 5px;
+}
+.lc-outline-tree
+  .tree-node.expanded
+  > .tree-node-title
+  > .tree-node-expand-btn
+  > svg {
+  transform: rotate(0);
+}
+.lc-outline-tree .tree-node.detecting > .tree-node-title {
+  background: var(--color-block-background-light);
+}
+.lc-outline-tree .tree-node.selected > .tree-node-title {
+  background: var(--color-block-background-light);
+}
+.lc-outline-tree .tree-node.selected > .tree-node-branches::before {
+  border-left-color: var(--color-brand-light);
+}
+.lc-outline-tree .tree-node.hidden .tree-node-title-label {
+  color: var(--color-text-disabled, #9b9b9b);
+}
+.lc-outline-tree .tree-node.hidden > .tree-node-title > .tree-node-hide-btn {
+  opacity: 0.8;
+}
+.lc-outline-tree .tree-node.hidden .tree-node-branches .tree-node-hide-btn {
+  opacity: 0;
+}
+.lc-outline-tree
+  .tree-node.condition-flow
+  > .tree-node-title
+  > .tree-node-hide-btn {
+  opacity: 1;
+}
+.lc-outline-tree
+  .tree-node.condition-flow.hidden
+  > .tree-node-title
+  > .tree-node-hide-btn {
+  opacity: 0;
+}
+.lc-outline-tree .tree-node.locked > .tree-node-title > .tree-node-lock-btn {
+  opacity: 0.8;
+}
+.lc-outline-tree .tree-node.locked .tree-node-branches .tree-node-lock-btn,
+.lc-outline-tree .tree-node.locked .tree-node-branches .tree-node-hide-btn {
+  opacity: 0;
+}
+.lc-outline-tree .tree-node.dropping > .tree-node-branches::before {
+  border-left: 1px solid var(--color-brand);
+}
+.lc-outline-tree .tree-node.dropping > .tree-node-title .tree-node-expand-btn {
+  color: var(--color-brand);
+}
+.lc-outline-tree .tree-node.dropping > .tree-node-title .tree-node-icon {
+  color: var(--color-brand);
+}
+.lc-outline-tree
+  .tree-node.dropping
+  > .tree-node-title
+  .tree-node-title-label
+  > .lc-title {
+  color: var(--color-brand);
+}
+.lc-outline-tree .tree-node.highlight > .tree-node-title {
+  background: var(--color-block-background-shallow);
+}
+.lc-outline-tree .tree-node .tree-node-branches {
+  padding-left: 12px;
+  position: relative;
+}
+.lc-outline-filter-options .ant-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

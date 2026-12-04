@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
-import { clearPage, openDesigner } from './designer'
+import { clearPage, dialogButton, openDesigner } from './designer'
 
 const MARK = 'Exported button'
 
@@ -27,8 +27,8 @@ test('exports a project and imports it into an empty designer', async ({
   await download.saveAs(file)
   const exported = JSON.parse(await readFile(file, 'utf8'))
   expect(exported).toMatchObject({
-    format: 'lowcode-engine-vue-project',
-    vue: 3,
+    format: 'lowcode-engine-project',
+    runtime: 'vue3',
   })
   await design.close()
 
@@ -43,7 +43,7 @@ test('exports a project and imports it into an empty designer', async ({
   await chooser.setFiles(file)
   await Promise.all([
     page.waitForEvent('load'),
-    page.locator('.next-dialog-footer button', { hasText: '确定' }).click(),
+    dialogButton(page, '确定').click(),
   ])
   const imported = await openDesigner(page, 3)
   await expect(imported.locator('.lc-page')).toContainText(MARK)
@@ -62,7 +62,7 @@ test('refuses a project of the other Vue version', async ({ page }) => {
     page.locator('.lc-top-area button', { hasText: '导入' }).click(),
   ])
   await chooser.setFiles(await download.path())
-  await expect(page.getByText('这是 Vue 2 的项目')).toBeVisible()
+  await expect(page.getByText('这是 Vue 2.7 的项目')).toBeVisible()
 })
 
 test('previews the saved project', async ({ page }) => {

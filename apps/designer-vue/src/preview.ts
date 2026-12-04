@@ -1,7 +1,11 @@
+import {
+  createLocalProjectStorage,
+  DEFAULT_LOCALE,
+  findPage,
+  LOCALES,
+  renderPreviewNav,
+} from '@cdlab996/lowcode-plugin-project/runtime'
 import type * as LowcodeVue from '@cdlab996/lowcode-vue3'
-import { DEFAULT_LOCALE, LOCALES } from './utils/locales'
-import { findPage } from './utils/pages'
-import { createLocalProjectStorage } from './utils/project-storage'
 import { runtime, vueVersion } from './version'
 
 function loadScript(src: string) {
@@ -12,47 +16,6 @@ function loadScript(src: string) {
     script.onerror = () => reject(new Error(`failed to load ${src}`))
     document.head.appendChild(script)
   })
-}
-
-function link(label: string, params: URLSearchParams, current: boolean) {
-  const a = document.createElement('a')
-  a.href = `?${params}`
-  a.textContent = label
-  if (current) a.style.fontWeight = '600'
-  return a
-}
-
-/** Links to the other pages and locales, above the preview. */
-function renderNav(
-  pages: { fileName?: string }[],
-  current: { fileName?: string } | undefined,
-  locales: typeof LOCALES,
-  locale: string,
-  params: URLSearchParams,
-) {
-  if (pages.length < 2 && locales.length < 2) return
-  const nav = document.createElement('nav')
-  nav.className = 'lowcode-preview-pages'
-  nav.style.cssText =
-    'display: flex; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #e6e6e6; font-size: 13px'
-  if (pages.length > 1) {
-    for (const root of pages) {
-      const search = new URLSearchParams(params)
-      search.set('page', root.fileName ?? '')
-      nav.appendChild(link(root.fileName ?? '', search, root === current))
-    }
-  }
-  if (locales.length > 1) {
-    const spacer = document.createElement('span')
-    spacer.style.flex = '1'
-    nav.appendChild(spacer)
-    for (const { label, value } of locales) {
-      const search = new URLSearchParams(params)
-      search.set('locale', value)
-      nav.appendChild(link(label, search, value === locale))
-    }
-  }
-  document.body.prepend(nav)
 }
 
 void (async () => {
@@ -68,7 +31,7 @@ void (async () => {
 
   const saved = await createLocalProjectStorage(
     window.localStorage,
-    vueVersion,
+    vueVersion === 2 ? 'vue2' : 'vue3',
   ).load()
   const packages = saved?.packages ?? []
   const { componentsMap = [], componentsTree = [] } = saved?.schema ?? {}
@@ -84,7 +47,7 @@ void (async () => {
   >
   const locale = params.get('locale') ?? DEFAULT_LOCALE
   const locales = LOCALES.filter(({ value }) => value in messages)
-  renderNav(pages, page, locales, locale, params)
+  renderPreviewNav(pages, page, locales, locale, params)
 
   const components: Record<string, unknown> = {}
   for (const item of componentsMap) {

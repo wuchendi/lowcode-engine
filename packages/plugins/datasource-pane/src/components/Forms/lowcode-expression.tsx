@@ -1,21 +1,18 @@
 import type { JSExpression } from '@cdlab996/lowcode-types'
-import { connect } from '@formily/react'
 import _noop from 'lodash/noop'
 import React, { PureComponent } from 'react'
 import { EditorContext } from '../../utils/editor-context'
 import { generateClassName } from '../../utils/misc'
 
 export interface LowcodeExpressionProps {
-  className: string
-  value: JSExpression
+  className?: string
+  value?: JSExpression
   onChange?: (val: JSExpression) => void
 }
 
 // export interface LowcodeExpressionState {}
 
 export class LowcodeExpressionComp extends PureComponent<LowcodeExpressionProps> {
-  static isFieldComponent = true
-
   static defaultProps = {
     onChange: _noop,
   }
@@ -50,4 +47,4 @@ export class LowcodeExpressionComp extends PureComponent<LowcodeExpressionProps>
   }
 }
 
-export const LowcodeExpression = connect(LowcodeExpressionComp)
+export const LowcodeExpression = LowcodeExpressionComp

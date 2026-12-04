@@ -1,0 +1,71 @@
+import { CodeOutlined } from '@ant-design/icons'
+import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import React from 'react'
+import type { FrameworkName } from './frameworks'
+import { getFramework } from './frameworks'
+import { setupIntl } from './locale'
+import { CodeEditorPane } from './pane'
+import './index.css'
+import './style.css'
+
+export interface CodeEditorOptions {
+  /** Framework of the renderer: the page code is a React function component or a Vue component. */
+  framework: FrameworkName
+}
+
+const plugin = (ctx: IPublicModelPluginContext, options: CodeEditorOptions) => {
+  const { project, skeleton, event, material } = ctx
+  return {
+    // 插件对外暴露的数据和方法
+    exports: () => ({}),
+    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    async init() {
+      setupIntl(ctx)
+      const schemaDock = skeleton.add({
+        area: 'leftArea',
+        name: 'codeEditor',
+        type: 'PanelDock',
+        props: {
+          icon: <CodeOutlined />,
+          description: { type: 'i18n', 'zh-CN': '源码面板', 'en-US': 'Source' },
+        },
+        panelProps: {
+          width: '500px',
+          title: { type: 'i18n', 'zh-CN': '源码面板', 'en-US': 'Source' },
+        },
+        content: (
+          <CodeEditorPane
+            material={material}
+            project={project}
+            skeleton={skeleton}
+            event={event}
+            framework={getFramework(options.framework)}
+          />
+        ),
+      })
+
+      if (schemaDock) {
+        schemaDock.disable()
+        project.onSimulatorRendererReady(() => {
+          schemaDock.enable()
+        })
+      }
+    },
+  }
+}
+
+plugin.pluginName = 'codeEditor'
+plugin.meta = {
+  preferenceDeclaration: {
+    title: 'Code editor options',
+    properties: [
+      {
+        key: 'framework',
+        type: 'string',
+        description: 'Framework of the renderer: react, vue2 or vue3',
+      },
+    ],
+  },
+}
+
+export default plugin

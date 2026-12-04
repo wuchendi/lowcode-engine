@@ -1,3 +1,4 @@
+import { EllipsisOutlined } from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import * as React from 'react'
 import type { SchemaPluginContext } from './editor'
@@ -22,7 +23,7 @@ const plugin = (ctx: IPublicModelPluginContext, options: any) => {
         type: 'PanelDock',
         props: {
           align: 'bottom',
-          icon: 'ellipsis',
+          icon: <EllipsisOutlined />,
           description: 'Schema',
         },
         panelProps: {

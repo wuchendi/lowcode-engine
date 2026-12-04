@@ -1,8 +1,8 @@
-import { Box, Input, Switch } from '@alifd/next'
 import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import { Input, Switch } from 'antd'
 import React, { useState } from 'react'
 
-import './index.scss'
+import './index.css'
 
 export interface TitleSetterProps {
   field?: IPublicModelSettingField
@@ -28,12 +28,15 @@ const TitleSetter = (props: TitleSetterProps) => {
   }
 
   return (
-    <Box className="setter-title" direction="row" align="center" spacing={10}>
+    <div className="setter-title">
       <Switch size="small" checked={checked} onChange={handleToggle} />
       {checked && (
-        <Input size="small" value={theVal} onChange={handleChangeText} />
+        <Input
+          value={theVal}
+          onChange={(e) => handleChangeText(e.target.value)}
+        />
       )}
-    </Box>
+    </div>
   )
 }
 

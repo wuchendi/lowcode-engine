@@ -128,7 +128,6 @@ export class Editor extends EventEmitter implements IEditor {
         }
       })
       assets.components = componentDescriptions
-      assets.componentList = assets.componentList || []
 
       // 如果有远程组件描述协议，则自动加载并补充到资产包中，同时出发 designer.incrementalAssetsReady 通知组件面板更新数据
       if (remoteComponentDescriptions && remoteComponentDescriptions.length) {
@@ -152,9 +151,6 @@ export class Editor extends EventEmitter implements IEditor {
                 extraNpmInfo: any = {},
               ) {
                 const components = component.components
-                assets.componentList = assets.componentList?.concat(
-                  component.componentList || [],
-                )
                 if (Array.isArray(components)) {
                   components.forEach((d) => {
                     assets.components = assets.components.concat({

@@ -20,8 +20,6 @@ class Adapter {
 
   renderers: IRendererModules
 
-  configProvider: any
-
   constructor() {
     this.initRuntime()
   }
@@ -97,14 +95,6 @@ class Adapter {
 
   getRenderers() {
     return this.renderers || {}
-  }
-
-  setConfigProvider(Comp: any) {
-    this.configProvider = Comp
-  }
-
-  getConfigProvider() {
-    return this.configProvider
   }
 }
 

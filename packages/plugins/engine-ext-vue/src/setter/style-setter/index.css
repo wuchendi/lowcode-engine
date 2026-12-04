@@ -1,0 +1,11 @@
+/* write style here */
+.lowcode-setter-style-v2 .top-bar {
+  margin-bottom: 10px;
+}
+.lowcode-setter-style-v2 .top-icon {
+  cursor: pointer;
+}
+.lowcode-setter-style-v2 .top-icon-active {
+  color: #5584ff;
+  cursor: pointer;
+}

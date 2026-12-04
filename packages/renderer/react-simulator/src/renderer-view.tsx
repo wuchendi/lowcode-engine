@@ -1,20 +1,16 @@
-import type { ComponentType, ReactInstance } from 'react'
+import type { ComponentType, ReactInstance, ReactNode } from 'react'
 import { Fragment, Component, createElement } from 'react'
 import { Router, Route, Switch } from 'react-router'
 import cn from 'classnames'
 import type { Node } from '@cdlab996/lowcode-designer'
 import LowCodeRenderer from '@cdlab996/lowcode-react-renderer'
 import { observer } from 'mobx-react'
-import {
-  getClosestNode,
-  isFromVC,
-  isReactComponent,
-} from '@cdlab996/lowcode-utils'
+import { getClosestNode, isReactComponent } from '@cdlab996/lowcode-utils'
 import { GlobalEvent } from '@cdlab996/lowcode-types'
 import type { SimulatorRendererContainer, DocumentInstance } from './renderer'
 import { host } from './host'
 import { isRendererDetached } from './utils/misc'
-import './renderer.less'
+import './renderer.css'
 import { createIntl } from './locale'
 
 // The simulator passes props the renderer's declared props do not list
@@ -87,6 +83,7 @@ export class Routes extends Component<{
         {rendererContainer.documentInstances.map((instance) => {
           return (
             <Route
+              exact
               path={instance.path}
               key={instance.id}
               render={(routeProps) => (
@@ -125,6 +122,7 @@ function getDeviceView(view: any, device: string, mode: string) {
 
 @observer
 class Layout extends Component<{
+  children?: ReactNode
   rendererContainer: SimulatorRendererContainer
 }> {
   render() {
@@ -232,9 +230,6 @@ class Renderer extends Component<{
           const { __id, ...viewProps } = props
           viewProps.componentId = __id
           const leaf = documentInstance.getNode(__id) as Node
-          if (isFromVC(leaf?.componentMeta)) {
-            viewProps._leaf = leaf.internalToShellNode()
-          }
           viewProps._componentName = leaf?.componentName
           // 如果是容器 && 无children && 高宽为空 增加一个占位容器，方便拖动
           if (
@@ -270,26 +265,6 @@ class Renderer extends Component<{
             // biome-ignore lint/performance/noDelete: the key must be absent, not undefined
             delete viewProps.href
           }
-          // FIXME: 渲染仍有问题
-          if (viewProps._componentName === 'Menu') {
-            Object.assign(viewProps, {
-              _componentName: 'Menu',
-              className: '_css_pesudo_menu_kbrzyh0f',
-              context: { VE: (window as any).VisualEngine },
-              direction: undefined,
-              events: { ignored: true },
-              fieldId: 'menu_kbrzyh0f',
-              footer: '',
-              header: '',
-              mode: 'inline',
-              onItemClick: { ignored: true },
-              onSelect: { ignored: true },
-              popupAlign: 'follow',
-              selectMode: false,
-              triggerType: 'click',
-            })
-          }
-
           if (!isReactComponent(Component)) {
             console.error(
               `${viewProps._componentName} is not a react component!`,
@@ -297,16 +272,18 @@ class Renderer extends Component<{
             return null
           }
 
+          // children as arguments: one child is not an array (React.Children.only);
+          // none still overrides a `children` of the props
+          const kids =
+            children == null
+              ? [undefined]
+              : Array.isArray(children)
+                ? children
+                : [children]
           return createElement(
             getDeviceView(Component, device, designMode),
             viewProps,
-            leaf?.isContainer()
-              ? children == null
-                ? []
-                : Array.isArray(children)
-                  ? children
-                  : [children]
-              : children,
+            ...kids,
           )
         }}
         __host={host}

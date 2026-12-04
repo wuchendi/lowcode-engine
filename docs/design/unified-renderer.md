@@ -108,7 +108,7 @@ for it.
 - Schema type guards (`isJSExpression`, `isJSFunction`, `isJSSlot`,
   `isI18nData`, `isDOMText`, `isNodeSchema`) live in `vue-core/src/shared`. The
   ones exported by `@cdlab996/lowcode-types` are deprecated in favour of
-  `@cdlab996/lowcode-utils`, but that package pulls React, Fusion, mobx, Node's
+  `@cdlab996/lowcode-utils`, but that package pulls React, antd, mobx, Node's
   `events` and a stylesheet into the canvas and preview bundles; the core
   keeps equivalent guards instead. Designer-side code (plugins, designer app)
   runs next to the engine's React and uses `@cdlab996/lowcode-utils`.
@@ -183,7 +183,7 @@ directives and fragments) has its own suite in each distribution.
   expression setter of `engine-ext-vue` read next to `state` / `methods`.
 - `engine-ext-vue` is the engine's setter and binding-dialog bundle
   (`window.AliLowCodeEngineExt`), adapted to Vue component metas. It is an
-  IIFE build that reads React, Fusion, moment, lodash and the engine from the
+  IIFE build that reads React, antd, dayjs, lodash and the engine from the
   page; the designer serves it from `/runtime/engine-ext/`.
 - Materials are named after their UI library
   (`@cdlab996/lowcode-materials-<library>`) and built with

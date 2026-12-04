@@ -5,7 +5,7 @@ import type { IDropLocation } from '../../designer'
 import { isVertical } from '../../designer'
 import type { ISimulatorHost } from '../../simulator'
 import type { INode } from '../../document'
-import './insertion.less'
+import './insertion.css'
 import type {
   IPublicTypeLocationChildrenDetail,
   IPublicTypeRect,
@@ -184,13 +184,6 @@ export class InsertionView extends Component<{ host: BuiltinSimulatorHost }> {
             scrollY) *
           scale
         style.width = nearRect.width * scale
-      }
-      if (
-        y === 0 &&
-        (nearNode?.componentMeta as { isTopFixed?: boolean } | undefined)
-          ?.isTopFixed
-      ) {
-        return null
       }
     }
     style.transform = `translate3d(${x}px, ${y}px, 0)`

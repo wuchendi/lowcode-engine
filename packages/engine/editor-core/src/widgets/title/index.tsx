@@ -3,13 +3,14 @@ import { Component, isValidElement } from 'react'
 import classNames from 'classnames'
 import { createIcon, isI18nData, isTitleConfig } from '@cdlab996/lowcode-utils'
 import type {
+  IPublicTypeTipConfig,
   IPublicTypeI18nData,
   IPublicTypeTitleConfig,
   IPublicTypeTitleProps,
 } from '@cdlab996/lowcode-types'
+import { Tooltip } from 'antd'
 import { intl } from '../../intl'
-import { Tip } from '../tip'
-import './title.less'
+import './title.css'
 
 /**
  * 根据 keywords 将 label 分割成文字片段
@@ -107,21 +108,14 @@ export class Title extends Component<IPublicTypeTitleProps> {
 
     const icon = _title.icon ? createIcon(_title.icon, { size: 20 }) : null
 
-    let tip: any = null
-    if (_title.tip) {
-      if (isValidElement(_title.tip) && _title.tip.type === Tip) {
-        tip = _title.tip
-      } else {
-        const tipProps =
-          typeof _title.tip === 'object' &&
-          !(isValidElement(_title.tip) || isI18nData(_title.tip))
-            ? _title.tip
-            : { children: _title.tip }
-        tip = <Tip {...tipProps} />
-      }
-    }
+    const tip: IPublicTypeTipConfig | null = _title.tip
+      ? typeof _title.tip === 'object' &&
+        !(isValidElement(_title.tip) || isI18nData(_title.tip))
+        ? (_title.tip as IPublicTypeTipConfig)
+        : { children: _title.tip }
+      : null
 
-    return (
+    const content = (
       <span
         className={classNames('lc-title', className, _title.className, {
           'has-tip': !!tip,
@@ -131,8 +125,17 @@ export class Title extends Component<IPublicTypeTitleProps> {
       >
         {icon ? <b className="lc-title-icon">{icon}</b> : null}
         {this.renderLabel(_title.label)}
-        {tip}
       </span>
+    )
+    if (!tip?.children) return content
+    return (
+      <Tooltip
+        title={intl(tip.children as ReactNode)}
+        placement={tip.direction ?? 'top'}
+        classNames={{ root: tip.className }}
+      >
+        {content}
+      </Tooltip>
     )
   }
 }

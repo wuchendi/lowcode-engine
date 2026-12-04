@@ -41,11 +41,12 @@ describe('locale files', () => {
     )
     expect([...owners].sort()).toEqual([
       'apps/designer-vue/src',
+      'packages/plugins/code-editor',
       'packages/plugins/code-generator',
       'packages/plugins/datasource-pane',
       'packages/plugins/engine-ext-vue',
+      'packages/plugins/project',
       'packages/plugins/schema',
-      'packages/plugins/vue-code-editor',
       'packages/plugins/zh-en',
     ])
   })

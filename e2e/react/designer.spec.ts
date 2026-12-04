@@ -1,27 +1,5 @@
-import type { Frame, Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
-import { collectErrors } from '../designer'
-
-/** Opens the React designer in Chinese and waits for the canvas to render. */
-async function openDesigner(page: Page, path = '/'): Promise<Frame> {
-  await page.addInitScript(() =>
-    localStorage.setItem(
-      'ali-lowcode-config',
-      JSON.stringify({ locale: 'zh-CN' }),
-    ),
-  )
-  await page.goto(path)
-  const element = await page.waitForSelector(
-    'iframe.lc-simulator-content-frame',
-  )
-  const frame = await element.contentFrame()
-  if (!frame) throw new Error('No simulator frame')
-  await frame.waitForSelector('.lce-page')
-  await page.waitForFunction(
-    () => window.AliLowCodeEngine?.project.currentDocument?.root,
-  )
-  return frame
-}
+import { collectErrors, openReactDesigner as openDesigner } from '../designer'
 
 test.describe('React designer', () => {
   test('loads the designer and renders the sample page', async ({ page }) => {
@@ -56,16 +34,14 @@ test.describe('React designer', () => {
     expect([...external]).toEqual([])
   })
 
-  test('lists the Fusion materials in the components pane', async ({
-    page,
-  }) => {
+  test('lists the antd materials in the components pane', async ({ page }) => {
     await openDesigner(page)
     await page.evaluate(() =>
       window.AliLowCodeEngine.skeleton.showPanel('componentsPane'),
     )
     const snippets = page.locator('.snippet')
     await expect(snippets.first()).toBeVisible()
-    expect(await snippets.count()).toBeGreaterThan(20)
+    expect(await snippets.count()).toBeGreaterThan(80)
   })
 
   test('renders an inserted component and edits it in the settings pane', async ({

@@ -1,9 +1,7 @@
-import { Select } from '@alifd/next'
-import type { DataSourceItem } from '@alifd/next/types/select'
 import { project } from '@cdlab996/lowcode-engine'
+import { Select } from 'antd'
 import React, { PureComponent } from 'react'
 import { currentRoot } from '../../utils'
-import './index.less'
 
 interface ClassNameSetterProps {
   value?: string
@@ -57,11 +55,8 @@ export default class ClassNameView extends PureComponent<
     return classNameList
   }
 
-  handleChange = (value: DataSourceItem | DataSourceItem[]) => {
-    const selectValue = (Array.isArray(value) ? value : [value])
-      .map((item) => (typeof item === 'object' ? item?.value : item))
-      .filter((item) => item != null)
-      .map(String)
+  handleChange = (value: string[]) => {
+    const selectValue = value.filter((item) => item != null).map(String)
     this.props.onChange(selectValue.join(' '))
     this.setState({
       selectValue,
@@ -72,11 +67,10 @@ export default class ClassNameView extends PureComponent<
     const { dataSource, selectValue } = this.state
     return (
       <Select
-        size="small"
         style={{ width: '100%' }}
         aria-label="tag mode"
-        mode="tag"
-        dataSource={dataSource}
+        mode="tags"
+        options={dataSource}
         onChange={this.handleChange}
         value={selectValue}
       />

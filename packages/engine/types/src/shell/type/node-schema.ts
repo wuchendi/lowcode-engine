@@ -55,7 +55,6 @@ export interface IPublicTypeNodeSchema {
   ignore?: boolean
   locked?: boolean
   hidden?: boolean
-  isTopFixed?: boolean
 
   /** @experimental 编辑态内部使用 */
   __ctx?: any

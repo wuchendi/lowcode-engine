@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { Component } from 'react'
-import { Breadcrumb, Tab } from '@alifd/next'
+import { Breadcrumb, Tabs } from 'antd'
 import type { Editor } from '@cdlab996/lowcode-editor-core'
 import {
   engineConfig,
@@ -90,7 +90,7 @@ export class SettingsPrimaryPane extends Component<
     let node: INode | null = settings.first
     const focusNode = node?.document?.focusNode
 
-    const items: ReactElement[] = []
+    const items: { key: string; title: ReactElement }[] = []
     let l = 3
     while (l-- > 0 && node) {
       const _node = node
@@ -130,11 +130,14 @@ export class SettingsPrimaryPane extends Component<
                 })
               },
             }
-      items.unshift(
-        <Breadcrumb.Item {...props} key={node.id}>
-          <Title title={node.title} />
-        </Breadcrumb.Item>,
-      )
+      items.unshift({
+        key: node.id,
+        title: (
+          <span className="lc-settings-breadcrumb-item" {...props}>
+            <Title title={node.title} />
+          </span>
+        ),
+      })
       node = node.parent
     }
 
@@ -144,7 +147,7 @@ export class SettingsPrimaryPane extends Component<
           className: 'lc-settings-navigator-icon',
           class: 'lc-settings-navigator-icon',
         })}
-        <Breadcrumb className="lc-settings-node-breadcrumb">{items}</Breadcrumb>
+        <Breadcrumb className="lc-settings-node-breadcrumb" items={items} />
       </div>
     )
   }
@@ -232,18 +235,11 @@ export class SettingsPrimaryPane extends Component<
       if (this._activeKey === field.name) {
         matched = true
       }
-      return (
-        <Tab.Item
-          className="lc-settings-tab-item"
-          title={<Title title={field.title} />}
-          key={field.name}
-          onClick={() => {
-            editor?.eventBus.emit('skeleton.settingsPane.change', {
-              name: field.name,
-              title: field.title,
-            })
-          }}
-        >
+      return {
+        key: field.name as string,
+        className: 'lc-settings-tab-pane',
+        label: <Title title={field.title} />,
+        children: (
           <SkeletonContext.Consumer>
             {(skeleton) => {
               if (skeleton) {
@@ -260,8 +256,8 @@ export class SettingsPrimaryPane extends Component<
               return null
             }}
           </SkeletonContext.Consumer>
-        </Tab.Item>
-      )
+        ),
+      }
     })
     const activeKey = matched
       ? this._activeKey
@@ -275,18 +271,24 @@ export class SettingsPrimaryPane extends Component<
     return (
       <div className={className}>
         {this.renderBreadcrumb()}
-        <Tab
+        <Tabs
+          className="lc-settings-tabs"
           activeKey={activeKey}
+          animated={false}
+          items={tabs}
           onChange={(tabKey) => {
             this._activeKey = tabKey
           }}
-          navClassName="lc-settings-tabs"
-          animation={false}
-          excessMode="dropdown"
-          contentClassName="lc-settings-tabs-content"
-        >
-          {tabs}
-        </Tab>
+          onTabClick={(tabKey) => {
+            const field = (items as ISettingField[]).find(
+              (item) => item.name === tabKey,
+            )
+            editor?.eventBus.emit('skeleton.settingsPane.change', {
+              name: field?.name,
+              title: field?.title,
+            })
+          }}
+        />
       </div>
     )
   }

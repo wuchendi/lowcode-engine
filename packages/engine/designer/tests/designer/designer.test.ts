@@ -6,11 +6,9 @@ import { Designer } from '../../src/designer/designer'
 import { Dragon } from '../../src/designer/dragon'
 import formSchema from '../fixtures/schema/form'
 import buttonMetadata from '../fixtures/component-metadata/button'
-import pageMetadata from '../fixtures/component-metadata/page'
 import divMetadata from '../fixtures/component-metadata/div'
 import { delayObxTick } from '../utils'
 import { fireEvent } from '@testing-library/react'
-// import { TransformStage } from '../../src/document/node/transform-stage';
 import {
   IPublicEnumDragObjectType,
   IPublicEnumTransformStage,
@@ -376,44 +374,6 @@ describe('Designer 测试', () => {
       ...others3
     } = (designer as any).props
     expect(others3).toEqual(updatedProps)
-  })
-
-  describe('getSuitableInsertion', () => {
-    it('没有 currentDocument', () => {
-      project.unload()
-      expect(designer.getSuitableInsertion({})).toBeNull()
-    })
-
-    it('有选中节点，isContainer && 允许放子节点', () => {
-      designer.createComponentMeta(divMetadata)
-      designer.createComponentMeta(buttonMetadata)
-      designer.currentSelection?.select('node_k1ow3cbo')
-      const { target, index } = designer.getSuitableInsertion(
-        doc.createNode({ componentName: 'Button' }),
-      )
-      expect(target).toBe(doc.getNode('node_k1ow3cbo'))
-      expect(index).toBeUndefined()
-    })
-
-    it('有选中节点，不是 isContainer', () => {
-      designer.createComponentMeta(divMetadata)
-      designer.createComponentMeta(buttonMetadata)
-      designer.currentSelection?.select('node_k1ow3cbn')
-      const { target, index } = designer.getSuitableInsertion(
-        doc.createNode({ componentName: 'Button' }),
-      )
-      expect(target).toBe(doc.getNode('node_k1ow3cbo'))
-      expect(index).toBe(1)
-    })
-
-    it('无选中节点', () => {
-      designer.createComponentMeta(pageMetadata)
-      const { target, index } = designer.getSuitableInsertion(
-        doc.createNode({ componentName: 'Button' }),
-      )
-      expect(target).toBe(doc.getNode('page'))
-      expect(index).toBeUndefined()
-    })
   })
 
   it('getComponentMetasMap', () => {

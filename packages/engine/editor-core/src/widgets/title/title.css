@@ -1,0 +1,29 @@
+.lc-title {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text);
+  line-height: initial !important;
+  word-break: break-all;
+}
+.lc-title .lc-title-icon {
+  display: flex;
+  align-items: center;
+  margin-right: 4px;
+}
+.lc-title .lc-title-icon img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+}
+.lc-title.only-icon .lc-title-icon {
+  margin-right: 0;
+}
+.lc-title.has-tip {
+  cursor: help;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--color-text-light, rgba(31, 56, 88, 0.3));
+}
+.actived .lc-title {
+  color: var(--color-actived);
+}

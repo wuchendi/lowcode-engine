@@ -28,9 +28,9 @@ import { PanelDock } from './widget/panel-dock'
 import { Dock } from './widget/dock'
 import type { StageConfig } from './widget/stage'
 import { Stage } from './widget/stage'
-import { isValidElement } from 'react'
+import { createElement, isValidElement } from 'react'
 import { isPlainObject, Logger, uniqueId } from '@cdlab996/lowcode-utils'
-import { Divider } from '@alifd/next'
+import { Divider } from 'antd'
 import type {
   EditorConfig,
   IPublicApiSkeleton,
@@ -367,7 +367,13 @@ export class Skeleton
       widget = new Widget(this, {
         ...config,
         type: 'Widget',
-        content: Divider,
+        // `direction: 'ver'` (the Fusion prop) or antd's `orientation`
+        content: (props: { direction?: string; orientation?: string }) =>
+          createElement(Divider, {
+            orientation:
+              props.orientation ??
+              (props.direction === 'ver' ? 'vertical' : 'horizontal'),
+          } as object),
       })
     } else if (isPanelConfig(config)) {
       widget = this.createPanel(config)

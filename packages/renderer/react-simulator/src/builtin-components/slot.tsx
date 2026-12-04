@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react'
 import { Component } from 'react'
 
-class Slot extends Component {
+class Slot extends Component<{ children?: ReactNode }> {
   static displayName = 'Slot'
 
   static componentMetadata = {

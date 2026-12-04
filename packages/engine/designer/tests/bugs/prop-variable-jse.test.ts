@@ -1,6 +1,6 @@
 import { Editor } from '@cdlab996/lowcode-editor-core'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import { isJSBlock, isPlainObject, isVariable } from '@cdlab996/lowcode-utils'
+import { isPlainObject } from '@cdlab996/lowcode-utils'
 import '../fixtures/window'
 import { Designer } from '../../src/designer/designer'
 import { DocumentModel } from '../../src/document/document-model'
@@ -21,19 +21,7 @@ function upgradePropsReducer(props: any): any {
     return props
   }
 
-  if (isJSBlock(props)) {
-    if (props.value.componentName === 'Slot') {
-      return {
-        type: 'JSSlot',
-        title: (props.value.props as any)?.slotTitle,
-        name: (props.value.props as any)?.slotName,
-        value: props.value.children,
-      }
-    } else {
-      return props.value
-    }
-  }
-  if (isVariable(props)) {
+  if (props.type === 'variable') {
     return {
       type: 'JSExpression',
       value: props.variable,

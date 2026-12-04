@@ -5,9 +5,6 @@ import type { DocumentModel } from '../../src/document/document-model'
 import { Designer } from '../../src/designer/designer'
 import {
   Dragon,
-  isDragAnyObject,
-  isDragNodeDataObject,
-  isDragNodeObject,
   isInvalidPoint,
   isLocateEvent,
   isSameAs,
@@ -323,29 +320,6 @@ describe('Dragon 测试', () => {
 })
 
 describe('导出的其他函数', () => {
-  it('isDragNodeObject', () => {
-    expect(
-      isDragNodeObject({ type: IPublicEnumDragObjectType.Node, nodes: [] }),
-    ).toBeTruthy()
-  })
-  it('isDragNodeDataObject', () => {
-    expect(
-      isDragNodeDataObject({
-        type: IPublicEnumDragObjectType.NodeData,
-        data: [],
-      }),
-    ).toBeTruthy()
-  })
-  it('isDragAnyObject', () => {
-    expect(isDragAnyObject()).toBeFalsy()
-    expect(
-      isDragAnyObject({ type: IPublicEnumDragObjectType.Node, nodes: [] }),
-    ).toBeFalsy()
-    expect(
-      isDragAnyObject({ type: IPublicEnumDragObjectType.NodeData, data: [] }),
-    ).toBeFalsy()
-    expect(isDragAnyObject({ type: 'others', data: [] })).toBeTruthy()
-  })
   it('isLocateEvent', () => {
     expect(isLocateEvent({ type: 'LocateEvent' })).toBeTruthy()
   })

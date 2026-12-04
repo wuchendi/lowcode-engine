@@ -42,14 +42,6 @@ export class ActiveTracker implements IActiveTracker {
     return (this._target as ActiveTarget)?.detail
   }
 
-  /**
-   * @deprecated
-   */
-  /* istanbul ignore next */
-  get intance() {
-    return this.instance
-  }
-
   get instance() {
     return (this._target as ActiveTarget)?.instance
   }

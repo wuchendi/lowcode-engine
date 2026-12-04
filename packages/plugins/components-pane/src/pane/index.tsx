@@ -1,13 +1,12 @@
-import { Search } from '@alifd/next'
-import type { PluginProps } from '@cdlab996/lowcode-types'
-import cls from 'classnames/bind'
+import { SearchOutlined } from '@ant-design/icons'
+import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { Input, Tabs } from 'antd'
 import debounce from 'lodash.debounce'
 import React from 'react'
 import Category from '../components/Category'
 import Component from '../components/Component'
 import List from '../components/List'
-import Tab from '../components/Tab'
-import IconOfPane from '../Icon'
 import ComponentManager from '../store'
 import type {
   SnippetMeta,
@@ -16,18 +15,13 @@ import type {
   Text,
 } from '../utils/transform'
 import transform, { createI18n, getTextReader } from '../utils/transform'
-import style from './index.module.scss'
-
-const { material, common, project, event } = window.AliLowCodeEngine || {}
-
-const isNewEngineVersion = !!material
+import '../index.css'
 
 const store = new ComponentManager()
 
-const cx = cls.bind(style)
-
-interface ComponentPaneProps extends PluginProps {
-  [key: string]: any
+interface ComponentPaneProps {
+  pluginContext: IPublicModelPluginContext
+  lang?: string
 }
 
 interface ComponentPaneState {
@@ -113,34 +107,16 @@ export default class ComponentPane extends React.Component<
     }
   }
 
-  componentDidMount() {
-    const { editor } = this.props
-    if (!editor) {
-      this.initComponentList()
-      return
-    }
-    const assets = isNewEngineVersion
-      ? material.getAssets()
-      : editor.get('assets')
-    if (assets) {
-      this.initComponentList()
-    } else {
-      console.warn(
-        '[ComponentsPane]: assets not ready, wait for assets ready event.',
-      )
-    }
+  private disposeAssets?: () => void
 
-    if (isNewEngineVersion) {
-      event.on('trunk.change', this.initComponentList.bind(this))
-      material.onChangeAssets(this.initComponentList.bind(this))
-    } else {
-      editor.on('trunk.change', this.initComponentList.bind(this))
-      editor.once('editor.ready', this.initComponentList.bind(this))
-      editor.on(
-        'designer.incrementalAssetsReady',
-        this.initComponentList.bind(this),
-      )
-    }
+  componentDidMount() {
+    const { material } = this.props.pluginContext
+    if (material.getAssets()) this.initComponentList()
+    this.disposeAssets = material.onChangeAssets(() => this.initComponentList())
+  }
+
+  componentWillUnmount() {
+    this.disposeAssets?.()
   }
 
   /**
@@ -148,10 +124,7 @@ export default class ComponentPane extends React.Component<
    * TODO: 无副作用，可多次执行
    */
   initComponentList() {
-    const { editor } = this.props
-    const rawData = isNewEngineVersion
-      ? material.getAssets()
-      : editor.get('assets')
+    const rawData = this.props.pluginContext.material.getAssets()
 
     const meta = transform(rawData, this.t)
 
@@ -183,12 +156,9 @@ export default class ComponentPane extends React.Component<
       return null
     }
 
-    const { editor } = this.props
-    const designer = !isNewEngineVersion ? editor?.get('designer') : null
-    const _dragon = isNewEngineVersion
-      ? common.designerCabin.dragon
-      : designer?.dragon
-    if (!_dragon || (!isNewEngineVersion && !designer)) {
+    const { canvas, project } = this.props.pluginContext
+    const _dragon = canvas.dragon
+    if (!_dragon) {
       return
     }
 
@@ -197,21 +167,17 @@ export default class ComponentPane extends React.Component<
 
     shell.addEventListener('click', click)
 
-    _dragon.from(shell, (e: Event) => {
-      const doc = isNewEngineVersion
-        ? project.getCurrentDocument()
-        : designer?.currentDocument
+    _dragon.from(shell, (e) => {
+      const doc = project.getCurrentDocument()
       const id = getSnippetId(e.target)
       if (!doc || !id) {
-        return false
+        return null
       }
 
-      const dragTarget = {
-        type: 'nodedata',
-        data: this.store.getSnippetById(id),
+      return {
+        type: IPublicEnumDragObjectType.NodeData,
+        data: this.store.getSnippetById(id) as never,
       }
-
-      return dragTarget
     })
 
     shell.dataset.registered = 'true'
@@ -226,9 +192,12 @@ export default class ComponentPane extends React.Component<
 
   renderEmptyContent() {
     return (
-      <div className={cx('empty')}>
-        <img src="//g.alicdn.com/uxcore/pic/empty.png" />
-        <div className={cx('content')}>
+      <div className="tw:flex tw:flex-auto tw:flex-col tw:items-center tw:justify-center">
+        <img
+          className="tw:size-[100px]"
+          src="//g.alicdn.com/uxcore/pic/empty.png"
+        />
+        <div className="tw:leading-loose">
           {this.t(
             createI18n(
               '暂无组件，请在物料站点添加',
@@ -252,7 +221,10 @@ export default class ComponentPane extends React.Component<
     }
     if (keyword) {
       return (
-        <div ref={this.registerAdditive} className={cx('filtered-content')}>
+        <div
+          ref={this.registerAdditive}
+          className="tw:overflow-y-auto tw:overflow-x-hidden"
+        >
           {filter.map((group) => {
             const { categories } = group
             {
@@ -298,11 +270,15 @@ export default class ComponentPane extends React.Component<
       )
     }
     return (
-      <Tab className={cx('tabs')}>
-        {filter.map((group) => {
+      <Tabs
+        className="lowcode-component-tabs tw:flex-1 tw:overflow-hidden"
+        size="small"
+        items={filter.map((group) => {
           const { categories } = group
-          return (
-            <Tab.Item title={this.t(group.name)} key={this.t(group.name)}>
+          return {
+            key: this.t(group.name),
+            label: this.t(group.name),
+            children: (
               <div ref={this.registerAdditive}>
                 {categories.map((category) => {
                   const { components } = category
@@ -336,25 +312,23 @@ export default class ComponentPane extends React.Component<
                   )
                 })}
               </div>
-            </Tab.Item>
-          )
+            ),
+          }
         })}
-      </Tab>
+      />
     )
   }
 
   render() {
     return (
-      <div className={cx('lowcode-component-panel')}>
-        <div className={cx('header')}>
-          <Search
-            className={cx('search')}
+      <div className="lowcode-component-panel tw:flex tw:h-full tw:flex-col tw:border-t tw:border-transparent">
+        <div className="tw:mx-4 tw:my-3 tw:shrink-0">
+          <Input
             placeholder={this.t(createI18n('搜索组件', 'Search components'))}
-            shape="simple"
-            hasClear
+            prefix={<SearchOutlined />}
+            allowClear
             autoFocus
-            onSearch={this.handleSearch}
-            onChange={this.handleSearch}
+            onChange={(e) => this.handleSearch(e.target.value)}
           />
         </div>
         {this.renderContent()}
@@ -362,5 +336,3 @@ export default class ComponentPane extends React.Component<
     )
   }
 }
-
-export const PaneIcon = IconOfPane

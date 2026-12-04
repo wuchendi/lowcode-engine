@@ -3,7 +3,7 @@ import classNames from 'classnames'
 import type TreeNode from '../controllers/tree-node'
 import TreeTitle from './tree-title'
 import TreeBranches from './tree-branches'
-import { IconEyeClose } from '../icons/eye-close'
+import { EyeInvisibleOutlined } from '@ant-design/icons'
 import type {
   IPublicModelModalNodesManager,
   IPublicTypeDisposable,
@@ -71,7 +71,7 @@ class ModalTreeNodeView extends PureComponent<
             className="tree-node-modal-title-visible-icon"
             onClick={this.hideAllNodes.bind(this)}
           >
-            {hasVisibleModalNode ? <IconEyeClose /> : null}
+            {hasVisibleModalNode ? <EyeInvisibleOutlined /> : null}
           </div>
         </div>
         <div className="tree-pane-modal-content">

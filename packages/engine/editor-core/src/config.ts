@@ -85,11 +85,6 @@ const VALID_ENGINE_OPTIONS = {
     default: false,
     description: '禁止默认的设置面板',
   },
-  disableDefaultSetters: {
-    type: 'boolean',
-    default: false,
-    description: '禁止默认的设置器',
-  },
   enableCanvasLock: {
     type: 'boolean',
     default: false,
@@ -119,10 +114,6 @@ const VALID_ENGINE_OPTIONS = {
     type: 'boolean',
     default: false,
     description: '设置所有属性支持变量配置',
-  },
-  visionSettings: {
-    type: 'object',
-    description: 'Vision-polyfill settings',
   },
   simulatorUrl: {
     type: 'array',

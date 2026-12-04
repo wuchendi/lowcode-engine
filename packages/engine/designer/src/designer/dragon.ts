@@ -10,14 +10,15 @@ import type {
   IPublicModelLocateEvent,
   IPublicModelNode,
   IPublicModelSensor,
-  IPublicTypeDragAnyObject,
-  IPublicTypeDragNodeDataObject,
   IPublicTypeDragObject,
   IPublicTypeDragNodeObject,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
-import { cursor, setNativeSelection } from '@cdlab996/lowcode-utils'
-import type { INode, Node } from '../document'
+import {
+  cursor,
+  isDragNodeObject,
+  setNativeSelection,
+} from '@cdlab996/lowcode-utils'
+import type { INode } from '../document'
 import type { ISimulatorHost } from '../simulator'
 import { isSimulatorHost } from '../simulator'
 import type { IDesigner } from './designer'
@@ -36,35 +37,6 @@ export interface ILocateEvent extends IPublicModelLocateEvent {
    * 激活的感应器
    */
   sensor?: IPublicModelSensor
-}
-
-/**
- * @deprecated use same function in @cdlab996/lowcode-utils
- */
-export function isDragNodeObject<Node = IPublicModelNode>(
-  obj: any,
-): obj is IPublicTypeDragNodeObject<Node> {
-  return obj && obj.type === IPublicEnumDragObjectType.Node
-}
-
-/**
- * @deprecated use same function in @cdlab996/lowcode-utils
- */
-export function isDragNodeDataObject(
-  obj: any,
-): obj is IPublicTypeDragNodeDataObject {
-  return obj && obj.type === IPublicEnumDragObjectType.NodeData
-}
-
-/**
- * @deprecated use same function in @cdlab996/lowcode-utils
- */
-export function isDragAnyObject(obj: any): obj is IPublicTypeDragAnyObject {
-  return (
-    obj &&
-    obj.type !== IPublicEnumDragObjectType.NodeData &&
-    obj.type !== IPublicEnumDragObjectType.Node
-  )
 }
 
 export function isLocateEvent(e: any): e is ILocateEvent {
@@ -208,9 +180,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
     const newBie = !isDragNodeObject(dragObject)
     const forceCopyState =
       isDragNodeObject(dragObject) &&
-      dragObject.nodes.some((node: Node | IPublicModelNode) =>
-        typeof node.isSlot === 'function' ? node.isSlot() : node.isSlot,
-      )
+      dragObject.nodes.some((node) => node?.isSlotNode)
     const isBoostFromDragAPI = isDragEvent(boostEvent)
     let lastSensor: IPublicModelSensor | undefined
 

@@ -86,9 +86,17 @@ function optionsOf(type, desc, optionsCell) {
       .filter((x) => x && !/^[—-]$/.test(x) && x.length < 40)
   }
   if (!found.length) {
-    const literals = [...(type || '').matchAll(/['"]([^'"]*)['"]/g)].map(
-      (m) => m[1],
-    )
+    // `'a' | 'b'` or, in the antd 5+ docs, `` `a` \| `b` ``; type names
+    // written in backticks are not values
+    const literals = [...(type || '').matchAll(/['"`]([^'"`]*)['"`]/g)]
+      // `Cascader.SHOW_PARENT`: the constant's value
+      .map((m) => m[1].replace(/^[A-Z]\w*\.([A-Z][A-Z_]*)$/, '$1'))
+      .filter(
+        (x) =>
+          !/^(string|number|boolean|object|function|any|null|undefined|ReactNode|ReactElement|CSSProperties)$/i.test(
+            x,
+          ),
+      )
     if (literals.length > 1) found = literals
   }
   if (!found.length) {
@@ -117,6 +125,9 @@ function parseMarkdown(md) {
       const m = l.match(/^(\w+):\s*(.*)$/)
       if (m) front[m[1]] = m[2].trim()
     }
+  // antd 5+: `group:\n  title: 通用`
+  const group = fm?.[1].match(/^group:\s*\n\s+title:\s*(.+)$/m)
+  if (group) front.group = group[1].trim()
   const title =
     (front.subtitle ? `${front.title} ${front.subtitle}` : '') ||
     titleLine.replace(/^#\s+/, '').trim()

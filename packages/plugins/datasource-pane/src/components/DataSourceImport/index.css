@@ -1,0 +1,15 @@
+.lowcode-plugin-datasource-import-plugin-code {
+  height: 100%;
+  overflow: auto;
+  padding-top: 10px;
+}
+
+.lowcode-plugin-datasource-import-plugin-code .react-monaco-editor-container {
+  border: 1px solid #eee;
+}
+
+.lowcode-plugin-datasource-import-plugin-code .error-msg {
+  line-height: 24px;
+  color: #f60;
+  font-size: 12px;
+}

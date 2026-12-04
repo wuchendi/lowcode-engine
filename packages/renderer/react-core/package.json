@@ -51,7 +51,6 @@
     "whatwg-fetch": "catalog:react-renderer"
   },
   "devDependencies": {
-    "@alifd/next": "catalog:shared",
     "@cdlab996/lowcode-designer": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@testing-library/react": "catalog:dev",
@@ -67,7 +66,7 @@
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "react": "^16.8.0"
+    "react": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",

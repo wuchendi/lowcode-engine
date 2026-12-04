@@ -41,15 +41,15 @@
     "strict-event-emitter-types": "catalog:shared"
   },
   "devDependencies": {
-    "@alifd/next": "catalog:shared",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@types/react": "catalog:react",
+    "antd": "catalog:ui",
     "react": "catalog:react",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "@alifd/next": "^1.19.0",
-    "react": "^16.8.0"
+    "antd": "^6.0.0",
+    "react": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",

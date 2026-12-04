@@ -23,9 +23,6 @@
     ".": {
       "default": "./dist/index.mjs"
     },
-    "./pane": {
-      "default": "./dist/pane.mjs"
-    },
     "./index.css": "./dist/index.css",
     "./package.json": "./package.json"
   },
@@ -41,10 +38,6 @@
   },
   "dependencies": {
     "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*",
-    "@formily/core": "^2.3.7",
-    "@formily/next": "^2.3.7",
-    "@formily/react": "^2.3.7",
-    "@xstate/react": "^1.6.3",
     "ajv": "^6.15.0",
     "classnames": "catalog:shared",
     "lodash": "catalog:shared",
@@ -58,9 +51,8 @@
     "zen-logger": "^1.1.4"
   },
   "devDependencies": {
-    "@alifd/next": "catalog:shared",
+    "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-datasource-types": "workspace:*",
-    "@cdlab996/lowcode-editor-core": "workspace:*",
     "@cdlab996/lowcode-engine": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
@@ -72,21 +64,21 @@
     "@types/react-copy-to-clipboard": "^5.0.7",
     "@types/react-dom": "catalog:react",
     "@types/traverse": "^0.6.37",
+    "antd": "catalog:ui",
     "monaco-editor": "0.52.2",
     "react": "catalog:react",
     "react-dom": "catalog:react",
-    "sass": "catalog:dev",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "@alifd/next": "^1.19.0",
+    "@ant-design/icons": "^6.0.0",
     "@cdlab996/lowcode-datasource-types": "workspace:^",
-    "@cdlab996/lowcode-editor-core": "workspace:^",
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
     "@cdlab996/lowcode-utils": "workspace:^",
-    "react": "^16.8.0",
-    "react-dom": "^16.8.0"
+    "antd": "^6.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",
@@ -94,10 +86,6 @@
       ".": {
         "types": "./dist/index.d.mts",
         "default": "./dist/index.mjs"
-      },
-      "./pane": {
-        "types": "./dist/pane.d.mts",
-        "default": "./dist/pane.mjs"
       },
       "./index.css": "./dist/index.css",
       "./package.json": "./package.json"

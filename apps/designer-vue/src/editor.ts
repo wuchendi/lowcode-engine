@@ -1,8 +1,9 @@
+import './tailwind.css'
 import { init, project } from '@cdlab996/lowcode-engine'
 import { setupDesignerEnvironment } from '@cdlab996/lowcode-vue3/designer'
 import registerPlugins from './plugins/registry'
 import { runtime } from './version'
-import './editor.less'
+import './editor.css'
 
 void (async () => {
   const preference = new Map()

@@ -7,19 +7,23 @@
 
 ## Description
 
-Dependabot security updates fail for every open alert, all on transitive
-dependencies:
+Open Dependabot alerts, all on transitive dependencies (state of the lockfile
+on 2026-12-03):
 
-- `swiper` < 6.5.1 (critical), via `@alifd/meet-react-component-one`
-- `decode-uri-component` <= 0.5.0 (high), via `@alilc/lowcode-plugin-inject`
-  (query-string) and `source-map-resolve`
-- `glob` 9-14.0.1 / `minimatch` 7-11.0.0 (medium), `uuid` < 11.1.1 (medium)
+- `swiper` 6.5.0 (critical): only through `@alifd/next` ->
+  `@alifd/meet-react` -> `@alifd/meet-react-component-one`, i.e. the Fusion
+  materials of the React designer and the React renderers. Goes away with
+  task 20261203-1100-antd-materials.
+- `glob` 13.0.7 (via `js-beautify` of engine-ext-vue) and `minimatch`
+  10.2.6: check them against the current advisories and lift with pnpm
+  `overrides` if still affected.
 - `vue` 2 / `vue-template-compiler` (low / medium): Vue 2 is EOL, no
-  patched 2.x release (`dependency_file_not_supported`)
+  patched 2.x release; dismiss with a reason.
+- Gone since the alert list: `decode-uri-component` (no package left pulls
+  it), `uuid` (14.0.3).
 
-Acceptance: pnpm `overrides` for the alerts that can be lifted without
-breaking their dependents (verified by the full suite and the designer E2E),
-and the Vue 2 alerts dismissed with a reason.
+Acceptance: no open alert except the dismissed Vue 2 ones, verified by the
+full suite and both designers' E2E.
 
 ## ActiveForm
 

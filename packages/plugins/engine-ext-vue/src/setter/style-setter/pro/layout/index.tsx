@@ -1,12 +1,10 @@
-import { Collapse } from '@alifd/next'
 import * as React from 'react'
 import NumberInput from '../../components/number'
 import Row from '../../components/row'
+import Section from '../../components/section'
 import type { onStyleChange, StyleData } from '../../utils/types'
 import LayoutBox from './layoutBox'
 import { intlLocal } from './locale'
-
-const Panel = Collapse.Panel
 
 interface layoutProps {
   styleData: StyleData
@@ -42,83 +40,81 @@ export default (props: layoutProps) => {
   )
 
   return (
-    <Collapse defaultExpandedKeys={['0']}>
-      <Panel title={layoutConfig.title} className="layout-style-container">
-        <Row
-          title={display.title}
-          dataList={displayDataList}
-          styleKey="display"
-          {...props}
-          longTitle={true}
-        ></Row>
+    <Section title={layoutConfig.title} className="layout-style-container">
+      <Row
+        title={display.title}
+        dataList={displayDataList}
+        styleKey="display"
+        {...props}
+        longTitle={true}
+      ></Row>
 
-        {styleData['display'] === 'flex' && (
-          <>
-            <Row
-              title={flexDirection.title}
-              dataList={flexDirection.dataList}
-              styleKey="flexDirection"
-              longTitle={true}
-              {...props}
-            />
-            <Row
-              title={justifyContent.title}
-              dataList={justifyContent.dataList}
-              styleKey="justifyContent"
-              longTitle={true}
-              {...props}
-            />
-            <Row
-              title={alignItems.title}
-              dataList={alignItems.dataList}
-              styleKey="alignItems"
-              longTitle={true}
-              {...props}
-            />
-            <Row
-              title={flexWrap.title}
-              dataList={flexWrap.dataList}
-              styleKey="flexWrap"
-              longTitle={true}
-              {...props}
-            />
-          </>
-        )}
+      {styleData['display'] === 'flex' && (
+        <>
+          <Row
+            title={flexDirection.title}
+            dataList={flexDirection.dataList}
+            styleKey="flexDirection"
+            longTitle={true}
+            {...props}
+          />
+          <Row
+            title={justifyContent.title}
+            dataList={justifyContent.dataList}
+            styleKey="justifyContent"
+            longTitle={true}
+            {...props}
+          />
+          <Row
+            title={alignItems.title}
+            dataList={alignItems.dataList}
+            styleKey="alignItems"
+            longTitle={true}
+            {...props}
+          />
+          <Row
+            title={flexWrap.title}
+            dataList={flexWrap.dataList}
+            styleKey="flexWrap"
+            longTitle={true}
+            {...props}
+          />
+        </>
+      )}
 
-        <LayoutBox
-          styleData={styleData}
-          onStyleChange={onStyleChange}
-          layoutPropsConfig={propsConfig}
-          unit={unit}
-        />
+      <LayoutBox
+        styleData={styleData}
+        onStyleChange={onStyleChange}
+        layoutPropsConfig={propsConfig}
+        unit={unit}
+      />
 
-        {isShowWidthHeight && (
-          <div className="inner-row-contaienr">
-            <div className="row-item">
-              <span className="row-item-title">{layoutConfig.width}</span>
-              <NumberInput
-                style={{ marginRight: '10px', width: '100%' }}
-                min={0}
-                styleKey="width"
-                {...props}
-                unit={['px', '%']}
-                useComputedStyle={true}
-              />
-            </div>
-            <div className="row-item">
-              <span className="row-item-title">{layoutConfig.height}</span>
-              <NumberInput
-                styleKey="height"
-                min={0}
-                {...props}
-                style={{ width: '100%' }}
-                unit={['px', '%']}
-                useComputedStyle={true}
-              />
-            </div>
+      {isShowWidthHeight && (
+        <div className="inner-row-contaienr">
+          <div className="row-item">
+            <span className="row-item-title">{layoutConfig.width}</span>
+            <NumberInput
+              style={{ marginRight: '10px', width: '100%' }}
+              min={0}
+              styleKey="width"
+              {...props}
+              unit={['px', '%']}
+              useComputedStyle={true}
+            />
           </div>
-        )}
-      </Panel>
-    </Collapse>
+          <div className="row-item">
+            <span className="row-item-title">{layoutConfig.height}</span>
+            <NumberInput
+              styleKey="height"
+              min={0}
+              {...props}
+              style={{ width: '100%' }}
+              unit={['px', '%']}
+              useComputedStyle={true}
+            />
+          </div>
+        </div>
+      )}
+    </Section>
   )
 }

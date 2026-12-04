@@ -4,6 +4,7 @@ import type {
   TipContent,
 } from '@cdlab996/lowcode-types'
 import { isI18nData, isTitleConfig } from '@cdlab996/lowcode-utils'
+import type { ReactNode } from 'react'
 import { isValidElement } from 'react'
 
 export function composeTitle(
@@ -18,7 +19,7 @@ export function composeTitle(
     _title = {}
     if (!icon || tipAsTitle) {
       _title = {
-        label: tip,
+        label: tip as ReactNode,
       }
       tip = undefined
     }
@@ -49,7 +50,7 @@ export function composeTitle(
         }
       }
       _title = {
-        label: _title,
+        label: _title as ReactNode,
         icon,
         tip,
       }

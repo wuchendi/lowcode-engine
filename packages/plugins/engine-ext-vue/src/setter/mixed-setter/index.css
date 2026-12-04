@@ -1,0 +1,67 @@
+.lc-setter-mixed {
+  min-width: 0;
+  margin-right: 26px;
+  display: block;
+  position: relative;
+  width: 100%;
+}
+.lc-setter-mixed > .lc-setter-actions {
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translate(100%, -50%);
+}
+.lc-setter-mixed > .lc-setter-actions .lc-switch-trigger {
+  cursor: pointer;
+  opacity: 0.6;
+}
+.lc-setter-mixed > .lc-setter-actions .lc-switch-trigger:hover {
+  opacity: 1;
+}
+.lc-setter-mixed > .lc-setter-actions .lc-title {
+  cursor: pointer;
+}
+.lc-setter-mixed > .lc-setter-actions .lc-title .lc-title-icon svg {
+  fill: #8f9bb3;
+}
+.lc-setter-mixed > .lc-setter-actions .variable-binded {
+  background: var(--color-brand, #006cff);
+  color: #fff !important;
+  border-radius: 3px;
+}
+.lc-setter-mixed > .lc-setter-actions .variable-binded .lc-title-icon svg {
+  fill: #fff;
+}
+.lc-setter-mixed .ant-input,
+.lc-setter-mixed .ant-input-affix-wrapper,
+.lc-setter-mixed .ant-input-number,
+.lc-setter-mixed .ant-picker {
+  width: 100%;
+}
+.lc-setter-mixed.lc-block-setter {
+  position: static;
+  margin-right: 0;
+}
+.lc-setter-mixed.lc-block-setter > .lc-setter-actions {
+  transform: none;
+}
+.lc-block-field > .lc-field-body > .lc-setter-mixed {
+  position: static;
+  margin-right: 0;
+}
+.lc-block-field > .lc-field-body > .lc-setter-mixed > .lc-setter-actions {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  height: 32px;
+  transform: none;
+}
+.lc-accordion-field > .lc-field-body > .lc-setter-mixed {
+  position: static;
+  margin-right: 0;
+}
+.lc-accordion-field > .lc-field-body > .lc-setter-mixed > .lc-setter-actions {
+  right: 36px;
+  top: 4px;
+  transform: none;
+}

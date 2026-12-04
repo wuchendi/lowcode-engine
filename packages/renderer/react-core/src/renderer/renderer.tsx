@@ -19,8 +19,6 @@ export default function rendererFactory(): IRenderComponent {
   const AppContext = contextFactory()
   const Div = divFactory()
 
-  const ConfigProvider = adapter.getConfigProvider() || Div
-
   const debug = Debug('renderer:entry')
 
   class FaultComponent extends PureComponent<IPublicTypeNodeSchema | any> {
@@ -197,24 +195,17 @@ export default function rendererFactory(): IRenderComponent {
               engine: this,
             },
           },
-          createElement(
-            ConfigProvider,
-            {
-              device: this.props.device,
-              locale: this.props.locale,
-            },
-            createElement(Comp, {
-              key:
-                schema.__ctx &&
-                `${schema.__ctx.lceKey}_${schema.__ctx.idx || '0'}`,
-              ref: this.__getRef,
-              __appHelper: appHelper,
-              __components: allComponents,
-              __schema: schema,
-              __designMode: designMode,
-              ...this.props,
-            }),
-          ),
+          createElement(Comp, {
+            key:
+              schema.__ctx &&
+              `${schema.__ctx.lceKey}_${schema.__ctx.idx || '0'}`,
+            ref: this.__getRef,
+            __appHelper: appHelper,
+            __components: allComponents,
+            __schema: schema,
+            __designMode: designMode,
+            ...this.props,
+          }),
         )
       }
       return null

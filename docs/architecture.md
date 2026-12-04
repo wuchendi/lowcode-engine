@@ -13,16 +13,16 @@ packages/engine     the designer engine (React): API, designer, skeleton, shell,
                     data source engine, ...
 packages/plugins    designer plugins (official ones and ours) and setters (React)
 packages/renderer   React: core, renderer, simulator; Vue: core + Vue 2.7 / 3
-packages/materials  six Vue component-library materials
+packages/materials  component-library materials: six Vue, one antd 6 (React)
 packages/tools      code generator, material builder, material scaffold (Vue)
 packages/tsconfig   shared tsconfig presets (private): base / engine / vue / react / node
-apps/designer-react the designer with the React canvas and the Fusion materials
+apps/designer-react the designer with the React canvas and the antd materials
 apps/designer-vue   one designer for both Vue versions (?vue=2|3)
 ```
 
 ```
 @cdlab996/lowcode-renderer-core       React renderer core (uses the data source engine)
-└─ @cdlab996/lowcode-react-renderer   with Fusion
+└─ @cdlab996/lowcode-react-renderer
    └─ @cdlab996/lowcode-react-simulator-renderer   the React canvas
 
 @cdlab996/lowcode-vue-core            renderer, simulator, schema rules
@@ -94,11 +94,11 @@ import order (see AGENTS.md).
 - Inside the repository the engine packages, their tests and the UMD build
   read each other's sources (`source` export condition); every other
   consumer reads `dist`.
-- tsdown per package: ESM + `.d.mts` (+ `index.css` from Less / Sass);
+- tsdown per package: ESM + `.d.mts` (+ `index.css`, plain CSS or Tailwind);
   dependencies and peers stay external.
 - `engine` adds a Vite library build: `dist/js/engine-core.js` (UMD) and
-  `dist/css/engine-core.css`. React, ReactDOM, PropTypes, Fusion, moment and
-  lodash are read from page globals through a resolve plugin, which also
+  `dist/css/engine-core.css`. React, ReactDOM, PropTypes, antd and lodash
+  are read from page globals through a resolve plugin, which also
   covers `require()` calls of bundled CommonJS dependencies.
 - The version shown by `AliLowCodeEngine.version` comes from
   `packages/engine/engine/package.json` (`VERSION_PLACEHOLDER`).
@@ -115,10 +115,10 @@ Vue one (see "The Vue canvas protocol").
 The React simulator bundle (`react-simulator-renderer.js`) installs
 `window.SimulatorRenderer` in the canvas iframe and renders each document
 with `@cdlab996/lowcode-react-renderer`; React, ReactDOM and PropTypes come
-from the designer page (the engine's default canvas environment), Fusion,
-moment and lodash from the packages of the assets. `apps/designer-react`
-serves the engine, the simulator and `@alilc/lowcode-materials` (Fusion
-materials) from packages, saves its page in `localStorage` and previews it
+from the designer page (the engine's default canvas environment), lodash
+and the materials from the packages of the assets. `apps/designer-react`
+serves the engine, the simulator and `@cdlab996/lowcode-materials-antd`
+(antd 6, bundled in the material) from packages, saves its page in `localStorage` and previews it
 with `react-renderer.js` (`window.AliLowCodeReactRenderer`).
 
 ## Vue designer: one designer, two Vue versions
@@ -131,7 +131,7 @@ the schema. The designer page is therefore the same for both Vue versions;
 loads and where the project is stored:
 
 ```
-designer page (React 16, Fusion, engine, plugins, engine-ext setters)
+designer page (React 18, antd 6, engine, plugins, engine-ext setters)
 │  setupDesignerEnvironment(project, { vue })   -> the Vue runtime URL
 │  init({ simulatorUrl: [simulator.js, simulator.css] })
 │  material.setAssets(assets-vue{2,3}.json)     -> material scripts and metas
@@ -151,8 +151,8 @@ canvas iframe
 - The preview page loads `vue.js` and `renderer.js` (`renderer.umd.js`, no
   simulator, no vue-router) and renders the saved schema.
 - Plugins never import Vue. The ones that depend on the version take it as an
-  option (`{ vue: 2 | 3 }`: the source panel's typings, the generated
-  project).
+  option (the source panel's `{ framework: 'vue2' | 'vue3' }`, the generated
+  project's `{ vue: 2 | 3 }`).
 
 ## The Vue canvas protocol
 
@@ -223,8 +223,10 @@ added to the designer at runtime by the URL of their `assets.json`.
 ## Vue designer app
 
 A static site with no third-party requests: the engine (the UMD bundle of
-`@cdlab996/lowcode-engine`), React, Fusion, lodash, moment and Monaco are
+`@cdlab996/lowcode-engine`), React, antd, dayjs, lodash and Monaco are
 served from their packages under `/runtime/`, Monaco loads when the first editor opens. Projects (pages,
 low-code components, runtime materials) are saved through `ProjectStorage`
-(`localStorage` per Vue version by default). See
+(`localStorage` per runtime by default) of `@cdlab996/lowcode-plugin-project`,
+which also provides the pages, blocks, materials, canvas locale and top bar
+actions of both designers. See
 [apps/designer-vue/README.md](../apps/designer-vue/README.md).

@@ -27,7 +27,8 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: element-plus
         update-types: [version-update:semver-major]
-      # The engine and Fusion run on React 16; React is upgraded by hand
+      # React 19 has no UMD builds for the designers' page globals: upgraded
+      # by hand (task 20261203-1100-react-19)
       - dependency-name: react
         update-types: [version-update:semver-major]
       - dependency-name: react-dom
@@ -40,7 +41,8 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: "@testing-library/react"
         update-types: [version-update:semver-major]
-      - dependency-name: "@alifd/next"
+      # the antd materials are regenerated from the docs of a new major
+      - dependency-name: antd
         update-types: [version-update:semver-major]
       # Inherited lines of the engine, upgraded with React
       - dependency-name: mobx

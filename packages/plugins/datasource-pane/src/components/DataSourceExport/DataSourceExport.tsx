@@ -4,10 +4,10 @@
  * @todo editor 关联 types，并提供详细的出错信息
  */
 
-import { Button, Message } from '@alifd/next'
 import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import Ajv from 'ajv'
+import { Button, message } from 'antd'
 import _isArray from 'lodash/isArray'
 import _isPlainObject from 'lodash/isPlainObject'
 import type { editor } from 'monaco-editor'
@@ -102,7 +102,7 @@ export class DataSourceExport extends PureComponent<
   }
 
   handleCopy = () => {
-    Message.success('粘贴成功！')
+    message.success('粘贴成功！')
   }
 
   handleEditorChange = (newValue) => {

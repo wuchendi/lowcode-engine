@@ -2,7 +2,7 @@ import * as React from 'react'
 import type { onStyleChange, RadioItem, StyleData } from '../../utils/types'
 import RadioGroup from '../radio-group'
 
-import './index.less'
+import './index.css'
 
 interface rowProps {
   title?: string

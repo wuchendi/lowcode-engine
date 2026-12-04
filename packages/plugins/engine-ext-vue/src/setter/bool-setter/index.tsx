@@ -1,7 +1,5 @@
-import { Switch } from '@alifd/next'
+import { Switch } from 'antd'
 import * as React from 'react'
-
-import './index.less'
 
 interface BoolSetterProps {
   value: boolean

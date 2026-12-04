@@ -68,6 +68,18 @@ the mobx -> signals evaluation.
    React designer E2E; no `@alilc` package in the lockfile.
 4. React 19 -> verify: build, lint, lint:type, tests, both designers' E2E.
 
+## Progress
+
+- Step 1 (React 18): done, plan 20261203-1130-react-18.
+- Step 2 (designer UI on antd 6 and Tailwind): done, plan
+  20261203-1300-designer-ui-antd.
+- Step 3 (antd 6 materials): done (task 20261203-1100-antd-materials):
+  `@cdlab996/lowcode-materials-antd` (102 components, metas generated from
+  the antd 6.7.2 docs, names type-checked against antd), the React designer
+  on it, the React renderers without Fusion's `ConfigProvider`; no
+  `@alifd/*` or `@alilc/*` package left in the lockfile.
+- Step 4 (React 19): open.
+
 ## Risks
 
 - antd's overlays, focus handling and styles differ from Fusion's: the

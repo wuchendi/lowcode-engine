@@ -1,0 +1,7 @@
+/* The minimized dialog, at the bottom of the designer */
+.vs-variable-minimize {
+  position: absolute;
+  right: 286px;
+  bottom: 10px;
+  z-index: 100;
+}

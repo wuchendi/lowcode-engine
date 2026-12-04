@@ -16,7 +16,6 @@ import {
   // rendererFactory,
   // types,
 } from '../../src'
-import ConfigProvider from '@alifd/next/lib/config-provider'
 
 ;(window as any).React = React
 ;(window as any).ReactDom = ReactDOM
@@ -38,8 +37,6 @@ adapter.setRenderers({
   TempRenderer: tempRendererFactory(),
   DivRenderer: blockRendererFactory(),
 })
-
-adapter.setConfigProvider(ConfigProvider)
 
 // function factory(): types.IRenderComponent {
 //   const Renderer = rendererFactory();

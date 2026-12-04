@@ -156,7 +156,7 @@ export class SettingField extends SettingPropEntry {
   }
 
   private disposeItems() {
-    this._items.forEach((item) => isSettingField(item) && item.purge())
+    this._items.forEach((item) => item instanceof SettingField && item.purge())
     this._items = []
   }
 
@@ -288,13 +288,6 @@ export class SettingField extends SettingPropEntry {
   internalToShellField() {
     return this.designer!.shellModelFactory.createSettingField(this)
   }
-}
-
-/**
- * @deprecated use same function from '@cdlab996/lowcode-utils' instead
- */
-export function isSettingField(obj: any): obj is ISettingField {
-  return obj && obj.isSettingField
 }
 
 export type ISettingField = SettingField

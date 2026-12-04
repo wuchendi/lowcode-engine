@@ -11,6 +11,3 @@ export const runtime = {
   simulator: `/runtime/vue${vueVersion}/simulator.js`,
   simulatorCss: `/runtime/vue${vueVersion}/simulator.css`,
 }
-
-/** localStorage key scoped to the Vue version. */
-export const storageKey = (name: string) => `${name}:vue${vueVersion}`

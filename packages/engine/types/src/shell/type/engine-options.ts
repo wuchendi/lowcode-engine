@@ -85,11 +85,6 @@ export interface IPublicTypeEngineOptions {
   disableDefaultSettingPanel?: boolean
 
   /**
-   * 禁止默认的设置器，默认值：false
-   */
-  disableDefaultSetters?: boolean
-
-  /**
    * 打开画布的锁定操作，默认值：false
    */
   enableCanvasLock?: boolean
@@ -123,17 +118,6 @@ export interface IPublicTypeEngineOptions {
    * 设置 simulator 相关的 url，默认值：undefined
    */
   simulatorUrl?: string[]
-
-  /**
-   * Vision-polyfill settings
-   * @deprecated this exists for some legacy reasons
-   */
-  visionSettings?: {
-    // 是否禁用降级 reducer，默认值：false
-    disableCompatibleReducer?: boolean
-    // 是否开启在 render 阶段开启 filter reducer，默认值：false
-    enableFilterReducerInRenderStage?: boolean
-  }
 
   /**
    * 与 react-renderer 的 appHelper 一致，https://lowcode-engine.cn/site/docs/guide/expand/runtime/renderer#apphelper
@@ -191,8 +175,3 @@ export interface IPublicTypeEngineOptions {
    */
   hideComponentAction?: boolean
 }
-
-/**
- * @deprecated use IPublicTypeEngineOptions instead
- */
-export interface EngineOptions {}

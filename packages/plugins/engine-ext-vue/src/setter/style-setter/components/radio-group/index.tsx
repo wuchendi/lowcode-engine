@@ -1,8 +1,8 @@
-import { Balloon, Radio } from '@alifd/next'
+import { Radio, Tooltip } from 'antd'
 import * as React from 'react'
 import type { onStyleChange, RadioItem } from '../../utils/types'
 import Icon from '../icon'
-import './index.less'
+import './index.css'
 
 const RadioGroup = Radio.Group
 
@@ -43,88 +43,26 @@ export default (props: radioProps) => {
 
   return (
     <div className="radiogroup-style">
-      {/* {value ? (
-        <RadioGroup
-          value={value}
-          shape="button"
-          onChange={(val) => onRadioChange(styleKey, val)}
-          aria-labelledby="groupId"
-        >
-          {dataList &&
-            dataList.map((item: RadioItem) => (
-              <Balloon
-                trigger={
-                  <Radio
-                    id={item.value}
-                    value={item.value}
-                    onClick={(e) => {
-                      onRadioItemClick(styleKey, e.currentTarget.id, value);
-                    }}
-                  >
-                    {item.icon ? <Icon type={item.icon} size="small"></Icon> : item.title}
-                  </Radio>
-                }
-                triggerType="hover"
-                closable={false}
-                align="t"
-              >
-                {item.tips}
-              </Balloon>
-            ))}
-        </RadioGroup>
-      ) : (
-        <RadioGroup
-          shape="button"
-          onChange={(val) => onRadioChange(styleKey, val)}
-          aria-labelledby="groupId"
-        >
-          {dataList &&
-            dataList.map((item: RadioItem) => (
-              <Balloon
-                trigger={
-                  <Radio id={item.value} value={item.value}>
-                    {item.icon ? <Icon type={item.icon} size="small"></Icon> : item.title}
-                  </Radio>
-                }
-                triggerType="hover"
-                closable={false}
-                align="t"
-              >
-                {item.tips}
-              </Balloon>
-            ))}
-        </RadioGroup>
-      )} */}
       <RadioGroup
         value={value}
-        shape="button"
-        onChange={(val) => onRadioChange(styleKey, val)}
+        optionType="button"
+        onChange={(e) => onRadioChange(styleKey, e.target.value)}
         aria-labelledby="groupId"
       >
         {dataList &&
           dataList.map((item: RadioItem) => (
-            <Balloon
-              trigger={
-                <Radio
-                  id={item.value}
-                  value={item.value}
-                  onClick={(e) => {
-                    onRadioItemClick(styleKey, e.currentTarget.id, value)
-                  }}
-                >
-                  {item.icon ? (
-                    <Icon type={item.icon} size="small"></Icon>
-                  ) : (
-                    item.title
-                  )}
-                </Radio>
-              }
-              triggerType="hover"
-              closable={false}
-              align="t"
-            >
-              {item.tips}
-            </Balloon>
+            <Tooltip key={item.value} title={item.tips} placement="top">
+              <Radio.Button
+                value={item.value}
+                onClick={() => onRadioItemClick(styleKey, item.value, value)}
+              >
+                {item.icon ? (
+                  <Icon type={item.icon} size="small"></Icon>
+                ) : (
+                  item.title
+                )}
+              </Radio.Button>
+            </Tooltip>
           ))}
       </RadioGroup>
     </div>

@@ -1,11 +1,7 @@
-import classNames from 'classnames'
-import cls from 'classnames/bind'
+import { AppstoreOutlined } from '@ant-design/icons'
+import { Card, Typography } from 'antd'
 import React from 'react'
-import Svg from '../../Icon/Component'
 import type { StandardComponentMeta, Text } from '../../utils/transform'
-import style from './index.module.scss'
-
-const cx = cls.bind(style)
 
 interface Props {
   data: StandardComponentMeta
@@ -46,11 +42,11 @@ export default class Component extends React.Component<Props, State> {
     const { icon } = this.state
 
     if (!icon) {
-      return <Svg className={cx('no-icon')} />
+      return <AppstoreOutlined style={{ fontSize: 24 }} />
     }
 
     if (typeof icon === 'string') {
-      return <img src={icon} alt="" />
+      return <img className="tw:w-full" src={icon} alt="" />
     }
 
     if (typeof icon === 'function') {
@@ -67,14 +63,21 @@ export default class Component extends React.Component<Props, State> {
     const { snippet } = this.state
 
     return (
-      <div
-        className={classNames('snippet', cx('card'))}
+      <Card.Grid
+        className="snippet"
+        style={{ width: '33.33%', height: 114, padding: 14 }}
         data-id={snippet.id}
         title={this.t(title)}
       >
-        <div className={cx('icon')}>{this.renderIcon()}</div>
-        <div className={cx('name')}>{this.t(title)}</div>
-      </div>
+        <div className="tw:flex tw:h-full tw:flex-col tw:items-center tw:justify-between">
+          <div className="tw:flex tw:size-14 tw:items-center tw:justify-center">
+            {this.renderIcon()}
+          </div>
+          <Typography.Text ellipsis className="tw:w-full tw:text-center">
+            {this.t(title)}
+          </Typography.Text>
+        </div>
+      </Card.Grid>
     )
   }
 }

@@ -1,31 +1,10 @@
-import {
-  Box,
-  Breadcrumb,
-  Form,
-  Select,
-  Input,
-  Button,
-  Table,
-  Pagination,
-  Dialog,
-} from '@alifd/next'
+import { uiComponents } from '../../../react-core/tests/utils/ui-components'
 import defaultSchema from '../schema/basic'
 import { Page } from './components'
 
 class Designer {
   componentsMap = {
-    Box,
-    Breadcrumb,
-    'Breadcrumb.Item': Breadcrumb.Item,
-    Form,
-    'Form.Item': Form.Item,
-    Select,
-    Input,
-    Button,
-    'Button.Group': Button.Group,
-    Table,
-    Pagination,
-    Dialog,
+    ...uiComponents,
     Page,
   }
 }

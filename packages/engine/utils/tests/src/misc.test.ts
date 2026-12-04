@@ -1,32 +1,14 @@
 import {
   arrShallowEquals,
-  compatStage,
   convertToI18NObject,
   executePendingFn,
   invariant,
-  isFromVC,
   isRegExp,
   isString,
   isUseI18NSetter,
-  isVariable,
   shouldUseVariableSetter,
   waitForThing,
 } from '../../src/misc'
-import type { IPublicModelComponentMeta } from '@cdlab996/lowcode-types'
-
-describe('isVariable', () => {
-  it('should return true for a variable object', () => {
-    const variable = { type: 'variable', variable: 'foo', value: 'bar' }
-    const result = isVariable(variable)
-    expect(result).toBe(true)
-  })
-
-  it('should return false for non-variable objects', () => {
-    const obj = { type: 'object' }
-    const result = isVariable(obj)
-    expect(result).toBe(false)
-  })
-})
 
 describe('isUseI18NSetter', () => {
   it('should return true for a property with I18nSetter', () => {
@@ -189,60 +171,6 @@ describe('arrShallowEquals', () => {
   })
 })
 
-describe('isFromVC', () => {
-  it('should return true when advanced configuration is present', () => {
-    // Create a mock meta object with advanced configuration
-    const meta: IPublicModelComponentMeta = {
-      getMetadata: () => ({ configure: { advanced: true } }),
-    }
-
-    const result = isFromVC(meta)
-
-    expect(result).toBe(true)
-  })
-
-  it('should return false when advanced configuration is not present', () => {
-    // Create a mock meta object without advanced configuration
-    const meta: IPublicModelComponentMeta = {
-      getMetadata: () => ({ configure: { advanced: false } }),
-    }
-
-    const result = isFromVC(meta)
-
-    expect(result).toBe(false)
-  })
-
-  it('should return false when meta is undefined', () => {
-    const meta: IPublicModelComponentMeta | undefined = undefined
-
-    const result = isFromVC(meta)
-
-    expect(result).toBe(false)
-  })
-
-  it('should return false when meta does not have configure information', () => {
-    // Create a mock meta object without configure information
-    const meta: IPublicModelComponentMeta = {
-      getMetadata: () => ({}),
-    }
-
-    const result = isFromVC(meta)
-
-    expect(result).toBe(false)
-  })
-
-  it('should return false when configure.advanced is not present', () => {
-    // Create a mock meta object with incomplete configure information
-    const meta: IPublicModelComponentMeta = {
-      getMetadata: () => ({ configure: {} }),
-    }
-
-    const result = isFromVC(meta)
-
-    expect(result).toBe(false)
-  })
-})
-
 describe('executePendingFn', () => {
   it('should execute the provided function after the specified timeout', async () => {
     // Mock the function to execute
@@ -276,28 +204,6 @@ describe('executePendingFn', () => {
 
     // Ensure the function has been called after the default timeout
     expect(fn).toHaveBeenCalled()
-  })
-})
-
-describe('compatStage', () => {
-  it('should convert a number to an enum stage', () => {
-    const result = compatStage(3)
-    expect(result).toBe('save')
-  })
-
-  it('should warn about the deprecated usage', () => {
-    const warnSpy = vi.spyOn(console, 'warn')
-    const result = compatStage(2)
-    expect(result).toBe('serilize')
-    expect(warnSpy).toHaveBeenCalledWith(
-      'stage 直接指定为数字的使用方式已经过时，将在下一版本移除，请直接使用 IPublicEnumTransformStage.Render|Serilize|Save|Clone|Init|Upgrade',
-    )
-    warnSpy.mockRestore()
-  })
-
-  it('should return the enum stage if it is already an enum', () => {
-    const result = compatStage('render')
-    expect(result).toBe('render')
   })
 })
 

@@ -1,3 +1,4 @@
+import { AppstoreOutlined } from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import ComponentsPane from './pane'
 
@@ -11,11 +12,15 @@ const ComponentPanelPlugin = (ctx: IPublicModelPluginContext) => {
         type: 'PanelDock',
         name: 'componentsPane',
         content: ComponentsPane,
-        contentProps: {},
+        contentProps: { pluginContext: ctx },
         props: {
           align: 'top',
-          icon: 'zujianku',
-          description: '组件库',
+          icon: <AppstoreOutlined />,
+          description: {
+            type: 'i18n',
+            'zh-CN': '组件库',
+            'en-US': 'Components',
+          },
         },
       })
       componentsPane?.disable?.()

@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode, ReactNodeArray } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import {
   Component,
   cloneElement,
@@ -7,11 +7,12 @@ import {
   isValidElement,
 } from 'react'
 import classNames from 'classnames'
+import { Tooltip } from 'antd'
 import {
   computed,
   engineConfig,
+  intl,
   observer,
-  Tip,
 } from '@cdlab996/lowcode-editor-core'
 import {
   createIcon,
@@ -106,7 +107,7 @@ class Toolbar extends Component<{ observed: OffsetObserver }> {
       style.justifyContent = 'flex-start'
     }
     const { node } = observed
-    const actions: ReactNodeArray = []
+    const actions: ReactNode[] = []
     node.componentMeta.availableActions.forEach((action) => {
       const { important = true, condition, content, name } = action
       if (node.isSlot() && (name === 'copy' || name === 'remove')) {
@@ -145,28 +146,28 @@ function createAction(
   if (isActionContentObject(content)) {
     const { action, title, icon } = content
     return (
-      <div
-        key={key}
-        className="lc-borders-action"
-        onClick={() => {
-          action && action(node.internalToShellNode()!)
-          const editor = node.document?.designer.editor
-          const npm = node?.componentMeta?.npm
-          const selected =
-            [npm?.package, npm?.componentName]
-              .filter((item) => !!item)
-              .join('-') ||
-            node?.componentMeta?.componentName ||
-            ''
-          editor?.eventBus.emit('designer.border.action', {
-            name: key,
-            selected,
-          })
-        }}
-      >
-        {icon && createIcon(icon, { key, node: node.internalToShellNode() })}
-        <Tip>{title}</Tip>
-      </div>
+      <Tooltip key={key} title={intl(title as ReactNode)}>
+        <div
+          className="lc-borders-action"
+          onClick={() => {
+            action && action(node.internalToShellNode()!)
+            const editor = node.document?.designer.editor
+            const npm = node?.componentMeta?.npm
+            const selected =
+              [npm?.package, npm?.componentName]
+                .filter((item) => !!item)
+                .join('-') ||
+              node?.componentMeta?.componentName ||
+              ''
+            editor?.eventBus.emit('designer.border.action', {
+              name: key,
+              selected,
+            })
+          }}
+        >
+          {icon && createIcon(icon, { key, node: node.internalToShellNode() })}
+        </div>
+      </Tooltip>
     )
   }
   return null

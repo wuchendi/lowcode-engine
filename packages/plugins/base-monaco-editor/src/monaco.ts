@@ -4,6 +4,23 @@ import isEqual from 'lodash/isEqual'
 import type { EditorMeta } from './controller'
 import { controller } from './controller'
 
+const LOADING = '__lowcodeMonacoLoading'
+
+/**
+ * Loads Monaco once per page: every copy of this package (the designer app,
+ * engine-ext and plugin bundles each carry one) shares the loading promise on
+ * `window`, so the AMD loader is never injected twice.
+ */
+function initMonaco(): Promise<Monaco> {
+  const page = window as unknown as Record<string, unknown>
+  if (page.monaco) return Promise.resolve(page.monaco as Monaco)
+  page[LOADING] ??= loader.init().catch((error) => {
+    page[LOADING] = undefined
+    throw error
+  })
+  return page[LOADING] as Promise<Monaco>
+}
+
 export const getSingletonMonaco = (() => {
   let monaco: Monaco
   let prevOptions: any
@@ -20,7 +37,7 @@ export const getSingletonMonaco = (() => {
             },
       )
       // eslint-disable-next-line require-atomic-updates
-      monaco = await loader.init()
+      monaco = await initMonaco()
       // eslint-disable-next-line require-atomic-updates
       prevOptions = options
     }
@@ -38,7 +55,7 @@ export const getCommonMonaco = (config: any): Promise<Monaco> => {
       },
     })
   }
-  return loader.init()
+  return initMonaco()
 }
 
 export function getMonaco(config?: any) {

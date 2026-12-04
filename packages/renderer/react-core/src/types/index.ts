@@ -88,9 +88,6 @@ export type IRendererAppHelper = Partial<{
   /** react-router 的 history 实例 */
   history: IHistoryLike
 
-  /** @deprecated 已无业务使用 */
-  match: any
-
   /** @experimental 内部使用 */
   logParams: Record<string, any>
 

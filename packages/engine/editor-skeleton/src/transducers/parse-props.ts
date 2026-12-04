@@ -18,7 +18,7 @@ function propConfigToFieldConfig(
   const { name, description } = propConfig
   const title = {
     label: {
-      type: 'i18n',
+      type: 'i18n' as const,
       'en-US': name,
       'zh-CN': description?.slice(0, 10) || name,
     },
@@ -27,10 +27,7 @@ function propConfigToFieldConfig(
   return {
     title,
     ...propConfig,
-    // TODO 这边直接用propConfig，将setter丢在propconfig里，需要确认是否在PropConfig扩展还是换实现
-    setter: propConfig.setter
-      ? propConfig.setter
-      : propTypeToSetter(propConfig.propType),
+    setter: propTypeToSetter(propConfig.propType),
   }
 }
 

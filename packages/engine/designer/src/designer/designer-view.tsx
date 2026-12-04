@@ -4,7 +4,7 @@ import BuiltinDragGhostComponent from './drag-ghost'
 import type { DesignerProps, IDesigner } from './designer'
 import { Designer } from './designer'
 import { ProjectView } from '../project'
-import './designer.less'
+import './designer.css'
 
 // shellModelFactory is only needed when the view creates the designer
 type IProps = Omit<DesignerProps, 'shellModelFactory'> & {

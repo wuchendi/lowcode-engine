@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import { createElement } from 'react'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
@@ -65,7 +65,7 @@ export class Panel implements IWidget {
     }
 
     const { content, contentProps } = this.config
-    return createContent(content, {
+    return createContent(content as ComponentType<any> | ReactNode, {
       ...contentProps,
       editor: getEvent(this.skeleton.editor),
       config: this.config,
@@ -240,37 +240,6 @@ export class Panel implements IWidget {
     return this.skeleton.widgets.filter((item) => {
       return isPanelDock(item) && item.panelName === this.name
     }) as any
-  }
-
-  /**
-   * @deprecated
-   */
-  getSupportedPositions() {
-    return ['default']
-  }
-
-  /**
-   * @deprecated
-   */
-  getCurrentPosition() {
-    return 'default'
-  }
-
-  /**
-   * @deprecated
-   */
-  setPosition(/* position: string */) {
-    // noop
-  }
-
-  /**
-   * @deprecated
-   */
-  onActiveChange(fn: (flag: boolean) => void): () => void {
-    this.emitter.on('activechange', fn)
-    return () => {
-      this.emitter.removeListener('activechange', fn)
-    }
   }
 }
 

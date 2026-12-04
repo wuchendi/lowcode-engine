@@ -1,6 +1,5 @@
-import { Input } from '@alifd/next'
+import { Input } from 'antd'
 import * as React from 'react'
-import './index.less'
 
 interface StringSetterProps {
   value: string
@@ -19,10 +18,9 @@ export default class StringSetter extends React.PureComponent<
     const { onChange, placeholder, value } = this.props
     return (
       <Input
-        size="small"
         value={value}
         placeholder={placeholder || ''}
-        onChange={(val: any) => onChange(val)}
+        onChange={(e) => onChange(e.target.value)}
         style={{ width: '100%' }}
       />
     )

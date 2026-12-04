@@ -52,7 +52,6 @@
     "react-router": "catalog:react-renderer"
   },
   "devDependencies": {
-    "@alifd/next": "catalog:shared",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@tsdown/css": "catalog:dev",
     "@types/history": "catalog:react-renderer",
@@ -61,7 +60,6 @@
     "@types/react-dom": "catalog:react",
     "@types/react-router": "catalog:react-renderer",
     "@types/react-test-renderer": "catalog:react-renderer",
-    "less": "catalog:dev",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "react-test-renderer": "catalog:react-renderer",
@@ -69,9 +67,8 @@
     "vite": "catalog:dev"
   },
   "peerDependencies": {
-    "@alifd/next": "^1.19.0",
-    "react": "^16.8.0",
-    "react-dom": "^16.8.0"
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",

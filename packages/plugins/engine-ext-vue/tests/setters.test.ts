@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
+import './dom-setup'
+
+import { fireEvent } from '@testing-library/react'
 import * as React from 'react'
-import * as ReactDOM from 'react-dom'
-import { act, Simulate } from 'react-dom/test-utils'
+import { act } from 'react'
+import type { Root } from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import BoolSetter from '../src/setter/bool-setter'
 import LibraryIconSetter from '../src/setter/library-icon-setter'
@@ -13,17 +17,25 @@ vi.mock('@cdlab996/lowcode-engine', () => ({ common: {} }))
 
 let container: HTMLDivElement | undefined
 
+let root: Root | undefined
+
 function render(type: React.ComponentType<any>, props: object) {
   container = document.createElement('div')
   document.body.appendChild(container)
+  root = createRoot(container)
   act(() => {
-    ReactDOM.render(React.createElement(type, props), container!)
+    root!.render(React.createElement(type, props))
   })
   return container
 }
 
+function unmount() {
+  act(() => root?.unmount())
+  root = undefined
+}
+
 afterEach(() => {
-  if (container) ReactDOM.unmountComponentAtNode(container)
+  unmount()
   document.body.innerHTML = ''
 })
 
@@ -41,7 +53,7 @@ describe('setters', () => {
     const element = open({ value: '', onChange: vi.fn() })
     expect(element.length).toBeGreaterThan(100)
     expect(element[0]!.className).toMatch(/^el-icon-/)
-    ReactDOM.unmountComponentAtNode(container!)
+    unmount()
     document.body.innerHTML = ''
 
     // Vant: the value is the icon name, shown with the van-icon classes
@@ -61,7 +73,7 @@ describe('setters', () => {
     )!
     expect(input.value).toBe('a')
     act(() => {
-      Simulate.change(input, { target: { value: 'ab' } } as never)
+      fireEvent.change(input, { target: { value: 'ab' } })
     })
     expect(onChange).toHaveBeenCalledWith('ab')
   })
@@ -70,7 +82,7 @@ describe('setters', () => {
     const onChange = vi.fn()
     const root = render(BoolSetter, { value: false, onChange })
     act(() => {
-      ;(root.querySelector('.next-switch') as HTMLElement).click()
+      ;(root.querySelector('.ant-switch') as HTMLElement).click()
     })
     expect(onChange).toHaveBeenCalledWith(true)
   })
@@ -82,10 +94,10 @@ describe('setters', () => {
     )!
     expect(input.value).toBe('1')
     act(() => {
-      Simulate.change(input, { target: { value: '5' } } as never)
+      fireEvent.change(input, { target: { value: '5' } })
     })
     act(() => {
-      Simulate.change(input, { target: { value: '' } } as never)
+      fireEvent.change(input, { target: { value: '' } })
     })
     expect(onChange.mock.calls).toEqual([[5], [0]])
   })
@@ -100,8 +112,8 @@ describe('setters', () => {
       ],
       onChange,
     })
-    const large = [...root.querySelectorAll('label, .next-radio-wrapper')].find(
-      (item) => item.textContent?.includes('Large'),
+    const large = [...root.querySelectorAll('label')].find((item) =>
+      item.textContent?.includes('Large'),
     ) as HTMLElement
     act(() => {
       ;(large.querySelector('input') ?? large).click()

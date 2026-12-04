@@ -1,0 +1,87 @@
+{
+  "name": "@cdlab996/lowcode-plugin-project",
+  "version": "2.0.0",
+  "description": "LowCode Engine designer plugins for a project: pages, low-code components, blocks, materials, canvas locale, save / import / export / preview, logo.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine",
+    "lowcode-plugin"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/plugins/project",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/plugins/project"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./dist/index.mjs"
+    },
+    "./runtime": {
+      "default": "./dist/runtime.mjs"
+    },
+    "./index.css": "./dist/index.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@cdlab996/lowcode-plugin-inject": "workspace:*"
+  },
+  "devDependencies": {
+    "@ant-design/icons": "catalog:ui",
+    "@cdlab996/lowcode-engine": "workspace:*",
+    "@cdlab996/lowcode-style": "workspace:*",
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*",
+    "@tailwindcss/postcss": "catalog:dev",
+    "@tsdown/css": "catalog:dev",
+    "@types/react": "catalog:react",
+    "antd": "catalog:ui",
+    "postcss": "catalog:dev",
+    "postcss-import": "catalog:dev",
+    "react": "catalog:react",
+    "tailwindcss": "catalog:dev",
+    "tsdown": "catalog:dev"
+  },
+  "peerDependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "@cdlab996/lowcode-engine": "workspace:^",
+    "@cdlab996/lowcode-types": "workspace:^",
+    "antd": "^6.0.0",
+    "react": "^18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./runtime": {
+        "types": "./dist/runtime.d.mts",
+        "default": "./dist/runtime.mjs"
+      },
+      "./index.css": "./dist/index.css",
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

@@ -10,7 +10,7 @@ import {
   IPublicEnumTransformStage,
 } from '@cdlab996/lowcode-types'
 import { isProjectSchema } from '@cdlab996/lowcode-utils'
-import { Message } from '@alifd/next'
+import { message } from 'antd'
 import { intl } from '../locale'
 
 function getNodesSchema(nodes: IPublicModelNode[]) {
@@ -31,11 +31,11 @@ async function getClipboardText(): Promise<IPublicTypeNodeSchema[]> {
           if (isProjectSchema(data)) {
             resolve(data.componentsTree)
           } else {
-            Message.error(intl('NotValidNodeData'))
+            message.error(intl('NotValidNodeData'))
             reject(new Error(intl('NotValidNodeData')))
           }
         } catch (error) {
-          Message.error(intl('NotValidNodeData'))
+          message.error(intl('NotValidNodeData'))
           reject(error)
         }
       },
@@ -150,7 +150,7 @@ export const defaultContextMenu = (ctx: IPublicModelPluginContext) => {
                 },
               )
               if (canAddNodes.length === 0) {
-                Message.error(
+                message.error(
                   `${nodeSchema.map((d) => utilsIntl(d.title || d.componentName)).join(',')}等组件无法放置到${utilsIntl(parent.title || (parent.componentName as any))}内`,
                 )
                 return
@@ -207,7 +207,7 @@ export const defaultContextMenu = (ctx: IPublicModelPluginContext) => {
               },
             )
             if (canAddNodes.length === 0) {
-              Message.error(
+              message.error(
                 `${nodeSchema.map((d) => utilsIntl(d.title || d.componentName)).join(',')}等组件无法放置到${utilsIntl(node.title || (node.componentName as any))}内`,
               )
               return

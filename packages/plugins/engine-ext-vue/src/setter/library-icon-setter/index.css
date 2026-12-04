@@ -1,0 +1,30 @@
+.lc-icon-setter .ant-input-affix-wrapper {
+  width: 100% !important;
+}
+.lc-icon-setter i {
+  min-width: 12px;
+}
+.lc-icon-setter i:hover {
+  cursor: pointer;
+}
+.lc-icon-setter input:hover {
+  cursor: pointer;
+}
+.lowcode-icon-setter-popup {
+  max-width: 520px !important;
+}
+.lowcode-icon-setter-popup .lowcode-icon-list {
+  overflow: auto;
+}
+.lowcode-icon-setter-popup .lowcode-icon-list li {
+  float: left;
+  margin-bottom: 10px;
+  width: 32px !important;
+  color: #666;
+  cursor: pointer;
+  text-align: center;
+  font-size: 18px !important;
+}
+.lowcode-icon-setter-popup .lowcode-icon-list li:hover {
+  color: #000;
+}

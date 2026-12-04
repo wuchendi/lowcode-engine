@@ -1,8 +1,4 @@
-import type {
-  IPublicTypeCompositeValue,
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-} from './'
+import type { IPublicTypeCompositeValue, IPublicTypeNodeData } from './'
 
 /**
  * 变量表达式
@@ -110,16 +106,6 @@ export interface IPublicTypeJSSlot {
    * @todo 待标准描述
    */
   name?: string
-}
-
-/**
- * @deprecated
- *
- * @todo 待文档描述
- */
-export interface IPublicTypeJSBlock {
-  type: 'JSBlock'
-  value: IPublicTypeNodeSchema
 }
 
 /**

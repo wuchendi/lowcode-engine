@@ -1,8 +1,8 @@
 # 20261203-1100-designer-ui-antd Designer UI from Fusion to Ant Design 6
 
-- **status**: pending
+- **status**: completed
 - **priority**: P2
-- **owner**: (unassigned)
+- **owner**: claude/session-20261203
 - **createdAt**: 2026-12-03 11:00
 
 ## Description

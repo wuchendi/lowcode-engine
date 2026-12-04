@@ -46,18 +46,21 @@
     "react-is": "catalog:react"
   },
   "devDependencies": {
-    "@alifd/next": "catalog:shared",
+    "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@tsdown/css": "catalog:dev",
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
+    "antd": "catalog:ui",
     "react": "catalog:react",
-    "sass": "catalog:dev",
+    "react-dom": "catalog:react",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "@alifd/next": "^1.19.0",
-    "react": "^16.8.0"
+    "@ant-design/icons": "^6.0.0",
+    "antd": "^6.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",

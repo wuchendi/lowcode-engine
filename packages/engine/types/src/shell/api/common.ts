@@ -1,9 +1,5 @@
-import type { Component, ReactElement, ReactNode } from 'react'
-import type {
-  IPublicTypeI18nData,
-  IPublicTypeNodeSchema,
-  IPublicTypeTitleContent,
-} from '../type'
+import type { ReactElement, ReactNode } from 'react'
+import type { IPublicTypeI18nData, IPublicTypeNodeSchema } from '../type'
 import type { IPublicEnumTransitionType } from '../enum'
 
 export interface IPublicApiCommonUtils {
@@ -79,47 +75,16 @@ export interface IPublicApiCommonUtils {
     data: IPublicTypeI18nData | string | undefined | ReactElement,
     params?: object,
   ): string
+
+  /** The designer locale (`zh-CN`, `en-US`). */
+  getLocale(): string
+
+  /** Switches the designer locale. */
+  setLocale(locale: string): void
+
+  /** Calls `fn` on every locale change; returns the function unsubscribing. */
+  onChangeLocale(fn: (locale: string) => void): () => void
 }
-export interface IPublicApiCommonSkeletonCabin {
-  /**
-   * 编辑器框架 View
-   * get Workbench Component
-   */
-  get Workbench(): Component
-}
-
-export interface IPublicApiCommonEditorCabin {
-  /**
-   * Title 组件
-   * @experimental unstable API, pay extra caution when trying to use this
-   */
-  get Tip(): React.ComponentClass<{}>
-
-  /**
-   * Tip 组件
-   * @experimental unstable API, pay extra caution when trying to use this
-   */
-  get Title(): React.ComponentClass<{
-    title: IPublicTypeTitleContent | undefined
-    match?: boolean
-    keywords?: string | null
-  }>
-}
-
-export interface IPublicApiCommonDesignerCabin {}
-
 export interface IPublicApiCommon {
   get utils(): IPublicApiCommonUtils
-
-  /**
-   * @deprecated
-   */
-  get designerCabin(): IPublicApiCommonDesignerCabin
-
-  /**
-   * @experimental unstable API, pay extra caution when trying to use this
-   */
-  get editorCabin(): IPublicApiCommonEditorCabin
-
-  get skeletonCabin(): IPublicApiCommonSkeletonCabin
 }

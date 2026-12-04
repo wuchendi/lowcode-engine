@@ -1,5 +1,9 @@
-import { Button, Dialog, Icon, Input, Tree } from '@alifd/next'
-import type { TreeProps } from '@alifd/next/types/tree'
+import {
+  CloseOutlined,
+  ExpandOutlined,
+  MinusOutlined,
+  SearchOutlined,
+} from '@ant-design/icons'
 import { event, project } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
@@ -10,10 +14,22 @@ import type {
   PluginConfig,
   PluginProps,
 } from '@cdlab996/lowcode-types'
+import type { TreeProps } from 'antd'
+import {
+  Button,
+  Card,
+  Flex,
+  Input,
+  Menu,
+  Modal,
+  Space,
+  Tree,
+  Typography,
+} from 'antd'
 import React, { Component } from 'react'
 import { intl } from '../../locale'
 import { currentRoot, rootMethods, rootState } from '../../utils'
-import './index.less'
+import './index.css'
 
 const defaultEditorProps = {
   width: '100%',
@@ -392,16 +408,16 @@ export default class VariableBindDialog extends Component<
   renderBottom = () => {
     const { jsCode } = this.state
     return (
-      <div className="variable-bind-dialog-bottom">
-        <div className="bottom-left-container">
+      <Flex justify="space-between">
+        <div>
           {jsCode && jsCode.length > 0 && (
-            <Button type="normal" warning onClick={this.removeTheBinding}>
+            <Button danger onClick={this.removeTheBinding}>
               {intl('RemoveBinding')}
             </Button>
           )}
         </div>
-
-        <div className="bottom-right-container">
+        <Space>
+          <Button onClick={this.closeDialog}>{intl('Cancel')}</Button>
           <Button
             type="primary"
             onClick={this.onOk}
@@ -409,12 +425,8 @@ export default class VariableBindDialog extends Component<
           >
             {intl('Ok')}
           </Button>
-          &nbsp;&nbsp;
-          <Button type="normal" onClick={this.closeDialog}>
-            {intl('Cancel')}
-          </Button>
-        </div>
-      </div>
+        </Space>
+      </Flex>
     )
   }
 
@@ -533,23 +545,24 @@ export default class VariableBindDialog extends Component<
 
   renderTitle = () => {
     return (
-      <div className="variable-dialog-title">
+      <Flex align="center" gap={4}>
         <span>{intl('VariableBinding')}</span>
-        <img
-          style={{ width: '12px' }}
-          src="https://img.alicdn.com/imgextra/i1/O1CN01NlC5mY1bTvrlW3blw_!!6000000003467-55-tps-200-200.svg"
+        <Button
+          type="text"
+          size="small"
+          icon={<MinusOutlined />}
           onClick={() => this.minimizeClick(true)}
         />
-      </div>
+      </Flex>
     )
   }
 
   renderErrorMessage = () => {
     const { isOverFlowMaxSize, maxTextSize } = this.state
     return isOverFlowMaxSize ? (
-      <span className="error-message">
+      <Typography.Text type="danger">
         {intl('ExpressionTooLong', { max: maxTextSize })}
-      </span>
+      </Typography.Text>
     ) : null
   }
 
@@ -575,111 +588,103 @@ export default class VariableBindDialog extends Component<
     } = this.state
 
     const filterTreeNode: TreeProps['filterTreeNode'] = (node) =>
-      !!node.props.eventKey && !!this.matchedKeys?.includes(node.props.eventKey)
+      !!this.matchedKeys?.includes(String(node.key))
 
     return (
       <div>
         {minimize ? (
-          <div className="vs-variable-minimize">
-            <img
-              onClick={() => this.minimizeClick(false)}
-              src="https://img.alicdn.com/imgextra/i2/O1CN01HzeCND1vl948xPEWm_!!6000000006212-55-tps-200-200.svg"
-            />
-            <span
-              onClick={() => this.minimizeClick(false)}
-              className="vs-variable-minimize-title"
-            >
-              {intl('VariableBinding')}
-            </span>
-            <img
-              onClick={this.closeDialog}
-              src="https://img.alicdn.com/imgextra/i2/O1CN017cO64O1DzwlxwDSKW_!!6000000000288-55-tps-200-200.svg"
-            />
-          </div>
-        ) : (
-          ''
-        )}
+          <Card size="small" className="vs-variable-minimize">
+            <Flex align="center" gap={8}>
+              <Typography.Link onClick={() => this.minimizeClick(false)}>
+                {intl('VariableBinding')}
+              </Typography.Link>
+              <Button
+                type="text"
+                size="small"
+                icon={<ExpandOutlined />}
+                onClick={() => this.minimizeClick(false)}
+              />
+              <Button
+                type="text"
+                size="small"
+                icon={<CloseOutlined />}
+                onClick={this.closeDialog}
+              />
+            </Flex>
+          </Card>
+        ) : null}
 
-        <Dialog
-          visible={!minimize && visiable}
+        <Modal
+          open={!minimize && visiable}
+          centered
+          width={848}
           title={this.renderTitle()}
-          onClose={this.closeDialog}
+          onCancel={this.closeDialog}
           footer={this.renderBottom()}
-          popupContainer={
-            document.getElementById('engine-popup-container')
-              ? 'engine-popup-container'
-              : undefined
+          getContainer={
+            document.getElementById('engine-popup-container') ?? undefined
           }
         >
-          <div className="variable-dialog-body">
-            <div className="dialog-left-container">
-              <div className="dialog-small-title">{intl('VariableList')}</div>
-
-              <div className="vs-variable-selector-inner">
-                <ul className="vs-variable-selector-category vs-variable-selector-ul">
-                  {Object.keys(variableListMap).map((key) => {
-                    return (
-                      <li
-                        onClick={() => this.onVariableItemClick(key)}
-                        className={
-                          selParentVariable === key ? 'active' : undefined
-                        }
-                        key={key}
-                      >
-                        {variableListMap[key].name}
-                      </li>
-                    )
-                  })}
-                </ul>
-                <div className="vs-variable-selector-items-container">
-                  <div className="ve-search-control">
-                    <Input
-                      innerAfter={
-                        <Icon type="search" size="xs" style={{ margin: 4 }} />
-                      }
-                      placeholder={intl('Search')}
-                      value={searchValue}
-                      aria-label={intl('Search')}
-                      style={{ width: '100%' }}
-                      onChange={this.onVariableSearchChange}
-                    />
-                  </div>
-                  {/* <ul className="vs-variable-selector-items vs-variable-selector-ul"> */}
-                  <ul className="tree-container">
-                    {/* {childrenVariableList &&
-                      childrenVariableList.map((item) => (
-                        <li onClick={() => this.onSelectItem(item)} key={item}>
-                          {item}
-                        </li>
-                      ))} */}
-
+          <Flex className="variable-dialog-body" gap={16}>
+            <Flex vertical gap={8} style={{ width: 340 }}>
+              <Typography.Text strong>{intl('VariableList')}</Typography.Text>
+              <Card
+                size="small"
+                styles={{ body: { display: 'flex', height: 392, padding: 0 } }}
+              >
+                <Menu
+                  mode="inline"
+                  style={{ width: 130 }}
+                  selectedKeys={selParentVariable ? [selParentVariable] : []}
+                  onClick={({ key }) => this.onVariableItemClick(key)}
+                  items={Object.keys(variableListMap).map((key) => ({
+                    key,
+                    label: variableListMap[key].name,
+                  }))}
+                />
+                <Flex vertical style={{ flex: 1, minWidth: 0 }}>
+                  <Input
+                    suffix={<SearchOutlined />}
+                    placeholder={intl('Search')}
+                    value={searchValue}
+                    aria-label={intl('Search')}
+                    style={{ margin: 8, width: 'auto' }}
+                    onChange={(e) =>
+                      this.onVariableSearchChange(e.target.value)
+                    }
+                  />
+                  <div style={{ flex: 1, overflow: 'auto' }}>
                     <Tree
-                      dataSource={childrenVariableList}
-                      onSelect={this.onSelectTreeNode}
+                      blockNode
+                      treeData={childrenVariableList}
+                      fieldNames={{ title: 'label' }}
+                      onSelect={(keys) =>
+                        this.onSelectTreeNode(keys.map(String))
+                      }
                       defaultExpandAll
                       filterTreeNode={filterTreeNode}
                       expandedKeys={expandedKeys}
                       autoExpandParent={autoExpandParent}
-                      onExpand={this.handleExpand}
+                      onExpand={(keys) => this.handleExpand(keys.map(String))}
                     />
-                  </ul>
-                </div>
-              </div>
-            </div>
+                  </div>
+                </Flex>
+              </Card>
+            </Flex>
 
-            <div className="dialog-right-container">
-              <div className="dialog-small-title">
-                {intl('Bind')} {this.renderErrorMessage()}
-              </div>
-              <div
+            <Flex vertical gap={8} style={{ flex: 1, minWidth: 0 }}>
+              <Flex gap={8} align="center">
+                <Typography.Text strong>{intl('Bind')}</Typography.Text>
+                {this.renderErrorMessage()}
+              </Flex>
+              <Card
                 id="jsEditorDom"
-                className={
-                  isOverFlowMaxSize
-                    ? 'editor-context editor-context-error'
-                    : 'editor-context'
+                size="small"
+                styles={{ body: { padding: 0 } }}
+                style={
+                  isOverFlowMaxSize ? { borderColor: '#ff4d4f' } : undefined
                 }
               >
-                <div className="editor-type-tag">=</div>
                 <MonacoEditor
                   value={jsCode}
                   {...defaultEditorProps}
@@ -690,17 +695,14 @@ export default class VariableBindDialog extends Component<
                     this.editorDidMount(editor)
                   }
                 />
-              </div>
-
-              <div className="dialog-help-tip-input">
-                <p className="vs-variable-content-desc-title">
-                  {intl('Usage')}
-                </p>
-                <p dangerouslySetInnerHTML={{ __html: helpText }} />
-              </div>
-            </div>
-          </div>
-        </Dialog>
+              </Card>
+              <Typography.Text strong>{intl('Usage')}</Typography.Text>
+              <Typography.Paragraph type="secondary">
+                <span dangerouslySetInnerHTML={{ __html: helpText }} />
+              </Typography.Paragraph>
+            </Flex>
+          </Flex>
+        </Modal>
       </div>
     )
   }

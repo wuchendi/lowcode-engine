@@ -142,7 +142,7 @@ export class BasicContext
     this.editor = editor
     this.designer = designer
     this.canvas = canvas
-    const common = new Common(editor, innerSkeleton)
+    const common = new Common()
     this.common = common
     let plugins: IPublicApiPlugins
 

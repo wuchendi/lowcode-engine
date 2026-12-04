@@ -1,17 +1,14 @@
-import { Balloon, Select } from '@alifd/next'
-import type { ObjectItem } from '@alifd/next/types/select'
 import { project } from '@cdlab996/lowcode-engine'
 import type { IPublicTypeJSExpression } from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
+import { AutoComplete, Input, Tooltip } from 'antd'
 import React, { PureComponent } from 'react'
 import type { MessageKey } from '../../locale'
 import { intl } from '../../locale'
 import { currentRoot, rootState } from '../../utils'
 
-import './index.less'
+import './index.css'
 
-const { Option, AutoComplete } = Select
-const { Tooltip } = Balloon
 const helpMap: Record<string, MessageKey> = {
   this: 'HelpThis',
   state: 'HelpState',
@@ -120,13 +117,13 @@ export default class ExpressionView extends PureComponent<
    * @param  {String}
    * @return {Boolen}
    */
-  filterOption(inputValue: string | number, item: ObjectItem) {
+  filterOption(inputValue: string | number, item?: { value?: unknown }) {
     const cursorIndex = this.getInputCursorPosition()
     if (typeof inputValue != 'string') return false
     const preStr = inputValue.slice(0, cursorIndex)
     const lastKey = preStr.split('.').pop()
     if (!lastKey) return true
-    return String(item.value).indexOf(lastKey) > -1
+    return String(item?.value).indexOf(lastKey) > -1
   }
 
   render() {
@@ -153,49 +150,41 @@ export default class ExpressionView extends PureComponent<
         style={{ width: '100%', display: 'inline-block' }}
       >
         <Tooltip
-          triggerType={isValObject ? ['click'] : ['focus']}
-          align="tl"
-          popupClassName="code-input-overlay"
-          trigger={
-            isValObject ? (
-              value
-            ) : (
-              <div>
-                <AutoComplete
-                  size="small"
-                  style={{ width: '100%' }}
-                  dataSource={dataSource}
-                  placeholder={placeholder || intl('ExpressionJs')}
-                  value={value}
-                  disabled={isValObject}
-                  innerBefore={
-                    <span style={{ color: '#999', marginLeft: 4 }}>{'{{'}</span>
-                  }
-                  innerAfter={
-                    <span style={{ color: '#999', marginRight: 4 }}>
-                      {'}}'}
-                    </span>
-                  }
-                  popupClassName="expression-setter-item-inner"
-                  itemRender={(itemValue) => {
-                    const key = String(itemValue.value)
-                    return (
-                      <Option key={key} value={key}>
-                        <div className="code-input-value">{key}</div>
-                        <div className="code-input-help">
-                          {helpMap[key] && intl(helpMap[key])}
-                        </div>
-                      </Option>
-                    )
-                  }}
-                  onChange={this.onChange.bind(this)}
-                  filter={this.filterOption.bind(this)}
-                />
-              </div>
-            )
-          }
+          trigger={isValObject ? 'click' : 'focus'}
+          placement="topLeft"
+          classNames={{ root: 'code-input-overlay' }}
+          title={childNode}
         >
-          {childNode}
+          {isValObject ? (
+            <span>{value}</span>
+          ) : (
+            <div>
+              <AutoComplete
+                style={{ width: '100%' }}
+                options={dataSource.map((key) => ({
+                  value: key,
+                  label: (
+                    <>
+                      <div className="code-input-value">{key}</div>
+                      <div className="code-input-help">
+                        {helpMap[key] && intl(helpMap[key])}
+                      </div>
+                    </>
+                  ),
+                }))}
+                value={value}
+                classNames={{ popup: { root: 'expression-setter-item-inner' } }}
+                onChange={this.onChange.bind(this)}
+                showSearch={{ filterOption: this.filterOption.bind(this) }}
+              >
+                <Input
+                  placeholder={placeholder || intl('ExpressionJs')}
+                  prefix={<span style={{ color: '#999' }}>{'{{'}</span>}
+                  suffix={<span style={{ color: '#999' }}>{'}}'}</span>}
+                />
+              </AutoComplete>
+            </div>
+          )}
         </Tooltip>
       </div>
     )

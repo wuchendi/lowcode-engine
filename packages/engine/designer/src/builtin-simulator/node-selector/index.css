@@ -1,0 +1,24 @@
+/* The component chip of the canvas toolbar; its parents open in a Dropdown */
+.instance-node-selector {
+  position: relative;
+  margin-right: 2px;
+  pointer-events: auto;
+  flex: none;
+}
+.instance-node-selector .instance-node-selector-current {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--color-brand, #006cff);
+  color: var(--color-icon-white, #ffffff);
+  cursor: pointer;
+}
+.instance-node-selector .instance-node-selector-node-title,
+.instance-node-selector .instance-node-selector-node-title .lc-title-txt {
+  color: var(--color-icon-white, #ffffff);
+}
+.instance-node-selector .instance-node-selector-node-title .lc-title-icon {
+  font-size: 14px;
+}

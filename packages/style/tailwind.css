@@ -1,0 +1,42 @@
+/*
+ * Tailwind for the designer UI (never the canvas): import it from a CSS entry
+ * built with Tailwind (PostCSS or Vite plugin), then use `tw:` utilities.
+ *
+ * - No preflight: the designer runs inside the host page and next to antd,
+ *   whose own base styles apply.
+ * - Prefix `tw`: utilities (`tw:flex`) and theme variables (`--tw-*`) never
+ *   clash with the page or antd.
+ * - Colors and fonts come from the engine's CSS variables, so a theme that
+ *   overrides them restyles the utilities too.
+ * - Sizes in px: the engine sets the page's root font size (12px), which
+ *   would shrink rem-based spacing and text.
+ * - antd's runtime styles are not in a layer: they win over utilities on the
+ *   same element. Style antd components through their props and tokens and
+ *   use utilities for layout around them.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+
+@theme {
+  --spacing: 4px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+}
+
+@theme inline {
+  --color-brand: var(--color-brand, #006cff);
+  --color-brand-light: var(--color-brand-light, #197aff);
+  --color-brand-dark: var(--color-brand-dark, #0060e5);
+  --color-title: var(--color-title, rgba(0, 0, 0, 0.8));
+  --color-text: var(--color-text, rgba(0, 0, 0, 0.6));
+  --color-text-light: var(--color-text-light, rgba(0, 0, 0, 0.4));
+  --color-line: var(--color-line-normal, #e6e6e6);
+  --color-pane: var(--color-pane-background, #fff);
+  --color-block: var(--color-block-background-normal, #fff);
+  --color-block-light: var(--color-block-background-light, #f7f8fa);
+}

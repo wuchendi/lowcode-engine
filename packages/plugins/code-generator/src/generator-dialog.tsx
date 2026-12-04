@@ -1,6 +1,3 @@
-import { Button, Dialog, Message } from '@alifd/next'
-import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import '@cdlab996/lowcode-plugin-base-monaco-editor/index.css'
 import type {
   AssetPackage,
   GeneratedProject,
@@ -11,8 +8,10 @@ import {
   materialPackages,
   toZip,
 } from '@cdlab996/lowcode-code-generator'
+import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { Alert, Button, Modal, message } from 'antd'
 import React, { useState } from 'react'
 import type { Intl } from './locale'
 
@@ -92,7 +91,7 @@ export function GeneratorButton({
       )
       setProject(result)
     } catch (error) {
-      Message.error(
+      message.error(
         intl('GenerateFailed', {
           message: error instanceof Error ? error.message : String(error),
         }),
@@ -108,11 +107,12 @@ export function GeneratorButton({
       <Button loading={loading} onClick={() => void generate()}>
         {intl('Generate')}
       </Button>
-      <Dialog
+      <Modal
         title={intl('DialogTitle', { version: vue === 2 ? '2.7' : '3' })}
-        visible={!!project}
-        style={{ width: '90vw' }}
-        onClose={() => setProject(null)}
+        open={!!project}
+        width="90vw"
+        centered
+        onCancel={() => setProject(null)}
         footer={
           <Button
             type="primary"
@@ -125,13 +125,18 @@ export function GeneratorButton({
         {project && (
           <div className="lowcode-code-generator" style={styles.root}>
             {project.warnings.length > 0 && (
-              <Message type="warning" title={intl('Warnings')}>
-                <ul style={styles.warnings}>
-                  {project.warnings.map((warning) => (
-                    <li key={warning}>{warning}</li>
-                  ))}
-                </ul>
-              </Message>
+              <Alert
+                type="warning"
+                showIcon
+                title={intl('Warnings')}
+                description={
+                  <ul style={styles.warnings}>
+                    {project.warnings.map((warning) => (
+                      <li key={warning}>{warning}</li>
+                    ))}
+                  </ul>
+                }
+              />
             )}
             <div style={styles.body}>
               <ul className="lowcode-code-generator-files" style={styles.files}>
@@ -150,8 +155,9 @@ export function GeneratorButton({
                 ))}
               </ul>
               <div style={styles.code}>
+                {/* one editor, one model per file: no editor disposed while it loads */}
                 <MonacoEditor
-                  key={current}
+                  path={current}
                   value={project.files[current] ?? ''}
                   language={
                     LANGUAGES[current.split('.').pop() ?? ''] ?? 'plaintext'
@@ -170,7 +176,7 @@ export function GeneratorButton({
             </div>
           </div>
         )}
-      </Dialog>
+      </Modal>
     </>
   )
 }

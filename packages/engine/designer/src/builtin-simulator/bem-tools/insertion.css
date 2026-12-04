@@ -1,0 +1,25 @@
+.lc-insertion {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  z-index: 12;
+  pointer-events: none !important;
+  background-color: var(--color-brand-light);
+  height: 4px;
+}
+.lc-insertion.cover {
+  top: 0;
+  height: auto;
+  width: auto;
+  border: none;
+  opacity: 0.3;
+}
+.lc-insertion.vertical {
+  top: 0;
+  left: -2px;
+  width: 4px;
+  height: auto;
+}
+.lc-insertion.invalid {
+  background-color: var(--color-error, var(--color-function-error, red));
+}

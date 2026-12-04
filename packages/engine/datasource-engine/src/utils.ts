@@ -7,12 +7,20 @@ import type {
   IPublicTypeJSFunction,
   RuntimeOptionsConfig,
 } from '@cdlab996/lowcode-types'
-import { isJSExpression, isJSFunction } from '@cdlab996/lowcode-types'
 
 import type {
   CompositeValue,
   JSONObject,
 } from '@cdlab996/lowcode-datasource-types'
+
+// The guards of @cdlab996/lowcode-utils, without pulling it into the runtime
+function isJSExpression(value: unknown): value is IPublicTypeJSExpression {
+  return (value as { type?: unknown } | null)?.type === 'JSExpression'
+}
+
+function isJSFunction(value: unknown): value is IPublicTypeJSFunction {
+  return (value as { type?: unknown } | null)?.type === 'JSFunction'
+}
 
 function isObject(obj: unknown) {
   return Object.prototype.toString.call(obj).indexOf('Object') !== -1

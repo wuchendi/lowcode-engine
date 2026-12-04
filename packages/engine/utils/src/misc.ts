@@ -1,26 +1,5 @@
 import { isI18NObject } from './is-object'
 import { get } from 'lodash'
-import type {
-  IPublicEnumTransformStage,
-  IPublicModelComponentMeta,
-} from '@cdlab996/lowcode-types'
-import { Logger } from './logger'
-
-const logger = new Logger({ level: 'warn', bizName: 'utils' })
-
-interface Variable {
-  type: 'variable'
-  variable: string
-  value: any
-}
-
-export function isVariable(obj: any): obj is Variable {
-  if (!obj || typeof obj !== 'object') {
-    return false
-  }
-  return obj.type === 'variable'
-}
-
 export function isUseI18NSetter(prototype: any, propName: string) {
   const configure = prototype?.options?.configure
   if (Array.isArray(configure)) {
@@ -75,48 +54,14 @@ export function arrShallowEquals(arr1: any[], arr2: any[]): boolean {
  * 判断当前 meta 是否从 vc prototype 转换而来
  * @param meta
  */
-export function isFromVC(
-  meta: Pick<IPublicModelComponentMeta, 'getMetadata'> | null | undefined,
-) {
-  return !!meta?.getMetadata().configure?.advanced
-}
-
 export function executePendingFn(fn: () => void, timeout: number = 2000) {
   return setTimeout(fn, timeout)
-}
-
-const stageList = ['render', 'serilize', 'save', 'clone', 'init', 'upgrade']
-
-/**
- * 兼容原来的数字版本的枚举对象
- * @param stage
- * @returns
- */
-export function compatStage(
-  stage: IPublicEnumTransformStage | number,
-): IPublicEnumTransformStage {
-  if (typeof stage === 'number') {
-    console.warn(
-      'stage 直接指定为数字的使用方式已经过时，将在下一版本移除，请直接使用 IPublicEnumTransformStage.Render|Serilize|Save|Clone|Init|Upgrade',
-    )
-    return stageList[stage - 1] as IPublicEnumTransformStage
-  }
-  return stage as IPublicEnumTransformStage
 }
 
 export function invariant(check: any, message: string, thing?: any) {
   if (!check) {
     throw new Error(
       `Invariant failed: ${message}${thing ? ` in '${thing}'` : ''}`,
-    )
-  }
-}
-
-export function deprecate(fail: any, message: string, alterative?: string) {
-  if (fail) {
-    logger.warn(
-      `Deprecation: ${message}` +
-        (alterative ? `, use ${alterative} instead.` : ''),
     )
   }
 }

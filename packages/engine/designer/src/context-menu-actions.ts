@@ -8,13 +8,11 @@ import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
 import type { IDesigner, INode } from './designer'
 import {
   createContextMenu,
-  parseContextMenuAsReactNode,
+  parseContextMenuAsItems,
   parseContextMenuProperties,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
-import { Menu } from '@alifd/next'
 import { engineConfig } from '@cdlab996/lowcode-editor-core'
-import './context-menu-actions.scss'
 
 let adjustMenuLayoutFn: Function = (actions: IPublicTypeContextMenuAction[]) =>
   actions
@@ -79,24 +77,13 @@ export class GlobalContextMenuActions {
 
     const layoutMenu = adjustMenuLayoutFn(menus)
 
-    const menuNode = parseContextMenuAsReactNode(layoutMenu, {
+    const menuNode = parseContextMenuAsItems(layoutMenu, {
       destroy,
       nodes: [],
       pluginContext,
     })
 
-    const target = event.target as HTMLElement | null
-
-    const { top, left } = target?.getBoundingClientRect() as DOMRect
-
-    const menuInstance = Menu.create({
-      target: event.target as HTMLElement,
-      offset: [event.clientX - left, event.clientY - top],
-      children: menuNode,
-      className: 'engine-context-menu',
-    })
-
-    destroyFn = (menuInstance as any).destroy
+    destroyFn = createContextMenu(menuNode, { event })
   }
 
   initEvent() {
@@ -189,7 +176,7 @@ export class ContextMenuActions {
 
     const layoutMenu = adjustMenuLayoutFn(menus)
 
-    const menuNode = parseContextMenuAsReactNode(layoutMenu, {
+    const menuNode = parseContextMenuAsItems(layoutMenu, {
       destroy,
       nodes: nodes.map((d) => designer.shellModelFactory.createNode(d)!),
       pluginContext,

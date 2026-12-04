@@ -4,11 +4,3 @@ export enum IPublicEnumDragObjectType {
   Node = 'node',
   NodeData = 'nodedata',
 }
-
-/**
- * @deprecated use IPublicEnumDragObjectType instead
- */
-export enum DragObjectType {
-  Node = IPublicEnumDragObjectType.Node,
-  NodeData = IPublicEnumDragObjectType.NodeData,
-}

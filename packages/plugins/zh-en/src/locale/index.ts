@@ -1,8 +1,8 @@
-import { createIntl } from '@cdlab996/lowcode-editor-core'
+import { common } from '@cdlab996/lowcode-engine'
 import en_US from './en-US.json'
 import zh_CN from './zh-CN.json'
 
-const { intl, getLocale, setLocale } = createIntl({
+const { intl, getLocale, setLocale } = common.utils.createIntl({
   'en-US': en_US,
   'zh-CN': zh_CN,
 })

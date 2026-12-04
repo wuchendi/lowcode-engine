@@ -1,4 +1,5 @@
-import { Button, Icon } from '@alifd/next'
+import { DeleteOutlined } from '@ant-design/icons'
+import { Button } from 'antd'
 import React from 'react'
 
 export interface RemoveBtnProps {
@@ -8,17 +9,12 @@ export interface RemoveBtnProps {
 
 export function RemoveBtn(props: RemoveBtnProps) {
   const { onClick, propertyKey } = props
-
-  const handleClick = () => {
-    onClick?.(propertyKey)
-  }
-
   return (
-    <Button style={{ color: 'grey' }} text onClick={handleClick}>
-      <Icon type="delete-filling" />
-    </Button>
+    <Button
+      type="text"
+      size="small"
+      icon={<DeleteOutlined />}
+      onClick={() => onClick?.(propertyKey)}
+    />
   )
 }
-
-// TODO
-RemoveBtn.isFieldComponent = true

@@ -1,20 +1,5 @@
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
-
-function isObject(value: any): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object'
-}
-
-export function isPlainObject(value: any): value is any {
-  if (!isObject(value)) {
-    return false
-  }
-  const proto = Object.getPrototypeOf(value)
-  return (
-    proto === Object.prototype ||
-    proto === null ||
-    Object.getPrototypeOf(proto) === null
-  )
-}
+import { isObject } from '@cdlab996/lowcode-utils'
 
 /** `meta.setupBindings`: bindings of `setup()` recorded by the source panel. */
 interface SetupBindings {

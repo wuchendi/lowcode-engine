@@ -1,5 +1,4 @@
 import type { ISettingField } from '@cdlab996/lowcode-designer'
-import { isSettingField } from '@cdlab996/lowcode-designer'
 import type {
   IPublicModelComponentMeta,
   IPublicModelNode,
@@ -111,11 +110,12 @@ export class SettingField implements IPublicModelSettingField {
    * 获取设置属性的父设置属性
    */
   get parent(): IPublicModelSettingField | IPublicModelSettingTopEntry {
-    if (isSettingField(this[settingFieldSymbol].parent)) {
-      return SettingField.create(this[settingFieldSymbol].parent)
+    const { parent } = this[settingFieldSymbol]
+    if ('isSettingField' in parent) {
+      return SettingField.create(parent)
     }
 
-    return SettingTopEntry.create(this[settingFieldSymbol].parent)
+    return SettingTopEntry.create(parent)
   }
 
   /**
@@ -157,20 +157,6 @@ export class SettingField implements IPublicModelSettingField {
    */
   setKey(key: string | number): void {
     this[settingFieldSymbol].setKey(key)
-  }
-
-  /**
-   * @deprecated use .node instead
-   */
-  getNode() {
-    return this.node
-  }
-
-  /**
-   * @deprecated use .parent instead
-   */
-  getParent() {
-    return this.parent
   }
 
   /**

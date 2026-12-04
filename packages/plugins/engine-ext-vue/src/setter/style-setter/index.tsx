@@ -1,7 +1,3 @@
-import { ConfigProvider } from '@alifd/next'
-import enUS from '@alifd/next/lib/locale/en-us'
-import zhCN from '@alifd/next/lib/locale/zh-cn'
-import { common } from '@cdlab996/lowcode-engine'
 import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
 import * as React from 'react'
 import CssCode from './components/css-code'
@@ -11,14 +7,7 @@ import Font from './pro/font'
 import Layout from './pro/layout'
 import Position from './pro/position'
 import type { StyleChange, StyleData } from './utils/types'
-import './index.less'
-
-const { getLocale } = common.utils.createIntl()
-const locale: string = getLocale() || 'zh-CN'
-const localeSource: Record<string, typeof zhCN> = {
-  'en-US': enUS,
-  'zh-CN': zhCN,
-}
+import './index.css'
 
 interface StyleSetterProps {
   value?: StyleData
@@ -111,58 +100,56 @@ export default class StyleSetterV2 extends React.PureComponent<StyleSetterProps>
     const { styleData } = this.state
 
     return (
-      <ConfigProvider locale={localeSource[locale]}>
-        <div className="lowcode-setter-style-v2">
-          {isShowCssCode && (
-            <div className="top-bar">
-              <CssCode
-                styleData={styleData}
-                onStyleDataChange={this.onStyleDataChange}
-              />
-            </div>
-          )}
-
-          {showModuleList.filter((item) => item == 'layout').length > 0 && (
-            <Layout
-              onStyleChange={this.onStyleChange}
+      <div className="lowcode-setter-style-v2">
+        {isShowCssCode && (
+          <div className="top-bar">
+            <CssCode
               styleData={styleData}
-              {...this.props}
+              onStyleDataChange={this.onStyleDataChange}
             />
-          )}
+          </div>
+        )}
 
-          {showModuleList.filter((item) => item == 'font').length > 0 && (
-            <Font
-              onStyleChange={this.onStyleChange}
-              styleData={styleData}
-              {...this.props}
-            />
-          )}
+        {showModuleList.filter((item) => item == 'layout').length > 0 && (
+          <Layout
+            onStyleChange={this.onStyleChange}
+            styleData={styleData}
+            {...this.props}
+          />
+        )}
 
-          {showModuleList.filter((item) => item == 'background').length > 0 && (
-            <Background
-              onStyleChange={this.onStyleChange}
-              styleData={styleData}
-              {...this.props}
-            />
-          )}
+        {showModuleList.filter((item) => item == 'font').length > 0 && (
+          <Font
+            onStyleChange={this.onStyleChange}
+            styleData={styleData}
+            {...this.props}
+          />
+        )}
 
-          {showModuleList.filter((item) => item == 'position').length > 0 && (
-            <Position
-              onStyleChange={this.onStyleChange}
-              styleData={styleData}
-              {...this.props}
-            />
-          )}
+        {showModuleList.filter((item) => item == 'background').length > 0 && (
+          <Background
+            onStyleChange={this.onStyleChange}
+            styleData={styleData}
+            {...this.props}
+          />
+        )}
 
-          {showModuleList.filter((item) => item == 'border').length > 0 && (
-            <Border
-              onStyleChange={this.onStyleChange}
-              styleData={styleData}
-              {...this.props}
-            />
-          )}
-        </div>
-      </ConfigProvider>
+        {showModuleList.filter((item) => item == 'position').length > 0 && (
+          <Position
+            onStyleChange={this.onStyleChange}
+            styleData={styleData}
+            {...this.props}
+          />
+        )}
+
+        {showModuleList.filter((item) => item == 'border').length > 0 && (
+          <Border
+            onStyleChange={this.onStyleChange}
+            styleData={styleData}
+            {...this.props}
+          />
+        )}
+      </div>
     )
   }
 }

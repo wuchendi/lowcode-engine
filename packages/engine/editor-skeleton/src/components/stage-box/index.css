@@ -1,0 +1,132 @@
+/*
+ * 基础的 DPL 定义使用了 kuma base 的定义，参考：
+ * https://github.com/uxcore/kuma-base/tree/master/variables
+ */
+/**
+ * ===========================================================
+ * ==================== Font Family ==========================
+ * ===========================================================
+ */
+/*
+ * @font-family: "STHeiti", "Microsoft Yahei", "Lucida Grande", "Lucida Sans Unicode", Helvetica, Arial, Verdana, sans-serif;
+ */
+/**
+ * ===========================================================
+ * ===================== Color DPL ===========================
+ * ===========================================================
+ */
+/**
+ * ===========================================================
+ * =================== Shadow Box ============================
+ * ===========================================================
+ */
+/**
+ * ===========================================================
+ * ================= FontSize of Level =======================
+ * ===========================================================
+ */
+/**
+ * ===========================================================
+ * ================= FontSize of Level =======================
+ * ===========================================================
+ */
+/**
+ * ===========================================================
+ * ===================== Transistion =========================
+ * ===========================================================
+ */
+/**
+ * ===========================================================
+ * ================ Global Configruations ====================
+ * ===========================================================
+ */
+/**
+ * ===========================================================
+ * =================== Deprecated Items ======================
+ * ===========================================================
+ */
+.skeleton-stagebox {
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+.skeleton-stagebox .skeleton-stagebox-stage {
+  height: auto;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.skeleton-stagebox .skeleton-stagebox-stage.skeleton-stagebox-refer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+}
+.skeleton-stagebox .skeleton-stagebox-stage.skeleton-stagebox-stageout-left,
+.skeleton-stagebox .skeleton-stagebox-stage.skeleton-stagebox-stagein-right {
+  transform: translateX(-100%);
+}
+.skeleton-stagebox .skeleton-stagebox-stage.skeleton-stagebox-stageout-right,
+.skeleton-stagebox .skeleton-stagebox-stage.skeleton-stagebox-stagein-left {
+  transform: translateX(100%);
+}
+.skeleton-stagebox .skeleton-stagebox-stage .skeleton-stagebox-stagebacker {
+  cursor: pointer;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  background: var(--color-block-background-light, rgba(31, 56, 88, 0.04));
+  justify-content: center;
+  position: relative;
+}
+.skeleton-stagebox
+  .skeleton-stagebox-stage
+  .skeleton-stagebox-stagebacker
+  .skeleton-stagebox-stage-arrow {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  opacity: 0.6;
+  width: 12px;
+}
+.skeleton-stagebox
+  .skeleton-stagebox-stage
+  .skeleton-stagebox-stagebacker
+  .skeleton-stagebox-stage-title {
+  font-weight: bold;
+}
+.skeleton-stagebox
+  .skeleton-stagebox-stage
+  .skeleton-stagebox-stagebacker:hover {
+  background: var(--color-block-background-dark, rgba(31, 56, 88, 0.1));
+}
+.skeleton-stagebox
+  .skeleton-stagebox-stage
+  .skeleton-stagebox-stagebacker:hover
+  .skeleton-stagebox-stage-arrow {
+  opacity: 1;
+}
+.skeleton-stagebox
+  .skeleton-stagebox-stage
+  .skeleton-stagebox-stagebacker
+  .skeleton-stagebox-stage-exit {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+}
+.skeleton-stagebox .skeleton-stagebox-stage .skeleton-stagebox-stage-content {
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.skeleton-stagebox
+  .skeleton-stagebox-stage.skeleton-stagebox-has-backer
+  .skeleton-stagebox-stage-content {
+  padding-top: 30px;
+}

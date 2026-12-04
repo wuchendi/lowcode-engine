@@ -13,9 +13,10 @@ const MATERIALS = {
   'element-plus': join(ROOT, 'packages/materials/element-plus'),
   vant4: join(ROOT, 'packages/materials/vant4'),
   antd4: join(ROOT, 'packages/materials/antd-vue4'),
+  antd6: join(ROOT, 'packages/materials/antd'),
 }
 
-/** The component library of each material: npm package and Vue version. */
+/** The component library of each material: npm package, Vue version or React. */
 const LIBRARIES = {
   'element-ui': { pkg: 'element-ui', vue: 2 },
   vant2: { pkg: 'vant', vue: 2 },
@@ -23,6 +24,7 @@ const LIBRARIES = {
   'element-plus': { pkg: 'element-plus', vue: 3 },
   vant4: { pkg: 'vant', vue: 3 },
   antd4: { pkg: 'ant-design-vue', vue: 3 },
+  antd6: { pkg: 'antd', react: true },
 }
 
 module.exports = {

@@ -18,7 +18,7 @@ import {
   tempRendererFactory,
   rendererFactory,
 } from '@cdlab996/lowcode-renderer-core'
-import ConfigProvider from '@alifd/next/lib/config-provider'
+import { findDOMNode } from '@cdlab996/lowcode-utils'
 
 window.React = React
 ;(window as any).ReactDom = ReactDOM
@@ -29,7 +29,7 @@ adapter.setRuntime({
   createContext,
   createElement,
   forwardRef,
-  findDOMNode: ReactDOM.findDOMNode,
+  findDOMNode,
 })
 
 adapter.setRenderers({
@@ -40,8 +40,6 @@ adapter.setRenderers({
   TempRenderer: tempRendererFactory(),
   DivRenderer: blockRendererFactory(),
 })
-
-adapter.setConfigProvider(ConfigProvider)
 
 function factory(): types.IRenderComponent {
   const Renderer = rendererFactory()

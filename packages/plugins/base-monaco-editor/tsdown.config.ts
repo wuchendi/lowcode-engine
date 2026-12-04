@@ -11,5 +11,5 @@ export default defineConfig({
   target: 'ES2018',
   dts: true,
   clean: true,
-  css: { fileName: 'index.css' },
+  css: { fileName: 'index.css', inject: true },
 })

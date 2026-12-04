@@ -1,9 +1,9 @@
-import { Button, Checkbox, Table } from '@alifd/next'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { Button, Checkbox, Table } from 'antd'
 import * as React from 'react'
 import type { InjectConfig } from './controller'
 
-import './pane.scss'
+import './pane.css'
 
 export function Pane(props: {
   injectConfig: InjectConfig
@@ -90,72 +90,75 @@ export function Pane(props: {
           重置插件配置
         </Button>
       </span>
-      <Table className="inject-setting-panel-table" dataSource={dataSource}>
-        <Table.Column
-          title="插件名字"
-          htmlTitle="插件"
-          dataIndex="pluginName"
-        />
-        <Table.Column
-          title="调试注册视图"
-          dataIndex="pluginName"
-          cell={(pluginName, index, record) => (
-            <>
-              {options.map((resource) => {
-                if (resource.children) {
+      <Table
+        className="inject-setting-panel-table"
+        dataSource={dataSource}
+        rowKey="pluginName"
+        size="small"
+        pagination={false}
+        columns={[
+          { title: '插件名字', dataIndex: 'pluginName' },
+          {
+            title: '调试注册视图',
+            dataIndex: 'pluginName',
+            render: (pluginName, record) => (
+              <>
+                {options.map((resource) => {
+                  if (resource.children) {
+                    return (
+                      <div>
+                        <span className="inject-setting-panel-label">
+                          {resource.label}
+                        </span>
+                        {resource.children.map((view) => (
+                          <Checkbox
+                            checked={props.injectConfig.get(
+                              pluginName,
+                              resource.value,
+                              view.value,
+                            )}
+                            onChange={(e) => {
+                              props.updateInjectConfig(
+                                record.pluginName,
+                                resource.value,
+                                view.value,
+                                e.target.checked,
+                              )
+                            }}
+                          >
+                            {view.label}
+                          </Checkbox>
+                        ))}
+                      </div>
+                    )
+                  }
                   return (
                     <div>
                       <span className="inject-setting-panel-label">
                         {resource.label}
                       </span>
-                      {resource.children.map((view) => (
-                        <Checkbox
-                          checked={props.injectConfig.get(
-                            pluginName,
+                      <Checkbox
+                        checked={props.injectConfig.get(
+                          pluginName,
+                          resource.value,
+                        )}
+                        onChange={(e) => {
+                          props.updateInjectConfig(
+                            record.pluginName,
                             resource.value,
-                            view.value,
-                          )}
-                          onChange={(checked: boolean) => {
-                            props.updateInjectConfig(
-                              record.pluginName,
-                              resource.value,
-                              view.value,
-                              checked,
-                            )
-                          }}
-                        >
-                          {view.label}
-                        </Checkbox>
-                      ))}
+                            '',
+                            e.target.checked,
+                          )
+                        }}
+                      ></Checkbox>
                     </div>
                   )
-                }
-                return (
-                  <div>
-                    <span className="inject-setting-panel-label">
-                      {resource.label}
-                    </span>
-                    <Checkbox
-                      checked={props.injectConfig.get(
-                        pluginName,
-                        resource.value,
-                      )}
-                      onChange={(checked: boolean) => {
-                        props.updateInjectConfig(
-                          record.pluginName,
-                          resource.value,
-                          '',
-                          checked,
-                        )
-                      }}
-                    ></Checkbox>
-                  </div>
-                )
-              })}
-            </>
-          )}
-        />
-      </Table>
+                })}
+              </>
+            ),
+          },
+        ]}
+      />
       <InjectItem title="Setter" injectItems={injectedSetters} />
     </div>
   )

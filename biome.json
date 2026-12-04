@@ -90,5 +90,10 @@
   ],
   "files": {
     "includes": ["**", "!**/dist", "!**/build", "!apps/*/public", "!tmp"]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
   }
 }

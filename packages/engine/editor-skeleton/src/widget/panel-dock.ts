@@ -1,5 +1,5 @@
 import { computed, makeObservable, obx } from '@cdlab996/lowcode-editor-core'
-import { uniqueId } from '@cdlab996/lowcode-utils'
+import { findDOMNode, uniqueId } from '@cdlab996/lowcode-utils'
 import type { ReactInstance, ReactNode } from 'react'
 import { createElement } from 'react'
 import type { ISkeleton } from '../skeleton'
@@ -8,7 +8,6 @@ import type { Panel } from './panel'
 import { PanelDockView, WidgetView } from '../components/widget-views'
 import type { IWidget } from './widget'
 import { composeTitle } from './utils'
-import { findDOMNode } from 'react-dom'
 
 export class PanelDock implements IWidget {
   readonly isWidget = true
@@ -108,7 +107,6 @@ export class PanelDock implements IWidget {
   }
 
   getDOMNode() {
-    // eslint-disable-next-line react/no-find-dom-node
     return this._shell ? findDOMNode(this._shell) : null
   }
 
@@ -170,13 +168,6 @@ export class PanelDock implements IWidget {
 
   showPanel() {
     this.panel?.setActive(true)
-  }
-
-  /**
-   * @deprecated
-   */
-  onActiveChange(func: () => any) {
-    return this.panel?.onActiveChange(func)
   }
 }
 

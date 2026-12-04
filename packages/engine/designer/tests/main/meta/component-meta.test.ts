@@ -5,7 +5,6 @@ import div2Meta from '../../fixtures/component-metadata/div2'
 import div3Meta from '../../fixtures/component-metadata/div3'
 import div4Meta from '../../fixtures/component-metadata/div4'
 import div5Meta from '../../fixtures/component-metadata/div5'
-import div6Meta from '../../fixtures/component-metadata/div6'
 import div7Meta from '../../fixtures/component-metadata/div7'
 import div8Meta from '../../fixtures/component-metadata/div8'
 import div9Meta from '../../fixtures/component-metadata/div9'
@@ -50,7 +49,7 @@ describe('组件元数据处理', () => {
     expect(meta.rootSelector).toBeUndefined()
     expect(meta.liveTextEditing).toBeUndefined()
     expect(meta.descriptor).toBeUndefined()
-    expect(typeof meta.icon).toBe('function')
+    expect(meta.icon).toHaveProperty('$$typeof')
     expect(meta.getMetadata().title).toBe('容器')
     expect(meta.title).toEqual({
       type: 'i18n',
@@ -58,7 +57,6 @@ describe('组件元数据处理', () => {
       'zh-CN': '容器',
     })
     expect(meta.isMinimalRenderUnit).toBeFalsy()
-    expect(meta.isTopFixed).toBeFalsy()
 
     meta.setNpm({ package: '@ali/vc-div', componentName: 'Div' })
     expect(meta.npm).toEqual({ package: '@ali/vc-div', componentName: 'Div' })
@@ -78,8 +76,6 @@ describe('组件元数据处理', () => {
   it('构造函数 - 兼容场景（title 是个普通对象）', () => {
     const meta = new ComponentMeta(designer, div2Meta)
     expect(meta.title).toEqual('容器')
-
-    expect(meta.isTopFixed).toBeTruthy()
   })
 
   it('构造函数 - 兼容场景（title fallback 到 componentName）', () => {
@@ -90,11 +86,6 @@ describe('组件元数据处理', () => {
   it('构造函数 - 兼容场景（configure 是个数组）', () => {
     const meta = new ComponentMeta(designer, div4Meta)
     expect(meta.configure).toEqual(div4Meta.configure)
-  })
-
-  it('构造函数 - 兼容场景（使用 experimental）', () => {
-    const meta = new ComponentMeta(designer, div6Meta)
-    expect(meta.getMetadata().configure.advanced.initials).toHaveLength(9)
   })
 
   it('构造函数 - 兼容场景（没有 configure.component）', () => {

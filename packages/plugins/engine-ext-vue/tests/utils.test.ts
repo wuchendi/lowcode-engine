@@ -1,11 +1,7 @@
+// @vitest-environment jsdom
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
 import { describe, expect, it } from 'vitest'
-import {
-  currentRoot,
-  isPlainObject,
-  rootMethods,
-  rootState,
-} from '../src/utils'
+import { currentRoot, rootMethods, rootState } from '../src/utils'
 
 const root = {
   componentName: 'Page',
@@ -26,16 +22,6 @@ describe('root bindings', () => {
   it('reads nothing from a missing root', () => {
     expect(rootState(undefined)).toEqual({})
     expect(rootMethods(undefined)).toEqual([])
-  })
-})
-
-describe('isPlainObject', () => {
-  it('accepts object literals only', () => {
-    expect(isPlainObject({})).toBe(true)
-    expect(isPlainObject(Object.create(null))).toBe(true)
-    expect(isPlainObject([])).toBe(false)
-    expect(isPlainObject(new Date())).toBe(false)
-    expect(isPlainObject(null)).toBe(false)
   })
 })
 

@@ -2,13 +2,21 @@
 /* eslint-disable no-param-reassign */
 
 import { createElement } from 'react'
-import { render, unmountComponentAtNode } from 'react-dom'
+import type { ReactElement } from 'react'
+import type { ThemeConfig } from 'antd'
+import { App, ConfigProvider } from 'antd'
+import enUS from 'antd/es/locale/en_US'
+import zhCN from 'antd/es/locale/zh_CN'
+import { flushSync } from 'react-dom'
+import type { Root } from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import type { IEditor } from '@cdlab996/lowcode-editor-core'
 import {
   commonEvent,
   Editor,
   engineConfig,
   globalContext,
+  globalLocale,
   Command as InnerCommand,
   Hotkey as InnerHotkey,
   Setters as InnerSetters,
@@ -33,6 +41,7 @@ import { Designer, LowCodePluginManager } from '@cdlab996/lowcode-designer'
 import {
   Skeleton as InnerSkeleton,
   registerDefaults,
+  Workbench,
 } from '@cdlab996/lowcode-editor-skeleton'
 import type { IWorkspace } from '@cdlab996/lowcode-workspace'
 import {
@@ -55,12 +64,11 @@ import {
   Skeleton,
   Workspace,
 } from '@cdlab996/lowcode-shell'
-import { isPlainObject } from '@cdlab996/lowcode-utils'
+import { designerAntdConfig, isPlainObject } from '@cdlab996/lowcode-utils'
 import './modules/live-editing'
 import * as classes from './modules/classes'
 import symbols from './modules/symbols'
 import { componentMetaParser } from './inner-plugins/component-meta-parser'
-import { setterRegistry } from './inner-plugins/setter-registry'
 import { defaultPanelRegistry } from './inner-plugins/default-panel-registry'
 import { shellModelFactory } from './modules/shell-model-factory'
 import { builtinHotkey } from './inner-plugins/builtin-hotkey'
@@ -82,7 +90,6 @@ async function registryInnerPlugin(
   const defaultPanelRegistryPlugin = defaultPanelRegistry(editor)
   await plugins.register(OutlinePlugin, {}, { autoInit: true })
   await plugins.register(componentMetaParserPlugin)
-  await plugins.register(setterRegistry, {})
   await plugins.register(defaultPanelRegistryPlugin)
   await plugins.register(builtinHotkey)
   await plugins.register(registerDefaults, {}, { autoInit: true })
@@ -92,7 +99,6 @@ async function registryInnerPlugin(
   return () => {
     plugins.delete(OutlinePlugin.pluginName)
     plugins.delete(componentMetaParserPlugin.pluginName)
-    plugins.delete(setterRegistry.pluginName)
     plugins.delete(defaultPanelRegistryPlugin.pluginName)
     plugins.delete(builtinHotkey.pluginName)
     plugins.delete(registerDefaults.pluginName)
@@ -142,7 +148,7 @@ editor.set('innerHotkey', innerHotkey)
 const config = new Config(engineConfig)
 const event = new Event(commonEvent, { prefix: 'common' })
 const logger = new Logger({ level: 'warn', bizName: 'common' })
-const common = new Common(editor, innerSkeleton)
+const common = new Common()
 const canvas = new Canvas(editor)
 let plugins: Plugins
 
@@ -229,6 +235,56 @@ engineConfig.set('isOpenSource', isOpenSource)
 
 // container which will host LowCodeEngine DOM
 let engineContainer: HTMLElement
+let engineRoot: Root | undefined
+
+/** A CSS variable of the engine theme on the page, or its default. */
+function themeColor(name: string, fallback: string) {
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim()
+  return value || fallback
+}
+
+/**
+ * antd's theme for the designer UI, from the engine's CSS variables (antd
+ * derives its palette from concrete colors, not from `var()`).
+ */
+function antdTheme(): ThemeConfig {
+  return {
+    token: {
+      colorPrimary: themeColor('--color-brand', '#006cff'),
+      fontSize: 12,
+    },
+  }
+}
+
+/**
+ * Renders the workbench synchronously (the code after it reads its DOM),
+ * inside antd's theme; antd's static `message` / `modal` get it too.
+ */
+function mount(element: ReactElement) {
+  const theme = antdTheme()
+  // antd inserts a space in two-character CJK button labels by default
+  const button = { autoInsertSpace: false }
+  // antd's own texts (empty states, pickers, modal buttons) in the engine
+  // locale; switching the locale reloads the designer
+  const locale = globalLocale.getLocale() === 'en-US' ? enUS : zhCN
+  Object.assign(designerAntdConfig, { theme, button, locale })
+  ConfigProvider.config({
+    holderRender: (children) =>
+      createElement(ConfigProvider, { theme, button, locale }, children),
+  })
+  engineRoot = createRoot(engineContainer)
+  flushSync(() =>
+    engineRoot!.render(
+      createElement(
+        ConfigProvider,
+        { theme, button, locale },
+        createElement(App, { component: false }, element),
+      ),
+    ),
+  )
+}
 export const version: string = VERSION_PLACEHOLDER
 engineConfig.set('ENGINE_VERSION', version)
 
@@ -257,18 +313,16 @@ export async function init(
   }
   engineConfig.setEngineOptions(engineOptions as any)
 
-  const { Workbench } = common.skeletonCabin
   if (options && options.enableWorkspaceMode) {
     const disposeFun = await pluginPromise
     disposeFun && disposeFun()
-    render(
+    mount(
       createElement(WorkSpaceWorkbench, {
         workspace: innerWorkspace,
         // skeleton: workspace.skeleton,
         className: 'engine-main',
         topAreaItemClassName: 'engine-actionitem',
       }),
-      engineContainer,
     )
     innerWorkspace.enableAutoOpenFirstWindow = engineConfig.get(
       'enableAutoOpenFirstWindow',
@@ -283,13 +337,12 @@ export async function init(
 
   await plugins.init(pluginPreference as any)
 
-  render(
+  mount(
     createElement(Workbench, {
       skeleton: innerSkeleton,
       className: 'engine-main',
       topAreaItemClassName: 'engine-actionitem',
     }),
-    engineContainer,
   )
 }
 
@@ -306,5 +359,6 @@ export async function destroy() {
 
   // unmount DOM container, this will trigger React componentWillUnmount lifeCycle,
   // so necessary cleanups will be done.
-  engineContainer && unmountComponentAtNode(engineContainer)
+  engineRoot?.unmount()
+  engineRoot = undefined
 }

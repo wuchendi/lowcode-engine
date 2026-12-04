@@ -11,12 +11,10 @@ import type {
   IPublicTypePropsMap,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import { compatStage, uniqueId } from '@cdlab996/lowcode-utils'
+import { uniqueId } from '@cdlab996/lowcode-utils'
 import type { IProp } from './prop'
 import { Prop, UNSET } from './prop'
 import type { INode } from '../node'
-
-// import { TransformStage } from '../transform-stage';
 
 interface ExtrasObject {
   [key: string]: any
@@ -168,7 +166,6 @@ export class Props
     props?: IPublicTypePropsMap | IPublicTypePropsList
     extras?: ExtrasObject
   } {
-    stage = compatStage(stage)
     if (this.items.length < 1) {
       return {}
     }
@@ -204,10 +201,8 @@ export class Props
           allProps[name] = value
         }
       })
-      // compatible vision
-      const transformedProps = this.transformToStatic(allProps)
-      Object.keys(transformedProps).forEach((name) => {
-        const value = transformedProps[name]
+      Object.keys(allProps).forEach((name) => {
+        const value = allProps[name]
         if (typeof name === 'string' && name.startsWith(EXTRA_KEY_PREFIX)) {
           name = getOriginalExtraKey(name)
           extras[name] = value
@@ -218,27 +213,6 @@ export class Props
     }
 
     return { props, extras }
-  }
-
-  /**
-   * @deprecated
-   */
-  /* istanbul ignore next */
-  private transformToStatic(props: any) {
-    let transducers = this.owner.componentMeta?.prototype?.options?.transducers
-    if (!transducers) {
-      return props
-    }
-    if (!Array.isArray(transducers)) {
-      transducers = [transducers]
-    }
-    props = transducers.reduce((xprops: any, transducer: any) => {
-      if (transducer && typeof transducer.toStatic === 'function') {
-        return transducer.toStatic(xprops)
-      }
-      return xprops
-    }, props)
-    return props
   }
 
   /**
@@ -421,14 +395,5 @@ export class Props
    */
   getNode() {
     return this.owner
-  }
-
-  /**
-   * @deprecated
-   * 获取 props 对应的 node
-   */
-  @action
-  toData() {
-    return this.export()?.props
   }
 }

@@ -6,12 +6,12 @@ import type {
 import { engineConfig } from '@cdlab996/lowcode-editor-core'
 import { intlNode } from './locale'
 import {
-  IconClone,
-  IconHidden,
-  IconLock,
-  IconRemove,
-  IconUnlock,
-} from './icons'
+  CopyOutlined,
+  DeleteOutlined,
+  EyeInvisibleOutlined,
+  LockOutlined,
+  UnlockOutlined,
+} from '@ant-design/icons'
 import { componentDefaults, legacyIssues } from './transducers'
 
 function deduplicateRef(node: IPublicModelNode | null | undefined) {
@@ -32,7 +32,7 @@ export class ComponentActions {
     {
       name: 'remove',
       content: {
-        icon: IconRemove,
+        icon: DeleteOutlined,
         title: intlNode('remove'),
         /* istanbul ignore next */
         action(node: IPublicModelNode) {
@@ -44,7 +44,7 @@ export class ComponentActions {
     {
       name: 'hide',
       content: {
-        icon: IconHidden,
+        icon: EyeInvisibleOutlined,
         title: intlNode('hide'),
         /* istanbul ignore next */
         action(node: IPublicModelNode) {
@@ -60,7 +60,7 @@ export class ComponentActions {
     {
       name: 'copy',
       content: {
-        icon: IconClone,
+        icon: CopyOutlined,
         title: intlNode('copy'),
         /* istanbul ignore next */
         action(node: IPublicModelNode) {
@@ -106,7 +106,7 @@ export class ComponentActions {
     {
       name: 'lock',
       content: {
-        icon: IconLock, // 锁定 icon
+        icon: LockOutlined, // 锁定 icon
         title: intlNode('lock'),
         /* istanbul ignore next */
         action(node: IPublicModelNode) {
@@ -126,7 +126,7 @@ export class ComponentActions {
     {
       name: 'unlock',
       content: {
-        icon: IconUnlock, // 解锁 icon
+        icon: UnlockOutlined, // 解锁 icon
         title: intlNode('unlock'),
         /* istanbul ignore next */
         action(node: IPublicModelNode) {

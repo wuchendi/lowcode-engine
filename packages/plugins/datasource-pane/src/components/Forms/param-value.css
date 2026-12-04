@@ -1,0 +1,19 @@
+.lowcode-plugin-datasource-pane-universal-value {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 4px;
+  width: 250px;
+}
+
+.lowcode-plugin-datasource-pane-universal-value .param-value-type {
+  margin-right: 4px;
+}
+
+.lowcode-plugin-datasource-pane-universal-value-string,
+.lowcode-plugin-datasource-pane-universal-value-number,
+.lowcode-plugin-datasource-pane-universal-value-expression,
+.lowcode-plugin-datasource-pane-universal-value-jsonstring,
+.lowcode-plugin-datasource-pane-universal-value-json {
+  width: 200px;
+}

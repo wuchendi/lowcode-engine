@@ -1,6 +1,6 @@
 import cls from 'classnames'
 import * as React from 'react'
-import './index.less'
+import './index.css'
 import {
   addUnit,
   isCssVarBind,
@@ -85,7 +85,6 @@ export default (props: layoutBoxProps) => {
             )}
           >
             <LayoutInput
-              className="next-noborder"
               placeholder="0"
               maxLength={3}
               value={removeUnit(styleData.marginTop)}
@@ -100,7 +99,6 @@ export default (props: layoutBoxProps) => {
             )}
           >
             <LayoutInput
-              className="next-noborder"
               placeholder="0"
               maxLength={3}
               value={removeUnit(styleData.marginRight)}
@@ -116,7 +114,6 @@ export default (props: layoutBoxProps) => {
           >
             <span className="help-txt">MARGIN</span>
             <LayoutInput
-              className="next-noborder"
               placeholder="0"
               maxLength={3}
               value={removeUnit(styleData.marginBottom)}
@@ -131,7 +128,6 @@ export default (props: layoutBoxProps) => {
             )}
           >
             <LayoutInput
-              className="next-noborder"
               placeholder="0"
               maxLength={3}
               value={removeUnit(styleData.marginLeft)}
@@ -151,7 +147,6 @@ export default (props: layoutBoxProps) => {
             )}
           >
             <LayoutInput
-              className="next-noborder"
               placeholder="0"
               maxLength={3}
               value={removeUnit(styleData.paddingTop)}
@@ -166,7 +161,6 @@ export default (props: layoutBoxProps) => {
             )}
           >
             <LayoutInput
-              className="next-noborder"
               placeholder="0"
               maxLength={3}
               value={removeUnit(styleData.paddingRight)}
@@ -182,7 +176,6 @@ export default (props: layoutBoxProps) => {
           >
             <span className="help-txt">PADDING</span>
             <LayoutInput
-              className="next-noborder"
               placeholder="0"
               maxLength={3}
               value={removeUnit(styleData.paddingBottom)}
@@ -197,7 +190,6 @@ export default (props: layoutBoxProps) => {
             )}
           >
             <LayoutInput
-              className="next-noborder"
               placeholder="0"
               maxLength={3}
               value={removeUnit(styleData.paddingLeft)}

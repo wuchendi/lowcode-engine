@@ -1,0 +1,10 @@
+.setter-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.setter-title > .ant-input {
+  flex: auto;
+}

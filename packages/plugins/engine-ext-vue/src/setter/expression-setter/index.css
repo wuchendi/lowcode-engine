@@ -1,0 +1,8 @@
+.expression-setter-item-inner .ant-select-item-option-content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.code-input-help {
+  color: #6897f2;
+}

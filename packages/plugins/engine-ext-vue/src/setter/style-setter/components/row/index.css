@@ -1,0 +1,41 @@
+.row-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.row-container .title-contaienr {
+  width: 50px;
+  flex-direction: row;
+  line-height: 1;
+}
+.row-container .title-contaienr-long {
+  width: 55px;
+  flex-direction: row;
+  line-height: 1;
+}
+.row-container .title-text {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+}
+.row-container .title-text-active {
+  color: #5584ff;
+  font-size: 12px;
+}
+.row-container .content-container {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.row-container .content-container .ant-radio-group {
+  display: flex;
+  flex: 1;
+}
+
+.row-container .content-container .ant-radio-button-wrapper {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}

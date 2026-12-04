@@ -98,10 +98,4 @@ describe('test src/adapter ', () => {
     adapter.setRenderers(undefined)
     expect(adapter.getRenderers()).toStrictEqual({})
   })
-
-  it('setConfigProvider/getConfigProvider works', () => {
-    const mockConfigProvider = { a: 111 }
-    adapter.setConfigProvider(mockConfigProvider)
-    expect(adapter.getConfigProvider()).toBe(mockConfigProvider)
-  })
 })

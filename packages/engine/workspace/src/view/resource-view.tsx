@@ -3,7 +3,7 @@ import { EditorView } from './editor-view'
 import { observer } from '@cdlab996/lowcode-editor-core'
 import type { IResource } from '../resource'
 import type { IEditorWindow } from '../window'
-import './resource-view.less'
+import './resource-view.css'
 import { TopArea } from '@cdlab996/lowcode-editor-skeleton'
 
 @observer

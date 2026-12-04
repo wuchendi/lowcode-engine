@@ -1,5 +1,5 @@
-import { Dropdown, Menu } from '@alifd/next'
-import { setters } from '@cdlab996/lowcode-engine'
+import { FunctionOutlined, SwapOutlined } from '@ant-design/icons'
+import { common, commonUI, setters } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelSettingField,
   IPublicTypeCustomView,
@@ -9,19 +9,23 @@ import type {
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
 import { isDynamicSetter, isSetterConfig } from '@cdlab996/lowcode-utils'
+import { Dropdown } from 'antd'
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
 import React, { Component } from 'react'
-import { editorCabin } from '../../engine-cabin'
-import { IconConvert } from './icons/convert'
 import { intlNode } from './locale'
 
-import './index.less'
-import { IconVariable } from './icons/variable'
+import './index.css'
 
-const { computed, obx, Title, createSetterContent, observer, shallowIntl } =
-  editorCabin
-const { getSetter, getSettersMap } = setters
+const { Title } = commonUI
+const { getSetter, getSettersMap, createSetterContent } = setters
+
+/** Translates the i18n values of setter props. */
+function shallowIntl(data: object): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(data).map(([key, value]) => [key, common.utils.intl(value)]),
+  )
+}
 type SetterType = string | IPublicTypeDynamicSetter | IPublicTypeCustomView
 
 export interface SetterItem {
@@ -172,15 +176,17 @@ function nomalizeSetters(setters?: MixedSetterSetters): SetterItem[] {
   })
 }
 
-@observer
-export default class MixedSetter extends Component<{
-  field: IPublicModelSettingField
-  setters?: MixedSetterSetters
-  onSetterChange?: (field: IPublicModelSettingField, name: string) => void
-  onChange?: (val: unknown) => void
-  value?: unknown
-  className?: string
-}> {
+export default class MixedSetter extends Component<
+  {
+    field: IPublicModelSettingField
+    setters?: MixedSetterSetters
+    onSetterChange?: (field: IPublicModelSettingField, name: string) => void
+    onChange?: (val: unknown) => void
+    value?: unknown
+    className?: string
+  },
+  { used?: string }
+> {
   private fromMixedSetterSelect = false
 
   private setters = nomalizeSetters(this.props.setters)
@@ -188,9 +194,13 @@ export default class MixedSetter extends Component<{
   // set name ,used in setting Transducer
   static displayName = 'MixedSetter'
 
-  @obx.ref private used?: string
+  state = { used: getMixedSelect(this.props.field) }
 
-  @computed private getCurrentSetter() {
+  private get used() {
+    return this.state.used
+  }
+
+  private getCurrentSetter() {
     const { field } = this.props
     let firstMatched: SetterItem | undefined
     let firstDefault: SetterItem | undefined
@@ -209,15 +219,6 @@ export default class MixedSetter extends Component<{
       }
     }
     return firstMatched || firstDefault || this.setters[0]
-  }
-
-  constructor(props: MixedSetter['props']) {
-    super(props)
-    // TODO: use engine ext.props
-    const usedSetter = getMixedSelect(this.props.field)
-    if (usedSetter) {
-      this.used = usedSetter
-    }
   }
 
   // dirty fix vision variable setter logic
@@ -270,7 +271,7 @@ export default class MixedSetter extends Component<{
   private syncSelectSetter(name: string) {
     // TODO: sync into engine ext.props
     const { field } = this.props
-    this.used = name
+    this.setState({ used: name })
     setMixedSelect(field, name)
   }
 
@@ -382,7 +383,7 @@ export default class MixedSetter extends Component<{
         <Title
           className={field.isUseVariable() ? 'variable-binded' : ''}
           title={{
-            icon: <IconVariable size={24} />,
+            icon: <FunctionOutlined style={{ fontSize: 16 }} />,
             tip: tipContent,
           }}
           onClick={() => {
@@ -427,29 +428,28 @@ export default class MixedSetter extends Component<{
         title={{
           tip: intlNode('Switch Setter'),
           // FIXME: got a beautiful icon
-          icon: <IconConvert size={24} />,
+          icon: <SwapOutlined style={{ fontSize: 16 }} />,
         }}
         className="lc-switch-trigger"
       />
     )
     return (
-      <Dropdown trigger={triggerNode} triggerType="click" align="tr br">
-        <Menu
-          selectMode="single"
-          hasSelectedIcon
-          selectedKeys={usedName}
-          onItemClick={(name) => this.useSetter(name, usedName ?? '')}
-        >
-          {this.setters
+      <Dropdown
+        trigger={['click']}
+        placement="bottomRight"
+        menu={{
+          selectable: true,
+          selectedKeys: usedName ? [usedName] : [],
+          onClick: ({ key }) => this.useSetter(key, usedName ?? ''),
+          items: this.setters
             .filter((setter) => setter.list || setter.name === usedName)
-            .map((setter) => {
-              return (
-                <Menu.Item key={setter.name}>
-                  <Title title={setter.title} />
-                </Menu.Item>
-              )
-            })}
-        </Menu>
+            .map((setter) => ({
+              key: setter.name,
+              label: <Title title={setter.title} />,
+            })),
+        }}
+      >
+        <span>{triggerNode}</span>
       </Dropdown>
     )
   }

@@ -9,8 +9,9 @@
 
 base-monaco-editor, components-pane, datasource-pane, schema and inject
 type-check with `strict: false` (upstream did not use strict). Fix their
-null checks and the xstate / Formily typings of datasource-pane, then drop
-the overrides from their tsconfig.
+null checks (and the xstate typings of datasource-pane; Formily is gone
+since 20261203-1100-designer-ui-antd), then drop the overrides from their
+tsconfig.
 
 ## ActiveForm
 

@@ -1,13 +1,11 @@
-import { Overlay } from '@alifd/next'
+import { Dropdown } from 'antd'
 import type { MouseEvent } from 'react'
 import React from 'react'
 import { observer, Title } from '@cdlab996/lowcode-editor-core'
 import { canClickNode } from '@cdlab996/lowcode-utils'
-import './index.less'
+import './index.css'
 
 import type { INode } from '@cdlab996/lowcode-designer'
-
-const { Popup } = Overlay
 
 export interface IProps {
   node: INode
@@ -100,21 +98,29 @@ export default class InstanceNodeSelector extends React.Component<
       }
     }
 
-  renderNodes = () => {
-    const nodes = this.state.parentNodes
-    if (!nodes || nodes.length < 1) {
-      return null
-    }
-    const children = nodes.map((node, key) => {
-      return (
-        <div
-          key={key}
-          onClick={this.onSelect(node)}
-          onMouseEnter={this.onMouseOver(node)}
-          onMouseLeave={this.onMouseOut(node)}
-          className="instance-node-selector-node"
+  render() {
+    const { node } = this.props
+    return (
+      <div className="instance-node-selector">
+        <Dropdown
+          placement="bottomLeft"
+          menu={{
+            items: this.state.parentNodes.map((node) => ({
+              key: node.id,
+              label: (
+                <span
+                  onMouseEnter={this.onMouseOver(node)}
+                  onMouseLeave={this.onMouseOut(node)}
+                >
+                  <Title title={{ label: node.title, icon: node.icon }} />
+                </span>
+              ),
+              onClick: ({ domEvent }) =>
+                this.onSelect(node)(domEvent as MouseEvent),
+            })),
+          }}
         >
-          <div className="instance-node-selector-node-content">
+          <div className="instance-node-selector-current">
             <Title
               className="instance-node-selector-node-title"
               title={{
@@ -123,33 +129,7 @@ export default class InstanceNodeSelector extends React.Component<
               }}
             />
           </div>
-        </div>
-      )
-    })
-    return children
-  }
-
-  render() {
-    const { node } = this.props
-    return (
-      <div className="instance-node-selector">
-        <Popup
-          trigger={
-            <div className="instance-node-selector-current">
-              <Title
-                className="instance-node-selector-node-title"
-                title={{
-                  label: node.title,
-                  icon: node.icon,
-                }}
-              />
-            </div>
-          }
-          triggerType="hover"
-          offset={[0, 0]}
-        >
-          <div className="instance-node-selector">{this.renderNodes()}</div>
-        </Popup>
+        </Dropdown>
       </div>
     )
   }

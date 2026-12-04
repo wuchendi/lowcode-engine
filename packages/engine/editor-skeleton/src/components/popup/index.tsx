@@ -1,18 +1,17 @@
 import type { ReactNode } from 'react'
 import { Component, createContext, PureComponent } from 'react'
-import { ConfigProvider, Drawer } from '@alifd/next'
+import { Button, ConfigProvider, Flex, Popover } from 'antd'
+import { CloseOutlined } from '@ant-design/icons'
 import { uniqueId } from '@cdlab996/lowcode-utils'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
-import './style.less'
+import './style.css'
 
 export interface PopupExtProps {
   width?: number
-  hasMask?: boolean
   trigger?: ReactNode
   canCloseByOutSideClick?: boolean
   className?: string
-  safeNode?: string[]
 }
 
 interface PopupProps extends PopupExtProps {
@@ -81,6 +80,7 @@ export class PopupPipe {
 }
 
 export default class PopupService extends Component<{
+  children?: ReactNode
   popupPipe?: PopupPipe
   actionKey?: string
   safeId?: string
@@ -109,8 +109,8 @@ export default class PopupService extends Component<{
 
 interface StateType extends PopupProps {
   visible?: boolean
-  offsetX?: number
-  pos?: { top: number; height: number }
+  /** Where the popup points: the left edge of the settings area at the target. */
+  pos?: { top: number; left: number; height: number }
 }
 export class PopupContent extends PureComponent<{
   safeId?: string
@@ -122,7 +122,6 @@ export class PopupContent extends PureComponent<{
 
   state: StateType = {
     visible: false,
-    offsetX: -300,
   }
 
   private dispose = (this.context as PopupPipe).onPopupChange(
@@ -133,25 +132,17 @@ export class PopupContent extends PureComponent<{
       }
       if (target) {
         const rect = target.getBoundingClientRect()
+        // The popup opens beside the settings pane, next to its field
+        const area = target.closest('.lc-right-area')?.getBoundingClientRect()
         state.pos = {
           top: rect.top,
+          left: area?.left ?? rect.left,
           height: rect.height,
         }
-        // todo: compute the align method
       }
       this.setState(state)
     },
   )
-
-  componentDidMount() {
-    const clientWidth =
-      document.documentElement.clientWidth || document.body.clientWidth
-    if (clientWidth >= 1860) {
-      this.setState({
-        offsetX: -400,
-      })
-    }
-  }
 
   componentWillUnmount() {
     this.dispose()
@@ -170,63 +161,79 @@ export class PopupContent extends PureComponent<{
       title,
       actionKey,
       pos,
-      offsetX,
       width = 360,
-      hasMask = false,
       canCloseByOutSideClick = true,
-      safeNode = [],
     } = this.state
     if (!visible) {
       return null
     }
 
+    // The click that opens the popup is not an outside click
     let avoidLaterHidden = true
     setTimeout(() => {
       avoidLaterHidden = false
     }, 10)
 
     const id = uniqueId('ball')
+    const container = () =>
+      (this.props.popupContainer &&
+        document.getElementById(this.props.popupContainer)) ||
+      document.body
 
     return (
-      <Drawer
-        width={width}
-        visible={visible}
-        offset={[offsetX!, 0]}
-        hasMask={hasMask}
-        onVisibleChange={(_visible, type) => {
-          if (avoidLaterHidden) {
-            return
-          }
-          if (!_visible && type === 'closeClick') {
-            this.setState({ visible: false })
+      <Popover
+        open={visible}
+        trigger="click"
+        placement="leftTop"
+        arrow={false}
+        getPopupContainer={container}
+        classNames={{ root: 'lc-ballon-popover' }}
+        styles={{ container: { width } }}
+        title={
+          <Flex justify="space-between" align="center">
+            {title}
+            <Button
+              type="text"
+              size="small"
+              icon={<CloseOutlined />}
+              onClick={this.onClose}
+            />
+          </Flex>
+        }
+        onOpenChange={(open) => {
+          if (!open && canCloseByOutSideClick && !avoidLaterHidden) {
+            this.onClose()
           }
         }}
-        trigger={<div className="lc-popup-placeholder" style={pos} />}
-        triggerType="click"
-        canCloseByOutSideClick={canCloseByOutSideClick}
-        animation={false}
-        onClose={this.onClose}
-        id={this.props.safeId}
-        safeNode={[id, ...safeNode]}
-        closeable
-        container={this.props.popupContainer}
+        content={
+          <div className="lc-ballon" id={this.props.safeId}>
+            <div className="lc-ballon-content">
+              <PopupService
+                actionKey={actionKey}
+                safeId={id}
+                popupContainer={this.popupContainerId}
+              >
+                <ConfigProvider
+                  getPopupContainer={() =>
+                    document.getElementById(this.popupContainerId) ??
+                    document.body
+                  }
+                >
+                  {content}
+                </ConfigProvider>
+              </PopupService>
+            </div>
+            <div id={this.popupContainerId} />
+            <div id="engine-variable-setter-dialog" />
+            <div id="engine-popup-container" />
+          </div>
+        }
       >
-        <div className="lc-ballon-title">{title}</div>
-        <div className="lc-ballon-content">
-          <PopupService
-            actionKey={actionKey}
-            safeId={id}
-            popupContainer={this.popupContainerId}
-          >
-            <ConfigProvider popupContainer={this.popupContainerId}>
-              {content}
-            </ConfigProvider>
-          </PopupService>
-        </div>
-        <div id={this.popupContainerId} />
-        <div id="engine-variable-setter-dialog" />
-        <div id="engine-popup-container" />
-      </Drawer>
+        <div
+          className="lc-popup-placeholder"
+          style={{ top: pos?.top, left: pos?.left, height: pos?.height }}
+        />
+      </Popover>
     )
   }
 }

@@ -1,5 +1,4 @@
 import type { ReactInstance } from 'react'
-import { findDOMNode } from 'react-dom'
 import { isElement } from '@cdlab996/lowcode-utils'
 import { isDOMNode } from './is-dom-node'
 
@@ -31,13 +30,10 @@ export function reactFindDOMNodes(
   if (isElement(elem)) {
     return [elem]
   }
+  // The host DOM nodes under the instance's fiber (what findDOMNode, removed
+  // in React 19, returned the first of)
   const elements: Array<Element | Text> = []
   const fiberNode = getReactInternalFiber(elem)
   elementsFromFiber(fiberNode?.child, elements)
-  if (elements.length > 0) return elements
-  try {
-    return [findDOMNode(elem)!]
-  } catch (e) {
-    return null
-  }
+  return elements.length > 0 ? elements : null
 }

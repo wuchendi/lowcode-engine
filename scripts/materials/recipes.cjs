@@ -291,6 +291,22 @@ exports.snippet = (lib, spec, specs) => {
       }
     case 'Tour':
       return { props: { steps: [], open: false } }
+    case 'FloatButton.BackTop':
+      // shown before any scroll
+      return { props: { visibilityHeight: 0 } }
+    case 'Image.PreviewGroup':
+      return {
+        children: list(
+          node('Image', {
+            width: 80,
+            src: 'https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg',
+          }),
+          node('Image', {
+            width: 80,
+            src: 'https://gw.alipayobjects.com/zos/antfincdn/aPkFc8Sj7n/method-draw-image.svg',
+          }),
+        ),
+      }
     case 'Sku':
       return {
         props: {
@@ -587,3 +603,319 @@ exports.snippet = (lib, spec, specs) => {
 }
 
 void 0
+
+// ---------- React (antd 6) ----------
+// Lists render from `items` / `options` data, texts from string children.
+
+const OPTIONS = [
+  { label: '选项一', value: 'a' },
+  { label: '选项二', value: 'b' },
+]
+const TREE = [
+  {
+    title: '节点一',
+    value: '1',
+    key: '1',
+    children: [{ title: '子节点', value: '1-1', key: '1-1' }],
+  },
+  { title: '节点二', value: '2', key: '2' },
+]
+
+/** Components holding child nodes (their `children` is the page content). */
+const REACT_CONTAINERS = new Set([
+  'Affix',
+  'Badge',
+  'Badge.Ribbon',
+  'BorderBeam',
+  'Card',
+  'Card.Grid',
+  'Carousel',
+  'Col',
+  'Drawer',
+  'Dropdown',
+  'Flex',
+  'Form',
+  'Form.Item',
+  'Layout',
+  'Layout.Content',
+  'Layout.Footer',
+  'Layout.Header',
+  'Layout.Sider',
+  'Masonry',
+  'Modal',
+  'Popconfirm',
+  'Popover',
+  'Row',
+  'Space',
+  'Space.Compact',
+  'Spin',
+  'Splitter.Panel',
+  'Tooltip',
+  'Watermark',
+])
+
+exports.reactContainer = (spec) => REACT_CONTAINERS.has(spec.componentName)
+
+exports.reactSnippet = (spec, specs) => {
+  const node = (componentName, props = {}, children) =>
+    specs.has(componentName)
+      ? {
+          componentName,
+          props,
+          ...(children !== undefined ? { children } : {}),
+        }
+      : null
+  const list = (...nodes) => nodes.filter(Boolean)
+  const text = (children, props = {}) => ({ props, children })
+  switch (spec.componentName) {
+    case 'Button':
+      return text('按钮', { type: 'primary' })
+    case 'Typography.Text':
+      return text('文本')
+    case 'Typography.Title':
+      return text('标题', { level: 4 })
+    case 'Typography.Paragraph':
+      return text('段落文本')
+    case 'Checkbox':
+    case 'Radio':
+    case 'Radio.Button':
+    case 'Tag':
+    case 'Tag.CheckableTag':
+      return text(spec.title.split(/\s+/)[0])
+    case 'Checkbox.Group':
+    case 'Radio.Group':
+    case 'Segmented':
+    case 'Tag.CheckableTagGroup':
+      return { props: { options: OPTIONS } }
+    case 'Select':
+    case 'AutoComplete':
+    case 'Mentions':
+    case 'Cascader':
+      return { props: { style: { width: '200px' }, options: OPTIONS } }
+    case 'TreeSelect':
+      return { props: { style: { width: '200px' }, treeData: TREE } }
+    case 'Tree':
+    case 'Tree.DirectoryTree':
+      return { props: { treeData: TREE } }
+    case 'Slider':
+      return { props: { defaultValue: 30 } }
+    case 'Rate':
+      return { props: { defaultValue: 3 } }
+    case 'Avatar':
+      return text('U')
+    case 'Avatar.Group':
+      return {
+        props: {},
+        children: list(node('Avatar', {}, 'A'), node('Avatar', {}, 'B')),
+      }
+    case 'Alert':
+      return { props: { title: '提示信息', type: 'info' } }
+    case 'Badge':
+      return {
+        props: { count: 5 },
+        children: list(node('Avatar', { shape: 'square' }, 'U')),
+      }
+    case 'Badge.Ribbon':
+      return {
+        props: { text: '标签' },
+        children: list(node('Card', { title: '卡片' })),
+      }
+    case 'Breadcrumb':
+      return { props: { items: [{ title: '首页' }, { title: '列表' }] } }
+    case 'Card':
+      return { props: { title: '卡片标题' } }
+    case 'Card.Meta':
+      return { props: { title: '标题', description: '描述' } }
+    case 'Collapse':
+      return {
+        props: {
+          items: [
+            { key: '1', label: '面板一', children: '内容一' },
+            { key: '2', label: '面板二', children: '内容二' },
+          ],
+        },
+      }
+    case 'Descriptions':
+      return {
+        props: {
+          title: '描述列表',
+          items: [
+            { key: '1', label: '名称', children: '内容' },
+            { key: '2', label: '状态', children: '正常' },
+          ],
+        },
+      }
+    case 'Tabs':
+      return {
+        props: {
+          items: [
+            { key: '1', label: '标签一', children: '内容一' },
+            { key: '2', label: '标签二', children: '内容二' },
+          ],
+        },
+      }
+    case 'Menu':
+      return {
+        props: {
+          mode: 'horizontal',
+          items: [
+            { key: '1', label: '菜单一' },
+            { key: '2', label: '菜单二' },
+          ],
+        },
+      }
+    case 'Steps':
+      return {
+        props: {
+          current: 1,
+          items: [
+            { title: '步骤一' },
+            { title: '步骤二' },
+            { title: '步骤三' },
+          ],
+        },
+      }
+    case 'Timeline':
+      return {
+        props: { items: [{ content: '事件一' }, { content: '事件二' }] },
+      }
+    case 'Anchor':
+      return {
+        props: {
+          items: [
+            { key: '1', href: '#a', title: '锚点一' },
+            { key: '2', href: '#b', title: '锚点二' },
+          ],
+        },
+      }
+    case 'Dropdown':
+      return {
+        props: { menu: { items: [{ key: '1', label: '菜单一' }] } },
+        children: list(node('Button', {}, '下拉菜单')),
+      }
+    case 'Popover':
+    case 'Popconfirm':
+    case 'Tooltip':
+      return {
+        props: { title: '提示' },
+        children: list(node('Button', {}, spec.title.split(/\s+/)[0])),
+      }
+    case 'Table':
+      return {
+        props: {
+          columns: [
+            { title: '姓名', dataIndex: 'name' },
+            { title: '年龄', dataIndex: 'age' },
+          ],
+          dataSource: [
+            { key: '1', name: '张三', age: 18 },
+            { key: '2', name: '李四', age: 20 },
+          ],
+        },
+      }
+    case 'Transfer':
+      return {
+        props: {
+          dataSource: [
+            { key: '1', title: '选项一' },
+            { key: '2', title: '选项二' },
+          ],
+          render: { type: 'JSFunction', value: '(item) => item.title' },
+        },
+      }
+    case 'Form':
+      return {
+        props: { layout: 'vertical' },
+        children: list(
+          node(
+            'Form.Item',
+            { label: '名称', name: 'name' },
+            list(node('Input')),
+          ),
+        ),
+      }
+    case 'Form.Item':
+      return { props: { label: '名称' }, children: list(node('Input')) }
+    case 'Row':
+      return {
+        props: { gutter: 16 },
+        children: list(node('Col', { span: 12 }), node('Col', { span: 12 })),
+      }
+    case 'Col':
+      return { props: { span: 12 } }
+    case 'Layout':
+      return {
+        props: {},
+        children: list(
+          node('Layout.Header', {}),
+          node('Layout.Content', { style: { minHeight: '120px' } }),
+          node('Layout.Footer', {}),
+        ),
+      }
+    case 'Space':
+    case 'Flex':
+      return {
+        props: spec.componentName === 'Flex' ? { gap: 'small' } : {},
+        children: list(
+          node('Button', {}, '按钮一'),
+          node('Button', {}, '按钮二'),
+        ),
+      }
+    case 'Space.Compact':
+      return {
+        children: list(
+          node('Input'),
+          node('Button', { type: 'primary' }, '提交'),
+        ),
+      }
+    case 'Splitter':
+      return {
+        props: { style: { height: '120px' } },
+        children: list(node('Splitter.Panel', {}), node('Splitter.Panel', {})),
+      }
+    case 'Result':
+      return { props: { status: 'success', title: '操作成功' } }
+    case 'Statistic':
+      return { props: { title: '用户数', value: 1128 } }
+    case 'Statistic.Timer':
+      return { props: { title: '倒计时', type: 'countdown' } }
+    case 'Progress':
+      return { props: { percent: 60 } }
+    case 'Image':
+      return {
+        props: {
+          width: 120,
+          src: 'https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg',
+        },
+      }
+    case 'QRCode':
+      return { props: { value: 'https://ant.design' } }
+    case 'Pagination':
+      return { props: { total: 50 } }
+    case 'Modal':
+    case 'Drawer':
+      return { props: { title: spec.title.split(/\s+/)[0] } }
+    case 'Tour':
+      return { props: { steps: [], open: false } }
+    case 'FloatButton.BackTop':
+      // shown before any scroll
+      return { props: { visibilityHeight: 0 } }
+    case 'Image.PreviewGroup':
+      return {
+        children: list(
+          node('Image', {
+            width: 80,
+            src: 'https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg',
+          }),
+          node('Image', {
+            width: 80,
+            src: 'https://gw.alipayobjects.com/zos/antfincdn/aPkFc8Sj7n/method-draw-image.svg',
+          }),
+        ),
+      }
+    case 'Watermark':
+      return { props: { content: '水印' } }
+    default:
+      return {}
+  }
+}

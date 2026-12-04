@@ -18,7 +18,6 @@ import {
   ActiveTracker as ShellActiveTracker,
   Clipboard as ShellClipboard,
   Dragon as ShellDragon,
-  DropLocation as ShellDropLocation,
 } from '../model'
 
 const clipboardInstanceSymbol = Symbol('clipboardInstace')
@@ -80,15 +79,6 @@ export class Canvas implements IPublicApiCanvas {
         ...locationData,
         target: (locationData.target as any)[nodeSymbol],
       }),
-    )
-  }
-
-  /**
-   * @deprecated
-   */
-  get dropLocation() {
-    return ShellDropLocation.create(
-      (this[designerSymbol] as any).dropLocation || null,
     )
   }
 }

@@ -37,24 +37,22 @@
     "prepack": "pnpm build"
   },
   "devDependencies": {
-    "@cdlab996/lowcode-editor-core": "workspace:*",
+    "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-engine": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
     "@tsdown/css": "catalog:dev",
     "@types/react": "catalog:react",
-    "less": "catalog:dev",
     "react": "catalog:react",
-    "sass": "catalog:dev",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "@cdlab996/lowcode-editor-core": "workspace:^",
+    "@ant-design/icons": "^6.0.0",
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
     "@cdlab996/lowcode-utils": "workspace:^",
-    "react": "^16.8.0"
+    "react": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",

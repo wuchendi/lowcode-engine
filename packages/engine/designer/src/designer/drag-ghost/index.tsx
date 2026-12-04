@@ -7,10 +7,10 @@ import {
   Title,
 } from '@cdlab996/lowcode-editor-core'
 import type { Designer } from '../designer'
-import { isDragNodeObject } from '../dragon'
+import { isDragNodeObject } from '@cdlab996/lowcode-utils'
 import type { INode } from '../../document'
 import { isSimulatorHost } from '../../simulator'
-import './ghost.less'
+import './ghost.css'
 import type {
   IPublicModelDragObject,
   IPublicTypeI18nData,

@@ -1,3 +1,4 @@
+import { DatabaseOutlined } from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import DataSourcePanePlugin from './pane'
 import type { DataSourcePaneImportPlugin, DataSourceType } from './types'
@@ -5,11 +6,9 @@ import type { DataSourcePaneImportPlugin, DataSourceType } from './types'
 export interface Options {
   importPlugins?: DataSourcePaneImportPlugin[]
   dataSourceTypes: DataSourceType[]
-  exportPlugins?: DataSourcePaneImportPlugin[]
 }
 
-// TODO: 2.0插件传参修改，不支持直接options: Options
-const plugin = (ctx: IPublicModelPluginContext, options: Options) => {
+const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
   return {
     name: 'com.alibaba.lowcode.datasource.pane',
     width: 300,
@@ -23,17 +22,21 @@ const plugin = (ctx: IPublicModelPluginContext, options: Options) => {
     init() {
       const dataSourceTypes =
         ctx.preference.getPreferenceValue('dataSourceTypes') ||
-        options.dataSourceTypes
+        options?.dataSourceTypes
       const importPlugins =
         ctx.preference.getPreferenceValue('importPlugins') ||
-        options.importPlugins
+        options?.importPlugins
       const schemaDock = ctx.skeleton.add({
         area: 'leftArea',
         name: 'dataSourcePane',
         type: 'PanelDock',
         props: {
-          icon: 'shujuyuan',
-          description: '数据源',
+          icon: <DatabaseOutlined />,
+          description: {
+            type: 'i18n',
+            'zh-CN': '数据源',
+            'en-US': 'Data sources',
+          },
         },
         panelProps: {
           width: '300px',

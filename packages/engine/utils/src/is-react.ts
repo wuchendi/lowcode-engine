@@ -1,4 +1,9 @@
-import type { ComponentClass, ComponentType, FunctionComponent } from 'react'
+import type {
+  ComponentClass,
+  ComponentType,
+  FunctionComponent,
+  ReactNode,
+} from 'react'
 import { Component, createElement } from 'react'
 import { cloneEnumerableProperty } from './clone-enumerable-property'
 
@@ -72,7 +77,7 @@ export function isReactComponent(obj: any): obj is ComponentType<any> {
 }
 
 export function wrapReactClass(view: FunctionComponent) {
-  let ViewComponentClass = class extends Component {
+  let ViewComponentClass = class extends Component<{ children?: ReactNode }> {
     render() {
       const { children, ...other } = this.props
       return createElement(view, other, children)

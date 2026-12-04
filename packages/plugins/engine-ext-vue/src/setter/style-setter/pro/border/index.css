@@ -1,0 +1,120 @@
+.border-style-container .radius-container {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+.border-style-container .row-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.border-style-container .row-item .radius-icon {
+  margin-right: 2px;
+}
+.border-style-container .border-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  justify-content: space-between;
+}
+.border-style-container
+  .border-container
+  .border-icon-container
+  .icon-container {
+  cursor: pointer;
+}
+.border-style-container
+  .border-container
+  .border-icon-container
+  .center-icon-container {
+  display: flex;
+  flex-direction: row;
+}
+.border-style-container
+  .border-container
+  .border-icon-container
+  .top-icon-container {
+  margin-left: 20px;
+}
+.border-style-container
+  .border-container
+  .border-icon-container
+  .bottom-icon-container {
+  margin-left: 20px;
+}
+.border-style-container .border-container .border-right-container {
+  display: flex;
+  flex-direction: column;
+  width: 108px;
+  height: 104px;
+}
+.border-style-container .border-container .border-width {
+  width: 108px;
+  margin-bottom: 10px;
+}
+.border-style-container .border-container .sel-icon {
+  color: #5584ff;
+}
+.shadow-container .shadow-color-container {
+  margin-left: 70px;
+}
+.shadow-container .shadow-color-container .shadow-color-title {
+  margin-right: 16px;
+}
+.shadow-container .shadow-size-container {
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  margin-left: 30px;
+}
+.shadow-container .shadow-size-container .shadow-size-x {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.shadow-container .shadow-size-container .shadow-size-x .shadow-size-x-title {
+  width: 15px;
+  margin-right: 4px;
+}
+.shadow-container .shadow-size-container .shadow-size-y {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.shadow-container .shadow-size-container .shadow-size-y .shadow-size-y-title {
+  width: 18px;
+  margin-left: 9px;
+}
+.shadow-container .shadow-config-container {
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  margin-left: 20px;
+}
+.shadow-container .shadow-config-container .shadow-blur-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.shadow-container
+  .shadow-config-container
+  .shadow-blur-container
+  .shadow-blur-container-title {
+  width: 24px;
+  margin-right: 4px;
+}
+.shadow-container .shadow-config-container .shadow-extend-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.shadow-container
+  .shadow-config-container
+  .shadow-extend-container
+  .shadow-extend-container-title {
+  margin-right: 4px;
+  width: 24px;
+}

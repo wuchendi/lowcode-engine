@@ -716,25 +716,20 @@ export class BuiltinSimulatorHost
         )
         // TODO: need more elegant solution to ignore click events of components in designer
         const defaultIgnoreSelectors: string[] = [
-          '.next-input-group',
-          '.next-checkbox-group',
-          '.next-checkbox-wrapper',
-          '.next-date-picker',
-          '.next-input',
-          '.next-month-picker',
-          '.next-number-picker',
-          '.next-radio-group',
-          '.next-range',
-          '.next-range-picker',
-          '.next-rating',
-          '.next-select',
-          '.next-switch',
-          '.next-time-picker',
-          '.next-upload',
-          '.next-year-picker',
-          '.next-breadcrumb-item',
-          '.next-calendar-header',
-          '.next-calendar-table',
+          // form controls of the Ant Design materials (antd, ant-design-vue)
+          '.ant-input',
+          '.ant-input-affix-wrapper',
+          '.ant-input-number',
+          '.ant-select',
+          '.ant-picker',
+          '.ant-checkbox-wrapper',
+          '.ant-radio-wrapper',
+          '.ant-segmented',
+          '.ant-slider',
+          '.ant-rate',
+          '.ant-switch',
+          '.ant-upload',
+          '.ant-picker-calendar',
           '.editor-container', // 富文本组件
         ]
         const ignoreSelectors =

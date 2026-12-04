@@ -282,9 +282,6 @@ export class SettingTopEntry
     return this.first?.document
   }
 
-  /**
-   * @deprecated
-   */
   get node() {
     return this.getNode()
   }

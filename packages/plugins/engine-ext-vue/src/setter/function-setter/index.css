@@ -1,0 +1,19 @@
+.lc-function-setter .function-container {
+  position: relative;
+}
+.lc-function-setter .funtion-icon {
+  float: left;
+  width: 25px;
+  height: 25px;
+}
+.lc-function-setter .function-name {
+  font-size: 14px;
+  color: #5584ff;
+  margin-left: 5px;
+  cursor: pointer;
+}
+.lc-function-setter .funtion-operate-icon {
+  font-size: 16px;
+  margin-left: 5px;
+  cursor: pointer;
+}

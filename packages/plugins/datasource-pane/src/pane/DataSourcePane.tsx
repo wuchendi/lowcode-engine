@@ -2,11 +2,11 @@
  * 面板，先通过 Dialog 呈现
  */
 
-import { Button, Dialog, Message } from '@alifd/next'
 import type {
   RuntimeDataSource as DataSource,
   RuntimeDataSourceConfig as DataSourceConfig,
 } from '@cdlab996/lowcode-datasource-types'
+import { Button, Modal, message } from 'antd'
 import cn from 'classnames'
 import _isArray from 'lodash/isArray'
 import React, { createRef, PureComponent } from 'react'
@@ -23,20 +23,17 @@ import type {
 } from '../types'
 import { DataSourcePanelMode } from '../types'
 import { generateClassName } from '../utils/misc'
+import type { IDataSourcePaneContext } from '../utils/panel-context'
 import { DataSourcePaneContext } from '../utils/panel-context'
 import { createStateMachine } from '../utils/stateMachine'
 
 export interface DataSourcePaneProps {
   className?: string
   style?: React.CSSProperties
-  /** 自定义数据源 */
-  formComponents?: any[]
   /** 数据源类型定义 */
   dataSourceTypes?: DataSourceType[]
   /** 导入插件 */
   importPlugins?: DataSourcePaneImportPlugin[]
-  /** 导出插件 */
-  exportPlugins?: DataSourcePaneImportPlugin[]
   /** 默认的协议 */
   initialSchema?: DataSource
   /** 协议变化事件处理 */
@@ -62,6 +59,8 @@ export class DataSourcePane extends PureComponent<
   DataSourcePaneState
 > {
   static contextType = DataSourcePaneContext
+
+  declare context: IDataSourcePaneContext
 
   private serviceS: any
 
@@ -165,8 +164,9 @@ export class DataSourcePane extends PureComponent<
       })
     }
     if (operationType === 'remove') {
-      Dialog.confirm({
+      Modal.confirm({
         content: '确定要删除吗？',
+        centered: true,
         onOk: () => {
           this.send({ type: 'REMOVE', dataSourceId })
         },
@@ -227,7 +227,7 @@ export class DataSourcePane extends PureComponent<
             })
           }
           if (!_isArray(data) || data.length === 0) {
-            Message.error('没有找到可导入的数据源')
+            message.error('没有找到可导入的数据源')
             return
           }
           const repeatedDataSourceList = data.filter(
@@ -237,7 +237,8 @@ export class DataSourcePane extends PureComponent<
               ),
           )
           if (repeatedDataSourceList.length > 0) {
-            Dialog.confirm({
+            Modal.confirm({
+              centered: true,
               content: `数据源（${repeatedDataSourceList
                 .map((item) => item.id)
                 .join('，')}）已存在，如果导入会替换原数据源，是否继续？`,
@@ -257,12 +258,7 @@ export class DataSourcePane extends PureComponent<
 
   renderDetail = () => {
     const { current } = this.state
-    const {
-      dataSourceTypes = [],
-      importPlugins = [],
-      exportPlugins = [],
-      formComponents = [],
-    } = this.props
+    const { dataSourceTypes = [], importPlugins = [] } = this.props
     let content = null
 
     if (current.matches('detail.edit')) {
@@ -329,11 +325,11 @@ export class DataSourcePane extends PureComponent<
           </span>
           <div className={generateClassName('detail-actions')}>
             {current.context.detail.ok !== false && (
-              <Button text type="primary" onClick={this.handleOperationFinish}>
+              <Button type="link" onClick={this.handleOperationFinish}>
                 {current.context.detail.okText || '确认'}
               </Button>
             )}
-            <Button text onClick={this.handleOperationCancel}>
+            <Button type="text" onClick={this.handleOperationCancel}>
               {current.context.detail.cancelText || '取消'}
             </Button>
           </div>
@@ -375,14 +371,13 @@ export class DataSourcePane extends PureComponent<
         className={cn(generateClassName('container'), className)}
         style={style}
       >
-        <div className={generateClassName('title')}>
-          数据源
-          {helpLink && (
-            <Button component="a" href={helpLink}>
+        {helpLink && (
+          <div className={generateClassName('title')}>
+            <Button type="link" href={helpLink}>
               使用帮助
             </Button>
-          )}
-        </div>
+          </div>
+        )}
         <DataSourceFilter
           key={current.context.dataSourceListFilter.renderKey}
           dataSourceTypes={dataSourceTypes}

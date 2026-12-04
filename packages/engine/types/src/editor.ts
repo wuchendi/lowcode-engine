@@ -3,7 +3,6 @@ import type { IPublicModelEditor, IPublicTypeNpmInfo } from './shell'
 
 export interface EditorConfig {
   skeleton?: SkeletonConfig
-  theme?: ThemeConfig
   plugins?: PluginsConfig
   hooks?: HooksConfig
   shortCuts?: ShortCutsConfig
@@ -17,15 +16,6 @@ export interface SkeletonConfig {
   config: IPublicTypeNpmInfo
   props?: Record<string, unknown>
   handler?: (config: EditorConfig) => EditorConfig
-}
-
-export interface FusionTheme {
-  package: string
-  version: string
-}
-
-export interface ThemeConfig {
-  fusion?: FusionTheme
 }
 
 export interface PluginsConfig {

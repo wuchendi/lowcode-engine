@@ -1,0 +1,27 @@
+@import "@cdlab996/lowcode-style/tailwind.css";
+@source "./";
+
+/* antd's tabs fill the pane; the editors fill the active tab */
+.code-editor-pane .ant-tabs {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.code-editor-pane .ant-tabs > .ant-tabs-nav {
+  margin: 0;
+  padding: 0 16px;
+}
+
+.code-editor-pane .ant-tabs-body-holder,
+.code-editor-pane .ant-tabs-body,
+.code-editor-pane .ant-tabs-content-active {
+  height: 100%;
+  min-height: 0;
+}
+
+.code-editor-pane .lc-code-control {
+  position: relative;
+  height: 100%;
+  overflow: visible;
+}

@@ -1,11 +1,11 @@
-import { Search } from '@alifd/next'
+import { Input, Select, Space } from 'antd'
 import React, { PureComponent } from 'react'
 import type { DataSourceType } from '../../types'
 import { generateClassName } from '../../utils/misc'
 
 export interface DataSourceFilterProps {
   dataSourceTypes: DataSourceType[]
-  onFilter?: (dataSourceType: string, keyword: string) => void
+  onFilter?: (keyword: string, dataSourceType: string) => void
 }
 
 export interface DataSourceFilterState {
@@ -22,34 +22,17 @@ export class DataSourceFilter extends PureComponent<
     keyword: '',
   }
 
-  // TODO onFilterChange 类型定义和实际不符
-  handleSearchFilterChange = (filterObj: any) => {
-    // const { keyword } = this.state;
-    const { onFilter } = this.props
-    // TODO 所以这里转换为 string
-    this.setState(
-      { selectedDataSourceType: filterObj as unknown as string },
-      () => {
-        const { keyword, selectedDataSourceType } = this.state
-        onFilter?.(keyword, selectedDataSourceType)
-      },
-    )
+  private filter = () => {
+    const { keyword, selectedDataSourceType } = this.state
+    this.props.onFilter?.(keyword, selectedDataSourceType)
   }
 
-  handleChange = (val: string, actionType, item: any) => {
-    if (item === 'clear') {
-      this.handleSearch('')
-    }
+  handleTypeChange = (selectedDataSourceType: string) => {
+    this.setState({ selectedDataSourceType }, this.filter)
   }
 
   handleSearch = (keyword: string) => {
-    const { selectedDataSourceType } = this.state
-    const { onFilter } = this.props
-    onFilter?.(selectedDataSourceType, keyword)
-    this.setState({ keyword }, () => {
-      const { keyword, selectedDataSourceType } = this.state
-      onFilter?.(keyword, selectedDataSourceType)
-    })
+    this.setState({ keyword }, this.filter)
   }
 
   render() {
@@ -57,27 +40,24 @@ export class DataSourceFilter extends PureComponent<
     const { selectedDataSourceType } = this.state
 
     return (
-      <div className={generateClassName('filters')}>
-        <Search
-          hasClear
-          onChange={this.handleChange}
-          onSearch={this.handleSearch}
-          filterProps={{}}
-          defaultFilterValue={selectedDataSourceType}
-          filter={[
-            {
-              label: '全部',
-              value: '',
-            },
-          ].concat(
+      <Space.Compact block className={generateClassName('filters')}>
+        <Select
+          className={generateClassName('filters-type')}
+          value={selectedDataSourceType}
+          onChange={this.handleTypeChange}
+          options={[{ label: '全部', value: '' }].concat(
             dataSourceTypes.map((type) => ({
               label: type?.type,
               value: type?.type,
             })),
           )}
-          onFilterChange={this.handleSearchFilterChange}
         />
-      </div>
+        <Input.Search
+          allowClear
+          placeholder="请输入"
+          onSearch={this.handleSearch}
+        />
+      </Space.Compact>
     )
   }
 }

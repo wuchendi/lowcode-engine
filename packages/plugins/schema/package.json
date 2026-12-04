@@ -23,12 +23,6 @@
     ".": {
       "default": "./dist/index.mjs"
     },
-    "./editor": {
-      "default": "./dist/editor.mjs"
-    },
-    "./locale": {
-      "default": "./dist/locale.mjs"
-    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -45,18 +39,20 @@
     "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*"
   },
   "devDependencies": {
-    "@alifd/next": "catalog:shared",
+    "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@types/react": "catalog:react",
+    "antd": "catalog:ui",
     "monaco-editor": "0.52.2",
     "react": "catalog:react",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "@alifd/next": "^1.19.0",
+    "@ant-design/icons": "^6.0.0",
     "@cdlab996/lowcode-types": "workspace:^",
-    "react": "^16.8.0"
+    "antd": "^6.0.0",
+    "react": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",
@@ -64,14 +60,6 @@
       ".": {
         "types": "./dist/index.d.mts",
         "default": "./dist/index.mjs"
-      },
-      "./editor": {
-        "types": "./dist/editor.d.mts",
-        "default": "./dist/editor.mjs"
-      },
-      "./locale": {
-        "types": "./dist/locale.d.mts",
-        "default": "./dist/locale.mjs"
       },
       "./package.json": "./package.json"
     },

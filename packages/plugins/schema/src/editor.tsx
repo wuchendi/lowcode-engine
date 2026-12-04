@@ -1,8 +1,8 @@
-import { Button, Dialog, Message } from '@alifd/next'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { Button, Modal, message } from 'antd'
 import type { editor as monacoEditor } from 'monaco-editor'
 import * as React from 'react'
 import {
@@ -34,10 +34,10 @@ export default function PluginSchema({
 
   const [editorSize, setEditorSize] = useState({ width: 0, height: 0 })
   const getSchemaStr = useCallback(() => {
-    const schema = project.exportSchema(IPublicEnumTransformStage.Save)
+    const stage = IPublicEnumTransformStage.Save
     const schemaToShow = showProjectSchema
-      ? schema
-      : schema?.componentsTree?.[0]
+      ? project.exportSchema(stage)
+      : project.currentDocument?.exportSchema(stage)
     return schemaToShow ? JSON.stringify(schemaToShow, null, 2) : ''
   }, [])
   const [schemaValue, setSchemaValue] = useState(() => {
@@ -48,7 +48,8 @@ export default function PluginSchema({
   const resize = useCallback(() => {
     setEditorSize({
       width: document.documentElement.clientWidth - 60,
-      height: document.documentElement.clientHeight - 100,
+      // the panel title and the toolbar
+      height: document.documentElement.clientHeight - 148,
     })
   }, [])
 
@@ -72,9 +73,9 @@ export default function PluginSchema({
   }, [resize])
 
   const onSave = () => {
-    Dialog.alert({
+    Modal.confirm({
       content: 'Are you 100% sure? Lowcode editor may crash.',
-      footerActions: ['cancel', 'ok'],
+      centered: true,
       onOk: () => {
         let json: any
         try {
@@ -84,20 +85,16 @@ export default function PluginSchema({
             | undefined
           json = JSON.parse(codeEditor?.getValue() ?? schemaValue)
         } catch (err) {
-          Message.error('Cannot save schema. Schema Parse Error.' + err.message)
+          message.error('Cannot save schema. Schema Parse Error.' + err.message)
           return
         }
         if (showProjectSchema) {
-          // 当前操作项目级 schema
           project.importSchema(json)
         } else {
-          // 当前操作页面级 schema
-          project.importSchema({
-            ...project.exportSchema(IPublicEnumTransformStage.Save),
-            componentsTree: [json],
-          })
+          project.currentDocument?.importSchema(json)
+          project.simulatorHost?.renderer?.rerender()
         }
-        Message.success('Schema Saved!')
+        message.success('Schema Saved!')
         skeleton.hidePanel('LowcodePluginAliLowcodePluginSchema')
       },
     })
@@ -105,12 +102,17 @@ export default function PluginSchema({
 
   return (
     <>
-      <Button
-        onClick={onSave}
-        style={{ position: 'absolute', right: 68, zIndex: 100, top: -38 }}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'flex-end',
+          padding: '8px 16px',
+        }}
       >
-        {pluginContext.intl('Save Schema')}
-      </Button>
+        <Button type="primary" size="small" onClick={onSave}>
+          {pluginContext.intl('Save Schema')}
+        </Button>
+      </div>
       <MonacoEditor
         height={editorSize.height}
         language="json"

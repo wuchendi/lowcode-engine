@@ -1,14 +1,15 @@
-import { Icon, NumberPicker } from '@alifd/next'
+import {
+  DesktopOutlined,
+  MobileOutlined,
+  TabletOutlined,
+} from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { Flex, InputNumber, Segmented } from 'antd'
 import React from 'react'
 
-import './index.scss'
+import './index.css'
 
 const devices = [{ key: 'default' }, { key: 'tablet' }, { key: 'phone' }]
-
-const CustomIcon = Icon.createFromIconfontCN({
-  scriptUrl: 'https://at.alicdn.com/t/font_2896595_33xhsbg9ux5.js',
-})
 
 export class SimulatorResizePane extends React.Component<{
   pluginContext: IPublicModelPluginContext
@@ -22,14 +23,7 @@ export class SimulatorResizePane extends React.Component<{
 
   componentDidMount() {
     const { project } = this.props.pluginContext
-    // older engines name it onRendererReady
-    const legacy = project as typeof project & {
-      onRendererReady?: typeof project.onSimulatorRendererReady
-    }
-    const onSimulatorRendererReady = (
-      project.onSimulatorRendererReady || legacy.onRendererReady!
-    ).bind(project)
-    onSimulatorRendererReady(() => {
+    project.onSimulatorRendererReady(() => {
       const currentWidth =
         document.querySelector('.lc-simulator-canvas')?.clientWidth ||
         this.state.currentWidth ||
@@ -70,14 +64,12 @@ export class SimulatorResizePane extends React.Component<{
 
   renderItemSVG(device: string) {
     switch (device) {
-      case 'default':
-        return <CustomIcon size="large" type="iconic_PC_Select" />
       case 'tablet':
-        return <CustomIcon size="large" type="iconic_Tablet_Select" />
+        return <TabletOutlined />
       case 'phone':
-        return <CustomIcon size="large" type="iconic_smartphone" />
+        return <MobileOutlined />
       default:
-        return <CustomIcon size="large" type="iconic_PC_Select" />
+        return <DesktopOutlined />
     }
   }
 
@@ -99,36 +91,30 @@ export class SimulatorResizePane extends React.Component<{
     const currentWidth = this.state.currentWidth || 0
     const { project } = this.props.pluginContext
     return (
-      <div className="lp-simulator-pane">
-        {devices.map((item, index) => {
-          return (
-            <span
-              key={item.key}
-              className={`lp-simulator-pane-item ${this.state.active === item.key ? 'active' : ''}`}
-              onClick={this.change.bind(this, item.key)}
-            >
-              {this.renderItemSVG(item.key)}
-            </span>
-          )
-        })}
-        <div className="lp-simulator-width-setter">
-          <NumberPicker
-            className="lp-simulator-width-input"
-            // passed on to the inner Input
-            {...({
-              addonTextAfter: 'px',
-              onPressEnter: this.handlePressEnter,
-            } as object)}
-            value={currentWidth}
-            placeholder="请输入"
-            onChange={(value) => {
-              this.setState({
-                currentWidth: value,
-              })
-            }}
-          />
-        </div>
-      </div>
+      <Flex className="lp-simulator-pane" align="center" gap={12}>
+        <Segmented
+          value={this.state.active}
+          onChange={(device) => this.change(String(device))}
+          options={devices.map((item) => ({
+            value: item.key,
+            icon: this.renderItemSVG(item.key),
+          }))}
+        />
+        <InputNumber
+          className="lp-simulator-width-input"
+          style={{ width: 105 }}
+          suffix="px"
+          controls={false}
+          placeholder="请输入"
+          onPressEnter={this.handlePressEnter}
+          value={currentWidth}
+          onChange={(value) => {
+            this.setState({
+              currentWidth: value,
+            })
+          }}
+        />
+      </Flex>
     )
   }
 }

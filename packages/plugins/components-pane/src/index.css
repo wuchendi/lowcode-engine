@@ -1,0 +1,24 @@
+@import "@cdlab996/lowcode-style/tailwind.css";
+@source "./";
+
+/* The tabs fill the pane; each group scrolls on its own */
+.lowcode-component-tabs {
+  display: flex;
+  flex-direction: column;
+}
+.lowcode-component-tabs > .ant-tabs-nav {
+  margin: 0;
+  padding: 0 16px;
+}
+.lowcode-component-tabs > .ant-tabs-content-holder {
+  flex: 1;
+  overflow: hidden;
+}
+.lowcode-component-tabs .ant-tabs-content,
+.lowcode-component-tabs .ant-tabs-tabpane {
+  height: 100%;
+}
+.lowcode-component-tabs .ant-tabs-tabpane {
+  overflow-x: hidden;
+  overflow-y: auto;
+}

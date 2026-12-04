@@ -1,12 +1,15 @@
-// node scripts/materials/capture.cjs <vue> <pc|mobile> <group,...> [component]
+// node scripts/materials/capture.cjs <2|3|react> <pc|mobile> <group,...> [component]
 // Thumbnails of every snippet into packages/materials/<m>/screenshots, taken
-// from a running designer ($DESIGNER_URL, default http://localhost:5577).
+// from a running designer ($DESIGNER_URL, default http://localhost:5577; the
+// React designer: $REACT_DESIGNER_URL, default http://localhost:5578).
 const { chromium } = require('@playwright/test')
 const { mkdirSync, writeFileSync } = require('node:fs')
 const { join } = require('node:path')
 const { ROOT } = require('./paths.cjs')
 
 const DESIGNER_URL = process.env.DESIGNER_URL || 'http://localhost:5577'
+const REACT_DESIGNER_URL =
+  process.env.REACT_DESIGNER_URL || 'http://localhost:5578'
 const DIRS = {
   2: {
     'Element 组件': ['element-ui', 'El'],
@@ -18,15 +21,19 @@ const DIRS = {
     'Vant 组件': ['vant4', 'Van'],
     'Ant Design 组件': ['antd-vue4', 'A'],
   },
+  react: {
+    'Ant Design 组件': ['antd', ''],
+  },
 }
 const folderOf = (name, prefix) =>
   name
     .slice(prefix.length)
+    .replace(/\./g, '')
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .toLowerCase()
 ;(async () => {
   const [v, client, groupsArg, only] = [
-    Number(process.argv[2]),
+    process.argv[2] === 'react' ? 'react' : Number(process.argv[2]),
     process.argv[3],
     process.argv[4],
     process.argv[5],
@@ -45,11 +52,15 @@ const folderOf = (name, prefix) =>
   )
   const page = await context.newPage()
   let frame
+  const PAGE = v === 'react' ? '.lce-page' : '.lc-page'
+  const BOX = v === 'react' ? PAGE : '.capture-box'
   const setup = async () => {
     for (let attempt = 1; ; attempt++) {
       try {
         await page.goto(
-          `${DESIGNER_URL}/?vue=${v}${client === 'pc' ? '&client=pc' : ''}`,
+          v === 'react'
+            ? `${REACT_DESIGNER_URL}/`
+            : `${DESIGNER_URL}/?vue=${v}${client === 'pc' ? '&client=pc' : ''}`,
           { waitUntil: 'domcontentloaded', timeout: 90000 },
         )
         break
@@ -63,7 +74,12 @@ const folderOf = (name, prefix) =>
     frame = await (
       await page.$('iframe.lc-simulator-content-frame')
     ).contentFrame()
-    await frame.waitForSelector('.lc-page', { timeout: 90000 })
+    await frame.waitForSelector(PAGE, { timeout: 90000 })
+    // React: no `div` material to box the snippet, the page is the box
+    if (v === 'react')
+      await frame.addStyleTag({
+        content: `${PAGE} { width: 208px !important; padding: 4px !important; min-height: 0 !important; }`,
+      })
     await page.waitForTimeout(3000)
     await page.addStyleTag({
       content:
@@ -118,14 +134,21 @@ const folderOf = (name, prefix) =>
     }
     page.on('pageerror', onError)
     // a fixed-width box: block components lay out as in a form column
-    const boxed = {
-      componentName: 'div',
-      props: {
-        className: 'capture-box',
-        style: { width: '200px', padding: '4px', display: 'inline-block' },
-      },
-      children: [meta.schema],
-    }
+    const boxed =
+      v === 'react'
+        ? meta.schema
+        : {
+            componentName: 'div',
+            props: {
+              className: 'capture-box',
+              style: {
+                width: '200px',
+                padding: '4px',
+                display: 'inline-block',
+              },
+            },
+            children: [meta.schema],
+          }
     const id = await page
       .evaluate((schema) => {
         const d = window.AliLowCodeEngine.project.currentDocument
@@ -133,8 +156,8 @@ const folderOf = (name, prefix) =>
       }, boxed)
       .catch(() => null)
     await page.waitForTimeout(900)
-    const rect = await frame.evaluate(() => {
-      const page = document.querySelector('.capture-box')
+    const rect = await frame.evaluate((selector) => {
+      const page = document.querySelector(selector)
       if (!page) return null
       let box = null
       for (const el of page.querySelectorAll(':scope > *')) {
@@ -151,7 +174,7 @@ const folderOf = (name, prefix) =>
           : { left: r.left, top: r.top, right: r.right, bottom: r.bottom }
       }
       return box
-    })
+    }, BOX)
     const iframeBox = await page
       .locator('iframe.lc-simulator-content-frame')
       .boundingBox()

@@ -1,7 +1,16 @@
-import { DatePicker, TimePicker } from '@alifd/next'
-import { isJSExpression, isJSFunction, isJSSlot } from '@cdlab996/lowcode-utils'
-import moment from 'moment'
+import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import {
+  isJSExpression,
+  isJSFunction,
+  isJSSlot,
+  isPlainObject,
+} from '@cdlab996/lowcode-utils'
+import { DatePicker, TimePicker } from 'antd'
+import dayjs from 'dayjs'
+import customParseFormat from 'dayjs/plugin/customParseFormat'
 import React, { Component } from 'react'
+import packagesInfo from '../package.json'
+import { intl } from './locale'
 import EventBindDialog from './plugin/plugin-event-bind-dialog'
 import VariableBindDialog from './plugin/plugin-variable-bind-dialog'
 import ArraySetter from './setter/array-setter'
@@ -12,7 +21,6 @@ import EventsSetter from './setter/events-setter'
 import ExpressionSetter from './setter/expression-setter'
 import FunctionSetter from './setter/function-setter'
 import I18nSetter from './setter/i18n-setter'
-import IconSetter from './setter/icon-setter'
 import JsonSetter from './setter/json-setter'
 import LibraryIconSetter from './setter/library-icon-setter'
 import MixedSetter from './setter/mixed-setter'
@@ -26,42 +34,61 @@ import StyleSetterV2 from './setter/style-setter'
 import TextAreaSetter from './setter/textarea-setter'
 import TitleSetter from './setter/title-setter'
 import VariableSetter from './setter/variable-setter'
-import { isPlainObject } from './utils'
-import './index.less'
-import packagesInfo from '../package.json'
-import { intl } from './locale'
 
-export const DateSetter = DatePicker
-export const DateYearSetter = DatePicker.YearPicker
-export const DateMonthSetter = DatePicker.MonthPicker
-export const DateRangeSetter = DatePicker.RangePicker
+dayjs.extend(customParseFormat)
 
-export { EventsSetter, ExpressionSetter, IconSetter, JsonSetter }
+/** A date value of the schema: a string (or a Date / moment, read the same). */
+function toDayjs(value: unknown) {
+  if (value == null || value === '') return undefined
+  const date = dayjs(value as string)
+  return date.isValid() ? date : undefined
+}
 
-class StringDateSetter extends Component<any, any> {
+/** Date pickers keeping ISO strings (the JSON of a moment) in the schema. */
+function datePickerSetter(picker?: 'year' | 'month') {
+  return class DatePickerSetter extends Component<any, any> {
+    render() {
+      const { onChange, value, showTime } = this.props
+      return (
+        <DatePicker
+          picker={picker}
+          showTime={showTime}
+          value={toDayjs(value)}
+          onChange={(val) => onChange(val ? val.format() : val)}
+        />
+      )
+    }
+  }
+}
+
+export const DateSetter = datePickerSetter()
+export const DateYearSetter = datePickerSetter('year')
+export const DateMonthSetter = datePickerSetter('month')
+
+export class DateRangeSetter extends Component<any, any> {
   render() {
-    const { onChange, value, showTime } = this.props
+    const { onChange, value } = this.props
+    const range = Array.isArray(value) ? value : []
     return (
-      <DatePicker
-        value={moment(value)}
-        showTime={showTime}
-        onChange={(val) => {
-          onChange(moment.isMoment(val) ? val.format() : val)
-        }}
+      <DatePicker.RangePicker
+        value={[toDayjs(range[0]) ?? null, toDayjs(range[1]) ?? null]}
+        onChange={(vals) =>
+          onChange(vals ? vals.map((val) => (val ? val.format() : val)) : vals)
+        }
       />
     )
   }
 }
+
+export { EventsSetter, ExpressionSetter, JsonSetter }
 
 class StringTimePicker extends Component<any, any> {
   render() {
     const { onChange, value } = this.props
     return (
       <TimePicker
-        value={moment(value)}
-        onChange={(val) => {
-          onChange(moment.isMoment(val) ? val.format('HH:mm:ss') : val)
-        }}
+        value={value ? dayjs(value, 'HH:mm:ss') : undefined}
+        onChange={(val) => onChange(val ? val.format('HH:mm:ss') : val)}
       />
     )
   }
@@ -155,8 +182,8 @@ const DataSlotSetter = {
   valueType: ['JSSlot'],
 }
 
-/** Setters registered with `setters.registerSetter(setterMap)`. */
-const setterMap = {
+/** The setters, by registered name. */
+const setters = {
   StringSetter,
   NumberSetter,
   BoolSetter,
@@ -165,7 +192,7 @@ const setterMap = {
   ExpressionSetter: DataExpressionSetter,
   RadioGroupSetter,
   TextAreaSetter,
-  DateSetter: StringDateSetter,
+  DateSetter,
   TimePicker: StringTimePicker,
   DateYearSetter,
   DateMonthSetter,
@@ -174,7 +201,6 @@ const setterMap = {
   ColorSetter,
   JsonSetter: DataJsonSetter,
   StyleSetter: StyleSetterV2,
-  IconSetter,
   // Icons of Element UI and Vant, for the materials of those libraries
   CIconSetter: LibraryIconSetter,
   ClassNameSetter,
@@ -187,15 +213,35 @@ const setterMap = {
   TitleSetter,
 }
 
+/** Registers the setters and the event / variable binding dialogs. */
+const plugin = (ctx: IPublicModelPluginContext) => ({
+  init() {
+    // React's ComponentClass<any> does not accept classes with a typed
+    // getDerivedStateFromProps, hence `never`
+    ctx.setters.registerSetter(setters as never)
+    ctx.skeleton.add({
+      area: 'centerArea',
+      type: 'Widget',
+      content: EventBindDialog,
+      name: 'eventBindDialog',
+      props: {},
+    })
+    ctx.skeleton.add({
+      area: 'centerArea',
+      type: 'Widget',
+      content: VariableBindDialog,
+      name: 'variableBindDialog',
+      props: {},
+    })
+  },
+})
+plugin.pluginName = 'EngineExtPlugin'
+
 const engineExt = {
   name: packagesInfo.name,
   version: packagesInfo.version,
-  setters: setterMap,
-  setterMap,
-  pluginMap: {
-    EventBindDialog,
-    VariableBindDialog,
-  },
+  setters,
+  plugin,
 }
 
 declare global {

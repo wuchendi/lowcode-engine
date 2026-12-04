@@ -1,7 +1,7 @@
-import { Balloon, Input } from '@alifd/next'
+import { Input, Popover } from 'antd'
 import * as React from 'react'
 import { SketchPicker } from 'react-color'
-import './index.less'
+import './index.css'
 
 interface ColorSetterProps {
   value: string
@@ -9,7 +9,6 @@ interface ColorSetterProps {
   defaultValue: string
 }
 interface ColorSetterState {
-  width: number
   setterValue: string | null
 }
 export default class ColorSetter extends React.Component<
@@ -20,28 +19,8 @@ export default class ColorSetter extends React.Component<
   constructor(props: ColorSetterProps) {
     super(props)
     this.state = {
-      width: -92,
       setterValue: null,
     }
-  }
-  componentDidMount() {
-    this.screenChange()
-    this.changeWidth()
-  }
-  /**
-   * 屏幕分辨率监听
-   */
-  screenChange = () => {
-    window.addEventListener('resize', this.changeWidth)
-  }
-  /**
-   * 屏幕分辨率 变换 =>  改变冒泡框的位置
-   */
-  changeWidth = () => {
-    this.setState({ width: document.body.clientWidth < 1860 ? -92 : -138 })
-  }
-  componentWillUnmount() {
-    window.removeEventListener('resize', this.changeWidth)
   }
   static getDerivedStateFromProps(
     nextProps: ColorSetterProps,
@@ -71,38 +50,33 @@ export default class ColorSetter extends React.Component<
   }
 
   render() {
-    const { width, setterValue } = this.state
+    const { setterValue } = this.state
     const { onChange } = this.props
-    const InputTarget = (
-      <Input
-        size="small"
-        className="lowcode-setter-color"
-        style={{ width: '100%' }}
-        innerBefore={
-          <div
-            className="color-box"
-            style={{ backgroundColor: setterValue ?? undefined }}
+    return (
+      <Popover
+        trigger="click"
+        placement="bottomRight"
+        styles={{ container: { padding: 0 } }}
+        content={
+          <SketchPicker
+            color={setterValue ?? undefined}
+            onChange={this.handleChange}
           />
         }
-        value={setterValue ?? ''}
-        onChange={onChange}
-      />
-    )
-    return (
-      <Balloon
-        needAdjust
-        align="tr"
-        offset={[width, 0]}
-        style={{ padding: 0 }}
-        trigger={InputTarget}
-        triggerType="click"
-        closable={false}
       >
-        <SketchPicker
-          color={setterValue ?? undefined}
-          onChange={this.handleChange}
+        <Input
+          className="lowcode-setter-color"
+          style={{ width: '100%' }}
+          prefix={
+            <div
+              className="color-box"
+              style={{ backgroundColor: setterValue ?? undefined }}
+            />
+          }
+          value={setterValue ?? ''}
+          onChange={(e) => onChange(e.target.value)}
         />
-      </Balloon>
+      </Popover>
     )
   }
 }

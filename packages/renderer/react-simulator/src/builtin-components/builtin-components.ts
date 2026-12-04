@@ -1,4 +1,4 @@
-import type { ReactElement, ReactType } from 'react'
+import type { ElementType, ReactElement } from 'react'
 import { createElement } from 'react'
 import classNames from 'classnames'
 
@@ -213,7 +213,7 @@ const HTMLBlock = [
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const HTMLInlineBlock = ['a', 'b', 'span', 'em']
-export function getIntrinsicMock(tag: string): ReactType {
+export function getIntrinsicMock(tag: string): ElementType {
   if (HTMLBlock.indexOf(tag) > -1) {
     return getBlockElement(tag)
   }

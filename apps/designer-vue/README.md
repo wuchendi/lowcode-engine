@@ -21,7 +21,7 @@ which the help button of the left bar opens.
 ## Run
 
 ```bash
-pnpm dev        # from the repository root (needs nsl)
+pnpm dev:vue    # from the repository root (needs nsl)
 
 # without nsl: a watch build, and `vite preview` of it on port 5577
 pnpm -C apps/designer-vue dev:build
@@ -31,8 +31,8 @@ pnpm -C apps/designer-vue dev:bare
 ## Self-hosted runtime
 
 The designer loads nothing from a CDN. The engine (the UMD bundle of
-`@cdlab996/lowcode-engine`, built in this repository), React, Fusion (with
-the lowcode theme), lodash and moment are served from their packages under
+`@cdlab996/lowcode-engine`, built in this repository), React, antd, dayjs,
+lodash and Monaco are served from their packages under
 `/runtime/vendor/`, Monaco under `/runtime/monaco/` and the Vue setters
 under `/runtime/engine-ext/`; `index.html` loads them as scripts and
 `vite.config.mts` maps their imports to those globals. The fonts, images and
@@ -53,9 +53,7 @@ starts using it (a missing one is a 404, also in development).
 
 The **页面** panel adds, switches and deletes pages; each page has a route
 path (`/`, `/about`) used by the canvas, the preview and code generation. The
-data source and schema panels are the official ones, scoped to the current
-page (the plugins themselves edit the first page and import the whole
-project).
+data source and schema panels edit the current page.
 
 ## Low-code components
 
@@ -66,6 +64,10 @@ document is registered as a `devMode: 'lowCode'` component of the components
 pane (refreshed when it changes; not droppable into itself), so pages use it
 like a material component; the preview and code generation
 (`src/components/<Name>.vue`) include it.
+
+Pages, low-code components, blocks, materials, the canvas locale and the top
+bar actions come from `@cdlab996/lowcode-plugin-project` (configured in
+`src/project.ts`), shared with the React designer.
 
 ## Blocks
 
@@ -85,12 +87,11 @@ titles of the material components stay as the metas give them.
 ## Saving, export / import and preview
 
 Saving stores the project (the schema of every page and component, and the
-material packages) through a `ProjectStorage` (`src/utils/project-storage.ts`,
-`load` / `save` / `clear`): `src/utils/store.ts` uses the `localStorage`
-one, per Vue version; replace it there to save to a backend. **导出**
-downloads the project as a JSON file (`lowcode-project-vue<2|3>.json`);
-**导入** replaces the project with such a file of the same Vue version and
-reloads; **重置** forgets the saved project and starts again from the sample.
+material packages) through a `ProjectStorage` (`load` / `save` / `clear`;
+the `localStorage` one per Vue version by default, `storage` in
+`src/project.ts` to save to a backend). **导出** downloads the project as a
+JSON file (`lowcode-project-vue<2|3>.json`); **导入** replaces the project
+with such a file of the same Vue version and reloads; **重置** forgets the saved project and starts again from the sample.
 **Preview** opens `preview.html` with the same version, the current page
 (`?page=/about`) and the canvas locale (`?locale=en-US`), which renders the
 saved schema with `dist/renderer.umd.js` and links the other pages and

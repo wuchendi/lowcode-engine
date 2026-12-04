@@ -1,0 +1,60 @@
+.lc-setter-object-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.lc-setter-object-row .lc-setter-object-row-edit {
+  width: var(--s-7, 28px) !important;
+  height: var(--s-7, 28px) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.lc-setter-object-row .lc-setter-object-row-body {
+  display: flex;
+  margin-left: 4px;
+  gap: 4px;
+  color: #999;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+.lc-setter-object-row .lc-setter-object-row-body .lc-field {
+  padding: 0 !important;
+}
+.lc-setter-object-row .lc-setter-object-row-body .lc-field .lc-field-body {
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.lc-setter-object-row
+  .lc-setter-object-row-body
+  .lc-field
+  .lc-field-body
+  .ant-select,
+.lc-setter-object-row
+  .lc-setter-object-row-body
+  .lc-field
+  .lc-field-body
+  .ant-input,
+.lc-setter-object-row
+  .lc-setter-object-row-body
+  .lc-field
+  .lc-field-body
+  .ant-input-affix-wrapper,
+.lc-setter-object-row
+  .lc-setter-object-row-body
+  .lc-field
+  .lc-field-body
+  .ant-input-number {
+  min-width: 0;
+  width: 100%;
+}
+.lc-setter-object-row .lc-setter-object-row-body > * {
+  flex: 1;
+  flex-shrink: 1;
+  margin-left: 2px;
+  min-width: 0;
+  overflow: hidden;
+}

@@ -107,7 +107,7 @@ The `codegen` manifest is what the code generator
 
 ```bash
 pnpm -C packages/materials/vant2 build   # dist/
-pnpm dev --watch vant2   # from the repository root: rebuild on change, next to the designer
+pnpm dev:vue --watch vant2   # from the repository root: rebuild on change, next to the designer
 ```
 
 ## License

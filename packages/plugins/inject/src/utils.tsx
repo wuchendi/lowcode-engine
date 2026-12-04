@@ -1,5 +1,5 @@
-import { Notification } from '@alifd/next'
 import { buildComponents } from '@cdlab996/lowcode-utils'
+import { notification } from 'antd'
 import { pascal } from 'case'
 import fetchJsonp from 'fetch-jsonp'
 import queryString from 'query-string'
@@ -15,10 +15,7 @@ const typeMap = {
   component: ['meta', 'view'],
 }
 
-const queryFlag = '__injectFrom' // 不推荐
-const injectTypeFlag = '__injectType' // 不推荐
-const injectEnvFlag = '__injectEnv' // 不推荐
-const debugFlag = 'debug' // 推荐
+const debugFlag = 'debug'
 const arrayFlag = '__components'
 const jsonpFlag = '__injectComponent'
 const prototypeKeyFlag = '__prototype'
@@ -35,10 +32,7 @@ const searchParams = new URLSearchParams(window.location.search)
 // 是否需要开启 inject 逻辑
 
 export const needInject =
-  searchParams.get('__injectFrom') || // 历史兼容
-  searchParams.get('__injectType') === 'auto' || // 历史兼容
-  searchParams.has('debug') ||
-  (window as any).injectConfig
+  searchParams.has('debug') || (window as any).injectConfig
 
 let urlCache = null
 
@@ -81,15 +75,10 @@ function getInjectUrls(
   return new Promise((resolve) => {
     if (!urlCache) {
       const urlParams = queryString.parse(window.location.search)
-      let urls = urlParams[queryFlag] || []
-      urls = Array.isArray(urls) ? urls : [urls]
+      let urls: any[] = []
 
       const { type, injects } = window.injectConfig || {}
-      if (
-        type === 'auto' ||
-        urlParams[injectTypeFlag] === 'auto' ||
-        urlParams[debugFlag] !== undefined
-      ) {
+      if (type === 'auto' || urlParams[debugFlag] !== undefined) {
         fetchJsonp(`http://${injectServerHost}:8899/apis/injectInfo`)
           .then((res) => res.json())
           .then((data) => {
@@ -196,14 +185,8 @@ function envFilter(injects) {
 
   const urlParams = queryString.parse(window.location.search)
 
-  // 从 window 或者 url 中获取当前是设计器还是预览环境；没有配置则读取 window 是否有 VisualEngine
   const env =
-    window.injectEnv ||
-    urlParams[injectEnvFlag] ||
-    (window.VisualEngine || window.LowcodeEditor || window.AliLowCodeEngine
-      ? 'design'
-      : 'preview') ||
-    'design'
+    window.injectEnv || (window.AliLowCodeEngine ? 'design' : 'preview')
 
   let device =
     urlParams[injectDeviceFlag] ||
@@ -320,9 +303,9 @@ export async function injectAssets(assets, injectOptions?: InjectOptions) {
       })
     })
     if (Object.keys(components).length > 0) {
-      Notification.success({
+      notification.success({
         title: '成功注入以下组件',
-        content: (
+        description: (
           <div>
             {Object.keys(components).map((name) => (
               <p>
@@ -361,9 +344,9 @@ export async function injectComponents(
     undefined,
   )
   if (Object.keys(injectedComponents).length > 0) {
-    Notification.success({
+    notification.success({
       title: '成功注入以下组件',
-      content: (
+      description: (
         <div>
           {Object.keys(injectedComponents).map((name) => (
             <p>

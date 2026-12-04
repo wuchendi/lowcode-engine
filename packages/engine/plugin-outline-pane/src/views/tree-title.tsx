@@ -5,18 +5,19 @@ import { createIcon } from '@cdlab996/lowcode-utils'
 import type { IPublicApiEvent } from '@cdlab996/lowcode-types'
 import type TreeNode from '../controllers/tree-node'
 import {
-  IconArrowRight,
-  IconCond,
-  IconDelete,
-  IconEye,
-  IconEyeClose,
-  IconLock,
-  IconLoop,
-  IconRadio,
-  IconRadioActive,
-  IconSetting,
-  IconUnlock,
-} from '../icons'
+  BranchesOutlined,
+  CheckCircleFilled,
+  CheckCircleOutlined,
+  DeleteOutlined,
+  EyeInvisibleOutlined,
+  EyeOutlined,
+  LockOutlined,
+  RetweetOutlined,
+  RightOutlined,
+  SettingOutlined,
+  UnlockOutlined,
+} from '@ant-design/icons'
+import { Tooltip } from 'antd'
 
 function emitOutlineEvent(
   event: IPublicApiEvent,
@@ -186,8 +187,8 @@ export default class TreeTitle extends PureComponent<{
       }
     }
     const Extra = pluginContext.extraTitle
-    const { intlNode, common, config } = pluginContext
-    const { Tip, Title } = common.editorCabin
+    const { intlNode, commonUI, config } = pluginContext
+    const { Title } = commonUI
     const couldHide = availableActions.includes('hide')
     const couldLock = availableActions.includes('lock')
     const couldUnlock = availableActions.includes('unlock')
@@ -226,7 +227,7 @@ export default class TreeTitle extends PureComponent<{
               node.document?.modalNodesManager?.setInvisible(node)
             }}
           >
-            <IconRadioActive className="tree-node-modal-radio-active" />
+            <CheckCircleFilled className="tree-node-modal-radio-active" />
           </div>
         )}
         {isModal && !this.state.visible && (
@@ -235,7 +236,7 @@ export default class TreeTitle extends PureComponent<{
               node.document?.modalNodesManager?.setVisible(node)
             }}
           >
-            <IconRadio className="tree-node-modal-radio" />
+            <CheckCircleOutlined className="tree-node-modal-radio" />
           </div>
         )}
         {isCNode && (
@@ -265,29 +266,27 @@ export default class TreeTitle extends PureComponent<{
               />
               {Extra && <Extra node={treeNode?.node} />}
               {node.slotFor && (
-                <a className="tree-node-tag slot">
-                  {/* todo: click redirect to prop */}
-                  {/* @ts-ignore */}
-                  <Tip>
-                    {intlNode('Slot for {prop}', { prop: node.slotFor.key })}
-                  </Tip>
-                </a>
+                <Tooltip
+                  title={intlNode('Slot for {prop}', {
+                    prop: node.slotFor.key,
+                  })}
+                >
+                  <a className="tree-node-tag slot" />
+                </Tooltip>
               )}
               {this.state.loop && (
-                <a className="tree-node-tag loop">
-                  {/* todo: click todo something */}
-                  <IconLoop />
-                  {/* @ts-ignore */}
-                  <Tip>{intlNode('Loop')}</Tip>
-                </a>
+                <Tooltip title={intlNode('Loop')}>
+                  <a className="tree-node-tag loop">
+                    <RetweetOutlined />
+                  </a>
+                </Tooltip>
               )}
               {this.state.condition && (
-                <a className="tree-node-tag cond">
-                  {/* todo: click todo something */}
-                  <IconCond />
-                  {/* @ts-ignore */}
-                  <Tip>{intlNode('Conditional')}</Tip>
-                </a>
+                <Tooltip title={intlNode('Conditional')}>
+                  <a className="tree-node-tag cond">
+                    <BranchesOutlined />
+                  </a>
+                </Tooltip>
               )}
             </Fragment>
           )}
@@ -314,14 +313,13 @@ class DeleteBtn extends PureComponent<{
   onClick: () => void
 }> {
   render() {
-    const { intl, common } = this.props.treeNode.pluginContext
-    const { Tip } = common.editorCabin
+    const { intl } = this.props.treeNode.pluginContext
     return (
-      <div className="tree-node-delete-btn" onClick={this.props.onClick}>
-        <IconDelete />
-        {/* @ts-ignore */}
-        <Tip>{intl('Delete')}</Tip>
-      </div>
+      <Tooltip title={intl('Delete')}>
+        <div className="tree-node-delete-btn" onClick={this.props.onClick}>
+          <DeleteOutlined />
+        </div>
+      </Tooltip>
     )
   }
 }
@@ -331,14 +329,13 @@ class RenameBtn extends PureComponent<{
   onClick: (e: any) => void
 }> {
   render() {
-    const { intl, common } = this.props.treeNode.pluginContext
-    const { Tip } = common.editorCabin
+    const { intl } = this.props.treeNode.pluginContext
     return (
-      <div className="tree-node-rename-btn" onClick={this.props.onClick}>
-        <IconSetting />
-        {/* @ts-ignore */}
-        <Tip>{intl('Rename')}</Tip>
-      </div>
+      <Tooltip title={intl('Rename')}>
+        <div className="tree-node-rename-btn" onClick={this.props.onClick}>
+          <SettingOutlined />
+        </div>
+      </Tooltip>
     )
   }
 }
@@ -349,20 +346,19 @@ class LockBtn extends PureComponent<{
 }> {
   render() {
     const { treeNode, locked } = this.props
-    const { intl, common } = this.props.treeNode.pluginContext
-    const { Tip } = common.editorCabin
+    const { intl } = this.props.treeNode.pluginContext
     return (
-      <div
-        className="tree-node-lock-btn"
-        onClick={(e) => {
-          e.stopPropagation()
-          treeNode.setLocked(!locked)
-        }}
-      >
-        {locked ? <IconUnlock /> : <IconLock />}
-        {/* @ts-ignore */}
-        <Tip>{locked ? intl('Unlock') : intl('Lock')}</Tip>
-      </div>
+      <Tooltip title={locked ? intl('Unlock') : intl('Lock')}>
+        <div
+          className="tree-node-lock-btn"
+          onClick={(e) => {
+            e.stopPropagation()
+            treeNode.setLocked(!locked)
+          }}
+        >
+          {locked ? <UnlockOutlined /> : <LockOutlined />}
+        </div>
+      </Tooltip>
     )
   }
 }
@@ -378,25 +374,24 @@ class HideBtn extends PureComponent<
 > {
   render() {
     const { treeNode, hidden } = this.props
-    const { intl, common } = treeNode.pluginContext
-    const { Tip } = common.editorCabin
+    const { intl } = treeNode.pluginContext
     return (
-      <div
-        className="tree-node-hide-btn"
-        onClick={(e) => {
-          e.stopPropagation()
-          emitOutlineEvent(
-            treeNode.pluginContext.event,
-            hidden ? 'show' : 'hide',
-            treeNode,
-          )
-          treeNode.setHidden(!hidden)
-        }}
-      >
-        {hidden ? <IconEye /> : <IconEyeClose />}
-        {/* @ts-ignore */}
-        <Tip>{hidden ? intl('Show') : intl('Hide')}</Tip>
-      </div>
+      <Tooltip title={hidden ? intl('Show') : intl('Hide')}>
+        <div
+          className="tree-node-hide-btn"
+          onClick={(e) => {
+            e.stopPropagation()
+            emitOutlineEvent(
+              treeNode.pluginContext.event,
+              hidden ? 'show' : 'hide',
+              treeNode,
+            )
+            treeNode.setHidden(!hidden)
+          }}
+        >
+          {hidden ? <EyeOutlined /> : <EyeInvisibleOutlined />}
+        </div>
+      </Tooltip>
     )
   }
 }
@@ -426,7 +421,7 @@ class ExpandBtn extends PureComponent<{
           treeNode.setExpanded(!expanded)
         }}
       >
-        <IconArrowRight size="small" />
+        <RightOutlined />
       </div>
     )
   }

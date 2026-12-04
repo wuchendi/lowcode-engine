@@ -6,14 +6,6 @@ export enum IPublicTypeLocationDetailType {
   Prop = 'Prop',
 }
 
-/**
- * @deprecated please use IPublicTypeLocationDetailType
- */
-export enum LocationDetailType {
-  Children = 'Children',
-  Prop = 'Prop',
-}
-
 export type IPublicTypeRect = DOMRect & {
   elements?: Array<Element | Text>
   computed?: boolean

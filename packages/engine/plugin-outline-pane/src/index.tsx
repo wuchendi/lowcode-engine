@@ -1,5 +1,5 @@
 import { Pane } from './views/pane'
-import { IconOutline } from './icons/outline'
+import { ApartmentOutlined } from '@ant-design/icons'
 import type {
   IPublicModelDocumentModel,
   IPublicModelPluginContext,
@@ -80,7 +80,7 @@ export const OutlinePlugin = (ctx: IPublicModelPluginContext, options: any) => {
         content: {
           name: MasterPaneName,
           props: {
-            icon: IconOutline,
+            icon: ApartmentOutlined,
             description: treeMaster.pluginContext.intlNode('Outline Tree'),
           },
           content: OutlinePaneContext,

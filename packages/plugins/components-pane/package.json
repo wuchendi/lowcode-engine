@@ -23,9 +23,6 @@
     ".": {
       "default": "./dist/index.mjs"
     },
-    "./pane": {
-      "default": "./dist/pane.mjs"
-    },
     "./index.css": "./dist/index.css",
     "./package.json": "./package.json"
   },
@@ -44,22 +41,28 @@
     "lodash.debounce": "^4.0.8"
   },
   "devDependencies": {
-    "@alifd/next": "catalog:shared",
+    "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-engine": "workspace:*",
+    "@cdlab996/lowcode-style": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
+    "@tailwindcss/postcss": "catalog:dev",
     "@tsdown/css": "catalog:dev",
     "@types/lodash.debounce": "^4.0.9",
     "@types/react": "catalog:react",
+    "antd": "catalog:ui",
+    "postcss": "catalog:dev",
+    "postcss-import": "catalog:dev",
     "react": "catalog:react",
-    "sass": "catalog:dev",
+    "tailwindcss": "catalog:dev",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "@alifd/next": "^1.19.0",
+    "@ant-design/icons": "^6.0.0",
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
-    "react": "^16.8.0"
+    "antd": "^6.0.0",
+    "react": "^18.0.0"
   },
   "publishConfig": {
     "access": "public",
@@ -67,10 +70,6 @@
       ".": {
         "types": "./dist/index.d.mts",
         "default": "./dist/index.mjs"
-      },
-      "./pane": {
-        "types": "./dist/pane.d.mts",
-        "default": "./dist/pane.mjs"
       },
       "./index.css": "./dist/index.css",
       "./package.json": "./package.json"

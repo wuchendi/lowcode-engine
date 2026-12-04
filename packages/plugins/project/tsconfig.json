@@ -1,0 +1,7 @@
+{
+  "extends": "@cdlab996/lowcode-tsconfig/engine.json",
+  "include": ["./src", "./tests", "./tsdown.config.ts"],
+  "compilerOptions": {
+    "customConditions": []
+  }
+}

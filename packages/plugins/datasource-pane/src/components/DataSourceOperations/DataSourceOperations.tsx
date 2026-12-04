@@ -1,12 +1,11 @@
-import { Button, MenuButton } from '@alifd/next'
+import { DownOutlined } from '@ant-design/icons'
 import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import { Button, Dropdown } from 'antd'
 import _isArray from 'lodash/isArray'
 import React, { PureComponent } from 'react'
 import type { DataSourcePaneImportPlugin, DataSourceType } from '../../types'
 import { DataSourcePanelMode } from '../../types'
 import { generateClassName } from '../../utils/misc'
-
-const { Item: MenuButtonItem } = MenuButton
 
 // function deriveTypeFromValue(val: any) {
 //   if (_isBoolean(val)) return 'bool';
@@ -55,8 +54,10 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
 
     if (mode === DataSourcePanelMode.SORTING) {
       return [
-        <Button onClick={this.props.onFinishSort}>完成</Button>,
-        <Button text onClick={this.props.onCancelSort}>
+        <Button key="finish-sort" onClick={this.props.onFinishSort}>
+          完成
+        </Button>,
+        <Button type="text" key="cancel-sort" onClick={this.props.onCancelSort}>
           取消
         </Button>,
       ]
@@ -70,7 +71,11 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
         >
           导出 {selectedList.length} 项
         </Button>,
-        <Button text key="finish-export" onClick={this.props.onCancelExport}>
+        <Button
+          type="text"
+          key="finish-export"
+          onClick={this.props.onCancelExport}
+        >
           取消
         </Button>,
       ]
@@ -78,18 +83,24 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
 
     return [
       _isArray(dataSourceTypes) && dataSourceTypes.length > 0 ? (
-        <MenuButton
+        <Dropdown
           key="create"
-          label="新建"
-          onItemClick={this.handleDataSourceFormMenuBtnClick}
+          menu={{
+            items: dataSourceTypes.map((type) => ({
+              key: type.type,
+              label: type.type,
+            })),
+            onClick: ({ key }) => this.handleDataSourceFormMenuBtnClick(key),
+          }}
         >
-          {dataSourceTypes.map((type) => (
-            <MenuButtonItem key={type.type}>{type.type}</MenuButtonItem>
-          ))}
-        </MenuButton>
+          <Button type="primary">
+            新建 <DownOutlined />
+          </Button>
+        </Dropdown>
       ) : _isArray(dataSourceTypes) && dataSourceTypes.length === 1 ? (
         <Button
           key="create"
+          type="primary"
           onClick={this.handleDataSourceFormBtnClick.bind(
             this,
             dataSourceTypes[0].type,
@@ -99,21 +110,25 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
         </Button>
       ) : null,
       !empty ? (
-        <Button text key="sort" onClick={this.props.onStartSort}>
+        <Button key="sort" onClick={this.props.onStartSort}>
           排序
         </Button>
       ) : null,
       _isArray(importPlugins) && importPlugins.length > 1 ? (
-        <MenuButton
-          text
+        <Dropdown
           key="import"
-          label="导入"
-          onItemClick={this.handleImportDataSourceMenuBtnClick}
+          menu={{
+            items: importPlugins.map((plugin) => ({
+              key: plugin.name,
+              label: plugin.name,
+            })),
+            onClick: ({ key }) => this.handleImportDataSourceMenuBtnClick(key),
+          }}
         >
-          {importPlugins.map((plugin) => (
-            <MenuButtonItem key={plugin.name}>{plugin.name}</MenuButtonItem>
-          ))}
-        </MenuButton>
+          <Button>
+            导入 <DownOutlined />
+          </Button>
+        </Dropdown>
       ) : _isArray(importPlugins) && importPlugins.length === 1 ? (
         <Button
           key="import"
@@ -121,13 +136,12 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
             this,
             importPlugins[0].name,
           )}
-          text
         >
           导入
         </Button>
       ) : null,
       !empty ? (
-        <Button text key="export" onClick={this.props.onStartExport}>
+        <Button key="export" onClick={this.props.onStartExport}>
           导出
         </Button>
       ) : null,

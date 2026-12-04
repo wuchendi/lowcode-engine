@@ -123,7 +123,6 @@ describe('History', () => {
     )
 
     expect(history.isSavePoint()).toBeFalsy()
-    expect(history.isModified()).toBeFalsy()
 
     await delay(1200)
     tree.data = 3

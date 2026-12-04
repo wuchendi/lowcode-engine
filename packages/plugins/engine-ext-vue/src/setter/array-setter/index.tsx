@@ -1,21 +1,20 @@
-import { Button, Message } from '@alifd/next'
+import { DeleteOutlined, EditOutlined, HolderOutlined } from '@ant-design/icons'
+import { commonUI } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelSettingField,
   IPublicTypeFieldConfig,
   IPublicTypeSetterType,
+  IPublicTypeSettingsPopup,
 } from '@cdlab996/lowcode-types'
 import { isSetterConfig } from '@cdlab996/lowcode-utils'
+import { Alert, Button } from 'antd'
 import * as React from 'react'
 import { Component, Fragment } from 'react'
-import CustomIcon from '../../components/custom-icon'
-import type { PopupContextValue, PopupPipe } from '../../engine-cabin'
-import { editorCabin, skeletonCabin } from '../../engine-cabin'
 import Sortable from './sortable'
-import './style.less'
+import './style.css'
 import { intl } from '../../locale'
 
-const { Title } = editorCabin
-const { createSettingFieldView, PopupContext } = skeletonCabin
+const { Title, PopupContext } = commonUI
 
 interface ArraySetterState {
   items: IPublicModelSettingField[]
@@ -210,11 +209,9 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
       ) : (
         <div className="lc-setter-list-notice">
           {this.props.multiValue ? (
-            <Message type="warning">{intl('ArrayMultiValue')}</Message>
+            <Alert type="warning" title={intl('ArrayMultiValue')} />
           ) : (
-            <Message type="notice" size="medium" shape="inline">
-              {intl('ArrayEmpty')}
-            </Message>
+            <Alert type="info" title={intl('ArrayEmpty')} />
           )}
         </div>
       )
@@ -228,8 +225,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
         <div className="lc-setter-list-add">
           {!renderFooter ? (
             <Button
-              text
-              type="primary"
+              type="link"
               onClick={() => {
                 this.onAdd()
               }}
@@ -270,25 +266,23 @@ class ArrayItem extends Component<{
         }}
       >
         <div className="lc-listitem-body">
-          {createSettingFieldView(field, field.parent)}
+          {commonUI.createSettingFieldView(field, field.parent)}
         </div>
         <div className="lc-listitem-actions">
           <Button
             size="small"
-            ghost="light"
+            type="text"
             onClick={onRemove}
             className="lc-listitem-action"
-          >
-            <CustomIcon type="icon-ic_delete" />
-          </Button>
+            icon={<DeleteOutlined />}
+          />
           <Button
             draggable
             size="small"
-            ghost="light"
+            type="text"
             className="lc-listitem-handler"
-          >
-            <CustomIcon type="icon-ic_drag" />
-          </Button>
+            icon={<HolderOutlined />}
+          />
         </div>
       </div>
     )
@@ -309,9 +303,9 @@ export default class ArraySetter extends Component<
 > {
   static contextType = PopupContext
 
-  declare context: PopupContextValue
+  declare context: IPublicTypeSettingsPopup
 
-  private pipe: PopupPipe | undefined
+  private pipe: ReturnType<IPublicTypeSettingsPopup['create']> | undefined
 
   render() {
     const { mode, forceInline, ...props } = this.props
@@ -364,12 +358,12 @@ export default class ArraySetter extends Component<
       )
       return (
         <Button
-          type={forceInline ? 'normal' : 'primary'}
+          type={forceInline ? 'default' : 'primary'}
+          icon={<EditOutlined />}
           onClick={(e) => {
             pipe.show(e.target as Element, field.id)
           }}
         >
-          <CustomIcon type="icon-bianji" size="small" />
           {forceInline ? title : intl('EditArray')}
         </Button>
       )

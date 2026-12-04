@@ -19,7 +19,7 @@ designer app for each.
   longer maintained: document model, simulator host, drag and drop, the
   skeleton with its panels and settings pane, the plugin system and the
   public API exposed as `window.AliLowCodeEngine`. Its designer shell is
-  React (React 16, Fusion).
+  React (React 18, Ant Design 6).
 - **The designer plugins** (`packages/plugins`): the official ones
   (components pane, data source pane, schema, undo / redo, language switch,
   canvas size, ref id, debug inject, Monaco editor) rebuilt here, and the
@@ -31,29 +31,12 @@ designer app for each.
     Composition API that Vue 2.7 and Vue 3 share, with what differs between
     the two (vnode data, instance internals, mounting, the router) behind a
     small adapter ([docs/design/unified-renderer.md](./docs/design/unified-renderer.md)).
-- **Apps** (`apps`): `designer-react` (React canvas, Fusion materials) and
+- **Apps** (`apps`): `designer-react` (React canvas, antd 6 materials) and
   `designer-vue` (Vue canvas, six Vue materials, `?vue=2|3`).
 - **Materials and tooling** for Vue: six component-library materials, a
   material builder and scaffold, a schema to Vite + Vue code generator.
 
 See [docs/architecture.md](./docs/architecture.md).
-
-## Background
-
-- The engine, its React renderers and the data source packages were created
-  without upstream history from the newest public source of the official
-  repositories (`lowcode-engine` `release/1.3.3-beta` merged with `develop`;
-  `lowcode-datasource`); the npm releases 1.3.3 and 1.3.4 of the engine were
-  published without public source. The official designer plugins come from
-  `lowcode-plugins` and `lowcode-tools`. The licenses keep Alibaba's notice.
-- The Vue packages replace eight older repositories (they stay available,
-  frozen, and point here): a Vue 2.7 fork of the community Vue 3 renderer
-  ([KNXCloud/lowcode-engine-vue](https://github.com/KNXCloud/lowcode-engine-vue)),
-  and separate repositories for the setters, plugins, material tooling,
-  materials and a demo designer. [docs/history.md](./docs/history.md) tells
-  where that code comes from and why it was rebuilt;
-  [docs/migration.md](./docs/migration.md) lists the old and new package
-  names and the steps to move over.
 
 ## Which package
 
@@ -91,9 +74,9 @@ Every public package is released under the same version.
 
 `@cdlab996/lowcode-engine` also builds the whole engine for a page:
 `dist/js/engine-core.js` (UMD, global `AliLowCodeEngine`) and
-`dist/css/engine-core.css`. It reads `React`, `ReactDOM`, `PropTypes`, `Next`
-(`@alifd/next`), `moment` and `_` (lodash) from page globals, and the default
-setters from `window.AliLowCodeEngineExt` when present.
+`dist/css/engine-core.css`. It reads `React`, `ReactDOM`, `PropTypes`, `antd`
+and `_` (lodash) from page globals. It registers no setters: register the
+plugin of `@cdlab996/lowcode-engine-ext-vue` (or your own setters).
 
 ### Designer plugins
 
@@ -112,7 +95,8 @@ setters from `window.AliLowCodeEngineExt` when present.
 | `@cdlab996/lowcode-plugin-set-doc-url`        | component doc links                                    |
 | `@cdlab996/lowcode-engine-ext-vue`            | setters and event / variable binding panels            |
 | `@cdlab996/lowcode-plugin-directive-loading`  | `v-loading` setting (Vue)                              |
-| `@cdlab996/lowcode-plugin-vue-code-editor`    | page source panel (Vue)                                |
+| `@cdlab996/lowcode-plugin-code-editor`        | page source panel (React, Vue)                         |
+| `@cdlab996/lowcode-plugin-project`            | pages, blocks, materials, save / import / export       |
 | `@cdlab996/lowcode-plugin-code-generator`     | 出码: generate and download a Vite + Vue project (Vue) |
 
 ### Renderers
@@ -120,7 +104,7 @@ setters from `window.AliLowCodeEngineExt` when present.
 | Package                                      | Content                                                                   |
 | -------------------------------------------- | ------------------------------------------------------------------------- |
 | `@cdlab996/lowcode-renderer-core`            | React renderer core (page, block, component renderers)                    |
-| `@cdlab996/lowcode-react-renderer`           | React renderer with Fusion                                                |
+| `@cdlab996/lowcode-react-renderer`           | React renderer                                                            |
 | `@cdlab996/lowcode-react-simulator-renderer` | React canvas (`window.SimulatorRenderer`)                                 |
 | `@cdlab996/lowcode-vue-core`                 | Vue renderer and simulator core, schema rules (shared with the generator) |
 | `@cdlab996/lowcode-vue2`, `-vue3`            | Vue 2.7 / Vue 3 adapters, renderer and simulator bundles                  |
@@ -158,6 +142,7 @@ getAdapter().mount(
 
 The six materials (`@cdlab996/lowcode-materials-element-ui`, `-vant2`,
 `-antd-vue1` for Vue 2.7; `-element-plus`, `-vant4`, `-antd-vue4` for Vue 3),
+`@cdlab996/lowcode-materials-antd` (antd 6, React; see its README),
 `@cdlab996/lowcode-material-builder` (`lowcode-material` CLI),
 `@cdlab996/create-lowcode` (`pnpm create @cdlab996/lowcode my-materials --vue 3`)
 and `@cdlab996/lowcode-code-generator`.
@@ -179,7 +164,7 @@ packages/
   tools/                  code generator, material builder, scaffold
   tsconfig/               @cdlab996/lowcode-tsconfig (shared presets, private)
 apps/
-  designer-react/         React designer (Fusion materials)
+  designer-react/         React designer (antd materials)
   designer-vue/           Vue designer; `?vue=2` / `?vue=3` selects the version
 e2e/                      Playwright checks of both designers
 scripts/                  dev runner, Vue material meta generator
@@ -192,7 +177,7 @@ Every package has its own README.
 
 ```bash
 pnpm install              # Node >= 24.15, pnpm 12; also builds every package
-pnpm dev                  # Vue designer (needs nsl); `pnpm dev --app react` for the React one
+pnpm dev                  # React designer (needs nsl); `pnpm dev:vue` for the Vue one
 pnpm lint && pnpm lint:type && pnpm test
 ```
 

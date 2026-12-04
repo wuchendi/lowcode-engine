@@ -1,7 +1,8 @@
-import { Button, Icon, Input, Select, Switch } from '@alifd/next'
+import { CloseOutlined } from '@ant-design/icons'
 import type { IPublicTypeJSSlot } from '@cdlab996/lowcode-types'
+import { Button, Input, Select, Space, Switch } from 'antd'
 import React, { Component } from 'react'
-import './index.less'
+import './index.css'
 import { intl } from '../../locale'
 
 interface Template {
@@ -113,17 +114,15 @@ export default class SlotSetter extends Component<{
       const templateName = value?.name || (isOpenSlot ? 'jsslot' : 'disable')
       switchComponent = (
         <Select
-          dataSource={templates.map(({ label, value }) => ({ label, value }))}
+          options={templates.map(({ label, value }) => ({ label, value }))}
           defaultValue={templateName}
           onChange={this.onTemplateChange}
-          autoWidth={false}
         />
       )
     } else {
       // 标准场景下，使用开关进行切换
       switchComponent = (
         <Switch
-          autoWidth
           checked={!!value}
           defaultChecked={isOpenSlot}
           onChange={(checked) => this.onChangeSwitch(checked)}
@@ -139,35 +138,32 @@ export default class SlotSetter extends Component<{
       <div className="lc-setter-slot lc-setter-slot-column">
         {switchComponent}
         {!hideParams && value && params ? (
-          <Input
-            className="lc-slot-params"
-            addonTextBefore={intl('SlotParams')}
-            placeholder={intl('SlotParamsPlaceholder')}
-            value={params.join(',')}
-            onChange={(input) => {
-              const val = String(input).trim()
-              const params = val ? val.split(/ *, */) : []
-              onChange &&
-                onChange({
-                  ...value,
-                  params: params.length == 0 ? [''] : params,
-                })
-            }}
-            addonAfter={
-              <Button
-                type="secondary"
-                onClick={() => {
-                  onChange &&
-                    onChange({
-                      ...value,
-                      params: [''],
-                    })
-                }}
-              >
-                <Icon type="close" />
-              </Button>
-            }
-          />
+          <Space.Compact className="lc-slot-params">
+            <Space.Addon>{intl('SlotParams')}</Space.Addon>
+            <Input
+              placeholder={intl('SlotParamsPlaceholder')}
+              value={params.join(',')}
+              onChange={(e) => {
+                const val = e.target.value.trim()
+                const params = val ? val.split(/ *, */) : []
+                onChange &&
+                  onChange({
+                    ...value,
+                    params: params.length == 0 ? [''] : params,
+                  })
+              }}
+            />
+            <Button
+              icon={<CloseOutlined />}
+              onClick={() => {
+                onChange &&
+                  onChange({
+                    ...value,
+                    params: [''],
+                  })
+              }}
+            />
+          </Space.Compact>
         ) : supportParams ? (
           <Button
             className="lc-slot-params"

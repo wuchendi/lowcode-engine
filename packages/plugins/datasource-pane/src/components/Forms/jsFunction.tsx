@@ -1,13 +1,12 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { JSFunction as IJSFunction } from '@cdlab996/lowcode-types'
-import { connect } from '@formily/react'
 import _noop from 'lodash/noop'
 import React, { PureComponent } from 'react'
 // import { editor } from 'monaco-editor';
 
 export interface JSFunctionProps {
-  className: string
-  value: IJSFunction
+  className?: string
+  value?: IJSFunction
   onChange?: (val: any) => void
 }
 
@@ -17,8 +16,6 @@ export class JSFunctionComp extends PureComponent<
   JSFunctionProps,
   JSFunctionState
 > {
-  static isFieldComponent = true
-
   static defaultProps = {
     onChange: _noop,
   }
@@ -52,4 +49,4 @@ export class JSFunctionComp extends PureComponent<
   }
 }
 
-export const JSFunction = connect(JSFunctionComp)
+export const JSFunction = JSFunctionComp

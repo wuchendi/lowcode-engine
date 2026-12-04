@@ -1,0 +1,27 @@
+.lc-sortable {
+  position: relative;
+}
+.lc-sortable .lc-sortable-card {
+  box-sizing: border-box;
+}
+.lc-sortable .lc-sortable-card:after,
+.lc-sortable .lc-sortable-card:before {
+  content: "";
+  display: table;
+}
+.lc-sortable .lc-sortable-card:after {
+  clear: both;
+}
+.lc-sortable .lc-sortable-card.lc-dragging {
+  outline: 1px dashed var(--color-notice-1, lightblue);
+  outline-offset: -1px;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background: #e2e4e8 !important;
+}
+.lc-sortable .lc-sortable-card.lc-dragging > * {
+  visibility: hidden;
+}
+.lc-sortable [draggable] {
+  cursor: ns-resize;
+}

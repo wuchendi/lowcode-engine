@@ -1,10 +1,10 @@
-import { Input } from '@alifd/next'
 import * as React from 'react'
 import Row from '../../components/row'
 import { addUnit, removeUnit } from '../../utils'
 import type { onStyleChange, StyleChange, StyleData } from '../../utils/types'
+import { BoxInput } from '../layout/LayoutInput'
 import { intlLocal } from './locale'
-import './index.less'
+import './index.css'
 
 const KEY_ARROW_DOWN = 'ArrowDown'
 const KEY_ARROW_UP = 'ArrowUp'
@@ -161,8 +161,7 @@ export default (props: positionBoxProps) => {
 
       <div className="position-box-container">
         <div className="top-div">
-          <Input
-            className="next-noborder"
+          <BoxInput
             placeholder="auto"
             maxLength={4}
             value={removeUnit(styleData['top'])}
@@ -171,8 +170,7 @@ export default (props: positionBoxProps) => {
           />
         </div>
         <div className="right-div">
-          <Input
-            className="next-noborder"
+          <BoxInput
             placeholder="auto"
             maxLength={4}
             value={removeUnit(styleData['right'])}
@@ -181,8 +179,7 @@ export default (props: positionBoxProps) => {
           />
         </div>
         <div className="bottom-div">
-          <Input
-            className="next-noborder"
+          <BoxInput
             placeholder="auto"
             maxLength={4}
             value={removeUnit(styleData['bottom'])}
@@ -191,8 +188,7 @@ export default (props: positionBoxProps) => {
           />
         </div>
         <div className="left-div">
-          <Input
-            className="next-noborder"
+          <BoxInput
             placeholder="auto"
             maxLength={4}
             value={removeUnit(styleData['left'])}

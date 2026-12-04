@@ -1,4 +1,5 @@
-import { Balloon, Icon, Input } from '@alifd/next'
+import { CloseCircleFilled } from '@ant-design/icons'
+import { Input, Popover } from 'antd'
 import React, { PureComponent } from 'react'
 
 import { elementIcons } from './element/icon'
@@ -8,7 +9,7 @@ import { vantIcons } from './vant/icon'
 import './element/icon.css'
 import './vant/icon.css'
 
-import './index.less'
+import './index.css'
 
 /**
  * The icon sets of the component libraries. The value is what the library's
@@ -94,10 +95,6 @@ export default class LibraryIconSetter extends PureComponent<
     }
   }
 
-  onInputChange = (icon: string) => {
-    this._onChange(icon)
-  }
-
   onSelectIcon = (icon: string) => {
     this._onChange(icon)
   }
@@ -112,11 +109,9 @@ export default class LibraryIconSetter extends PureComponent<
         : setterValue
 
     const currentIcon = _value ? <i className={className(_value)} /> : null
-    const clearIcon = hasClear && (
-      <Icon
-        size="xs"
+    const clearIcon = hasClear && _value && (
+      <CloseCircleFilled
         id="icon-clear"
-        type="delete-filling"
         onClick={(e) => {
           e.preventDefault()
           e.stopPropagation()
@@ -128,37 +123,33 @@ export default class LibraryIconSetter extends PureComponent<
     const triggerNode = (
       <div>
         <Input
-          size="small"
           placeholder={placeholder}
-          addonTextBefore={currentIcon}
-          onChange={this.onInputChange as never}
+          prefix={currentIcon}
           value={_value}
           readOnly
-          addonTextAfter={clearIcon}
+          suffix={clearIcon || <span />}
         />
       </div>
     )
 
     return (
       <div className="lc-icon-setter">
-        <Balloon
-          className={'lowcode-icon-content'}
-          trigger={triggerNode}
-          needAdjust
-          triggerType="click"
-          closable={false}
-          alignEdge
-          align="l"
-          popupClassName="lowcode-icon-setter-popup"
+        <Popover
+          trigger="click"
+          placement="left"
+          classNames={{ root: 'lowcode-icon-setter-popup' }}
+          content={
+            <ul className="lowcode-icon-list">
+              {icons.map((icon) => (
+                <li key={icon} onClick={() => this.onSelectIcon(icon)}>
+                  <i className={className(icon)}></i>
+                </li>
+              ))}
+            </ul>
+          }
         >
-          <ul className="lowcode-icon-list">
-            {icons.map((icon) => (
-              <li key={icon} onClick={() => this.onSelectIcon(icon)}>
-                <i className={className(icon)}></i>
-              </li>
-            ))}
-          </ul>
-        </Balloon>
+          {triggerNode}
+        </Popover>
       </div>
     )
   }

@@ -16,8 +16,8 @@ people too); [docs/architecture.md](./docs/architecture.md) is the map.
 
 ```bash
 pnpm install            # also builds every package via "prepare"
-pnpm dev                # Vue designer; open it with ?vue=2 or ?vue=3
-pnpm dev --app react    # React designer
+pnpm dev                # React designer (= pnpm dev:react)
+pnpm dev:vue            # Vue designer; open it with ?vue=2 or ?vue=3
 ```
 
 `pnpm dev` builds a designer in development mode on every change and serves
@@ -26,7 +26,7 @@ bundles on change. Open pages reload once a build is written. Other packages
 are rebuilt on request:
 
 ```bash
-pnpm dev --watch vant4,engine-ext-vue   # material directory names, engine-ext-vue, vue-code-editor
+pnpm dev:vue --watch vant4,engine-ext-vue   # material directory names, engine-ext-vue, code-editor
 ```
 
 The remaining packages (the engine, the React renderers, the other designer
@@ -40,7 +40,7 @@ dev:build` and `pnpm -C apps/designer-<app> dev:bare` (port 5577 for Vue,
 | Command               | Description                                             |
 | --------------------- | ------------------------------------------------------- |
 | `pnpm build`          | Build all packages (the engine also its UMD bundle).    |
-| `pnpm dev`            | A designer in watch mode (`--app react`, `--watch`).    |
+| `pnpm dev`            | React designer in watch mode (`dev:react` / `dev:vue`). |
 | `pnpm build:designer` | Build both designers (`build:designer:react` / `:vue`). |
 | `pnpm lint`           | Biome lint and format check.                            |
 | `pnpm lint:type`      | Build, then type-check every package, configs and e2e.  |
@@ -87,8 +87,9 @@ adding a schema feature.
 `e2e/` holds the Playwright checks of the designer builds, in two projects.
 `react` (`e2e/react/`): the React designer loads and renders its sample page,
 nothing is requested from third-party hosts, the components pane lists the
-Fusion materials, an inserted component renders and shows in the settings
-pane, a saved page is restored on reload and renders in the preview. `vue`
+antd materials, the snippet of every antd material component renders, an
+inserted component renders and shows in the settings pane, a saved page is
+restored on reload and renders in the preview. `vue`
 (the rest), on both Vue versions where it matters: the designer loads and renders, nothing is
 requested from third-party hosts, the code editor type-checks against the
 Vue typings, a canvas node is selected and edited with a setter, dialogs are
@@ -104,34 +105,41 @@ Install the browser once with `pnpm exec playwright install chromium`.
 
 Versions are managed through catalogs in `pnpm-workspace.yaml`:
 
-- `react` — React 16 and its types (the engine's React, pinned).
-- `shared` — dependencies of the engine packages (Fusion, mobx,
+- `react` — React 18 and its types.
+- `shared` — dependencies of the engine packages (mobx,
   `intl-messageformat` 9, lodash, ...).
 - `renderer` — `intl-messageformat` 12 of the Vue renderer core.
 - `react-renderer` — the React renderer and simulator (react-router 5,
   history 4, fetch helpers) and their test renderer.
 - `vue2-7` / `vue3` — Vue and vue-router of each version.
-- `plugins` — Fusion (`@alifd/next`) for the designer plugins.
 - `materials` — lodash, which the designer serves to its page (the setters read it as a global).
-- `dev` — tooling (Biome, TypeScript, Vitest, tsdown, Vite, Playwright).
+- `ui` — antd, @ant-design/icons and dayjs of the designer UI.
+- `dev` — tooling (Biome, TypeScript, Vitest, tsdown, Vite, Playwright,
+  Tailwind, PostCSS).
 
 ## Material metas
 
-The metas of the six component-library materials are generated from the
-docs of the library versions they install (`scripts/materials`):
+The metas of the component-library materials are generated from the docs of
+the library versions they install (`scripts/materials`):
 
 ```bash
 node scripts/materials/fetch-docs.cjs      # docs into .cache/material-docs (GITHUB_TOKEN optional)
 node scripts/materials/scrape-antd1.cjs    # ant-design-vue 1.x docs from its site (Playwright)
 node scripts/materials/parse.cjs           # API tables -> parsed.json
-node scripts/materials/generate.cjs vant4 --write   # element-ui, vant2, antd1, element-plus, vant4, antd4
-node scripts/materials/readme.cjs          # the six material READMEs (version, count, UMD global)
+node scripts/materials/generate.cjs vant4 --write   # element-ui, vant2, antd1, element-plus, vant4, antd4, antd6
+node scripts/materials/readme.cjs          # the material READMEs (version, count, UMD global)
 ```
 
-`recipes.cjs` holds the hand-written snippets. `capture.cjs <2|3> <pc|mobile>
-<group,...>` takes the snippet screenshots from a running designer
-(`DESIGNER_URL`, default `http://localhost:5577`); `generate.cjs` links the
-existing ones.
+`recipes.cjs` holds the hand-written snippets. `capture.cjs <2|3|react>
+<pc|mobile> <group,...>` takes the snippet screenshots from a running designer
+(`DESIGNER_URL`, default `http://localhost:5577`; `REACT_DESIGNER_URL`,
+default `http://localhost:5578`); `generate.cjs` links the existing ones.
+
+antd 6 (`antd6`, React) goes through the same pipeline with React rules: the
+component names are antd's own (`Button`, `Typography.Text`), `on*` props are
+events, `ReactNode` props take a string or a slot, and the documented names
+are type-checked against antd (`tests/props.ts`, written by `generate.cjs`,
+checked by `pnpm lint:type`); the ones antd does not declare are dropped.
 
 The material READMEs are generated too: the `materials` tests fail when one
 no longer matches its package (`readme.cjs --check` reports the same).

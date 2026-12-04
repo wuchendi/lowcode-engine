@@ -1,7 +1,6 @@
 {
   "extends": "@cdlab996/lowcode-tsconfig/react.json",
   "compilerOptions": {
-    "experimentalDecorators": true,
     "types": ["vite/client"]
   },
   "include": ["./src", "./tests", "./vite.config.mts"]

@@ -1,6 +1,5 @@
-import { NumberPicker } from '@alifd/next'
+import { InputNumber } from 'antd'
 import * as React from 'react'
-import './index.less'
 
 interface NumberSetterProps {
   value: number
@@ -35,8 +34,7 @@ export default class NumberSetter extends React.PureComponent<
     } = this.props
 
     return (
-      <NumberPicker
-        size="small"
+      <InputNumber
         style={{ width: '100%' }}
         className="lowcode-setter-number"
         value={value}
@@ -44,7 +42,7 @@ export default class NumberSetter extends React.PureComponent<
         max={max}
         precision={precision}
         step={step}
-        innerAfter={units}
+        suffix={units || undefined}
         onChange={(val) => {
           onChange(!val ? 0 : Number(val))
         }}

@@ -1,0 +1,39 @@
+.lowcode-plugin-datasource-pane-list-item {
+  position: relative;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid rgba(31, 56, 88, 0.1);
+  border-radius: 6px;
+}
+
+.lowcode-plugin-datasource-pane-list-item-title {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+}
+
+.lowcode-plugin-datasource-pane-list-item-id {
+  flex: 1;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lowcode-plugin-datasource-pane-list-item-desc .ant-tag {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lowcode-plugin-datasource-pane-list-item
+  .lowcode-plugin-datasource-pane-item-operate {
+  color: #8f9bb3;
+}
+
+.lowcode-plugin-datasource-pane-list-item
+  .lowcode-plugin-datasource-pane-item-operate:hover {
+  color: #5584ff;
+}

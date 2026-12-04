@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 import * as React from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import './index.scss'
+import './index.css'
 import type { editor } from 'monaco-editor'
 import type { IDiffMonacoEditorProps, ISingleMonacoEditorProps } from './helper'
 import { INITIAL_OPTIONS, useEditor, WORD_EDITOR_INITIALIZING } from './helper'

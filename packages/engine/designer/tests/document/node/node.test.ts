@@ -1,6 +1,5 @@
 // @ts-nocheck
 import '../../fixtures/window'
-import { set } from '../../utils'
 import {
   Editor,
   globalContext,
@@ -19,13 +18,8 @@ import {
 import { Designer } from '../../../src/designer/designer'
 import formSchema from '../../fixtures/schema/form'
 import divMetadata from '../../fixtures/component-metadata/div'
-import dialogMetadata from '../../fixtures/component-metadata/dialog'
 import btnMetadata from '../../fixtures/component-metadata/button'
 import formMetadata from '../../fixtures/component-metadata/form'
-import pageMetadata from '../../fixtures/component-metadata/page'
-import rootHeaderMetadata from '../../fixtures/component-metadata/root-header'
-import rootContentMetadata from '../../fixtures/component-metadata/root-content'
-import rootFooterMetadata from '../../fixtures/component-metadata/root-footer'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { isNode } from '@cdlab996/lowcode-utils'
 import { Setters } from '@cdlab996/lowcode-shell'
@@ -176,136 +170,6 @@ describe('Node 方法测试', () => {
 
     firstBtn.getExtraProp('loop')?.setValue(1)
     expect(firstBtn.hasLoop()).toBeFalsy()
-  })
-
-  describe('getSuitablePlace', () => {
-    it('root，子节点中有容器节点', () => {
-      designer.createComponentMeta(pageMetadata)
-      designer.createComponentMeta(rootHeaderMetadata)
-      designer.createComponentMeta(rootContentMetadata)
-      designer.createComponentMeta(rootFooterMetadata)
-
-      const rootHeaderMeta = designer.getComponentMeta('RootHeader')
-      set(rootHeaderMeta, 'prototype.options.canDropIn', true)
-
-      let o = doc.rootNode?.getSuitablePlace(doc.getNode('form'), 1)
-      expect(o).toEqual({
-        container: doc.getNode('node_k1ow3cba'),
-        ref: 1,
-      })
-
-      set(rootHeaderMeta, 'prototype.options.canDropIn', () => true)
-      o = doc.rootNode?.getSuitablePlace(doc.getNode('form'), 1)
-      expect(o).toEqual({
-        container: doc.getNode('node_k1ow3cba'),
-        ref: 1,
-      })
-    })
-
-    it('root，直接子节点中无容器节点，自身支持放入子节点', () => {
-      designer.createComponentMeta(pageMetadata)
-
-      let o = doc.rootNode?.getSuitablePlace(doc.getNode('form'), 1)
-
-      const pageMeta = designer.getComponentMeta('Page')
-      set(pageMeta, 'prototype.options.canDropIn', () => true)
-
-      expect(o).toEqual({
-        container: doc.rootNode,
-        ref: 1,
-      })
-
-      set(pageMeta, 'prototype.options.canDropIn', undefined)
-      o = doc.rootNode?.getSuitablePlace(doc.getNode('form'), 1)
-      expect(o).toEqual({
-        container: doc.rootNode,
-        ref: 1,
-      })
-
-      set(pageMeta, 'prototype.options.canDropIn', true)
-      o = doc.rootNode?.getSuitablePlace(doc.getNode('form'), 1)
-      expect(o).toEqual({
-        container: doc.rootNode,
-        ref: 1,
-      })
-    })
-
-    it('root，子节点中无容器节点，自己也不支持放入子节点', () => {
-      designer.createComponentMeta(pageMetadata)
-
-      let pageMeta = designer.getComponentMeta('Page')
-
-      pageMeta = set(pageMeta, 'prototype.options.canDropIn', () => false)
-      let o = doc.rootNode?.getSuitablePlace(doc.getNode('form'), 1)
-      expect(o).toBeNull()
-
-      set(pageMeta, 'prototype.options.canDropIn', false)
-      o = doc.rootNode?.getSuitablePlace(doc.getNode('form'), 1)
-      expect(o).toBeNull()
-    })
-
-    it('放入模态节点', () => {
-      designer.createComponentMeta(pageMetadata)
-      designer.createComponentMeta(dialogMetadata)
-
-      const dialog = doc.createNode({ componentName: 'Dialog' })
-
-      const o = doc.rootNode?.getSuitablePlace(dialog, 1)
-      expect(o.container).toBe(doc.rootNode)
-      expect(o.ref).toBe(1)
-    })
-
-    it('包含 focusNode', () => {
-      const o = doc.rootNode?.getSuitablePlace(doc.rootNode)
-      expect(o.container).toBe(doc.rootNode)
-    })
-
-    it.skip('非 root 节点，不能放入子节点', () => {
-      designer.createComponentMeta(formMetadata)
-      designer.createComponentMeta(pageMetadata)
-
-      // form 子节点以及自身都不能放入子节点
-      const formMeta = designer.getComponentMeta('Form')
-      set(formMeta, 'prototype.options.canDropIn', false)
-
-      const pageMeta = designer.getComponentMeta('Page')
-      set(pageMeta, 'prototype.options.canDropIn', () => true)
-
-      const o = doc
-        .getNode('form')!
-        .getSuitablePlace(doc.getNode('node_k1ow3cbj'), { index: 1 })
-      expect(o).toEqual({
-        container: doc.rootNode,
-        ref: { index: 1 },
-      })
-    })
-
-    it('非 root 节点，能放入子节点', () => {
-      designer.createComponentMeta(formMetadata)
-      designer.createComponentMeta(pageMetadata)
-
-      // form 子节点以及自身都不能放入子节点
-      const formMeta = designer.getComponentMeta('Form')
-      set(formMeta, 'prototype.options.canDropIn', true)
-
-      const o = doc
-        .getNode('form')!
-        .getSuitablePlace(doc.getNode('node_k1ow3cbj'), 1)
-      expect(o).toEqual({
-        container: doc.getNode('form'),
-        ref: 1,
-      })
-    })
-
-    it('null', () => {
-      expect(
-        doc.rootNode?.getSuitablePlace.call({
-          contains: () => false,
-          isContainer: () => false,
-          isRoot: () => false,
-        }),
-      ).toBeNull()
-    })
   })
 
   it('removeChild / replaceWith / replaceChild', () => {
@@ -465,30 +329,6 @@ describe('Node 方法测试', () => {
     expect(firstBtn.getProps()).toBe(secondBtn.getProps())
   })
 
-  it('advanced initials / autoruns', async () => {
-    designer.createComponentMeta(pageMetadata)
-
-    const pageMeta = designer.getComponentMeta('Page')
-    const autorunMockFn = vi.fn()
-    set(pageMeta, '_transformedMetadata.configure.advanced.autoruns', [
-      { name: 'a', autorun: autorunMockFn },
-    ])
-    const initialChildrenMockFn = vi.fn()
-    set(
-      pageMeta,
-      '_transformedMetadata.configure.advanced.initialChildren',
-      initialChildrenMockFn,
-    )
-    doc.createNode({ componentName: 'Page', props: { a: 1 } })
-
-    expect(autorunMockFn).toHaveBeenCalled()
-    expect(initialChildrenMockFn).toHaveBeenCalled()
-
-    set(pageMeta, '_transformedMetadata.configure.advanced.initialChildren', {})
-    doc.createNode({ componentName: 'Page', props: { a: 1 } })
-    expect(autorunMockFn).toHaveBeenCalledTimes(2)
-  })
-
   it('isValidComponent', () => {
     designer.createComponentMeta(divMetadata)
     expect(doc.getNode('node_k1ow3cbo')?.isValidComponent()).toBeTruthy()
@@ -520,7 +360,7 @@ describe('Node 方法测试', () => {
     expect(firstBtn.isEmpty()).toBeTruthy()
     expect(firstBtn.index).toBe(0)
     expect(firstBtn.getIndex()).toBe(0)
-    expect(typeof firstBtn.getIcon()).toBe('function')
+    expect(firstBtn.getIcon()).toHaveProperty('$$typeof')
     expect(doc.getNode('page')!.index).toBe(-1)
   })
 
@@ -654,62 +494,5 @@ describe('Node 方法测试', () => {
   it('propsData', () => {
     expect(new Node(doc, { componentName: 'Leaf' }).propsData).toBeNull()
     expect(new Node(doc, { componentName: 'Fragment' }).propsData).toBeNull()
-  })
-
-  describe('deprecated methods', () => {
-    it('setStatus / getStatus', () => {
-      const root = doc.rootNode!
-      root.setStatus('xxx', true)
-
-      root.setStatus('locking', true)
-      root.setStatus('pseudo', true)
-      root.setStatus('inPlaceEditing', true)
-
-      expect(root.getStatus('locking')).toBeTruthy()
-      expect(root.getStatus('pseudo')).toBeTruthy()
-      expect(root.getStatus('inPlaceEditing')).toBeTruthy()
-      expect(root.getStatus()).toEqual({
-        locking: true,
-        pseudo: true,
-        inPlaceEditing: true,
-      })
-    })
-
-    it('getPage', () => {
-      expect(doc.rootNode?.getPage()).toBe(doc)
-    })
-
-    it('getDOMNode', () => {
-      const root = doc.rootNode!
-      const firstBtn = doc.getNode('node_k1ow3cbn')!
-
-      doc.project.mountSimulator({
-        findDOMNodes: () => [{ x: 1, y: 1 }],
-        getComponentInstances: (node) => {
-          if (node.componentName === 'Page') {
-            return []
-          }
-          return [{}]
-        },
-      })
-
-      expect(root.getDOMNode()).toBeUndefined()
-      expect(firstBtn.getDOMNode()).toEqual({ x: 1, y: 1 })
-    })
-
-    it('registerAddon / getAddonData', () => {
-      const page = doc.getNode('page')!
-      page.registerAddon('a', () => 'prop a')
-      expect(page.getAddonData('a')).toBe('prop a')
-      expect(page.getAddonData('b')).toBeUndefined()
-
-      expect(page.export().a).toBe('prop a')
-    })
-
-    it('getPrototype / setPrototype', () => {
-      const page = doc.getNode('page')!
-      page.setPrototype({ a: 1 })
-      expect(page.getPrototype()).toEqual({ a: 1 })
-    })
   })
 })

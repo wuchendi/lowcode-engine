@@ -190,7 +190,13 @@ function createConfig(
         fileName: () => `${fileBase}.js`,
         cssFileName: fileBase,
       },
-      rolldownOptions: { output },
+      rolldownOptions: {
+        output,
+        // The "use client" of React libraries means nothing in an IIFE
+        onLog(level, log, handler) {
+          if (log.code !== 'MODULE_LEVEL_DIRECTIVE') handler(level, log)
+        },
+      },
     },
   }
 }

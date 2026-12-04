@@ -1,8 +1,8 @@
-// import { VirtualList } from '@alifd/next';
 import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
 import React, { PureComponent } from 'react'
 import type { DataSourceInfoTag } from '../../types'
 import { generateClassName } from '../../utils/misc'
+import type { IDataSourcePaneContext } from '../../utils/panel-context'
 import { DataSourcePaneContext } from '../../utils/panel-context'
 import { createStateMachine } from '../../utils/stateMachine'
 import { DroppableDataSourceListItem } from '../DataSourceListItem'
@@ -56,6 +56,8 @@ export class DataSourceList extends PureComponent<
   DataSourceListState
 > {
   static contextType = DataSourcePaneContext
+
+  declare context: IDataSourcePaneContext
 
   private serviceS: any
 

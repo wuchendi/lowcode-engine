@@ -1,9 +1,5 @@
 import { Component } from 'react'
-import {
-  engineConfig,
-  observer,
-  TipContainer,
-} from '@cdlab996/lowcode-editor-core'
+import { engineConfig, observer } from '@cdlab996/lowcode-editor-core'
 import { WindowView } from '../view/window-view'
 import classNames from 'classnames'
 import { SkeletonContext } from '../skeleton-context'
@@ -100,7 +96,6 @@ export class Workbench extends Component<
             </div>
             {/* <RightArea area={skeleton.rightArea} /> */}
           </div>
-          <TipContainer />
         </SkeletonContext.Provider>
       </div>
     )

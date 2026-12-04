@@ -6,8 +6,8 @@ import type { BuiltinSimulatorHost } from '../host'
 import { BorderSelecting } from './border-selecting'
 import BorderResizing from './border-resizing'
 import { InsertionView } from './insertion'
-import './bem-tools.less'
-import './borders.less'
+import './bem-tools.css'
+import './borders.css'
 
 @observer
 export class BemTools extends Component<{ host: BuiltinSimulatorHost }> {

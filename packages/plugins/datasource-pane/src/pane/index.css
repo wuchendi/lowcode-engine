@@ -1,0 +1,132 @@
+.lowcode-plugin-datasource-pane-container {
+  height: 100%;
+  padding: 12px 16px;
+  overflow-y: auto;
+}
+
+.lowcode-plugin-datasource-pane-title {
+  margin-bottom: 8px;
+}
+
+.lowcode-plugin-datasource-pane-operations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.lowcode-plugin-datasource-pane-filters-type {
+  width: 80px;
+}
+
+.lowcode-plugin-datasource-pane-list-empty {
+  display: block;
+  margin-top: 8px;
+}
+
+.lowcode-plugin-datasource-pane-list-wrap {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lowcode-plugin-datasource-pane-list-item-sort,
+.lowcode-plugin-datasource-pane-list-item-export {
+  padding-left: 28px;
+}
+
+.lowcode-plugin-datasource-pane-list-item-sort
+  .lowcode-plugin-datasource-pane-list-item-drag-handle,
+.lowcode-plugin-datasource-pane-list-item-export
+  .lowcode-plugin-datasource-pane-list-item-export-checkbox {
+  position: absolute;
+  left: 6px;
+  top: 12px;
+}
+
+.lowcode-plugin-datasource-pane-list-item-dragging {
+  opacity: 0.3;
+}
+
+.lowcode-plugin-datasource-pane-detail {
+  position: absolute;
+  top: -48px;
+  bottom: -48px;
+  left: 300px;
+  display: flex;
+  flex-direction: column;
+  min-width: 600px;
+  background: #fff;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+}
+
+.lowcode-plugin-datasource-pane-detail-header {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 15px;
+  border-bottom: 1px solid #dedede;
+}
+
+.lowcode-plugin-datasource-pane-detail-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lowcode-plugin-datasource-pane-detail-body {
+  flex: 1 1 auto;
+  padding: 16px 8px;
+  overflow-y: auto;
+}
+
+.lowcode-plugin-datasource-pane-detail-body .react-monaco-editor-container {
+  border: 1px solid #eee;
+}
+
+.lowcode-plugin-datasource-pane-form-field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.lowcode-plugin-datasource-pane-form-field-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.lowcode-plugin-datasource-pane-array-items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.lowcode-plugin-datasource-pane-form-lazy-obj {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lowcode-plugin-datasource-pane-form-lazy-obj-item {
+  align-self: stretch;
+}
+
+.lowcode-plugin-datasource-pane-form-lazy-obj-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lowcode-plugin-datasource-pane-form-lazy-obj-editor {
+  height: 150px;
+}
+
+.lowcode-plugin-datasource-pane-export-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}

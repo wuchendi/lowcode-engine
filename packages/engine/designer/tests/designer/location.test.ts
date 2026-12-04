@@ -3,8 +3,6 @@ import {
   getRectTarget,
   getWindow,
   isChildInline,
-  isLocationChildrenDetail,
-  isLocationData,
   isRowContainer,
   isVertical,
   isVerticalContainer,
@@ -24,7 +22,6 @@ describe('DropLocation 测试', () => {
       event: mockEvent,
     })
 
-    expect(loc.getContainer()).toBe(mockTarget)
     expect(loc.document).toBe(document)
     expect(loc.target).toBe(mockTarget)
     expect(loc.detail).toBe(mockDetail)
@@ -38,88 +35,6 @@ describe('DropLocation 测试', () => {
     expect(loc2.source).toBe(mockSource)
     expect(loc2.event).toBe(mockEvent2)
   })
-
-  it('constructor, detail: undefined', () => {
-    const mockTarget = { document }
-    const mockDetail = undefined
-    const mockSource = {}
-    const mockEvent = { type: 'LocateEvent', nodes: [] }
-    const loc = new DropLocation({
-      target: mockTarget,
-      detail: mockDetail,
-      source: mockSource,
-      event: mockEvent,
-    })
-
-    expect(loc.getInsertion()).toBeNull()
-  })
-
-  it('constructor, detail.type: Children, detail.index <= 0', () => {
-    const mockTarget = { document }
-    const mockDetail = { type: 'Children', index: -1 }
-    const mockSource = {}
-    const mockEvent = { type: 'LocateEvent', nodes: [] }
-    const loc = new DropLocation({
-      target: mockTarget,
-      detail: mockDetail,
-      source: mockSource,
-      event: mockEvent,
-    })
-
-    expect(loc.getInsertion()).toBeNull()
-  })
-
-  it('constructor, detail.type: Children, detail.index > 0', () => {
-    const mockTarget = {
-      document,
-      children: {
-        get(x) {
-          return x
-        },
-      },
-    }
-    const mockDetail = { type: 'Children', index: 1 }
-    const mockSource = {}
-    const mockEvent = { type: 'LocateEvent', nodes: [] }
-    const loc = new DropLocation({
-      target: mockTarget,
-      detail: mockDetail,
-      source: mockSource,
-      event: mockEvent,
-    })
-
-    expect(loc.getInsertion()).toBe(0)
-  })
-
-  it('constructor, detail.type: Prop', () => {
-    const mockTarget = {
-      document,
-      children: {
-        get(x) {
-          return x
-        },
-      },
-    }
-    const mockDetail = { type: 'Prop', index: 1, near: { node: { x: 1 } } }
-    const mockSource = {}
-    const mockEvent = { type: 'LocateEvent', nodes: [] }
-    const loc = new DropLocation({
-      target: mockTarget,
-      detail: mockDetail,
-      source: mockSource,
-      event: mockEvent,
-    })
-
-    expect(loc.getInsertion()).toEqual({ x: 1 })
-  })
-})
-
-it('isLocationData', () => {
-  expect(isLocationData({ target: {}, detail: {} })).toBeTruthy()
-})
-
-it('isLocationChildrenDetail', () => {
-  expect(isLocationChildrenDetail({ type: 'Children' })).toBeTruthy()
 })
 
 it('isRowContainer', () => {

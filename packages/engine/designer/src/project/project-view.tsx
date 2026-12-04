@@ -2,7 +2,7 @@ import { Component } from 'react'
 import { engineConfig, observer } from '@cdlab996/lowcode-editor-core'
 import type { Designer } from '../designer'
 import { BuiltinSimulatorHostView } from '../builtin-simulator'
-import './project.less'
+import './project.css'
 
 export class BuiltinLoading extends Component {
   render() {

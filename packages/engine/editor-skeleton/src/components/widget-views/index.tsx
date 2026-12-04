@@ -1,7 +1,13 @@
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Component } from 'react'
 import classNames from 'classnames'
-import { HelpTip, observer, Title } from '@cdlab996/lowcode-editor-core'
+import type {
+  IPublicTypeTipConfig,
+  IPublicTypeTitleConfig,
+} from '@cdlab996/lowcode-types'
+import { createIcon, isTitleConfig } from '@cdlab996/lowcode-utils'
+import { Button, Tooltip } from 'antd'
+import { HelpTip, intl, observer, Title } from '@cdlab996/lowcode-editor-core'
 import type { DockProps } from '../../types'
 import type { PanelDock } from '../../widget/panel-dock'
 import { composeTitle } from '../../widget/utils'
@@ -12,8 +18,9 @@ import { SkeletonEvents } from '../../skeleton'
 import DraggableLine from '../draggable-line'
 import PanelOperationRow from './panel-operation-row'
 
-import './index.less'
+import './index.css'
 
+/** A dock: an antd text button with its icon (or label), its tip in a tooltip. */
 export function DockView({
   title,
   icon,
@@ -21,15 +28,36 @@ export function DockView({
   size,
   className,
   onClick,
-}: DockProps) {
-  return (
-    <Title
-      title={composeTitle(title, icon, description)}
+  actived,
+}: DockProps & { actived?: boolean }) {
+  const composed = composeTitle(title, icon, description)
+  const config: IPublicTypeTitleConfig = isTitleConfig(composed)
+    ? composed
+    : { label: composed as IPublicTypeTitleConfig['label'] }
+  const tip =
+    config.tip && typeof config.tip === 'object' && 'children' in config.tip
+      ? (config.tip as IPublicTypeTipConfig).children
+      : config.tip
+  const button = (
+    <Button
+      variant="text"
+      color={actived ? 'primary' : 'default'}
       className={classNames('lc-dock', className, {
         [`lc-dock-${size}`]: size,
+        actived,
       })}
+      icon={config.icon ? createIcon(config.icon, { size: 20 }) : undefined}
       onClick={onClick}
-    />
+    >
+      {config.label ? intl(config.label as ReactNode) : null}
+    </Button>
+  )
+  return tip ? (
+    <Tooltip title={intl(tip as ReactNode)} placement="right">
+      {button}
+    </Tooltip>
+  ) : (
+    button
   )
 }
 
@@ -69,9 +97,8 @@ export class PanelDockView extends Component<DockProps & { dock: PanelDock }> {
     const { dock, className, onClick, ...props } = this.props
     return DockView({
       ...props,
-      className: classNames(className, {
-        actived: dock.actived,
-      }),
+      className,
+      actived: dock.actived,
       onClick: () => {
         onClick && onClick()
         dock.togglePanel()

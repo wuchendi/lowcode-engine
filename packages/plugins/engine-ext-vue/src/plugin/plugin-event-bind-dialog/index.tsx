@@ -1,20 +1,25 @@
-import {
-  Balloon,
-  Dialog,
-  Icon,
-  Input,
-  Message,
-  Search,
-  Switch,
-} from '@alifd/next'
+import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons'
 import { event, project, skeleton } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { PluginProps } from '@cdlab996/lowcode-types'
+import {
+  Card,
+  Flex,
+  Input,
+  Menu,
+  Modal,
+  message,
+  Switch,
+  Tooltip,
+  Typography,
+} from 'antd'
 import * as React from 'react'
 import { Component } from 'react'
-import { currentRoot, rootMethods } from '../../utils'
-import './index.less'
 import { intl } from '../../locale'
+import { currentRoot, rootMethods } from '../../utils'
+
+/** Menu key of the new event item. */
+const NEW_EVENT = '__new'
 
 const defaultParams = '{\n \t "testKey":123 \n}'
 // 模板变量占位
@@ -56,28 +61,11 @@ const SystemEventNameMap: any = {
   componentWillUnmount: true,
 }
 
-const HelpTip = (props) => {
-  const {
-    children,
-    className,
-    align = 't',
-    style = {},
-    iconStyle = {},
-    size = 'xs',
-  } = props
-  const icon = <Icon style={iconStyle} size={size} type="help" />
-  const bConfig = {
-    align,
-    className,
-    style,
-    closable: false,
-    needAdjust: true,
-    shouldUpdatePosition: true,
-    trigger: icon,
-  }
-
-  return <Balloon {...bConfig}>{children}</Balloon>
-}
+const HelpTip = ({ children }: { children?: React.ReactNode }) => (
+  <Tooltip title={children} placement="top">
+    <QuestionCircleOutlined />
+  </Tooltip>
+)
 
 export default class EventBindDialog extends Component<PluginProps> {
   private eventList: any[] = []
@@ -271,7 +259,7 @@ export default class EventBindDialog extends Component<PluginProps> {
     const formatEventName = this.formatEventName(eventName)
 
     if (SystemEventNameMap[formatEventName]) {
-      Message.error(intl('BuiltinFunctionError'))
+      message.error(intl('BuiltinFunctionError'))
       return
     }
 
@@ -316,97 +304,96 @@ export default class EventBindDialog extends Component<PluginProps> {
       this.state
     // console.log('selectedEventName:' + selectedEventName);
     return (
-      <Dialog
-        visible={visiable}
+      <Modal
+        open={visiable}
+        centered
+        width={848}
         title={intl('EventBinding')}
-        locale={{ ok: intl('Ok'), cancel: intl('Cancel') }}
-        onClose={this.closeDialog}
+        okText={intl('Ok')}
+        cancelText={intl('Cancel')}
         onCancel={this.closeDialog}
         onOk={() => this.onOk()}
       >
-        <div className="event-dialog-body">
-          <div className="dialog-left-container">
-            <div className="dialog-small-title">{intl('EventSelect')}</div>
-
-            <div className="dialog-left-context">
-              <ul className="event-type-container">
-                <li className="select-item">{intl('BuiltinFunctions')}</li>
-                <li className="select-item select-item-active">
-                  {intl('ComponentEventsTab')}
-                </li>
-              </ul>
-
-              <div className="event-select-container">
-                <div>
-                  <Search className="event-search-box" shape="simple" />
-
-                  <ul className="event-list">
-                    <li
-                      className={
-                        selectedEventName == ''
-                          ? 'select-item select-item-active'
-                          : 'select-item'
-                      }
-                      onClick={() => this.onSelectItem('')}
-                    >
-                      {intl('NewEvent')}
-                    </li>
-                    {this.eventList.map((item, index) => (
-                      <li
-                        key={index}
-                        className={
-                          selectedEventName == item.name
-                            ? 'select-item select-item-active'
-                            : 'select-item'
-                        }
-                        onClick={() => this.onSelectItem(item.name)}
-                      >
-                        {item.name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="dialog-right-container">
-            <div className="dialog-small-title">{intl('EventName')}</div>
-            <div className="event-input-container">
-              <Input
-                style={{ width: '100%' }}
-                value={eventName}
-                onChange={this.onInputChange}
+        <Flex className="event-dialog-body" gap={16}>
+          <Flex vertical gap={8} style={{ width: 280 }}>
+            <Typography.Text strong>{intl('EventSelect')}</Typography.Text>
+            <Card
+              size="small"
+              styles={{ body: { display: 'flex', height: 392, padding: 0 } }}
+            >
+              <Menu
+                mode="inline"
+                style={{ width: 110 }}
+                selectedKeys={['component']}
+                items={[
+                  {
+                    key: 'builtin',
+                    label: intl('BuiltinFunctions'),
+                    disabled: true,
+                  },
+                  { key: 'component', label: intl('ComponentEventsTab') },
+                ]}
               />
-            </div>
+              <Flex vertical style={{ flex: 1, minWidth: 0 }}>
+                <Input
+                  className="event-search-box"
+                  prefix={<SearchOutlined />}
+                  style={{ margin: 8, width: 'auto' }}
+                />
+                <Menu
+                  className="event-list"
+                  mode="inline"
+                  style={{ flex: 1, overflowY: 'auto', borderInlineEnd: 0 }}
+                  selectedKeys={[selectedEventName || NEW_EVENT]}
+                  onClick={({ key }) =>
+                    this.onSelectItem(key === NEW_EVENT ? '' : key)
+                  }
+                  items={[
+                    { key: NEW_EVENT, label: intl('NewEvent') },
+                    ...this.eventList.map((item) => ({
+                      key: item.name,
+                      label: item.name,
+                    })),
+                  ]}
+                />
+              </Flex>
+            </Card>
+          </Flex>
 
-            <div className="dialog-small-title">
-              {intl('ExtParams')}{' '}
+          <Flex vertical gap={8} style={{ flex: 1, minWidth: 0 }}>
+            <Typography.Text strong>{intl('EventName')}</Typography.Text>
+            <Input
+              className="event-name-input"
+              value={eventName}
+              onChange={(e) => this.onInputChange(e.target.value)}
+            />
+            <Flex align="center" gap={8} style={{ marginTop: 12 }}>
+              <Typography.Text strong>{intl('ExtParams')}</Typography.Text>
               <HelpTip>
                 {intl('ExtParamsTip')} {intl('ExtParamsExample')}
               </HelpTip>
               <Switch
                 checked={useParams}
                 size="small"
-                style={{ marginLeft: '10px' }}
-                autoWidth
                 checkedChildren={intl('Enable')}
                 unCheckedChildren={intl('Disable')}
                 onChange={this.onChange}
               />
-            </div>
-            <div className="editor-container">
+            </Flex>
+            <Card size="small" styles={{ body: { padding: 0 } }}>
               <MonacoEditor
+                // its options apply on mount: read-only until params are enabled
+                key={String(useParams)}
                 value={paramStr}
                 {...defaultEditorOption}
-                {...{ language: 'json' }}
+                language="json"
+                options={{ ...defaultEditorOption, readOnly: !useParams }}
                 onChange={(newCode: string) => this.onChangeEditor(newCode)}
               />
-              {!useParams && <div className="mask" />}
-            </div>
-          </div>
-        </div>
-      </Dialog>
+            </Card>
+          </Flex>
+        </Flex>
+      </Modal>
     )
   }
 }

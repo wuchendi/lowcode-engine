@@ -1,0 +1,21 @@
+html {
+  min-width: 1024px;
+}
+
+body {
+  margin: 0;
+  font-size: 12px;
+  font-family:
+    PingFangSC-Regular, Roboto, "Helvetica Neue", Helvetica, Tahoma, Arial,
+    "PingFang SC-Light", "Microsoft YaHei";
+}
+
+body * {
+  box-sizing: border-box;
+}
+
+#lce-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}

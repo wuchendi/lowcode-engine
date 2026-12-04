@@ -69,11 +69,40 @@ const LIBS = {
     css: "import 'ant-design-vue/dist/reset.css'",
     doc: (p) => `https://antdv.com/components/${p}-cn`,
   },
+  // React: antd's own component names (`Button`, `Typography.Text`); its
+  // styles are CSS-in-JS
+  antd6: {
+    prefix: '',
+    group: 'Ant Design 组件',
+    doc: (p) => `https://ant.design/components/${p}-cn`,
+    subs: true,
+    // not composed in a page: render-prop and context components, and the
+    // deprecated ones (List, the children forms of items / options / treeData)
+    // documented without a props table of their own
+    extra: { layout: ['Layout.Header', 'Layout.Content', 'Layout.Footer'] },
+    // native attributes the docs only mention ("支持原生 input 的其他属性")
+    nativeProps: {
+      placeholder:
+        /^(Input(\.(Password|Search|TextArea))?|InputNumber|Mentions)$/,
+    },
+    skip: /^(Alert\.ErrorBoundary|App|ConfigProvider|Form\.(ErrorList|List|Provider)|List(\..*)?|Collapse\.Panel|Anchor\.Link|Mentions\.Option|Select\.(Option|OptGroup)|Tree\.TreeNode|TreeSelect\.TreeNode|Transfer\.Operation)$/,
+  },
 }
 // Package and Vue version of each library: one table for every script
 for (const key of Object.keys(LIBS)) Object.assign(LIBS[key], LIBRARIES[key])
 
 const L = LIBS[lib]
+
+/** The version banner every material entry logs. */
+const BANNER = [
+  '',
+  'console.log(',
+  "  `%c ${packagesInfo.name} %c v`.concat(packagesInfo.version, ' '),",
+  "  'padding: 2px 1px; border-radius: 3px 0 0 3px; color: #fff; background: #5584ff; font-weight: bold;',",
+  "  'padding: 2px 1px; border-radius: 0 3px 3px 0; color: #fff; background: #42c02e; font-weight: bold;',",
+  ')',
+  '',
+]
 
 // ---------- browser globals for the libraries ----------
 const { JSDOM } = req('jsdom')
@@ -105,15 +134,19 @@ const library = req(L.entry || L.pkg)
 console.log = origLog
 
 // ---------- runtime components ----------
+const isReactComponent = (v) =>
+  typeof v === 'function' || (!!v && typeof v === 'object' && !!v.$$typeof)
 const isComponent = (v) =>
-  (v &&
-    typeof v === 'object' &&
-    (typeof v.render === 'function' ||
-      typeof v.setup === 'function' ||
-      v.template ||
-      ((v.mixins || v.props) && v.name))) ||
-  // Functional components (Ant Design 4's TreeSelectNode)
-  (typeof v === 'function' && /^[A-Z]/.test(v.displayName || ''))
+  L.react
+    ? isReactComponent(v)
+    : (v &&
+        typeof v === 'object' &&
+        (typeof v.render === 'function' ||
+          typeof v.setup === 'function' ||
+          v.template ||
+          ((v.mixins || v.props) && v.name))) ||
+      // Functional components (Ant Design 4's TreeSelectNode)
+      (typeof v === 'function' && /^[A-Z]/.test(v.displayName || ''))
 const norm = (s) => s.replace(/[^a-z0-9]/gi, '').toLowerCase()
 const camel = (s) => s.replace(/-(\w)/g, (_, c) => c.toUpperCase())
 const pascal = (s) => camel(s).replace(/^\w/, (c) => c.toUpperCase())
@@ -148,6 +181,7 @@ for (const [name, value] of Object.entries(library)) {
   if (L.subs) {
     for (const [sub, sv] of Object.entries(value)) {
       if (!/^[A-Z]/.test(sub) || !isComponent(sv) || sv === value) continue
+      // React statics: `Typography.Text`; hooks and helpers are lowercase
       addRuntime(name + sub, { exportName: name, subName: sub, comp: sv })
       addRuntime(sub, { exportName: name, subName: sub, comp: sv }, true)
       for (const [sub2, sv2] of Object.entries(sv)) {
@@ -219,7 +253,7 @@ function navOf() {
   return nav
 }
 const nav = navOf()
-const antd4Types = lib.startsWith('antd')
+const antd4Types = /^antd[14]$/.test(lib)
   ? Object.fromEntries(
       JSON.parse(readFileSync(join(DOCS, 'antd4', 'parsed.json'), 'utf8')).map(
         (p) => [p.page, p.front?.type],
@@ -271,9 +305,17 @@ function modelName(raw) {
   return { vmodel: vm, base: parts.find((p) => !p.startsWith('v-model')) || vm }
 }
 
-function parseDefault(raw, kind) {
-  const d = (raw || '').trim().replace(/^['"`]|['"`]$/g, '')
+function parseDefault(raw, kind, types) {
+  const d = (raw || '')
+    .trim()
+    .replace(/^['"`]|['"`]$/g, '')
+    .replace(/^[A-Z]\w*\.([A-Z][A-Z_]*)$/, '$1')
   if (!d || /^[—–-]+$/.test(d) || /^(undefined|null)$/.test(d)) return undefined
+  // a prop with several setters: a boolean or number default keeps its type
+  if (types?.has('bool') && /^(true|false)$/.test(d)) return d === 'true'
+  if (types?.has('number') && /^-?\d+(\.\d+)?$/.test(d)) return Number(d)
+  // `true` / `false` of a prop without a boolean setter: not a string
+  if (types && /^(true|false)$/.test(d)) return undefined
   if (kind === 'bool')
     return d === 'true' ? true : d === 'false' ? false : undefined
   if (kind === 'number')
@@ -296,7 +338,10 @@ function setterOf(name, row, runtimeProp) {
   if (/string|date|css/.test(t)) types.add('string')
   if (/func|=>|\(\)/.test(t)) types.add('function')
   if (/object|array|\[\]|record|\{|map/.test(t)) types.add('json')
-  if (/vnode|slot|component|render/.test(t)) types.add('slot')
+  if (/vnode|slot|component|render|reactnode|reactelement/.test(t))
+    types.add('slot')
+  // a React node is also a string: offer both
+  if (L.react && types.has('slot') && !/=>/.test(t)) types.add('string')
   if (!types.size && runtimeProp) {
     const rt = [runtimeProp.type ?? runtimeProp].flat()
     for (const x of rt) {
@@ -344,7 +389,7 @@ function setterOf(name, row, runtimeProp) {
   if (types.has('bool')) setters.push('BoolSetter')
   if (types.has('json')) setters.push('JsonSetter')
   if (types.has('function')) setters.push('FunctionSetter')
-  if (types.has('slot') && !setters.length)
+  if (types.has('slot') && (L.react || !setters.length))
     setters.push({
       componentName: 'SlotSetter',
       initialValue: { type: 'JSSlot', value: [] },
@@ -359,11 +404,17 @@ function setterOf(name, row, runtimeProp) {
   return {
     setter: setters.length === 1 ? setters[0] : setters.map(asConfig),
     kind,
+    types,
   }
 }
 
 function label(desc, name) {
-  const first = (desc || '').split(/[，。,；;（(：:\n]/)[0].trim()
+  const first = (desc || '')
+    .split(/[，。,；;（(：:\n]/)
+    .map((x) => x.trim())
+    // generic openings of antd descriptions
+    .filter((x) => x && !/^(语法糖|可选|可选参数|必填)$/.test(x))[0]
+    ?.replace(/^设置/, '')
   return first && first.length <= 14 && /[一-鿿]/.test(first) ? first : name
 }
 
@@ -376,10 +427,60 @@ const ALIASES = {
 /** Aliases on one docs page: the TreeNode of tree-select is TreeSelect's. */
 const PAGE_ALIASES =
   lib === 'antd4' ? { 'tree-select': { treenode: 'TreeSelectNode' } } : {}
+/**
+ * A row of a React props table: `on*` callbacks are events, ReactNode props
+ * take a string or a slot; the names are checked against antd's types later
+ * (checkReactProps).
+ */
+function reactRow(spec, row) {
+  // ~~name~~: deprecated; config-only and semantic styling props
+  if (
+    /~~/.test(row.name) ||
+    /^[（(]仅支持全局配置/.test(row.desc) ||
+    /^(classNames|styles|prefixCls|rootClassName|className|style|key|ref|children)$/.test(
+      row.name,
+    ) ||
+    !/^[a-zA-Z][\w]*$/.test(row.name) ||
+    // dayjs values cannot be written in a schema
+    /dayjs/i.test(row.type)
+  )
+    return
+  if (/^on[A-Z]/.test(row.name)) {
+    if (spec.events.some((e) => e.name === row.name)) return
+    spec.events.push({
+      name: row.name,
+      description: row.desc,
+      template: `${row.name}(...args) {\n  // ${row.desc || row.name}\n  console.log('${row.name}', ...args)\n}`,
+    })
+    return
+  }
+  if (spec.props.some((p) => p.name === row.name)) return
+  const { setter, kind, types } = setterOf(row.name, row)
+  const prop = {
+    name: row.name,
+    title: {
+      label: {
+        type: 'i18n',
+        'zh-CN': label(row.desc, row.name),
+        'en-US': row.name,
+      },
+      tip: row.desc || undefined,
+    },
+    setter,
+    supportVariable: true,
+  }
+  const dv = parseDefault(row.default, kind, types)
+  if (dv !== undefined) prop.defaultValue = dv
+  spec.props.push(prop)
+}
+
 const specs = new Map() // material componentName -> spec
 const skipped = []
 const keyOf = (heading) =>
   heading
+    // antd: `{#anchor}` ids and `共同的 API` (the main component's)
+    .replace(/\{#[^}]*\}/g, '')
+    .replace(/^共同的/, '')
     .replace(/\^\([^)]*\)/g, '')
     .replace(/[（(][^)）]*[)）]/g, '')
     .replace(/`[^`]*`/g, '')
@@ -472,13 +573,14 @@ for (const page of docs) {
       )
       continue
     }
-    const componentName =
-      L.prefix +
-      found.exportName.replace(
-        new RegExp('^' + (L.exportPrefix || '\\0')),
-        '',
-      ) +
-      (found.subName ? found.subName.replace('.', '') : '')
+    const componentName = L.react
+      ? found.exportName + (found.subName ? `.${found.subName}` : '')
+      : L.prefix +
+        found.exportName.replace(
+          new RegExp('^' + (L.exportPrefix || '\\0')),
+          '',
+        ) +
+        (found.subName ? found.subName.replace('.', '') : '')
     let spec = specs.get(componentName)
     if (!spec) {
       const isMain =
@@ -498,7 +600,11 @@ for (const page of docs) {
           : `${pageZh} ${found.subName ? found.subName.split('.').pop() : found.exportName.replace(/^El/, '')}`,
         category:
           navEntry.category ||
-          (lib.startsWith('antd') ? antd4Types[page.page] || '其他' : '其他'),
+          (L.react
+            ? page.front?.group || '其他'
+            : lib.startsWith('antd')
+              ? antd4Types[page.page] || '其他'
+              : '其他'),
         props: [],
         events: [],
         slots: [],
@@ -519,6 +625,10 @@ for (const page of docs) {
         .replace(/\*/g, '')
         .replace(/\s+v?\d+(\.\d+)+\+?$/, '')
         .trim()
+      if (L.react && s.kind === 'props') {
+        reactRow(spec, row)
+        continue
+      }
       if (s.kind === 'props') {
         const { vmodel, base } = modelName(row.name)
         const propName = camel(base || '')
@@ -684,8 +794,8 @@ for (const spec of specs.values()) {
   // the Element dropdown menu goes into the `dropdown` slot of its dropdown
   if (/^ElDropdownMenu$/.test(spec.componentName)) spec.parents = ['Slot']
   // Column groups only exist inside their table (Ant Design reads them as data)
-  if (/TableColumnGroup$/.test(spec.componentName)) {
-    spec.parents = [spec.componentName.replace(/ColumnGroup$/, '')]
+  if (/Table\.?ColumnGroup$/.test(spec.componentName)) {
+    spec.parents = [spec.componentName.replace(/\.?ColumnGroup$/, '')]
   }
   spec.isModal =
     /(Dialog|Drawer|Modal|Popup|ActionSheet|ShareSheet|ImagePreview|Overlay|Tour|Sku)$/.test(
@@ -695,7 +805,9 @@ for (const spec of specs.values()) {
 
 const CLICKABLE = /(Button|Link|Tag)$/
 function metaOf(spec) {
+  // Vue docs leave out the native click; React events are all documented
   if (
+    !L.react &&
     CLICKABLE.test(spec.componentName) &&
     !spec.events.some((e) => e.name === 'onClick')
   ) {
@@ -706,7 +818,10 @@ function metaOf(spec) {
         "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
     })
   }
-  const recipe = recipes.snippet(lib, spec, specs) || {}
+  const recipe =
+    (L.react
+      ? recipes.reactSnippet(spec, specs)
+      : recipes.snippet(lib, spec, specs)) || {}
   // props the component requires
   const required = Object.entries(spec.runtimeProps).filter(
     ([, def]) => def && typeof def === 'object' && def.required,
@@ -738,7 +853,12 @@ function metaOf(spec) {
                 : '')
   }
   const component = {}
-  if (spec.defaultSlot && !recipes.textual(spec)) component.isContainer = true
+  if (
+    L.react
+      ? recipes.reactContainer(spec)
+      : spec.defaultSlot && !recipes.textual(spec)
+  )
+    component.isContainer = true
   if (spec.isModal) component.isModal = true
   if (spec.parents?.length)
     component.nestingRule = { parentWhitelist: spec.parents }
@@ -770,6 +890,106 @@ function metaOf(spec) {
   }
   return meta
 }
+
+/**
+ * Drops the documented props and events antd's types do not declare: a
+ * TypeScript file lists them as keys of the props of `typeof X`, one per
+ * line, and every error line names a missing one.
+ */
+function reactPropsSource(list) {
+  const lines = [
+    '// Generated by scripts/materials/generate.cjs: the prop and event names of',
+    `// the metas, type-checked against ${L.pkg} (pnpm lint:type).`,
+    // the props of a function or class component, without React's constraint
+    'type Keys<T> = T extends (props: infer P, ...rest: any[]) => any ? keyof P : T extends new (props: infer P, ...rest: any[]) => any ? keyof P : never',
+    `import { ${[...new Set(list.map((s) => s.exportName))].sort().join(', ')} } from '${L.pkg}'`,
+  ]
+  const at = new Map() // line -> [spec, name]
+  list.forEach((spec, i) => {
+    const type = `typeof ${spec.exportName}${spec.subName ? `.${spec.subName}` : ''}`
+    lines.push(`export const c${i}: Keys<${type}>[] = [`)
+    for (const name of [
+      ...spec.props.map((p) => p.name),
+      ...spec.events.map((e) => e.name),
+    ]) {
+      at.set(lines.length + 1, [spec, name])
+      lines.push(`  '${name}',`)
+    }
+    lines.push(']')
+  })
+  return { text: `${lines.join('\n')}\n`, at }
+}
+
+function checkReactProps(list) {
+  const file = join(dir, '.props-check.ts')
+  const config = join(dir, '.props-check.json')
+  const { text, at } = reactPropsSource(list)
+  writeFileSync(file, text)
+  writeFileSync(
+    config,
+    JSON.stringify({
+      extends: '@cdlab996/lowcode-tsconfig/base.json',
+      compilerOptions: { noEmit: true, skipLibCheck: true },
+      files: ['.props-check.ts'],
+    }),
+  )
+  let output = ''
+  try {
+    execFileSync('pnpm', ['exec', 'tsc', '-p', config], {
+      cwd: dir,
+      encoding: 'utf8',
+    })
+  } catch (error) {
+    output = String(error.stdout)
+  } finally {
+    rmSync(file, { force: true })
+    rmSync(config, { force: true })
+  }
+  for (const m of output.matchAll(/\.props-check\.ts\((\d+),\d+\): error/g)) {
+    const entry = at.get(Number(m[1]))
+    if (!entry) throw new Error(`Unexpected type error: ${output}`)
+    const [spec, name] = entry
+    spec.props = spec.props.filter((p) => p.name !== name)
+    spec.events = spec.events.filter((e) => e.name !== name)
+    spec.dropped.push(name)
+  }
+}
+
+// components a page shows without their own props table
+for (const [page, names] of Object.entries(L.extra ?? {})) {
+  const main = [...specs.values()].find((x) => x.page === page && x.isMain)
+  for (const name of names) {
+    const [exportName, subName] = name.split('.')
+    const comp = library[exportName]?.[subName]
+    if (!main || !comp || specs.has(name)) continue
+    specs.set(name, {
+      ...main,
+      componentName: name,
+      exportName,
+      subName,
+      comp,
+      isMain: false,
+      title: `${main.title} ${subName}`,
+      props: [],
+      events: [],
+      slots: [],
+      dropped: [],
+    })
+  }
+}
+
+for (const [prop, components] of Object.entries(L.nativeProps ?? {}))
+  for (const spec of specs.values())
+    if (components.test(spec.componentName))
+      reactRow(spec, { name: prop, desc: '', type: 'string', default: '' })
+
+if (L.skip)
+  for (const [name, spec] of specs)
+    if (L.skip.test(name)) {
+      specs.delete(name)
+      skipped.push(`${spec.page}:${name} (not a page component)`)
+    }
+if (L.react) checkReactProps([...specs.values()])
 
 const out = [...specs.values()].sort((a, b) =>
   a.componentName.localeCompare(b.componentName),
@@ -805,6 +1025,7 @@ if (write) {
   for (const spec of out) {
     const name = spec.componentName
       .replace(new RegExp('^' + L.prefix), '')
+      .replace(/\./g, '')
       .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
       .toLowerCase()
     const folder = join(lowcode, name)
@@ -818,6 +1039,33 @@ if (write) {
     )
   }
   // entry: the library components under the material names
+  if (L.react) {
+    writeReactEntry(out)
+    mkdirSync(join(dir, 'tests'), { recursive: true })
+    writeFileSync(join(dir, 'tests', 'props.ts'), reactPropsSource(out).text)
+  } else writeVueEntry(out)
+  // The repository's formatting
+  execFileSync('pnpm', ['exec', 'biome', 'check', '--write', dir], {
+    stdio: 'ignore',
+  })
+}
+console.log(
+  JSON.stringify({ ...summary, names: out.map((s) => s.componentName) }),
+)
+
+/** React: the exports the metas name; sub-components are statics (`Typography.Text`). */
+function writeReactEntry(list) {
+  const names = [...new Set(list.map((s) => s.exportName))].sort()
+  const lines = [
+    "import packagesInfo from '../package.json'",
+    '',
+    `export { ${names.join(', ')} } from '${L.pkg}'`,
+    ...BANNER,
+  ]
+  writeFileSync(join(dir, 'src', 'index.ts'), lines.join('\n'))
+}
+
+function writeVueEntry(out) {
   const top = out.filter((s) => !s.subName)
   const subs = out.filter((s) => s.subName)
   const lines = [L.css, "import packagesInfo from '../package.json'"]
@@ -849,19 +1097,6 @@ if (write) {
       `export const directives = { ${directives.map(([name, exported]) => `${name}: ${exported}`).join(', ')} }`,
     )
   }
-  lines.push(
-    '',
-    'console.log(',
-    "  `%c ${packagesInfo.name} %c v`.concat(packagesInfo.version, ' '),",
-    "  'padding: 2px 1px; border-radius: 3px 0 0 3px; color: #fff; background: #5584ff; font-weight: bold;',",
-    "  'padding: 2px 1px; border-radius: 0 3px 3px 0; color: #fff; background: #42c02e; font-weight: bold;',",
-    ')',
-    '',
-  )
+  lines.push(...BANNER)
   writeFileSync(join(dir, 'src', 'index.ts'), lines.join('\n'))
-  // The repository's formatting
-  execFileSync('pnpm', ['exec', 'biome', 'check', '--write', dir], {
-    stdio: 'ignore',
-  })
 }
-console.log(JSON.stringify(summary))

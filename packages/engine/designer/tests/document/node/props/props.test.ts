@@ -97,7 +97,7 @@ describe('Props 类测试', () => {
       },
     })
 
-    expect(props.toData()).toEqual({
+    expect(props.export().props).toEqual({
       a: 1,
       b: 'str',
       c: true,
@@ -112,7 +112,7 @@ describe('Props 类测试', () => {
     })
 
     props.get('a')?.unset()
-    expect(props.toData()).toEqual({
+    expect(props.export().props).toEqual({
       a: undefined,
       b: 'str',
       c: true,

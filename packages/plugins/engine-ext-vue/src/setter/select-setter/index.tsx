@@ -1,10 +1,9 @@
-import { Select } from '@alifd/next'
-import type { DataSourceItem } from '@alifd/next/types/select'
+import { Select } from 'antd'
 import React, { PureComponent } from 'react'
 import { intl } from '../../locale'
 
 interface SelectSetterProps {
-  onChange: (value: DataSourceItem | DataSourceItem[]) => void
+  onChange: (value: unknown) => void
   value?: any
   mode?: 'single' | 'multiple' | 'tag'
   defaultValue?: any
@@ -66,17 +65,15 @@ export default class SelectSetter extends PureComponent<
     const { options, onChange, mode, value, showSearch, hasClear } = this.props
     return (
       <Select
-        autoWidth={false}
-        size="small"
         value={value}
-        dataSource={formateOptions(options)}
-        mode={mode}
+        options={formateOptions(options)}
+        mode={mode === 'single' ? undefined : mode === 'tag' ? 'tags' : mode}
         onChange={(val) => {
           onChange && onChange(val)
         }}
         style={{ width: '100%' }}
         showSearch={showSearch}
-        hasClear={hasClear}
+        allowClear={hasClear}
       />
     )
   }

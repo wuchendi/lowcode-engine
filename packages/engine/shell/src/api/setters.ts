@@ -80,9 +80,7 @@ export class Setters implements IPublicApiSetters {
     return this[settersSymbol].registerSetter(typeOrMaps, setter)
   }
 
-  /**
-   * @deprecated
-   */
+  /** Renders a setter (a registered name or a component) with the given props. */
   createSetterContent = (
     setter: any,
     props: Record<string, any>,

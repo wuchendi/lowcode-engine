@@ -1,4 +1,4 @@
-import type { ComponentType, FunctionComponent } from 'react'
+import type { ComponentType, FunctionComponent, ReactNode } from 'react'
 import { createElement, forwardRef } from 'react'
 import type {
   IPublicTypeComponentSchema,
@@ -26,7 +26,7 @@ export function accessLibrary(library: string | Record<string, unknown>) {
 
 export function generateHtmlComp(library: string) {
   if (['a', 'img', 'div', 'span', 'svg'].includes(library)) {
-    return forwardRef((props, ref) => {
+    return forwardRef((props: { children?: ReactNode }, ref) => {
       return createElement(library, { ref, ...props }, props.children)
     })
   }

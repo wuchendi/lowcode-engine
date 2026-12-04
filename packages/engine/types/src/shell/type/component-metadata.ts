@@ -1,5 +1,4 @@
 import type {
-  IPublicTypeAdvanced,
   IPublicTypeComponentSchema,
   IPublicTypeConfigure,
   IPublicTypeFieldConfig,
@@ -79,11 +78,6 @@ export interface IPublicTypeComponentMetadata {
    * 编辑体验增强
    */
   configure?: IPublicTypeFieldConfig[] | IPublicTypeConfigure
-
-  /**
-   * @deprecated, use advanced instead
-   */
-  experimental?: IPublicTypeAdvanced
 
   /**
    * 组件 schema；低代码组件（devMode 为 lowCode）是其项目 schema

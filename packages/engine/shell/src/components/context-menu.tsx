@@ -1,6 +1,6 @@
 import {
   createContextMenu,
-  parseContextMenuAsReactNode,
+  parseContextMenuAsItems,
   parseContextMenuProperties,
 } from '@cdlab996/lowcode-utils'
 import { engineConfig } from '@cdlab996/lowcode-editor-core'
@@ -28,7 +28,7 @@ export function ContextMenu({
       const destroy = () => {
         destroyFn?.()
       }
-      const children: React.ReactNode[] = parseContextMenuAsReactNode(
+      const children = parseContextMenuAsItems(
         parseContextMenuProperties(menus, {
           destroy,
           pluginContext,
@@ -69,7 +69,7 @@ ContextMenu.create = (
   event.preventDefault()
   event.stopPropagation()
 
-  const children: React.ReactNode[] = parseContextMenuAsReactNode(
+  const children = parseContextMenuAsItems(
     parseContextMenuProperties(menus, {
       pluginContext,
     }),

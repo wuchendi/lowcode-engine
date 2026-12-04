@@ -17,7 +17,6 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import {
-  compatStage,
   hasOwnProperty,
   isJSExpression,
   isJSSlot,
@@ -28,8 +27,6 @@ import {
 import { valueToSource } from './value-to-source'
 import type { IPropParent, IProps } from './props'
 import type { INode, ISlotNode } from '../node'
-
-// import { TransformStage } from '../transform-stage';
 
 const { set: mobxSet, isObservableArray } = mobx
 export const UNSET = Symbol.for('unset')
@@ -312,7 +309,6 @@ export class Prop implements IProp, IPropParent {
   export(
     stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
   ): IPublicTypeCompositeValue {
-    stage = compatStage(stage)
     const type = this._type
     if (
       stage === IPublicEnumTransformStage.Render &&

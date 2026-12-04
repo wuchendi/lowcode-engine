@@ -10,9 +10,7 @@ window.addEventListener('beforeunload', () => {
     ;(window as any).LCSimulatorHost = null
     renderer.dispose?.()
     ;(window as any).SimulatorRenderer = null
-    ;(window as any).ReactDOM.unmountComponentAtNode(
-      document.getElementById('app'),
-    )
+    renderer.root?.unmount()
   })
 })
 

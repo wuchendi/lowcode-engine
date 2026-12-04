@@ -1,6 +1,5 @@
-import { Input } from '@alifd/next'
+import { Input } from 'antd'
 import React, { PureComponent } from 'react'
-import './index.less'
 import { intl } from '../../locale'
 
 interface TextAreaSetterProps {
@@ -34,7 +33,7 @@ export default class TextAreaSetter extends PureComponent<
     return (
       <Input.TextArea
         value={value || ''}
-        onChange={(val) => onChange(val)}
+        onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         style={{ width: '100%' }}
       />

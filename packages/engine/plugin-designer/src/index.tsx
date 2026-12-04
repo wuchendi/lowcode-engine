@@ -7,7 +7,7 @@ import { DesignerView } from '@cdlab996/lowcode-designer'
 import type { IPublicModelEngineConfig } from '@cdlab996/lowcode-types'
 import type { Asset } from '@cdlab996/lowcode-utils'
 import { getLogger } from '@cdlab996/lowcode-utils'
-import './index.scss'
+import './index.css'
 
 const logger = getLogger({ level: 'warn', bizName: 'plugin:plugin-designer' })
 

@@ -2,7 +2,6 @@ import type { ReactElement } from 'react'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   action,
-  autorun,
   computed,
   createModuleEventBus,
   makeObservable,
@@ -28,7 +27,6 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import {
-  compatStage,
   isDOMText,
   isJSExpression,
   isNode,
@@ -168,13 +166,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
 
   protected _children?: INodeChildren
 
-  /**
-   * @deprecated
-   */
-  private _addons: {
-    [key: string]: { exportData: () => any; isProp: boolean }
-  } = {}
-
   @obx.ref private _parent: INode | null = null
 
   /**
@@ -229,8 +220,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     this._settingEntry = this.document.designer.createSettingEntry([this])
     return this._settingEntry
   }
-
-  private autoruns?: Array<() => void>
 
   private _isRGLContainer = false
 
@@ -318,7 +307,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
         this.upgradeProps(this.initProps(props || {})),
         this.upgradeProps(extras),
       )
-      this.setupAutoruns()
     }
 
     this.initBuiltinProps()
@@ -372,23 +360,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
       this,
       IPublicEnumTransformStage.Upgrade,
     )
-  }
-
-  private setupAutoruns() {
-    const { autoruns } = this.componentMeta.advanced
-    if (!autoruns || autoruns.length < 1) {
-      return
-    }
-    this.autoruns = autoruns.map((item) => {
-      return autorun(() => {
-        item.autorun(
-          this.props
-            .getNode()
-            .settingEntry.get(item.name)
-            ?.internalToShellField(),
-        )
-      })
-    })
   }
 
   private initialChildren(
@@ -919,7 +890,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
     options: any = {},
   ): T {
-    stage = compatStage(stage)
     const baseSchema: any = {
       componentName: this.componentName,
     }
@@ -942,17 +912,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     const _extras_: { [key: string]: any } = {
       ...extras,
     }
-    /* istanbul ignore next */
-    Object.keys(this._addons).forEach((key) => {
-      const addon = this._addons[key]
-      if (addon) {
-        if (addon.isProp) {
-          ;(props as any)[getConvertedExtraKey(key)] = addon.exportData()
-        } else {
-          _extras_[key] = addon.exportData()
-        }
-      }
-    })
 
     const schema: any = {
       ...baseSchema,
@@ -1062,7 +1021,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
       return
     }
     this.purged = true
-    this.autoruns?.forEach((dispose) => dispose())
     this.props.purge()
     this.settingEntry?.purge()
     this.children?.purge()
@@ -1164,47 +1122,12 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     this.children?.mergeChildren(remover, adder, sorter)
   }
 
-  /**
-   * @deprecated
-   */
-  getStatus(field?: keyof NodeStatus) {
-    if (field && this.status[field] != null) {
-      return this.status[field]
-    }
-
-    return this.status
-  }
-
-  /**
-   * @deprecated
-   */
-  setStatus(field: keyof NodeStatus, flag: boolean) {
-    if (!this.status.hasOwnProperty(field)) {
-      return
-    }
-
-    if (flag !== this.status[field]) {
-      this.status[field] = flag
-    }
-  }
-
-  /**
-   * @deprecated
-   */
   getDOMNode(): any {
     const instance = this.document.simulator?.getComponentInstances(this)?.[0]
     if (!instance) {
       return
     }
     return this.document.simulator?.findDOMNodes(instance)?.[0]
-  }
-
-  /**
-   * @deprecated
-   */
-  getPage() {
-    console.warn('getPage is deprecated, use document instead')
-    return this.document
   }
 
   /**
@@ -1235,117 +1158,11 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     }
   }
 
-  /**
-   * @deprecated no one is using this, will be removed in a future release
-   */
-  getSuitablePlace(node: INode, ref: any): any {
-    const focusNode = this.document?.focusNode
-    // 如果节点是模态框，插入到根节点下
-    if (node?.componentMeta?.isModal) {
-      return { container: focusNode, ref }
-    }
-
-    if (!ref && focusNode && this.contains(focusNode)) {
-      const rootCanDropIn =
-        focusNode.componentMeta?.prototype?.options?.canDropIn
-      if (
-        rootCanDropIn === undefined ||
-        rootCanDropIn === true ||
-        (typeof rootCanDropIn === 'function' && rootCanDropIn(node))
-      ) {
-        return { container: focusNode }
-      }
-
-      return null
-    }
-
-    if (this.isRoot() && this.children) {
-      const dropElement = this.children.filter((c) => {
-        if (!c.isContainerNode) {
-          return false
-        }
-        const canDropIn = c.componentMeta?.prototype?.options?.canDropIn
-        if (
-          canDropIn === undefined ||
-          canDropIn === true ||
-          (typeof canDropIn === 'function' && canDropIn(node))
-        ) {
-          return true
-        }
-        return false
-      })[0]
-
-      if (dropElement) {
-        return { container: dropElement, ref }
-      }
-
-      const rootCanDropIn = this.componentMeta?.prototype?.options?.canDropIn
-      if (
-        rootCanDropIn === undefined ||
-        rootCanDropIn === true ||
-        (typeof rootCanDropIn === 'function' && rootCanDropIn(node))
-      ) {
-        return { container: this, ref }
-      }
-
-      return null
-    }
-
-    const canDropIn = this.componentMeta?.prototype?.options?.canDropIn
-    if (this.isContainer()) {
-      if (
-        canDropIn === undefined ||
-        (typeof canDropIn === 'boolean' && canDropIn) ||
-        (typeof canDropIn === 'function' && canDropIn(node))
-      ) {
-        return { container: this, ref }
-      }
-    }
-
-    if (this.parent) {
-      return this.parent.getSuitablePlace(node, { index: this.index })
-    }
-
-    return null
-  }
-
-  /**
-   * @deprecated
-   */
-  getAddonData(key: string) {
-    const addon = this._addons[key]
-    if (addon) {
-      return addon.exportData()
-    }
-    return this.getExtraProp(key)?.getValue()
-  }
-
-  /**
-   * @deprecated
-   */
-  registerAddon(key: string, exportData: () => any, isProp = false) {
-    this._addons[key] = { exportData, isProp }
-  }
-
   getRect(): DOMRect | null {
     if (this.isRoot()) {
       return this.document.simulator?.viewport.contentBounds || null
     }
     return this.document.simulator?.computeRect(this) || null
-  }
-
-  /**
-   * @deprecated
-   */
-  getPrototype() {
-    return this.componentMeta.prototype
-  }
-
-  /**
-   * @deprecated
-   */
-  setPrototype(proto: any) {
-    this.componentMeta.prototype = proto
   }
 
   getIcon() {

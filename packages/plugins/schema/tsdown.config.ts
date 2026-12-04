@@ -4,11 +4,7 @@ import { defineConfig } from 'tsdown'
 // (package.json "exports"); "publishConfig" points the published package at
 // this output. Dependencies and peers stay external.
 export default defineConfig({
-  entry: {
-    index: './src/index.tsx',
-    editor: './src/editor.tsx',
-    locale: './src/locale/index.ts',
-  },
+  entry: { index: './src/index.tsx' },
   format: ['esm'],
   platform: 'browser',
   fixedExtension: true,

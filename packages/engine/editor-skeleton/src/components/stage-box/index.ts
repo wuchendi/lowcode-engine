@@ -1,4 +1,4 @@
 import StageBox from './stage-box'
-import './index.less'
+import './index.css'
 
 export { StageBox }

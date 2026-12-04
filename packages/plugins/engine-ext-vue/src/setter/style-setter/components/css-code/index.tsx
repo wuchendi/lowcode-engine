@@ -1,9 +1,9 @@
-import { Button } from '@alifd/next'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type {
   IEditorInstance,
   IGeneralManacoEditorProps,
 } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
+import { Button } from 'antd'
 import * as React from 'react'
 import Icon from '../../components/icon'
 import { parseToCssCode, parseToStyleData } from '../../utils'

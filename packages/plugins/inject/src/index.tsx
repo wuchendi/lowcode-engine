@@ -1,10 +1,10 @@
-import { Notification } from '@alifd/next'
 import { plugins, setters } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelPluginContext,
   IPublicTypePlugin,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumPluginRegisterLevel } from '@cdlab996/lowcode-types'
+import { notification } from 'antd'
 import * as React from 'react'
 import { AppInject } from './appInject'
 import type { InjectOptions } from './utils'
@@ -123,9 +123,9 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
         setters.registerSetter(item.module.displayName, item.module)
       })
       if (injectedPlugins.length > 0 || injectedSetters.length > 0) {
-        Notification.success({
+        notification.success({
           title: '成功注入以下插件',
-          content: (
+          description: (
             <div>
               {injectedPlugins &&
                 injectedPlugins.map((item: any) => (

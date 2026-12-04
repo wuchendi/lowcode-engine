@@ -14,18 +14,17 @@ import type {
   IPublicTypeTitleContent,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
-import {
-  deprecate,
-  isNode,
-  isRegExp,
-  isTitleConfig,
-} from '@cdlab996/lowcode-utils'
+import { isNode, isRegExp, isTitleConfig } from '@cdlab996/lowcode-utils'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import { computed, createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type { INode } from './document'
 import { Node } from './document'
 import type { Designer } from './designer'
-import { IconComponent, IconContainer, IconPage } from './icons'
+import {
+  AppstoreOutlined,
+  ContainerOutlined,
+  FileOutlined,
+} from '@ant-design/icons'
 
 export function ensureAList(list?: string | string[]): string[] | null {
   if (!list) {
@@ -140,12 +139,6 @@ export class ComponentMeta implements IComponentMeta {
     return this._liveTextEditing
   }
 
-  private _isTopFixed?: boolean
-
-  get isTopFixed(): boolean {
-    return !!this._isTopFixed
-  }
-
   private parentWhitelist?: IPublicTypeNestingFilter | null
 
   private childWhitelist?: IPublicTypeNestingFilter | null
@@ -173,10 +166,10 @@ export class ComponentMeta implements IComponentMeta {
       this._transformedMetadata?.icon ||
       // eslint-disable-next-line
       (this.componentName === 'Page'
-        ? IconPage
+        ? FileOutlined
         : this.isContainer
-          ? IconContainer
-          : IconComponent)
+          ? ContainerOutlined
+          : AppstoreOutlined)
     )
   }
 
@@ -189,12 +182,6 @@ export class ComponentMeta implements IComponentMeta {
   get advanced(): IPublicTypeAdvanced {
     return this.getMetadata().configure.advanced || {}
   }
-
-  /**
-   * @legacy compatiable for vision
-   * @deprecated
-   */
-  prototype?: any
 
   constructor(
     readonly designer: Designer,
@@ -212,9 +199,6 @@ export class ComponentMeta implements IComponentMeta {
   private parseMetadata(metadata: IPublicTypeComponentMetadata) {
     const { componentName, npm, ...others } = metadata
     let _metadata = metadata
-    if ((metadata as any).prototype) {
-      this.prototype = (metadata as any).prototype
-    }
     if (!npm && !Object.keys(others).length) {
       // 没有注册的组件，只能删除，不支持复制、移动等操作
       _metadata = {
@@ -271,12 +255,6 @@ export class ComponentMeta implements IComponentMeta {
     this._liveTextEditing =
       liveTextEditing.length > 0 ? liveTextEditing : undefined
 
-    const isTopFixed = this.advanced.isTopFixed
-
-    if (isTopFixed) {
-      this._isTopFixed = isTopFixed
-    }
-
     const { configure = {} } = this._transformedMetadata
     this._acceptable = false
 
@@ -314,10 +292,6 @@ export class ComponentMeta implements IComponentMeta {
 
     if (!result.configure) {
       result.configure = {}
-    }
-    if (result.experimental && !result.configure.advanced) {
-      deprecate(result.experimental, '.experimental', '.configure.advanced')
-      result.configure.advanced = result.experimental
     }
     return result as any
   }

@@ -1,0 +1,38 @@
+.engine-context-menu-anchor {
+  position: fixed;
+  /* a zero-sized anchor counts as hidden: the menu would not align */
+  width: 1px;
+  height: 1px;
+}
+
+.engine-context-menu-tree-wrap {
+  position: relative;
+  padding: 4px 12px 4px 32px;
+}
+
+.engine-context-menu-tree-children {
+  margin-left: 8px;
+  line-height: 24px;
+}
+
+.engine-context-menu-item .engine-context-menu-text {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.engine-context-menu-title {
+  cursor: pointer;
+}
+
+.engine-context-menu-tree-selecte-icon {
+  position: absolute;
+  left: 12px;
+}
+
+.engine-context-menu-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+}

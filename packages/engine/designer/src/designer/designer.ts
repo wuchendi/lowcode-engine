@@ -19,7 +19,6 @@ import type {
   IPublicTypeComponentAction,
   IPublicTypeComponentMetadata,
   IPublicTypeLocationData,
-  IPublicTypeNodeSchema,
   IPublicTypeNpmInfo,
   IPublicTypeProjectSchema,
   IPublicTypePropsList,
@@ -267,9 +266,8 @@ export class Designer {
       currentSelection.selected.length === 0 &&
       this.simulatorProps?.designMode === 'live'
     ) {
-      const rootNodeChildrens = this.currentDocument
-        ?.getRoot()
-        ?.getChildren()?.children
+      const rootNodeChildrens =
+        this.currentDocument?.rootNode?.getChildren()?.children
       if (rootNodeChildrens && rootNodeChildrens.length > 0) {
         currentSelection.select(rootNodeChildrens[0].id)
       }
@@ -353,52 +351,6 @@ export class Designer {
 
   createSettingEntry(nodes: INode[]): ISettingTopEntry {
     return new SettingTopEntry(this.editor, nodes)
-  }
-
-  /**
-   * 获得合适的插入位置
-   * @deprecated
-   */
-  getSuitableInsertion(
-    insertNode?: INode | IPublicTypeNodeSchema | IPublicTypeNodeSchema[],
-  ): { target: INode; index?: number } | null {
-    const activeDoc = this.project.currentDocument
-    if (!activeDoc) {
-      return null
-    }
-    if (
-      Array.isArray(insertNode) &&
-      isNodeSchema(insertNode[0]) &&
-      this.getComponentMeta(insertNode[0].componentName).isModal
-    ) {
-      return {
-        target: activeDoc.rootNode as INode,
-      }
-    }
-    const focusNode = activeDoc.focusNode!
-    const nodes = activeDoc.selection.getNodes()
-    const refNode = nodes.find((item) => focusNode.contains(item))
-    let target: INode
-    let index: number | undefined
-    if (!refNode || refNode === focusNode) {
-      target = focusNode
-    } else if (refNode.componentMeta.isContainer) {
-      target = refNode
-    } else {
-      // FIXME!!, parent maybe null
-      target = refNode.parent!
-      index = (refNode.index || 0) + 1
-    }
-
-    if (
-      target &&
-      insertNode &&
-      !target.componentMeta.checkNestingDown(target, insertNode)
-    ) {
-      return null
-    }
-
-    return { target, index }
   }
 
   setProps(nextProps: DesignerProps) {

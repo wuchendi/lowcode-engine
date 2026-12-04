@@ -1,13 +1,17 @@
-import { Icon, Menu, Radio, Table } from '@alifd/next'
+import {
+  DeleteOutlined,
+  LinkOutlined,
+  SettingOutlined,
+} from '@ant-design/icons'
 import { event, project, skeleton } from '@cdlab996/lowcode-engine'
+import { Menu, Radio, Table } from 'antd'
 import React, { Component } from 'react'
 import nativeEvents from './native-events'
 
-import './index.less'
+import './index.css'
 import { intl } from '../../locale'
 import { currentRoot } from '../../utils'
 
-const { Item, Group } = Menu
 const RadioGroup = Radio.Group
 const EVENT_CONTENTS = {
   COMPONENT_EVENT: 'componentEvent',
@@ -261,7 +265,7 @@ export default class EventsSetter extends Component<
           {record.name}
         </div>
         <div className="event-cell" style={{ marginTop: '8px' }}>
-          <Icon type="attachment" size="small" className="related-icon" />
+          <LinkOutlined className="related-icon" />
           <span
             className="related-event-name"
             onClick={() =>
@@ -281,16 +285,14 @@ export default class EventsSetter extends Component<
   renderEventOperateCell = (rowIndex, colIndex, record) => {
     return (
       <div>
-        <Icon
-          type="set"
+        <SettingOutlined
           className="event-operate-icon"
           style={{ marginLeft: '3px', marginRight: '4px' }}
           onClick={() =>
             this.openDialog(record.relatedEventName, record.name, true)
           }
         />
-        <Icon
-          type="ashbin"
+        <DeleteOutlined
           className="event-operate-icon"
           onClick={() => this.openDeleteEventDialog(record.name)}
         />
@@ -326,7 +328,7 @@ export default class EventsSetter extends Component<
     })
   }
 
-  onRadioChange = (value: string | number | boolean) => {
+  onRadioChange = (value: string) => {
     this.setState({
       selectType: String(value),
     })
@@ -470,68 +472,76 @@ export default class EventsSetter extends Component<
         </div>
 
         <RadioGroup
-          dataSource={eventBtns}
-          shape="button"
-          size="medium"
+          options={eventBtns}
+          optionType="button"
           value={selectType ?? undefined}
-          onChange={this.onRadioChange}
+          onChange={(e) => this.onRadioChange(e.target.value)}
           style={{ width: '100%' }}
         />
         {selectType && selectType != EVENT_CONTENTS.NATIVE_EVENT && (
           <Menu
-            defaultOpenKeys="sub-menu"
             className="event-menu"
-            onItemClick={this.onEventMenuClick}
+            selectable={false}
+            onClick={({ key }) => this.onEventMenuClick(key)}
             style={{
               width: document.body.clientWidth < 1860 ? '256px' : '357px',
             }}
-          >
-            {showEventList.map((item) => (
-              <Item
-                key={item.name}
-                helper={item.description}
-                disabled={item.disabled}
-              >
-                {item.name}
-              </Item>
-            ))}
-          </Menu>
+            items={showEventList.map((item) => ({
+              key: item.name,
+              disabled: item.disabled,
+              label: (
+                <div className="event-menu-item">
+                  <span>{item.name}</span>
+                  {item.description && (
+                    <span className="event-menu-helper">
+                      {item.description}
+                    </span>
+                  )}
+                </div>
+              ),
+            }))}
+          />
         )}
 
         {selectType && selectType === EVENT_CONTENTS.NATIVE_EVENT && (
           <Menu
-            defaultOpenKeys="sub-menu"
             className="event-menu"
-            onItemClick={this.onEventMenuClick}
-          >
-            {nativeEventList.map((item, index) => (
-              <Group label={item.name} key={index}>
-                {item.eventList.map((groupItem) => (
-                  <Item key={groupItem.name} disabled={groupItem.disabled}>
-                    {groupItem.name}
-                  </Item>
-                ))}
-              </Group>
-            ))}
-          </Menu>
+            selectable={false}
+            onClick={({ key }) => this.onEventMenuClick(key)}
+            items={nativeEventList.map((item, index) => ({
+              type: 'group' as const,
+              key: `group-${index}`,
+              label: item.name,
+              children: item.eventList.map((groupItem) => ({
+                key: groupItem.name,
+                disabled: groupItem.disabled,
+                label: groupItem.name,
+              })),
+            }))}
+          />
         )}
 
         <div className="event-table">
           <Table
-            emptyContent={intl('NoData')}
+            locale={{ emptyText: intl('NoData') }}
             dataSource={eventDataList}
+            rowKey="name"
             size="small"
-          >
-            <Table.Column
-              title={intl('ExistingEvents')}
-              cell={this.renderEventInfoCell}
-            />
-            <Table.Column
-              title={intl('Actions')}
-              cell={this.renderEventOperateCell}
-              width={70}
-            />
-          </Table>
+            pagination={false}
+            columns={[
+              {
+                title: intl('ExistingEvents'),
+                render: (value, record, index) =>
+                  this.renderEventInfoCell(value, index, record),
+              },
+              {
+                title: intl('Actions'),
+                width: 70,
+                render: (_value, record, index) =>
+                  this.renderEventOperateCell(index, 1, record),
+              },
+            ]}
+          />
         </div>
       </div>
     )

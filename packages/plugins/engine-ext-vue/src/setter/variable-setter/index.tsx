@@ -1,6 +1,5 @@
 import { event } from '@cdlab996/lowcode-engine'
 import React, { PureComponent } from 'react'
-import './index.less'
 
 export default class SetterVariable extends PureComponent<any, any> {
   static displayName = 'SetterVariable'

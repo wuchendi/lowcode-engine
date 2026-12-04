@@ -1,16 +1,15 @@
+import { DownOutlined, SwapOutlined } from '@ant-design/icons'
+import type { JSExpression } from '@cdlab996/lowcode-types'
+import { isJSExpression } from '@cdlab996/lowcode-utils'
 import {
   Button,
-  Icon,
+  Dropdown,
   Input,
-  MenuButton,
-  NumberPicker,
-  Radio,
+  InputNumber,
   Select,
+  Space,
   Switch,
-} from '@alifd/next'
-import type { JSExpression } from '@cdlab996/lowcode-types'
-import { isJSExpression } from '@cdlab996/lowcode-types'
-import { connect } from '@formily/react'
+} from 'antd'
 import cn from 'classnames'
 import _isArray from 'lodash/isArray'
 import _isBoolean from 'lodash/isBoolean'
@@ -20,9 +19,7 @@ import React, { PureComponent } from 'react'
 import { EditorContext } from '../../utils/editor-context'
 import { generateClassName, safeParse } from '../../utils/misc'
 import { JSONComp } from './json'
-import './param-value.scss'
-
-const { Group: RadioGroup } = Radio
+import './param-value.css'
 
 enum ParamValueEnum {
   STRING = 'string',
@@ -44,9 +41,9 @@ type ParamValueType =
 export interface ParamValueProps {
   className?: string
   style?: React.CSSProperties
-  value: any
+  value?: any
   onChange?: (value: any) => void
-  types: ParamValueType[]
+  types?: ParamValueType[]
 }
 
 export interface ParamValueState {
@@ -68,7 +65,7 @@ const TYPE_LABEL_MAP = {
 }
 
 class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
-  static isFieldComponent = true
+  static displayName = 'ParamValue'
 
   static defaultProps = {
     types: ['string', 'boolean', 'number', 'expression', 'jsonstring', 'json'],
@@ -182,16 +179,22 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
       this.handleTypeChange(type)
     }
     return (
-      <Button.Group className={generateClassName('universal-value-typeswitch')}>
-        <Button onClick={handleSwitch}>
-          <Icon type="switch" />
-        </Button>
-        <MenuButton size="small" type="secondary" onItemClick={handleSwitchTo}>
-          {this.props.types.map((item) => (
-            <MenuButton.Item key={item}>{TYPE_LABEL_MAP[item]}</MenuButton.Item>
-          ))}
-        </MenuButton>
-      </Button.Group>
+      <Space.Compact
+        className={generateClassName('universal-value-typeswitch')}
+      >
+        <Button size="small" icon={<SwapOutlined />} onClick={handleSwitch} />
+        <Dropdown
+          menu={{
+            items: this.props.types.map((item) => ({
+              key: item,
+              label: TYPE_LABEL_MAP[item],
+            })),
+            onClick: ({ key }) => handleSwitchTo(key),
+          }}
+        >
+          <Button size="small" icon={<DownOutlined />} />
+        </Dropdown>
+      </Space.Compact>
     )
   }
 
@@ -202,9 +205,8 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
     if (_isArray(types) && types.length > 1) {
       return (
         <Select
-          followTrigger
           className="param-value-type"
-          dataSource={types.map((item) => ({
+          options={types.map((item) => ({
             label: TYPE_LABEL_MAP[item],
             value: item,
           }))}
@@ -243,7 +245,7 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
         {type === 'string' && (
           <Input
             className={generateClassName('universal-value-string')}
-            onChange={this.handleChange}
+            onChange={(e) => this.handleChange(e.target.value)}
             value={value as string}
           />
         )}
@@ -255,10 +257,10 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
           />
         )}
         {type === 'number' && (
-          <NumberPicker
+          <InputNumber
             className={generateClassName('universal-value-number')}
             onChange={this.handleChange}
-            value={value as string}
+            value={value as number}
           />
         )}
         {type === 'jsonstring' && (
@@ -301,6 +303,4 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
   }
 }
 
-export const ParamValue = connect(ParamValueComp)
-
-ParamValue.displayName = 'ParamValue'
+export const ParamValue = ParamValueComp

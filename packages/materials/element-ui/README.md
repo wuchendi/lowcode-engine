@@ -107,7 +107,7 @@ The `codegen` manifest is what the code generator
 
 ```bash
 pnpm -C packages/materials/element-ui build   # dist/
-pnpm dev --watch element-ui   # from the repository root: rebuild on change, next to the designer
+pnpm dev:vue --watch element-ui   # from the repository root: rebuild on change, next to the designer
 ```
 
 ## License

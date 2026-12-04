@@ -1,17 +1,15 @@
-import { Collapse, Range, Select } from '@alifd/next'
+import { Select, Slider } from 'antd'
 import * as React from 'react'
 import { useEffect, useState } from 'react'
 import ColorInput from '../../components/color-input'
 import Icon from '../../components/icon'
 import NumberInput from '../../components/number'
 import Row from '../../components/row'
+import Section from '../../components/section'
 import { addUnit, removeUnit, unifyStyle } from '../../utils'
 import type { onStyleChange, StyleChange, StyleData } from '../../utils/types'
 import { intlLocal } from './locale'
-import './index.less'
-
-const Option = Select.Option
-const Panel = Collapse.Panel
+import './index.css'
 
 const borderConfig = intlLocal()
 
@@ -195,323 +193,299 @@ export default (props: fontProps) => {
   //insetShadow会在第一位插入inset字符串，使所有阴影样式的序号+1
   const insetBoxShadowShift = shadow === 'insetShadow' ? 1 : 0
   return (
-    <Collapse defaultExpandedKeys={['0']}>
-      <Panel title={borderConfig.title} className="border-style-container">
-        <Row
-          title={borderType.title}
-          dataList={borderType.dataList}
-          styleKey={'borderType'}
-          {...props}
-          onStyleChange={onChangeBorderType}
-          value={selBorderType}
-        />
+    <Section title={borderConfig.title} className="border-style-container">
+      <Row
+        title={borderType.title}
+        dataList={borderType.dataList}
+        styleKey={'borderType'}
+        {...props}
+        onStyleChange={onChangeBorderType}
+        value={selBorderType}
+      />
 
-        {selBorderType == 'fixedBorder' && (
-          <Row title={' '} styleKey="borderRadius" {...props}>
-            <div className="radius-container">
-              <Range
+      {selBorderType == 'fixedBorder' && (
+        <Row title={' '} styleKey="borderRadius" {...props}>
+          <div className="radius-container">
+            <Slider
+              max={BORDER_MAX}
+              value={removeUnit(styleData.borderRadius) ?? undefined}
+              onChange={(val) =>
+                onRangeChange('borderRadius', Number(val), unit)
+              }
+            />
+
+            <NumberInput
+              styleKey="borderRadius"
+              style={{ minWidth: '80px', marginLeft: '5px' }}
+              {...props}
+              max={BORDER_MAX}
+            />
+          </div>
+        </Row>
+      )}
+
+      {selBorderType == 'partBorder' && (
+        <>
+          <Row
+            title={' '}
+            styleKey="borderRadius"
+            {...props}
+            contentStyle={{ justifyContent: 'space-between' }}
+          >
+            <div className="row-item">
+              <Icon type="icon-radius-upleft" className="radius-icon" />
+              <NumberInput
                 max={BORDER_MAX}
-                value={removeUnit(styleData.borderRadius) ?? undefined}
-                onChange={(val) =>
-                  onRangeChange('borderRadius', Number(val), unit)
+                min={0}
+                styleKey={borderRadiusMap.borderTopLeftRadius}
+                {...props}
+                style={{ width: '68px' }}
+                onChangeFunction={(styleKey, val, unit) =>
+                  onPartBorderRadiusChange(styleKey, val, unit, styleData)
                 }
               />
-
+            </div>
+            <div className="row-item">
+              <Icon type="icon-radius-upright" className="radius-icon" />
               <NumberInput
-                styleKey="borderRadius"
-                style={{ minWidth: '80px', marginLeft: '5px' }}
-                {...props}
                 max={BORDER_MAX}
+                styleKey={borderRadiusMap.borderTopRightRadius}
+                {...props}
+                style={{ width: '68px' }}
+                onChangeFunction={(styleKey, val, unit) =>
+                  onPartBorderRadiusChange(styleKey, val, unit, styleData)
+                }
               />
             </div>
           </Row>
-        )}
+          <Row
+            title={' '}
+            styleKey="borderRadius"
+            {...props}
+            contentStyle={{ justifyContent: 'space-between' }}
+          >
+            <div className="row-item">
+              <Icon type="icon-radius-bottomleft" className="radius-icon" />
+              <NumberInput
+                max={BORDER_MAX}
+                styleKey={borderRadiusMap.borderBottomLeftRadius}
+                {...props}
+                style={{ width: '68px' }}
+                onChangeFunction={(styleKey, val, unit) =>
+                  onPartBorderRadiusChange(styleKey, val, unit, styleData)
+                }
+              />
+            </div>
+            <div className="row-item">
+              <Icon type="icon-radius-bottomright" className="radius-icon" />
+              <NumberInput
+                max={BORDER_MAX}
+                styleKey={borderRadiusMap.borderBottomRightRadius}
+                {...props}
+                onChangeFunction={(styleKey, val, unit) =>
+                  onPartBorderRadiusChange(styleKey, val, unit, styleData)
+                }
+                style={{ width: '68px' }}
+              />
+            </div>
+          </Row>
+        </>
+      )}
 
-        {selBorderType == 'partBorder' && (
-          <>
-            <Row
-              title={' '}
-              styleKey="borderRadius"
-              {...props}
-              contentStyle={{ justifyContent: 'space-between' }}
-            >
-              <div className="row-item">
-                <Icon type="icon-radius-upleft" className="radius-icon" />
+      <Row title={borderConfig.title} styleKey="border" {...props}>
+        <div className="border-container">
+          <div className="border-icon-container">
+            <div className="top-icon-container">
+              <div
+                className={
+                  borderDirection === BorderDirectionMap.borderTop
+                    ? 'sel-icon icon-container'
+                    : 'icon-container'
+                }
+                onClick={() => onIconClick('borderTop')}
+              >
+                <Icon type="icon--shangbiankuang" />
+              </div>
+            </div>
+            <div className="center-icon-container">
+              <div
+                className={
+                  borderDirection === BorderDirectionMap.borderLeft
+                    ? 'sel-icon icon-container'
+                    : 'icon-container'
+                }
+                onClick={() => onIconClick('borderLeft')}
+              >
+                <Icon type="icon--zuobiankuang" />
+              </div>
+
+              <div
+                className={
+                  borderDirection === 'border'
+                    ? 'sel-icon icon-container'
+                    : 'icon-container'
+                }
+                onClick={() => onIconClick('border')}
+              >
+                <Icon type="icon--quanbubiankuang" />
+              </div>
+              <div
+                className={
+                  borderDirection === BorderDirectionMap.borderRight
+                    ? 'sel-icon icon-container'
+                    : 'icon-container'
+                }
+                onClick={() => onIconClick('borderRight')}
+              >
+                <Icon type="icon--youbiankuang" />
+              </div>
+            </div>
+            <div className="bottom-icon-container">
+              <div
+                className={
+                  borderDirection === BorderDirectionMap.borderBottom
+                    ? 'sel-icon icon-container'
+                    : 'icon-container'
+                }
+                onClick={() => onIconClick('borderBottom')}
+              >
+                <Icon type="icon--xiabiankuang" />
+              </div>
+            </div>
+          </div>
+
+          <div className="border-right-container">
+            {borderDirection && (
+              <>
                 <NumberInput
-                  max={BORDER_MAX}
                   min={0}
-                  styleKey={borderRadiusMap.borderTopLeftRadius}
+                  max={30}
+                  className="border-width"
+                  styleKey={borderDirection + 'Width'}
                   {...props}
-                  style={{ width: '68px' }}
-                  onChangeFunction={(styleKey, val, unit) =>
-                    onPartBorderRadiusChange(styleKey, val, unit, styleData)
-                  }
                 />
-              </div>
-              <div className="row-item">
-                <Icon type="icon-radius-upright" className="radius-icon" />
-                <NumberInput
-                  max={BORDER_MAX}
-                  styleKey={borderRadiusMap.borderTopRightRadius}
-                  {...props}
-                  style={{ width: '68px' }}
-                  onChangeFunction={(styleKey, val, unit) =>
-                    onPartBorderRadiusChange(styleKey, val, unit, styleData)
-                  }
+                <ColorInput styleKey={borderDirection + 'Color'} {...props} />
+                <Select
+                  allowClear
+                  style={{ marginTop: '10px' }}
+                  value={styleData[`${borderDirection}Style`]}
+                  onChange={(value) => {
+                    onBorderTypeChange(
+                      `${borderDirection}Style`,
+                      value == null ? '' : String(value),
+                    )
+                  }}
+                  options={['solid', 'dashed', 'dotted'].map((value) => ({
+                    label: value,
+                    value,
+                  }))}
                 />
-              </div>
-            </Row>
-            <Row
-              title={' '}
-              styleKey="borderRadius"
-              {...props}
-              contentStyle={{ justifyContent: 'space-between' }}
-            >
-              <div className="row-item">
-                <Icon type="icon-radius-bottomleft" className="radius-icon" />
-                <NumberInput
-                  max={BORDER_MAX}
-                  styleKey={borderRadiusMap.borderBottomLeftRadius}
-                  {...props}
-                  style={{ width: '68px' }}
-                  onChangeFunction={(styleKey, val, unit) =>
-                    onPartBorderRadiusChange(styleKey, val, unit, styleData)
-                  }
-                />
-              </div>
-              <div className="row-item">
-                <Icon type="icon-radius-bottomright" className="radius-icon" />
-                <NumberInput
-                  max={BORDER_MAX}
-                  styleKey={borderRadiusMap.borderBottomRightRadius}
-                  {...props}
-                  onChangeFunction={(styleKey, val, unit) =>
-                    onPartBorderRadiusChange(styleKey, val, unit, styleData)
-                  }
-                  style={{ width: '68px' }}
-                />
-              </div>
-            </Row>
-          </>
-        )}
-
-        <Row title={borderConfig.title} styleKey="border" {...props}>
-          <div className="border-container">
-            <div className="border-icon-container">
-              <div className="top-icon-container">
-                <div
-                  className={
-                    borderDirection === BorderDirectionMap.borderTop
-                      ? 'sel-icon icon-container'
-                      : 'icon-container'
-                  }
-                  onClick={() => onIconClick('borderTop')}
-                >
-                  <Icon type="icon--shangbiankuang" />
-                </div>
-              </div>
-              <div className="center-icon-container">
-                <div
-                  className={
-                    borderDirection === BorderDirectionMap.borderLeft
-                      ? 'sel-icon icon-container'
-                      : 'icon-container'
-                  }
-                  onClick={() => onIconClick('borderLeft')}
-                >
-                  <Icon type="icon--zuobiankuang" />
-                </div>
-
-                <div
-                  className={
-                    borderDirection === 'border'
-                      ? 'sel-icon icon-container'
-                      : 'icon-container'
-                  }
-                  onClick={() => onIconClick('border')}
-                >
-                  <Icon type="icon--quanbubiankuang" />
-                </div>
-                <div
-                  className={
-                    borderDirection === BorderDirectionMap.borderRight
-                      ? 'sel-icon icon-container'
-                      : 'icon-container'
-                  }
-                  onClick={() => onIconClick('borderRight')}
-                >
-                  <Icon type="icon--youbiankuang" />
-                </div>
-              </div>
-              <div className="bottom-icon-container">
-                <div
-                  className={
-                    borderDirection === BorderDirectionMap.borderBottom
-                      ? 'sel-icon icon-container'
-                      : 'icon-container'
-                  }
-                  onClick={() => onIconClick('borderBottom')}
-                >
-                  <Icon type="icon--xiabiankuang" />
-                </div>
-              </div>
-            </div>
-
-            <div className="border-right-container">
-              {borderDirection && (
-                <>
-                  <NumberInput
-                    min={0}
-                    max={30}
-                    className="border-width"
-                    styleKey={borderDirection + 'Width'}
-                    {...props}
-                  />
-                  <ColorInput styleKey={borderDirection + 'Color'} {...props} />
-                  <Select
-                    hasClear
-                    style={{ marginTop: '10px' }}
-                    value={styleData[`${borderDirection}Style`]}
-                    onChange={(value) => {
-                      onBorderTypeChange(
-                        `${borderDirection}Style`,
-                        value == null ? '' : String(value),
-                      )
-                    }}
-                  >
-                    <Option value="solid">solid</Option>
-                    <Option value="dashed">dashed</Option>
-                    <Option value="dotted">dotted</Option>
-                  </Select>
-                </>
-              )}
-            </div>
-          </div>
-        </Row>
-        <Row
-          title={shadowType.title}
-          dataList={shadowType.dataList}
-          styleKey={'shadowType'}
-          {...props}
-          onStyleChange={(type) => {
-            const shadowPosition = type[0]?.value
-            onBoxShadowChange(
-              'boxShadow',
-              shadowPosition,
-              undefined,
-              undefined,
-              shadowPosition == null ? undefined : String(shadowPosition),
-            )
-          }}
-          value={shadow}
-        ></Row>
-        <div className="shadow-container">
-          <div className="shadow-color-container">
-            <span className="shadow-color-title">
-              {borderConfig.shadowColor}
-            </span>
-            <ColorInput
-              {...props}
-              styleKey="boxShadow"
-              color={
-                String(styleData['boxShadow'] ?? '').split(' ')[
-                  insetBoxShadowShift + 4
-                ]
-              }
-              onStyleChange={(color) => {
-                onBoxShadowChange(
-                  'boxShadow',
-                  color?.[0].value,
-                  insetBoxShadowShift + 4,
-                  undefined,
-                  undefined,
-                  true,
-                )
-              }}
-            />
-          </div>
-          <div className="shadow-size-container">
-            <div className="shadow-size-x">
-              <span className="shadow-size-x-title">x</span>
-              <NumberInput
-                style={{ marginRight: '4px' }}
-                styleKey="boxShadow"
-                {...props}
-                onChangeFunction={(styleKey, val, unit) =>
-                  onBoxShadowChange(
-                    styleKey,
-                    val,
-                    insetBoxShadowShift + 0,
-                    unit,
-                  )
-                }
-                multiProp={insetBoxShadowShift + 0}
-                defaultPlaceholder={'0'}
-              />
-            </div>
-            <div className="shadow-size-y">
-              <span className="shadow-size-y-title">y</span>
-              <NumberInput
-                styleKey="boxShadow"
-                {...props}
-                onChangeFunction={(styleKey, val, unit) =>
-                  onBoxShadowChange(
-                    styleKey,
-                    val,
-                    insetBoxShadowShift + 1,
-                    unit,
-                  )
-                }
-                multiProp={insetBoxShadowShift + 1}
-                defaultPlaceholder={'0'}
-              />
-            </div>
-          </div>
-          <div className="shadow-config-container">
-            <div className="shadow-blur-container">
-              <div className="shadow-blur-container-title">
-                {borderConfig.blur}
-              </div>
-              <NumberInput
-                style={{ marginRight: '4px' }}
-                min={2}
-                styleKey="boxShadow"
-                {...props}
-                onChangeFunction={(styleKey, val, unit) =>
-                  onBoxShadowChange(
-                    styleKey,
-                    val,
-                    insetBoxShadowShift + 2,
-                    unit,
-                  )
-                }
-                multiProp={insetBoxShadowShift + 2}
-                defaultPlaceholder={'0'}
-              />
-            </div>
-            <div className="shadow-extend-container">
-              <div className="shadow-extend-container-title">
-                {borderConfig.spread}
-              </div>
-              <NumberInput
-                styleKey="boxShadow"
-                min={3}
-                {...props}
-                onChangeFunction={(styleKey, val, unit) =>
-                  onBoxShadowChange(
-                    styleKey,
-                    val,
-                    insetBoxShadowShift + 3,
-                    unit,
-                  )
-                }
-                multiProp={insetBoxShadowShift + 3}
-                defaultPlaceholder={'0'}
-              />
-            </div>
+              </>
+            )}
           </div>
         </div>
-      </Panel>
-    </Collapse>
+      </Row>
+      <Row
+        title={shadowType.title}
+        dataList={shadowType.dataList}
+        styleKey={'shadowType'}
+        {...props}
+        onStyleChange={(type) => {
+          const shadowPosition = type[0]?.value
+          onBoxShadowChange(
+            'boxShadow',
+            shadowPosition,
+            undefined,
+            undefined,
+            shadowPosition == null ? undefined : String(shadowPosition),
+          )
+        }}
+        value={shadow}
+      ></Row>
+      <div className="shadow-container">
+        <div className="shadow-color-container">
+          <span className="shadow-color-title">{borderConfig.shadowColor}</span>
+          <ColorInput
+            {...props}
+            styleKey="boxShadow"
+            color={
+              String(styleData['boxShadow'] ?? '').split(' ')[
+                insetBoxShadowShift + 4
+              ]
+            }
+            onStyleChange={(color) => {
+              onBoxShadowChange(
+                'boxShadow',
+                color?.[0].value,
+                insetBoxShadowShift + 4,
+                undefined,
+                undefined,
+                true,
+              )
+            }}
+          />
+        </div>
+        <div className="shadow-size-container">
+          <div className="shadow-size-x">
+            <span className="shadow-size-x-title">x</span>
+            <NumberInput
+              style={{ marginRight: '4px' }}
+              styleKey="boxShadow"
+              {...props}
+              onChangeFunction={(styleKey, val, unit) =>
+                onBoxShadowChange(styleKey, val, insetBoxShadowShift + 0, unit)
+              }
+              multiProp={insetBoxShadowShift + 0}
+              defaultPlaceholder={'0'}
+            />
+          </div>
+          <div className="shadow-size-y">
+            <span className="shadow-size-y-title">y</span>
+            <NumberInput
+              styleKey="boxShadow"
+              {...props}
+              onChangeFunction={(styleKey, val, unit) =>
+                onBoxShadowChange(styleKey, val, insetBoxShadowShift + 1, unit)
+              }
+              multiProp={insetBoxShadowShift + 1}
+              defaultPlaceholder={'0'}
+            />
+          </div>
+        </div>
+        <div className="shadow-config-container">
+          <div className="shadow-blur-container">
+            <div className="shadow-blur-container-title">
+              {borderConfig.blur}
+            </div>
+            <NumberInput
+              style={{ marginRight: '4px' }}
+              min={2}
+              styleKey="boxShadow"
+              {...props}
+              onChangeFunction={(styleKey, val, unit) =>
+                onBoxShadowChange(styleKey, val, insetBoxShadowShift + 2, unit)
+              }
+              multiProp={insetBoxShadowShift + 2}
+              defaultPlaceholder={'0'}
+            />
+          </div>
+          <div className="shadow-extend-container">
+            <div className="shadow-extend-container-title">
+              {borderConfig.spread}
+            </div>
+            <NumberInput
+              styleKey="boxShadow"
+              min={3}
+              {...props}
+              onChangeFunction={(styleKey, val, unit) =>
+                onBoxShadowChange(styleKey, val, insetBoxShadowShift + 3, unit)
+              }
+              multiProp={insetBoxShadowShift + 3}
+              defaultPlaceholder={'0'}
+            />
+          </div>
+        </div>
+      </div>
+    </Section>
   )
 }

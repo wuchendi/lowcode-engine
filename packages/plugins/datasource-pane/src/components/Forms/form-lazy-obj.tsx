@@ -1,136 +1,95 @@
-import { Button, MenuButton } from '@alifd/next'
-import { isJSFunction } from '@cdlab996/lowcode-types'
-import type { VoidField } from '@formily/core'
-import { FormItem, FormLayout } from '@formily/next'
-import {
-  createSchemaField,
-  observer,
-  useField,
-  useFieldSchema,
-} from '@formily/react'
-import _pick from 'lodash/pick'
-import React, { useCallback, useMemo, useState } from 'react'
+import { DownOutlined } from '@ant-design/icons'
+import { isJSFunction } from '@cdlab996/lowcode-utils'
+import { Button, Dropdown, Form } from 'antd'
+import _cloneDeep from 'lodash/cloneDeep'
+import React, { useState } from 'react'
+import type { FieldDesc } from '../../utils/form-schema'
 import { generateClassName } from '../../utils/misc'
 import { RemoveBtn } from './form-lazy-obj-remove-btn'
 import { JSFunction } from './jsFunction'
 
-const { Item: MenuButtonItem } = MenuButton
-
 export interface FormLazyObjProps {
-  addText: string
-  defaultPropertyKeys: string[]
+  /** The optional fields (handler functions), added one by one. */
+  fields: FieldDesc[]
+  title?: string
+  addText?: string
+  disabled?: boolean
 }
 
-export const FormLazyObj = observer((props: FormLazyObjProps) => {
-  const { addText = '添加' } = props
-
-  const field = useField<VoidField>()
-
-  const schema = useFieldSchema()
-
-  const [selectedProperties, setSelectedProperties] = useState<string[]>(() => {
-    // 自动回填数据处理函数
-    return Object.keys(schema.properties || {}).filter((property) => {
-      return isJSFunction(field.form.values[property])
-    })
-  })
-
-  const properties = useMemo(() => {
-    return Object.keys(schema.properties || {})
-      .filter((i) => selectedProperties.indexOf(i) === -1)
-      .map((propertyKey) => ({
-        label: schema.properties?.[propertyKey].title,
-        value: propertyKey,
-      }))
-  }, [schema, selectedProperties])
-
-  const handleAdd = useCallback((propertyKey) => {
-    setSelectedProperties((selectedProperties) =>
-      selectedProperties.concat(propertyKey),
-    )
-  }, [])
-
-  /* 改成formily内部支持 */
-  const handleRemove = useCallback(
-    (propertyKey) => {
-      field?.form
-        ?.query(propertyKey)
-        ?.take()
-        ?.setState((state) => {
-          state.visible = !state.visible
-        })
-      // setSelectedProperties((selectedProperties) =>
-      //   selectedProperties.filter((i) => i !== propertyKey)
-      // );
-    },
-    [field],
+/** Optional handler fields: only the ones added (or already set) show. */
+export function FormLazyObj({
+  fields,
+  title,
+  addText = '选择添加',
+  disabled,
+}: FormLazyObjProps) {
+  const form = Form.useFormInstance()
+  const [selected, setSelected] = useState<string[]>(() =>
+    fields
+      .filter((field) => isJSFunction(form.getFieldValue(field.path)))
+      .map((field) => field.path.join('.')),
   )
 
-  const addition = useMemo(() => {
-    if (properties.length === 0) return null
-    if (properties.length === 1) {
-      return (
-        <Button onClick={() => handleAdd(properties[0].value)}>
-          {addText}
-        </Button>
-      )
+  const add = (key: string) => {
+    const field = fields.find((item) => item.path.join('.') === key)
+    if (!field) return
+    if (form.getFieldValue(field.path) === undefined) {
+      form.setFieldValue(field.path, _cloneDeep(field.default))
     }
-    return (
-      <MenuButton label={addText} onItemClick={handleAdd} autoWidth={false}>
-        {properties.map((prop) => (
-          <MenuButtonItem key={prop.value}>{prop.label}</MenuButtonItem>
-        ))}
-      </MenuButton>
-    )
-  }, [properties, addText, handleAdd])
+    setSelected((keys) => keys.concat(key))
+  }
 
-  const content = useMemo(() => {
-    const SchemaField = createSchemaField({
-      // TODO
-      components: { JSFunction, FormLayout, FormItem },
-    })
-    const schemaJSON = schema.toJSON()
-    const schemaProperties = _pick(schemaJSON.properties, selectedProperties)
+  const remove = (key: string) => {
+    form.setFieldValue(key.split('.'), undefined)
+    setSelected((keys) => keys.filter((item) => item !== key))
+  }
 
-    return (
-      <SchemaField
-        schema={{
-          ...schemaJSON,
-          type: 'void',
-          'x-component': 'FormLayout',
-          'x-component-props': {},
-          properties: Object.keys(schemaProperties).reduce((acc, cur) => {
-            acc[cur] = {
-              ...schemaProperties[cur],
-              'x-decorator-props': {
-                labelCol: 24,
-                labelAlign: 'left',
-                wrapperCol: 24,
-                layout: 'vertical',
-                wrapperStyle: {
-                  justifyContent: 'space-bewteen',
-                  alignItems: 'flex-start',
-                },
-                addonAfter: (
-                  <RemoveBtn propertyKey={cur} onClick={handleRemove} />
-                ),
-              },
-            }
-            return acc
-          }, {}),
-        }}
-      />
-    )
-  }, [schema, selectedProperties, handleRemove])
+  const rest = fields.filter(
+    (field) => !selected.includes(field.path.join('.')),
+  )
 
   return (
-    <div className={generateClassName('form-lazy-obj')}>
-      {addition}
-      {content}
-    </div>
+    <Form.Item label={title}>
+      <div className={generateClassName('form-lazy-obj')}>
+        {rest.length > 0 && !disabled && (
+          <Dropdown
+            menu={{
+              items: rest.map((field) => ({
+                key: field.path.join('.'),
+                label: field.title,
+              })),
+              onClick: ({ key }) => add(key),
+            }}
+          >
+            <Button>
+              {addText} <DownOutlined />
+            </Button>
+          </Dropdown>
+        )}
+        {fields
+          .filter((field) => selected.includes(field.path.join('.')))
+          .map((field) => {
+            const key = field.path.join('.')
+            return (
+              <div
+                key={key}
+                className={generateClassName('form-lazy-obj-item')}
+              >
+                <div className={generateClassName('form-lazy-obj-title')}>
+                  <span>{field.title}</span>
+                  {!disabled && (
+                    <RemoveBtn propertyKey={key} onClick={remove} />
+                  )}
+                </div>
+                <Form.Item name={field.path} noStyle>
+                  <JSFunction
+                    className={generateClassName('form-lazy-obj-editor')}
+                  />
+                </Form.Item>
+              </div>
+            )
+          })}
+      </div>
+    </Form.Item>
   )
-})
-
-FormLazyObj.displayName = 'ArrayCollapse'
-
-export default FormLazyObj
+}

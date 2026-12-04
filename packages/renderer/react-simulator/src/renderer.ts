@@ -1,7 +1,9 @@
 import React from 'react'
 import type { ReactInstance } from 'react'
 import { createElement } from 'react'
-import { render as reactRender } from 'react-dom'
+import { flushSync } from 'react-dom'
+import type { Root } from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import { host } from './host'
 import SimulatorRendererView from './renderer-view'
 import {
@@ -23,7 +25,6 @@ import {
   setNativeSelection,
   buildComponents,
   getSubComponent,
-  compatibleLegaoSchema,
   isPlainObject,
   AssetLoader,
   getProjectUtils,
@@ -108,8 +109,9 @@ export class DocumentInstance {
     return null
   }
 
+  /** Route of the document: its file name (`index`, `/about`) as a path. */
   get path(): string {
-    return `/${this.document.fileName}`
+    return `/${(this.document.fileName ?? '').replace(/^\/+/, '')}`
   }
 
   get id() {
@@ -273,6 +275,9 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
 
   private _running = false
 
+  /** The React root of the canvas, created by `run()`. */
+  root: Root | undefined
+
   constructor() {
     makeObservable(this)
     this.autoRender = host.autoRender
@@ -333,8 +338,10 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
     })
     this.history = history
     history.listen((location) => {
-      const docId = location.pathname.slice(1)
-      docId && host.project.open(docId)
+      const instance = [...documentInstanceMap.values()].find(
+        (item) => item.path === location.pathname,
+      )
+      if (instance) host.project.open(instance.id)
     })
     host.componentsConsumer.consume(async (componentsAsset) => {
       if (componentsAsset) {
@@ -469,7 +476,6 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   ): Component | null {
     const _schema: IPublicTypeProjectSchema<IPublicTypeComponentSchema> = {
       ...schema,
-      componentsTree: schema.componentsTree.map(compatibleLegaoSchema),
     }
 
     const componentsTreeSchema = _schema.componentsTree[0]
@@ -546,9 +552,12 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
     document.documentElement.classList.add('engine-page')
     document.body.classList.add('engine-document') // important! Stylesheet.invoke depends
 
-    reactRender(
-      createElement(SimulatorRendererView, { rendererContainer: this }),
-      container,
+    this.root = createRoot(container)
+    // Synchronously: the host reads the rendered instances once ready
+    flushSync(() =>
+      this.root!.render(
+        createElement(SimulatorRendererView, { rendererContainer: this }),
+      ),
     )
     host.project.setRendererReady(this)
   }

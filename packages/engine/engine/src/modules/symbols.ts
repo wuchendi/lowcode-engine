@@ -1,8 +1,6 @@
 import {
-  designerCabinSymbol,
   designerSymbol,
   documentSymbol,
-  editorCabinSymbol,
   editorSymbol,
   nodeChildrenSymbol,
   nodeSymbol,
@@ -12,7 +10,6 @@ import {
   settingTopEntrySymbol,
   simulatorHostSymbol,
   simulatorRenderSymbol,
-  skeletonCabinSymbol,
   skeletonItemSymbol,
   skeletonSymbol,
 } from '@cdlab996/lowcode-shell'
@@ -27,9 +24,6 @@ export default {
   designerSymbol,
   settingPropEntrySymbol: settingFieldSymbol,
   settingTopEntrySymbol,
-  designerCabinSymbol,
-  editorCabinSymbol,
-  skeletonCabinSymbol,
   propSymbol,
   simulatorHostSymbol,
   skeletonItemSymbol,

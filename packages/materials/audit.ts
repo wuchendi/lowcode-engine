@@ -68,7 +68,8 @@ export interface AuditInput {
   dir: string
   metas: Record<string, { default: Meta }>
   library: Record<string, any>
-  vue: 2 | 3
+  /** Vue version of the library; none for React (its prop names are type-checked). */
+  vue?: 2 | 3
   /** Prefix every docUrl starts with. */
   docs: string
 }
@@ -100,7 +101,13 @@ export function auditMetas({
   for (const { default: meta } of Object.values(metas)) {
     const component = meta.componentName
     const report = (issue: string) => issues.push({ component, issue })
-    const source = manifest.exports[component]
+    // React: `Typography.Text` is the `Text` static of the `Typography` export
+    const [top, ...statics] = component.split('.')
+    const source =
+      manifest.exports[component] ??
+      (statics.length && manifest.exports[top]
+        ? { ...manifest.exports[top], subName: statics.join('.') }
+        : undefined)
     if (!source) {
       report('not exported by the material entry')
       continue
@@ -121,7 +128,7 @@ export function auditMetas({
       else if (shot.startsWith('./') && !existsSync(join(dir, shot)))
         report(`screenshot ${shot} is missing`)
     }
-    const declared = propsOf(comp)
+    const declared = vue ? propsOf(comp) : undefined
     const configure = meta.configure as {
       props?: any[]
       supports?: { events?: any[] }
@@ -140,14 +147,14 @@ export function auditMetas({
           : name.startsWith('v-model:')
             ? camel(name.slice(8))
             : name
-      if (!declared.has(target) && !NATIVE_ATTRS.has(target))
+      if (declared && !declared.has(target) && !NATIVE_ATTRS.has(target))
         report(`prop ${name} is not declared`)
     }
     for (const event of configure.supports?.events ?? []) {
       const name = String(event.name ?? event)
       // Vue 3 only calls camelCase handlers of camelCase emits (`onExpandChange`);
       // wrappers forward undeclared events to the component they render
-      const valid = vue === 3 ? /^on[A-Z][A-Za-z0-9]*$/ : /^on[A-Z][\w-]*$/
+      const valid = vue === 2 ? /^on[A-Z][\w-]*$/ : /^on[A-Z][A-Za-z0-9]*$/
       if (!valid.test(name)) report(`event ${name} is not a handler name`)
     }
   }

@@ -1,30 +1,18 @@
-import { Button, Message } from '@alifd/next'
-import { common } from '@cdlab996/lowcode-engine'
 import type {
   IPublicApiEvent as Event,
   InterpretDataSourceConfig,
   IPublicApiProject as Project,
   IPublicApiSetters as Setters,
 } from '@cdlab996/lowcode-types'
-import _get from 'lodash/get'
-import _isEmpty from 'lodash/isEmpty'
-import _isFunction from 'lodash/isFunction'
-import _set from 'lodash/set'
+import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { Alert, Button } from 'antd'
 import React, { PureComponent } from 'react'
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
 import { ErrorBoundary } from 'react-error-boundary'
 import type Logger from 'zen-logger'
-import { DataSourceFilter } from '../components/DataSourceFilter'
-import { DataSourceImportPluginCode } from '../components/DataSourceImportPluginCode'
-import { DataSourceList } from '../components/DataSourceList'
-import { DroppableDataSourceListItem } from '../components/DataSourceListItem'
-import { JSFunctionComp } from '../components/Forms'
-import type {
-  DataSourceConfig,
-  DataSourcePaneImportPlugin,
-  DataSourceType,
-} from '../types'
+import { DataSourceImport } from '../components/DataSourceImport'
+import type { DataSourcePaneImportPlugin, DataSourceType } from '../types'
 import { EditorContext } from '../utils/editor-context'
 import { mergeTwoObjectListByKey } from '../utils/misc'
 import { DataSourcePaneContext } from '../utils/panel-context'
@@ -32,13 +20,11 @@ import { correctSchema, isSchemaValid } from '../utils/schema'
 import { createStateService } from '../utils/stateMachine'
 import { DataSourcePane } from './DataSourcePane'
 
-import './index.scss'
+import './index.css'
 
 export interface DataSource {
   list: InterpretDataSourceConfig[]
 }
-
-export { DataSourceForm } from '../components/DataSourceForm'
 
 const PLUGIN_NAME = 'dataSourcePane'
 
@@ -48,11 +34,7 @@ export interface DataSourcePanePluginProps {
   setters: Setters | null
   importPlugins?: DataSourcePaneImportPlugin[]
   dataSourceTypes: DataSourceType[]
-  exportPlugins?: DataSourcePaneImportPlugin[]
   logger: Logger
-  // 测试用
-  defaultSchema?: DataSource | (() => DataSource)
-  onSchemaChange?: (schema: DataSource) => void
   onError?: (error: Error) => void
 }
 
@@ -60,20 +42,17 @@ export interface DataSourcePanePluginState {
   /** 面板是否打开 */
   active: boolean
   panelKey: number
+  /** The document being edited */
+  docId?: string
 }
-
-export type { DataSourceConfig, DataSourcePaneImportPlugin, DataSourceType }
 
 const BUILTIN_IMPORT_PLUGINS: DataSourcePaneImportPlugin[] = [
   {
     name: 'default',
     title: '源码',
-    component: DataSourceImportPluginCode,
+    component: DataSourceImport,
   },
 ]
-
-// TODO
-export function createDataSourcePane() {}
 
 // The merged plugin lists and the schema are untyped records here
 const DataSourcePaneView = DataSourcePane as unknown as React.ComponentType<any>
@@ -87,15 +66,17 @@ export default class DataSourcePanePlugin extends PureComponent<
   static defaultProps = {
     dataSourceTypes: [],
     importPlugins: [],
-    exportPlugins: [],
   }
 
   stateService = createStateService()
 
-  state = {
+  state: DataSourcePanePluginState = {
     active: false,
     panelKey: 1,
+    docId: this.props.project.currentDocument?.id,
   }
+
+  private disposeDocument?: () => void
 
   constructor(props: DataSourcePanePluginProps) {
     super(props)
@@ -114,31 +95,28 @@ export default class DataSourcePanePlugin extends PureComponent<
         this.setState({ active: false })
       }
     })
-
-    this.handleSchemaChange.bind(this)
   }
 
   componentDidMount() {
     this.stateService.start()
+    this.disposeDocument = this.props.project.onChangeDocument((doc) =>
+      this.setState({ docId: doc.id }),
+    )
   }
 
   componentWillUnmount() {
     this.stateService.stop()
+    this.disposeDocument?.()
   }
 
+  /** Saves the data sources into the document being edited. */
   handleSchemaChange = (schema: DataSource) => {
-    const { project, onSchemaChange } = this.props
-    if (project) {
-      const docSchema = project.exportSchema(
-        common.designerCabin.TransformStage.Save,
-      )
-      if (!_isEmpty(docSchema)) {
-        _set(docSchema, 'componentsTree[0].dataSource', schema)
-        project.importSchema(docSchema)
-      }
-    }
-
-    onSchemaChange?.(schema)
+    const { project } = this.props
+    const doc = project.currentDocument
+    const root = doc?.exportSchema(IPublicEnumTransformStage.Save)
+    if (!doc || !root) return
+    doc.importSchema({ ...root, dataSource: schema })
+    project.simulatorHost?.renderer?.rerender()
   }
 
   handleReset = () => {
@@ -148,27 +126,19 @@ export default class DataSourcePanePlugin extends PureComponent<
   render() {
     const {
       importPlugins,
-      exportPlugins,
       dataSourceTypes,
-      defaultSchema,
       project,
       logger,
       onError,
       setters,
     } = this.props
-    const { active, panelKey } = this.state
+    const { active, panelKey, docId } = this.state
 
     if (!active) return null
 
-    const projectSchema =
-      project.exportSchema(common.designerCabin.TransformStage.Save) ?? {}
-    let schema = defaultSchema
-    if (_isFunction(defaultSchema)) {
-      schema = defaultSchema()
-    }
-    if (!schema) {
-      schema = _get(projectSchema, 'componentsTree[0].dataSource')
-    }
+    let schema = project.currentDocument?.exportSchema(
+      IPublicEnumTransformStage.Save,
+    )?.dataSource as DataSource | undefined
     if (!isSchemaValid(schema)) {
       logger.warn('发现不合法的 schema', schema)
       schema = correctSchema(schema)
@@ -176,7 +146,7 @@ export default class DataSourcePanePlugin extends PureComponent<
     }
 
     return (
-      <EditorContext.Provider value={{ project, logger, setters }}>
+      <EditorContext.Provider value={{ setters }}>
         <DataSourcePaneContext.Provider
           value={{ stateService: this.stateService, dataSourceTypes }}
         >
@@ -188,19 +158,12 @@ export default class DataSourcePanePlugin extends PureComponent<
               resetKeys={[panelKey]}
             >
               <DataSourcePaneView
-                key={panelKey + 1}
+                key={`${docId}-${panelKey}`}
                 importPlugins={mergeTwoObjectListByKey(
                   BUILTIN_IMPORT_PLUGINS as unknown as Array<
                     Record<string, unknown>
                   >,
                   importPlugins as unknown as Array<Record<string, unknown>>,
-                  'name',
-                )}
-                exportPlugins={mergeTwoObjectListByKey(
-                  BUILTIN_IMPORT_PLUGINS as unknown as Array<
-                    Record<string, unknown>
-                  >,
-                  exportPlugins as unknown as Array<Record<string, unknown>>,
                   'name',
                 )}
                 dataSourceTypes={dataSourceTypes}
@@ -221,22 +184,11 @@ interface ErrorFallbackProps {
 }
 function ErrorFallback(props: ErrorFallbackProps) {
   return (
-    <Message type="error" shape="addon" title="渲染异常">
-      {props.error.message}
-      <Button onClick={props.resetErrorBoundary}>刷新面板</Button>
-    </Message>
+    <Alert
+      type="error"
+      title="渲染异常"
+      description={props.error.message}
+      action={<Button onClick={props.resetErrorBoundary}>刷新面板</Button>}
+    />
   )
-}
-
-export * from '../datasource-types'
-export * from '../types'
-export {
-  createStateService,
-  DataSourceFilter,
-  DataSourceImportPluginCode,
-  DataSourceList,
-  DataSourcePane,
-  DataSourcePaneContext,
-  DroppableDataSourceListItem,
-  JSFunctionComp,
 }

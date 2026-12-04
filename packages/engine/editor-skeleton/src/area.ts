@@ -96,12 +96,4 @@ export class Area<
   show() {
     this.setVisible(true)
   }
-
-  // ========== compatible for vision ========
-  /**
-   * @deprecated
-   */
-  removeAction(config: string): number {
-    return this.remove(config)
-  }
 }

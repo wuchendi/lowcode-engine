@@ -1,0 +1,20 @@
+{
+  "name": "@cdlab996/lowcode-style",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared Tailwind CSS entry of the designer UI.",
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/style",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/style"
+  },
+  "license": "MIT",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "exports": {
+    "./tailwind.css": "./tailwind.css"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  }
+}

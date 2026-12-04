@@ -1,24 +1,22 @@
-import { Button } from '@alifd/next'
+import { EditOutlined } from '@ant-design/icons'
+import { commonUI } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelSettingField,
   IPublicTypeCustomView,
   IPublicTypeFieldConfig,
   IPublicTypeFieldExtraProps,
   IPublicTypeSetterType,
+  IPublicTypeSettingsPopup,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
-import { isSetterConfig } from '@cdlab996/lowcode-utils'
+import { isSetterConfig, isSettingField } from '@cdlab996/lowcode-utils'
+import { Button } from 'antd'
 import * as React from 'react'
 import { Component, Fragment } from 'react'
-import CustomIcon from '../../components/custom-icon'
-import type { PopupContextValue, PopupPipe } from '../../engine-cabin'
-import { designerCabin, editorCabin, skeletonCabin } from '../../engine-cabin'
-import './index.less'
+import './index.css'
 import { intl } from '../../locale'
 
-const { Title } = editorCabin
-const { isSettingField } = designerCabin
-const { createSettingFieldView, PopupContext } = skeletonCabin
+const { Title, PopupContext } = commonUI
 
 /** Title of the object: a prop name of the object, or a function. */
 type ObjectDescriptor =
@@ -118,7 +116,7 @@ function getItemsFromProps(props: RowSetterProps, state?: RowSetterState) {
 class RowSetter extends Component<RowSetterProps, RowSetterState> {
   static contextType = PopupContext
 
-  declare context: PopupContextValue
+  declare context: IPublicTypeSettingsPopup
 
   state: RowSetterState = {
     descriptor: '',
@@ -169,7 +167,7 @@ class RowSetter extends Component<RowSetterProps, RowSetterState> {
     return false
   }
 
-  private pipe: PopupPipe | undefined
+  private pipe: ReturnType<IPublicTypeSettingsPopup['create']> | undefined
 
   render() {
     const { items } = this.state
@@ -197,15 +195,14 @@ class RowSetter extends Component<RowSetterProps, RowSetterState> {
           <Button
             className="lc-setter-object-row-edit"
             size="small"
-            ghost="light"
+            type="text"
+            icon={<EditOutlined />}
             onClick={(e) => {
               pipe.show(e.target as Element, field.id)
             }}
-          >
-            <CustomIcon type="icon-ic_edit" />
-          </Button>
+          />
           <div className="lc-setter-object-row-body">
-            {items.map((item) => createSettingFieldView(item, field))}
+            {items.map((item) => commonUI.createSettingFieldView(item, field))}
           </div>
         </div>
       )
@@ -216,13 +213,12 @@ class RowSetter extends Component<RowSetterProps, RowSetterState> {
         <Button
           className="lc-setter-object-row-edit"
           size="small"
-          ghost="light"
+          type="text"
+          icon={<EditOutlined />}
           onClick={(e) => {
             pipe.show(e.target as Element, field.id)
           }}
-        >
-          <CustomIcon type="icon-ic_edit" />
-        </Button>
+        />
         <div className="lc-setter-object-row-body">
           {intl('ObjectNoQuickEdit', { descriptor: this.state.descriptor })}
         </div>
@@ -264,7 +260,7 @@ class FormSetter extends Component<FormSetterProps> {
     return (
       <div className="lc-setter-object lc-block-setter">
         {this.items.map((item, index) =>
-          createSettingFieldView(item, field, index),
+          commonUI.createSettingFieldView(item, field, index),
         )}
       </div>
     )

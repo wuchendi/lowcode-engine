@@ -1,8 +1,8 @@
+import { BugOutlined } from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumPluginRegisterLevel } from '@cdlab996/lowcode-types'
 import React from 'react'
 import { InjectConfig } from './controller'
-import Icon from './icon'
 import { Pane } from './pane'
 import type { InjectOptions } from './utils'
 import { getInjectedResource, injectAssets } from './utils'
@@ -176,7 +176,7 @@ export function AppInject(ctx: IPublicModelPluginContext, options: any) {
         name: 'inject-pane',
         type: 'PanelDock',
         props: {
-          icon: <Icon />,
+          icon: <BugOutlined />,
           description: '调试',
           className: 'inject-pane-icon',
         },

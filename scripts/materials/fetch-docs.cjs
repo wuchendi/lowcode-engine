@@ -41,6 +41,13 @@ const SOURCES = {
     docs: /^components\/([^/]+)\/index\.zh-CN\.md$/,
     files: {},
   },
+  antd6: {
+    pkg: 'antd',
+    repo: 'ant-design/ant-design',
+    tag: (v) => v,
+    docs: /^components\/([^/]+)\/index\.zh-CN\.md$/,
+    files: {},
+  },
   'element-plus': {
     pkg: 'element-plus',
     repo: 'element-plus/element-plus',

@@ -1,75 +1,91 @@
 import type React from 'react'
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
+import type {
+  IPublicModelSettingField,
+  IPublicModelSettingTopEntry,
+} from '../model'
 import type {
   IPublicTypeContextMenuAction,
+  IPublicTypeCustomView,
   IPublicTypeHelpTipConfig,
+  IPublicTypeIconConfig,
   IPublicTypeTipConfig,
   IPublicTypeTitleContent,
 } from '../type'
 import type {
-  Balloon,
   Breadcrumb,
   Button,
   Card,
   Checkbox,
   DatePicker,
-  Dialog,
   Divider,
   Dropdown,
   Form,
-  Icon,
   Input,
-  Loading,
-  Message,
-  Overlay,
+  InputNumber,
+  Modal,
   Pagination,
+  Popover,
   Radio,
-  Search,
   Select,
-  SplitButton,
-  Step,
+  Space,
+  Spin,
+  Steps,
   Switch,
-  Tab,
   Table,
+  Tabs,
+  Tooltip,
   Tree,
   TreeSelect,
   Upload,
-} from '@alifd/next'
-import type { IconProps } from '@alifd/next/types/icon'
+  message,
+} from 'antd'
+
+/** Opens content next to the settings pane (`commonUI.PopupContext`). */
+export interface IPublicTypeSettingsPopup {
+  create(props?: { width?: number; canCloseByOutSideClick?: boolean }): {
+    send(content: ReactNode, title: ReactNode): void
+    show(target: Element, actionKey?: string): void
+  }
+}
 
 export interface IPublicApiCommonUI {
-  Balloon: typeof Balloon
+  /**
+   * Ant Design components (the designer page's `window.antd`): build plugin UI
+   * with these to match the engine.
+   */
   Breadcrumb: typeof Breadcrumb
   Button: typeof Button
   Card: typeof Card
   Checkbox: typeof Checkbox
   DatePicker: typeof DatePicker
-  Dialog: typeof Dialog
+  Divider: typeof Divider
   Dropdown: typeof Dropdown
   Form: typeof Form
-  Icon: typeof Icon
   Input: typeof Input
-  Loading: typeof Loading
-  Message: typeof Message
-  Overlay: typeof Overlay
+  InputNumber: typeof InputNumber
+  Modal: typeof Modal
   Pagination: typeof Pagination
+  Popover: typeof Popover
   Radio: typeof Radio
-  Search: typeof Search
   Select: typeof Select
-  SplitButton: typeof SplitButton
-  Step: typeof Step
+  Space: typeof Space
+  Spin: typeof Spin
+  Steps: typeof Steps
   Switch: typeof Switch
-  Tab: typeof Tab
   Table: typeof Table
+  Tabs: typeof Tabs
+  Tooltip: typeof Tooltip
   Tree: typeof Tree
   TreeSelect: typeof TreeSelect
   Upload: typeof Upload
-  Divider: typeof Divider
+  message: typeof message
 
   /**
-   * Title 组件
+   * An icon of the engine's icon font by name (`{ type: 'close' }`), as
+   * `createIcon` draws string icons.
    */
-  get Tip(): React.ComponentClass<IPublicTypeTipConfig>
+  Icon: React.FC<IPublicTypeIconConfig>
 
   /**
    * HelpTip 组件
@@ -87,17 +103,30 @@ export interface IPublicApiCommonUI {
      * 大小
      * @default 'small'
      */
-    size: IconProps['size']
+    size: IPublicTypeIconConfig['size']
   }>
 
   /**
-   * Tip 组件
+   * Title 组件：标题，`tip` 以 antd Tooltip 展示
    */
   get Title(): React.ComponentClass<{
     title: IPublicTypeTitleContent | undefined
     match?: boolean
     keywords?: string | null
   }>
+
+  /**
+   * The view of a setting field as the settings pane renders it: setters
+   * showing nested settings (object / array setters) render their items with it.
+   */
+  createSettingFieldView(
+    field: IPublicModelSettingField | IPublicTypeCustomView,
+    parent: IPublicModelSettingField | IPublicModelSettingTopEntry,
+    index?: number,
+  ): ReactNode
+
+  /** The popup of the settings pane, where setters open nested settings. */
+  get PopupContext(): React.Context<IPublicTypeSettingsPopup>
 
   get ContextMenu(): ((props: {
     menus: IPublicTypeContextMenuAction[]

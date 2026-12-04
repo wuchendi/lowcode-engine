@@ -1,8 +1,11 @@
 import { Component, Fragment } from 'react'
-import { Button, Icon } from '@alifd/next'
+import { Button } from 'antd'
 import { action, makeObservable } from '@cdlab996/lowcode-editor-core'
-import { IconFix } from '../../icons/fix'
-import { IconFloat } from '../../icons/float'
+import {
+  CloseOutlined,
+  PushpinFilled,
+  PushpinOutlined,
+} from '@ant-design/icons'
 import type { Panel } from '../../widget/panel'
 
 export default class PanelOperationRow extends Component<{ panel: Panel }> {
@@ -46,21 +49,27 @@ export default class PanelOperationRow extends Component<{ panel: Panel }> {
             {canSetFixed && (
               // eslint-disable-next-line react/jsx-no-bind
               <Button
-                text
+                type="text"
+                size="small"
                 className="lc-pane-icon-fix"
                 onClick={this.setDisplay.bind(this)}
               >
-                {areaName === 'leftFloatArea' ? <IconFix /> : <IconFloat />}
+                {areaName === 'leftFloatArea' ? (
+                  <PushpinOutlined />
+                ) : (
+                  <PushpinFilled />
+                )}
               </Button>
             )}
             <Button
-              text
+              type="text"
+              size="small"
               className="lc-pane-icon-close"
               onClick={() => {
                 area && area.setVisible(false)
               }}
             >
-              <Icon type="close" />
+              <CloseOutlined />
             </Button>
           </Fragment>
         )}

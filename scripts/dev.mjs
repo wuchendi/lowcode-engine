@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// `pnpm dev [--app vue|react]`: a designer (development build in watch mode,
+// `pnpm dev [--app react|vue]`: a designer (development build in watch mode,
 // served through nsl), the Vue renderer watch builds for the Vue designer,
 // plus the packages named with `--watch a,b`.
 import { spawn } from 'node:child_process'
@@ -14,7 +14,7 @@ const materials = readdirSync(new URL('../packages/materials', import.meta.url))
 /** Packages that can be watched on request: name -> pnpm arguments. */
 const optional = {
   'engine-ext-vue': ['-C', 'packages/plugins/engine-ext-vue', 'dev'],
-  'vue-code-editor': ['-C', 'packages/plugins/vue-code-editor', 'dev'],
+  'code-editor': ['-C', 'packages/plugins/code-editor', 'dev'],
   ...Object.fromEntries(
     materials.map((name, i) => [
       name,
@@ -34,17 +34,18 @@ const optional = {
 
 const { values } = parseArgs({
   options: {
-    app: { type: 'string', default: 'vue' },
+    app: { type: 'string', default: 'react' },
     watch: { type: 'string' },
     help: { type: 'boolean', short: 'h' },
   },
 })
 if (values.help) {
-  console.log(`Usage: pnpm dev [--app vue|react] [--watch <names>]
+  console.log(`Usage: pnpm dev [--app react|vue] [--watch <names>]
+       pnpm dev:react | pnpm dev:vue [--watch <names>]
 
-Starts a designer (development build and preview): the Vue designer (and
-the Vue renderer watch builds) by default, the React designer with
---app react. --watch also rebuilds the named packages (comma-separated):
+Starts a designer (development build and preview): the React designer by
+default, the Vue designer (and the Vue renderer watch builds) with
+--app vue. --watch also rebuilds the named packages (comma-separated):
 ${Object.keys(optional).join(', ')}`)
   process.exit(0)
 }

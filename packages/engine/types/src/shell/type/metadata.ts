@@ -1,5 +1,5 @@
 import type { IPublicTypeComponentAction, IPublicTypePropType } from './'
-import type { IPublicModelNode, IPublicModelSettingField } from '../model'
+import type { IPublicModelNode } from '../model'
 
 /**
  * 嵌套控制函数
@@ -90,19 +90,6 @@ export interface IPublicTypeComponentConfigure {
    * 用于详细配置上述操作项的内容
    */
   actions?: IPublicTypeComponentAction[]
-}
-
-export interface IPublicTypeInitialItem {
-  name: string
-  initial: (target: IPublicModelSettingField, currentValue: any) => any
-}
-export interface IPublicTypeFilterItem {
-  name: string
-  filter: (target: IPublicModelSettingField | null, currentValue: any) => any
-}
-export interface IPublicTypeAutorunItem {
-  name: string
-  autorun: (target: IPublicModelSettingField | null | undefined) => any
 }
 
 // thinkof Array

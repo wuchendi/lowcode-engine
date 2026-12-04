@@ -1,10 +1,8 @@
-import { editorCabin } from '../../../engine-cabin'
+import { common } from '@cdlab996/lowcode-engine'
 import en_US from './en-US.json'
 import zh_CN from './zh-CN.json'
 
-const { createIntl } = editorCabin
-
-const { intl, intlNode, getLocale, setLocale } = createIntl({
+const { intl, intlNode, getLocale, setLocale } = common.utils.createIntl({
   'en-US': en_US,
   'zh-CN': zh_CN,
 })

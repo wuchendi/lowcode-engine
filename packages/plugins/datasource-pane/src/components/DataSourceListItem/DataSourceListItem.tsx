@@ -1,18 +1,32 @@
 // TODO 抽离 renderItem
 
-import { Balloon, Button, Checkbox, Icon, Tag } from '@alifd/next'
+import {
+  CopyOutlined,
+  DeleteOutlined,
+  EditOutlined,
+  EyeOutlined,
+  HolderOutlined,
+} from '@ant-design/icons'
 import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import { Button, Checkbox, Tag, Tooltip } from 'antd'
 import cn from 'classnames'
 import _uniqueId from 'lodash/uniqueId'
 import type { CSSProperties } from 'react'
 import React, { Component, PureComponent } from 'react'
 import { DragSource, DropTarget } from 'react-dnd'
-import { DataSourcePanelMode } from '../../pane'
 import type { DataSourceInfoTag } from '../../types'
+import { DataSourcePanelMode } from '../../types'
 import { generateClassName } from '../../utils/misc'
 import { DataSourcePaneContext } from '../../utils/panel-context'
 
-import './list-item.scss'
+import './list-item.css'
+
+const OPERATION_ICONS: Record<string, React.ReactNode> = {
+  eye: <EyeOutlined />,
+  edit: <EditOutlined />,
+  ashbin: <DeleteOutlined />,
+  copy: <CopyOutlined />,
+}
 
 export const ListDndTypes = {
   DATASOURCE_ITEM: 'DATASOURCE_ITEM',
@@ -31,11 +45,7 @@ interface DataSourceListItemDragHandlerProps {}
 
 class DataSourceListItemDragHandler extends PureComponent<DataSourceListItemDragHandlerProps> {
   render() {
-    return (
-      <Button size="small" text>
-        <Icon type="list" />
-      </Button>
-    )
+    return <Button size="small" type="text" icon={<HolderOutlined />} />
   }
 }
 
@@ -182,37 +192,29 @@ export class DataSourceListItem extends Component<DataSourceListItemProps> {
             style={offsetStyle}
           >
             {renderInfoTags(dataSource)?.map?.((tag: any) => {
-              if (tag.tooltip === true) {
-                return (
-                  <Balloon.Tooltip
-                    key={_uniqueId('ds-tag-')}
-                    delay={100}
-                    trigger={
-                      <Tag
-                        style={{ maxWidth: tag.maxWidth || 120 }}
-                        size="small"
-                        type={tag.type || 'normal'}
-                        color={tag.color}
-                      >
-                        {tag.content}
-                      </Tag>
-                    }
-                  >
-                    {tag.tooltipContent || tag.content}
-                  </Balloon.Tooltip>
-                )
-              }
-              return (
+              const node = (
                 <Tag
                   key={_uniqueId('ds-tag-')}
                   style={{ maxWidth: tag.maxWidth || 120 }}
-                  size="small"
-                  type={tag.type || 'normal'}
-                  color={tag.color}
+                  color={
+                    tag.color ?? (tag.type === 'primary' ? 'blue' : undefined)
+                  }
                 >
                   {tag.content}
                 </Tag>
               )
+              if (tag.tooltip === true) {
+                return (
+                  <Tooltip
+                    key={_uniqueId('ds-tag-')}
+                    mouseEnterDelay={0.1}
+                    title={tag.tooltipContent || tag.content}
+                  >
+                    {node}
+                  </Tooltip>
+                )
+              }
+              return node
             }) ?? null}
           </div>
         </div>,
@@ -242,29 +244,23 @@ export class DataSourceListItemOperation extends PureComponent<DataSourceListIte
           key={title}
           size="small"
           onClick={this.handleOperationClick}
-          text
+          type="text"
         >
           {title}
         </Button>
       )
     }
     return (
-      <Balloon.Tooltip
-        key={icon}
-        delay={100}
-        trigger={
-          <Button
-            iconSize="small"
-            className={generateClassName('item-operate')}
-            onClick={this.handleOperationClick}
-            text
-          >
-            <Icon type={icon} />
-          </Button>
-        }
-      >
-        {title}
-      </Balloon.Tooltip>
+      <Tooltip key={icon} mouseEnterDelay={0.1} title={title}>
+        <Button
+          size="small"
+          type="text"
+          aria-label={title}
+          className={generateClassName('item-operate')}
+          onClick={this.handleOperationClick}
+          icon={OPERATION_ICONS[icon]}
+        />
+      </Tooltip>
     )
   }
 }

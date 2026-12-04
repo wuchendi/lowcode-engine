@@ -37,13 +37,6 @@ export class Hotkey implements IPublicApiHotkey {
   }
 
   /**
-   * @deprecated
-   */
-  get callBacks() {
-    return this.callbacks
-  }
-
-  /**
    * 绑定快捷键
    * @param combos 快捷键，格式如：['command + s'] 、['ctrl + shift + s'] 等
    * @param callback 回调函数

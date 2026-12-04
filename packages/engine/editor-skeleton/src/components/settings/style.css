@@ -1,0 +1,146 @@
+.lc-settings-main {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.lc-settings-main ul {
+  margin: 0;
+}
+.lc-settings-main .lc-settings-content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  overflow-y: auto;
+}
+.lc-settings-main .lc-setting-stage-back + .lc-settings-content {
+  top: 38px;
+}
+.lc-settings-main .lc-setting-stage-back {
+  height: 32px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  background: var(--color-block-background-shallow, rgba(31, 56, 88, 0.06));
+  color: var(--color-title);
+  padding: 0 16px;
+  user-select: none;
+  position: relative;
+  margin-bottom: 4px;
+  position: absolute;
+}
+.lc-settings-main .lc-settings-notice {
+  text-align: center;
+  font-size: 12px;
+  font-family:
+    PingFang SC,
+    Hiragino Sans GB,
+    Microsoft YaHei,
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: var(--color-text, rgba(0, 0, 0, 0.6));
+  padding: 50px 15px 0;
+}
+.lc-settings-main .lc-settings-navigator {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--color-line-normal);
+}
+.lc-settings-main .lc-settings-navigator .lc-settings-navigator-icon {
+  width: 16px;
+  height: 16px;
+}
+.lc-settings-main .lc-settings-navigator .lc-settings-navigator-icon * {
+  fill: var(--color-icon-normal, rgba(31, 56, 88, 0.4));
+}
+.lc-settings-main .lc-settings-navigator .lc-settings-node-breadcrumb {
+  margin-left: 5px;
+  font-size: 12px;
+}
+.lc-settings-main
+  .lc-settings-navigator
+  .lc-settings-node-breadcrumb
+  .lc-settings-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+}
+.lc-settings-main
+  .lc-settings-navigator
+  .lc-settings-node-breadcrumb
+  li:not(:last-child)
+  .lc-settings-breadcrumb-item:hover {
+  cursor: pointer;
+}
+.lc-settings-main .lc-settings-body {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+}
+.lc-settings-main .lc-settings-tabs {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.lc-settings-main .lc-settings-tabs > .ant-tabs-nav {
+  margin: 0;
+}
+.lc-settings-main .lc-settings-tabs > .ant-tabs-nav .ant-tabs-nav-list {
+  flex: 1;
+}
+.lc-settings-main .lc-settings-tabs > .ant-tabs-nav .ant-tabs-tab {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 0;
+}
+.lc-settings-main .lc-settings-tabs > .ant-tabs-body-holder {
+  position: relative;
+  min-height: 0;
+}
+.lc-settings-main .lc-settings-tabs > .ant-tabs-body-holder > .ant-tabs-body {
+  position: absolute;
+  inset: 0;
+}
+.lc-settings-main .lc-settings-tabs .lc-settings-tab-pane {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+}
+.lc-settings-main .lc-outline-pane {
+  position: absolute;
+  z-index: 100;
+  top: 0;
+  bottom: 0;
+  display: none;
+}
+.lc-workbench
+  .lc-workbench-body
+  .lc-right-area
+  .lc-settings-hide-tabs
+  .lc-settings-tabs
+  > .ant-tabs-nav {
+  display: none;
+}
+.lc-settings-pane {
+  padding-bottom: 50px;
+}
+.lc-settings-pane .ant-btn {
+  line-height: 1 !important;
+}
+html.lc-cursor-dragging:not(.lowcode-has-fixed-tree)
+  .lc-settings-main
+  .lc-outline-pane {
+  display: block;
+}
