@@ -6,7 +6,6 @@ import type { Context } from '../context/view-context'
 
 export * from '../context/base-context'
 
-@observer
 export class EditorView extends PureComponent<
   {
     editorView: Context
@@ -32,3 +31,4 @@ export class EditorView extends PureComponent<
     )
   }
 }
+observer(EditorView)

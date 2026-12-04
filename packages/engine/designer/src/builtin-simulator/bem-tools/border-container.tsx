@@ -6,6 +6,7 @@ import {
   globalLocale,
   observer,
   Title,
+  makeObservable,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeI18nData,
@@ -54,7 +55,6 @@ function getTitle(title: string | IPublicTypeI18nData | ReactElement) {
   return ''
 }
 
-@observer
 export class BorderContainer extends Component<
   {
     host: BuiltinSimulatorHost
@@ -63,17 +63,28 @@ export class BorderContainer extends Component<
     target?: INode
   }
 > {
+  constructor(props: {
+    host: BuiltinSimulatorHost
+  }) {
+    super(props)
+    makeObservable(this, {
+      scale: computed,
+      scrollX: computed,
+      scrollY: computed,
+    })
+  }
+
   state = {} as any
 
-  @computed get scale() {
+  get scale() {
     return this.props.host.viewport.scale
   }
 
-  @computed get scrollX() {
+  get scrollX() {
     return this.props.host.viewport.scrollX
   }
 
-  @computed get scrollY() {
+  get scrollY() {
     return this.props.host.viewport.scrollY
   }
 
@@ -137,3 +148,4 @@ export class BorderContainer extends Component<
     )
   }
 }
+observer(BorderContainer)

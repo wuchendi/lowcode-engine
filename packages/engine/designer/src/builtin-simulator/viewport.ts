@@ -1,11 +1,16 @@
-import { computed, makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  makeObservable,
+  observable,
+  observableRef,
+} from '@cdlab996/lowcode-editor-core'
 import type { Point } from '../designer'
 import { ScrollTarget } from '../designer'
 import type { IViewport } from '../simulator'
 import { AutoFit } from '../simulator'
 
 export default class Viewport implements IViewport {
-  @obx.ref private rect?: DOMRect
+  private rect?: DOMRect
 
   private _bounds?: DOMRect
 
@@ -28,7 +33,29 @@ export default class Viewport implements IViewport {
   private viewportElement?: HTMLElement
 
   constructor() {
-    makeObservable(this)
+    makeObservable<
+      this,
+      | 'rect'
+      | '_scale'
+      | '_contentWidth'
+      | '_contentHeight'
+      | '_scrollX'
+      | '_scrollY'
+      | '_scrolling'
+    >(this, {
+      rect: observableRef,
+      height: computed,
+      width: computed,
+      _scale: observableRef,
+      scale: computed,
+      _contentWidth: observableRef,
+      _contentHeight: observableRef,
+      contentHeight: computed,
+      contentWidth: computed,
+      _scrollX: observableRef,
+      _scrollY: observableRef,
+      _scrolling: observable,
+    })
   }
 
   mount(viewportElement: HTMLElement | null) {
@@ -45,7 +72,7 @@ export default class Viewport implements IViewport {
     }
   }
 
-  @computed get height(): number {
+  get height(): number {
     if (!this.rect) {
       return 600
     }
@@ -60,7 +87,7 @@ export default class Viewport implements IViewport {
     }
   }
 
-  @computed get width(): number {
+  get width(): number {
     if (!this.rect) {
       return 1000
     }
@@ -75,12 +102,12 @@ export default class Viewport implements IViewport {
     }
   }
 
-  @obx.ref private _scale = 1
+  private _scale = 1
 
   /**
    * 缩放比例
    */
-  @computed get scale(): number {
+  get scale(): number {
     return this._scale
   }
 
@@ -94,11 +121,11 @@ export default class Viewport implements IViewport {
     this._contentHeight = this.height / this.scale
   }
 
-  @obx.ref private _contentWidth: number | AutoFit = AutoFit
+  private _contentWidth: number | AutoFit = AutoFit
 
-  @obx.ref private _contentHeight: number | AutoFit = AutoFit
+  private _contentHeight: number | AutoFit = AutoFit
 
-  @computed get contentHeight(): number | AutoFit {
+  get contentHeight(): number | AutoFit {
     return this._contentHeight
   }
 
@@ -106,7 +133,7 @@ export default class Viewport implements IViewport {
     this._contentHeight = newContentHeight
   }
 
-  @computed get contentWidth(): number | AutoFit {
+  get contentWidth(): number | AutoFit {
     return this._contentWidth
   }
 
@@ -114,9 +141,9 @@ export default class Viewport implements IViewport {
     this._contentWidth = val
   }
 
-  @obx.ref private _scrollX = 0
+  private _scrollX = 0
 
-  @obx.ref private _scrollY = 0
+  private _scrollY = 0
 
   get scrollX() {
     return this._scrollX
@@ -135,7 +162,7 @@ export default class Viewport implements IViewport {
     return this._scrollTarget
   }
 
-  @obx private _scrolling = false
+  private _scrolling = false
 
   get scrolling(): boolean {
     return this._scrolling

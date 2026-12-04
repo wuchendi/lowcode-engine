@@ -1,6 +1,11 @@
 import { Component, Fragment, PureComponent } from 'react'
 import classNames from 'classnames'
-import { computed, observer, Title } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  observer,
+  Title,
+  makeObservable,
+} from '@cdlab996/lowcode-editor-core'
 import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
 import { getClosestNode } from '@cdlab996/lowcode-utils'
 import { intl } from '../../locale'
@@ -43,21 +48,30 @@ export class BorderDetectingInstance extends PureComponent<{
   }
 }
 
-@observer
 export class BorderDetecting extends Component<{ host: BuiltinSimulatorHost }> {
-  @computed get scale() {
+  constructor(props: { host: BuiltinSimulatorHost }) {
+    super(props)
+    makeObservable(this, {
+      scale: computed,
+      scrollX: computed,
+      scrollY: computed,
+      current: computed,
+    })
+  }
+
+  get scale() {
     return this.props.host.viewport.scale
   }
 
-  @computed get scrollX() {
+  get scrollX() {
     return this.props.host.viewport.scrollX
   }
 
-  @computed get scrollY() {
+  get scrollY() {
     return this.props.host.viewport.scrollY
   }
 
-  @computed get current() {
+  get current() {
     const { host } = this.props
     const doc = host.currentDocument
     if (!doc) {
@@ -173,3 +187,4 @@ export class BorderDetecting extends Component<{ host: BuiltinSimulatorHost }> {
     )
   }
 }
+observer(BorderDetecting)

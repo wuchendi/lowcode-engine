@@ -16,7 +16,7 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { engineConfig } from './config'
 import { globalLocale } from './intl'
-import { obx } from './utils'
+import { makeObservable, observableShallow } from './utils'
 import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
 import { AssetLoader } from '@cdlab996/lowcode-utils'
 import { assetsTransform } from './utils/assets-transform'
@@ -54,7 +54,7 @@ export class Editor extends EventEmitter implements IEditor {
   /**
    * Ioc Container
    */
-  @obx.shallow private context = new Map<IPublicTypeEditorValueKey, any>()
+  private context = new Map<IPublicTypeEditorValueKey, any>()
 
   get locale() {
     return globalLocale.getLocale()
@@ -84,6 +84,9 @@ export class Editor extends EventEmitter implements IEditor {
   ) {
     // eslint-disable-next-line constructor-super
     super()
+    makeObservable<this, 'context'>(this, {
+      context: observableShallow,
+    })
     // set global emitter maxListeners
     this.setMaxListeners(200)
     this.eventBus = new EventBus(this)

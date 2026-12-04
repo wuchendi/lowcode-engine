@@ -18,7 +18,6 @@ export class BuiltinLoading extends Component {
   }
 }
 
-@observer
 export class ProjectView extends Component<{ designer: Designer }> {
   componentDidMount() {
     const { designer } = this.props
@@ -44,3 +43,4 @@ export class ProjectView extends Component<{ designer: Designer }> {
     )
   }
 }
+observer(ProjectView)

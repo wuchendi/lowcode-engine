@@ -15,8 +15,8 @@ import {
   computed,
   intl,
   makeObservable,
-  obx,
   untracked,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import {
   cloneDeep,
@@ -70,7 +70,7 @@ export class SettingField extends SettingPropEntry {
 
   private _setter?: IPublicTypeSetterType | IPublicTypeDynamicSetter
 
-  @obx.ref private _expanded = true
+  private _expanded = true
 
   private _items: Array<ISettingField | IPublicTypeCustomView> = []
 
@@ -83,7 +83,13 @@ export class SettingField extends SettingPropEntry {
     ) => void,
   ) {
     super(parent, config.name, config.type)
-    makeObservable(this)
+    makeObservable<this, '_expanded'>(this, {
+      _expanded: observableRef,
+      setter: computed,
+      setValue: action,
+      setMiniAppDataSourceValue: action,
+      setHotValue: action,
+    })
     const { title, items, setter, extraProps, ...rest } = config
     this.parent = parent
     this._config = config
@@ -108,7 +114,7 @@ export class SettingField extends SettingPropEntry {
     this.transducer = new Transducer(this, { setter })
   }
 
-  @computed get setter(): IPublicTypeSetterType | null {
+  get setter(): IPublicTypeSetterType | null {
     if (!this._setter) {
       return null
     }
@@ -195,7 +201,6 @@ export class SettingField extends SettingPropEntry {
     })
   }
 
-  @action
   setValue(
     val: any,
     isHotValue?: boolean,
@@ -222,7 +227,6 @@ export class SettingField extends SettingPropEntry {
   }
 
   /* istanbul ignore next */
-  @action
   setMiniAppDataSourceValue(data: any, options?: any) {
     this.hotValue = data
     const v = this.transducer.toNative(data)
@@ -235,7 +239,6 @@ export class SettingField extends SettingPropEntry {
     this.valueChange()
   }
 
-  @action
   setHotValue(data: any, options?: IPublicTypeSetValueOptions) {
     this.hotValue = data
     const value = this.transducer.toNative(data)

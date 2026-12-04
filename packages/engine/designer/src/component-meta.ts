@@ -16,7 +16,11 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { isNode, isRegExp, isTitleConfig } from '@cdlab996/lowcode-utils'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import { computed, createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  createModuleEventBus,
+  makeObservable,
+} from '@cdlab996/lowcode-editor-core'
 import type { INode } from './document'
 import { Node } from './document'
 import type { Designer } from './designer'
@@ -159,7 +163,7 @@ export class ComponentMeta implements IComponentMeta {
     )
   }
 
-  @computed get icon() {
+  get icon() {
     // give Slot default icon
     // if _title is TitleConfig  get _title.icon
     return (
@@ -187,6 +191,10 @@ export class ComponentMeta implements IComponentMeta {
     readonly designer: Designer,
     metadata: IPublicTypeComponentMetadata,
   ) {
+    makeObservable(this, {
+      icon: computed,
+      availableActions: computed,
+    })
     this.parseMetadata(metadata)
   }
 
@@ -304,7 +312,7 @@ export class ComponentMeta implements IComponentMeta {
     )
   }
 
-  @computed get availableActions() {
+  get availableActions() {
     // eslint-disable-next-line prefer-const
     let { disableBehaviors, actions } =
       this._transformedMetadata?.configure.component || {}

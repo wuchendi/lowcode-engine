@@ -61,7 +61,6 @@ export function DockView({
   )
 }
 
-@observer
 export class PanelDockView extends Component<DockProps & { dock: PanelDock }> {
   private lastActived = false
 
@@ -106,6 +105,7 @@ export class PanelDockView extends Component<DockProps & { dock: PanelDock }> {
     })
   }
 }
+observer(PanelDockView)
 
 export class DialogDockView extends Component {}
 
@@ -185,7 +185,6 @@ export class DraggableLineView extends Component<{ panel: Panel }> {
   }
 }
 
-@observer
 export class TitledPanelView extends Component<{
   panel: Panel
   area?: string
@@ -242,8 +241,8 @@ export class TitledPanelView extends Component<{
     )
   }
 }
+observer(TitledPanelView)
 
-@observer
 export class PanelView extends Component<{
   panel: Panel
   area?: string
@@ -301,8 +300,8 @@ export class PanelView extends Component<{
     )
   }
 }
+observer(PanelView)
 
-@observer
 export class TabsPanelView extends Component<{
   container: WidgetContainer<Panel>
   // shouldHideSingleTab: 一个布尔值，用于控制当 Tabs 组件只有一个标签时是否隐藏该标签。
@@ -368,8 +367,8 @@ export class TabsPanelView extends Component<{
     )
   }
 }
+observer(TabsPanelView)
 
-@observer
 class PanelTitle extends Component<{ panel: Panel; className?: string }> {
   render() {
     const { panel, className } = this.props
@@ -386,8 +385,8 @@ class PanelTitle extends Component<{ panel: Panel; className?: string }> {
     )
   }
 }
+observer(PanelTitle)
 
-@observer
 export class WidgetView extends Component<{ widget: IWidget }> {
   private lastVisible = false
   private lastDisabled: boolean | undefined = false
@@ -455,3 +454,4 @@ export class WidgetView extends Component<{ widget: IWidget }> {
     return widget.body
   }
 }
+observer(WidgetView)

@@ -1,4 +1,8 @@
-import { computed, makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  makeObservable,
+  observable,
+} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicEditorViewConfig,
   IPublicTypeEditorView,
@@ -26,9 +30,9 @@ export class Context extends BasicContext implements IViewContext {
 
   viewType: 'editor' | 'webview'
 
-  @obx _activate = false
+  _activate = false
 
-  @obx isInit: boolean = false
+  isInit: boolean = false
 
   init = flow(function* (this: Context) {
     if (this.viewType === 'webview') {
@@ -62,10 +66,14 @@ export class Context extends BasicContext implements IViewContext {
       }),
       options,
     )
-    makeObservable(this)
+    makeObservable(this, {
+      _activate: observable,
+      isInit: observable,
+      active: computed,
+    })
   }
 
-  @computed get active() {
+  get active() {
     return this._activate
   }
 

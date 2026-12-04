@@ -6,7 +6,6 @@ import type { IEditorWindow } from '../window'
 import './resource-view.css'
 import { TopArea } from '@cdlab996/lowcode-editor-skeleton'
 
-@observer
 export class ResourceView extends PureComponent<
   {
     window: IEditorWindow
@@ -35,3 +34,4 @@ export class ResourceView extends PureComponent<
     )
   }
 }
+observer(ResourceView)

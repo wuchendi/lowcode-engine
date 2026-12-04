@@ -3,7 +3,8 @@ import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   createModuleEventBus,
   makeObservable,
-  obx,
+  observable,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import { Context } from './context/view-context'
 import type { IWorkspace } from './workspace'
@@ -52,11 +53,11 @@ export class EditorWindow
 
   url: string | undefined
 
-  @obx.ref _editorView: Context
+  _editorView: Context
 
-  @obx editorViews: Map<string, Context> = new Map<string, Context>()
+  editorViews: Map<string, Context> = new Map<string, Context>()
 
-  @obx initReady = false
+  initReady = false
 
   sleep: boolean | undefined
 
@@ -72,7 +73,11 @@ export class EditorWindow
     readonly workspace: IWorkspace,
     private config: IWindowCOnfig,
   ) {
-    makeObservable(this)
+    makeObservable(this, {
+      _editorView: observableRef,
+      editorViews: observable,
+      initReady: observable,
+    })
     this.title = config.title
     this.icon = resource.icon
     this.sleep = config.sleep

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { createElement } from 'react'
-import { makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import { makeObservable, observableRef } from '@cdlab996/lowcode-editor-core'
 import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
 import { getEvent } from '@cdlab996/lowcode-shell'
 import type { WidgetConfig } from '../types'
@@ -40,15 +40,15 @@ export class Widget implements IWidget {
 
   readonly align?: string
 
-  @obx.ref private _visible = true
+  private _visible = true
 
   get visible(): boolean {
     return this._visible
   }
 
-  @obx.ref inited = false
+  inited = false
 
-  @obx.ref private _disabled = false
+  private _disabled = false
 
   private _body: ReactNode
 
@@ -79,7 +79,11 @@ export class Widget implements IWidget {
     readonly skeleton: ISkeleton,
     readonly config: WidgetConfig,
   ) {
-    makeObservable(this)
+    makeObservable<this, '_visible' | '_disabled'>(this, {
+      _visible: observableRef,
+      inited: observableRef,
+      _disabled: observableRef,
+    })
     const { props = {}, name } = config
     this.name = name
     this.align = props.align

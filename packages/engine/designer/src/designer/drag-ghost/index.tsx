@@ -3,8 +3,9 @@ import { Component } from 'react'
 import {
   makeObservable,
   observer,
-  obx,
   Title,
+  observable,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type { Designer } from '../designer'
 import { isDragNodeObject } from '@cdlab996/lowcode-utils'
@@ -19,25 +20,30 @@ import type {
 
 type offBinding = () => any
 
-@observer
 export default class DragGhost extends Component<{ designer: Designer }> {
   private dispose: offBinding[] = []
 
-  @obx.ref private titles:
-    | (string | IPublicTypeI18nData | ReactElement)[]
-    | null = null
+  private titles: (string | IPublicTypeI18nData | ReactElement)[] | null = null
 
-  @obx.ref private x = 0
+  private x = 0
 
-  @obx.ref private y = 0
+  private y = 0
 
-  @obx private isAbsoluteLayoutContainer = false
+  private isAbsoluteLayoutContainer = false
 
   private dragon = this.props.designer.dragon
 
   constructor(props: any) {
     super(props)
-    makeObservable(this)
+    makeObservable<this, 'titles' | 'x' | 'y' | 'isAbsoluteLayoutContainer'>(
+      this,
+      {
+        titles: observableRef,
+        x: observableRef,
+        y: observableRef,
+        isAbsoluteLayoutContainer: observable,
+      },
+    )
     this.dispose = [
       this.dragon.onDragstart((e) => {
         if (e.originalEvent.type.slice(0, 4) === 'drag') {
@@ -124,3 +130,4 @@ export default class DragGhost extends Component<{ designer: Designer }> {
     )
   }
 }
+observer(DragGhost)

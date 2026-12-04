@@ -104,7 +104,6 @@ function HistoryRouter({
 }
 
 /** A route per document: its file name as the path. */
-@observer
 export class DocumentRoutes extends Component<{
   rendererContainer: SimulatorRendererContainer
 }> {
@@ -128,6 +127,7 @@ export class DocumentRoutes extends Component<{
     )
   }
 }
+observer(DocumentRoutes)
 function ucfirst(s: string) {
   return s.charAt(0).toUpperCase() + s.substring(1)
 }
@@ -148,7 +148,6 @@ function getDeviceView(view: any, device: string, mode: string) {
   return view
 }
 
-@observer
 class Layout extends Component<{
   children?: ReactNode
   rendererContainer: SimulatorRendererContainer
@@ -181,8 +180,8 @@ class Layout extends Component<{
     return <Fragment>{children}</Fragment>
   }
 }
+observer(Layout)
 
-@observer
 class Renderer extends Component<{
   rendererContainer: SimulatorRendererContainer
   documentInstance: DocumentInstance
@@ -324,3 +323,4 @@ class Renderer extends Component<{
     )
   }
 }
+observer(Renderer)

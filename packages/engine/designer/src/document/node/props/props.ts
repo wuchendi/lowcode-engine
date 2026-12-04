@@ -2,7 +2,8 @@ import {
   action,
   computed,
   makeObservable,
-  obx,
+  observable,
+  observableShallow,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IBaseModelProps,
@@ -57,9 +58,9 @@ export class Props
 {
   readonly id = uniqueId('props')
 
-  @obx.shallow private items: IProp[] = []
+  private items: IProp[] = []
 
-  @computed private get maps(): Map<string, Prop> {
+  private get maps(): Map<string, Prop> {
     const maps = new Map()
     if (this.items.length > 0) {
       this.items.forEach((prop) => {
@@ -82,11 +83,11 @@ export class Props
   /**
    * 元素个数
    */
-  @computed get size() {
+  get size() {
     return this.items.length
   }
 
-  @obx type: 'map' | 'list' = 'map'
+  type: 'map' | 'list' = 'map'
 
   private purged = false
 
@@ -95,7 +96,26 @@ export class Props
     value?: IPublicTypePropsMap | IPublicTypePropsList | null,
     extras?: ExtrasObject,
   ) {
-    makeObservable(this)
+    makeObservable<this, 'items' | 'maps'>(this, {
+      items: observableShallow,
+      maps: computed,
+      size: computed,
+      type: observable,
+      import: action,
+      merge: action,
+      query: action,
+      get: action,
+      delete: action,
+      deleteKey: action,
+      add: action,
+      forEach: action,
+      map: action,
+      filter: action,
+      purge: action,
+      getProp: action,
+      getPropValue: action,
+      setPropValue: action,
+    })
     this.owner = owner
     if (Array.isArray(value)) {
       this.type = 'list'
@@ -117,7 +137,6 @@ export class Props
     }
   }
 
-  @action
   import(
     value?: IPublicTypePropsMap | IPublicTypePropsList | null,
     extras?: ExtrasObject,
@@ -148,7 +167,6 @@ export class Props
     originItems.forEach((item) => item.purge())
   }
 
-  @action
   merge(value: IPublicTypePropsMap, extras?: IPublicTypePropsMap) {
     Object.keys(value).forEach((key) => {
       this.query(key, true)!.setValue(value[key])
@@ -220,7 +238,6 @@ export class Props
    *
    * @param createIfNone 当没有的时候，是否创建一个
    */
-  @action
   query(path: string, createIfNone = true): IProp | null {
     return this.get(path, createIfNone)
   }
@@ -229,7 +246,6 @@ export class Props
    * 获取某个属性，如果不存在，临时获取一个待写入
    * @param createIfNone 当没有的时候，是否创建一个
    */
-  @action
   get(path: string, createIfNone = false): IProp | null {
     let entry = path
     let nest = ''
@@ -257,7 +273,6 @@ export class Props
   /**
    * 删除项
    */
-  @action
   delete(prop: IProp): void {
     const i = this.items.indexOf(prop)
     if (i > -1) {
@@ -269,7 +284,6 @@ export class Props
   /**
    * 删除 key
    */
-  @action
   deleteKey(key: string): void {
     this.items = this.items.filter((item, i) => {
       if (item.key === key) {
@@ -284,7 +298,6 @@ export class Props
   /**
    * 添加值
    */
-  @action
   add(
     value: IPublicTypeCompositeValue | null,
     key?: string | number,
@@ -329,7 +342,6 @@ export class Props
   /**
    * 遍历
    */
-  @action
   forEach(fn: (item: IProp, key: number | string | undefined) => void): void {
     this.items.forEach((item) => {
       return fn(item, item.key)
@@ -339,14 +351,12 @@ export class Props
   /**
    * 遍历
    */
-  @action
   map<T>(fn: (item: IProp, key: number | string | undefined) => T): T[] | null {
     return this.items.map((item) => {
       return fn(item, item.key)
     })
   }
 
-  @action
   filter(fn: (item: IProp, key: number | string | undefined) => boolean) {
     return this.items.filter((item) => {
       return fn(item, item.key)
@@ -356,7 +366,6 @@ export class Props
   /**
    * 回收销毁
    */
-  @action
   purge() {
     if (this.purged) {
       return
@@ -369,7 +378,6 @@ export class Props
    * 获取某个属性, 如果不存在，临时获取一个待写入
    * @param createIfNone 当没有的时候，是否创建一个
    */
-  @action
   getProp(path: string, createIfNone = true): IProp | null {
     return this.query(path, createIfNone) || null
   }
@@ -377,7 +385,6 @@ export class Props
   /**
    * 获取单个属性值
    */
-  @action
   getPropValue(path: string): any {
     return this.getProp(path, false)?.value
   }
@@ -385,7 +392,6 @@ export class Props
   /**
    * 设置单个属性值
    */
-  @action
   setPropValue(path: string, value: any) {
     this.getProp(path, true)!.setValue(value)
   }

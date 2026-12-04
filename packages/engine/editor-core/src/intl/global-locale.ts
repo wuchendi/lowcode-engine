@@ -1,6 +1,6 @@
 import type { IEventBus } from '../event-bus'
 import { createModuleEventBus } from '../event-bus'
-import { computed, obx } from '../utils/obx'
+import { computed, makeObservable, observableRef } from '../utils/obx'
 import { Logger } from '@cdlab996/lowcode-utils'
 
 const logger = new Logger({ level: 'warn', bizName: 'globalLocale' })
@@ -36,9 +36,9 @@ const LowcodeConfigKey = 'ali-lowcode-config'
 class GlobalLocale {
   private emitter: IEventBus = createModuleEventBus('GlobalLocale')
 
-  @obx.ref private _locale?: string
+  private _locale?: string
 
-  @computed get locale() {
+  get locale() {
     if (this._locale != null) {
       return this._locale
     }
@@ -97,6 +97,10 @@ class GlobalLocale {
   }
 
   constructor() {
+    makeObservable<this, '_locale'>(this, {
+      _locale: observableRef,
+      locale: computed,
+    })
     this.emitter.setMaxListeners(0)
   }
 

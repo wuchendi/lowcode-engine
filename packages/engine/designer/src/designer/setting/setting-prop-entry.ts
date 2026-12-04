@@ -3,8 +3,8 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  obx,
   runInAction,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiSetters,
@@ -90,13 +90,13 @@ export class SettingPropEntry implements ISettingPropEntry {
   readonly emitter: IEventBus = createModuleEventBus('SettingPropEntry')
 
   // ==== dynamic properties ====
-  @obx.ref private _name: string | number | undefined
+  private _name: string | number | undefined
 
   get name() {
     return this._name
   }
 
-  @computed get path() {
+  get path() {
     const path = this.parent.path.slice()
     if (this.type === 'field' && this.name?.toString()) {
       path.push(this.name)
@@ -111,7 +111,11 @@ export class SettingPropEntry implements ISettingPropEntry {
     name: string | number | undefined,
     type?: 'field' | 'group',
   ) {
-    makeObservable(this)
+    makeObservable<this, '_name'>(this, {
+      _name: observableRef,
+      path: computed,
+      valueState: computed,
+    })
     if (type == null) {
       const c = typeof name === 'string' ? name.slice(0, 1) : ''
       if (c === '#') {
@@ -179,7 +183,7 @@ export class SettingPropEntry implements ISettingPropEntry {
    * 2 单一植
    */
   /* istanbul ignore next */
-  @computed get valueState(): number {
+  get valueState(): number {
     return runInAction(() => {
       if (this.type !== 'field') {
         const { getValue } = this.extraProps

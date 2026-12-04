@@ -4,9 +4,10 @@ import {
   createModuleEventBus,
   engineConfig,
   makeObservable,
-  obx,
   runWithGlobalEventOff,
   wrapWithEventSwitch,
+  observableRef,
+  observableShallow,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelDocumentModel,
@@ -111,7 +112,7 @@ export class DocumentModel
 
   readonly designer: IDesigner
 
-  @obx.shallow private nodes = new Set<INode>()
+  private nodes = new Set<INode>()
 
   private seqId = 0
 
@@ -149,7 +150,7 @@ export class DocumentModel
     return this.rootNode
   }
 
-  @obx.ref private _drillDownNode: INode | null = null
+  private _drillDownNode: INode | null = null
 
   private _modalNode?: INode
 
@@ -157,7 +158,7 @@ export class DocumentModel
 
   private inited = false
 
-  @obx.shallow private willPurgeSpace: INode[] = []
+  private willPurgeSpace: INode[] = []
 
   get modalNode() {
     return this._modalNode
@@ -167,9 +168,9 @@ export class DocumentModel
     return this.modalNode || this.focusNode
   }
 
-  @obx.shallow private activeNodes?: INode[]
+  private activeNodes?: INode[]
 
-  @obx.ref private _dropLocation: IDropLocation | null = null
+  private _dropLocation: IDropLocation | null = null
 
   set dropLocation(loc: IDropLocation | null) {
     this._dropLocation = loc
@@ -194,9 +195,9 @@ export class DocumentModel
     return this.rootNode?.schema as any
   }
 
-  @obx.ref private _opened = false
+  private _opened = false
 
-  @obx.ref private _suspensed = false
+  private _suspensed = false
 
   /**
    * 是否为非激活状态
@@ -224,7 +225,26 @@ export class DocumentModel
   }
 
   constructor(project: IProject, schema?: IPublicTypeRootSchema) {
-    makeObservable(this)
+    makeObservable<
+      this,
+      | 'nodes'
+      | '_drillDownNode'
+      | 'willPurgeSpace'
+      | 'activeNodes'
+      | '_dropLocation'
+      | '_opened'
+      | '_suspensed'
+    >(this, {
+      nodes: observableShallow,
+      _drillDownNode: observableRef,
+      willPurgeSpace: observableShallow,
+      activeNodes: observableShallow,
+      _dropLocation: observableRef,
+      _opened: observableRef,
+      _suspensed: observableRef,
+      createNode: action,
+      import: action,
+    })
     this.project = project
     this.designer = this.project?.designer
     this.emitter = createModuleEventBus('DocumentModel')
@@ -342,7 +362,6 @@ export class DocumentModel
   /**
    * 根据 schema 创建一个节点
    */
-  @action
   createNode<T = INode, S = IPublicTypeNodeSchema>(data: S): T {
     let schema: any
     if (isDOMText(data) || isJSExpression(data)) {
@@ -470,7 +489,6 @@ export class DocumentModel
     return null
   }
 
-  @action
   import(schema: IPublicTypeRootSchema, checkId = false) {
     const drillDownNodeId = this._drillDownNode?.id
     runWithGlobalEventOff(() => {

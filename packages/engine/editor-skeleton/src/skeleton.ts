@@ -4,7 +4,7 @@ import {
   engineConfig,
   FocusTracker,
   makeObservable,
-  obx,
+  observable,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   DialogDockConfig,
@@ -106,10 +106,7 @@ export class Skeleton
 
   readonly rightArea: Area<IPublicTypePanelConfig, Panel>
 
-  @obx readonly mainArea: Area<
-    WidgetConfig | IPublicTypePanelConfig,
-    Widget | Panel
-  >
+  readonly mainArea: Area<WidgetConfig | IPublicTypePanelConfig, Widget | Panel>
 
   readonly bottomArea: Area<IPublicTypePanelConfig, Panel>
 
@@ -123,7 +120,10 @@ export class Skeleton
     readonly editor: IEditor,
     readonly viewName: string = 'global',
   ) {
-    makeObservable(this)
+    makeObservable(this, {
+      mainArea: observable,
+      toggleFloatStatus: action,
+    })
     this.leftArea = new Area(
       this,
       'leftArea',
@@ -267,7 +267,6 @@ export class Skeleton
    * @param {*} panel
    * @memberof Skeleton
    */
-  @action
   toggleFloatStatus(panel: Panel) {
     const isFloat = panel?.parent?.name === 'leftFloatArea'
     if (isFloat) {

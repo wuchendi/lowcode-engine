@@ -1,4 +1,9 @@
-import { computed, makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  makeObservable,
+  observableRef,
+  observableShallow,
+} from '@cdlab996/lowcode-editor-core'
 import { hasOwnProperty } from '@cdlab996/lowcode-utils'
 import { isPanel } from './panel'
 
@@ -18,11 +23,11 @@ export class WidgetContainer<
   T extends WidgetItem = any,
   G extends WidgetItem = any,
 > {
-  @obx.shallow items: T[] = []
+  items: T[] = []
 
   private maps: { [name: string]: T } = {}
 
-  @obx.ref private _current: (T & Activeable) | null = null
+  private _current: (T & Activeable) | null = null
 
   get current() {
     return this._current
@@ -36,10 +41,14 @@ export class WidgetContainer<
     private checkVisible: () => boolean = () => true,
     private defaultSetCurrent: boolean = false,
   ) {
-    makeObservable(this)
+    makeObservable<this, '_current'>(this, {
+      items: observableShallow,
+      _current: observableRef,
+      visible: computed,
+    })
   }
 
-  @computed get visible() {
+  get visible() {
     return this.checkVisible()
   }
 

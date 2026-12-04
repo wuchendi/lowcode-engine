@@ -13,6 +13,7 @@ import {
   engineConfig,
   intl,
   observer,
+  makeObservable,
 } from '@cdlab996/lowcode-editor-core'
 import {
   createIcon,
@@ -25,7 +26,6 @@ import type { INode, OffsetObserver } from '../../designer'
 import NodeSelector from '../node-selector'
 import type { ISimulatorHost } from '../../simulator'
 
-@observer
 export class BorderSelectingInstance extends Component<{
   observed: OffsetObserver
   highlight?: boolean
@@ -70,8 +70,8 @@ export class BorderSelectingInstance extends Component<{
     )
   }
 }
+observer(BorderSelectingInstance)
 
-@observer
 class Toolbar extends Component<{ observed: OffsetObserver }> {
   render() {
     const { observed } = this.props
@@ -131,6 +131,7 @@ class Toolbar extends Component<{ observed: OffsetObserver }> {
     )
   }
 }
+observer(Toolbar)
 
 function createAction(
   content: ReactNode | ComponentType<any> | IPublicTypeActionContentObject,
@@ -173,11 +174,20 @@ function createAction(
   return null
 }
 
-@observer
 export class BorderSelectingForNode extends Component<{
   host: ISimulatorHost
   node: INode
 }> {
+  constructor(props: {
+    host: ISimulatorHost
+    node: INode
+  }) {
+    super(props)
+    makeObservable(this, {
+      instances: computed,
+    })
+  }
+
   get host(): ISimulatorHost {
     return this.props.host
   }
@@ -186,7 +196,7 @@ export class BorderSelectingForNode extends Component<{
     return this.host.designer.dragon.dragging
   }
 
-  @computed get instances() {
+  get instances() {
     return this.host.getComponentInstances(this.props.node)
   }
 
@@ -220,9 +230,16 @@ export class BorderSelectingForNode extends Component<{
     )
   }
 }
+observer(BorderSelectingForNode)
 
-@observer
 export class BorderSelecting extends Component<{ host: BuiltinSimulatorHost }> {
+  constructor(props: { host: BuiltinSimulatorHost }) {
+    super(props)
+    makeObservable(this, {
+      selecting: computed,
+    })
+  }
+
   get host(): BuiltinSimulatorHost {
     return this.props.host
   }
@@ -231,7 +248,7 @@ export class BorderSelecting extends Component<{ host: BuiltinSimulatorHost }> {
     return this.host.designer.dragon.dragging
   }
 
-  @computed get selecting() {
+  get selecting() {
     const doc = this.host.currentDocument
     if (!doc || doc.suspensed || this.host.liveEditing.editing) {
       return null
@@ -259,3 +276,4 @@ export class BorderSelecting extends Component<{ host: BuiltinSimulatorHost }> {
     )
   }
 }
+observer(BorderSelecting)

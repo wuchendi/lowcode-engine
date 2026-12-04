@@ -77,13 +77,13 @@ export function intlNode(data: any, params?: object): ReactNode {
   return data
 }
 
-@observer
 class IntlElement extends Component<{ data: any; params?: object }> {
   render() {
     const { data, params } = this.props
     return intl(data, params)
   }
 }
+observer(IntlElement)
 
 export function createIntl(instance: string | object): {
   intlNode(id: string, params?: object): ReactNode
@@ -118,13 +118,13 @@ export function createIntl(instance: string | object): {
     return injectVars(str, params, globalLocale.getLocale())
   }
 
-  @observer
   class IntlElement extends Component<{ id: string; params?: object }> {
     render() {
       const { id, params } = this.props
       return intl(id, params)
     }
   }
+  observer(IntlElement)
 
   return {
     intlNode(id: string, params?: object) {

@@ -5,7 +5,6 @@ import type { IEditorWindow } from '../window'
 import { BuiltinLoading } from '@cdlab996/lowcode-designer'
 import { DesignerView } from '../inner-plugins/webview'
 
-@observer
 export class WindowView extends PureComponent<
   {
     window: IEditorWindow
@@ -37,3 +36,4 @@ export class WindowView extends PureComponent<
     )
   }
 }
+observer(WindowView)

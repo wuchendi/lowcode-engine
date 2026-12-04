@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { createElement } from 'react'
-import { makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import { makeObservable, observableRef } from '@cdlab996/lowcode-editor-core'
 import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
 import { getEvent } from '@cdlab996/lowcode-shell'
 import type { DockConfig } from '../types'
@@ -20,13 +20,13 @@ export class Dock implements IWidget {
 
   readonly align?: string
 
-  @obx.ref private _visible = true
+  private _visible = true
 
   get visible(): boolean {
     return this._visible
   }
 
-  @obx.ref private _disabled = false
+  private _disabled = false
 
   get content(): ReactNode {
     return createElement(WidgetView, {
@@ -64,7 +64,10 @@ export class Dock implements IWidget {
     readonly skeleton: ISkeleton,
     readonly config: DockConfig,
   ) {
-    makeObservable(this)
+    makeObservable<this, '_visible' | '_disabled'>(this, {
+      _visible: observableRef,
+      _disabled: observableRef,
+    })
     const { props = {}, name } = config
     this.name = name
     this.align = props.align

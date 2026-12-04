@@ -2,7 +2,7 @@ import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableShallow,
 } from '@cdlab996/lowcode-editor-core'
 import type { INode } from './node/node'
 import { comparePosition, PositionNO } from './node/node'
@@ -16,10 +16,12 @@ export interface ISelection extends Omit<IPublicModelSelection<INode>, 'node'> {
 export class Selection implements ISelection {
   private emitter: IEventBus = createModuleEventBus('Selection')
 
-  @obx.shallow private _selected: string[] = []
+  private _selected: string[] = []
 
   constructor(readonly doc: DocumentModel) {
-    makeObservable(this)
+    makeObservable<this, '_selected'>(this, {
+      _selected: observableShallow,
+    })
   }
 
   /**

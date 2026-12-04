@@ -6,7 +6,7 @@ import type { IEditor, IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiPlugins,
@@ -76,11 +76,11 @@ export class Workspace
     return null
   }
 
-  @obx.ref windows: IEditorWindow[] = []
+  windows: IEditorWindow[] = []
 
   editorWindowMap: Map<string, IEditorWindow> = new Map<string, IEditorWindow>()
 
-  @obx.ref window: IEditorWindow
+  window: IEditorWindow
 
   windowQueue: (
     | {
@@ -106,7 +106,10 @@ export class Workspace
       IPublicEnumPluginRegisterLevel.Workspace,
     )
     this.context.innerHotkey.activate(true)
-    makeObservable(this)
+    makeObservable(this, {
+      windows: observableRef,
+      window: observableRef,
+    })
   }
 
   checkWindowQueue() {

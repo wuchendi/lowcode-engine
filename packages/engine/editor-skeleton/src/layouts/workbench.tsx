@@ -14,7 +14,6 @@ import './workbench.css'
 import { SkeletonContext } from '../context'
 import type { EditorConfig, PluginClassSet } from '@cdlab996/lowcode-types'
 
-@observer
 export class Workbench extends Component<{
   skeleton: ISkeleton
   config?: EditorConfig
@@ -53,3 +52,4 @@ export class Workbench extends Component<{
     )
   }
 }
+observer(Workbench)

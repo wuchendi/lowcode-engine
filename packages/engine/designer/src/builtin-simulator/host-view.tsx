@@ -47,7 +47,6 @@ export class BuiltinSimulatorHostView extends Component<SimulatorHostProps> {
   }
 }
 
-@observer
 class Canvas extends Component<{ host: BuiltinSimulatorHost }> {
   render() {
     const sim = this.props.host
@@ -73,8 +72,8 @@ class Canvas extends Component<{ host: BuiltinSimulatorHost }> {
     )
   }
 }
+observer(Canvas)
 
-@observer
 class Content extends Component<{ host: BuiltinSimulatorHost }> {
   state = {
     disabledEvents: false,
@@ -136,3 +135,4 @@ class Content extends Component<{ host: BuiltinSimulatorHost }> {
     )
   }
 }
+observer(Content)

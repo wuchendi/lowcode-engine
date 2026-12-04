@@ -4,7 +4,6 @@ import { observer } from '@cdlab996/lowcode-editor-core'
 import type { IDocumentModel } from './document-model'
 import { BuiltinSimulatorHostView } from '../builtin-simulator'
 
-@observer
 export class DocumentView extends Component<{ document: IDocumentModel }> {
   render() {
     const { document } = this.props
@@ -29,6 +28,7 @@ export class DocumentView extends Component<{ document: IDocumentModel }> {
     )
   }
 }
+observer(DocumentView)
 
 class DocumentInfoView extends Component<{ document: IDocumentModel }> {
   render() {

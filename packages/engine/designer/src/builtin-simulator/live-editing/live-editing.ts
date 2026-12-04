@@ -1,4 +1,4 @@
-import { obx } from '@cdlab996/lowcode-editor-core'
+import { makeObservable, observableRef } from '@cdlab996/lowcode-editor-core'
 import type { IPublicTypeLiveTextEditingConfig } from '@cdlab996/lowcode-types'
 import type { INode, IProp } from '../../document'
 
@@ -42,13 +42,19 @@ function clearLiveEditingSpecificRule() {
 }
 
 export class LiveEditing {
+  constructor() {
+    makeObservable<this, '_editing'>(this, {
+      _editing: observableRef,
+    })
+  }
+
   static addLiveEditingSpecificRule = addLiveEditingSpecificRule
   static clearLiveEditingSpecificRule = clearLiveEditingSpecificRule
 
   static addLiveEditingSaveHandler = addLiveEditingSaveHandler
   static clearLiveEditingSaveHandler = clearLiveEditingSaveHandler
 
-  @obx.ref private _editing: IProp | null = null
+  private _editing: IProp | null = null
 
   private _dispose?: () => void
 

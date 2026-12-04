@@ -1,4 +1,8 @@
-import { computed, makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  makeObservable,
+  observableRef,
+} from '@cdlab996/lowcode-editor-core'
 import { findDOMNode, uniqueId } from '@cdlab996/lowcode-utils'
 import type { ReactInstance, ReactNode } from 'react'
 import { createElement } from 'react'
@@ -51,13 +55,13 @@ export class PanelDock implements IWidget {
     })
   }
 
-  @obx.ref private _visible = true
+  private _visible = true
 
   get visible() {
     return this._visible
   }
 
-  @computed get actived(): boolean {
+  get actived(): boolean {
     return this.panel?.visible || false
   }
 
@@ -65,9 +69,9 @@ export class PanelDock implements IWidget {
 
   private _panel?: Panel
 
-  @obx.ref private _disabled = false
+  private _disabled = false
 
-  @computed get panel() {
+  get panel() {
     return this._panel || this.skeleton.getPanel(this.panelName)
   }
 
@@ -75,7 +79,12 @@ export class PanelDock implements IWidget {
     readonly skeleton: ISkeleton,
     readonly config: PanelDockConfig,
   ) {
-    makeObservable(this)
+    makeObservable<this, '_visible' | '_disabled'>(this, {
+      _visible: observableRef,
+      actived: computed,
+      _disabled: observableRef,
+      panel: computed,
+    })
     const { content, contentProps, panelProps, name, props } = config
     this.name = name
     this.id = uniqueId(`dock:${name}$`)

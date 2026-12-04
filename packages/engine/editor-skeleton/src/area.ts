@@ -1,5 +1,9 @@
 /* eslint-disable max-len */
-import { computed, makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  makeObservable,
+  observable,
+} from '@cdlab996/lowcode-editor-core'
 import { Logger } from '@cdlab996/lowcode-utils'
 import type { IPublicTypeWidgetBaseConfig } from '@cdlab996/lowcode-types'
 import type { WidgetContainer } from './widget/widget-container'
@@ -21,9 +25,9 @@ export class Area<
   T extends IWidget = IWidget,
 > implements IArea<C, T>
 {
-  @obx private _visible = true
+  private _visible = true
 
-  @computed get visible() {
+  get visible() {
     if (this.exclusive) {
       return this.container.current != null
     }
@@ -48,7 +52,10 @@ export class Area<
     private exclusive?: boolean,
     defaultSetCurrent = false,
   ) {
-    makeObservable(this)
+    makeObservable<this, '_visible'>(this, {
+      _visible: observable,
+      visible: computed,
+    })
     this.container = skeleton.createContainer(
       name,
       handle,

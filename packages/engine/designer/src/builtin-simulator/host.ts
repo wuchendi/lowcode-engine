@@ -12,8 +12,9 @@ import {
   getPublicPath,
   globalLocale,
   makeObservable,
-  obx,
   reaction,
+  observable,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type { Component, DropContainer, ISimulatorHost } from '../simulator'
 import Viewport from './viewport'
@@ -175,29 +176,29 @@ export class BuiltinSimulatorHost
     return this.project.currentDocument
   }
 
-  @computed get renderEnv(): string {
+  get renderEnv(): string {
     return this.get('renderEnv') || 'default'
   }
 
-  @computed get device(): string {
+  get device(): string {
     return this.get('device') || 'default'
   }
 
-  @computed get locale(): string {
+  get locale(): string {
     return this.get('locale') || globalLocale.getLocale()
   }
 
-  @computed get deviceClassName(): string | undefined {
+  get deviceClassName(): string | undefined {
     return this.get('deviceClassName')
   }
 
-  @computed get designMode(): 'live' | 'design' | 'preview' {
+  get designMode(): 'live' | 'design' | 'preview' {
     // renderer 依赖
     // TODO: 需要根据 design mode 不同切换鼠标响应情况
     return this.get('designMode') || 'design'
   }
 
-  @computed get requestHandlersMap(): any {
+  get requestHandlersMap(): any {
     // renderer 依赖
     // TODO: 需要根据 design mode 不同切换鼠标响应情况
     return this.get('requestHandlersMap') || null
@@ -223,34 +224,34 @@ export class BuiltinSimulatorHost
     return engineConfig.get('faultComponentMap') ?? null
   }
 
-  @computed get componentsAsset(): Asset | undefined {
+  get componentsAsset(): Asset | undefined {
     return this.get('componentsAsset')
   }
 
-  @computed get theme(): Asset | undefined {
+  get theme(): Asset | undefined {
     return this.get('theme')
   }
 
-  @computed get componentsMap() {
+  get componentsMap() {
     // renderer 依赖
     return this.designer.componentsMap
   }
 
-  @computed get deviceStyle(): DeviceStyleProps | undefined {
+  get deviceStyle(): DeviceStyleProps | undefined {
     return this.get('deviceStyle')
   }
 
-  @obx.ref _props: BuiltinSimulatorProps = {}
+  _props: BuiltinSimulatorProps = {}
 
-  @obx.ref private _contentWindow?: Window
+  private _contentWindow?: Window
 
   get contentWindow() {
     return this._contentWindow
   }
 
-  @obx.ref private _contentDocument?: Document
+  private _contentDocument?: Document
 
-  @obx.ref private _appHelper?: any
+  private _appHelper?: any
 
   get contentDocument() {
     return this._contentDocument
@@ -274,7 +275,7 @@ export class BuiltinSimulatorHost
 
   readonly liveEditing = new LiveEditing()
 
-  @obx private instancesMap: {
+  private instancesMap: {
     [docId: string]: Map<string, IPublicTypeComponentInstance[]>
   } = {}
 
@@ -292,7 +293,26 @@ export class BuiltinSimulatorHost
   private sensing = false
 
   constructor(project: Project, designer: Designer) {
-    makeObservable(this)
+    makeObservable<
+      this,
+      '_contentWindow' | '_contentDocument' | '_appHelper' | 'instancesMap'
+    >(this, {
+      renderEnv: computed,
+      device: computed,
+      locale: computed,
+      deviceClassName: computed,
+      designMode: computed,
+      requestHandlersMap: computed,
+      componentsAsset: computed,
+      theme: computed,
+      componentsMap: computed,
+      deviceStyle: computed,
+      _props: observableRef,
+      _contentWindow: observableRef,
+      _contentDocument: observableRef,
+      _appHelper: observableRef,
+      instancesMap: observable,
+    })
     this.project = project
     this.designer = designer
     this.scroller = this.designer.createScroller(this.viewport)

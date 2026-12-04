@@ -3,7 +3,7 @@ import {
   autorun,
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type { BuiltinSimulatorHost } from './host'
 import type { BuiltinSimulatorRenderer } from './renderer'
@@ -31,7 +31,7 @@ export type RendererConsumer<T> = (
 export default class ResourceConsumer<T = any> {
   private emitter: IEventBus = createModuleEventBus('ResourceConsumer')
 
-  @obx.ref private _data: T | typeof UNSET = UNSET
+  private _data: T | typeof UNSET = UNSET
 
   private _providing?: () => void
 
@@ -45,7 +45,9 @@ export default class ResourceConsumer<T = any> {
     provider: () => T,
     private consumer?: RendererConsumer<T>,
   ) {
-    makeObservable(this)
+    makeObservable<this, '_data'>(this, {
+      _data: observableRef,
+    })
     this._providing = autorun(() => {
       this._data = provider()
     })

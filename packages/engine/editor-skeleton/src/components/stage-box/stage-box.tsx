@@ -20,7 +20,6 @@ export type StageBoxProps = typeof StageBoxDefaultProps & {
 
 type WillDetachMember = () => void
 
-@observer
 export default class StageBox extends Component<StageBoxProps> {
   static defaultProps = StageBoxDefaultProps
 
@@ -150,3 +149,4 @@ export default class StageBox extends Component<StageBoxProps> {
     )
   }
 }
+observer(StageBox)

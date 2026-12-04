@@ -3,9 +3,10 @@ import { Component, Fragment } from 'react'
 import {
   engineConfig,
   observer,
-  obx,
   runInAction,
   shallowIntl,
+  makeObservable,
+  observable,
 } from '@cdlab996/lowcode-editor-core'
 import {
   createContent,
@@ -57,7 +58,6 @@ function isInitialValueNotEmpty(initialValue: any) {
 type SettingFieldViewProps = { field: ISettingField }
 type SettingFieldViewState = { fromOnChange: boolean; value: any }
 
-@observer
 class SettingFieldView extends Component<
   SettingFieldViewProps,
   SettingFieldViewState
@@ -334,9 +334,9 @@ class SettingFieldView extends Component<
     )
   }
 }
+observer(SettingFieldView)
 
 type SettingGroupViewProps = SettingFieldViewProps
-@observer
 class SettingGroupView extends Component<SettingGroupViewProps> {
   static contextType = SkeletonContext
 
@@ -409,6 +409,7 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
     )
   }
 }
+observer(SettingGroupView)
 
 export function createSettingFieldView(
   field: ISettingField | IPublicTypeCustomView,
@@ -431,11 +432,17 @@ export type SettingsPaneProps = {
   usePopup?: boolean
 }
 
-@observer
 export class SettingsPane extends Component<SettingsPaneProps> {
+  constructor(props: SettingsPaneProps) {
+    super(props)
+    makeObservable<this, 'currentStage'>(this, {
+      currentStage: observable,
+    })
+  }
+
   static contextType = SkeletonContext
 
-  @obx private currentStage?: Stage
+  private currentStage?: Stage
 
   private popupPipe = new PopupPipe()
 
@@ -501,3 +508,4 @@ export class SettingsPane extends Component<SettingsPaneProps> {
     )
   }
 }
+observer(SettingsPane)

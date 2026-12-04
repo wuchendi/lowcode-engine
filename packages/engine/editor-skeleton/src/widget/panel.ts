@@ -5,7 +5,7 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
 import type {
@@ -33,17 +33,17 @@ export class Panel implements IWidget {
 
   readonly id: string
 
-  @obx.ref inited = false
+  inited = false
 
-  @obx.ref private _actived = false
+  private _actived = false
 
   private emitter: IEventBus = createModuleEventBus('Panel')
 
-  @computed get actived(): boolean {
+  get actived(): boolean {
     return this._actived
   }
 
-  @computed get visible(): boolean {
+  get visible(): boolean {
     if (!this.parent || this.parent.visible) {
       const { props } = this.config
       if (props?.condition) {
@@ -94,13 +94,19 @@ export class Panel implements IWidget {
 
   private container?: WidgetContainer<Panel, IPublicTypePanelConfig>
 
-  @obx.ref public parent?: WidgetContainer
+  public parent?: WidgetContainer
 
   constructor(
     readonly skeleton: ISkeleton,
     readonly config: IPublicTypePanelConfig,
   ) {
-    makeObservable(this)
+    makeObservable<this, '_actived'>(this, {
+      inited: observableRef,
+      _actived: observableRef,
+      actived: computed,
+      visible: computed,
+      parent: observableRef,
+    })
     const { name, content, props = {} } = config
     const { hideTitleBar, title, icon, description, help } = props
     this.name = name

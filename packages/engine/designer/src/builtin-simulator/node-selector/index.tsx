@@ -17,7 +17,6 @@ export interface IState {
 
 type UnionNode = INode | null
 
-@observer
 export default class InstanceNodeSelector extends React.Component<
   IProps,
   IState
@@ -134,3 +133,4 @@ export default class InstanceNodeSelector extends React.Component<
     )
   }
 }
+observer(InstanceNodeSelector)

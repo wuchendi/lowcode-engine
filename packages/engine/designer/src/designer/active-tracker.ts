@@ -1,6 +1,10 @@
 import type { INode } from '../document/node/node'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import { createModuleEventBus, obx } from '@cdlab996/lowcode-editor-core'
+import {
+  createModuleEventBus,
+  makeObservable,
+  observableRef,
+} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelActiveTracker,
   IPublicTypeActiveTarget,
@@ -21,7 +25,13 @@ export interface ActiveTarget extends Omit<IPublicTypeActiveTarget, 'node'> {
 }
 
 export class ActiveTracker implements IActiveTracker {
-  @obx.ref _target?: ActiveTarget
+  constructor() {
+    makeObservable(this, {
+      _target: observableRef,
+    })
+  }
+
+  _target?: ActiveTarget
 
   private emitter: IEventBus = createModuleEventBus('ActiveTracker')
 

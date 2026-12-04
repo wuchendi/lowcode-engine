@@ -80,7 +80,7 @@ const tools = {
 
 /**
  * One project per engine package that has tests, in jsdom. Rooted in the
- * package so that oxc picks up its tsconfig (legacy decorators, JSX runtime).
+ * package so that oxc picks up its tsconfig (JSX runtime).
  */
 const engine = (
   name: string,

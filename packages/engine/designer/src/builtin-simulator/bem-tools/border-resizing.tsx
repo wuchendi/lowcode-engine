@@ -1,6 +1,10 @@
 import { Component, Fragment } from 'react'
 import DragResizeEngine from './drag-resize-engine'
-import { computed, observer } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  observer,
+  makeObservable,
+} from '@cdlab996/lowcode-editor-core'
 import classNames from 'classnames'
 import { SimulatorContext } from '../context'
 import type { BuiltinSimulatorHost } from '../host'
@@ -15,10 +19,18 @@ type ResizeHookEvent = MouseEvent & {
   deltaY?: number
 }
 
-@observer
 export default class BoxResizing extends Component<{
   host: BuiltinSimulatorHost
 }> {
+  constructor(props: {
+    host: BuiltinSimulatorHost
+  }) {
+    super(props)
+    makeObservable(this, {
+      selecting: computed,
+    })
+  }
+
   static contextType = SimulatorContext
 
   get host(): BuiltinSimulatorHost {
@@ -29,7 +41,7 @@ export default class BoxResizing extends Component<{
     return this.host.designer.dragon.dragging
   }
 
-  @computed get selecting() {
+  get selecting() {
     const doc = this.host.currentDocument
     if (!doc || doc.suspensed) {
       return null
@@ -66,12 +78,22 @@ export default class BoxResizing extends Component<{
     )
   }
 }
+observer(BoxResizing)
 
-@observer
 export class BoxResizingForNode extends Component<{
   host: BuiltinSimulatorHost
   node: Node
 }> {
+  constructor(props: {
+    host: BuiltinSimulatorHost
+    node: Node
+  }) {
+    super(props)
+    makeObservable(this, {
+      instances: computed,
+    })
+  }
+
   static contextType = SimulatorContext
 
   get host(): BuiltinSimulatorHost {
@@ -82,7 +104,7 @@ export class BoxResizingForNode extends Component<{
     return this.host.designer.dragon.dragging
   }
 
-  @computed get instances() {
+  get instances() {
     return this.host.getComponentInstances(this.props.node)
   }
 
@@ -117,8 +139,8 @@ export class BoxResizingForNode extends Component<{
     )
   }
 }
+observer(BoxResizingForNode)
 
-@observer
 export class BoxResizingInstance extends Component<{
   observed: OffsetObserver
   highlight?: boolean
@@ -388,3 +410,4 @@ export class BoxResizingInstance extends Component<{
     )
   }
 }
+observer(BoxResizingInstance)

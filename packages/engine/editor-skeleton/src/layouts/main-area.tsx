@@ -5,7 +5,6 @@ import type { Area } from '../area'
 import type { Panel } from '../widget/panel'
 import type { Widget } from '../widget/widget'
 
-@observer
 export default class MainArea extends Component<{
   area: Area<any, Panel | Widget>
 }> {
@@ -18,3 +17,4 @@ export default class MainArea extends Component<{
     )
   }
 }
+observer(MainArea)

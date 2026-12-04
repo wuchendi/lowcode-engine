@@ -38,7 +38,7 @@
     "acorn": "^8.19.0",
     "fflate": "^0.8.3",
     "magic-string": "^1.4.5",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.2"
   },
   "devDependencies": {
     "@cdlab996/lowcode-tsconfig": "workspace:*",

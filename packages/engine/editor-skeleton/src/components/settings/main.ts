@@ -10,7 +10,7 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 
 function generateSessionId(nodes: INode[]) {
@@ -25,17 +25,17 @@ export class SettingsMain {
 
   private _sessionId = ''
 
-  @obx.ref private _settings?: SettingTopEntry
+  private _settings?: SettingTopEntry
 
-  @computed get length(): number | undefined {
+  get length(): number | undefined {
     return this._settings?.nodes.length
   }
 
-  @computed get componentMeta() {
+  get componentMeta() {
     return this._settings?.componentMeta
   }
 
-  @computed get settings() {
+  get settings() {
     return this._settings
   }
 
@@ -48,7 +48,13 @@ export class SettingsMain {
   }
 
   constructor(readonly editor: Editor) {
-    makeObservable(this)
+    makeObservable<this, '_settings' | 'setup'>(this, {
+      _settings: observableRef,
+      length: computed,
+      componentMeta: computed,
+      settings: computed,
+      setup: action,
+    })
     this.init()
   }
 
@@ -69,7 +75,6 @@ export class SettingsMain {
     setupSelection(designer.currentSelection)
   }
 
-  @action
   private setup(nodes: INode[]) {
     // check nodes change
     const sessionId = generateSessionId(nodes)

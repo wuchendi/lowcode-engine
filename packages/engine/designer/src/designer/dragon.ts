@@ -2,7 +2,7 @@ import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelDragObject,
@@ -112,15 +112,15 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   /**
    * current active sensor, 可用于感应区高亮
    */
-  @obx.ref private _activeSensor: IPublicModelSensor | undefined
+  private _activeSensor: IPublicModelSensor | undefined
 
   get activeSensor(): IPublicModelSensor | undefined {
     return this._activeSensor
   }
 
-  @obx.ref private _dragging = false
+  private _dragging = false
 
-  @obx.ref private _canDrop = false
+  private _canDrop = false
 
   get dragging(): boolean {
     return this._dragging
@@ -131,7 +131,11 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   emitter: IEventBus = createModuleEventBus('Dragon')
 
   constructor(readonly designer: IDesigner) {
-    makeObservable(this)
+    makeObservable<this, '_activeSensor' | '_dragging' | '_canDrop'>(this, {
+      _activeSensor: observableRef,
+      _dragging: observableRef,
+      _canDrop: observableRef,
+    })
     this.viewName = designer.viewName
   }
 

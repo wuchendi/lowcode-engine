@@ -8,7 +8,7 @@ import {
   autorun,
   computed,
   makeObservable,
-  obx,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicEnumTransformStage,
@@ -120,15 +120,15 @@ export class Designer {
 
   private selectionDispose: undefined | (() => void)
 
-  @obx.ref private _componentMetasMap = new Map<string, IComponentMeta>()
+  private _componentMetasMap = new Map<string, IComponentMeta>()
 
-  @obx.ref private _simulatorComponent?: ComponentType<any>
+  private _simulatorComponent?: ComponentType<any>
 
-  @obx.ref private _simulatorProps?:
+  private _simulatorProps?:
     | Record<string, any>
     | ((project: IProject) => object)
 
-  @obx.ref private _suspensed = false
+  private _suspensed = false
 
   get currentDocument() {
     return this.project.currentDocument
@@ -143,7 +143,22 @@ export class Designer {
   }
 
   constructor(props: DesignerProps) {
-    makeObservable(this)
+    makeObservable<
+      this,
+      | '_componentMetasMap'
+      | '_simulatorComponent'
+      | '_simulatorProps'
+      | '_suspensed'
+    >(this, {
+      _componentMetasMap: observableRef,
+      _simulatorComponent: observableRef,
+      _simulatorProps: observableRef,
+      _suspensed: observableRef,
+      simulatorComponent: computed,
+      simulatorProps: computed,
+      projectSimulatorProps: computed,
+      componentsMap: computed,
+    })
     const { editor, viewName, shellModelFactory } = props
     this.editor = editor
     this.viewName = viewName
@@ -435,11 +450,11 @@ export class Designer {
     return this.props?.[key]
   }
 
-  @computed get simulatorComponent(): ComponentType<any> | undefined {
+  get simulatorComponent(): ComponentType<any> | undefined {
     return this._simulatorComponent
   }
 
-  @computed get simulatorProps(): Record<string, any> {
+  get simulatorProps(): Record<string, any> {
     if (typeof this._simulatorProps === 'function') {
       return this._simulatorProps(this.project)
     }
@@ -449,7 +464,7 @@ export class Designer {
   /**
    * 提供给模拟器的参数
    */
-  @computed get projectSimulatorProps(): any {
+  get projectSimulatorProps(): any {
     return {
       ...this.simulatorProps,
       project: this.project,
@@ -542,7 +557,7 @@ export class Designer {
     return this._componentMetasMap
   }
 
-  @computed get componentsMap(): {
+  get componentsMap(): {
     [key: string]: IPublicTypeNpmInfo | Component
   } {
     const maps: any = {}

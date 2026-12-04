@@ -9,7 +9,6 @@ import { InsertionView } from './insertion'
 import './bem-tools.css'
 import './borders.css'
 
-@observer
 export class BemTools extends Component<{ host: BuiltinSimulatorHost }> {
   render() {
     const { host } = this.props
@@ -42,3 +41,4 @@ export class BemTools extends Component<{ host: BuiltinSimulatorHost }> {
     )
   }
 }
+observer(BemTools)

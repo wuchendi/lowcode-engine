@@ -1,5 +1,9 @@
 import requestIdleCallback, { cancelIdleCallback } from 'ric-shim'
-import { computed, makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  makeObservable,
+  observable,
+} from '@cdlab996/lowcode-editor-core'
 import { uniqueId } from '@cdlab996/lowcode-utils'
 import type { INodeSelector, IViewport } from '../simulator'
 import type { INode } from '../document'
@@ -15,45 +19,45 @@ export class OffsetObserver {
 
   private lastOffsetWidth?: number
 
-  @obx private _height = 0
+  private _height = 0
 
-  @obx private _width = 0
+  private _width = 0
 
-  @obx private _left = 0
+  private _left = 0
 
-  @obx private _top = 0
+  private _top = 0
 
-  @obx private _right = 0
+  private _right = 0
 
-  @obx private _bottom = 0
+  private _bottom = 0
 
-  @computed get height() {
+  get height() {
     return this.isRoot ? this.viewport?.height : this._height * this.scale
   }
 
-  @computed get width() {
+  get width() {
     return this.isRoot ? this.viewport?.width : this._width * this.scale
   }
 
-  @computed get top() {
+  get top() {
     return this.isRoot ? 0 : this._top * this.scale
   }
 
-  @computed get left() {
+  get left() {
     return this.isRoot ? 0 : this._left * this.scale
   }
 
-  @computed get bottom() {
+  get bottom() {
     return this.isRoot ? this.viewport?.height : this._bottom * this.scale
   }
 
-  @computed get right() {
+  get right() {
     return this.isRoot ? this.viewport?.width : this._right * this.scale
   }
 
-  @obx hasOffset = false
+  hasOffset = false
 
-  @computed get offsetLeft() {
+  get offsetLeft() {
     if (this.isRoot) {
       return (this.viewport?.scrollX || 0) * this.scale
     }
@@ -64,7 +68,7 @@ export class OffsetObserver {
     return this.lastOffsetLeft
   }
 
-  @computed get offsetTop() {
+  get offsetTop() {
     if (this.isRoot) {
       return (this.viewport?.scrollY || 0) * this.scale
     }
@@ -74,7 +78,7 @@ export class OffsetObserver {
     return this.lastOffsetTop
   }
 
-  @computed get offsetHeight() {
+  get offsetHeight() {
     if (!this.viewport?.scrolling || this.lastOffsetHeight == null) {
       this.lastOffsetHeight = this.isRoot
         ? this.viewport?.height || 0
@@ -83,7 +87,7 @@ export class OffsetObserver {
     return this.lastOffsetHeight
   }
 
-  @computed get offsetWidth() {
+  get offsetWidth() {
     if (!(this.viewport?.scrolling || 0) || this.lastOffsetWidth == null) {
       this.lastOffsetWidth = this.isRoot
         ? this.viewport?.width || 0
@@ -92,7 +96,7 @@ export class OffsetObserver {
     return this.lastOffsetWidth
   }
 
-  @computed get scale() {
+  get scale() {
     return this.viewport?.scale || 0
   }
 
@@ -114,7 +118,29 @@ export class OffsetObserver {
     const focusNode = doc?.focusNode
     this.isRoot = node.contains(focusNode!)
     this.viewport = host?.viewport
-    makeObservable(this)
+    makeObservable<
+      this,
+      '_height' | '_width' | '_left' | '_top' | '_right' | '_bottom'
+    >(this, {
+      _height: observable,
+      _width: observable,
+      _left: observable,
+      _top: observable,
+      _right: observable,
+      _bottom: observable,
+      height: computed,
+      width: computed,
+      top: computed,
+      left: computed,
+      bottom: computed,
+      right: computed,
+      hasOffset: observable,
+      offsetLeft: computed,
+      offsetTop: computed,
+      offsetHeight: computed,
+      offsetWidth: computed,
+      scale: computed,
+    })
     if (this.isRoot) {
       this.hasOffset = true
       return

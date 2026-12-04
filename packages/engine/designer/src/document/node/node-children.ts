@@ -3,7 +3,7 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableShallow,
 } from '@cdlab996/lowcode-editor-core'
 import type { INode } from './node'
 import type {
@@ -28,14 +28,14 @@ export class NodeChildren
       'importSchema' | 'exportSchema' | 'isEmpty' | 'notEmpty'
     >
 {
-  @obx.shallow children: INode[]
+  children: INode[]
 
   private emitter: IEventBus = createModuleEventBus('NodeChildren')
 
   /**
    * 元素个数
    */
-  @computed get size(): number {
+  get size(): number {
     return this.children.length
   }
 
@@ -46,7 +46,7 @@ export class NodeChildren
     return this.size > 0
   }
 
-  @computed get length(): number {
+  get length(): number {
     return this.children.length
   }
 
@@ -61,7 +61,11 @@ export class NodeChildren
     readonly owner: INode,
     data: IPublicTypeNodeData | IPublicTypeNodeData[],
   ) {
-    makeObservable(this)
+    makeObservable(this, {
+      children: observableShallow,
+      size: computed,
+      length: computed,
+    })
     this.children = (Array.isArray(data) ? data : [data])
       .filter((child) => !!child)
       .map((child) => {

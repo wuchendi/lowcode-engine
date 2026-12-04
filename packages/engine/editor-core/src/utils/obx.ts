@@ -14,6 +14,8 @@ export {
   makeObservable,
   observable as obx,
   observable,
+  observableRef,
+  observableShallow,
   observe,
   reaction,
   runInAction,

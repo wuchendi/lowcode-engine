@@ -5,7 +5,6 @@ import type { Area } from '../area'
 import type { Panel } from '../widget/panel'
 import type { IPublicTypePanelConfig } from '@cdlab996/lowcode-types'
 
-@observer
 export default class LeftFixedPane extends Component<{
   area: Area<IPublicTypePanelConfig, Panel>
 }> {
@@ -35,8 +34,8 @@ export default class LeftFixedPane extends Component<{
     )
   }
 }
+observer(LeftFixedPane)
 
-@observer
 class Contents extends Component<{
   area: Area<IPublicTypePanelConfig, Panel>
 }> {
@@ -47,3 +46,4 @@ class Contents extends Component<{
     )
   }
 }
+observer(Contents)

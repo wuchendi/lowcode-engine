@@ -5,9 +5,10 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  obx,
   runInAction,
   wrapWithEventSwitch,
+  observableRef,
+  observableShallow,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   GlobalEvent,
@@ -166,7 +167,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
 
   protected _children?: INodeChildren
 
-  @obx.ref private _parent: INode | null = null
+  private _parent: INode | null = null
 
   /**
    * 父级节点
@@ -185,14 +186,14 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
   /**
    * 当前节点深度
    */
-  @computed get zLevel(): number {
+  get zLevel(): number {
     if (this._parent) {
       return this._parent.zLevel + 1
     }
     return 0
   }
 
-  @computed get title(): string | IPublicTypeI18nData | ReactElement {
+  get title(): string | IPublicTypeI18nData | ReactElement {
     let t = this.getExtraProp('title')
     // TODO: 暂时走不到这个分支
     // if (!t && this.componentMeta.descriptor) {
@@ -245,14 +246,14 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
 
   private _slotFor?: IProp | null | undefined = null
 
-  @obx.shallow _slots: INode[] = []
+  _slots: INode[] = []
 
   get slots(): INode[] {
     return this._slots
   }
 
   /* istanbul ignore next */
-  @obx.ref private _conditionGroup: IExclusiveGroup | null = null
+  private _conditionGroup: IExclusiveGroup | null = null
 
   /* istanbul ignore next */
   get conditionGroup(): IExclusiveGroup | null {
@@ -277,7 +278,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return this.purging
   }
 
-  @obx.shallow status: NodeStatus = {
+  status: NodeStatus = {
     inPlaceEditing: false,
     locking: false,
     pseudo: false,
@@ -287,7 +288,27 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     readonly document: IDocumentModel,
     nodeSchema: Schema,
   ) {
-    makeObservable(this)
+    makeObservable<
+      this,
+      | '_parent'
+      | '_conditionGroup'
+      | 'initBuiltinProps'
+      | 'initProps'
+      | 'upgradeProps'
+    >(this, {
+      _parent: observableRef,
+      zLevel: computed,
+      title: computed,
+      _slots: observableShallow,
+      _conditionGroup: observableRef,
+      status: observableShallow,
+      initBuiltinProps: action,
+      initProps: action,
+      upgradeProps: action,
+      componentMeta: computed,
+      propsData: computed,
+      index: computed,
+    })
     const { componentName, id, children, props, ...extras } = nodeSchema
     this.id = document.nextId(id)
     this.componentName = componentName
@@ -328,7 +349,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
   /**
    * 节点初始化期间就把内置的一些 prop 初始化好，避免后续不断构造实例导致 reaction 执行多次
    */
-  @action
   private initBuiltinProps() {
     this.props.has(getConvertedExtraKey('hidden')) ||
       this.props.add(false, getConvertedExtraKey('hidden'))
@@ -344,7 +364,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
       this.props.add(undefined, getConvertedExtraKey('loop'))
   }
 
-  @action
   private initProps(props: any): any {
     return this.document.designer.transformProps(
       props,
@@ -353,7 +372,6 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     )
   }
 
-  @action
   private upgradeProps(props: any): any {
     return this.document.designer.transformProps(
       props,
@@ -610,11 +628,11 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
   /**
    * 节点组件描述
    */
-  @computed get componentMeta(): IComponentMeta {
+  get componentMeta(): IComponentMeta {
     return this.document.getComponentMeta(this.componentName)
   }
 
-  @computed get propsData(): IPublicTypePropsMap | IPublicTypePropsList | null {
+  get propsData(): IPublicTypePropsMap | IPublicTypePropsList | null {
     if (!this.isParental() || this.componentName === 'Fragment') {
       return null
     }
@@ -804,7 +822,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
   /**
    * 获取节点在父容器中的索引
    */
-  @computed get index(): number | undefined {
+  get index(): number | undefined {
     if (!this.parent) {
       return -1
     }

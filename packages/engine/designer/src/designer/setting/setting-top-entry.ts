@@ -10,7 +10,7 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type { ISettingField } from './setting-field'
 import { SettingField } from './setting-field'
@@ -82,11 +82,11 @@ export class SettingTopEntry
 
   readonly id: string
 
-  @computed get first(): INode | null {
+  get first(): INode | null {
     return this._first
   }
 
-  @obx.ref _first: INode | null
+  _first: INode | null
 
   readonly designer: IDesigner | undefined
 
@@ -98,7 +98,10 @@ export class SettingTopEntry
     readonly editor: IPublicModelEditor,
     readonly nodes: INode[],
   ) {
-    makeObservable(this)
+    makeObservable(this, {
+      first: computed,
+      _first: observableRef,
+    })
 
     if (!Array.isArray(nodes) || nodes.length < 1) {
       throw new ReferenceError('nodes should not be empty')

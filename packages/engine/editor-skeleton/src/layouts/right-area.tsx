@@ -4,7 +4,6 @@ import { observer } from '@cdlab996/lowcode-editor-core'
 import type { Area } from '../area'
 import type { Panel } from '../widget/panel'
 
-@observer
 export default class RightArea extends Component<{ area: Area<any, Panel> }> {
   render() {
     const { area } = this.props
@@ -22,8 +21,8 @@ export default class RightArea extends Component<{ area: Area<any, Panel> }> {
     )
   }
 }
+observer(RightArea)
 
-@observer
 class Contents extends Component<{ area: Area<any, Panel> }> {
   render() {
     const { area } = this.props
@@ -42,3 +41,4 @@ class Contents extends Component<{ area: Area<any, Panel> }> {
     )
   }
 }
+observer(Contents)

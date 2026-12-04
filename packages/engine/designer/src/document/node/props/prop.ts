@@ -4,9 +4,11 @@ import {
   engineConfig,
   makeObservable,
   mobx,
-  obx,
   runInAction,
   untracked,
+  observable,
+  observableRef,
+  observableShallow,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelProp,
@@ -89,12 +91,12 @@ export class Prop implements IProp, IPropParent {
   /**
    * 键值
    */
-  @obx key: string | number | undefined
+  key: string | number | undefined
 
   /**
    * 扩展值
    */
-  @obx spread: boolean
+  spread: boolean
 
   readonly props: IProps
 
@@ -102,7 +104,7 @@ export class Prop implements IProp, IPropParent {
 
   readonly id = uniqueId('prop$')
 
-  @obx.ref private _type: ValueTypes = 'unset'
+  private _type: ValueTypes = 'unset'
 
   /**
    * 属性类型
@@ -111,12 +113,12 @@ export class Prop implements IProp, IPropParent {
     return this._type
   }
 
-  @obx private _value: any = UNSET
+  private _value: any = UNSET
 
   /**
    * 属性值
    */
-  @computed get value(): IPublicTypeCompositeValue | UNSET {
+  get value(): IPublicTypeCompositeValue | UNSET {
     return this.export(IPublicEnumTransformStage.Serilize)
   }
 
@@ -125,7 +127,7 @@ export class Prop implements IProp, IPropParent {
   /**
    * 获得表达式值
    */
-  @computed get code() {
+  get code() {
     if (isJSExpression(this.value)) {
       return this.value.value
     }
@@ -174,7 +176,7 @@ export class Prop implements IProp, IPropParent {
     return this._slotNode || null
   }
 
-  @obx.shallow private _items: IProp[] | null = null
+  private _items: IProp[] | null = null
 
   /**
    * 作为一层缓存机制，主要是复用部分已存在的 Prop，保持响应式关系，比如：
@@ -182,7 +184,7 @@ export class Prop implements IProp, IPropParent {
    * 导致假如外部有 mobx reaction（常见于 observer），此时响应式链路会被打断，
    * 因为 reaction 监听的是原 Prop(a) 的 _value，而不是新 Prop(a) 的 _value。
    */
-  @obx.shallow private _maps: Map<string | number, IProp> | null = null
+  private _maps: Map<string | number, IProp> | null = null
 
   /**
    * 构造 items 属性，同时构造 maps 属性
@@ -233,7 +235,7 @@ export class Prop implements IProp, IPropParent {
     })
   }
 
-  @computed private get maps(): Map<string | number, IProp> | null {
+  private get maps(): Map<string | number, IProp> | null {
     if (!this.items) {
       return null
     }
@@ -264,7 +266,38 @@ export class Prop implements IProp, IPropParent {
     spread = false,
     options = {},
   ) {
-    makeObservable(this)
+    makeObservable<
+      this,
+      '_type' | '_value' | '_items' | '_maps' | 'maps' | 'dispose'
+    >(this, {
+      key: observable,
+      spread: observable,
+      _type: observableRef,
+      _value: observable,
+      value: computed,
+      code: computed,
+      _items: observableShallow,
+      _maps: observableShallow,
+      maps: computed,
+      setupItems: action,
+      getPropValue: action,
+      setPropValue: action,
+      clearPropValue: action,
+      setValue: action,
+      dispose: action,
+      setAsSlot: action,
+      unset: action,
+      isUnset: action,
+      get: action,
+      remove: action,
+      delete: action,
+      deleteKey: action,
+      add: action,
+      set: action,
+      purge: action,
+      forEach: action,
+      map: action,
+    })
     this.owner = parent.owner
     this.props = parent.props
     this.key = key
@@ -277,7 +310,6 @@ export class Prop implements IProp, IPropParent {
   }
 
   // TODO: 先用调用方式触发子 prop 的初始化，后续须重构
-  @action
   setupItems() {
     return this.items
   }
@@ -285,7 +317,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * @see SettingTarget
    */
-  @action
   getPropValue(propName: string | number): any {
     return this.get(propName)!.getValue()
   }
@@ -293,7 +324,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * @see SettingTarget
    */
-  @action
   setPropValue(propName: string | number, value: any): void {
     this.set(propName, value)
   }
@@ -301,7 +331,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * @see SettingTarget
    */
-  @action
   clearPropValue(propName: string | number): void {
     this.get(propName, false)?.unset()
   }
@@ -386,7 +415,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * set value, val should be JSON Object
    */
-  @action
   setValue(
     val:
       | IPublicTypeCompositeValue
@@ -455,7 +483,6 @@ export class Prop implements IProp, IPropParent {
     return this.export(IPublicEnumTransformStage.Serilize)
   }
 
-  @action
   private dispose() {
     const items = untracked(() => this._items)
     if (items) {
@@ -468,7 +495,6 @@ export class Prop implements IProp, IPropParent {
     }
   }
 
-  @action
   setAsSlot(data: IPublicTypeJSSlot) {
     this._type = 'slot'
     let slotSchema: IPublicTypeSlotSchema
@@ -513,7 +539,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * 取消设置值
    */
-  @action
   unset() {
     if (this._type !== 'unset') {
       this._type = 'unset'
@@ -526,7 +551,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * 是否未设置值
    */
-  @action
   isUnset() {
     return this._type === 'unset'
   }
@@ -561,7 +585,6 @@ export class Prop implements IProp, IPropParent {
    * 获取某个属性
    * @param createIfNone 当没有的时候，是否创建一个
    */
-  @action
   get(path: string | number, createIfNone = true): IProp | null {
     const type = this._type
     if (
@@ -617,7 +640,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * 从父级移除本身
    */
-  @action
   remove() {
     this.parent.delete(this)
     this.unset()
@@ -626,7 +648,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * 删除项
    */
-  @action
   delete(prop: IProp): void {
     /* istanbul ignore else */
     if (this._items) {
@@ -644,7 +665,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * 删除 key
    */
-  @action
   deleteKey(key: string): void {
     /* istanbul ignore else */
     if (this.maps) {
@@ -660,7 +680,6 @@ export class Prop implements IProp, IPropParent {
    *
    * @param force 强制
    */
-  @action
   add(value: IPublicTypeCompositeValue, force = false): IProp | null {
     const type = this._type
     if (type !== 'list' && type !== 'unset' && !force) {
@@ -680,7 +699,6 @@ export class Prop implements IProp, IPropParent {
    *
    * @param force 强制
    */
-  @action
   set(
     key: string | number,
     value: IPublicTypeCompositeValue | Prop,
@@ -751,7 +769,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * 回收销毁
    */
-  @action
   purge() {
     if (this.purged) {
       return
@@ -794,7 +811,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * 遍历
    */
-  @action
   forEach(fn: (item: IProp, key: number | string | undefined) => void): void {
     const { items } = this
     if (!items) {
@@ -809,7 +825,6 @@ export class Prop implements IProp, IPropParent {
   /**
    * 遍历
    */
-  @action
   map<T>(fn: (item: IProp, key: number | string | undefined) => T): T[] | null {
     const { items } = this
     if (!items) {

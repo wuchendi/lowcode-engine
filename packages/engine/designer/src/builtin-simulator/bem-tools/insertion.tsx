@@ -131,7 +131,6 @@ function processDetail({
   }
 }
 
-@observer
 export class InsertionView extends Component<{ host: BuiltinSimulatorHost }> {
   render() {
     const { host } = this.props
@@ -192,3 +191,4 @@ export class InsertionView extends Component<{ host: BuiltinSimulatorHost }> {
     return <div className={className} style={style} />
   }
 }
+observer(InsertionView)

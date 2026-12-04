@@ -3,7 +3,6 @@ import classNames from 'classnames'
 import { observer } from '@cdlab996/lowcode-editor-core'
 import type { Area } from '../area'
 
-@observer
 export default class Toolbar extends Component<{ area: Area }> {
   render() {
     const { area } = this.props
@@ -21,8 +20,8 @@ export default class Toolbar extends Component<{ area: Area }> {
     )
   }
 }
+observer(Toolbar)
 
-@observer
 class Contents extends Component<{ area: Area }> {
   render() {
     const { area } = this.props
@@ -47,3 +46,4 @@ class Contents extends Component<{ area: Area }> {
     )
   }
 }
+observer(Contents)

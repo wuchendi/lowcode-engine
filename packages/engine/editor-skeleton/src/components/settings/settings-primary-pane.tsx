@@ -7,8 +7,8 @@ import {
   globalContext,
   makeObservable,
   observer,
-  obx,
   Title,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import classNames from 'classnames'
@@ -24,7 +24,6 @@ interface ISettingsPrimaryPaneProps {
   config?: any
 }
 
-@observer
 export class SettingsPrimaryPane extends Component<
   ISettingsPrimaryPaneProps,
   { shouldIgnoreRoot: boolean }
@@ -34,11 +33,13 @@ export class SettingsPrimaryPane extends Component<
   }
   private main = new SettingsMain(this.props.engineEditor)
 
-  @obx.ref private _activeKey?: any
+  private _activeKey?: any
 
   constructor(props: ISettingsPrimaryPaneProps) {
     super(props)
-    makeObservable(this)
+    makeObservable<this, '_activeKey'>(this, {
+      _activeKey: observableRef,
+    })
   }
 
   componentDidMount() {
@@ -293,6 +294,7 @@ export class SettingsPrimaryPane extends Component<
     )
   }
 }
+observer(SettingsPrimaryPane)
 
 function hoverNode(node: INode, flag: boolean) {
   node.hover(flag)

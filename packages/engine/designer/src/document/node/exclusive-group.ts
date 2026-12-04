@@ -1,4 +1,9 @@
-import { computed, makeObservable, obx } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  makeObservable,
+  observable,
+  observableShallow,
+} from '@cdlab996/lowcode-editor-core'
 import { uniqueId } from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelExclusiveGroup,
@@ -33,27 +38,27 @@ export class ExclusiveGroup implements IExclusiveGroup {
 
   readonly title: IPublicTypeTitleContent
 
-  @obx.shallow readonly children: INode[] = []
+  readonly children: INode[] = []
 
-  @obx private visibleIndex = 0
+  private visibleIndex = 0
 
-  @computed get document() {
+  get document() {
     return this.visibleNode.document
   }
 
-  @computed get zLevel() {
+  get zLevel() {
     return this.visibleNode.zLevel
   }
 
-  @computed get length() {
+  get length() {
     return this.children.length
   }
 
-  @computed get visibleNode(): INode {
+  get visibleNode(): INode {
     return this.children[this.visibleIndex]
   }
 
-  @computed get firstNode(): INode {
+  get firstNode(): INode {
     return this.children[0]!
   }
 
@@ -65,7 +70,15 @@ export class ExclusiveGroup implements IExclusiveGroup {
     readonly name: string,
     title?: IPublicTypeTitleContent,
   ) {
-    makeObservable(this)
+    makeObservable<this, 'visibleIndex'>(this, {
+      children: observableShallow,
+      visibleIndex: observable,
+      document: computed,
+      zLevel: computed,
+      length: computed,
+      visibleNode: computed,
+      firstNode: computed,
+    })
     this.title = title || {
       type: 'i18n',
       intl: intl('Condition Group'),

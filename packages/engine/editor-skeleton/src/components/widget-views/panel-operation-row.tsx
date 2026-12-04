@@ -11,10 +11,11 @@ import type { Panel } from '../../widget/panel'
 export default class PanelOperationRow extends Component<{ panel: Panel }> {
   constructor(props) {
     super(props)
-    makeObservable(this)
+    makeObservable(this, {
+      setDisplay: action,
+    })
   }
   // fix or float
-  @action
   setDisplay() {
     const { panel } = this.props
     const current = panel

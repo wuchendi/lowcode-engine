@@ -4,7 +4,9 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  obx,
+  observable,
+  observableRef,
+  observableShallow,
 } from '@cdlab996/lowcode-editor-core'
 import type { IDesigner } from '../designer'
 import type { IDocumentModel } from '../document'
@@ -107,7 +109,7 @@ export interface IProject
 export class Project implements IProject {
   private emitter: IEventBus = createModuleEventBus('Project')
 
-  @obx.shallow readonly documents: IDocumentModel[] = []
+  readonly documents: IDocumentModel[] = []
 
   private data: IPublicTypeProjectSchema = {
     version: '1.0.0',
@@ -127,12 +129,12 @@ export class Project implements IProject {
     return this._simulator || null
   }
 
-  @computed get currentDocument(): IDocumentModel | null | undefined {
+  get currentDocument(): IDocumentModel | null | undefined {
     return this.documents.find((doc) => doc.active)
   }
 
-  @obx private _config: any = {}
-  @computed get config(): any {
+  private _config: any = {}
+  get config(): any {
     // TODO: parse layout Component
     return this._config
   }
@@ -140,8 +142,8 @@ export class Project implements IProject {
     this._config = value
   }
 
-  @obx.ref private _i18n: any = {}
-  @computed get i18n(): any {
+  private _i18n: any = {}
+  get i18n(): any {
     return this._i18n
   }
   set i18n(value: any) {
@@ -155,7 +157,16 @@ export class Project implements IProject {
     schema?: IPublicTypeProjectSchema,
     readonly viewName = 'global',
   ) {
-    makeObservable(this)
+    makeObservable<this, '_config' | '_i18n'>(this, {
+      documents: observableShallow,
+      currentDocument: computed,
+      _config: observable,
+      config: computed,
+      _i18n: observableRef,
+      i18n: computed,
+      load: action,
+      createDocument: action,
+    })
     this.load(schema)
   }
 
@@ -226,7 +237,6 @@ export class Project implements IProject {
    *
    * @param autoOpen true 自动打开文档 string 指定打开的文件
    */
-  @action
   load(schema?: IPublicTypeProjectSchema, autoOpen?: boolean | string) {
     this.unload()
     // load new document
@@ -331,7 +341,6 @@ export class Project implements IProject {
     return this.documents.find((doc) => doc.fileName === fileName) || null
   }
 
-  @action
   createDocument(data?: IPublicTypeRootSchema): IDocumentModel {
     const doc = new DocumentModel(this, data || this?.data?.componentsTree?.[0])
     this.documents.push(doc)

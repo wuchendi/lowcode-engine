@@ -9,7 +9,6 @@ import type {
   IPublicTypePanelConfig,
 } from '@cdlab996/lowcode-types'
 
-@observer
 export default class LeftFloatPane extends Component<{
   area: Area<IPublicTypePanelConfig, Panel>
 }> {
@@ -146,8 +145,8 @@ export default class LeftFloatPane extends Component<{
     )
   }
 }
+observer(LeftFloatPane)
 
-@observer
 class Contents extends Component<{ area: Area<any, Panel> }> {
   render() {
     const { area } = this.props
@@ -156,3 +155,4 @@ class Contents extends Component<{ area: Area<any, Panel> }> {
     )
   }
 }
+observer(Contents)

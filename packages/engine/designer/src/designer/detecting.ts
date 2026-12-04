@@ -2,7 +2,7 @@ import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   createModuleEventBus,
   makeObservable,
-  obx,
+  observableRef,
 } from '@cdlab996/lowcode-editor-core'
 import type { IPublicModelDetecting } from '@cdlab996/lowcode-types'
 import type { IDocumentModel } from '../document/document-model'
@@ -21,7 +21,7 @@ export interface IDetecting
 }
 
 export class Detecting implements IDetecting {
-  @obx.ref private _enable = true
+  private _enable = true
 
   /**
    * 控制大纲树 hover 时是否出现悬停效果
@@ -38,14 +38,18 @@ export class Detecting implements IDetecting {
     }
   }
 
-  @obx.ref xRayMode = false
+  xRayMode = false
 
-  @obx.ref private _current: INode | null = null
+  private _current: INode | null = null
 
   private emitter: IEventBus = createModuleEventBus('Detecting')
 
   constructor() {
-    makeObservable(this)
+    makeObservable<this, '_enable' | '_current'>(this, {
+      _enable: observableRef,
+      xRayMode: observableRef,
+      _current: observableRef,
+    })
   }
 
   get current() {

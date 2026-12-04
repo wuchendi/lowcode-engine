@@ -8,10 +8,11 @@ import { host } from './host'
 import SimulatorRendererView from './renderer-view'
 import {
   computed,
-  observable as obx,
   untracked,
   makeObservable,
   configure,
+  observable,
+  observableRef,
 } from 'mobx'
 import { getClientRects } from './utils/get-client-rects'
 import {
@@ -62,50 +63,50 @@ export class DocumentInstance {
 
   private disposeFunctions: Array<() => void> = []
 
-  @obx.ref private _components: any = {}
+  private _components: any = {}
 
-  @computed get components(): object {
+  get components(): object {
     // 根据 device 选择不同组件，进行响应式
     // 更好的做法是，根据 device 选择加载不同的组件资源，甚至是 simulatorUrl
     return this._components
   }
 
   // context from: utils、constants、history、location、match
-  @obx.ref private _appContext = {}
+  private _appContext = {}
 
-  @computed get context(): any {
+  get context(): any {
     return this._appContext
   }
 
-  @obx.ref private _designMode = 'design'
+  private _designMode = 'design'
 
-  @computed get designMode(): any {
+  get designMode(): any {
     return this._designMode
   }
 
-  @obx.ref private _requestHandlersMap = null
+  private _requestHandlersMap = null
 
-  @computed get requestHandlersMap(): any {
+  get requestHandlersMap(): any {
     return this._requestHandlersMap
   }
 
-  @obx.ref private _device = 'default'
+  private _device = 'default'
 
-  @computed get device() {
+  get device() {
     return this._device
   }
 
-  @obx.ref private _componentsMap = {}
+  private _componentsMap = {}
 
-  @computed get componentsMap(): any {
+  get componentsMap(): any {
     return this._componentsMap
   }
 
-  @computed get suspended(): any {
+  get suspended(): any {
     return false
   }
 
-  @computed get scope(): any {
+  get scope(): any {
     return null
   }
 
@@ -122,7 +123,30 @@ export class DocumentInstance {
     readonly container: SimulatorRendererContainer,
     readonly document: IDocumentModel,
   ) {
-    makeObservable(this)
+    makeObservable<
+      this,
+      | '_components'
+      | '_appContext'
+      | '_designMode'
+      | '_requestHandlersMap'
+      | '_device'
+      | '_componentsMap'
+    >(this, {
+      _components: observableRef,
+      components: computed,
+      _appContext: observableRef,
+      context: computed,
+      _designMode: observableRef,
+      designMode: computed,
+      _requestHandlersMap: observableRef,
+      requestHandlersMap: computed,
+      _device: observableRef,
+      device: computed,
+      _componentsMap: observableRef,
+      componentsMap: computed,
+      suspended: computed,
+      scope: computed,
+    })
   }
 
   private unmountInstance(id: string, instance: ReactInstance) {
@@ -214,15 +238,15 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   private disposeFunctions: Array<() => void> = []
   readonly history: MemoryHistory
 
-  @obx.ref private _documentInstances: DocumentInstance[] = []
+  private _documentInstances: DocumentInstance[] = []
   private _requestHandlersMap: any
   get documentInstances() {
     return this._documentInstances
   }
 
-  @obx private _layout: any = null
+  private _layout: any = null
 
-  @computed get layout(): any {
+  get layout(): any {
     // TODO: parse layout Component
     return this._layout
   }
@@ -242,24 +266,24 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
     return this._components || {}
   }
   // context from: utils、constants、history、location、match
-  @obx.ref private _appContext: any = {}
-  @computed get context(): any {
+  private _appContext: any = {}
+  get context(): any {
     return this._appContext
   }
-  @obx.ref private _designMode: string = 'design'
-  @computed get designMode(): any {
+  private _designMode: string = 'design'
+  get designMode(): any {
     return this._designMode
   }
-  @obx.ref private _device: string = 'default'
-  @computed get device() {
+  private _device: string = 'default'
+  get device() {
     return this._device
   }
-  @obx.ref private _locale: string | undefined = undefined
-  @computed get locale() {
+  private _locale: string | undefined = undefined
+  get locale() {
     return this._locale
   }
-  @obx.ref private _componentsMap = {}
-  @computed get componentsMap(): any {
+  private _componentsMap = {}
+  get componentsMap(): any {
     return this._componentsMap
   }
 
@@ -279,7 +303,30 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   root: Root | undefined
 
   constructor() {
-    makeObservable(this)
+    makeObservable<
+      this,
+      | '_documentInstances'
+      | '_layout'
+      | '_appContext'
+      | '_designMode'
+      | '_device'
+      | '_locale'
+      | '_componentsMap'
+    >(this, {
+      _documentInstances: observableRef,
+      _layout: observable,
+      layout: computed,
+      _appContext: observableRef,
+      context: computed,
+      _designMode: observableRef,
+      designMode: computed,
+      _device: observableRef,
+      device: computed,
+      _locale: observableRef,
+      locale: computed,
+      _componentsMap: observableRef,
+      componentsMap: computed,
+    })
     this.autoRender = host.autoRender
 
     this.disposeFunctions.push(

@@ -15,7 +15,6 @@ import {
   TopArea,
 } from '@cdlab996/lowcode-editor-skeleton'
 
-@observer
 export class Workbench extends Component<
   {
     workspace: Workspace
@@ -101,3 +100,4 @@ export class Workbench extends Component<
     )
   }
 }
+observer(Workbench)
