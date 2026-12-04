@@ -1,6 +1,6 @@
 # 20261203-1000-plugins-strict Type-check the official plugins in strict mode
 
-- **status**: pending
+- **status**: closed
 - **priority**: P3
 - **owner**: (unassigned)
 - **createdAt**: 2026-12-03 10:00
@@ -25,3 +25,5 @@ Type-checking the official plugins in strict mode
 ## Notes
 
 Found during 20261203-0820-react-app.
+
+Closed 2026-12-04: folded into 20261204-1910-engine-legacy-removal (item 6).

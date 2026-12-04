@@ -1,6 +1,6 @@
 # lowcode-engine - Task List
 
-> Updated: 2026-12-03
+> Updated: 2026-12-04
 
 ## Usage
 
@@ -35,7 +35,7 @@ Each task is a single line linking to its detail file. All detailed information 
 
 - [x] [**20261113-2358-create-lowcode-scaffold Re-introduce the create-lowcode scaffold**](20261113-2358-create-lowcode-scaffold.md) `P1`
 - [x] [**20261114-0009-simulator-incremental-assets Support incremental assets in the simulator renderer**](20261114-0009-simulator-incremental-assets.md) `P2`
-- [ ] [**20261114-0117-dependency-security-alerts Resolve the open Dependabot security alerts**](20261114-0117-dependency-security-alerts.md) `P2`
+- [~] [**20261114-0117-dependency-security-alerts Resolve the open Dependabot security alerts**](20261114-0117-dependency-security-alerts.md) `P2`
 - [x] [**20261114-0208-dev-watch Rebuild workspace packages during designer development**](20261114-0208-dev-watch.md) `P1`
 - [x] [**20261114-0320-type-check-coverage Type-check tests and build configs; clear editor errors and lint warnings**](20261114-0320-type-check-coverage.md) `P1`
 - [x] [**20261114-0334-tsconfig-package Shared tsconfig package**](20261114-0334-tsconfig-package.md) `P2`
@@ -65,10 +65,10 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261203-0232-modern-toolchain Rebuild the toolchain after lowcode-engine-vue**](20261203-0232-modern-toolchain.md) `P1`
 - [x] [**20261203-0320-fix-type-errors Fix the inherited type errors and type-check in CI**](20261203-0320-fix-type-errors.md) `P2`
 - [x] [**20261203-0320-react-18 Upgrade the designer shell to React 18**](20261203-0320-react-18.md) `P2`
-- [ ] [**20261203-0320-sync-npm-releases Bring in the changes of the npm releases 1.3.3 and 1.3.4**](20261203-0320-sync-npm-releases.md) `P3`
+- [~] [**20261203-0320-sync-npm-releases Bring in the changes of the npm releases 1.3.3 and 1.3.4**](20261203-0320-sync-npm-releases.md) `P3`
 - [x] [**20261203-0640-merge-vue-repo Move lowcode-engine-vue into this repository**](20261203-0640-merge-vue-repo.md) `P1`
 - [x] [**20261203-0820-react-app React designer app and engine-first docs**](20261203-0820-react-app.md) `P1`
-- [ ] [**20261203-1000-plugins-strict Type-check the official plugins in strict mode**](20261203-1000-plugins-strict.md) `P3`
+- [~] [**20261203-1000-plugins-strict Type-check the official plugins in strict mode**](20261203-1000-plugins-strict.md) `P3`
 - [x] [**20261203-1030-tailwind Tailwind CSS for the designer UI, one style pipeline**](20261203-1030-tailwind.md) `P2`
 - [x] [**20261203-1100-designer-ui-antd Designer UI from Fusion to Ant Design 6**](20261203-1100-designer-ui-antd.md) `P2`
 - [x] [**20261203-1100-antd-materials Ant Design 6 materials for the React designer**](20261203-1100-antd-materials.md) `P2`
@@ -77,10 +77,16 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261204-0153-react-source-panel Source panel for the React designer**](20261204-0153-react-source-panel.md) `P2`
 - [x] [**20261204-0153-antd-meta-quality Fix setters, defaults and titles of the generated antd metas**](20261204-0153-antd-meta-quality.md) `P1`
 - [x] [**20261204-0300-react-designer-parity Bring the React designer to the features of the Vue designer**](20261204-0300-react-designer-parity.md) `P1`
-- [ ] [**20261204-0300-dev-watch Rebuild the engine, renderers and plugins in `pnpm dev`**](20261204-0300-dev-watch.md) `P2`
+- [~] [**20261204-0300-dev-watch Rebuild the engine, renderers and plugins in `pnpm dev`**](20261204-0300-dev-watch.md) `P2`
 - [-] [**20261204-0330-react-codegen Code generation for the React designer**](20261204-0330-react-codegen.md) `P2`
 - [x] [**20261204-0400-react-function-source Function component syntax in the React source panel**](20261204-0400-react-function-source.md) `P1`
 - [x] [**20261204-0400-designer-ui-consistency Designer chrome on antd defaults and antd icons**](20261204-0400-designer-ui-consistency.md) `P1`
 - [x] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `P1`
 - [x] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `P1`
 - [x] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `P1`
+- [ ] [**20261204-1910-interaction-bugfixes Interaction and lifecycle defects found by the audit**](20261204-1910-interaction-bugfixes.md) `P1`
+- [ ] [**20261204-1910-protocol-core Protocol package and one data source core**](20261204-1910-protocol-core.md) `P1`
+- [ ] [**20261204-1910-engine-legacy-removal Remove the inherited engine layers and upstream residue**](20261204-1910-engine-legacy-removal.md) `P1`
+- [ ] [**20261204-1910-package-consolidation Merge packages by responsibility and watch builds in dev**](20261204-1910-package-consolidation.md) `P2`
+- [ ] [**20261204-1910-test-overhaul Rebuild the test suites**](20261204-1910-test-overhaul.md) `P2`
+- [ ] [**20261204-1910-docs-rewrite Rewrite the docs for the new architecture**](20261204-1910-docs-rewrite.md) `P3`

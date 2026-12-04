@@ -1,6 +1,6 @@
 # 20261114-0117-dependency-security-alerts Resolve the open Dependabot security alerts
 
-- **status**: pending
+- **status**: closed
 - **priority**: P2
 - **owner**: (unassigned)
 - **createdAt**: 2026-11-14 01:17
@@ -38,3 +38,5 @@ Resolving the Dependabot security alerts
 
 Dependabot runs: security_update_not_possible / dependency_file_not_supported
 (2026-11-13).
+
+Closed 2026-12-04: swiper is gone with the Fusion materials. dompurify (via monaco-editor) is handled in 20261204-1910-engine-legacy-removal, glob / minimatch (via js-beautify) in 20261204-1910-package-consolidation; vue-template-compiler (via ant-design-vue 1) stays with the pinned Vue 2 materials.

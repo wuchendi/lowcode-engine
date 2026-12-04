@@ -1149,3 +1149,23 @@ the designer build filters rolldown's "use client" directive notice.
 ## 2026-12-04 16:45 [progress]
 
 The canvas width input is filled (`variant="filled"`) like the device switch beside it.
+
+## 2026-12-04 19:10 [decision]
+
+Repository audit recorded in `docs/audit/20261204-1900-repo-audit.md`
+(architecture, compatibility layers, three data source implementations,
+copied protocol helpers, confirmed defects shared with open upstream issues,
+tests, dependencies, upstream residue). Split into tasks:
+20261204-1910-interaction-bugfixes, -protocol-core, -engine-legacy-removal,
+-package-consolidation, -test-overhaul, -docs-rewrite; 20261204-0330-react-codegen
+now depends on protocol-core (plan revised). Closed: sync-npm-releases (no
+longer following upstream), plugins-strict and dependency-security-alerts
+(folded into engine-legacy-removal / package-consolidation), dev-watch (folded
+into package-consolidation). No external consumers: nothing is kept for
+compatibility.
+
+## 2026-12-04 19:10 [pitfall]
+
+Monaco 0.58's `editor.main.js` appends `editor.main.css` and resolves without
+waiting for it: an editor created right after `loader.init()` renders
+unstyled (visible textarea, raw text) until the stylesheet arrives.
