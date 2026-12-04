@@ -23,13 +23,14 @@ interface ArraySetterState {
 /**
  * onItemChange 用于 ArraySetter 的单个 index 下的数据发生变化，
  * 因此 target.path 的数据格式必定为 [propName1, propName2, arrayIndex, key?]。
+ * The index is the item's current key (kept equal to its position on remove
+ * and sort), read at call time.
  *
  * @param target
  * @param value
  */
 function onItemChange(
   target: IPublicModelSettingField,
-  index: number,
   item: IPublicModelSettingField,
   props: ArraySetterProps,
 ) {
@@ -51,8 +52,8 @@ function onItemChange(
     return
   }
   try {
-    const fieldValue = field.getValue()
-    fieldValue[index] = item.getValue()
+    const fieldValue = [...(field.getValue() || [])]
+    fieldValue[Number(item.name)] = item.getValue()
     field?.setValue(fieldValue)
   } catch (e) {
     console.warn('[ArraySetter] extraProps.setValue failed :', e)
@@ -104,7 +105,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
           extraProps: {
             defaultValue: value[i],
             setValue: (target: IPublicModelSettingField) => {
-              onItemChange(target, i, item, props)
+              onItemChange(target, item, props)
             },
           },
         })
@@ -123,42 +124,39 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
     const { items } = this.state
     const values: any[] = []
     const newItems: IPublicModelSettingField[] = []
-    sortedIds.map((id, index) => {
+    sortedIds.forEach((id, index) => {
       const itemIndex = items.findIndex((item) => item.id === id)
       values[index] = oldValues[itemIndex]
       newItems[index] = items[itemIndex]
-      return id
+      newItems[index].setKey(index)
     })
+    this.setState({ items: newItems })
     onChange?.(values)
   }
 
   onAdd(newValue?: { [key: string]: any }) {
     const { itemSetter, field, onChange, value = [] } = this.props
-    const values = value || []
     const initialValue = (itemSetter as any)?.initialValue
     const defaultValue = newValue
       ? newValue
       : typeof initialValue === 'function'
         ? initialValue(field)
         : initialValue
-    values.push(defaultValue)
     this.scrollToLast = true
-    onChange?.(values)
+    onChange?.([...(value || []), defaultValue])
   }
 
   onRemove(removed: IPublicModelSettingField) {
     const { onChange, value } = this.props
     const { items } = this.state
-    const values = value || []
-    let i = items.indexOf(removed)
-    items.splice(i, 1)
-    values.splice(i, 1)
-    const l = items.length
-    while (i < l) {
-      items[i].setKey(i)
-      i++
+    const index = items.indexOf(removed)
+    const newItems = items.filter((item) => item !== removed)
+    const values = (value || []).filter((_, i) => i !== index)
+    for (let i = index; i < newItems.length; i++) {
+      newItems[i].setKey(i)
     }
     removed.remove()
+    this.setState({ items: newItems })
     const pureValues = values.map((item: any) =>
       typeof item === 'object' ? Object.assign({}, item) : item,
     )
