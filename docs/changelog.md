@@ -455,3 +455,9 @@ Contract tests are the gate for engine lifecycles: every shell `on*`
 returns a working disposer (a guard test fails for a new one without a
 case), the outline tree releases its nodes and subscriptions, history import
 keeps modal visibility, shell document events are scoped to their document.
+
+## 2026-12-05 02:30 [decision]
+
+Audit follow-up complete (both batches): every task of
+`docs/audit/20261204-1900-repo-audit.md` is done. Open follow-up
+candidates are listed at the end of that file.
