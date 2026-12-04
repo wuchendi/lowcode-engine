@@ -36,7 +36,6 @@
     "./dist/*": "./dist/*"
   },
   "main": "./dist/index.mjs",
-  "unpkg": "./dist/renderer.umd.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "files": [

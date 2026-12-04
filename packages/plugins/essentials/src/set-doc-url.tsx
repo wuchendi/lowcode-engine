@@ -82,7 +82,8 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
   }
 }
 
-// Plugin order issue: https://github.com/alibaba/lowcode-engine/issues/2159
+// Standalone plugin that registers addonCombine as a metadata transducer (priority 110),
+// adding the docUrl field to the props group of every non-root component.
 const registerDocProp = () => {
   return {
     init() {

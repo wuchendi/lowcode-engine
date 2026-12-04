@@ -32,7 +32,6 @@
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
-  "unpkg": "./dist/js/react-renderer.js",
   "files": [
     "dist",
     "README.md",

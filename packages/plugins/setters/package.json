@@ -26,7 +26,6 @@
     "./setters.css": "./dist/setters.css"
   },
   "main": "./dist/setters.js",
-  "unpkg": "./dist/setters.js",
   "types": "./dist/types/index.d.ts",
   "files": [
     "dist",

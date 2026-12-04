@@ -102,7 +102,6 @@ async function createContext(
     },
     globals: { ...DEFAULT_EXTERNALS, ...options.externals },
     assetsConfig: {
-      baseUrl: 'https://unpkg.com/{name}@{version}',
       groups: [],
       categories: [],
       builtinAssets: {},

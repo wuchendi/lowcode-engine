@@ -5,16 +5,7 @@ import { notification } from 'antd'
 import { pascal } from 'case'
 import queryString from 'query-string'
 import * as React from 'react'
-
-const typeMap = {
-  vc: ['prototype', 'view'],
-  vs: ['setter'],
-  vp: ['plugin'],
-  ve: ['pane'],
-  vu: ['utils'],
-  plugin: ['designerPlugin'],
-  component: ['meta', 'view'],
-}
+import { matchesInjectedResource, matchesInjectUrl } from './filter'
 
 const debugFlag = 'debug'
 const arrayFlag = '__components'
@@ -66,15 +57,9 @@ function getInjectUrls(
     if (!resourceType) {
       return type === 'url' ? _urls.map((item) => item.url || item) : _urls
     }
-    const filteredUrls = _urls.filter((item) => {
-      if (typeof item === 'string') {
-        return item.indexOf(`name=@ali/${resourceType}-`) >= 0
-      }
-      if (item.type) {
-        return typeMap[resourceType].indexOf(item.type) >= 0
-      }
-      return false
-    })
+    const filteredUrls = _urls.filter((item) =>
+      matchesInjectUrl(item, resourceType),
+    )
     return type === 'url'
       ? filteredUrls.map((item) => item.url || item)
       : filteredUrls
@@ -160,23 +145,7 @@ export async function getInjectedResource(
   const urls = await getInjectUrls(type, undefined, injectOptions)
   await loadComponentFromSources(urls)
   return window[arrayFlag]
-    .filter((item) => {
-      const _item = item.default || item
-      if (!type) {
-        return true
-      }
-      if (_item.type && typeMap[type].indexOf(_item.type) < 0) {
-        return false
-      }
-      if (
-        !_item.type &&
-        _item.name &&
-        _item.name.indexOf(`@ali/${type}-`) < 0
-      ) {
-        return false
-      }
-      return true
-    })
+    .filter((item) => matchesInjectedResource(item.default || item, type))
     .map((item) => {
       const _item = item.default || item
       _item.module = getModule(_item.module)

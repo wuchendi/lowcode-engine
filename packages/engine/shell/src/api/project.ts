@@ -212,7 +212,8 @@ export class Project implements IPublicApiProject {
 
   /**
    * Set the i18n messages
-   * For the data format see https://github.com/alibaba/lowcode-engine/blob/main/specs/lowcode-spec.md#2434%E5%9B%BD%E9%99%85%E5%8C%96%E5%A4%9A%E8%AF%AD%E8%A8%80%E7%B1%BB%E5%9E%8Baa
+   * Data shape: { [locale]: { [key]: message } },
+   * e.g. { 'zh-CN': { hello: '你好' }, 'en-US': { hello: 'Hello' } }
    * @param value object
    * @returns
    */

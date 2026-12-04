@@ -205,6 +205,60 @@ test('adds a material by its assets.json and keeps it', async ({
   await expect(preview.locator('.demo-hello')).toHaveText('Hello World')
 })
 
+/** A material of the repository per runtime, built by the material builder. */
+const BUILT_MATERIAL = {
+  vue2: { name: 'element-ui', button: 'ElButton' },
+  vue3: { name: 'element-plus', button: 'ElButton' },
+  react: { name: 'antd', button: 'Button' },
+} as const
+
+test('adds a built material by its relative assets.json', async ({
+  page,
+  runtime,
+  baseURL,
+}) => {
+  const { name, button } = BUILT_MATERIAL[runtime]
+  const dir = new URL(`/materials/${name}/`, baseURL).href
+  const assetsUrl = `${dir}assets.json`
+  // The designer preloads the material from the same files: serve them empty
+  // until it is added, so only the added assets.json can load it.
+  let blocked = true
+  await page
+    .context()
+    .route(
+      new RegExp(`/materials/${name}/(index\\.(js|css)|meta\\.js)$`),
+      (route) => (blocked ? route.fulfill({ body: '' }) : route.continue()),
+    )
+  const frame = await openDesigner(page, runtime)
+  await clearPage(page)
+  const library = await page.evaluate(
+    async (url) => (await (await fetch(url)).json()).packages.at(-1).library,
+    assetsUrl,
+  )
+  expect(await frame.evaluate((library) => library in window, library)).toBe(
+    false,
+  )
+
+  blocked = false
+  await showPanel(page, 'materialsPane')
+  const pane = page.locator('.lowcode-materials-pane')
+  await pane.locator('input').fill(assetsUrl)
+  const [assets, script] = await Promise.all([
+    page.waitForResponse(assetsUrl),
+    page.waitForRequest(`${dir}index.js`),
+    pane.getByRole('button', { name: '添加物料' }).click(),
+  ])
+  // The builder's default: URLs relative to the assets.json
+  expect(await assets.text()).not.toContain('http')
+  expect(script.url()).toBe(`${dir}index.js`)
+  await expect(pane).toContainText(assetsUrl)
+
+  await insert(page, { componentName: button, children: 'Built material' })
+  await expect(
+    frame.locator('button', { hasText: 'Built material' }),
+  ).toBeVisible()
+})
+
 test.describe('React project', { tag: '@react' }, () => {
   test('switches and adds pages, in the canvas locale', async ({
     page,

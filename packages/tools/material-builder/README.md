@@ -51,11 +51,13 @@ Usage:
 `--clean` empties the output directory first; `dev` serves on `127.0.0.1`
 port `9000` by default; `-h` / `--help` prints the usage.
 
-`assetsConfig.baseUrl` is the URL of the published package, the output
-directory's path appended (`{name}`,
-`{version}` and `{origin}` are replaced; one URL per mode with an object).
-Set it to your own host: the default in `src/options.ts` is a public npm
-package CDN.
+By default `assets.json` addresses the files relative to itself
+(`./index.js`, `./meta.js`), so a material works wherever its output
+directory is served. To load it from a CDN instead, set
+`assetsConfig.baseUrl` to the URL of the published package; the output
+directory's path is appended (`{name}`, `{version}` and `{origin}` are
+replaced; one URL per mode with an object, a mode without an entry keeps the
+relative default).
 
 ## Output
 
@@ -65,7 +67,7 @@ package CDN.
 | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `index.js` / `index.min.js` (+ css) | Component library, assigned to `window[library]`.                                               |
 | `meta.js` / `meta.min.js`           | `{ components }` from every `meta.*` / `*.meta.*` file, assigned to `window[library + 'Meta']`. |
-| `assets.json` / `assets.min.json`   | Assets description for the engine, pointing at `assetsConfig.baseUrl`.                          |
+| `assets.json` / `assets.min.json`   | Assets description for the engine, URLs relative to it unless `assetsConfig.baseUrl` is set.    |
 
 `library` defaults to a PascalCase form of the package name
 (`@cdlab996/lowcode-materials-vant2` -> `Cdlab996LowcodeMaterialsVant2`).

@@ -10,7 +10,6 @@ export interface Options {
 
 const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
   return {
-    name: 'com.alibaba.lowcode.datasource.pane',
     width: 300,
     // Plugin dependencies (array of plugin names)
     dep: [],
