@@ -1,6 +1,6 @@
 # 20261204-1910-engine-legacy-removal Remove the inherited engine layers and upstream residue
 
-- **status**: pending
+- **status**: completed
 - **priority**: P1
 - **owner**: (unassigned)
 - **createdAt**: 2026-12-04 19:10
@@ -49,3 +49,10 @@ Removing inherited engine layers
 ## Notes
 
 Audit 20261204-1900.
+
+Completed 2026-12-04 (commit `refactor!: remove the inherited engine layers
+and upstream residue`). Decision: the propType checks of the React renderer
+and of engine commands were deleted, not reimplemented (the renderer check
+was a no-op, command arguments come from typed callers). Left as is: the
+`viewName` parameter of Editor / Designer. Deferred, out of this task: the
+vant2 / vant4 material CSS still references alicdn icon fonts.

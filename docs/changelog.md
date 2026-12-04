@@ -1177,3 +1177,21 @@ has loaded; ArraySetter addresses items by their current position; shell
 skeleton `on*` listeners return working disposers; removing a page purges
 the document (History reaction, emitter, React schema style); pinning a panel
 keeps its content mounted; the source panel follows outside document changes.
+
+## 2026-12-04 21:30 [progress]
+
+20261204-1910-engine-legacy-removal: Rax adapter, UNSAFE_ lifecycles,
+propTypes (inference, checks, page global, prop-types / react-is), vision
+layer, legacyIssues, config.dep, duplicate setter registry and the
+workspace package are gone; no package cycles; ric-shim, store, events,
+debug, power-di replaced by native code; globals renamed to
+LowCodeEngine / LowCodeEngineExt / LowCodeReactRenderer (`lowcode-config`
+preference key); fonts, images and Monaco (ESM) bundled in their packages;
+strict mode for the remaining plugins; Biome import sorting in the engine.
+
+## 2026-12-04 21:30 [pitfall]
+
+Biome's organize-imports breaks `react-core/src/utils/common.ts`: the file
+has a statement starting with `;(window as any)`, and reordering the
+imports moves the ASI-guarding semicolon into a parse error. Its imports are
+ordered by hand.
