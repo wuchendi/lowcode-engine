@@ -270,6 +270,24 @@ describe('History', () => {
     expect(history.records).toHaveLength(0)
   })
 
+  it('destroy() disposes the data reaction', () => {
+    const mockDataFn = vi.fn()
+    const history = new History<Node>(
+      () => {
+        const data = tree.toObject()
+        mockDataFn(data)
+        return data
+      },
+      () => {},
+    )
+    expect(mockDataFn).toHaveBeenCalledTimes(1)
+
+    history.destroy()
+    tree.data = 3
+
+    expect(mockDataFn).toHaveBeenCalledTimes(1)
+  })
+
   it('sleep & wakeup', async () => {
     const mockRedoFn = vi.fn()
     const history = new History<Node>(

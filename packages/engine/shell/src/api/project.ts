@@ -120,7 +120,7 @@ export class Project implements IPublicApiProject {
    * @param doc
    */
   removeDocument(doc: IPublicModelDocumentModel) {
-    this[projectSymbol].removeDocument((doc as any)[documentSymbol])
+    ;(doc as any)[documentSymbol].remove()
   }
 
   /**

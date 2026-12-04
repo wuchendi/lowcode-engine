@@ -255,6 +255,24 @@ describe('schema 生成节点模型测试', () => {
       expect(documents).toHaveLength(0)
     })
 
+    it('document.remove() purges the document', () => {
+      const project = new Project(designer)
+      project.open(formSchema)
+      const doc = project.currentDocument
+      const { id, history } = doc
+      const destroyHistory = vi.spyOn(history, 'destroy')
+      const onNodeCreate = vi.fn()
+      doc.onNodeCreate(onNodeCreate)
+
+      doc.remove()
+
+      expect(project.documents).not.toContain(doc)
+      expect(project.documentsMap.has(id)).toBe(false)
+      expect(destroyHistory).toHaveBeenCalledTimes(1)
+      doc.emitter.emit('nodecreate', {})
+      expect(onNodeCreate).not.toHaveBeenCalled()
+    })
+
     it('get unknown document', () => {
       const project = new Project(designer)
       project.open(formSchema)

@@ -604,6 +604,9 @@ export class DocumentModel
     this.nodes.clear()
     this._nodesMap.clear()
     this.rootNode = null
+    this.history.destroy()
+    this.emitter.removeAllListeners('nodecreate')
+    this.emitter.removeAllListeners('nodedestroy')
   }
 
   checkNesting(
