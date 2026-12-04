@@ -13,7 +13,7 @@ async function page(root: Record<string, unknown>) {
         { componentName: 'Page', fileName: 'index', props: {}, ...root },
       ],
     } as never,
-    { vue: 3, packages },
+    { framework: 'vue', vue: 3, packages },
   )
   return files['src/pages/index.vue']
 }

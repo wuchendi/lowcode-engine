@@ -3,6 +3,7 @@ import type {
   BuiltinSimulatorRenderer,
   DocumentModel,
 } from '@cdlab996/lowcode-designer'
+import { AssetLoader } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Ref } from 'vue'
@@ -17,7 +18,6 @@ import {
   lowCodeComponent,
   rendererConfig,
 } from '../renderer'
-import { AssetLoader } from '../shared'
 import { Leaf, Page, Slot } from './builtin-components'
 import { getHost } from './host'
 import type {

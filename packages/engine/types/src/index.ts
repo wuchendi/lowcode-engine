@@ -1,4 +1,3 @@
-export * from '@cdlab996/lowcode-datasource-types'
 export * from './activity'
 // TODO: remove this in future versions
 export * from './assets'

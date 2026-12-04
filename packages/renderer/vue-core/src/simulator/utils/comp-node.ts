@@ -1,5 +1,5 @@
+import { isObject } from '@cdlab996/lowcode-protocol'
 import type { ComponentInstance } from '../../adapter'
-import { isObject } from '../../shared'
 
 const SYMBOL_VDID = Symbol('_LCDocId')
 const SYMBOL_VNID = Symbol('_LCNodeId')

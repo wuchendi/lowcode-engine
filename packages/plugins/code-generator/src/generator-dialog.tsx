@@ -1,7 +1,7 @@
 import type {
   AssetPackage,
+  FrameworkOptions,
   GeneratedProject,
-  VueVersion,
 } from '@cdlab996/lowcode-code-generator'
 import {
   generateProject,
@@ -18,6 +18,7 @@ import type { Intl } from './locale'
 const LANGUAGES: Record<string, string> = {
   vue: 'html',
   js: 'javascript',
+  jsx: 'javascript',
   json: 'json',
   css: 'css',
   html: 'html',
@@ -60,7 +61,7 @@ function download(files: Record<string, string>, name: string) {
 
 export interface GeneratorButtonProps {
   ctx: IPublicModelPluginContext
-  vue: VueVersion
+  framework: FrameworkOptions
   name: string
   intl: Intl
 }
@@ -68,7 +69,7 @@ export interface GeneratorButtonProps {
 /** 出码: generates the project of the current schema, previews it and downloads it. */
 export function GeneratorButton({
   ctx,
-  vue,
+  framework,
   name,
   intl,
 }: GeneratorButtonProps) {
@@ -83,7 +84,12 @@ export function GeneratorButton({
         []) as AssetPackage[]
       const result = await generateProject(
         ctx.project.exportSchema(IPublicEnumTransformStage.Save),
-        { vue, packages: await materialPackages(assets), name, format: true },
+        {
+          ...framework,
+          packages: await materialPackages(assets),
+          name,
+          format: true,
+        },
       )
       const paths = Object.keys(result.files)
       setCurrent(
@@ -108,7 +114,12 @@ export function GeneratorButton({
         {intl('Generate')}
       </Button>
       <Modal
-        title={intl('DialogTitle', { version: vue === 2 ? '2.7' : '3' })}
+        title={intl('DialogTitle', {
+          framework:
+            framework.framework === 'react'
+              ? 'React'
+              : `Vue ${framework.vue === 2 ? '2.7' : '3'}`,
+        })}
         open={!!project}
         width="90vw"
         centered

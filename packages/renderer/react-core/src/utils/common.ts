@@ -1,7 +1,14 @@
 /* eslint-disable no-console */
 /* eslint-disable no-new-func */
+import type { I18nMessages } from '@cdlab996/lowcode-protocol'
+import {
+  getI18nMessage,
+  inSameDomain,
+  isNodeSchemaLike,
+  isString,
+  parseI18n,
+} from '@cdlab996/lowcode-protocol'
 import type {
-  IPublicTypeJSSlot,
   IPublicTypeNodeSchema,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
@@ -22,43 +29,6 @@ export {
   throttle,
 } from 'lodash'
 
-const EXPRESSION_TYPE = {
-  JSEXPRESSION: 'JSExpression',
-  JSFUNCTION: 'JSFunction',
-  JSSLOT: 'JSSlot',
-  JSBLOCK: 'JSBlock',
-  I18N: 'i18n',
-}
-
-/**
- * check if schema passed in is a valid schema
- * @name isSchema
- * @returns boolean
- */
-export function isSchema(schema: any): schema is IPublicTypeNodeSchema {
-  if (isEmpty(schema)) {
-    return false
-  }
-  // Leaf and Slot should be valid
-  if (schema.componentName === 'Leaf' || schema.componentName === 'Slot') {
-    return true
-  }
-  if (Array.isArray(schema)) {
-    return schema.every((item) => isSchema(item))
-  }
-  // check if props is valid
-  const isValidProps = (props: any) => {
-    if (!props) {
-      return false
-    }
-    if (isJSExpression(props)) {
-      return true
-    }
-    return typeof schema.props === 'object' && !Array.isArray(props)
-  }
-  return !!(schema.componentName && isValidProps(schema.props))
-}
-
 /**
  * check if schema passed in is a container type, including : Component Block Page
  * @param schema
@@ -67,57 +37,10 @@ export function isSchema(schema: any): schema is IPublicTypeNodeSchema {
 export function isFileSchema(
   schema: IPublicTypeNodeSchema,
 ): schema is IPublicTypeRootSchema {
-  if (!isSchema(schema)) {
-    return false
-  }
-  return ['Page', 'Block', 'Component'].includes(schema.componentName)
-}
-
-/**
- * check if current page is nested within another page with same host
- * @returns boolean
- */
-export function inSameDomain() {
-  try {
-    return (
-      window.parent !== window &&
-      window.parent.location.host === window.location.host
-    )
-  } catch (e) {
-    return false
-  }
-}
-
-/**
- * get css styled name from schema`s fileName
- * FileName -> lce-file-name
- * @returns string
- */
-export function getFileCssName(fileName: string) {
-  if (!fileName) {
-    return
-  }
-  const name = fileName.replace(/([A-Z])/g, '-$1').toLowerCase()
-  return `lce-${name}`
-    .split('-')
-    .filter((p) => !!p)
-    .join('-')
-}
-
-/**
- * check if a object is type of JSSlot
- * @returns string
- */
-export function isJSSlot(obj: any): obj is IPublicTypeJSSlot {
-  if (!obj) {
-    return false
-  }
-  if (typeof obj !== 'object' || Array.isArray(obj)) {
-    return false
-  }
-
-  // Compatible with the old protocol JSBlock
-  return [EXPRESSION_TYPE.JSSLOT, EXPRESSION_TYPE.JSBLOCK].includes(obj.type)
+  return (
+    isNodeSchemaLike(schema) &&
+    ['Page', 'Block', 'Component'].includes(schema.componentName)
+  )
 }
 
 /**
@@ -154,13 +77,13 @@ export function getI18n(
   key: string,
   values = {},
   locale = 'zh-CN',
-  messages: Record<string, any> = {},
+  messages: I18nMessages = {},
 ) {
-  if (!messages || !messages[locale] || !messages[locale][key]) {
+  const message = getI18nMessage(messages, locale, key)
+  if (!message) {
     return ''
   }
-  const formater = new IntlMessageFormat(messages[locale][key], locale)
-  return formater.format(values)
+  return new IntlMessageFormat(message, locale).format(values)
 }
 
 /**
@@ -299,15 +222,6 @@ export function capitalizeFirstLetter(word: string) {
 }
 
 /**
- * check str passed in is a string type of not
- * @param str obj to be checked
- * @returns boolean
- */
-export function isString(str: any): boolean {
-  return {}.toString.call(str) === '[object String]'
-}
-
-/**
  * check if obj is type of variable structure
  * @param obj object to be checked
  * @returns boolean
@@ -317,21 +231,6 @@ export function isVariable(obj: any) {
     return false
   }
   return typeof obj === 'object' && obj?.type === 'variable'
-}
-
-/**
- * 将 i18n 结构，降级解释为对 i18n 接口的调用
- * @param i18nInfo object
- * @param self context
- */
-export function parseI18n(i18nInfo: any, self: any) {
-  return parseExpression(
-    {
-      type: EXPRESSION_TYPE.JSEXPRESSION,
-      value: `this.i18n('${i18nInfo.key}')`,
-    },
-    self,
-  )
 }
 
 /**
@@ -393,24 +292,4 @@ export function parseData(
     return res
   }
   return schema
-}
-
-/**
- * process params for using in a url query
- * @param obj params to be processed
- * @returns string
- */
-export function serializeParams(obj: any) {
-  let result: any = []
-  forEach(obj, (val: any, key: any) => {
-    if (val === null || val === undefined || val === '') {
-      return
-    }
-    if (typeof val === 'object') {
-      result.push(`${key}=${encodeURIComponent(JSON.stringify(val))}`)
-    } else {
-      result.push(`${key}=${encodeURIComponent(val)}`)
-    }
-  })
-  return result.join('&')
 }

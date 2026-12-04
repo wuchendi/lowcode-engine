@@ -15,11 +15,6 @@ export {
 } from './build-components'
 export { buildUtils, type UtilsMetadata } from './build-utils'
 export { RendererConfig, type RendererModules, rendererConfig } from './config'
-export type {
-  DataSourceItem,
-  RequestHandler,
-  RequestHandlersMap,
-} from './data-source'
 export { lowCodeComponent } from './lowcode-component'
 export { Renderer, type RendererProps } from './renderer'
 export {

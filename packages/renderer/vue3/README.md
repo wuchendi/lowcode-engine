@@ -43,7 +43,8 @@ getAdapter().mount(
 ```
 
 `buildComponents` reads the libraries from `window`, so load the material
-scripts first (`AssetLoader` does it from the asset `urls`).
+scripts first (`AssetLoader` of `@cdlab996/lowcode-protocol` does it from
+the asset `urls`).
 [`apps/designer/src/preview/vue.ts`](../../../apps/designer/src/preview/vue.ts) is a
 complete preview page.
 

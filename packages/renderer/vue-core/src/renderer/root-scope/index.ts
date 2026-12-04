@@ -1,7 +1,7 @@
+import { isFunction } from '@cdlab996/lowcode-protocol'
 import type { Ref } from 'vue'
 import { getCurrentInstance, isRef, ref } from 'vue'
 import { getAdapter } from '../../adapter'
-import { isFunction } from '../../shared'
 import type { RendererProps } from '../base'
 import type { RuntimeScope } from '../scope'
 import { registerRuntimeScope } from '../scope'

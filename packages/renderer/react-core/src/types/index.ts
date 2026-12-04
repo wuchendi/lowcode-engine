@@ -2,11 +2,10 @@ import type {
   BuiltinSimulatorHost,
   BuiltinSimulatorRenderer,
 } from '@cdlab996/lowcode-designer'
+import type { DataSourceRequestHandlers } from '@cdlab996/lowcode-protocol'
 import type {
-  IPublicTypeJSONObject,
   IPublicTypeNodeSchema,
   IPublicTypeRootSchema,
-  RequestHandler,
 } from '@cdlab996/lowcode-types'
 import type { ComponentLifecycle, CSSProperties } from 'react'
 
@@ -94,12 +93,7 @@ export type IRendererAppHelper = Partial<{
   addons: Record<string, any>
 
   /** @experimental 内部使用 */
-  requestHandlersMap: Record<
-    string,
-    RequestHandler<{
-      data: unknown
-    }>
-  >
+  requestHandlersMap: DataSourceRequestHandlers
 }>
 
 /**
@@ -238,27 +232,6 @@ export interface INodeInfo {
 export interface JSExpression {
   type: string
   value: string
-}
-
-export interface DataSourceItem {
-  id: string
-  isInit?: boolean | JSExpression
-  type?: string
-  options?: {
-    uri: string | JSExpression
-    params?: IPublicTypeJSONObject | JSExpression
-    method?: string | JSExpression
-    shouldFetch?: string
-    willFetch?: string
-    fit?: string
-    didFetch?: string
-  }
-  dataHandler?: JSExpression
-}
-
-export interface DataSource {
-  list?: DataSourceItem[]
-  dataHandler?: JSExpression
 }
 
 export interface IRuntime {

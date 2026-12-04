@@ -104,6 +104,11 @@ playwright install chromium`, or the
   The two browser bundles (`react-renderer.js`, `react-simulator-renderer.js`)
   read React and lodash from page globals; the canvas gets antd from the
   materials (`@cdlab996/lowcode-materials-antd`, which bundles it).
+- The renderer reads node schemas (children and the `children` slot or
+  prop, loops, node validity, the root class names, i18n params) through
+  `@cdlab996/lowcode-protocol`, like the React code generator. Extend
+  `react-core/tests/conformance` when adding a schema feature: it compares
+  the renderer with the generated page components.
 
 ### Vue renderer (`packages/renderer/vue*`)
 
@@ -116,8 +121,9 @@ playwright install chromium`, or the
   empty slot objects): a new function or a slots object makes Vue update the
   child on every parent render.
 - How a schema is read (props / slots / children, events, `v-model`, loops,
-  data source handlers) lives in `vue-core/src/shared/schema.ts` and is shared
-  with the code generator. Change it there, and extend
+  data source handlers) lives in `@cdlab996/lowcode-protocol`
+  (`packages/protocol/src/schema.ts`) and is shared with the code generator.
+  Change it there, and extend
   `vue-core/tests/conformance` when adding a schema feature: it compares the
   renderer with the generated code.
 - `inject` does not see a `provide` of the same component: pass values
@@ -125,10 +131,26 @@ playwright install chromium`, or the
 
 ### Code generator (`packages/tools/code-generator`)
 
-- Output must render like the renderer (the conformance suite) and compile
-  with Vue's SFC compiler (`tests/generate.test.ts`).
-- `src/runtime.ts` is emitted as a string into generated projects
-  (`src/lowcode/index.js`); keep it plain JavaScript.
+- `framework: 'vue' | 'react'` selects the output (`{ framework: 'vue', vue:
+  2 | 3 }` or `{ framework: 'react' }`; CLI `--framework`); the designer
+  plugin takes the same options, and the designer passes its runtime.
+- Vue output must render like the renderer (the conformance suite) and
+  compile with Vue's SFC compiler (`tests/generate.test.ts`).
+- React output (`src/react/`): Vite + React 19, `src/main.jsx`, pages as
+  function components with JSX in `src/pages/*.jsx` (blocks in
+  `src/components/*.jsx`), routes with `react-router` 8 (there is no
+  `react-router-dom` 8). It must render like the React renderer:
+  `packages/renderer/react-core/tests/conformance` renders fixture pages
+  with the renderer and with the generated page modules and compares their
+  DOM and behaviour.
+- Generated projects get the data source core as the protocol package builds
+  it (`dist/data-source.mjs`, inlined by a `?raw` import in `src/runtime.ts`)
+  as `src/lowcode/data-source.js`, and the page context `src/lowcode/index.js`
+  as written in `src/lowcode/index.js` (React: `src/react/lowcode/index.js`);
+  keep those files plain JavaScript.
+- E2E: `e2e/codegen.spec.ts` and `e2e/react/codegen.spec.ts` (dialog, zip);
+  `e2e/react-codegen-app.sh` (in the Playwright image, with npm access)
+  installs, builds and runs the generated React project of the sample.
 
 ### Designer (`apps/designer`)
 

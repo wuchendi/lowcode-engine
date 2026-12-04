@@ -81,10 +81,13 @@ export default async function registerPlugins() {
   // 注册回退/前进
   await plugins.register(UndoRedoPlugin)
 
-  // 出码：生成 Vue 项目
-  if (isVue) {
-    await plugins.register(CodeGenerator, { vue: runtime === 'vue2' ? 2 : 3 })
-  }
+  // 出码：生成 Vue / React 项目
+  await plugins.register(
+    CodeGenerator,
+    isVue
+      ? { framework: 'vue', vue: runtime === 'vue2' ? 2 : 3 }
+      : { framework: 'react' },
+  )
 
   // 中英文切换
   await plugins.register(ZhEnPlugin)

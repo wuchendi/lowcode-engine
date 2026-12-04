@@ -7,7 +7,7 @@ import {
   EyeOutlined,
   HolderOutlined,
 } from '@ant-design/icons'
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import { Button, Checkbox, Tag, Tooltip } from 'antd'
 import cn from 'classnames'
 import _uniqueId from 'lodash/uniqueId'

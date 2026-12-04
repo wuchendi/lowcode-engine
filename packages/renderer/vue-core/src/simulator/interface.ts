@@ -3,6 +3,7 @@ import type {
   DocumentModel,
   Node,
 } from '@cdlab996/lowcode-designer'
+import type { I18nMessages } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeComponentSchema,
   IPublicTypeRootSchema,
@@ -14,7 +15,6 @@ import type {
   VueComponent,
 } from '../adapter'
 import type { ComponentsMapItem, RendererConfig } from '../renderer'
-import type { I18nMessages } from '../shared'
 
 export type { ComponentInstance }
 

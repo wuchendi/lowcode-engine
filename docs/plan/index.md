@@ -1,6 +1,6 @@
 # lowcode-engine - Plan Index
 
-> Updated: 2026-12-03
+> Updated: 2026-12-04
 
 ## Usage
 
@@ -65,6 +65,6 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [~] [**20261204-0300-dev-watch Rebuild the engine, renderers and plugins in `pnpm dev`**](20261204-0300-dev-watch.md) `2026-12-04`
 - [x] [**20261204-0400-react-function-source Function component syntax in the React source panel**](20261204-0400-react-function-source.md) `2026-12-04`
 - [x] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `2026-12-04`
-- [ ] [**20261204-0800-react-codegen React project generation**](20261204-0800-react-codegen.md) `2026-12-04`
+- [x] [**20261204-0800-react-codegen React project generation**](20261204-0800-react-codegen.md) `2026-12-04`
 - [x] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `2026-12-04`
 - [x] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `2026-12-04`

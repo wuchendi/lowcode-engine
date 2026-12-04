@@ -69,6 +69,15 @@ const materials = {
   },
 }
 
+/** The framework-agnostic protocol helpers (DOM for the asset loader). */
+const protocol = {
+  test: {
+    name: 'protocol',
+    environment: 'jsdom',
+    include: ['packages/protocol/tests/**/*.test.ts'],
+  },
+}
+
 /** Node tooling: the material builder and the project scaffold. */
 const tools = {
   test: {
@@ -114,7 +123,6 @@ const engine = (
 export default defineConfig({
   test: {
     projects: [
-      engine('datasource-engine', 'tests/**/*.test.ts'),
       engine('designer', 'tests/**/*.test.{ts,tsx}'),
       engine('editor-core', 'test/**/*.test.{ts,tsx}'),
       engine('editor-skeleton', 'tests/**/*.test.{ts,tsx}'),
@@ -141,6 +149,7 @@ export default defineConfig({
         ['./tests/utils/host.ts'],
         'packages/renderer/react-simulator',
       ),
+      protocol,
       project('vue2'),
       project('vue3'),
       plugins,

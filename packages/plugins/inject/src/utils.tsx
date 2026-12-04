@@ -1,8 +1,8 @@
+import { jsonp } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypePackage } from '@cdlab996/lowcode-types'
 import { buildComponents } from '@cdlab996/lowcode-utils'
 import { notification } from 'antd'
 import { pascal } from 'case'
-import fetchJsonp from 'fetch-jsonp'
 import queryString from 'query-string'
 import * as React from 'react'
 
@@ -88,9 +88,11 @@ function getInjectUrls(
 
       const { type, injects } = window.injectConfig || {}
       if (type === 'auto' || urlParams[debugFlag] !== undefined) {
-        fetchJsonp(`http://${injectServerHost}:8899/apis/injectInfo`)
-          .then((res) => res.json())
-          .then((data) => {
+        jsonp({
+          uri: `http://${injectServerHost}:8899/apis/injectInfo`,
+          timeout: 5000,
+        })
+          .then(({ data }: any) => {
             urls = envFilter(data.content)
             urlCache = urls
             resolve(filter(urlCache))

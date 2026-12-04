@@ -119,3 +119,29 @@ export class ComponentResolver {
     }
   }
 }
+
+/**
+ * Versions (from the manifests) and style imports of the libraries the
+ * generated components come from.
+ */
+export function libraryDependencies(
+  packages: MaterialPackage[],
+  libraries: Set<string>,
+) {
+  const dependencies: Record<string, string> = {}
+  const styles: string[] = []
+  for (const { codegen } of packages) {
+    if (!codegen) continue
+    for (const library of libraries) {
+      if (codegen.dependencies[library])
+        dependencies[library] = codegen.dependencies[library]
+    }
+    for (const style of codegen.styles) {
+      const owner = style.startsWith('@')
+        ? style.split('/').slice(0, 2).join('/')
+        : style.split('/')[0]
+      if (libraries.has(owner) && !styles.includes(style)) styles.push(style)
+    }
+  }
+  return { dependencies, styles }
+}

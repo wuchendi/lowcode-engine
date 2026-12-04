@@ -1,11 +1,16 @@
 import type { Node, Prop } from '@cdlab996/lowcode-designer'
+import {
+  ensureArray,
+  isJSSlot,
+  isNil,
+  loopArgsOf,
+  splitNodeSchema,
+} from '@cdlab996/lowcode-protocol'
 import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { InjectionKey } from 'vue'
 import { inject, onUnmounted, provide, shallowReactive } from 'vue'
 import { getAdapter } from '../adapter'
-import { ensureArray, isJSSlot, isNil } from '../shared'
-import { loopArgsOf, splitNodeSchema } from '../shared/schema'
 import type { PropSchemaMap, SlotSchemaMap } from './use'
 
 /**

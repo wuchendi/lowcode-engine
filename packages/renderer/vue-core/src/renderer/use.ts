@@ -1,9 +1,31 @@
 import type { Node, Prop } from '@cdlab996/lowcode-designer'
 import type {
+  BlockScope,
+  JSFunction,
+  MaybeArray,
+} from '@cdlab996/lowcode-protocol'
+import {
+  ensureArray,
+  isEventKey,
+  isFunction,
+  isJSExpression,
+  isJSFunction,
+  isJSSlot,
+  isNil,
+  isObject,
+  isNodeData as isSchemaNodeData,
+  isString,
+  modelOf,
+  normalizeEventKey,
+  parseExpression,
+  parseSchema,
+  parseSlotScope,
+  toDisplayString,
+} from '@cdlab996/lowcode-protocol'
+import type {
   IPublicTypeNodeData,
   IPublicTypeNodeSchema,
   IPublicTypeSlotSchema,
-  JSFunction,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Ref } from 'vue'
@@ -18,27 +40,6 @@ import type {
 import { getAdapter, markScopedSlot } from '../adapter'
 import type { RendererContext } from '../context'
 import { getRendererContextKey, useRendererContext } from '../context'
-import type { BlockScope, MaybeArray } from '../shared'
-import {
-  ensureArray,
-  isFunction,
-  isJSExpression,
-  isJSFunction,
-  isJSSlot,
-  isNil,
-  isObject,
-  isString,
-  parseExpression,
-  parseSchema,
-  parseSlotScope,
-  toDisplayString,
-} from '../shared'
-import {
-  isEventKey,
-  isNodeData as isSchemaNodeData,
-  modelOf,
-  normalizeEventKey,
-} from '../shared/schema'
 import type { LeafProps, RendererProps } from './base'
 import type { LeafState } from './leaf'
 import { createLeafState, useLeafStore } from './leaf'
@@ -267,7 +268,9 @@ export function useLeaf(
         slotParams = slotSchema.params ?? []
       } else {
         // live 模式，直接获取 schema 值
-        slotSchema = ensureArray(schema.value)
+        slotSchema = ensureArray(
+          schema.value as IPublicTypeNodeData | IPublicTypeNodeData[],
+        )
         slotParams = schema.params ?? []
       }
 

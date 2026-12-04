@@ -16,8 +16,12 @@ export interface MaterialPackage {
   codegen?: CodegenManifest
 }
 
-export interface GenerateOptions {
-  vue: VueVersion
+/** Framework of the generated project: Vue (2.7 or 3) or React. */
+export type FrameworkOptions =
+  | { framework: 'vue'; vue: VueVersion }
+  | { framework: 'react' }
+
+export type GenerateOptions = FrameworkOptions & {
   /** Material packages: their manifests map components to library imports. */
   packages: MaterialPackage[]
   /** Name of the generated package. */

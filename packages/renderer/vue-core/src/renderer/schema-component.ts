@@ -1,12 +1,12 @@
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
-import { defineComponent } from 'vue'
-import type { VueComponent } from '../adapter'
 import {
   evaluateExpression,
   isFunction,
   isPlainObject,
   isString,
-} from '../shared'
+} from '@cdlab996/lowcode-protocol'
+import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import { defineComponent } from 'vue'
+import type { VueComponent } from '../adapter'
 
 type PropOption = Record<string, unknown> | null
 

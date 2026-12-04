@@ -1,6 +1,6 @@
+import type { InterpretDataSourceConfig } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicApiEvent as Event,
-  InterpretDataSourceConfig,
   IPublicApiProject as Project,
   IPublicApiSetters as Setters,
 } from '@cdlab996/lowcode-types'

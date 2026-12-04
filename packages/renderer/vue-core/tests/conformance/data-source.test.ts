@@ -1,14 +1,15 @@
 /**
- * Conformance of the data sources: the renderer's and the runtime the code
- * generator writes into generated projects (`src/lowcode/index.js`) load the
+ * Conformance of the data sources: the renderer's and the page context the
+ * code generator writes into generated projects (`src/lowcode`) load the
  * same configuration against the same mocked `fetch`.
  */
+
+import { withGlobalDataHandler } from '@cdlab996/lowcode-protocol'
 import { getAdapter } from '@cdlab996/lowcode-vue-core'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Vue from 'vue'
-import { runtimeSource } from '../../../../tools/code-generator/src/runtime'
+import { runtimeFiles } from '../../../../tools/code-generator/src/runtime'
 import { toCode } from '../../../../tools/code-generator/src/value'
-import { withGlobalDataHandler } from '../../src/shared/schema'
 import { mountRenderer, settle } from '../helpers/mount-renderer'
 
 const expr = (value: string) => ({ type: 'JSExpression', value })
@@ -128,15 +129,26 @@ function stubFetch() {
 
 let stopJsonp: (() => void) | undefined
 
-/** The generated runtime, evaluated with this Vue. */
+/**
+ * The generated page context (`src/lowcode/index.js` over the data source
+ * core in `src/lowcode/data-source.js`), evaluated with this Vue.
+ */
 function generatedRuntime() {
-  const code = runtimeSource
-    .replace("import { reactive } from 'vue'", 'const { reactive } = Vue')
-    .replace(
-      "import { constants, locale, messages, utils } from './project'",
-      'const { constants, locale, messages, utils } = project',
-    )
-    .replace(/^export /gm, '')
+  const module = (source: string) =>
+    source.replace(/^export (\{[^}]*\};?)?/gm, '')
+  const code = [
+    module(runtimeFiles['src/lowcode/data-source.js']),
+    module(runtimeFiles['src/lowcode/index.js'])
+      .replace(
+        "import { shallowReactive } from 'vue'",
+        'const { shallowReactive } = Vue',
+      )
+      .replace("import { createDataSourceManager } from './data-source'", '')
+      .replace(
+        "import { constants, locale, messages, utils } from './project'",
+        'const { constants, locale, messages, utils } = project',
+      ),
+  ].join('\n')
   return new Function(
     'Vue',
     'project',

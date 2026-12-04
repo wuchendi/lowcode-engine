@@ -27,6 +27,8 @@ describe('lowcode-codegen', () => {
     const code = await runCli(
       [
         'schema.json',
+        '--framework',
+        'vue',
         '--vue',
         '3',
         '--assets',
@@ -48,6 +50,8 @@ describe('lowcode-codegen', () => {
     const code = await runCli(
       [
         'schema.json',
+        '--framework',
+        'vue',
         '--vue',
         '2',
         '--assets',
@@ -71,7 +75,16 @@ describe('lowcode-codegen', () => {
       JSON.stringify(project.componentsTree[1]),
     )
     const code = await runCli(
-      ['page.json', '--vue', '3', '--out', 'one', '--no-format'],
+      [
+        'page.json',
+        '--framework',
+        'vue',
+        '--vue',
+        '3',
+        '--out',
+        'one',
+        '--no-format',
+      ],
       io(),
     )
     expect(code).toBe(0)
@@ -79,7 +92,16 @@ describe('lowcode-codegen', () => {
   })
 
   it('refuses a directory that is not empty', async () => {
-    const args = ['schema.json', '--vue', '3', '--out', 'app', '--no-format']
+    const args = [
+      'schema.json',
+      '--framework',
+      'vue',
+      '--vue',
+      '3',
+      '--out',
+      'app',
+      '--no-format',
+    ]
     expect(await runCli(args, io())).toBe(0)
     expect(await runCli(args, io())).toBe(1)
     expect(logs[logs.length - 1]).toContain('not empty')
@@ -93,7 +115,16 @@ describe('lowcode-codegen', () => {
       }),
     )
     const code = await runCli(
-      ['schema.json', '--vue', '3', '--assets', 'assets.json', '--no-format'],
+      [
+        'schema.json',
+        '--framework',
+        'vue',
+        '--vue',
+        '3',
+        '--assets',
+        'assets.json',
+        '--no-format',
+      ],
       io(),
     )
     expect(code).toBe(1)
@@ -112,6 +143,8 @@ describe('lowcode-codegen', () => {
     const code = await runCli(
       [
         'schema.json',
+        '--framework',
+        'vue',
         '--vue',
         '3',
         '--assets',
@@ -127,8 +160,35 @@ describe('lowcode-codegen', () => {
     expect(existsSync(join(dir, 'lowcode-app/package.json'))).toBe(true)
   })
 
+  it('writes a React project', async () => {
+    const code = await runCli(
+      [
+        'schema.json',
+        '--framework',
+        'react',
+        '--assets',
+        'assets.json',
+        '--out',
+        'app',
+        '--no-format',
+      ],
+      io(),
+    )
+    expect(code).toBe(0)
+    const pkg = JSON.parse(readFileSync(join(dir, 'app/package.json'), 'utf8'))
+    expect(pkg.dependencies).toHaveProperty('react')
+    expect(existsSync(join(dir, 'app/src/pages/home.jsx'))).toBe(true)
+    expect(existsSync(join(dir, 'app/src/main.jsx'))).toBe(true)
+  })
+
   it('reports usage errors', async () => {
     expect(await runCli([], io())).toBe(1)
-    expect(await runCli(['schema.json', '--vue', '4'], io())).toBe(1)
+    expect(
+      await runCli(['schema.json', '--framework', 'vue', '--vue', '4'], io()),
+    ).toBe(1)
+    // The framework is required; Vue needs its version
+    expect(await runCli(['schema.json', '--vue', '3'], io())).toBe(1)
+    expect(await runCli(['schema.json', '--framework', 'vue'], io())).toBe(1)
+    expect(await runCli(['schema.json', '--framework', 'svelte'], io())).toBe(1)
   })
 })

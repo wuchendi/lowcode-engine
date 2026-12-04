@@ -65,14 +65,14 @@ included) form no cycles; pnpm warns when one appears.
 
 `vitest.config.ts` defines these projects:
 
-| Project        | Runs                                                                                                                                                                                                              |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, plugin-command, utils, datasource-engine) and the React renderers (react-core, react, react-simulator), each rooted in its package, jsdom |
-| `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter, plus the adapter's own suites                                                                           |
-| `plugins`      | pure modules of the designer plugins                                                                                                                                                                              |
-| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                                        |
-| `materials`    | the metas of each material against its component library, and its README                                                                                                                                          |
-| `tools`        | the code generator, the material builder and the scaffold                                                                                                                                                         |
+| Project        | Runs                                                                                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, plugin-command, utils) and the React renderers (react-core, react, react-simulator), each rooted in its package, jsdom |
+| `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter, plus the adapter's own suites                                                        |
+| `plugins`      | pure modules of the designer plugins                                                                                                                                                           |
+| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                     |
+| `materials`    | the metas of each material against its component library, and its README                                                                                                                       |
+| `tools`        | the code generator, the material builder and the scaffold                                                                                                                                      |
 
 A change to the core is done when both `vue2` and `vue3` pass.
 `packages/renderer/vue-core/tests/conformance` renders the same schemas with the

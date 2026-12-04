@@ -1,4 +1,4 @@
-import { camelize } from '@cdlab996/lowcode-vue-core'
+import { camelize } from '@cdlab996/lowcode-protocol'
 import type { ScopedSlot, VNodeData, VNodeDirective } from 'vue/types/vnode'
 
 type AnyComponent = unknown

@@ -1,5 +1,5 @@
 import { DownOutlined } from '@ant-design/icons'
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import { Button, Dropdown } from 'antd'
 import _isArray from 'lodash/isArray'
 import React, { PureComponent } from 'react'

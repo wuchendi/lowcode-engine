@@ -1,4 +1,4 @@
-import type { InterpretDataSource as DataSource } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSource as DataSource } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeAppConfig,
   IPublicTypeComponentsMap,

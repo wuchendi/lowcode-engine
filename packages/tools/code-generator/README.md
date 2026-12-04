@@ -1,13 +1,14 @@
 # @cdlab996/lowcode-code-generator
 
-Generates a Vite + Vue project (Vue 2.7 or Vue 3) from a LowCode Engine
-project schema. Runs in the browser (the designer's 出码 button) and in Node.
+Generates a Vite + Vue project (Vue 2.7 or Vue 3) or a Vite + React project
+from a LowCode Engine project schema. Runs in the browser (the designer's 出码 button) and in Node.
 
 ```ts
 import { generateProject, toZip } from '@cdlab996/lowcode-code-generator'
 
 const { files, warnings } = await generateProject(schema, {
-  vue: 3,
+  framework: 'vue',
+  vue: 3, // or { framework: 'react' }
   packages, // asset packages with their `codegen` manifests
   name: 'my-app',
   format: true,
@@ -15,12 +16,13 @@ const { files, warnings } = await generateProject(schema, {
 const zip = toZip(files) // Uint8Array
 ```
 
-| Option     | Description                                                    |
-| ---------- | -------------------------------------------------------------- |
-| `vue`      | `2` (Vue 2.7) or `3`.                                          |
-| `packages` | `{ package, codegen }` of each material package.               |
-| `name`     | Package name of the generated project (default `lowcode-app`). |
-| `format`   | Format the files with prettier 3 (loaded on demand).           |
+| Option      | Description                                                    |
+| ----------- | -------------------------------------------------------------- |
+| `framework` | `'vue'` or `'react'`.                                          |
+| `vue`       | With `framework: 'vue'`: `2` (Vue 2.7) or `3`.                 |
+| `packages`  | `{ package, codegen }` of each material package.               |
+| `name`      | Package name of the generated project (default `lowcode-app`). |
+| `format`    | Format the files with prettier 3 (loaded on demand).           |
 
 `warnings` lists what is not exported as is (components missing from the
 manifests, directives to register, data source URLs relative to the
@@ -29,8 +31,9 @@ designer, ...).
 ## CLI
 
 ```bash
-lowcode-codegen schema.json --vue 3 --assets assets.json --base https://cdn.example.com/ --out my-app
-lowcode-codegen page.json --vue 2 --assets https://cdn.example.com/assets.json --zip my-app.zip
+lowcode-codegen schema.json --framework vue --vue 3 --assets assets.json --base https://cdn.example.com/ --out my-app
+lowcode-codegen page.json --framework vue --vue 2 --assets https://cdn.example.com/assets.json --zip my-app.zip
+lowcode-codegen schema.json --framework react --assets assets.json --base https://cdn.example.com/ --out my-app
 ```
 
 The schema is a project schema (`componentsTree`) or a single root schema.
@@ -46,7 +49,7 @@ in the manifests.
 `materialPackages(packages, fetch?, base?)` is the manifest lookup the CLI
 and the designer plugin use.
 
-## Output
+## Output (Vue)
 
 - `src/pages/<fileName>.vue` per `Page` root and `src/components/<fileName>.vue`
   per `Block` / `Component` root. The template mirrors the renderer
@@ -57,13 +60,35 @@ and the designer plugin use.
 - `src/lowcode/`, when a page uses them: data sources (`fetch`, `jsonp`),
   `utils`, `constants` and `i18n`, given to each page through a mixin
   (`this.dataSourceMap`, ...); in `setup()`, `this.<context>` is rewritten to
-  the page's `lowcode` object.
+  the page's `lowcode` object. `data-source.js` is the data source core of
+  `@cdlab996/lowcode-protocol` (the renderer's), `index.js` the page context
+  over it, `project.js` the project's utils, constants and messages.
 - `v-loading`, which the designer canvas gets from the material libraries, is
   registered in `src/main.js` from Element UI (Vue 2.7) or Element Plus
   (Vue 3).
 - `package.json`, `vite.config.js`, `index.html`, `src/main.js`, `src/App.vue`,
   and `src/router.js` (vue-router 3 / 5, hash history) when there are several
   pages.
+
+## Output (React)
+
+- `src/pages/<fileName>.jsx` per `Page` root and
+  `src/components/<fileName>.jsx` per `Block` / `Component` root: function
+  components (their bodies are placeholders for now).
+- `src/lowcode/`: `data-source.js` (the data source core of
+  `@cdlab996/lowcode-protocol`, as for Vue), `project.js` (utils, constants,
+  messages) and `index.js` with the page hooks: `useState(initial)`, whose
+  `setState` merges a partial state (or what an updater returns) like the
+  renderer's, and `usePage({ dataSource }, { state, setState, props })`,
+  which returns `dataSourceMap`, `reloadDataSource`, `utils`, `constants`
+  and `i18n`, writes loaded data through `setState` and loads the `isInit`
+  data sources on mount (data source functions run with that page as
+  `this`).
+- `package.json` (React 19, `react-router` when there are several pages, the
+  libraries of the used components), `vite.config.js`
+  (`@vitejs/plugin-react`), `index.html` and `src/main.jsx` (the routes of the
+  page file names, hash history). antd 6 needs no style import; styles of
+  other libraries are imported in `src/main.jsx`.
 
 Component imports come from the `codegen` manifest that
 `@cdlab996/lowcode-material-builder` writes into `assets.json`:

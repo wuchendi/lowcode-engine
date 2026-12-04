@@ -1,7 +1,15 @@
 /* eslint-disable no-console */
 /* eslint-disable max-len */
-
-import { create as createDataSourceEngine } from '@cdlab996/lowcode-datasource-engine/interpret'
+import {
+  createDataSourceManager,
+  fileClassNameOf,
+  isJSSlot,
+  isNodeData,
+  isNodeSchemaLike,
+  loopArgsOf,
+  parseI18n,
+  splitNodeSchema,
+} from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeCompositeValue,
   IPublicTypeJSONValue,
@@ -22,7 +30,6 @@ import { compWrapper } from '../hoc'
 import type { IComponentConstruct } from '../hoc/leaf'
 import { leafWrapper } from '../hoc/leaf'
 import type {
-  DataSource,
   IBaseRenderComponent,
   IBaseRendererContext,
   IBaseRendererProps,
@@ -31,18 +38,13 @@ import type {
 } from '../types'
 import {
   capitalizeFirstLetter,
-  DataHelper,
   forEach,
-  getFileCssName,
   getI18n,
   getValue,
   isEmpty,
   isFileSchema,
-  isJSSlot,
-  isSchema,
   parseData,
   parseExpression,
-  parseI18n,
   parseThisRequiredExpression,
   transformArrayToMap,
   transformStringToFunction,
@@ -61,7 +63,7 @@ export function executeLifeCycleMethod(
   args: any,
   thisRequiredInJSE: boolean | undefined,
 ): any {
-  if (!context || !isSchema(schema) || !method) {
+  if (!context || !isNodeSchemaLike(schema) || !method) {
     return
   }
   const lifeCycleMethods = getValue(schema, 'lifeCycles', {})
@@ -91,33 +93,41 @@ export function executeLifeCycleMethod(
 }
 
 /**
- * get children from a node schema
+ * A value key of a `dataSource` config: JSON with sorted object keys, so a
+ * re-parsed copy of the schema keeps its key; functions count by their source.
+ * @PRIVATE
+ */
+export function dataSourceKeyOf(dataSource: unknown): string {
+  return (
+    JSON.stringify(dataSource ?? null, (_key, value) => {
+      if (typeof value === 'function') return String(value)
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
+        return Object.fromEntries(
+          Object.keys(value)
+            .sort()
+            .map((key) => [key, value[key]]),
+        )
+      }
+      return value
+    }) ?? ''
+  )
+}
+
+/**
+ * The children a node renders, read like the code generator does
+ * (`splitNodeSchema`): the `children` slot, else a `children` prop that is
+ * node data, else the node children.
  * @PRIVATE
  */
 export function getSchemaChildren(schema: IPublicTypeNodeSchema | undefined) {
   if (!schema) {
     return
   }
-
-  if (!schema.props) {
-    return schema.children
+  const { slots, children } = splitNodeSchema(schema)
+  if (slots.default) {
+    return slots.default.children as IPublicTypeNodeData | IPublicTypeNodeData[]
   }
-
-  if (!schema.children) {
-    return schema.props.children
-  }
-
-  if (!schema.props.children) {
-    return schema.children
-  }
-
-  let result = ([] as IPublicTypeNodeData[]).concat(schema.children)
-  if (Array.isArray(schema.props.children)) {
-    result = result.concat(schema.props.children)
-  } else {
-    result.push(schema.props.children)
-  }
-  return result
+  return children.length ? (children as IPublicTypeNodeData[]) : undefined
 }
 
 export default function baseRendererFactory(): IBaseRenderComponent {
@@ -139,8 +149,6 @@ export default function baseRendererFactory(): IBaseRenderComponent {
   }
   // antd overlays render nothing in place: a div keeps them selectable
   const OVERLAY_LIST = ['Modal', 'Drawer']
-  const DEFAULT_LOOP_ARG_ITEM = 'item'
-  const DEFAULT_LOOP_ARG_INDEX = 'index'
   let scopeIdx = 0
 
   return class BaseRenderer extends Component<
@@ -165,7 +173,8 @@ export default function baseRendererFactory(): IBaseRenderComponent {
     __namespace = 'base'
     __compScopes: Record<string, any> = {}
     __instanceMap: Record<string, any> = {}
-    __dataHelper: any
+    /** The current data source manager: its config key, active until replaced or unmounted. */
+    __dataSource?: { key: string; active: boolean }
 
     /**
      * keep track of customMethods added to this context
@@ -244,6 +253,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
 
     async componentWillUnmount(...args: any[]) {
       this.__executeLifeCycleMethod('componentWillUnmount', args)
+      this.__deactivateDataSource()
       this.__styleElement?.remove()
       this.__styleElement = undefined
       this.__debug(`componentWillUnmount - ${this.props?.__schema?.fileName}`)
@@ -254,25 +264,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       logger.warn(args)
     }
 
-    reloadDataSource = () =>
-      new Promise((resolve, reject) => {
-        this.__debug('reload data source')
-        if (!this.__dataHelper) {
-          return resolve({})
-        }
-        this.__dataHelper
-          .getInitData()
-          .then((res: any) => {
-            if (isEmpty(res)) {
-              this.forceUpdate()
-              return resolve({})
-            }
-            this.setState(res, resolve as () => void)
-          })
-          .catch((err: Error) => {
-            reject(err)
-          })
-      })
+    reloadDataSource = (): Promise<any> => Promise.resolve({})
 
     shouldComponentUpdate() {
       if (
@@ -350,68 +342,62 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       })
     }
 
+    /**
+     * Evaluates a data source value of the schema: JSFunction to a function
+     * bound to this renderer, anything else through `__parseData`.
+     */
+    __parseDataSourceValue = (value: unknown): any => {
+      if (isJSFunction(value)) {
+        const fn = this.__parseExpression(value, this)
+        return typeof fn === 'function' ? fn.bind(this) : fn
+      }
+      return this.__parseData(value)
+    }
+
+    /**
+     * Creates the data source manager of the schema's `dataSource`, once per
+     * renderer instance: it is replaced only when the config changes by value,
+     * so re-renders keep the items' status, data and error.
+     */
     __initDataSource = (props: IBaseRendererProps) => {
       if (!props) {
         return
       }
-      const schema = props.__schema || {}
-      const defaultDataSource: DataSource = {
-        list: [],
+      const dataSource = props.__schema?.dataSource
+      const key = dataSourceKeyOf(dataSource)
+      if (this.__dataSource && this.__dataSource.key === key) {
+        return
       }
-      const dataSource = schema.dataSource || defaultDataSource
-      // requestHandlersMap 存在才走数据源引擎方案
-      // TODO: 下面if else 抽成独立函数
-      const useDataSourceEngine = !!props.__appHelper?.requestHandlersMap
-      if (useDataSourceEngine) {
-        this.__dataHelper = {
-          updateConfig: (updateDataSource: any) => {
-            const { dataSourceMap, reloadDataSource } = createDataSourceEngine(
-              updateDataSource ?? {},
-              this,
-              props.__appHelper.requestHandlersMap
-                ? { requestHandlersMap: props.__appHelper.requestHandlersMap }
-                : undefined,
-            )
-
-            this.reloadDataSource = () =>
-              new Promise((resolve) => {
-                this.__debug('reload data source')
-                reloadDataSource().then(() => {
-                  resolve({})
-                })
-              })
-            return dataSourceMap
+      this.__deactivateDataSource()
+      // Results of a replaced or unmounted manager are ignored
+      const owner = { key, active: true }
+      this.__dataSource = owner
+      const { dataSourceMap, reloadDataSource } = createDataSourceManager(
+        dataSource ?? { list: [] },
+        {
+          parse: this.__parseDataSourceValue,
+          setState: (state) => {
+            if (owner.active) this.setState(state)
           },
-        }
-        this.dataSourceMap = this.__dataHelper.updateConfig(dataSource)
-      } else {
-        const appHelper = props.__appHelper
-        this.__dataHelper = new DataHelper(
-          this,
-          dataSource,
-          appHelper,
-          (config: any) => this.__parseData(config),
+          requestHandlersMap: props.__appHelper?.requestHandlersMap,
+          scope: this,
+        },
+      )
+      this.reloadDataSource = () => {
+        this.__debug('reload data source')
+        return reloadDataSource().then(
+          () => ({}),
+          (error: unknown) => {
+            if (owner.active) logger.error('data source load failed', error)
+            return {}
+          },
         )
-        this.dataSourceMap = this.__dataHelper.dataSourceMap
-        this.reloadDataSource = () =>
-          new Promise((resolve, reject) => {
-            this.__debug('reload data source')
-            if (!this.__dataHelper) {
-              return resolve({})
-            }
-            this.__dataHelper
-              .getInitData()
-              .then((res: any) => {
-                if (isEmpty(res)) {
-                  return resolve({})
-                }
-                this.setState(res, resolve as () => void)
-              })
-              .catch((err: Error) => {
-                reject(err)
-              })
-          })
       }
+      this.dataSourceMap = dataSourceMap
+    }
+
+    __deactivateDataSource = () => {
+      if (this.__dataSource) this.__dataSource.active = false
     }
 
     /**
@@ -474,9 +460,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
         // 画布场景才需要每次渲染bind自定义方法
         if (this.__designModeIsDesign) {
           this.__bindCustomMethods(this.props)
-          this.dataSourceMap = this.__dataHelper?.updateConfig(
-            schema.dataSource,
-          )
+          this.__initDataSource(this.props)
         }
       }
     }
@@ -547,7 +531,11 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           return parseI18n(schema, scope)
         }
         if (isJSSlot(schema)) {
-          return this.__createVirtualDom(schema.value, scope, parentInfo)
+          return this.__createVirtualDom(
+            schema.value as IPublicTypeNodeData,
+            scope,
+            parentInfo,
+          )
         }
 
         if (typeof schema === 'string') {
@@ -602,7 +590,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           schema.children = [text]
         }
 
-        if (!isSchema(schema)) {
+        if (!isNodeSchemaLike(schema)) {
           return null
         }
         let Comp =
@@ -834,6 +822,11 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       Comp: any,
       condition = true,
     ) => {
+      // A `children` slot with params is a render function, like other slots
+      const slot = schema?.props?.children
+      if (condition && isJSSlot(slot) && slot.params?.length) {
+        return this.__parseProps(slot, scope, 'children', { schema, Comp })
+      }
       let children = condition ? getSchemaChildren(schema) : null
 
       // @todo 补完这里的 Element 定义 @承虎
@@ -899,10 +892,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       if (!Array.isArray(schema.loop)) {
         return null
       }
-      const itemArg =
-        (schema.loopArgs && schema.loopArgs[0]) || DEFAULT_LOOP_ARG_ITEM
-      const indexArg =
-        (schema.loopArgs && schema.loopArgs[1]) || DEFAULT_LOOP_ARG_INDEX
+      const [itemArg, indexArg] = loopArgsOf(schema)
       const { loop } = schema
       return loop.map(
         (item: IPublicTypeJSONValue | IPublicTypeCompositeValue, i: number) => {
@@ -975,7 +965,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       if (isJSExpression(props)) {
         props = this.__parseExpression(props, scope)
         // 只有当变量解析出来为模型结构的时候才会继续解析
-        if (!isSchema(props) && !isJSSlot(props)) {
+        if (!isNodeSchemaLike(props) && !isJSSlot(props)) {
           return props
         }
       }
@@ -989,14 +979,14 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       }
       if (isJSSlot(props)) {
         const { params, value } = props
-        if (!isSchema(value) || isEmpty(value)) {
+        if (isEmpty(value) || !isNodeData(value)) {
           return undefined
         }
         return parseReactNode(value, params)
       }
 
       // 兼容通过componentInfo判断的情况
-      if (isSchema(props)) {
+      if (isNodeSchemaLike(props)) {
         const isReactNodeFunction = !!(
           propInfo?.type === 'ReactNode' && propInfo?.props?.type === 'function'
         )
@@ -1125,7 +1115,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           ...this.props,
           ref: this.__getRef,
           className: classnames(
-            getFileCssName(__schema?.fileName),
+            fileClassNameOf(__schema?.fileName),
             className,
             this.props.className,
           ),
@@ -1142,7 +1132,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       const parsedProps = this.__parseData(__schema.props)
       const className = classnames(
         `lce-${this.__namespace}`,
-        getFileCssName(__schema.fileName),
+        fileClassNameOf(__schema.fileName),
         parsedProps.className,
         this.props.className,
       )
@@ -1175,7 +1165,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       const builtin = capitalizeFirstLetter(this.__namespace)
       const componentNames = [builtin, ...extraComponents]
       return (
-        !isSchema(schema) ||
+        !isNodeSchemaLike(schema) ||
         !componentNames.includes(schema?.componentName ?? '')
       )
     }

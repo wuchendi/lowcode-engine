@@ -38,14 +38,12 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@cdlab996/lowcode-datasource-engine": "workspace:*",
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
     "classnames": "catalog:shared",
-    "fetch-jsonp": "catalog:react-renderer",
     "intl-messageformat": "catalog:shared",
-    "lodash": "catalog:shared",
-    "whatwg-fetch": "catalog:react-renderer"
+    "lodash": "catalog:shared"
   },
   "devDependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",

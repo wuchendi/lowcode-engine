@@ -50,6 +50,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-vue-core": "workspace:*"
   },
   "devDependencies": {

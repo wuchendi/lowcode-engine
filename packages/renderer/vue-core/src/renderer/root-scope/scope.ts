@@ -1,6 +1,6 @@
+import type { BlockScope } from '@cdlab996/lowcode-protocol'
 import type { InjectionKey, Ref } from 'vue'
 import { computed, inject, isRef, provide, ref, watch } from 'vue'
-import type { BlockScope } from '../../shared'
 import { getI18n } from '../../shared'
 import type { RendererProps } from '../base'
 import type { RuntimeScope } from '../scope'

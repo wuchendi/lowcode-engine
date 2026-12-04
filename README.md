@@ -68,8 +68,7 @@ Every public package is released under the same version.
 | `@cdlab996/lowcode-plugin-outline-pane` | outline pane                                                          |
 | `@cdlab996/lowcode-types`               | protocol and API types                                                |
 | `@cdlab996/lowcode-utils`               | utilities                                                             |
-| `@cdlab996/lowcode-datasource-types`    | data source types of the protocol                                     |
-| `@cdlab996/lowcode-datasource-engine`   | runs the data sources of a schema                                     |
+| `@cdlab996/lowcode-protocol`            | schema guards and reading, expressions, assets (no dependencies)      |
 
 `@cdlab996/lowcode-engine` also builds the whole engine for a page:
 `dist/js/engine-core.js` (UMD, global `LowCodeEngine`) and
@@ -100,24 +99,24 @@ plugin of `@cdlab996/lowcode-engine-ext-vue` (or your own setters).
 
 ### Renderers
 
-| Package                                      | Content                                                                   |
-| -------------------------------------------- | ------------------------------------------------------------------------- |
-| `@cdlab996/lowcode-renderer-core`            | React renderer core (page, block, component renderers)                    |
-| `@cdlab996/lowcode-react-renderer`           | React renderer                                                            |
-| `@cdlab996/lowcode-react-simulator-renderer` | React canvas (`window.SimulatorRenderer`)                                 |
-| `@cdlab996/lowcode-vue-core`                 | Vue renderer and simulator core, schema rules (shared with the generator) |
-| `@cdlab996/lowcode-vue2`, `-vue3`            | Vue 2.7 / Vue 3 adapters, renderer and simulator bundles                  |
+| Package                                      | Content                                                  |
+| -------------------------------------------- | -------------------------------------------------------- |
+| `@cdlab996/lowcode-renderer-core`            | React renderer core (page, block, component renderers)   |
+| `@cdlab996/lowcode-react-renderer`           | React renderer                                           |
+| `@cdlab996/lowcode-react-simulator-renderer` | React canvas (`window.SimulatorRenderer`)                |
+| `@cdlab996/lowcode-vue-core`                 | Vue renderer and simulator core                          |
+| `@cdlab996/lowcode-vue2`, `-vue3`            | Vue 2.7 / Vue 3 adapters, renderer and simulator bundles |
 
 The Vue renderer packages expose the same API for both versions:
 
-| Entry                   | Content                                                                                                                |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `.`                     | `Renderer`, `rendererConfig`, `useRendererContext`, `buildComponents`, `AssetLoader`, `createSimulatorRenderer`, types |
-| `./runtime`             | the same without the designer simulator (no vue-router)                                                                |
-| `./designer`            | `setupDesignerEnvironment(project, { vue })` for the designer page (no Vue import)                                     |
-| `dist/renderer.umd.js`  | browser bundle for preview pages: the `./runtime` API as `window.LCVueRenderer`                                        |
-| `dist/simulator.umd.js` | designer canvas bundle: `window.LCVueRenderer` plus `window.SimulatorRenderer`                                         |
-| `dist/simulator.css`    | canvas styles                                                                                                          |
+| Entry                   | Content                                                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| `.`                     | `Renderer`, `rendererConfig`, `useRendererContext`, `buildComponents`, `createSimulatorRenderer`, types |
+| `./runtime`             | the same without the designer simulator (no vue-router)                                                 |
+| `./designer`            | `setupDesignerEnvironment(project, { vue })` for the designer page (no Vue import)                      |
+| `dist/renderer.umd.js`  | browser bundle for preview pages: the `./runtime` API as `window.LCVueRenderer`                         |
+| `dist/simulator.umd.js` | designer canvas bundle: `window.LCVueRenderer` plus `window.SimulatorRenderer`                          |
+| `dist/simulator.css`    | canvas styles                                                                                           |
 
 Render a schema in a Vue application:
 
@@ -154,8 +153,8 @@ packages/
     engine/               @cdlab996/lowcode-engine (API + engine-core.js)
     designer/ editor-core/ editor-skeleton/ shell/ types/ utils/
     plugin-command/ plugin-designer/ plugin-outline-pane/
-    datasource-types/ datasource-engine/
   plugins/                designer plugins (React)
+  protocol/               @cdlab996/lowcode-protocol (schema helpers, no dependencies)
   renderer/
     react-core/ react/ react-simulator/   React renderer and canvas
     vue-core/ vue2/ vue3/                 Vue renderer and canvas

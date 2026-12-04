@@ -78,14 +78,14 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261204-0153-antd-meta-quality Fix setters, defaults and titles of the generated antd metas**](20261204-0153-antd-meta-quality.md) `P1`
 - [x] [**20261204-0300-react-designer-parity Bring the React designer to the features of the Vue designer**](20261204-0300-react-designer-parity.md) `P1`
 - [~] [**20261204-0300-dev-watch Rebuild the engine, renderers and plugins in `pnpm dev`**](20261204-0300-dev-watch.md) `P2`
-- [-] [**20261204-0330-react-codegen Code generation for the React designer**](20261204-0330-react-codegen.md) `P2`
+- [x] [**20261204-0330-react-codegen Code generation for the React designer**](20261204-0330-react-codegen.md) `P2`
 - [x] [**20261204-0400-react-function-source Function component syntax in the React source panel**](20261204-0400-react-function-source.md) `P1`
 - [x] [**20261204-0400-designer-ui-consistency Designer chrome on antd defaults and antd icons**](20261204-0400-designer-ui-consistency.md) `P1`
 - [x] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `P1`
 - [x] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `P1`
 - [x] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `P1`
 - [x] [**20261204-1910-interaction-bugfixes Interaction and lifecycle defects found by the audit**](20261204-1910-interaction-bugfixes.md) `P1`
-- [ ] [**20261204-1910-protocol-core Protocol package and one data source core**](20261204-1910-protocol-core.md) `P1`
+- [x] [**20261204-1910-protocol-core Protocol package and one data source core**](20261204-1910-protocol-core.md) `P1`
 - [x] [**20261204-1910-engine-legacy-removal Remove the inherited engine layers and upstream residue**](20261204-1910-engine-legacy-removal.md) `P1`
 - [ ] [**20261204-1910-package-consolidation Merge packages by responsibility and watch builds in dev**](20261204-1910-package-consolidation.md) `P2`
 - [ ] [**20261204-1910-test-overhaul Rebuild the test suites**](20261204-1910-test-overhaul.md) `P2`

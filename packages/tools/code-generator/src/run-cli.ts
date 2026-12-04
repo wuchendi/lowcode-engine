@@ -5,11 +5,13 @@ import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
 import { generateProject } from './index'
 import type { AssetPackage } from './materials'
 import { materialPackages } from './materials'
+import type { FrameworkOptions } from './types'
 import { toZip } from './zip'
 
-export const usage = `Usage: lowcode-codegen <schema.json> --vue <2|3> [options]
+export const usage = `Usage: lowcode-codegen <schema.json> --framework <vue|react> [options]
 
 Options:
+  --vue <2|3>          Vue version (with --framework vue)
   --assets <file|url>  assets JSON of the materials (component imports)
   --base <url>         base URL of relative package URLs in the assets
   --name <name>        package name (default lowcode-app)
@@ -85,6 +87,7 @@ export async function runCli(argv: string[], io: CliIO): Promise<number> {
       allowPositionals: true,
       allowNegative: true,
       options: {
+        framework: { type: 'string' },
         vue: { type: 'string' },
         assets: { type: 'string' },
         base: { type: 'string' },
@@ -100,7 +103,13 @@ export async function runCli(argv: string[], io: CliIO): Promise<number> {
       return 0
     }
     const vue = Number(values.vue)
-    if (positionals.length !== 1 || (vue !== 2 && vue !== 3)) {
+    const framework: FrameworkOptions | undefined =
+      values.framework === 'react'
+        ? { framework: 'react' }
+        : values.framework === 'vue' && (vue === 2 || vue === 3)
+          ? { framework: 'vue', vue }
+          : undefined
+    if (positionals.length !== 1 || !framework) {
       io.error(usage)
       return 1
     }
@@ -114,7 +123,7 @@ export async function runCli(argv: string[], io: CliIO): Promise<number> {
     const schema = projectSchema(await readJson(positionals[0], io))
     const packages = await packagesOf(values.assets, values.base, io)
     const { files, warnings } = await generateProject(schema, {
-      vue,
+      ...framework,
       packages,
       name,
       format: values.format,

@@ -1,4 +1,4 @@
-import type { JSExpression } from '@cdlab996/lowcode-types'
+import type { JSExpression } from '@cdlab996/lowcode-protocol'
 import _noop from 'lodash/noop'
 import React, { PureComponent } from 'react'
 import { EditorContext } from '../../utils/editor-context'

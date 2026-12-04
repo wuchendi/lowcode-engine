@@ -29,6 +29,7 @@
     "@cdlab996/lowcode-plugin-simulator-select": "workspace:*",
     "@cdlab996/lowcode-plugin-undo-redo": "workspace:*",
     "@cdlab996/lowcode-plugin-zh-en": "workspace:*",
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*"
   },

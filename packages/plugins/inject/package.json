@@ -36,8 +36,8 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "case": "^1.6.3",
-    "fetch-jsonp": "catalog:react-renderer",
     "lodash": "catalog:shared",
     "query-string": "^10.0.0"
   },

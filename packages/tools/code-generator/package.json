@@ -1,7 +1,7 @@
 {
   "name": "@cdlab996/lowcode-code-generator",
   "version": "2.0.0",
-  "description": "Generate Vue 2.7 / Vue 3 projects from LowCode Engine schemas.",
+  "description": "Generate Vue 2.7 / Vue 3 / React projects from LowCode Engine schemas.",
   "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/tools/code-generator",
   "bugs": {
     "url": "https://github.com/wuchendi/lowcode-engine/issues"
@@ -18,6 +18,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./source": {
+      "types": "./dist/source.d.ts",
+      "default": "./dist/source.js"
     }
   },
   "bin": {
@@ -33,8 +37,8 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
-    "@cdlab996/lowcode-vue-core": "workspace:*",
     "acorn": "^8.19.0",
     "fflate": "^0.8.3",
     "magic-string": "^1.4.5",
@@ -43,6 +47,10 @@
   "devDependencies": {
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@types/node": "catalog:dev",
+    "@types/react": "catalog:react",
+    "@types/react-dom": "catalog:react",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
     "tsdown": "catalog:dev",
     "vue": "catalog:vue3"
   },

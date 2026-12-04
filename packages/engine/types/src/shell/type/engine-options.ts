@@ -1,4 +1,4 @@
-import type { RequestHandlersMap } from '@cdlab996/lowcode-datasource-types'
+import type { DataSourceRequestHandlers as RequestHandlersMap } from '@cdlab996/lowcode-protocol'
 import type { ComponentType } from 'react'
 
 export interface IPublicTypeEngineOptions {

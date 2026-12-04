@@ -1,4 +1,4 @@
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import React, { PureComponent } from 'react'
 import type { DataSourceInfoTag } from '../../types'
 import { generateClassName } from '../../utils/misc'

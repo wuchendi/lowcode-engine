@@ -3,9 +3,9 @@
  */
 
 import type {
-  RuntimeDataSource as DataSource,
-  RuntimeDataSourceConfig as DataSourceConfig,
-} from '@cdlab996/lowcode-datasource-types'
+  InterpretDataSource as DataSource,
+  InterpretDataSourceConfig as DataSourceConfig,
+} from '@cdlab996/lowcode-protocol'
 import { Button, Modal, message } from 'antd'
 import cn from 'classnames'
 import _isArray from 'lodash/isArray'

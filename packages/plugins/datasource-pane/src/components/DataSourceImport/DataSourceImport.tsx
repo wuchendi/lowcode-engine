@@ -3,8 +3,8 @@
  * @todo editor 关联 types，并提供详细的出错信息
  */
 
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import Ajv from 'ajv'
 import _isArray from 'lodash/isArray'
 import _isPlainObject from 'lodash/isPlainObject'

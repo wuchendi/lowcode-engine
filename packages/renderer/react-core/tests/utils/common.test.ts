@@ -1,149 +1,29 @@
 import {
   capitalizeFirstLetter,
   forEach,
-  getFileCssName,
   getI18n,
   getValue,
-  inSameDomain,
   isFileSchema,
-  isJSSlot,
-  isSchema,
-  isString,
   isVariable,
   parseData,
   parseExpression,
-  parseI18n,
   parseThisRequiredExpression,
-  serializeParams,
   transformArrayToMap,
   transformStringToFunction,
 } from '../../src/utils/common'
 import logger from '../../src/utils/logger'
 
-describe('test isSchema', () => {
-  it('should be false when empty value is passed', () => {
-    expect(isSchema(null)).toBeFalsy()
-    expect(isSchema(undefined)).toBeFalsy()
-    expect(isSchema('')).toBeFalsy()
-    expect(isSchema({})).toBeFalsy()
-  })
-
-  it('should be true when componentName is Leaf or Slot ', () => {
-    expect(isSchema({ componentName: 'Leaf' })).toBeTruthy()
-    expect(isSchema({ componentName: 'Slot' })).toBeTruthy()
-  })
-
-  it('should check each item of an array', () => {
-    const validArraySchema = [
-      { componentName: 'Button', props: {} },
-      { componentName: 'Button', props: { type: 'JSExpression' } },
-      { componentName: 'Leaf' },
-      { componentName: 'Slot' },
-    ]
-    const invalidArraySchema = [
-      ...validArraySchema,
-      { componentName: 'ComponentWithoutProps' },
-    ]
-    expect(isSchema(validArraySchema)).toBeTruthy()
-    expect(isSchema(invalidArraySchema)).toBeFalsy()
-  })
-
-  it('normal valid schema should contains componentName, and props of type object or JSExpression', () => {
-    expect(isSchema({ componentName: 'Button', props: {} })).toBeTruthy()
-    expect(
-      isSchema({ componentName: 'Button', props: { type: 'JSExpression' } }),
-    ).toBeTruthy()
-    expect(isSchema({ xxxName: 'Button' })).toBeFalsy()
-    expect(isSchema({ componentName: 'Button', props: null })).toBeFalsy()
-    expect(isSchema({ componentName: 'Button', props: [] })).toBeFalsy()
-    expect(
-      isSchema({ componentName: 'Button', props: 'props string' }),
-    ).toBeFalsy()
-  })
-})
-
 describe('test isFileSchema ', () => {
   it('should be false when invalid schema is passed', () => {
     expect(isFileSchema({ xxxName: 'Button' })).toBeFalsy()
-    expect(isFileSchema({ componentName: 'Button', props: null })).toBeFalsy()
-    expect(isFileSchema({ componentName: 'Button', props: [] })).toBeFalsy()
-    expect(
-      isFileSchema({ componentName: 'Button', props: 'props string' }),
-    ).toBeFalsy()
+    expect(isFileSchema([{ componentName: 'Page' }])).toBeFalsy()
   })
   it('should be true only when schema with root named Page || Block || Component is passed', () => {
     expect(isFileSchema({ componentName: 'Page', props: {} })).toBeTruthy()
+    expect(isFileSchema({ componentName: 'Page' })).toBeTruthy()
     expect(isFileSchema({ componentName: 'Block', props: {} })).toBeTruthy()
     expect(isFileSchema({ componentName: 'Component', props: {} })).toBeTruthy()
     expect(isFileSchema({ componentName: 'Button', props: {} })).toBeFalsy()
-  })
-})
-
-describe('test inSameDomain ', () => {
-  let windowSpy: any
-
-  beforeEach(() => {
-    windowSpy = vi.spyOn(window, 'window', 'get')
-  })
-
-  afterEach(() => {
-    windowSpy.mockRestore()
-  })
-  it('should work', () => {
-    windowSpy.mockImplementation(() => ({
-      parent: {
-        location: {
-          host: 'example.com',
-        },
-      },
-      location: {
-        host: 'example.com',
-      },
-    }))
-    expect(inSameDomain()).toBeTruthy()
-
-    windowSpy.mockImplementation(() => ({
-      parent: {
-        location: {
-          host: 'example.com',
-        },
-      },
-      location: {
-        host: 'another.com',
-      },
-    }))
-    expect(inSameDomain()).toBeFalsy()
-
-    windowSpy.mockImplementation(() => ({
-      parent: null,
-      location: {
-        host: 'example.com',
-      },
-    }))
-
-    expect(inSameDomain()).toBeFalsy()
-  })
-})
-
-describe('test getFileCssName ', () => {
-  it('should work', () => {
-    expect(getFileCssName(null)).toBe(undefined)
-    expect(getFileCssName(undefined)).toBe(undefined)
-    expect(getFileCssName('')).toBe(undefined)
-    expect(getFileCssName('FileName')).toBe('lce-file-name')
-    expect(getFileCssName('Page1_abc')).toBe('lce-page1_abc')
-  })
-})
-
-describe('test isJSSlot ', () => {
-  it('should work', () => {
-    expect(isJSSlot(null)).toBeFalsy()
-    expect(isJSSlot(undefined)).toBeFalsy()
-    expect(isJSSlot('stringValue')).toBeFalsy()
-    expect(isJSSlot([1, 2, 3])).toBeFalsy()
-    expect(isJSSlot({ type: 'JSSlot' })).toBeTruthy()
-    expect(isJSSlot({ type: 'JSBlock' })).toBeTruthy()
-    expect(isJSSlot({ type: 'anyOtherType' })).toBeFalsy()
   })
 })
 
@@ -310,39 +190,6 @@ describe('test forEach ', () => {
   })
 })
 
-describe('test isString ', () => {
-  it('should work', () => {
-    expect(isString(123)).toBeFalsy()
-    expect(isString([])).toBeFalsy()
-    expect(isString({})).toBeFalsy()
-    expect(isString(null)).toBeFalsy()
-    expect(isString(undefined)).toBeFalsy()
-    expect(isString(true)).toBeFalsy()
-    expect(isString('111')).toBeTruthy()
-    expect(isString(new String('111'))).toBeTruthy()
-  })
-})
-
-describe('test serializeParams ', () => {
-  it('should work', () => {
-    const mockParams = {
-      a: 1,
-      b: 2,
-      c: 'cvalue',
-      d: [1, 'a', {}],
-      e: { e1: 'value1', e2: 'value2' },
-    }
-    const result = serializeParams(mockParams)
-    const decodedParams = decodeURIComponent(result)
-    expect(result).toBe(
-      'a=1&b=2&c=cvalue&d=%5B1%2C%22a%22%2C%7B%7D%5D&e=%7B%22e1%22%3A%22value1%22%2C%22e2%22%3A%22value2%22%7D',
-    )
-    expect(decodedParams).toBe(
-      'a=1&b=2&c=cvalue&d=[1,"a",{}]&e={"e1":"value1","e2":"value2"}',
-    )
-  })
-})
-
 describe('test parseExpression ', () => {
   it('can handle JSExpression', () => {
     const mockExpression = {
@@ -406,20 +253,6 @@ describe('test parseThisRequiredExpression', () => {
     }
     const result = parseThisRequiredExpression(mockExpression, { state: 1 })
     expect(result).toBe(1)
-  })
-})
-
-describe('test parseI18n ', () => {
-  it('can handle normal parseI18n', () => {
-    const mockI18n = {
-      type: 'i18n',
-      key: 'keyA',
-    }
-    const mockI18nFun = (key) => {
-      return 'hahaha' + key
-    }
-    const result = parseI18n(mockI18n, { i18n: mockI18nFun })
-    expect(result).toBe('hahahakeyA')
   })
 })
 

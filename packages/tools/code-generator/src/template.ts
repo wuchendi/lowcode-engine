@@ -1,11 +1,11 @@
-import type { SchemaSlot } from '@cdlab996/lowcode-vue-core/schema'
+import type { SchemaSlot } from '@cdlab996/lowcode-protocol'
 import {
   eventNameOf,
   isEventKey,
   loopArgsOf,
   modelOf,
   splitNodeSchema,
-} from '@cdlab996/lowcode-vue-core/schema'
+} from '@cdlab996/lowcode-protocol'
 import type { ComponentResolver, ResolvedComponent } from './components'
 import { templateExpression } from './expression'
 import { APP_DIRECTIVES } from './project'
@@ -42,7 +42,7 @@ const BUILTIN_DIRECTIVES = ['v-show', 'v-html', 'v-text', 'v-model', 'v-once']
 const CONTEXT_REFERENCE =
   /\b(i18n|utils|constants|dataSourceMap|reloadDataSource)\b/
 /** `this.<method>.apply(...)` handlers written by the event binding dialog. */
-const BOUND_HANDLER =
+export const BOUND_HANDLER =
   /^function\s*\(\s*\)\s*\{\s*return\s+this\.([\w$]+)\.apply\(\s*this\s*,\s*Array\.prototype\.slice\.call\(\s*arguments\s*\)\.concat\(\[([\s\S]*)\]\)\s*\)\s*;?\s*\}$/
 
 const escapeAttr = (value: string) =>

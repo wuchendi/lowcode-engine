@@ -1,4 +1,4 @@
-import { isElement } from '../../shared'
+import { isElement } from '@cdlab996/lowcode-protocol'
 
 // a range for test TextNode clientRect
 let cycleRange: Range | undefined

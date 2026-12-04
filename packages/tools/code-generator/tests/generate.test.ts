@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { Parser } from 'acorn'
 import { strFromU8, unzipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import { compileScript, compileTemplate, parse } from 'vue/compiler-sfc'
@@ -27,6 +29,7 @@ function compileErrors(file: string, source: string) {
 
 describe('generateProject (Vue 3)', async () => {
   const { files, warnings } = await generateProject(project, {
+    framework: 'vue',
     vue: 3,
     packages,
   })
@@ -40,6 +43,7 @@ describe('generateProject (Vue 3)', async () => {
         'package.json',
         'src/App.vue',
         'src/components/card.vue',
+        'src/lowcode/data-source.js',
         'src/lowcode/index.js',
         'src/lowcode/project.js',
         'src/main.js',
@@ -73,7 +77,11 @@ describe('generateProject (Vue 3)', async () => {
         codegen: { ...packages[0].codegen!, styles: ['vant/lib/index.less'] },
       },
     ]
-    const { files } = await generateProject(project, { vue: 3, packages: less })
+    const { files } = await generateProject(project, {
+      framework: 'vue',
+      vue: 3,
+      packages: less,
+    })
     expect(JSON.parse(files['package.json']).devDependencies).toHaveProperty(
       'less',
     )
@@ -133,6 +141,35 @@ describe('generateProject (Vue 3)', async () => {
     expect(files['src/lowcode/project.js']).toContain('"hello": "你好"')
   })
 
+  it('writes the page context as ES modules importing only vue and each other', () => {
+    for (const file of Object.keys(files).filter((f) =>
+      f.startsWith('src/lowcode/'),
+    )) {
+      const program = Parser.parse(files[file], {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+      }) as unknown as {
+        body: { type: string; source?: { value: string } | null }[]
+      }
+      const sources = program.body
+        .filter((node) => node.source)
+        .map((node) => node.source!.value)
+      for (const source of sources) {
+        expect(source === 'vue' || source.startsWith('./')).toBe(true)
+      }
+    }
+    expect(files['src/lowcode/index.js']).toContain(
+      "import { createDataSourceManager } from './data-source'",
+    )
+    // The protocol package's self-contained data source core, as built
+    expect(files['src/lowcode/data-source.js']).toBe(
+      readFileSync(
+        new URL('../../../protocol/dist/data-source.mjs', import.meta.url),
+        'utf8',
+      ),
+    )
+  })
+
   it('reports what it cannot export', () => {
     expect(warnings).toEqual([
       expect.stringContaining('Mystery'),
@@ -150,7 +187,11 @@ describe('generateProject (Vue 3)', async () => {
 })
 
 describe('generateProject (Vue 2.7)', async () => {
-  const { files } = await generateProject(project, { vue: 2, packages })
+  const { files } = await generateProject(project, {
+    framework: 'vue',
+    vue: 2,
+    packages,
+  })
 
   it('writes a Vue 2.7 project', () => {
     const pkg = JSON.parse(files['package.json'])
@@ -174,6 +215,7 @@ describe('generateProject (Vue 2.7)', async () => {
 describe('formatting and zip', () => {
   it('formats the files with prettier', async () => {
     const { files, warnings } = await generateProject(project, {
+      framework: 'vue',
       vue: 3,
       packages,
       format: true,
@@ -187,7 +229,11 @@ describe('formatting and zip', () => {
   })
 
   it('zips the files', async () => {
-    const { files } = await generateProject(project, { vue: 3, packages })
+    const { files } = await generateProject(project, {
+      framework: 'vue',
+      vue: 3,
+      packages,
+    })
     const zip = toZip(files)
     expect(strFromU8(unzipSync(zip)['package.json'])).toBe(
       files['package.json'],
@@ -204,7 +250,11 @@ describe('file names', () => {
         { componentName: 'Page', fileName: '/user/list', children: [] },
       ],
     } as unknown as typeof project
-    const { files } = await generateProject(schema, { vue: 3, packages })
+    const { files } = await generateProject(schema, {
+      framework: 'vue',
+      vue: 3,
+      packages,
+    })
     expect(files['src/pages/index.vue']).toBeDefined()
     expect(files['src/pages/user-list.vue']).toBeDefined()
   })
@@ -238,6 +288,7 @@ describe('directives the designer canvas provides', () => {
 
   it('registers v-loading from Element UI (Vue 2.7)', async () => {
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 2,
       packages,
     })
@@ -258,6 +309,7 @@ describe('directives the designer canvas provides', () => {
 
   it('registers v-loading from Element Plus (Vue 3)', async () => {
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 3,
       packages,
     })
@@ -290,6 +342,7 @@ describe('without componentsMap', () => {
       ],
     } as unknown as typeof project
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 3,
       packages,
     })
@@ -322,6 +375,7 @@ describe('componentsMap entries without a package', () => {
       ],
     } as unknown as typeof project
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 3,
       packages,
     })
@@ -369,6 +423,7 @@ describe('sub-components in the manifests', () => {
       },
     ]
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 2,
       packages: antd,
     })

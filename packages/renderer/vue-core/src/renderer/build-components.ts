@@ -1,10 +1,10 @@
+import { isESModule, isObject } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeComponentSchema,
   IPublicTypeNpmInfo,
 } from '@cdlab996/lowcode-types'
 import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
-import { isESModule, isObject } from '../shared'
 
 export type ComponentsMapItem =
   | IPublicTypeNpmInfo

@@ -1,5 +1,5 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import type { JSFunction as IJSFunction } from '@cdlab996/lowcode-types'
+import type { JSFunction as IJSFunction } from '@cdlab996/lowcode-protocol'
 import _noop from 'lodash/noop'
 import React, { PureComponent } from 'react'
 // import { editor } from 'monaco-editor';

@@ -1,4 +1,4 @@
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import _uniqueId from 'lodash/uniqueId'
 import { assign, createActor, createMachine } from 'xstate'
 import type { DataSourceType } from '../types'

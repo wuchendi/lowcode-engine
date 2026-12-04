@@ -1195,3 +1195,33 @@ Biome's organize-imports breaks `react-core/src/utils/common.ts`: the file
 has a statement starting with `;(window as any)`, and reordering the
 imports moves the ASI-guarding semicolon into a parse error. Its imports are
 ordered by hand.
+
+## 2026-12-04 23:30 [progress]
+
+20261204-0330-react-codegen (plan 20261204-0800-react-codegen): the React
+designer registers 出码 with `{ framework: 'react' }` (shared dialog, preview
+and zip). E2E: `e2e/react/codegen.spec.ts`, and `e2e/react-codegen-app.sh`
+(Playwright image) downloads the sample project, installs it with npm, builds
+it with Vite and checks its served page renders and the counter increments.
+Routes use `react-router` 8, not `react-router-dom` (no v8).
+20261204-1910-protocol-core is complete; the React conformance suite is
+pending.
+
+## 2026-12-04 23:45 [progress]
+
+20261204-0800-react-codegen R3: the React renderer reads children, slots,
+loops and node validity through `@cdlab996/lowcode-protocol` (a `children`
+prop replaces the node children instead of being appended, nodes without
+`props` render, a `children` slot with params is a render function); the
+root carries `lce-<file name>` in the generated code too
+(`fileClassNameOf`); i18n values pass their params; generated React i18n is
+empty for a missing message, like the renderer. `react-core/tests/conformance`
+renders fixture pages with the renderer and with the generated page modules.
+
+## 2026-12-04 23:55 [progress]
+
+The React renderer keeps one data source manager per renderer instance
+(`__initDataSource`): it is replaced only when the schema's `dataSource`
+changes by value (`dataSourceKeyOf`, sorted-key JSON), so re-renders keep
+`this.dataSourceMap.<id>` status, data and error and do not re-request.
+A replaced or unmounted manager's results no longer reach `setState`.
