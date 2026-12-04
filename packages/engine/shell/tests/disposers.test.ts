@@ -384,7 +384,7 @@ const cases: Record<string, CaseFactory> = {
       trigger: () => {
         doc.dropLocation = null
       },
-      check: (args) => expect(args[0].id).toBe(doc.id),
+      check: (args) => expect(args[0]).toBe(shellDoc),
     }
   },
 

@@ -384,8 +384,6 @@ const fixtures: Fixture[] = [
   },
   {
     name: 'Text with props.text (prop, no renderer rule on Vue)',
-    // Vue 2 resolves a `<Text>` tag to the reserved SVG `text` element
-    vue: [3],
     node: {
       componentName: 'div',
       children: [
@@ -713,14 +711,10 @@ const fixtures: Fixture[] = [
           ],
         },
       },
-      children: [
-        {
-          componentName: 'span',
-          children: [{ type: 'i18n', key: 'hello', params: { name: 'Bob' } }],
-        },
-      ],
+      children: [{ type: 'i18n', key: 'hello', params: { name: 'Bob' } }],
     },
     i18n: { 'zh-CN': { title: '标题', hello: '你好 {name}' } },
+    exact: true,
   },
   {
     name: 'i18n in looped nodes',
@@ -785,20 +779,31 @@ function compileGenerated(template: string) {
 
 /** Mounts the generated template of `fixture` with the same state and methods. */
 function mountGenerated(fixture: Fixture) {
+  // The test components are imported, the other tags are native
   const builder = new TemplateBuilder(
-    { resolve: (componentName: string) => ({ tag: componentName }) } as never,
+    {
+      resolve: (componentName: string) =>
+        typeof stubs[componentName] === 'object'
+          ? {
+              tag: componentName,
+              importFrom: {
+                source: 'stubs',
+                imported: componentName,
+                local: componentName,
+              },
+            }
+          : { tag: componentName },
+    } as never,
     vueVersion,
     (message) => {
       throw new Error(message)
     },
   )
-  const template = fixture.root
-    ? builder
-        .root({ componentName: fixture.root, children: [fixture.node] })
-        .template.replace(/^<template>\n|\n<\/template>$/g, '')
-    : `<div class="lc-page" style="height: 100%">\n${builder
-        .children([fixture.node], 1)
-        .join('\n')}\n</div>`
+  const result = builder.root({
+    componentName: fixture.root ?? 'Page',
+    children: [fixture.node],
+  })
+  const template = result.template.replace(/^<template>\n|\n<\/template>$/g, '')
   const compiled = compileGenerated(template)
   const methods = Object.fromEntries(
     Object.entries(fixture.methods ?? {}).map(([name, code]) => [
@@ -806,7 +811,14 @@ function mountGenerated(fixture: Fixture) {
       new Function(`return (${code})`)(),
     ]),
   )
-  const components = buildTestComponents(stubs)
+  const testComponents = buildTestComponents(stubs)
+  // Registered under the generated tags (aliases of reserved tag names)
+  const components = Object.fromEntries(
+    [...result.components].map(([tag, { importFrom }]) => [
+      tag,
+      testComponents[importFrom!.imported],
+    ]),
+  )
   const component = Vue.defineComponent({
     components,
     data: () => JSON.parse(JSON.stringify(fixture.state ?? {})),

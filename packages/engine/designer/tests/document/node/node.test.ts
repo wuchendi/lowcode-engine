@@ -365,7 +365,7 @@ describe('Node methods', () => {
     expect(firstBtn.slots).toEqual([slot3])
     expect(firstBtn.unlinkSlot(slot2)).toBe(false)
 
-    firstBtn.removeSlot(slot3)
+    expect(firstBtn.removeSlot(slot3)).toBe(true)
     expect(firstBtn.slots).toEqual([])
     expect(firstBtn.hasSlots()).toBeFalsy()
     expect(firstBtn.removeSlot(slot3)).toBe(false)

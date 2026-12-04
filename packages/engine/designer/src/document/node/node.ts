@@ -987,19 +987,12 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
    * Remove a Slot node
    */
   removeSlot(slotNode: INode): boolean {
-    // if (purge) {
-    //   // should set parent null
-    //   slotNode?.internalSetParent(null, false);
-    //   slotNode?.purge();
-    // }
-    // this.document.unlinkNode(slotNode);
-    // this.document.selection.remove(slotNode.id);
     const i = this._slots.indexOf(slotNode)
     if (i < 0) {
       return false
     }
     this._slots.splice(i, 1)
-    return false
+    return true
   }
 
   addSlot(slotNode: INode) {

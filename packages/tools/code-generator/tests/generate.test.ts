@@ -555,3 +555,102 @@ describe('text whitespace', () => {
     },
   )
 })
+
+describe('components named like reserved tags', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        children: [
+          { componentName: 'Text', props: { text: 'a' } },
+          { componentName: 'Text', children: 'b' },
+          { componentName: 'LcText' },
+          { componentName: 'div' },
+        ],
+      },
+    ],
+  } as unknown as typeof project
+  const lib = [
+    {
+      package: 'lib-materials',
+      codegen: {
+        exports: {
+          Text: { package: 'lib', exportName: 'Text' },
+          LcText: { package: 'lib', exportName: 'LcText' },
+        },
+        styles: [],
+        dependencies: { lib: '1.0.0' },
+      },
+    },
+  ]
+
+  it.each([2, 3] as const)(
+    'registers and uses an alias (Vue %s)',
+    async (vue) => {
+      const { files, warnings } = await generateProject(schema, {
+        framework: 'vue',
+        vue,
+        packages: lib,
+        format: false,
+      })
+      expect(warnings).toEqual([])
+      const page = files['src/pages/index.vue']
+      // `LcText` is another component of the file: the alias is numbered
+      expect(page).toContain('<LcText2 text="a" />')
+      expect(page).toContain('<LcText2>b</LcText2>')
+      expect(page).toContain('<LcText />')
+      expect(page).toContain('<div />')
+      expect(page).not.toMatch(/<Text\b/)
+      expect(page).toContain("import { Text as LcText2, LcText } from 'lib'")
+      expect(page).toContain('components: { LcText2, LcText }')
+      expect(compileErrors('src/pages/index.vue', page)).toEqual([])
+    },
+  )
+})
+
+describe('named slots next to text', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        children: [
+          {
+            componentName: 'VanTabs',
+            props: {
+              title: {
+                type: 'JSSlot',
+                value: [{ componentName: 'span', children: 'a' }, 'b'],
+              },
+            },
+            children: 'c',
+          },
+        ],
+      },
+    ],
+  } as unknown as typeof project
+
+  it.each([false, true])(
+    'carries no whitespace around the slot text (formatted: %s)',
+    async (format) => {
+      const { files, warnings } = await generateProject(schema, {
+        framework: 'vue',
+        vue: 2,
+        packages,
+        format,
+      })
+      expect(warnings).toEqual([])
+      const page = files['src/pages/index.vue']
+      // prettier breaks lines inside the tags, never between text and slot
+      expect(page).toContain(
+        '>c<template #title><span>a</span>b</template></VanTabs',
+      )
+      expect(compileErrors('src/pages/index.vue', page)).toEqual([])
+    },
+  )
+})

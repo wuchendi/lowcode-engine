@@ -6,6 +6,7 @@ import type {
   IShellModelFactory,
 } from '@cdlab996/lowcode-types'
 import { Project } from '../src/api/project'
+import { DocumentModel } from '../src/model/document-model'
 import { Node } from '../src/model/node'
 import { SettingField } from '../src/model/setting-field'
 
@@ -72,5 +73,20 @@ describe('DocumentModel.onChangeNodeProp', () => {
     dispose()
     docA.getNodeById('rootA-div')!.setPropValue('title', 'A2')
     expect(onProp).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('DocumentModel.onDropLocationChanged', () => {
+  it('delivers the shell document model', () => {
+    const editor = new Editor()
+    const designer = new Designer({ editor, shellModelFactory })
+    const doc = designer.project.open(pageSchema('root'))!
+    const shellDoc = DocumentModel.create(doc)!
+    const onDrop = vi.fn()
+    shellDoc.onDropLocationChanged(onDrop)
+
+    doc.dropLocation = null
+    expect(onDrop).toHaveBeenCalledTimes(1)
+    expect(onDrop.mock.calls[0][0]).toBe(shellDoc)
   })
 })

@@ -395,7 +395,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
       'document.dropLocation.changed',
       (payload) => {
         const { document } = payload
-        fn(document)
+        fn(DocumentModel.create(document)!)
       },
     )
   }

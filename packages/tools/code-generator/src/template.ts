@@ -38,6 +38,31 @@ export interface TemplateResult {
 }
 
 const INDENT = '  '
+/** Vue's HTML and SVG tag names (`isHTMLTag`, `isSVGTag`), lowercase. */
+const RESERVED_TAG = new Set(
+  (
+    'html,body,base,head,link,meta,style,title,address,article,aside,footer,' +
+    'header,hgroup,h1,h2,h3,h4,h5,h6,nav,section,div,dd,dl,dt,figcaption,' +
+    'figure,picture,hr,img,li,main,ol,p,pre,ul,a,b,abbr,bdi,bdo,br,cite,code,' +
+    'data,dfn,em,i,kbd,mark,q,rp,rt,ruby,s,samp,small,span,strong,sub,sup,' +
+    'time,u,var,wbr,area,audio,map,track,video,embed,object,param,source,' +
+    'canvas,script,noscript,del,ins,caption,col,colgroup,table,thead,tbody,' +
+    'td,th,tr,button,datalist,fieldset,form,input,label,legend,meter,' +
+    'optgroup,option,output,progress,select,textarea,details,dialog,menu,' +
+    'summary,template,blockquote,iframe,tfoot,rtc,menuitem,content,element,' +
+    'shadow,search,svg,animate,animatemotion,animatetransform,circle,' +
+    'clippath,color-profile,cursor,defs,desc,discard,ellipse,feblend,' +
+    'fecolormatrix,fecomponenttransfer,fecomposite,feconvolvematrix,' +
+    'fediffuselighting,fedisplacementmap,fedistantlight,fedropshadow,feflood,' +
+    'fefunca,fefuncb,fefuncg,fefuncr,fegaussianblur,feimage,femerge,' +
+    'femergenode,femorphology,feoffset,fepointlight,fespecularlighting,' +
+    'fespotlight,fetile,feturbulence,filter,font-face,foreignobject,g,glyph,' +
+    'hatch,hatchpath,image,line,lineargradient,marker,mask,mesh,meshgradient,' +
+    'meshpatch,meshrow,metadata,mpath,path,pattern,polygon,polyline,' +
+    'radialgradient,rect,set,solidcolor,stop,switch,symbol,text,textpath,' +
+    'tspan,unknown,use,view'
+  ).split(','),
+)
 const BUILTIN_DIRECTIVES = ['v-show', 'v-html', 'v-text', 'v-model', 'v-once']
 const CONTEXT_REFERENCE =
   /\b(i18n|utils|constants|dataSourceMap|reloadDataSource)\b/
@@ -114,8 +139,39 @@ export class TemplateBuilder {
       )
       return { tag: componentName }
     }
-    if (resolved.importFrom) this.components.set(resolved.tag, resolved)
-    return resolved
+    if (!resolved.importFrom) return resolved
+    const component = RESERVED_TAG.has(resolved.tag.toLowerCase())
+      ? this.alias(resolved)
+      : resolved
+    this.components.set(component.tag, component)
+    return component
+  }
+
+  /**
+   * The component under a tag Vue does not take for a reserved HTML / SVG
+   * element (Vue 2 renders `<Text>` as the SVG `text`): `Lc<Tag>`, numbered
+   * when another component of the file or the materials has that name.
+   */
+  private alias(resolved: ResolvedComponent): ResolvedComponent {
+    const { importFrom } = resolved
+    for (let n = 1; ; n++) {
+      const tag = `Lc${resolved.tag}${n > 1 ? n : ''}`
+      const taken = this.components.get(tag)
+      const free = taken
+        ? taken.importFrom?.source === importFrom?.source &&
+          taken.importFrom?.imported === importFrom?.imported &&
+          taken.sub === resolved.sub
+        : !this.resolver.resolve(tag)?.importFrom
+      if (!free) continue
+      return {
+        ...resolved,
+        tag,
+        importFrom:
+          importFrom && importFrom.local === resolved.tag
+            ? { ...importFrom, local: tag }
+            : importFrom,
+      }
+    }
   }
 
   /** Attributes and slot templates of a node (see `splitNodeSchema`). */
@@ -172,9 +228,10 @@ export class TemplateBuilder {
     const pad = INDENT.repeat(depth)
     const scope = slot.params?.[0] ? `="${slot.params[0]}"` : ''
     const children = this.children(slot.children, depth + 1)
-    return children.length
-      ? `${pad}<template #${name}${scope}>\n${children.join('\n')}\n${pad}</template>`
-      : `${pad}<template #${name}${scope} />`
+    if (!children.length) return `${pad}<template #${name}${scope} />`
+    return hasText(children)
+      ? `${pad}<template #${name}${scope}>${inline(children)}</template>`
+      : `${pad}<template #${name}${scope}>\n${children.join('\n')}\n${pad}</template>`
   }
 
   /** Lines of the children at `depth`. */
