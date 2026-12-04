@@ -4,6 +4,7 @@ import type {
   IPublicApiMaterial,
   IPublicApiProject,
   IPublicApiSkeleton,
+  IPublicModelDocumentModel,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
@@ -14,6 +15,7 @@ import type { JsEditorInst } from '../components/JsEditor/JsEditor'
 import type { Framework } from '../frameworks'
 import { intl } from '../locale'
 import { isString } from '../utils'
+import { mergePaneSchema, onDocumentReplaced } from './sync'
 
 interface CodeEditorPaneProps {
   project: IPublicApiProject
@@ -53,36 +55,59 @@ export const CodeEditorPane = ({
   }, [schema])
   const cssCode = useRef<string>(schema?.css ?? '')
 
+  // What the pane shows, to tell whether it has unsaved edits
+  const shown = useRef({ js: jsCode, css: schema?.css ?? '' })
+  shown.current = { js: jsCode, css: schema?.css ?? '' }
+
   const doSave = useCallback(() => {
-    const currentSchema = project.currentDocument
-      ? project.currentDocument.exportSchema(IPublicEnumTransformStage.Render)
-      : schema
-    if (!currentSchema) {
-      throw new Error('schema is empty')
-    }
+    const doc = project.currentDocument
+    const latest = doc?.exportSchema(IPublicEnumTransformStage.Render)
+    if (!doc || !latest) return
     let newSchema: IPublicTypeRootSchema
     try {
-      newSchema =
-        editor.current?.transformSchema(currentSchema) ?? currentSchema
+      newSchema = mergePaneSchema(
+        latest,
+        (latest) => editor.current?.transformSchema(latest),
+        cssCode.current,
+      )
     } catch (error) {
       message.error(`${intl('Save failed')}: ${(error as Error).message}`)
       return
     }
-    newSchema.css = cssCode.current
-    if (project.currentDocument) {
-      project.currentDocument.importSchema(newSchema)
-    }
+    doc.importSchema(newSchema)
     project.simulatorHost?.renderer?.rerender()
     setSchema(newSchema)
   }, [])
 
-  // Show the code of the page being edited
+  // Show the code of the page being edited, and follow its changes made
+  // outside the pane (schema imports, undo / redo) unless the pane has
+  // unsaved edits: saving merges those into the latest schema
   useEffect(() => {
-    return project.onChangeDocument((doc) => {
-      const next = doc.exportSchema(IPublicEnumTransformStage.Render) ?? null
+    const show = (next: IPublicTypeRootSchema | null) => {
       cssCode.current = next?.css ?? ''
       setSchema(next)
+    }
+    const watch = (doc: IPublicModelDocumentModel | null) =>
+      doc
+        ? onDocumentReplaced(doc, () => {
+            const edited =
+              (editor.current?.code.current ?? shown.current.js) !==
+                shown.current.js || cssCode.current !== shown.current.css
+            if (!edited) {
+              show(doc.exportSchema(IPublicEnumTransformStage.Render) ?? null)
+            }
+          })
+        : undefined
+    let unwatch = watch(project.currentDocument)
+    const offChangeDocument = project.onChangeDocument((doc) => {
+      unwatch?.()
+      unwatch = watch(doc)
+      show(doc.exportSchema(IPublicEnumTransformStage.Render) ?? null)
     })
+    return () => {
+      unwatch?.()
+      offChangeDocument()
+    }
   }, [project])
 
   useEffect(() => {

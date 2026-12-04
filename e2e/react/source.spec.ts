@@ -112,3 +112,68 @@ test('refuses JSX in the page function', async ({ page }) => {
   await expect(page.locator('.ant-message')).toContainText('保存失败')
   await expect(page.locator('.ant-message')).toContainText('JSX')
 })
+
+test('follows a schema import and keeps it when saving', async ({ page }) => {
+  await openDesigner(page)
+  await page.evaluate(() =>
+    window.AliLowCodeEngine.skeleton.showPanel('codeEditor'),
+  )
+  await page.waitForFunction(() =>
+    window.monaco?.editor
+      .getModels()
+      .some((model: { getValue(): string }) =>
+        model.getValue().includes('export default function Page'),
+      ),
+  )
+
+  // What the schema panel does: import an edited schema
+  await page.evaluate(() => {
+    const doc = window.AliLowCodeEngine.project.currentDocument
+    const schema = doc.exportSchema()
+    doc.importSchema({
+      ...schema,
+      css: '.outside { color: red; }',
+      meta: {
+        ...schema.meta,
+        originCode:
+          'export default function Page(props) {\n  function fromOutside() {}\n}\n',
+      },
+      children: [
+        ...(schema.children ?? []),
+        { componentName: 'Button', props: { children: 'outside' } },
+      ],
+    })
+  })
+  await page.waitForFunction(() =>
+    window.monaco.editor
+      .getModels()
+      .some((model: { getValue(): string }) =>
+        model.getValue().includes('function fromOutside()'),
+      ),
+  )
+
+  await page
+    .locator('.code-editor-pane')
+    .getByRole('button', { name: '保存' })
+    .click()
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const root =
+          window.AliLowCodeEngine.project.currentDocument.exportSchema()
+        return {
+          methods: Object.keys(root.methods ?? {}),
+          css: root.css,
+          outside: root.children.some(
+            (child: { props?: { children?: unknown } }) =>
+              child.props?.children === 'outside',
+          ),
+        }
+      }),
+    )
+    .toEqual({
+      methods: ['fromOutside'],
+      css: '.outside { color: red; }',
+      outside: true,
+    })
+})
