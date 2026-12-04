@@ -92,5 +92,5 @@ Each task is a single line linking to its detail file. All detailed information 
 - [d] [**20261204-1910-docs-rewrite Rewrite the docs for the new architecture**](20261204-1910-docs-rewrite.md) `P3`
 - [d] [**20261204-2200-codegen-parity Generated code matches the renderers on the remaining node forms**](20261204-2200-codegen-parity.md) `P2`
 - [d] [**20261205-0630-upstream-residue No CDN defaults and no upstream identifiers**](20261205-0630-upstream-residue.md) `P2`
-- [ ] [**20261205-0630-engine-vue-fixes Vue 2 generated code and two engine API defects**](20261205-0630-engine-vue-fixes.md) `P2`
+- [d] [**20261205-0630-engine-vue-fixes Vue 2 generated code and two engine API defects**](20261205-0630-engine-vue-fixes.md) `P2`
 - [ ] [**20261205-0630-ui-locale User-facing texts in locale files, logs in English**](20261205-0630-ui-locale.md) `P2`
