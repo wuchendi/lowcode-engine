@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// `pnpm dev [--app react|vue]`: a designer (development build in watch mode,
-// served through nsl), the Vue renderer watch builds for the Vue designer,
-// plus the packages named with `--watch a,b`.
+// `pnpm dev`: the designer (development build in watch mode, served through
+// nsl), the Vue renderer watch builds, plus the packages named with
+// `--watch a,b`.
 import { spawn } from 'node:child_process'
 import { readdirSync } from 'node:fs'
 import { createInterface } from 'node:readline'
@@ -34,36 +34,24 @@ const optional = {
 
 const { values } = parseArgs({
   options: {
-    app: { type: 'string', default: 'react' },
     watch: { type: 'string' },
     help: { type: 'boolean', short: 'h' },
   },
 })
 if (values.help) {
-  console.log(`Usage: pnpm dev [--app react|vue] [--watch <names>]
-       pnpm dev:react | pnpm dev:vue [--watch <names>]
+  console.log(`Usage: pnpm dev [--watch <names>]
 
-Starts a designer (development build and preview): the React designer by
-default, the Vue designer (and the Vue renderer watch builds) with
---app vue. --watch also rebuilds the named packages (comma-separated):
+Starts the designer (development build and preview) and the Vue renderer
+watch builds. --watch also rebuilds the named packages (comma-separated):
 ${Object.keys(optional).join(', ')}`)
   process.exit(0)
 }
-if (values.app !== 'vue' && values.app !== 'react') {
-  console.error(`Unknown app "${values.app}"; one of: vue, react`)
-  process.exit(1)
-}
-
-const designer = `apps/designer-${values.app}`
+const designer = 'apps/designer'
 const tasks = {
   'designer-build': ['-C', designer, 'dev:build'],
   designer: ['-C', designer, 'dev'],
-  ...(values.app === 'vue'
-    ? {
-        'renderer-vue2': ['-C', 'packages/renderer/vue2', 'dev'],
-        'renderer-vue3': ['-C', 'packages/renderer/vue3', 'dev'],
-      }
-    : {}),
+  'renderer-vue2': ['-C', 'packages/renderer/vue2', 'dev'],
+  'renderer-vue3': ['-C', 'packages/renderer/vue3', 'dev'],
 }
 for (const name of (values.watch ?? '').split(',').filter(Boolean)) {
   if (!optional[name]) {

@@ -16,8 +16,7 @@ packages/renderer   React: core, renderer, simulator; Vue: core + Vue 2.7 / 3
 packages/materials  component-library materials: six Vue, one antd 6 (React)
 packages/tools      code generator, material builder, material scaffold (Vue)
 packages/tsconfig   shared tsconfig presets (private): base / engine / vue / react / node
-apps/designer-react the designer with the React canvas and the antd materials
-apps/designer-vue   one designer for both Vue versions (?vue=2|3)
+apps/designer       one designer for Vue 2.7, Vue 3 and React (?runtime=vue2|vue3|react)
 ```
 
 ```
@@ -116,19 +115,20 @@ The React simulator bundle (`react-simulator-renderer.js`) installs
 `window.SimulatorRenderer` in the canvas iframe and renders each document
 with `@cdlab996/lowcode-react-renderer`; React, ReactDOM and PropTypes come
 from the designer page (the engine's default canvas environment), lodash
-and the materials from the packages of the assets. `apps/designer-react`
-serves the engine, the simulator and `@cdlab996/lowcode-materials-antd`
-(antd 6, bundled in the material) from packages, saves its page in `localStorage` and previews it
-with `react-renderer.js` (`window.AliLowCodeReactRenderer`).
+and the materials from the packages of the assets. With `?runtime=react`,
+`apps/designer` serves the simulator and `@cdlab996/lowcode-materials-antd`
+(antd 6, bundled in the material) from packages and previews the saved
+project with `react-renderer.js` (`window.AliLowCodeReactRenderer`).
 
-## Vue designer: one designer, two Vue versions
+## One designer, three runtimes
 
 The engine (`packages/engine`, see "Engine" below) is a React application.
 Its canvas is an iframe that loads a
 _simulator renderer_ bundle, and that bundle decides which framework renders
-the schema. The designer page is therefore the same for both Vue versions;
-`?vue=2|3` (`apps/designer-vue/src/version.ts`) only selects what the iframe
-loads and where the project is stored:
+the schema. The designer page is therefore the same for every runtime;
+`?runtime=vue2|vue3|react` (`apps/designer/src/runtime.ts`) only selects what
+the iframe loads, the materials, a few runtime-only plugins and where the
+project is stored. For Vue:
 
 ```
 designer page (React 18, antd 6, engine, plugins, engine-ext setters)
@@ -220,7 +220,7 @@ tests, and rendered one by one in the E2E checks. Third-party materials use
 the same builder (`@cdlab996/create-lowcode` scaffolds a project) and are
 added to the designer at runtime by the URL of their `assets.json`.
 
-## Vue designer app
+## Designer app
 
 A static site with no third-party requests: the engine (the UMD bundle of
 `@cdlab996/lowcode-engine`), React, antd, dayjs, lodash and Monaco are
@@ -228,5 +228,5 @@ served from their packages under `/runtime/`, Monaco loads when the first editor
 low-code components, runtime materials) are saved through `ProjectStorage`
 (`localStorage` per runtime by default) of `@cdlab996/lowcode-plugin-project`,
 which also provides the pages, blocks, materials, canvas locale and top bar
-actions of both designers. See
-[apps/designer-vue/README.md](../apps/designer-vue/README.md).
+actions of the designer. See
+[apps/designer/README.md](../apps/designer/README.md).

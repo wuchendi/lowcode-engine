@@ -8,40 +8,36 @@ people too); [docs/architecture.md](./docs/architecture.md) is the map.
 
 - Node.js `>= 24.15`
 - pnpm `12` (version pinned by `packageManager`)
-- `nsl` for `pnpm dev` (the designers are served at
-  `http://lowcode-vue.localhost:<nsl port>` and
-  `http://lowcode-react.localhost:<nsl port>`)
+- `nsl` for `pnpm dev` (the designer is served at
+  `http://lowcode.localhost:<nsl port>`)
 
 ## Getting started
 
 ```bash
 pnpm install            # also builds every package via "prepare"
-pnpm dev                # React designer (= pnpm dev:react)
-pnpm dev:vue            # Vue designer; open it with ?vue=2 or ?vue=3
+pnpm dev                # the designer; ?runtime=vue2|vue3|react (or the top bar switch)
 ```
 
-`pnpm dev` builds a designer in development mode on every change and serves
-it through nsl; for the Vue designer it also rebuilds the Vue renderer
-bundles on change. Open pages reload once a build is written. Other packages
+`pnpm dev` builds the designer in development mode on every change and
+serves it through nsl; it also rebuilds the Vue renderer bundles on change. Open pages reload once a build is written. Other packages
 are rebuilt on request:
 
 ```bash
-pnpm dev:vue --watch vant4,engine-ext-vue   # material directory names, engine-ext-vue, code-editor
+pnpm dev --watch vant4,engine-ext-vue   # material directory names, engine-ext-vue, code-editor
 ```
 
 The remaining packages (the engine, the React renderers, the other designer
 plugins, the material builder) need `pnpm build` (or `pnpm -C <package>
-build`) after a change. Without nsl, run `pnpm -C apps/designer-<app>
-dev:build` and `pnpm -C apps/designer-<app> dev:bare` (port 5577 for Vue,
-5578 for React).
+build`) after a change. Without nsl, run `pnpm -C apps/designer dev:build`
+and `pnpm -C apps/designer dev:bare` (port 5577).
 
 ## Scripts
 
 | Command               | Description                                             |
 | --------------------- | ------------------------------------------------------- |
 | `pnpm build`          | Build all packages (the engine also its UMD bundle).    |
-| `pnpm dev`            | React designer in watch mode (`dev:react` / `dev:vue`). |
-| `pnpm build:designer` | Build both designers (`build:designer:react` / `:vue`). |
+| `pnpm dev`            | The designer in watch mode.                             |
+| `pnpm build:designer` | Build the designer (`apps/designer/dist`).              |
 | `pnpm lint`           | Biome lint and format check.                            |
 | `pnpm lint:type`      | Build, then type-check every package, configs and e2e.  |
 | `pnpm test`           | Vitest: every project (see Tests).                      |
@@ -75,7 +71,7 @@ on each other (and the `designer` tests on `workspace`);
 | `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, plugin-command, utils, datasource-engine) and the React renderers (react-core, react, react-simulator), each rooted in its package, jsdom |
 | `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter, plus the adapter's own suites                                                                           |
 | `plugins`      | pure modules of the designer plugins                                                                                                                                                                              |
-| `designer`     | pure modules of the Vue designer app (locale files of the app and the plugins, storage, pages)                                                                                                                    |
+| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                                        |
 | `materials`    | the metas of each material against its component library, and its README                                                                                                                                          |
 | `tools`        | the code generator, the material builder and the scaffold                                                                                                                                                         |
 
@@ -85,7 +81,7 @@ renderer and with the generated code and compares them: extend it when
 adding a schema feature.
 
 `e2e/` holds the Playwright checks of the designer builds, in two projects.
-`react` (`e2e/react/`): the React designer loads and renders its sample page,
+`react` (`e2e/react/`): the React runtime of the designer loads and renders its sample page,
 nothing is requested from third-party hosts, the components pane lists the
 antd materials, the snippet of every antd material component renders, an
 inserted component renders and shows in the settings pane, a saved page is
@@ -96,9 +92,9 @@ Vue typings, a canvas node is selected and edited with a setter, dialogs are
 centered, the snippet of every material component renders, code generation,
 project export / import / reset, the preview, the canvas context menu and
 locale, JSONP data sources, and materials added by their `assets.json`.
-`pnpm test:e2e` serves the designer builds (`pnpm build:designer`, then the
-previews on ports 5577 and 5578), or runs against `DESIGNER_URL` /
-`REACT_DESIGNER_URL` when set; `--project vue|react` runs one.
+`pnpm test:e2e` serves the designer build (`pnpm build:designer`, then the
+preview on port 5577), or runs against `DESIGNER_URL` when set; `--project
+vue|react` runs the checks of one runtime.
 Install the browser once with `pnpm exec playwright install chromium`.
 
 ## Dependency catalogs
@@ -132,8 +128,8 @@ node scripts/materials/readme.cjs          # the material READMEs (version, coun
 
 `recipes.cjs` holds the hand-written snippets. `capture.cjs <2|3|react>
 <pc|mobile> <group,...>` takes the snippet screenshots from a running designer
-(`DESIGNER_URL`, default `http://localhost:5577`; `REACT_DESIGNER_URL`,
-default `http://localhost:5578`); `generate.cjs` links the existing ones.
+(`DESIGNER_URL`, default `http://localhost:5577`); `generate.cjs` links the
+existing ones.
 
 antd 6 (`antd6`, React) goes through the same pipeline with React rules: the
 component names are antd's own (`Button`, `Typography.Text`), `on*` props are
@@ -147,7 +143,7 @@ no longer matches its package (`readme.cjs --check` reports the same).
 ## CI and release
 
 - `.github/workflows/ci.yml` runs lint, build + type-check, tests, publint and
-  the designer builds on Node 24 and 26, and the E2E checks of both designers, for every push to
+  the designer builds on Node 24 and 26, and the E2E checks of the designer, for every push to
   `main` and every pull request.
 - Every public package carries the same version. `pnpm release` (bumpp,
   `bump.config.ts`) bumps the root and `packages/*/*` manifests and the scaffold templates, commits,
@@ -163,27 +159,23 @@ no longer matches its package (`readme.cjs --check` reports the same).
 
 ## Deploy
 
-The designer builds (`pnpm build:designer`, `apps/designer-react/dist` and
-`apps/designer-vue/dist`) are static sites with no third-party requests.
-Serve each at the root of a domain (they use root paths such as
+The designer build (`pnpm build:designer`, `apps/designer/dist`) is a static
+site with no third-party requests. Serve it at the root of a domain (they use root paths such as
 `/runtime/...`).
 
-`.github/workflows/deploy.yml` deploys both to Cloudflare Pages when run by
+`.github/workflows/deploy.yml` deploys it to Cloudflare Pages when run by
 hand (Actions -> Deploy designers -> Run workflow; the branch picked is the
 Pages branch, `main` is production). It needs the repository secrets
 `CLOUDFLARE_API_TOKEN` (permission _Account / Cloudflare Pages / Edit_) and
-`CLOUDFLARE_ACCOUNT_ID`; the optional variables `CLOUDFLARE_PAGES_PROJECT_VUE`
-and `CLOUDFLARE_PAGES_PROJECT_REACT` name the projects (`lowcode-vue` and
-`lowcode-react` by default, created on the first deploy). Cloudflare's Git
-integration works too: build command `pnpm build:designer:vue` (or
-`:react`), output directory `apps/designer-vue/dist` (or
-`apps/designer-react/dist`), variables `NODE_VERSION=24.15.0` and
+`CLOUDFLARE_ACCOUNT_ID`; the optional variable `CLOUDFLARE_PAGES_PROJECT`
+names the project (`lowcode-engine` by default, created on the first deploy).
+Cloudflare's Git integration works too: build command `pnpm build:designer`,
+output directory `apps/designer/dist`, variables `NODE_VERSION=24.15.0` and
 `PNPM_VERSION=12.25.1`.
 
 By hand:
 
 ```bash
 pnpm build:designer
-npx wrangler pages deploy apps/designer-vue/dist --project-name lowcode-vue
-npx wrangler pages deploy apps/designer-react/dist --project-name lowcode-react
+npx wrangler pages deploy apps/designer/dist --project-name lowcode-engine
 ```

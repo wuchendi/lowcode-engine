@@ -173,8 +173,9 @@ directives and fragments) has its own suite in each distribution.
 
 ## Apps, plugins and materials
 
-- `apps/designer-vue` (Vite) serves both versions; `?vue=2|3` selects the Vue
-  runtime, simulator bundle, materials and initial schema.
+- `apps/designer` (Vite) serves both versions (and React);
+  `?runtime=vue2|vue3` selects the Vue runtime, simulator bundle, materials
+  and initial schema.
 - Plugins are React components and independent of the Vue version. The Vue
   source panel takes `{ vue: 2 | 3 }` and loads the matching Vue and
   vue-router declarations into its editor. It defaults to the Composition

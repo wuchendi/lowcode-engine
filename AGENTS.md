@@ -17,7 +17,7 @@ work on them.
   them when a change alters it.
 - Code, comments, docs and commit messages are in English. User-facing texts
   live in locale files (`locale/zh-CN.json` and `locale/en-US.json`, kept in
-  sync; checked by `apps/designer-vue/tests/locale.test.ts`).
+  sync; checked by `apps/designer/tests/locale.test.ts`).
 - Conventional Commits (`feat(renderer): ...`, `fix(designer): ...`).
   Breaking changes are allowed (product-development stage): redesign freely,
   no compatibility shims, but mark them (`!`, `BREAKING CHANGE:`).
@@ -28,15 +28,14 @@ work on them.
 
 ```bash
 pnpm install            # Node >= 24.15, pnpm 12; also builds every package ("prepare")
-pnpm dev                # React designer at http://lowcode-react.localhost:<port> (needs nsl);
-pnpm dev:vue            # Vue designer at http://lowcode-vue.localhost:<port>
+pnpm dev                # the designer at http://lowcode.localhost:<port> (needs nsl)
 pnpm lint               # Biome (formatting is part of the check)
 pnpm lint:type          # build, then type-check every package, root configs and e2e/
 pnpm test               # Vitest: engine-* projects (engine, React renderers), vue2, vue3,
                         # plugins, designer, materials, tools
-pnpm build:designer     # both designers (build:designer:react, build:designer:vue)
-pnpm test:e2e           # Playwright against the designer builds (or $DESIGNER_URL,
-                        # $REACT_DESIGNER_URL); --project vue|react
+pnpm build:designer     # apps/designer/dist
+pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL);
+                        # --project vue|react
 pnpm check:publint      # packed manifests
 pnpm clean              # remove node_modules and build outputs
 ```
@@ -129,12 +128,17 @@ playwright install chromium`, or the
 - `src/runtime.ts` is emitted as a string into generated projects
   (`src/lowcode/index.js`); keep it plain JavaScript.
 
-### Designers (`apps/designer-react`, `apps/designer-vue`)
+### Designer (`apps/designer`)
+
+- One app for three runtimes, `?runtime=vue2|vue3|react` (`src/runtime.ts`):
+  the simulator, the materials, the sample (`src/project.ts`), the preview
+  (`src/preview/`) and the runtime-only plugins (`src/plugins/registry.ts`)
+  follow it. The top bar switch saves the project and reloads.
 
 - No third-party CDN: the engine (`@cdlab996/lowcode-engine`'s UMD bundle),
-  React, antd, dayjs, lodash and Monaco are served from packages (each app's `vite.config.mts`, `runtimeFiles`, on the
+  React, antd, dayjs, lodash and Monaco are served from packages (`vite.config.mts`, `runtimeFiles`, on the
   shared `scripts/vite/designer.ts`); fonts, images and icon
-  scripts the packages load from alicdn are kept in each app's `public/vendor` and their URLs rewritten
+  scripts the packages load from alicdn are kept in `public/vendor` and their URLs rewritten
   by file name. A new URL must be added there; the E2E checks fail on any
   third-party request.
 - Monaco loads on the first editor and only the languages listed in
@@ -146,8 +150,8 @@ playwright install chromium`, or the
 - Pages, low-code components, blocks, materials, the canvas locale, save /
   export / import / reset / preview and project storage are one package,
   `@cdlab996/lowcode-plugin-project` (`createProjectPlugins`, per runtime),
-  shared by both designers (`src/project.ts`); a feature of the project
-  belongs there, not in one app.
+  configured in `src/project.ts`; a feature of the project belongs there,
+  not in the app.
 - Development uses the designer build (`pnpm dev` = build in watch mode +
   preview), not the Vite dev server.
 
@@ -175,8 +179,8 @@ playwright install chromium`, or the
 
 ### Deploy
 
-- `.github/workflows/deploy.yml` deploys both designers to Cloudflare Pages
-  (`lowcode-react`, `lowcode-vue`) when run by hand (secrets `CLOUDFLARE_API_TOKEN`,
+- `.github/workflows/deploy.yml` deploys the designer to Cloudflare Pages
+  (`lowcode-engine`) when run by hand (secrets `CLOUDFLARE_API_TOKEN`,
   `CLOUDFLARE_ACCOUNT_ID`). The site must stay static and served from a
   domain root.
 
@@ -185,5 +189,4 @@ playwright install chromium`, or the
 - Node >= 24.15, pnpm 12 (`packageManager`); versions live in the
   `pnpm-workspace.yaml` catalogs.
 - The E2E and screenshot scripts need a running designer:
-  `pnpm -C apps/designer-vue preview` serves its build on port 5577,
-  `pnpm -C apps/designer-react preview` on port 5578.
+  `pnpm -C apps/designer preview` serves its build on port 5577.

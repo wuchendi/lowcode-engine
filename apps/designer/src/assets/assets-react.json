@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "packages": [
+    {
+      "package": "lodash",
+      "library": "_",
+      "urls": ["/runtime/vendor/lodash.js"]
+    },
+    {
+      "package": "@cdlab996/lowcode-materials-antd",
+      "library": "Cdlab996LowcodeMaterialsAntd",
+      "urls": ["/materials/antd/index.js"]
+    }
+  ],
+  "components": [
+    {
+      "title": "页面",
+      "componentName": "Page",
+      "props": [
+        {
+          "name": "style",
+          "propType": "object"
+        }
+      ],
+      "configure": {
+        "supports": {
+          "style": true,
+          "className": true
+        },
+        "component": {
+          "isContainer": true,
+          "disableBehaviors": "*"
+        }
+      }
+    },
+    {
+      "exportName": "Cdlab996LowcodeMaterialsAntdMeta",
+      "url": "/materials/antd/meta.js",
+      "package": {
+        "npm": "@cdlab996/lowcode-materials-antd"
+      }
+    }
+  ],
+  "sort": {
+    "groupList": ["Ant Design 组件"],
+    "categoryList": [
+      "通用",
+      "布局",
+      "导航",
+      "数据录入",
+      "数据展示",
+      "反馈",
+      "其他"
+    ]
+  }
+}

@@ -2,12 +2,12 @@
 
 A maintained [LowCode Engine](https://github.com/alibaba/lowcode-engine): the
 designer engine (React), its official designer plugins and data source
-engine, and canvas renderers for **React** and for **Vue 2.7 / Vue 3**, with a
-designer app for each.
+engine, and canvas renderers for **React** and for **Vue 2.7 / Vue 3**, with
+one designer app for all three.
 
-- React designer: <https://lowcode-react.pages.dev/>
-- Vue designer: <https://lowcode-vue.pages.dev/> (Vue 3) ·
-  <https://lowcode-vue.pages.dev/?vue=2> (Vue 2.7)
+- Designer: <https://lowcode-engine.pages.dev/> (React) ·
+  <https://lowcode-engine.pages.dev/?runtime=vue3> (Vue 3) ·
+  <https://lowcode-engine.pages.dev/?runtime=vue2> (Vue 2.7)
 - Usage guide of the Vue designer (Chinese): <https://wcd.pages.dev/posts/lowcode-engine-vue-guide/>
 - Write-up of the Vue rebuild (Chinese): <https://wcd.pages.dev/posts/lowcode-engine-vue/>
 
@@ -31,8 +31,8 @@ designer app for each.
     Composition API that Vue 2.7 and Vue 3 share, with what differs between
     the two (vnode data, instance internals, mounting, the router) behind a
     small adapter ([docs/design/unified-renderer.md](./docs/design/unified-renderer.md)).
-- **Apps** (`apps`): `designer-react` (React canvas, antd 6 materials) and
-  `designer-vue` (Vue canvas, six Vue materials, `?vue=2|3`).
+- **Apps** (`apps`): `designer`, switching its canvas between Vue 2.7, Vue 3
+  (six Vue materials) and React (antd 6 materials), `?runtime=vue2|vue3|react`.
 - **Materials and tooling** for Vue: six component-library materials, a
   material builder and scaffold, a schema to Vite + Vue code generator.
 
@@ -164,9 +164,8 @@ packages/
   tools/                  code generator, material builder, scaffold
   tsconfig/               @cdlab996/lowcode-tsconfig (shared presets, private)
 apps/
-  designer-react/         React designer (antd materials)
-  designer-vue/           Vue designer; `?vue=2` / `?vue=3` selects the version
-e2e/                      Playwright checks of both designers
+  designer/               the designer; `?runtime=vue2|vue3|react` selects the canvas
+e2e/                      Playwright checks of the designer
 scripts/                  dev runner, Vue material meta generator
 docs/                     architecture, design notes, tasks and plans
 ```
@@ -177,7 +176,7 @@ Every package has its own README.
 
 ```bash
 pnpm install              # Node >= 24.15, pnpm 12; also builds every package
-pnpm dev                  # React designer (needs nsl); `pnpm dev:vue` for the Vue one
+pnpm dev                  # the designer (needs nsl)
 pnpm lint && pnpm lint:type && pnpm test
 ```
 

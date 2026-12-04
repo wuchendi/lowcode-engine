@@ -1,7 +1,7 @@
 # @cdlab996/lowcode-plugin-project
 
-Designer plugins for a project of the LowCode Engine, shared by the React and
-the Vue designers of this repository: pages (with route paths), low-code
+Designer plugins for a project of the LowCode Engine, used by the designer
+of this repository for every runtime: pages (with route paths), low-code
 components, blocks, materials added by `assets.json` URL, the canvas locale,
 save / export / import / reset / preview, and a logo.
 
@@ -24,7 +24,7 @@ await plugins.register(project.pages)
   `load` / `save` / `clear`), with the packages of its materials and the
   materials it added.
 - Project files carry their runtime: a Vue project cannot be imported into
-  the React designer.
+  the React runtime.
 - `preview.html?page=<route>&locale=<locale>` (plus `previewQuery`) opens
   the current page; `@cdlab996/lowcode-plugin-project/runtime` has what a
   preview page needs (storage, `findPage`, `renderPreviewNav`) without the

@@ -56,7 +56,7 @@ const designer = {
   test: {
     name: 'designer',
     environment: 'node',
-    include: ['apps/designer-vue/tests/**/*.test.ts'],
+    include: ['apps/designer/tests/**/*.test.ts'],
   },
 }
 

@@ -1,8 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-/** Running designers, or the previews of their builds (`pnpm build:designer`). */
-const vueURL = process.env.DESIGNER_URL ?? 'http://localhost:5577'
-const reactURL = process.env.REACT_DESIGNER_URL ?? 'http://localhost:5578'
+/** The running designer, or the preview of its build (`pnpm build:designer`). */
+const baseURL = process.env.DESIGNER_URL ?? 'http://localhost:5577'
 
 export default defineConfig({
   testDir: './e2e',
@@ -19,31 +18,14 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'vue', testIgnore: /react\//, use: { baseURL: vueURL } },
-    {
-      name: 'react',
-      testMatch: /react\/.*\.spec\.ts/,
-      use: { baseURL: reactURL },
-    },
+    { name: 'vue', testIgnore: /react\//, use: { baseURL } },
+    { name: 'react', testMatch: /react\/.*\.spec\.ts/, use: { baseURL } },
   ],
-  webServer: [
-    ...(process.env.DESIGNER_URL
-      ? []
-      : [
-          {
-            command: 'pnpm -C apps/designer-vue preview',
-            url: vueURL,
-            reuseExistingServer: !process.env.CI,
-          },
-        ]),
-    ...(process.env.REACT_DESIGNER_URL
-      ? []
-      : [
-          {
-            command: 'pnpm -C apps/designer-react preview',
-            url: reactURL,
-            reuseExistingServer: !process.env.CI,
-          },
-        ]),
-  ],
+  webServer: process.env.DESIGNER_URL
+    ? undefined
+    : {
+        command: 'pnpm -C apps/designer preview',
+        url: baseURL,
+        reuseExistingServer: !process.env.CI,
+      },
 })

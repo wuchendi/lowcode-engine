@@ -166,7 +166,7 @@ import assets from '${pkg.name}/dist/assets.json'
 
 ${
   info.react
-    ? 'The React designer of this repository loads it from its `src/assets/assets.json`.'
+    ? 'The designer of this repository loads it from its `src/assets/assets-react.json` (`?runtime=react`).'
     : 'In the designer of this repository, the material is built in; any other\nmaterial is added by pasting its `assets.json` URL into the 物料 panel.'
 }
 
@@ -226,7 +226,7 @@ ${
 
 \`\`\`bash
 pnpm -C ${dir.slice(dir.indexOf('packages/'))} build   # dist/
-pnpm ${info.react ? 'dev' : 'dev:vue'} --watch ${dir.split('/').pop()}   # from the repository root: rebuild on change, next to the designer
+pnpm dev --watch ${dir.split('/').pop()}   # from the repository root: rebuild on change, next to the designer
 \`\`\`
 
 ## License

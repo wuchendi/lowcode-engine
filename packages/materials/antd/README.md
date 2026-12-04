@@ -60,7 +60,7 @@ yourself and pass the imported JSON with your own URLs:
 import assets from '@cdlab996/lowcode-materials-antd/dist/assets.json'
 ```
 
-The React designer of this repository loads it from its `src/assets/assets.json`.
+The designer of this repository loads it from its `src/assets/assets-react.json` (`?runtime=react`).
 
 ## Files
 

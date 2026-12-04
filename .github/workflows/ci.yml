@@ -47,7 +47,7 @@ jobs:
       - name: Check the package manifests
         run: pnpm check:publint
 
-      - name: Build the designers
+      - name: Build the designer
         run: pnpm build:designer
 
   e2e:
@@ -67,13 +67,13 @@ jobs:
       # Also builds the packages (prepare)
       - run: pnpm install --frozen-lockfile
 
-      - name: Build the designers
+      - name: Build the designer
         run: pnpm build:designer
 
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      # Serves the designer builds: the Vue one in both versions, the React one
+      # Serves the designer build (Vue 2.7, Vue 3 and React)
       - name: E2E
         run: pnpm test:e2e
 

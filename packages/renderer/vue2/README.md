@@ -44,7 +44,7 @@ getAdapter().mount(
 
 `buildComponents` reads the libraries from `window`, so load the material
 scripts first (`AssetLoader` does it from the asset `urls`).
-[`apps/designer-vue/src/preview.ts`](../../../apps/designer-vue/src/preview.ts) is a
+[`apps/designer/src/preview/vue.ts`](../../../apps/designer/src/preview/vue.ts) is a
 complete preview page.
 
 Renderer props: `schema`, `components`, `scope`, `designMode`, `device`,

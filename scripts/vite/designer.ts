@@ -45,7 +45,7 @@ export const DESIGNER_GLOBALS: Record<string, string> = {
 }
 
 /**
- * The runtime files both designers serve: the engine and its globals (React,
+ * The runtime files the designer serves: the engine and its globals (React,
  * antd, dayjs, lodash), Monaco and engine-ext, resolved from the app at
  * `from`.
  */

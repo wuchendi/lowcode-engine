@@ -109,7 +109,7 @@ The `codegen` manifest is what the code generator
 
 ```bash
 pnpm -C packages/materials/antd-vue1 build   # dist/
-pnpm dev:vue --watch antd-vue1   # from the repository root: rebuild on change, next to the designer
+pnpm dev --watch antd-vue1   # from the repository root: rebuild on change, next to the designer
 ```
 
 ## License

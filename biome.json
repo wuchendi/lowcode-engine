@@ -71,7 +71,7 @@
       "includes": [
         "packages/plugins/**",
         "packages/materials/**",
-        "apps/designer-vue/**"
+        "apps/designer/**"
       ],
       "javascript": {
         "jsxRuntime": "reactClassic"

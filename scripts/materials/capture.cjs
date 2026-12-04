@@ -1,15 +1,12 @@
 // node scripts/materials/capture.cjs <2|3|react> <pc|mobile> <group,...> [component]
 // Thumbnails of every snippet into packages/materials/<m>/screenshots, taken
-// from a running designer ($DESIGNER_URL, default http://localhost:5577; the
-// React designer: $REACT_DESIGNER_URL, default http://localhost:5578).
+// from a running designer ($DESIGNER_URL, default http://localhost:5577).
 const { chromium } = require('@playwright/test')
 const { mkdirSync, writeFileSync } = require('node:fs')
 const { join } = require('node:path')
 const { ROOT } = require('./paths.cjs')
 
 const DESIGNER_URL = process.env.DESIGNER_URL || 'http://localhost:5577'
-const REACT_DESIGNER_URL =
-  process.env.REACT_DESIGNER_URL || 'http://localhost:5578'
 const DIRS = {
   2: {
     'Element 组件': ['element-ui', 'El'],
@@ -59,8 +56,8 @@ const folderOf = (name, prefix) =>
       try {
         await page.goto(
           v === 'react'
-            ? `${REACT_DESIGNER_URL}/`
-            : `${DESIGNER_URL}/?vue=${v}${client === 'pc' ? '&client=pc' : ''}`,
+            ? `${DESIGNER_URL}/?runtime=react`
+            : `${DESIGNER_URL}/?runtime=vue${v}${client === 'pc' ? '&client=pc' : ''}`,
           { waitUntil: 'domcontentloaded', timeout: 90000 },
         )
         break

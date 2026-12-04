@@ -37,14 +37,14 @@ async function openCanvas(
   return frame
 }
 
-/** Opens the Vue designer. */
+/** Opens the designer with a Vue runtime. */
 export function openDesigner(page: Page, vue: VueVersion): Promise<Frame> {
-  return openCanvas(page, `/?vue=${vue}`, '.lc-page')
+  return openCanvas(page, `/?runtime=vue${vue}`, '.lc-page')
 }
 
-/** Opens the React designer. */
-export function openReactDesigner(page: Page, path = '/'): Promise<Frame> {
-  return openCanvas(page, path, '.lce-page')
+/** Opens the designer with the React runtime. */
+export function openReactDesigner(page: Page): Promise<Frame> {
+  return openCanvas(page, '/?runtime=react', '.lce-page')
 }
 
 /** Removes every node of the current page. */
