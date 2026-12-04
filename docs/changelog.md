@@ -1105,3 +1105,47 @@ CI forbids `.only` in tests (`CI` set), local runs do not: a leftover
 `.only` passes locally and fails CI. Run `CI=1 pnpm test` before pushing.
 The toolchain (oxc in Vite / rolldown / tsdown / vitest) compiles legacy
 decorators only: TC39 decorators reach the output untransformed.
+
+## 2026-12-04 15:20 [progress]
+
+20261204-1300-deps-latest, batch 5 (done): MobX 7 and mobx-react 10
+without decorators: models call `makeObservable(this, { ... })` with
+`observable` / `observableRef` / `observableShallow` / `computed` /
+`action`, React class components are `observer(Class)`;
+`experimentalDecorators` removed. Biome 2.6.10, Prettier 3.10.2. Every
+dependency is on its latest release except the Vue 2.7 line. Verified:
+lint, lint:type, 1291 unit tests (CI=1), publint, 64 E2E.
+
+## 2026-12-04 15:20 [decision]
+
+MobX annotations are declared without decorators (`makeObservable(this,
+annotations)`, `observer(Class)`): MobX 7 supports TC39 decorators only and
+the oxc-based toolchain does not compile them. Engine plugins that used
+`@obx` / `@computed` / `@action` legacy decorators must do the same.
+
+## 2026-12-04 15:50 [progress]
+
+One sample project for the three runtimes (`apps/designer/src/sample.ts`):
+`/` with the page state and two buttons, `/about` with a title and a
+paragraph, the texts from one `i18n.json`; component names follow each
+runtime's materials (Vue 2.7 texts are native `span` / `h3` / `p`, whose
+metas the Vue 2 assets now declare). Project messages are written as
+`this.i18n('key')`: the Vue renderer renders no i18n value given as
+`children`.
+
+## 2026-12-04 16:30 [progress]
+
+The sample is a welcome page (title, intro, a counter card) and `/about`,
+the same in every runtime; its code is the runtime's own (React function
+component with `useState`, Vue `defineComponent` + `setup`), turned into
+the schema by the code editor's transform (`getFramework`, now exported by
+`@cdlab996/lowcode-plugin-code-editor`) and kept as the page's source. The
+React preview no longer falls back to the sample (it renders the saved
+project, like the Vue one). Fixed: the Vue canvas starts on the `phone`
+device the top bar selects (it was `mobile`, unknown to the switch); the
+device switch has no 80px side margins (the top bar overflowed in Vue);
+the designer build filters rolldown's "use client" directive notice.
+
+## 2026-12-04 16:45 [progress]
+
+The canvas width input is filled (`variant="filled"`) like the device switch beside it.

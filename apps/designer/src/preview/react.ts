@@ -5,18 +5,11 @@ import {
   LOCALES,
   renderPreviewNav,
 } from '@cdlab996/lowcode-plugin-project/runtime'
-import type {
-  IPublicTypeAssetsJson,
-  IPublicTypeProjectSchema,
-} from '@cdlab996/lowcode-types'
+import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
 import { AssetLoader, buildComponents } from '@cdlab996/lowcode-utils'
 import type { ComponentType } from 'react'
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
-import assets from '../assets/assets-react.json'
-import sampleMessages from '../assets/i18n-react.json'
-import home from '../assets/schema-react.json'
-import about from '../assets/schema-react-about.json'
 
 declare global {
   interface Window {
@@ -26,36 +19,17 @@ declare global {
 
 const ROOT_NAMES = ['Page', 'Block', 'Component']
 
-/** The components of the sample pages (a saved project has its own map). */
-const SAMPLE_COMPONENTS = [
-  'Button',
-  'Typography.Text',
-  'Typography.Title',
-  'Typography.Paragraph',
-].map((name) => ({
-  componentName: name,
-  package: '@cdlab996/lowcode-materials-antd',
-  exportName: name.split('.')[0],
-  subName: name.split('.')[1],
-  destructuring: true,
-}))
-
 /**
  * Renders the page of `?page=` (the first one by default) of the saved
- * project, or of the sample, in the locale of `?locale=`.
+ * project in the locale of `?locale=`.
  */
 void (async () => {
   const saved = await createLocalProjectStorage(
     window.localStorage,
     'react',
   ).load()
-  const schema: Partial<IPublicTypeProjectSchema> = saved?.schema ?? {
-    componentsTree: [home, about] as never,
-    componentsMap: SAMPLE_COMPONENTS as never,
-    i18n: sampleMessages,
-  }
-  const packages =
-    saved?.packages ?? (assets as unknown as IPublicTypeAssetsJson).packages
+  const schema: Partial<IPublicTypeProjectSchema> = saved?.schema ?? {}
+  const packages = saved?.packages ?? []
   const libraryMap: Record<string, string> = {}
   const urls: string[] = []
   for (const pkg of packages ?? []) {

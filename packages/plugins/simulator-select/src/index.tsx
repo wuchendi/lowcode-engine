@@ -100,8 +100,10 @@ export class SimulatorResizePane extends React.Component<{
             icon: this.renderItemSVG(item.key),
           }))}
         />
+        {/* filled like the device switch beside it */}
         <InputNumber
           className="lp-simulator-width-input"
+          variant="filled"
           style={{ width: 105 }}
           suffix="px"
           controls={false}

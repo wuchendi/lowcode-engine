@@ -1,6 +1,6 @@
 # 20261203-1100-react-antd-roadmap React 18, Ant Design 6, React 19
 
-- **status**: approved
+- **status**: completed
 - **createdAt**: 2026-12-03 11:00
 - **approvedAt**: 2026-12-03 11:00
 - **relatedTask**: 20261203-0320-react-18, 20261203-1100-designer-ui-antd,
@@ -78,7 +78,7 @@ the mobx -> signals evaluation.
   the antd 6.7.2 docs, names type-checked against antd), the React designer
   on it, the React renderers without Fusion's `ConfigProvider`; no
   `@alifd/*` or `@alilc/*` package left in the lockfile.
-- Step 4 (React 19): open.
+- Step 4 (React 19): done in plan 20261204-1300-deps-latest (batch 2).
 
 ## Risks
 

@@ -3,6 +3,11 @@ import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import React from 'react'
 import type { FrameworkName } from './frameworks'
 import { getFramework } from './frameworks'
+
+// What a page's code saves into its schema, for apps that write pages in code
+export type { Framework, FrameworkName, SourceResult } from './frameworks'
+export { getFramework } from './frameworks'
+
 import { setupIntl } from './locale'
 import { CodeEditorPane } from './pane'
 import './index.css'

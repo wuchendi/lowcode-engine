@@ -106,8 +106,15 @@ locales.
 
 The project messages (`i18n` of the project schema, used as
 `this.i18n('key')`) show in the locale the top bar selects for the canvas
-(中文 / English, independent of the designer language); the sample project
-binds its Vue 3 buttons to them.
+(中文 / English, independent of the designer language).
+
+The sample project is the same in every runtime (`src/sample.ts`): a
+welcome page with a counter and `/about`, their texts from the project
+messages. The welcome page's code is written in the runtime's framework (a
+React function component with `useState`, a Vue `defineComponent` with
+`setup`) and turned into the schema by the source panel's transform, so the
+source panel shows it as written; component names follow the runtime's
+materials (antd, antd-vue 4, antd-vue 1 with native text tags).
 
 Right-clicking a canvas node opens the engine's node menu (select, copy,
 paste, delete).

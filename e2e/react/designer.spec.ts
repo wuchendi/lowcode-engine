@@ -5,10 +5,13 @@ test.describe('React designer', () => {
   test('loads the designer and renders the sample page', async ({ page }) => {
     const errors = collectErrors(page)
     const frame = await openDesigner(page)
-    await expect(frame.locator('.lce-page button')).toHaveText('Button')
-    await expect(frame.locator('.lce-page')).toContainText(
-      'Hello, LowCode Engine',
-    )
+    // The sample welcome page: its title, its counter state, its buttons
+    await expect(frame.locator('.lce-page button')).toHaveText([
+      '点我 +1',
+      /重\s?置/,
+    ])
+    await expect(frame.locator('.lce-page')).toContainText('欢迎使用低代码引擎')
+    await expect(frame.locator('.lce-page')).toContainText('按钮已点击 0 次')
     const css = await page.request.get('/runtime/react/simulator.css')
     expect(css.status()).toBe(200)
     expect(errors).toEqual([])
@@ -158,6 +161,8 @@ test.describe('React designer', () => {
       page.getByRole('button', { name: '预览' }).click(),
     ])
     await expect(preview.getByText('Saved button')).toBeVisible()
-    await expect(preview.getByText('Hello, LowCode Engine')).toBeVisible()
+    // The sample page runs its React code: the counter's state and methods
+    await preview.getByRole('button', { name: '点我 +1' }).click()
+    await expect(preview.getByText('按钮已点击 1 次')).toBeVisible()
   })
 })

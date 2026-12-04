@@ -1,5 +1,6 @@
+/* No outer margin: the top bar's center area spaces its items */
 .lp-simulator-pane {
-  margin: 0 80px;
+  margin: 0;
 }
 
 /* canvas size per device */

@@ -84,6 +84,44 @@
       ]
     },
     {
+      "title": "标题",
+      "group": "基础组件",
+      "category": "原生组件",
+      "componentName": "h3",
+      "props": [
+        {
+          "name": "children",
+          "title": "内容",
+          "propType": "string"
+        }
+      ],
+      "configure": {
+        "supports": {
+          "style": true,
+          "loop": false
+        }
+      }
+    },
+    {
+      "title": "段落",
+      "group": "基础组件",
+      "category": "原生组件",
+      "componentName": "p",
+      "props": [
+        {
+          "name": "children",
+          "title": "内容",
+          "propType": "string"
+        }
+      ],
+      "configure": {
+        "supports": {
+          "style": true,
+          "loop": false
+        }
+      }
+    },
+    {
       "title": "图片",
       "group": "基础组件",
       "category": "原生组件",

@@ -8,7 +8,7 @@ Each plan is a single line linking to its detail file. All detailed information 
 
 ### Format
 
-- [ ] [**20260907-1440-add-endpoint Add endpoint**](20260907-1440-add-endpoint.md) `YYYY-MM-DD`
+- [d] [**20260907-1440-add-endpoint Add endpoint**](20260907-1440-add-endpoint.md) `YYYY-MM-DD`
 
 ### Status Markers
 
@@ -56,7 +56,7 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [x] [**20261203-0420-fix-type-errors Fix the inherited type errors and type-check in CI**](20261203-0420-fix-type-errors.md) `2026-12-03`
 - [x] [**20261203-0640-merge-vue-repo Move lowcode-engine-vue into this repository**](20261203-0640-merge-vue-repo.md) `2026-12-03`
 - [x] [**20261203-0820-react-app React designer app and engine-first docs**](20261203-0820-react-app.md) `2026-12-03`
-- [-] [**20261203-1100-react-antd-roadmap React 18, Ant Design 6, React 19**](20261203-1100-react-antd-roadmap.md) `2026-12-03`
+- [x] [**20261203-1100-react-antd-roadmap React 18, Ant Design 6, React 19**](20261203-1100-react-antd-roadmap.md) `2026-12-03`
 - [x] [**20261203-1130-react-18 React 18, our code ready for React 19**](20261203-1130-react-18.md) `2026-12-03`
 - [x] [**20261203-1300-designer-ui-antd Designer UI on Ant Design 6 and Tailwind**](20261203-1300-designer-ui-antd.md) `2026-12-03`
 - [x] [**20261204-0047-redundancy-cleanup Remove deprecated APIs, compatibility branches and duplicated code**](20261204-0047-redundancy-cleanup.md) `2026-12-04`
@@ -67,4 +67,4 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [x] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `2026-12-04`
 - [ ] [**20261204-0800-react-codegen React project generation**](20261204-0800-react-codegen.md) `2026-12-04`
 - [x] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `2026-12-04`
-- [-] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `2026-12-04`
+- [x] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `2026-12-04`

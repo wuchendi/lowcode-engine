@@ -79,3 +79,23 @@ test('previews the saved project', async ({ page }) => {
   ])
   await expect(preview.locator('.lowcode-preview')).toContainText(MARK)
 })
+
+for (const vue of [2, 3] as const) {
+  test(`runs the sample page's setup code in the Vue ${vue} preview`, async ({
+    page,
+  }) => {
+    await openDesigner(page, vue)
+    const [preview] = await Promise.all([
+      page.waitForEvent('popup'),
+      page.locator('.lc-top-area button', { hasText: '预览' }).click(),
+    ])
+    // Vue 2 mounts in place of the container: the page's body
+    const content = preview.locator('body')
+    await expect(content).toContainText('按钮已点击 0 次')
+    await preview.getByRole('button', { name: '点我 +1' }).click()
+    await preview.getByRole('button', { name: '点我 +1' }).click()
+    await expect(content).toContainText('按钮已点击 2 次')
+    await preview.getByRole('button', { name: /重\s?置/ }).click()
+    await expect(content).toContainText('按钮已点击 0 次')
+  })
+}

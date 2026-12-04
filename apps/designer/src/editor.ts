@@ -42,7 +42,7 @@ void (async () => {
 
   // Vue: the mobile canvas unless `?client=pc`
   const client = new URLSearchParams(window.location.search).get('client')
-  const device = !isVue || client === 'pc' ? 'default' : 'mobile'
+  const device = !isVue || client === 'pc' ? 'default' : 'phone'
 
   if (isVue) setupDesignerEnvironment(project, { vue: runtimeFiles.vue! })
 

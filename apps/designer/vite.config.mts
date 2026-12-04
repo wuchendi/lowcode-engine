@@ -131,6 +131,11 @@ export default defineConfig(({ mode }) => ({
     // `pnpm dev` builds in development mode
     minify: mode !== 'development',
     rolldownOptions: {
+      // "use client" of React packages means nothing in a browser bundle
+      onLog(level, log, handler) {
+        if (log.code === 'MODULE_LEVEL_DIRECTIVE') return
+        handler(level, log)
+      },
       input: {
         index: resolve(here, 'index.html'),
         preview: resolve(here, 'preview.html'),

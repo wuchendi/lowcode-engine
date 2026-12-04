@@ -178,11 +178,11 @@ for (const vue of [2, 3] as const) {
       ])
       const reset = await openDesigner(page, vue)
       await expect(reset.locator('.lc-page')).not.toContainText('Mine')
-      // The sample page: its data source text (Vue 2), its buttons showing the
-      // sample messages (Vue 3)
+      // The sample welcome page, its texts from the sample messages
       await expect(reset.locator('.lc-page')).toContainText(
-        vue === 2 ? 'Hello AliLowCode' : '主按钮',
+        '欢迎使用低代码引擎',
       )
+      await expect(reset.locator('.lc-page')).toContainText('按钮已点击 0 次')
     })
   })
 }

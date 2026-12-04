@@ -61,10 +61,14 @@ playwright install chromium`, or the
   the order of `export *` in barrels decides initialization. Biome's import
   sorting is off for `packages/engine/**` and the React renderers; do not
   reorder imports or exports in bulk.
-- mobx models use legacy decorators with `makeObservable(this)`; class fields
-  use define semantics (`useDefineForClassFields`), so a declared field exists
-  before the constructor body runs. Both come from
-  `@cdlab996/lowcode-tsconfig/engine.json`.
+- mobx models declare their annotations without decorators:
+  `makeObservable(this, { field: observable, getter: computed, method: action })`
+  in the constructor (`observableRef` / `observableShallow` for references and
+  shallow collections), and React class components become observers with
+  `observer(Class)` after the class. The toolchain (oxc) compiles only legacy
+  decorators, which MobX 7 dropped. Class fields use define semantics
+  (`useDefineForClassFields`, `@cdlab996/lowcode-tsconfig/engine.json`), so a
+  declared field exists before the constructor body runs.
 - Inside the repository an engine package resolves to its sources under the
   `source` export condition (engine packages, their tests, the engine's UMD
   build, the React renderers) and to its `dist` otherwise (plugins, Vue
@@ -131,9 +135,11 @@ playwright install chromium`, or the
 ### Designer (`apps/designer`)
 
 - One app for three runtimes, `?runtime=vue2|vue3|react` (`src/runtime.ts`):
-  the simulator, the materials, the sample (`src/project.ts`), the preview
+  the simulator, the materials, the preview
   (`src/preview/`) and the runtime-only plugins (`src/plugins/registry.ts`)
-  follow it. The top bar switch saves the project and reloads.
+  follow it. The sample (`src/sample.ts`, one schema for every runtime,
+  mapped to its materials) and its messages (`src/assets/i18n.json`) are
+  shared. The top bar switch saves the project and reloads.
 
 - No third-party CDN: the engine (`@cdlab996/lowcode-engine`'s UMD bundle),
   React, antd, dayjs, lodash and Monaco are served from packages (`vite.config.mts`, `runtimeFiles`, on the

@@ -72,7 +72,7 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261203-1030-tailwind Tailwind CSS for the designer UI, one style pipeline**](20261203-1030-tailwind.md) `P2`
 - [x] [**20261203-1100-designer-ui-antd Designer UI from Fusion to Ant Design 6**](20261203-1100-designer-ui-antd.md) `P2`
 - [x] [**20261203-1100-antd-materials Ant Design 6 materials for the React designer**](20261203-1100-antd-materials.md) `P2`
-- [-] [**20261203-1100-react-19 React 19**](20261203-1100-react-19.md) `P3`
+- [x] [**20261203-1100-react-19 React 19**](20261203-1100-react-19.md) `P3`
 - [x] [**20261204-0047-redundancy-cleanup Remove deprecated APIs, compatibility branches and duplicated code**](20261204-0047-redundancy-cleanup.md) `P1`
 - [x] [**20261204-0153-react-source-panel Source panel for the React designer**](20261204-0153-react-source-panel.md) `P2`
 - [x] [**20261204-0153-antd-meta-quality Fix setters, defaults and titles of the generated antd metas**](20261204-0153-antd-meta-quality.md) `P1`
@@ -83,4 +83,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261204-0400-designer-ui-consistency Designer chrome on antd defaults and antd icons**](20261204-0400-designer-ui-consistency.md) `P1`
 - [x] [**20261204-0600-designer-chrome-antd Designer chrome on antd components**](20261204-0600-designer-chrome-antd.md) `P1`
 - [x] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `P1`
-- [-] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `P1`
+- [x] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `P1`

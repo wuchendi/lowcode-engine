@@ -1,0 +1,22 @@
+{
+  "zh-CN": {
+    "welcome.title": "欢迎使用低代码引擎",
+    "welcome.intro": "从左侧组件库拖入组件，在右侧设置属性；打开源码面板，可以看到这个页面的 {framework} 代码。",
+    "welcome.counter": "计数器",
+    "welcome.count": "按钮已点击 {count} 次",
+    "welcome.increase": "点我 +1",
+    "welcome.reset": "重置",
+    "about.title": "关于",
+    "about.text": "这个页面的文案来自项目多语言，切换画布语言查看英文。"
+  },
+  "en-US": {
+    "welcome.title": "Welcome to LowCode Engine",
+    "welcome.intro": "Drag components from the left onto the canvas and set their props on the right; the Source panel shows this page as {framework} code.",
+    "welcome.counter": "Counter",
+    "welcome.count": "Clicked {count} times",
+    "welcome.increase": "Click +1",
+    "welcome.reset": "Reset",
+    "about.title": "About",
+    "about.text": "The texts of this page are project messages: switch the canvas language to see them in Chinese."
+  }
+}
