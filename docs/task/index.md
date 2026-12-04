@@ -90,3 +90,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [ ] [**20261204-1910-package-consolidation Merge packages by responsibility and watch builds in dev**](20261204-1910-package-consolidation.md) `P2`
 - [ ] [**20261204-1910-test-overhaul Rebuild the test suites**](20261204-1910-test-overhaul.md) `P2`
 - [ ] [**20261204-1910-docs-rewrite Rewrite the docs for the new architecture**](20261204-1910-docs-rewrite.md) `P3`
+- [ ] [**20261204-2200-codegen-parity Generated code matches the renderers on the remaining node forms**](20261204-2200-codegen-parity.md) `P2`

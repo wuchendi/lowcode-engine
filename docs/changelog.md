@@ -1225,3 +1225,11 @@ The React renderer keeps one data source manager per renderer instance
 changes by value (`dataSourceKeyOf`, sorted-key JSON), so re-renders keep
 `this.dataSourceMap.<id>` status, data and error and do not re-request.
 A replaced or unmounted manager's results no longer reach `setState`.
+
+## 2026-12-04 22:00 [decision]
+
+Batch 2 of the audit follow-up: package-consolidation (now also the vant
+font self-hosting, the two ArraySetter defects and lazy loading of the code
+generator in its plugin), 20261204-2200-codegen-parity (missing i18n
+messages, Fragment / Text / non-array loops in generated code), then
+test-overhaul and docs-rewrite once the packages are consolidated.
