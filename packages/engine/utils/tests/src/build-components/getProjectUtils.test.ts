@@ -8,7 +8,7 @@ describe('get project utils', () => {
     expect(
       getProjectUtils(
         {
-          '@alilc/utils': {
+          '@example/utils': {
             destructuring: true,
             sampleUtil,
             sampleUtil2,
@@ -18,7 +18,7 @@ describe('get project utils', () => {
           {
             name: 'sampleUtils',
             npm: {
-              package: '@alilc/utils',
+              package: '@example/utils',
             },
           },
         ],
@@ -33,13 +33,13 @@ describe('get project utils', () => {
     expect(
       getProjectUtils(
         {
-          '@alilc/utils': sampleUtil,
+          '@example/utils': sampleUtil,
         },
         [
           {
             name: 'sampleUtil',
             npm: {
-              package: '@alilc/utils',
+              package: '@example/utils',
             },
           },
         ],

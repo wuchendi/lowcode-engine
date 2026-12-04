@@ -40,6 +40,9 @@
     "@cdlab996/lowcode-utils": "workspace:*"
   },
   "devDependencies": {
+    "@cdlab996/lowcode-designer": "workspace:*",
+    "@cdlab996/lowcode-editor-core": "workspace:*",
+    "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "tsdown": "catalog:dev"
   },

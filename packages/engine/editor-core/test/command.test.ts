@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { Command } from '../src/command'
 
 describe('Command', () => {
@@ -60,7 +61,7 @@ describe('unregisterCommand', () => {
   beforeEach(() => {
     commandInstance = new Command()
     mockHandler = vi.fn()
-    // 先注册一个命令以便之后注销
+    // Register a command to unregister later
     const command = {
       name: 'testCommand',
       handler: mockHandler,
@@ -160,7 +161,7 @@ describe('batchExecuteCommand', () => {
       },
     }
 
-    // 注册几个命令
+    // Register a few commands
     const command1 = {
       name: 'testCommand1',
       handler: mockHandler,
@@ -226,7 +227,7 @@ describe('listCommands', () => {
   })
 
   it('should list all registered commands', () => {
-    // 注册几个命令
+    // Register a few commands
     const command1 = {
       name: 'testCommand1',
       handler: mockHandler,
@@ -283,7 +284,7 @@ describe('onCommandError', () => {
     mockErrorHandler1 = vi.fn()
     mockErrorHandler2 = vi.fn()
 
-    // 注册一个命令，该命令会抛出错误
+    // Register a command that throws
     const command = {
       name: 'testCommand',
       handler: () => {
@@ -302,7 +303,7 @@ describe('onCommandError', () => {
       commandInstance.executeCommand(commandName, {})
     }).not.toThrow()
 
-    // 确保所有错误处理函数都被调用，并且传递了正确的参数
+    // Every error handler is called with the right arguments
     expect(mockErrorHandler1).toHaveBeenCalledWith(
       commandName,
       expect.any(Error),
@@ -319,6 +320,25 @@ describe('onCommandError', () => {
     expect(() => {
       commandInstance.executeCommand(commandName, {})
     }).toThrow('Command execution failed')
+  })
+
+  it('should return a disposer that unbinds only its own error handler', () => {
+    const commandName = 'testScope:testCommand'
+    const dispose = commandInstance.onCommandError(mockErrorHandler1)
+    commandInstance.onCommandError(mockErrorHandler2)
+
+    expect(dispose).toBeTypeOf('function')
+    dispose()
+    dispose()
+
+    commandInstance.executeCommand(commandName, {})
+
+    expect(mockErrorHandler1).not.toHaveBeenCalled()
+    expect(mockErrorHandler2).toHaveBeenCalledTimes(1)
+    expect(mockErrorHandler2).toHaveBeenCalledWith(
+      commandName,
+      expect.any(Error),
+    )
   })
 
   afterEach(() => {

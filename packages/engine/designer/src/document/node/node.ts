@@ -1039,6 +1039,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
       return
     }
     this.purged = true
+    this.document?.designer?.detecting?.release(this)
     this.props.purge()
     this.settingEntry?.purge()
     this.children?.purge()

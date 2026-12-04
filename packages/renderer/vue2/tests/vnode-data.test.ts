@@ -87,6 +87,19 @@ describe('toVNodeData', () => {
     expect(data.attrs).toEqual({})
   })
 
+  it('maps a v-xxx key with argument and modifiers to a Vue 2 directive', () => {
+    const data = toVNodeData('div', { 'v-name:arg.mod.other': 1 })
+    expect(data.directives).toEqual([
+      {
+        name: 'name',
+        rawName: 'v-name:arg.mod.other',
+        value: 1,
+        arg: 'arg',
+        modifiers: { mod: true, other: true },
+      },
+    ])
+  })
+
   it('merges an explicit attrs object, which wins over undeclared primitives', () => {
     const data = toVNodeData(ObjectComp, {
       id: 'x',

@@ -38,13 +38,13 @@ beforeAll(() => {
   designer.editor = new Editor()
 })
 
-describe('schema 生成节点模型测试', () => {
+describe('node model built from schema', () => {
   describe('block ❌ | component ❌ | slot ❌', () => {
     beforeEach(() => {
       mockCreateSettingEntry.mockClear()
     })
 
-    it('基本的节点模型初始化，模型导出，初始化传入 schema', () => {
+    it('node model initialization and export, schema passed to the constructor', () => {
       const project = new Project(designer, {
         componentsTree: [formSchema],
       })
@@ -64,7 +64,7 @@ describe('schema 生成节点模型测试', () => {
       const exportSchema = currentDocument?.export(1)
       expect(getIdsFromSchema(exportSchema).length).toBe(expectedNodeCnt)
       nodesMap.forEach((node) => {
-        // 触发 getter
+        // Trigger the getter
         node.settingEntry
       })
       expect(mockCreateSettingEntry).toBeCalledTimes(expectedNodeCnt)
@@ -89,12 +89,12 @@ describe('schema 生成节点模型测试', () => {
       expect(project).toBeTruthy()
       const blankDoc = project.documents[0]
       expect(blankDoc).toBeTruthy()
-      // 触发保存
+      // Trigger a save
       blankDoc.history.savePoint()
       expect(blankDoc.isModified()).toBeFalsy()
       expect(blankDoc.isBlank()).toBeTruthy()
 
-      //二次打开doc，会使用前面那个
+      // Opening the doc again reuses the previous one
       const openedDoc = project.open()
       expect(openedDoc).toBe(blankDoc)
     })
@@ -123,7 +123,7 @@ describe('schema 生成节点模型测试', () => {
       const exportSchema = currentDocument?.export(1)
       expect(getIdsFromSchema(exportSchema).length).toBe(expectedNodeCnt)
       nodesMap.forEach((node) => {
-        // 触发 getter
+        // Trigger the getter
         node.settingEntry
       })
       expect(mockCreateSettingEntry).toBeCalledTimes(expectedNodeCnt)
@@ -203,7 +203,7 @@ describe('schema 生成节点模型测试', () => {
       expect(currentDocument.fileName).toBe('demoFile1')
     })
 
-    it('基本的节点模型初始化，模型导出，project.open 传入 schema', () => {
+    it('node model initialization and export, schema passed to project.open', () => {
       const project = new Project(designer)
       project.open(formSchema)
       expect(project).toBeTruthy()
@@ -221,13 +221,13 @@ describe('schema 生成节点模型测试', () => {
       const exportSchema = currentDocument?.export(1)
       expect(getIdsFromSchema(exportSchema).length).toBe(expectedNodeCnt)
       nodesMap.forEach((node) => {
-        // 触发 getter
+        // Trigger the getter
         node.settingEntry
       })
       expect(mockCreateSettingEntry).toBeCalledTimes(expectedNodeCnt)
     })
 
-    it('project 卸载所有 document - unload()', () => {
+    it('project unloads all documents - unload()', () => {
       const project = new Project(designer)
       project.open(formSchema)
       expect(project).toBeTruthy()
@@ -241,7 +241,7 @@ describe('schema 生成节点模型测试', () => {
       expect(documents).toHaveLength(0)
     })
 
-    it('project 卸载指定 document - removeDocument()', () => {
+    it('project removes a given document - removeDocument()', () => {
       const project = new Project(designer)
       project.open(formSchema)
       expect(project).toBeTruthy()
@@ -298,7 +298,7 @@ describe('schema 生成节点模型测试', () => {
   })
 
   describe('block ❌ | component ❌ | slot ✅', () => {
-    it('基本的节点模型初始化，模型导出，初始化传入 schema', () => {
+    it('node model initialization and export, schema passed to the constructor', () => {
       const formSchemaWithSlot = set(
         cloneDeep(formSchema),
         'children[0].children[0].props.title.type',
@@ -312,13 +312,11 @@ describe('schema 生成节点模型测试', () => {
       const { currentDocument } = project
       const { nodesMap } = currentDocument!
       const ids = getIdsFromSchema(formSchema)
-      // 目前每个 slot 会新增（1 + children.length）个节点
+      // Each slot currently adds (1 + children.length) nodes
       const expectedNodeCnt = ids.length + 2
       expect(nodesMap.size).toBe(expectedNodeCnt)
       // PageHeader
       expect(nodesMap.get('node_k1ow3cbd').slots).toHaveLength(1)
     })
   })
-
-  describe.skip('多 document 测试', () => {})
 })

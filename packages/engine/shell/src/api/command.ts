@@ -4,6 +4,7 @@ import type {
   IPublicModelPluginContext,
   IPublicTypeCommand,
   IPublicTypeCommandHandlerArgs,
+  IPublicTypeDisposable,
   IPublicTypeListCommand,
 } from '@cdlab996/lowcode-types'
 import { commandSymbol, pluginContextSymbol } from '../symbols'
@@ -55,7 +56,9 @@ export class Command implements IPublicApiCommand {
     this[commandSymbol].unregisterCommand(name)
   }
 
-  onCommandError(callback: (name: string, error: Error) => void): void {
-    this[commandSymbol].onCommandError(callback)
+  onCommandError(
+    callback: (name: string, error: Error) => void,
+  ): IPublicTypeDisposable {
+    return this[commandSymbol].onCommandError(callback)
   }
 }

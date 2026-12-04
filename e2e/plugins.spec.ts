@@ -1,21 +1,31 @@
-import { expect, test } from '@playwright/test'
-import { clearPage, collectErrors, openDesigner } from './designer'
+import {
+  clearPage,
+  collectErrors,
+  expect,
+  isVue,
+  openDesigner,
+  showPanel,
+  test,
+} from './designer'
 
-test('creates a data source in the data source pane', async ({ page }) => {
+test('creates a data source in the data source pane', async ({
+  page,
+  runtime,
+}) => {
   const errors = collectErrors(page)
-  await openDesigner(page, 3)
+  await openDesigner(page, runtime)
   await clearPage(page)
-  await page.evaluate(() =>
-    window.LowCodeEngine.skeleton.showPanel('dataSourcePane'),
-  )
+  await showPanel(page, 'dataSourcePane')
   const pane = page.locator('.lowcode-plugin-datasource-pane-container')
   await pane.getByRole('button', { name: '新建' }).hover()
   await page.getByRole('menuitem', { name: 'jsonp' }).click()
 
   const detail = page.locator('.lowcode-plugin-datasource-pane-detail')
   await expect(detail).toContainText('创建数据源 jsonp')
-  // the jsonp type adds its own options to the base form
-  await expect(detail.getByLabel('回调参数名')).toBeVisible()
+  // the jsonp type of the Vue runtimes adds its own options to the base form
+  if (isVue(runtime)) {
+    await expect(detail.getByLabel('回调参数名')).toBeVisible()
+  }
   await detail.getByLabel('数据源 ID').fill('users')
   await detail.getByLabel('请求地址').fill('/api/users')
   // no request from the canvas
@@ -70,11 +80,9 @@ test('creates a data source in the data source pane', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('styles the components pane', async ({ page }) => {
-  await openDesigner(page, 3)
-  await page.evaluate(() =>
-    window.LowCodeEngine.skeleton.showPanel('componentsPane'),
-  )
+test('styles the components pane', async ({ page, runtime }) => {
+  await openDesigner(page, runtime)
+  await showPanel(page, 'componentsPane')
   const card = page.locator('.lowcode-component-panel .snippet').first()
   await expect(card).toBeVisible()
   // the plugin's own CSS is loaded: three cards per row

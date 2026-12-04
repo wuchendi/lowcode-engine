@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import {
   nativeSelectionEnabled,
   setNativeSelection,
@@ -5,7 +6,7 @@ import {
 
 describe('setNativeSelection', () => {
   beforeEach(() => {
-    // 在每个测试运行之前重置nativeSelectionEnabled的值
+    // Reset nativeSelectionEnabled before each test
     setNativeSelection(true)
   })
 

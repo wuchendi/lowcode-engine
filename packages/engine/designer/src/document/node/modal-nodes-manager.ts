@@ -123,6 +123,8 @@ export class ModalNodesManager implements IModalNodesManager {
   }
 
   setNodes() {
+    Object.values(this.nodeRemoveEvents).forEach((off: any) => off())
+    this.nodeRemoveEvents = {}
     const nodes = getModalNodes(this.page.rootNode!)
     this.modalNodes = nodes
     this.modalNodes.forEach((node: INode) => {

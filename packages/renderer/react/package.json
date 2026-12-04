@@ -64,10 +64,8 @@
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
-    "@types/react-test-renderer": "catalog:react-renderer",
     "react": "catalog:react",
     "react-dom": "catalog:react",
-    "react-test-renderer": "catalog:react-renderer",
     "tsdown": "catalog:dev",
     "vite": "catalog:dev"
   },

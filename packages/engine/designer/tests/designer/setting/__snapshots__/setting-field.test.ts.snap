@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`setting-field 测试 > 纯粹的 UnitTest > 常规方法 1`] = `
+exports[`SettingField > standalone unit > common methods 1`] = `
 {
   "extraProps": {
     "defaultValue": "NORMAL",

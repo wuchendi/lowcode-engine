@@ -38,7 +38,7 @@ beforeAll(() => {
   designer = new Designer({})
 })
 
-describe('schema 生成节点模型测试', () => {
+describe('node model built from schema', () => {
   describe('block ❌ | component ❌ | slot ❌', () => {
     let project: IProject
     beforeEach(() => {
@@ -50,7 +50,7 @@ describe('schema 生成节点模型测试', () => {
     afterEach(() => {
       project.unload()
     })
-    it('基本的节点模型初始化，模型导出', () => {
+    it('node model initialization and export', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const nodesMap = currentDocument?.nodesMap
@@ -70,13 +70,13 @@ describe('schema 生成节点模型测试', () => {
       const exportSchema = currentDocument?.export(1)
       expect(getIdsFromSchema(exportSchema).length).toBe(expectedNodeCnt)
       nodesMap.forEach((node) => {
-        // 触发 getter
+        // Trigger the getter
         node.settingEntry
       })
       expect(mockCreateSettingEntry).toBeCalledTimes(expectedNodeCnt)
     })
 
-    it('基本的节点模型初始化，节点深度', () => {
+    it('node model initialization, node depth', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const getNode = currentDocument?.getNode.bind(currentDocument)
@@ -112,12 +112,12 @@ describe('schema 生成节点模型测试', () => {
       expect(textFieldNode?.getZLevelTop(1)).toEqual(rootContentNode)
       expect(textFieldNode?.getZLevelTop(0)).toEqual(pageNode)
 
-      // 异常情况
+      // Error cases
       expect(textFieldNode?.getZLevelTop(8)).toBeNull()
       expect(textFieldNode?.getZLevelTop(-1)).toBeNull()
     })
 
-    it('基本的节点模型初始化，节点父子、兄弟相关方法', () => {
+    it('node model initialization, parent / child / sibling methods', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const getNode = currentDocument.getNode.bind(currentDocument)
@@ -162,7 +162,7 @@ describe('schema 生成节点模型测试', () => {
       expect(rootContentNode?.getRoot()).toBe(pageNode)
     })
 
-    it('基本的节点模型初始化，节点新建、删除等事件', () => {
+    it('node model initialization, node create / destroy events', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const getNode = currentDocument?.getNode.bind(currentDocument)
@@ -203,49 +203,37 @@ describe('schema 生成节点模型测试', () => {
       offDestroy()
     })
 
-    it.skip('基本的节点模型初始化，节点插入等方法', () => {
+    it('insertBefore / insertAfter place nodes relative to a reference node', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const getNode = currentDocument.getNode.bind(currentDocument)
 
       const formNode = getNode('form')
-      const node1 = currentDocument.createNode({
-        componentName: 'TextInput',
-        props: {
-          propA: 'haha',
-        },
-      })
-      const node2 = currentDocument.createNode({
-        componentName: 'TextInput',
-        props: {
-          propA: 'heihei',
-        },
-      })
-      const node3 = currentDocument.createNode({
-        componentName: 'TextInput',
-        props: {
-          propA: 'heihei2',
-        },
-      })
-      const node4 = currentDocument.createNode({
-        componentName: 'TextInput',
-        props: {
-          propA: 'heihei3',
-        },
-      })
+      const [node1, node2, node3, node4] = ['a', 'b', 'c', 'd'].map((propA) =>
+        currentDocument.createNode({
+          componentName: 'TextInput',
+          props: { propA },
+        }),
+      )
+      expect(formNode?.children?.length).toBe(3)
 
+      // without a reference node both methods append
       formNode?.insertBefore(node2)
-      // formNode?.insertBefore(node1, node2);
-      // formNode?.insertAfter(node3);
-      // formNode?.insertAfter(node4, node3);
+      formNode?.insertBefore(node1, node2)
+      formNode?.insertAfter(node3)
+      formNode?.insertAfter(node4, node3)
 
-      expect(formNode?.children?.get(0)).toBe(node1)
-      expect(formNode?.children?.get(1)).toBe(node2)
-      // expect(formNode?.children?.get(5)).toBe(node3);
-      // expect(formNode?.children?.get(6)).toBe(node4);
+      expect(formNode?.children?.length).toBe(7)
+      expect(formNode?.children?.get(3)).toBe(node1)
+      expect(formNode?.children?.get(4)).toBe(node2)
+      expect(formNode?.children?.get(5)).toBe(node3)
+      expect(formNode?.children?.get(6)).toBe(node4)
+      ;[node1, node2, node3, node4].forEach((node) => {
+        expect(node.parent).toBe(formNode)
+      })
     })
 
-    it('基本的节点模型初始化，节点其他方法', () => {
+    it('node model initialization, other node methods', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const getNode = currentDocument.getNode.bind(currentDocument)
@@ -257,7 +245,7 @@ describe('schema 生成节点模型测试', () => {
       expect(pageNode?.title).toBe("hey, i' a page!")
     })
 
-    describe('节点新增（insertNode）', () => {
+    describe('add nodes (insertNode)', () => {
       let project: Project
       beforeEach(() => {
         project = new Project(designer, {
@@ -265,7 +253,7 @@ describe('schema 生成节点模型测试', () => {
         })
         project.open()
       })
-      it('场景一：插入 NodeSchema，不指定 index', () => {
+      it('scenario 1: insert a NodeSchema without index', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -289,11 +277,11 @@ describe('schema 生成节点模型测试', () => {
           propA: 'haha',
           propB: 3,
         })
-        // TODO: 把 checkId 的 commit pick 过来
+        // TODO: port the checkId commit
         // expect(nodesMap.get('nodeschema-id1').componentName).toBe('TextInput');
       })
 
-      it('场景一：插入 NodeSchema，指定 index: 0', () => {
+      it('scenario 1: insert a NodeSchema at index 0', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -320,11 +308,11 @@ describe('schema 生成节点模型测试', () => {
           propA: 'haha',
           propB: 3,
         })
-        // TODO: 把 checkId 的 commit pick 过来
+        // TODO: port the checkId commit
         // expect(nodesMap.get('nodeschema-id1').componentName).toBe('TextInput');
       })
 
-      it('场景一：插入 NodeSchema，指定 index: 1', () => {
+      it('scenario 1: insert a NodeSchema at index 1', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -351,11 +339,11 @@ describe('schema 生成节点模型测试', () => {
           propA: 'haha',
           propB: 3,
         })
-        // TODO: 把 checkId 的 commit pick 过来
+        // TODO: port the checkId commit
         // expect(nodesMap.get('nodeschema-id1').componentName).toBe('TextInput');
       })
 
-      it('场景一：插入 NodeSchema，有 children', () => {
+      it('scenario 1: insert a NodeSchema with children', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -395,45 +383,32 @@ describe('schema 生成节点模型测试', () => {
         )
       })
 
-      it.skip('场景一：插入 NodeSchema，id 与现有 schema 里的 id 重复', () => {
+      it('scenario 1: insert a NodeSchema whose id already exists gets a new id', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
         const nodesMap = currentDocument?.nodesMap
         const formNode = nodesMap?.get('form')
-        formNode &&
-          currentDocument?.insertNode(formNode, {
-            componentName: 'TextInput',
-            id: 'nodeschema-id1',
-            props: {
-              propA: 'haha',
-              propB: 3,
-            },
-          })
-        expect(nodesMap?.get('nodeschema-id1')?.componentName).toBe('TextInput')
+        const existingNode = nodesMap?.get('node_k1ow3cbn')
+        const inserted = currentDocument?.insertNode(formNode!, {
+          componentName: 'TextInput',
+          id: 'node_k1ow3cbn',
+          props: {
+            propA: 'haha',
+            propB: 3,
+          },
+        })
+        expect(inserted?.componentName).toBe('TextInput')
+        expect(inserted?.id).toBeTruthy()
+        expect(inserted?.id).not.toBe('node_k1ow3cbn')
+        expect(nodesMap?.get(inserted!.id)).toBe(inserted)
+        expect(nodesMap?.get('node_k1ow3cbn')).toBe(existingNode)
+        expect(existingNode?.componentName).toBe('Button')
+        expect(formNode?.children?.get(3)).toBe(inserted)
         expect(nodesMap?.size).toBe(ids.length + 1)
       })
 
-      it.skip('场景一：插入 NodeSchema，id 与现有 schema 里的 id 重复，但关闭了 id 检测器', () => {
-        expect(project).toBeTruthy()
-        const ids = getIdsFromSchema(formSchema)
-        const { currentDocument } = project
-        const nodesMap = currentDocument?.nodesMap
-        const formNode = nodesMap?.get('form')
-        formNode &&
-          currentDocument?.insertNode(formNode, {
-            componentName: 'TextInput',
-            id: 'nodeschema-id1',
-            props: {
-              propA: 'haha',
-              propB: 3,
-            },
-          })
-        expect(nodesMap?.get('nodeschema-id1')?.componentName).toBe('TextInput')
-        expect(nodesMap?.size).toBe(ids.length + 1)
-      })
-
-      it('场景二：插入 Node 实例', () => {
+      it('scenario 2: insert a Node instance', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -452,7 +427,7 @@ describe('schema 生成节点模型测试', () => {
         expect(nodesMap?.size).toBe(ids.length + 1)
       })
 
-      it('场景三：插入 JSExpression', () => {
+      it('scenario 3: insert a JSExpression', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -469,7 +444,7 @@ describe('schema 生成节点模型测试', () => {
         //   value: 'just a expression'
         // });
       })
-      it('场景四：插入 string', () => {
+      it('scenario 4: insert a string', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -482,7 +457,7 @@ describe('schema 生成节点模型测试', () => {
       })
     })
 
-    describe('节点新增（insertNodes）', () => {
+    describe('add nodes (insertNodes)', () => {
       let project: Project
       beforeEach(() => {
         project = new Project(designer, {
@@ -490,7 +465,7 @@ describe('schema 生成节点模型测试', () => {
         })
         project.open()
       })
-      it('场景一：插入 NodeSchema，指定 index', () => {
+      it('scenario 1: insert NodeSchemas at an index', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -534,7 +509,7 @@ describe('schema 生成节点模型测试', () => {
         })
       })
 
-      it('场景二：插入 Node 实例，指定 index', () => {
+      it('scenario 2: insert Node instances at an index', () => {
         expect(project).toBeTruthy()
         const ids = getIdsFromSchema(formSchema)
         const { currentDocument } = project
@@ -576,7 +551,7 @@ describe('schema 生成节点模型测试', () => {
   })
 
   describe('block ❌ | component ❌ | slot ✅', () => {
-    it('基本的 slot 创建', () => {
+    it('basic slot creation', () => {
       const formSchemaWithSlot = set(
         cloneDeep(formSchema),
         'children[0].children[0].props.title.type',
@@ -590,7 +565,7 @@ describe('schema 生成节点模型测试', () => {
       const { currentDocument } = project
       const nodesMap = currentDocument?.nodesMap
       const ids = getIdsFromSchema(formSchema)
-      // 目前每个 slot 会新增（1 + children.length）个节点
+      // Each slot currently adds (1 + children.length) nodes
       const expectedNodeCnt = ids.length + 2
       expect(nodesMap?.size).toBe(expectedNodeCnt)
       // PageHeader

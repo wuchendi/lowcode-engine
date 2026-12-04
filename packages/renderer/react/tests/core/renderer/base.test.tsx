@@ -1,3 +1,4 @@
+import { render } from '@testing-library/react'
 import {
   Component,
   createContext,
@@ -34,7 +35,6 @@ import baseRendererFactory from '../../../src/core/renderer/base'
 import type { IBaseRendererProps } from '../../../src/core/types'
 import schema from '../fixtures/schema/basic'
 import components from '../utils/components'
-import TestRenderer from '../utils/test-renderer'
 
 describe('Base Render factory', () => {
   it('customBaseRenderer logic works', () => {
@@ -90,7 +90,7 @@ describe('Base Render methods', () => {
 
     // const originalUtils = jest.requireActual('../../../src/core/utils');
     // mockParseExpression.mockImplementation(originalUtils.parseExpression);
-    const component = TestRenderer.create(
+    const component = render(
       <RendererClass
         __schema={mockSchema}
         components={components as any}

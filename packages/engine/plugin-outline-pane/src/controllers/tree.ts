@@ -1,5 +1,6 @@
 import type {
   IPublicModelNode,
+  IPublicTypeDisposable,
   IPublicTypePropChangeOptions,
 } from '@cdlab996/lowcode-types'
 import type { IOutlinePanelPluginContext, TreeMaster } from './tree-master'
@@ -11,6 +12,8 @@ export class Tree {
   private changeListeners = new Set<() => void>()
 
   private changeFrame = 0
+
+  private disposers: IPublicTypeDisposable[] = []
 
   /** Calls `fn` (once per frame) when a node of the tree changes. */
   onChange(fn: () => void): () => void {
@@ -47,37 +50,45 @@ export class Tree {
     const doc = this.pluginContext.project.currentDocument
     this.id = doc?.id
 
-    doc?.onChangeNodeChildren((info: { node: IPublicModelNode }) => {
-      const { node } = info
-      const treeNode = this.getTreeNodeById(node.id)
-      treeNode?.notifyExpandableChanged()
-    })
+    if (!doc) return
+    this.disposers = [
+      doc.onChangeNodeChildren((info: { node: IPublicModelNode }) => {
+        const { node } = info
+        const treeNode = this.getTreeNodeById(node.id)
+        treeNode?.notifyExpandableChanged()
+      }),
+      doc.onRemoveNode((node: IPublicModelNode) => {
+        this.treeNodesMap.delete(node.id)
+      }),
+      doc.history.onChangeCursor(() => {
+        this.root?.notifyExpandableChanged()
+      }),
+      doc.onChangeNodeProp((info: IPublicTypePropChangeOptions) => {
+        const { node, key } = info
+        const treeNode = this.getTreeNodeById(node.id)
+        if (key === '___title___') {
+          treeNode?.notifyTitleLabelChanged()
+        } else if (key === '___condition___') {
+          treeNode?.notifyConditionChanged()
+        } else if (key === '___loop___') {
+          treeNode?.notifyLoopChanged()
+        }
+      }),
+      doc.onChangeNodeVisible((node: IPublicModelNode, visible: boolean) => {
+        const treeNode = this.getTreeNodeById(node.id)
+        treeNode?.setHidden(!visible)
+      }),
+      doc.onImportSchema(() => {
+        this.treeNodesMap = new Map<string, TreeNode>()
+        this.notifyChange()
+      }),
+    ]
+  }
 
-    doc?.history.onChangeCursor(() => {
-      this.root?.notifyExpandableChanged()
-    })
-
-    doc?.onChangeNodeProp((info: IPublicTypePropChangeOptions) => {
-      const { node, key } = info
-      const treeNode = this.getTreeNodeById(node.id)
-      if (key === '___title___') {
-        treeNode?.notifyTitleLabelChanged()
-      } else if (key === '___condition___') {
-        treeNode?.notifyConditionChanged()
-      } else if (key === '___loop___') {
-        treeNode?.notifyLoopChanged()
-      }
-    })
-
-    doc?.onChangeNodeVisible((node: IPublicModelNode, visible: boolean) => {
-      const treeNode = this.getTreeNodeById(node.id)
-      treeNode?.setHidden(!visible)
-    })
-
-    doc?.onImportSchema(() => {
-      this.treeNodesMap = new Map<string, TreeNode>()
-      this.notifyChange()
-    })
+  /** Releases the document subscriptions of the tree. */
+  dispose() {
+    for (const dispose of this.disposers) dispose()
+    this.disposers = []
   }
 
   setNodeSelected(nodeId: string): void {

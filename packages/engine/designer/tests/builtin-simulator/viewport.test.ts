@@ -7,7 +7,7 @@ import type { DocumentModel } from '../../src/document/document-model'
 import type { Project } from '../../src/project/project'
 import { delay, getMockElement, getMockWindow } from '../utils'
 
-describe('Viewport 测试', () => {
+describe('Viewport', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -41,7 +41,7 @@ describe('Viewport 测试', () => {
     viewport = null
   })
 
-  it('基本函数测试', async () => {
+  it('basic methods', async () => {
     const rect = {
       width: 500,
       height: 500,
@@ -150,7 +150,7 @@ describe('Viewport 测试', () => {
 
     const mockWindow = getMockWindow()
     viewport.setScrollTarget(mockWindow)
-    // TODO: 待 mock
+    // TODO: needs a mock
     viewport.scrollTarget
     // expect(viewport.scrollTarget).toBe(mockWindow);
 
@@ -160,7 +160,7 @@ describe('Viewport 测试', () => {
     // viewport._scrollTarget.top = 1234;
     mockWindow.triggerEventListener('scroll')
     expect(viewport.scrolling).toBeTruthy()
-    // TODO: 待 mock
+    // TODO: needs a mock
     viewport.scrollX
     viewport.scrollY
     // expect(viewport.scrollX).toBe(123);

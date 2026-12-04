@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import Vue, { nextTick } from 'vue'
-import type { MountedRenderer } from '../../vue-core/tests/helpers/mount-renderer'
-import { mountRenderer } from '../../vue-core/tests/helpers/mount-renderer'
+import { nextTick } from 'vue'
+import { getAdapter } from '../../src'
+import type { MountedRenderer } from '../helpers/mount-renderer'
+import { mountRenderer } from '../helpers/mount-renderer'
 
 type Listener = (info: {
   key: string
@@ -22,16 +23,26 @@ describe('design mode prop unset and then set again', () => {
 
   it('keeps reacting to the prop afterwards', async () => {
     const calls: string[] = []
-    Vue.directive('probe', {
-      bind: (_el, binding) => {
-        calls.push(`bind:${binding.value}`)
-      },
-      update: (_el, binding) => {
-        calls.push(`update:${binding.oldValue}->${binding.value}`)
-      },
-      unbind: () => {
-        calls.push('unbind')
-      },
+    const bind = (_el: Element, binding: { value: unknown }) => {
+      calls.push(`bind:${binding.value}`)
+    }
+    const update = (
+      _el: Element,
+      binding: { value: unknown; oldValue: unknown },
+    ) => {
+      calls.push(`update:${binding.oldValue}->${binding.value}`)
+    }
+    const unbind = () => {
+      calls.push('unbind')
+    }
+    // Vue 2 hook names, then Vue 3 ones
+    getAdapter().registerDirective('probe', {
+      bind,
+      update,
+      unbind,
+      mounted: bind,
+      updated: update,
+      unmounted: unbind,
     })
 
     const expression = { type: 'JSExpression', value: 'this.flag', mock: false }

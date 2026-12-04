@@ -1,9 +1,20 @@
 import { defineConfig, devices } from '@playwright/test'
+import type { Runtime } from './e2e/designer'
 
 /** The running designer, or the preview of its build (`pnpm build:designer`). */
 const baseURL = process.env.DESIGNER_URL ?? 'http://localhost:5577'
 
-export default defineConfig({
+/**
+ * One project per designer runtime. Tests tagged `@vue`, `@vue3` or `@react`
+ * cover behaviour of those runtimes only; the others run in every project.
+ */
+const runtimes: { runtime: Runtime; grepInvert: RegExp }[] = [
+  { runtime: 'vue2', grepInvert: /@react|@vue3/ },
+  { runtime: 'vue3', grepInvert: /@react/ },
+  { runtime: 'react', grepInvert: /@vue/ },
+]
+
+export default defineConfig<{ runtime: Runtime }>({
   testDir: './e2e',
   // The designer loads the engine, the renderer and the materials on every page
   timeout: 5 * 60_000,
@@ -17,10 +28,11 @@ export default defineConfig({
     viewport: { width: 1440, height: 900 },
     trace: 'retain-on-failure',
   },
-  projects: [
-    { name: 'vue', testIgnore: /react\//, use: { baseURL } },
-    { name: 'react', testMatch: /react\/.*\.spec\.ts/, use: { baseURL } },
-  ],
+  projects: runtimes.map(({ runtime, grepInvert }) => ({
+    name: runtime,
+    grepInvert,
+    use: { baseURL, runtime },
+  })),
   webServer: process.env.DESIGNER_URL
     ? undefined
     : {

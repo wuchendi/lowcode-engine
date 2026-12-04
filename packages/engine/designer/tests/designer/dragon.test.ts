@@ -16,7 +16,7 @@ import type { DocumentModel } from '../../src/document/document-model'
 import type { Project } from '../../src/project/project'
 import formSchema from '../fixtures/schema/form'
 
-describe('Dragon 测试', () => {
+describe('Dragon', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -44,41 +44,97 @@ describe('Dragon 测试', () => {
     dragon = null
   })
 
-  it.skip('drag NodeData', () => {
+  it('drag NodeData with the drag API', () => {
     const dragStartMockFn = vi.fn()
     const dragMockFn = vi.fn()
     const dragEndMockFn = vi.fn()
 
-    dragon.onDragstart((e) => {
-      console.log('start', e, e.originalEvent, e.originalEvent.clientX)
-    })
-
-    dragon.onDrag((e) => {
-      console.log('drag', e, e.originalEvent, e.originalEvent.clientX)
-    })
-
-    dragon.onDragend((e) => {
-      console.log('end', e, e.originalEvent)
-    })
+    const offDragStart = dragon.onDragstart(dragStartMockFn)
+    const offDrag = dragon.onDrag(dragMockFn)
+    const offDragEnd = dragon.onDragend(dragEndMockFn)
 
     dragon.boost(
       {
         type: IPublicEnumDragObjectType.NodeData,
         data: [{ componentName: 'Button' }],
       },
-      new Event('dragstart', { clientX: 100, clientY: 100 }),
+      new MouseEvent('dragstart', { clientX: 100, clientY: 100 }),
     )
 
-    fireEvent.dragOver(document, { clientX: 108, clientY: 108 })
-    fireEvent.dragEnd(document, { clientX: 118, clientY: 118 })
+    // a drag API boost starts dragging at once, without a shake
+    expect(dragStartMockFn).toHaveBeenCalledTimes(1)
+    expect(dragon.dragging).toBeTruthy()
+
+    fireEvent(
+      document,
+      new MouseEvent('dragover', { clientX: 108, clientY: 108 }),
+    )
+    fireEvent(
+      document,
+      new MouseEvent('dragover', { clientX: 110, clientY: 110 }),
+    )
+    expect(dragMockFn).toHaveBeenCalledTimes(2)
+
+    fireEvent(
+      document,
+      new MouseEvent('dragend', { clientX: 118, clientY: 118 }),
+    )
+    expect(dragEndMockFn).toHaveBeenCalledTimes(1)
+    expect(dragEndMockFn.mock.calls[0][0].dragObject.data).toEqual([
+      { componentName: 'Button' },
+    ])
+    expect(dragon.dragging).toBeFalsy()
+
+    // the listeners are gone after the drag ends
+    fireEvent(
+      document,
+      new MouseEvent('dragover', { clientX: 120, clientY: 120 }),
+    )
+    expect(dragMockFn).toHaveBeenCalledTimes(2)
+
+    offDragStart()
+    offDrag()
+    offDragEnd()
   })
 
-  it.skip('drag Node', () => {
-    console.log(new MouseEvent('mousedown', { clientX: 1 }).clientX)
-    // console.log(new Event('mousedown', { clientX: 1 }).clientX);
-    // console.log(new Event('drag', { clientX: 1 }).clientX);
-    // console.log(new CustomEvent('drag', { clientX: 1 }).clientX);
-    console.log(document.createEvent('dragstart', { clientX: 1 }).clientX)
+  it('drag Node with the drag API', () => {
+    const dragStartMockFn = vi.fn()
+    const dragMockFn = vi.fn()
+    const dragEndMockFn = vi.fn()
+
+    const offDragStart = dragon.onDragstart(dragStartMockFn)
+    const offDrag = dragon.onDrag(dragMockFn)
+    const offDragEnd = dragon.onDragend(dragEndMockFn)
+
+    const node = doc.getNode('node_k1ow3cbn')
+    dragon.boost(
+      {
+        type: IPublicEnumDragObjectType.Node,
+        nodes: [node],
+      },
+      new MouseEvent('dragstart', { clientX: 100, clientY: 100 }),
+    )
+
+    expect(dragStartMockFn).toHaveBeenCalledTimes(1)
+
+    fireEvent(
+      document,
+      new MouseEvent('dragover', { clientX: 108, clientY: 108 }),
+    )
+    expect(dragMockFn).toHaveBeenCalledTimes(1)
+    expect(dragMockFn.mock.calls[0][0].dragObject.nodes).toEqual([node])
+
+    fireEvent(
+      document,
+      new MouseEvent('dragend', { clientX: 118, clientY: 118 }),
+    )
+    expect(dragEndMockFn).toHaveBeenCalledTimes(1)
+    expect(dragEndMockFn.mock.calls[0][0].copy).toBe(false)
+    expect(dragon.designer.dropLocation).toBeUndefined()
+
+    offDragStart()
+    offDrag()
+    offDragEnd()
   })
 
   it('mouse NodeData', () => {
@@ -126,7 +182,7 @@ describe('Dragon 测试', () => {
       new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
     )
 
-    // mouseDown 模式正常不会触发 dragStart 事件，除非 shaken 型
+    // mouseDown mode does not fire dragStart until the pointer shakes
     expect(dragStartMockFn).not.toHaveBeenCalled()
 
     fireEvent.mouseMove(document, { clientX: 108, clientY: 108 })
@@ -222,11 +278,11 @@ describe('Dragon 测试', () => {
 
     const offFrom = dragon.from(document, mockBoostFn)
 
-    // 无用 mouseDown，无效的按钮
+    // Ignored mouseDown: wrong button
     fireEvent.mouseDown(document, { button: 2 })
     expect(dragStartMockFn).not.toHaveBeenCalled()
 
-    // 无用 mouseDown，无效的 dragObject
+    // Ignored mouseDown: invalid dragObject
     fireEvent.mouseDown(document, { clientX: 100, clientY: 100 })
     expect(dragStartMockFn).not.toHaveBeenCalled()
 
@@ -314,12 +370,12 @@ describe('Dragon 测试', () => {
 
     const offFrom = dragon.from(document, mockBoostFn)
 
-    // TODO: 想办法 mock 一个 iframe.currentDocument
+    // TODO: find a way to mock iframe.currentDocument
     fireEvent.mouseDown(document, { clientX: 100, clientY: 100 })
   })
 })
 
-describe('导出的其他函数', () => {
+describe('exported helpers', () => {
   it('isLocateEvent', () => {
     expect(isLocateEvent({ type: 'LocateEvent' })).toBeTruthy()
   })

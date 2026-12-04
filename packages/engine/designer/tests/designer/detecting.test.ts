@@ -1,6 +1,6 @@
 import { Detecting } from '../../src/designer/detecting'
 
-it('Detecting 测试', () => {
+it('Detecting', () => {
   const fn = vi.fn()
   const detecting = new Detecting()
   detecting.onDetectingChange(fn)

@@ -44,7 +44,6 @@ export class TreeMaster {
     },
   ) {
     this.setPluginContext(pluginContext)
-    this.initEvent()
   }
 
   private setPluginContext(
@@ -78,6 +77,7 @@ export class TreeMaster {
     this.disposeEvents.forEach((d) => {
       d && d()
     })
+    this.disposeEvents = []
   }
 
   private initEvent() {
@@ -128,6 +128,7 @@ export class TreeMaster {
       }),
       project.onRemoveDocument((data: { id: string }) => {
         const { id } = data
+        this.treeMap.get(id)?.dispose()
         this.treeMap.delete(id)
       }),
     ]
@@ -156,7 +157,9 @@ export class TreeMaster {
   }
 
   purge() {
-    // todo others purge
+    this.disposeEvent()
+    this.treeMap.forEach((tree) => tree.dispose())
+    this.treeMap.clear()
   }
 
   onPluginContextChange(fn: () => void) {

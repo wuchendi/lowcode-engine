@@ -1,6 +1,5 @@
 import type { Frame, Page } from '@playwright/test'
-import { expect, test } from '@playwright/test'
-import { collectErrors, openDesigner } from './designer'
+import { collectErrors, expect, openDesigner, test } from './designer'
 
 const MARK = 'Vue 3 page button'
 
@@ -21,11 +20,11 @@ async function switchTo(page: Page, label: string, pageSelector: string) {
   return frame
 }
 
-test('switches between the runtimes, each with its own project', async ({
-  page,
-}) => {
+test('switches between the runtimes, each with its own project', {
+  tag: '@vue3',
+}, async ({ page }) => {
   const errors = collectErrors(page)
-  const vue = await openDesigner(page, 3)
+  const vue = await openDesigner(page, 'vue3')
   await page.evaluate((text) => {
     const doc = window.LowCodeEngine.project.currentDocument
     doc.insertNode(doc.root, { componentName: 'VanButton', props: { text } })

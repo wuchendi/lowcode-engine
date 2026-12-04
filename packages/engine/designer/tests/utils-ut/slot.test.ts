@@ -1,3 +1,4 @@
+// @vitest-environment node
 // @ts-nocheck
 import { includeSlot, removeSlot } from '../../src/utils/slot'
 
@@ -24,7 +25,7 @@ const mockNode = {
   ],
 }
 
-// 没有 slots
+// No slots
 const mockNode2 = {}
 
 it('includeSlot', () => {

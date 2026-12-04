@@ -1,6 +1,7 @@
 import type {
   IPublicTypeCommand,
   IPublicTypeCommandHandlerArgs,
+  IPublicTypeDisposable,
   IPublicTypeListCommand,
 } from '../type'
 
@@ -35,5 +36,7 @@ export interface IPublicApiCommand {
   /**
    * 注册错误处理回调函数
    */
-  onCommandError(callback: (name: string, error: Error) => void): void
+  onCommandError(
+    callback: (name: string, error: Error) => void,
+  ): IPublicTypeDisposable
 }

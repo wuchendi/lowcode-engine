@@ -34,7 +34,7 @@ designer uses change, it rebuilds that package and the packages built on it. Ope
 | `pnpm lint`           | Biome lint and format check.                            |
 | `pnpm lint:type`      | Build, then type-check every package, configs and e2e.  |
 | `pnpm test`           | Vitest: every project (see Tests).                      |
-| `pnpm test:e2e`       | Playwright checks of the designer builds (see Tests).   |
+| `pnpm test:e2e`       | Playwright: every designer runtime (see Tests).         |
 | `pnpm check:publint`  | Lint the packed manifests of the public packages.       |
 | `pnpm format`         | Format with Biome.                                      |
 | `pnpm clean`          | Remove `node_modules` and build outputs (then install). |
@@ -58,35 +58,41 @@ included) form no cycles; pnpm warns when one appears.
 
 `vitest.config.ts` defines these projects:
 
-| Project        | Runs                                                                                                                                                                                          |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, plugin-command, utils) and the React renderer (react-core, react, react-simulator), each rooted in its package, jsdom |
-| `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter, plus the adapter's own suites                                                       |
-| `plugins`      | pure modules of the designer plugins                                                                                                                                                          |
-| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                    |
-| `materials`    | the metas of each material against its component library, and its README                                                                                                                      |
-| `tools`        | the code generator, the material builder and the scaffold                                                                                                                                     |
+| Project        | Runs                                                                                                                                                                                                        | Environment, pool                         |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, plugin-command, plugin-outline-pane, utils) and the React renderer (react-core, react, react-simulator), each rooted in its package | jsdom (`engine-utils`: node), `vmThreads` |
+| `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter, plus the adapter's own suites                                                                     | jsdom, `vmThreads`                        |
+| `plugins`      | pure modules of the designer plugins                                                                                                                                                                        | node, forks                               |
+| `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                                  | node, forks                               |
+| `materials`    | the metas of each material against its component library, and its README                                                                                                                                    | node, forks                               |
+| `tools`        | the code generator, the material builder and the scaffold                                                                                                                                                   | node, forks                               |
+
+A suite overrides its project's environment with a
+`// @vitest-environment node|jsdom` first line: pure-logic suites run in node,
+only suites that need a DOM run in jsdom. The `vmThreads` pool sets up one
+jsdom per file without starting a worker per file.
 
 A change to the core is done when both `vue2` and `vue3` pass.
 `packages/renderer/vue-core/tests/conformance` renders the same schemas with the
 renderer and with the generated code and compares them: extend it when
 adding a schema feature.
 
-`e2e/` holds the Playwright checks of the designer builds, in two projects.
-`react` (`e2e/react/`): the React runtime of the designer loads and renders its sample page,
-nothing is requested from third-party hosts, the components pane lists the
-antd materials, the snippet of every antd material component renders, an
-inserted component renders and shows in the settings pane, a saved page is
-restored on reload and renders in the preview. `vue`
-(the rest), on both Vue versions where it matters: the designer loads and renders, nothing is
-requested from third-party hosts, the code editor type-checks against the
-Vue typings, a canvas node is selected and edited with a setter, dialogs are
-centered, the snippet of every material component renders, code generation,
-project export / import / reset, the preview, the canvas context menu and
-locale, JSONP data sources, and materials added by their `assets.json`.
+`e2e/` holds one suite of Playwright checks of the designer build, run by
+three projects, one per runtime: `vue2`, `vue3` and `react` (the `runtime`
+option of `e2e/designer.ts`). In every runtime: the designer loads and renders
+its sample page, nothing is requested from third-party hosts, the snippet of
+every material component renders, code generation, project save / export /
+import / reset, the preview and the sample page's code, materials added by
+their `assets.json`, dialogs, the data source and components panes. Checks of
+behaviour one runtime has are tagged and selected by the projects' `grep`:
+`@vue` (the Vue typings, v-loading, setters, the canvas context menu and
+locale, JSONP data sources), `@vue3` (setter dialogs, the runtime switch, the
+Vue version of an imported project) and `@react` (pages, low-code components,
+blocks, outline, source panel, style setter, the generated project run by
+`e2e/react-codegen-app.sh`).
 `pnpm test:e2e` serves the designer build (`pnpm build:designer`, then the
-preview on port 5577), or runs against `DESIGNER_URL` when set; `--project
-vue|react` runs the checks of one runtime.
+preview on port 5577), or runs against `DESIGNER_URL` when set, in every
+runtime; `--project=vue2|vue3|react` runs the checks of one runtime.
 Install the browser once with `pnpm exec playwright install chromium`.
 
 ## Dependency catalogs

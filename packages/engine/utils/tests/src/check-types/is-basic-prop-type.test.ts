@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { isBasicPropType } from '../../../src'
 
 describe('test isBasicPropType ', () => {

@@ -1,5 +1,5 @@
+import { render as renderDom } from '@testing-library/react'
 import { act } from 'react'
-import renderer from '../utils/test-renderer'
 import '../utils/react-env-init'
 import rendererFactory from '../../../src/core/renderer/renderer'
 import components from '../utils/components'
@@ -25,7 +25,7 @@ async function render(schema: any, appHelper?: any) {
   let page: any
   let component: any
   await act(async () => {
-    component = renderer.create(
+    component = renderDom(
       <Renderer
         schema={schema}
         components={components as any}
@@ -43,8 +43,8 @@ async function render(schema: any, appHelper?: any) {
   return { component, page }
 }
 
-const textOf = (component: any) =>
-  component.root.findByType(components.Text).props.content
+/** The text the page's Text component renders. */
+const textOf = (component: any) => component.container.textContent
 
 describe('page data sources', () => {
   afterEach(() => {
@@ -134,7 +134,7 @@ describe('page data sources', () => {
       { requestHandlersMap: { custom } },
     )
     expect(custom).not.toHaveBeenCalled()
-    expect(textOf(component)).toBeUndefined()
+    expect(textOf(component)).toBe('')
   })
 
   it('runs dataHandler with the renderer as this and merges load params', async () => {
@@ -204,7 +204,7 @@ describe('page data sources', () => {
     expect(
       Object.keys(page.state).some((key) => key.startsWith('UNSTABLE_')),
     ).toBe(false)
-    expect(textOf(component)).toBeUndefined()
+    expect(textOf(component)).toBe('')
     await expect(page.dataSourceMap.user.load()).rejects.toBe(failure)
   })
 
@@ -297,7 +297,7 @@ describe('page data sources', () => {
       }
       const { component } = await render(schema, appHelper)
       await act(async () => {
-        component.update(
+        component.rerender(
           element(JSON.parse(JSON.stringify(schema)), appHelper, {
             locale: 'en-US',
             onCompGetCtx,
@@ -336,14 +336,14 @@ describe('page data sources', () => {
       const onCompGetCtx = (_schema: any, ctx: any) => {
         page = ctx
       }
-      const component = renderer.create(
+      const component = renderDom(
         element(pageSchema(userSource('/old')), appHelper, { onCompGetCtx }),
       )
       const oldItem = page.dataSourceMap.user
       expect(oldItem.status).toBe('loading')
 
       await act(async () => {
-        component.update(
+        component.rerender(
           element(pageSchema(userSource('/new')), appHelper, { onCompGetCtx }),
         )
       })
@@ -370,7 +370,7 @@ describe('page data sources', () => {
       const pending = deferred()
       const custom = vi.fn(async () => pending.promise)
       let page: any
-      const component = renderer.create(
+      const component = renderDom(
         element(
           pageSchema(userSource()),
           { requestHandlersMap: { custom } },

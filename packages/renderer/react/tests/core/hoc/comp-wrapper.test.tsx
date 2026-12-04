@@ -1,7 +1,7 @@
+import { render } from '@testing-library/react'
 import { Component, createElement } from 'react'
 import '../utils/react-env-init'
 import { compWrapper } from '../../../src/core/hoc'
-import renderer from '../utils/test-renderer'
 
 const Fault = (props: any) =>
   createElement('div', null, `fault: ${props.error?.message}`)
@@ -30,10 +30,10 @@ describe('compWrapper', () => {
     const Wrapped = compWrapper(Container, options)
     expect(Wrapped).toBe(Container)
 
-    const tree = renderer.create(createElement(Wrapped)).toJSON() as any
+    const { container } = render(createElement(Wrapped))
     spy.mockRestore()
 
-    expect(tree.children).toEqual(['fault: boom'])
+    expect(container.innerHTML).toBe('<div>fault: boom</div>')
   })
 
   it('keeps the error state of the component', () => {
@@ -54,8 +54,8 @@ describe('compWrapper', () => {
       own: true,
       engineRenderError: true,
     })
-    const tree = renderer.create(createElement(Wrapped)).toJSON() as any
+    const { container } = render(createElement(Wrapped))
     spy.mockRestore()
-    expect(tree.children).toEqual(['fault: boom'])
+    expect(container.innerHTML).toBe('<div>fault: boom</div>')
   })
 })

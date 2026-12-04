@@ -1,6 +1,12 @@
 import type { Locator, Page } from '@playwright/test'
-import { expect, test } from '@playwright/test'
-import { DIALOG, openDesigner } from './designer'
+import {
+  DIALOG,
+  expect,
+  openDesigner,
+  showPanel,
+  test,
+  topButton,
+} from './designer'
 
 /** The dialog box is centered in the viewport (within a few pixels). */
 async function expectCentered(page: Page, dialog: Locator) {
@@ -15,20 +21,19 @@ async function expectCentered(page: Page, dialog: Locator) {
   )
 }
 
-test('the new page dialog is centered', async ({ page }) => {
-  await openDesigner(page, 3)
-  await page.evaluate(() =>
-    window.LowCodeEngine.skeleton.showPanel('pagesPane'),
-  )
+test('the new page dialog is centered', async ({ page, runtime }) => {
+  await openDesigner(page, runtime)
+  await showPanel(page, 'pagesPane')
   await page.getByRole('button', { name: '新建页面' }).click()
   await expectCentered(page, page.locator(DIALOG).last())
 })
 
 test('the code generator dialog is centered and shows the code', async ({
   page,
+  runtime,
 }) => {
-  await openDesigner(page, 3)
-  await page.locator('.lc-top-area button', { hasText: '出码' }).click()
+  await openDesigner(page, runtime)
+  await topButton(page, '出码').click()
   const dialog = page.locator(DIALOG).filter({
     has: page.locator('.lowcode-code-generator'),
   })

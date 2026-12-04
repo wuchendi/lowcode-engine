@@ -1,10 +1,11 @@
-import { expect, test } from '@playwright/test'
-import { collectErrors } from '../designer'
+import { collectErrors, expect, test } from './designer'
 
 // The generated project of the sample, served by e2e/react-codegen-app.sh
 const url = process.env.CODEGEN_APP_URL
 
-test('runs the generated React project of the sample', async ({ page }) => {
+test('runs the generated React project of the sample', {
+  tag: '@react',
+}, async ({ page }) => {
   test.skip(!url, 'CODEGEN_APP_URL is set by e2e/react-codegen-app.sh')
   const errors = collectErrors(page)
   await page.goto(url as string)

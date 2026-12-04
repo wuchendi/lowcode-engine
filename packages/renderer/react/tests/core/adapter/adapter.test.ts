@@ -1,3 +1,4 @@
+// @vitest-environment node
 // @ts-nocheck
 import adapter from '../../../src/core/adapter'
 

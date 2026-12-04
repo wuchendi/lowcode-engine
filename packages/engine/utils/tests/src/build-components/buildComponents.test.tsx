@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import {
   accessLibrary,
   buildComponents,
@@ -305,14 +306,14 @@ describe('build-component', () => {
     expect(
       buildComponents(
         {
-          '@alilc/button': {
+          '@example/button': {
             Button,
           },
         },
         {
           Button: {
             componentName: 'Button',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: true,
             exportName: 'Button',
             subName: 'Button',
@@ -329,7 +330,7 @@ describe('build-component', () => {
     expect(
       buildComponents(
         {
-          '@alilc/button': {
+          '@example/button': {
             __esModule: true,
             default: Button,
           },
@@ -337,7 +338,7 @@ describe('build-component', () => {
         {
           Button: {
             componentName: 'Button',
-            package: '@alilc/button',
+            package: '@example/button',
           },
         },
         () => {},
@@ -351,14 +352,14 @@ describe('build-component', () => {
     expect(
       buildComponents(
         {
-          '@alilc/button': {
+          '@example/button': {
             WrapButton,
           },
         },
         {
           WrapButton: {
             componentName: 'WrapButton',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: true,
             exportName: 'WrapButton',
             subName: 'WrapButton',
@@ -375,12 +376,12 @@ describe('build-component', () => {
     expect(
       buildComponents(
         {
-          '@alilc/button': Button,
+          '@example/button': Button,
         },
         {
           Button: {
             componentName: 'Button',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: false,
           },
         },
@@ -395,7 +396,7 @@ describe('build-component', () => {
     expect(
       buildComponents(
         {
-          '@alilc/button': {
+          '@example/button': {
             Button,
             ButtonGroup,
           },
@@ -403,14 +404,14 @@ describe('build-component', () => {
         {
           Button: {
             componentName: 'Button',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: true,
             exportName: 'Button',
             subName: 'Button',
           },
           ButtonGroup: {
             componentName: 'ButtonGroup',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: true,
             exportName: 'ButtonGroup',
             subName: 'ButtonGroup',
@@ -428,21 +429,21 @@ describe('build-component', () => {
     expect(
       buildComponents(
         {
-          '@alilc/button': {
+          '@example/button': {
             ButtonGroup,
           },
         },
         {
           Button: {
             componentName: 'Button',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: true,
             exportName: 'ButtonGroup',
             subName: 'ButtonGroup.Button',
           },
           ButtonGroup: {
             componentName: 'ButtonGroup',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: true,
             exportName: 'ButtonGroup',
             subName: 'ButtonGroup',
@@ -460,19 +461,19 @@ describe('build-component', () => {
     expect(
       buildComponents(
         {
-          '@alilc/button': ButtonGroup,
+          '@example/button': ButtonGroup,
         },
         {
           Button: {
             componentName: 'Button',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: true,
             exportName: 'Button',
             subName: 'Button',
           },
           ButtonGroup: {
             componentName: 'ButtonGroup',
-            package: '@alilc/button',
+            package: '@example/button',
             destructuring: true,
             exportName: 'default',
             subName: 'default',
@@ -490,7 +491,7 @@ describe('build-component', () => {
     expect(
       buildComponents(
         {
-          '@alilc/button': Button,
+          '@example/button': Button,
         },
         {
           Button: null,
@@ -599,12 +600,12 @@ describe('build div component', () => {
   it('build div component', () => {
     const components = buildComponents(
       {
-        '@alilc/div': 'div',
+        '@example/div': 'div',
       },
       {
         div: {
           componentName: 'div',
-          package: '@alilc/div',
+          package: '@example/div',
         },
       },
       () => {},

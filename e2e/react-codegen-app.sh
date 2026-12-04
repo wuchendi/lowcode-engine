@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the generated React project of the designer sample (出码), installs
+# Downloads the generated React project of the designer sample (codegen), installs
 # it, builds it with Vite and runs its page in the served build. Runs in the
 # Playwright image with npm access; DESIGNER_URL points to the designer.
 set -euo pipefail
@@ -7,7 +7,7 @@ set -euo pipefail
 dir=$(mktemp -d)
 port=${CODEGEN_APP_PORT:-4173}
 
-CODEGEN_ZIP="$dir/app.zip" npx playwright test react/codegen.spec.ts \
+CODEGEN_ZIP="$dir/app.zip" npx playwright test codegen.spec.ts \
   --project=react --reporter=line
 python3 -m zipfile -e "$dir/app.zip" "$dir/app"
 
@@ -25,4 +25,4 @@ for _ in $(seq 1 30); do
 done
 
 CODEGEN_APP_URL="http://localhost:$port" npx playwright test \
-  react/codegen-app.spec.ts --project=react --reporter=line
+  codegen-app.spec.ts --project=react --reporter=line

@@ -30,7 +30,7 @@ afterEach(() => {
   project = null
 })
 
-describe('ModalNodesManager 方法测试', () => {
+describe('ModalNodesManager methods', () => {
   it('getModalNodes / getVisibleModalNode', () => {
     const mgr = doc.modalNodesManager
     const nodes = mgr.getModalNodes()
@@ -100,7 +100,7 @@ describe('ModalNodesManager 方法测试', () => {
   })
 })
 
-describe('其他方法', () => {
+describe('other methods', () => {
   it('getModalNodes - null', () => {
     expect(getModalNodes()).toEqual([])
   })

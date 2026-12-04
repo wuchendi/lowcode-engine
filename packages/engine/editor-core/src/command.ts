@@ -3,6 +3,7 @@ import type {
   IPublicModelPluginContext,
   IPublicTypeCommand,
   IPublicTypeCommandHandlerArgs,
+  IPublicTypeDisposable,
   IPublicTypeListCommand,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
@@ -90,7 +91,15 @@ export class Command
     })
   }
 
-  onCommandError(callback: (name: string, error: Error) => void): void {
+  onCommandError(
+    callback: (name: string, error: Error) => void,
+  ): IPublicTypeDisposable {
     this.commandErrors.push(callback)
+    return () => {
+      const index = this.commandErrors.indexOf(callback)
+      if (index > -1) {
+        this.commandErrors.splice(index, 1)
+      }
+    }
   }
 }

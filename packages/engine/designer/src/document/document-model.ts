@@ -495,7 +495,7 @@ export class DocumentModel
         this.internalRemoveAndPurgeNode(node, true)
       })
       this.rootNode?.import(schema as any, checkId)
-      this.modalNodesManager = new ModalNodesManager(this)
+      this.modalNodesManager.setNodes()
       // todo: select added and active track added
       if (drillDownNodeId) {
         this.drillDown(this.getNode(drillDownNodeId))

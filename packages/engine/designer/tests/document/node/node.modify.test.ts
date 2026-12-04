@@ -34,7 +34,7 @@ beforeAll(() => {
   designer = new Designer({})
 })
 
-describe('schema 生成节点模型测试', () => {
+describe('node model built from schema', () => {
   describe('block ❌ | component ❌ | slot ❌', () => {
     let project: Project
     beforeEach(() => {
@@ -43,7 +43,7 @@ describe('schema 生成节点模型测试', () => {
       })
       project.open()
     })
-    it('读取普通属性，string | number | object', () => {
+    it('read plain props, string | number | object', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const { nodesMap } = currentDocument
@@ -100,7 +100,7 @@ describe('schema 生成节点模型测试', () => {
       expect(idProp?.getValue()).toBe('extraPropA')
     })
 
-    it('修改普通属性，string | number | object，使用 Node 实例接口', () => {
+    it('modify plain props, string | number | object, via the Node API', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const { nodesMap } = currentDocument
@@ -167,7 +167,7 @@ describe('schema 生成节点模型测试', () => {
       })
     })
 
-    it('修改普通属性，string | number | object，使用 Props 实例接口', () => {
+    it('modify plain props, string | number | object, via the Props API', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const { nodesMap } = currentDocument
@@ -235,7 +235,7 @@ describe('schema 生成节点模型测试', () => {
       })
     })
 
-    it('修改普通属性，string | number | object，使用 Prop 实例接口', () => {
+    it('modify plain props, string | number | object, via the Prop API', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const { nodesMap } = currentDocument
@@ -311,7 +311,7 @@ describe('schema 生成节点模型测试', () => {
       })
       project.open()
     })
-    it('修改 slot 属性，初始存在 slot 属性名，正常生成节点模型', () => {
+    it('modify slot prop, existing slot prop builds the node model', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const { nodesMap } = currentDocument
@@ -356,7 +356,7 @@ describe('schema 生成节点模型测试', () => {
       expect(secondChildNode?.getPropValue('bool')).toBe(false)
     })
 
-    it('修改 slot 属性，初始存在 slot 属性名，关闭 slot', () => {
+    it('modify slot prop, existing slot prop, disable the slot', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const { nodesMap } = currentDocument
@@ -395,7 +395,7 @@ describe('schema 生成节点模型测试', () => {
       expect(formNode?.slots).toHaveLength(0)
     })
 
-    it('修改 slot 属性，初始存在 slot 属性名，同名覆盖 slot', () => {
+    it('modify slot prop, existing slot prop, same-name slot overrides', () => {
       expect(project).toBeTruthy()
       const { currentDocument } = project
       const { nodesMap } = currentDocument

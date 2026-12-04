@@ -16,7 +16,7 @@ export default {
     __initMethods__: {
       type: 'JSExpression',
       value:
-        "function (exports, module) { \"use strict\";\n\nexports.__esModule = true;\nexports.func1 = func1;\nexports.helloPage = helloPage;\n\nfunction func1() {\n  console.info('hello, this is a page function');\n}\n\nfunction helloPage() {\n  // 你可以这么调用其他函数\n  this.func1(); // 你可以这么调用组件的函数\n  // this.$('textField_xxx').getValue();\n  // 你可以这么使用「数据源面板」定义的「变量」\n  // this.state.xxx\n  // 你可以这么发送一个在「数据源面板」定义的「远程 API」\n  // this.dataSourceMap['xxx'].load(data)\n  // API 详见：https://go.alibaba-inc.com/help3/API\n} \n}",
+        "function (exports, module) { \"use strict\";\n\nexports.__esModule = true;\nexports.func1 = func1;\nexports.helloPage = helloPage;\n\nfunction func1() {\n  console.info('hello, this is a page function');\n}\n\nfunction helloPage() {\n  // Call another page function\n  this.func1(); // Call a component method\n  // this.$('textField_xxx').getValue();\n  // Read a variable of the data source panel\n  // this.state.xxx\n  // Send a remote API request of the data source panel\n  // this.dataSourceMap['xxx'].load(data)\n} \n}",
     },
   },
   children: [

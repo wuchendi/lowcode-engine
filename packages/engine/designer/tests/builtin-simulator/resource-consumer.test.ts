@@ -1,7 +1,14 @@
 import ResourceConsumer from '../../src/builtin-simulator/resource-consumer'
-import { delay } from '../utils'
 
-it('ResourceConsumer 测试，先消费再监听', async () => {
+beforeEach(() => {
+  vi.useFakeTimers()
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+it('ResourceConsumer: consume, then listen', async () => {
   const con = new ResourceConsumer(() => ({ a: 1, b: 2 }))
 
   const mockFn = vi.fn()
@@ -9,7 +16,7 @@ it('ResourceConsumer 测试，先消费再监听', async () => {
     mockFn(data)
   })
 
-  await delay(1000)
+  await vi.advanceTimersByTimeAsync(1000)
 
   expect(mockFn).toHaveBeenCalledWith({ a: 1, b: 2 })
   con.consume(() => {})
@@ -19,7 +26,7 @@ it('ResourceConsumer 测试，先消费再监听', async () => {
   con.dispose()
 })
 
-it('ResourceConsumer 测试，先消费再监听，isSimulatorRenderer', async () => {
+it('ResourceConsumer: consume, then listen, with a simulator renderer', async () => {
   const mockFn = vi.fn()
   const con = new ResourceConsumer(
     () => ({ a: 1, b: 2 }),
@@ -32,7 +39,7 @@ it('ResourceConsumer 测试，先消费再监听，isSimulatorRenderer', async (
 
   con.consume({ isSimulatorRenderer: true })
 
-  await delay(1000)
+  await vi.advanceTimersByTimeAsync(1000)
 
   expect(mockFn).toHaveBeenCalledWith({ a: 3, b: 4 })
   con.consume(() => {})
@@ -40,14 +47,14 @@ it('ResourceConsumer 测试，先消费再监听，isSimulatorRenderer', async (
   await con.waitFirstConsume()
 })
 
-it('ResourceConsumer 测试，先消费再监听，isSimulatorRenderer，没有 consume', async () => {
+it('ResourceConsumer: consume, then listen, with a simulator renderer and no consume', async () => {
   const mockFn = vi.fn()
   const con = new ResourceConsumer(() => ({ a: 1, b: 2 }))
 
   con.consume({ isSimulatorRenderer: true })
 })
 
-it('ResourceConsumer 测试，先监听再消费', async () => {
+it('ResourceConsumer: listen, then consume', async () => {
   const con = new ResourceConsumer(() => ({ a: 1, b: 2 }))
 
   con.waitFirstConsume()
@@ -57,7 +64,7 @@ it('ResourceConsumer 测试，先监听再消费', async () => {
     mockFn(data)
   })
 
-  await delay(1000)
+  await vi.advanceTimersByTimeAsync(1000)
 
   expect(mockFn).toHaveBeenCalledWith({ a: 1, b: 2 })
 })

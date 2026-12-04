@@ -4,7 +4,7 @@ import {
   isValidPreferenceKey,
 } from '../../src/plugin/plugin-utils'
 
-describe('plugin utils 测试', () => {
+describe('plugin utils', () => {
   it('isValidPreferenceKey', () => {
     expect(isValidPreferenceKey('x')).toBeFalsy()
     expect(isValidPreferenceKey('x', { properties: {} })).toBeFalsy()

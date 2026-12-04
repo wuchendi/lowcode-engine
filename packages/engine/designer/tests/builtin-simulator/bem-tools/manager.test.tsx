@@ -4,7 +4,7 @@ import { shellModelFactory } from '../../../../engine/src/modules/shell-model-fa
 import { BemToolsManager } from '../../../src/builtin-simulator/bem-tools/manager'
 import { Designer } from '../../../src/designer/designer'
 
-describe('Node 方法测试', () => {
+describe('BemToolsManager', () => {
   let editor: Editor
   let designer: Designer
   // let project: Project;

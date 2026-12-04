@@ -23,7 +23,7 @@ import pageMetadata from '../fixtures/component-metadata/page'
 import formSchema from '../fixtures/schema/form'
 import { getMockDocument, getMockEvent, getMockWindow } from '../utils'
 
-describe('Host 测试', () => {
+describe('BuiltinSimulatorHost', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -71,7 +71,7 @@ describe('Host 测试', () => {
     host = null
   })
 
-  describe('基础方法测试', () => {
+  describe('basic methods', () => {
     it('setProps / get / set', async () => {
       expect(host.currentDocument).toBe(designer.project.currentDocument)
       expect(host.renderEnv).toBe('default')
@@ -373,7 +373,7 @@ describe('Host 测试', () => {
     })
   })
 
-  describe('locate 方法', () => {
+  describe('locate', () => {
     beforeEach(() => {
       const mockBounds = {
         top: 10,
@@ -387,7 +387,7 @@ describe('Host 测试', () => {
         },
       })
     })
-    it('locate，没有 nodes', () => {
+    it('locate without nodes', () => {
       expect(
         host.locate({
           dragObject: {
@@ -397,7 +397,7 @@ describe('Host 测试', () => {
         }),
       ).toBeUndefined()
     })
-    it('locate，没有 document', () => {
+    it('locate without a document', () => {
       project.removeDocument(doc)
       expect(
         host.locate({
@@ -428,8 +428,38 @@ describe('Host 测试', () => {
     })
   })
 
-  describe('事件测试', () => {
-    it('setupDragAndClick', () => {})
+  describe('event setup', () => {
+    it('setupDragAndClick selects the clicked node', () => {
+      const contentDocument = document.implementation.createHTMLDocument()
+      ;(host as any)._contentDocument = contentDocument
+      const node = doc.getNode('node_k1ow3cbd')
+      host.getNodeInstanceFromElement = () => ({ node }) as any
+      const selectMockFn = vi.fn()
+      editor.eventBus.on('designer.builtinSimulator.select', selectMockFn)
+      host.setupDragAndClick()
+
+      const { body } = contentDocument
+      body.dispatchEvent(
+        new MouseEvent('mousedown', {
+          bubbles: true,
+          button: 0,
+          clientX: 10,
+          clientY: 10,
+        }),
+      )
+      body.dispatchEvent(
+        new MouseEvent('mouseup', {
+          bubbles: true,
+          button: 0,
+          clientX: 10,
+          clientY: 10,
+        }),
+      )
+
+      expect(doc.selection.selected).toEqual(['node_k1ow3cbd'])
+      expect(selectMockFn).toHaveBeenCalledWith({ selected: 'PageHeader' })
+      editor.eventBus.off('designer.builtinSimulator.select', selectMockFn)
+    })
     it('setupContextMenu', async () => {
       const mockDocument = getMockDocument()
       const mockWindow = getMockWindow(mockDocument)
@@ -473,7 +503,7 @@ describe('Host 测试', () => {
     })
   })
 
-  it('事件测试', async () => {
+  it('mountContentFrame and canvas events', async () => {
     const mockDocument = getMockDocument()
     const mockWindow = getMockWindow(mockDocument)
     const mockIframe = {
@@ -482,7 +512,7 @@ describe('Host 测试', () => {
       dispatchEvent() {},
     }
 
-    // 非法分支测试
+    // Invalid branches
     host.mountContentFrame()
     expect(host._iframe).toBeUndefined()
 

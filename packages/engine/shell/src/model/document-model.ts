@@ -149,7 +149,10 @@ export class DocumentModel implements IPublicModelDocumentModel {
    */
   importSchema(schema: IPublicTypeRootSchema): void {
     this[documentSymbol].import(schema)
-    this[editorSymbol].eventBus.emit('shell.document.importSchema', schema)
+    this[editorSymbol].eventBus.emit('shell.document.importSchema', {
+      document: this,
+      schema,
+    })
   }
 
   /**
@@ -331,6 +334,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
     fn: (info: IPublicTypePropChangeOptions) => void,
   ): IPublicTypeDisposable {
     const callback = (info: GlobalEvent.Node.Prop.ChangeOptions) => {
+      if ((info.node as any)?.document !== this[documentSymbol]) return
       fn({
         key: info.key,
         oldValue: info.oldValue,
@@ -355,7 +359,10 @@ export class DocumentModel implements IPublicModelDocumentModel {
   ): IPublicTypeDisposable {
     return this[editorSymbol].eventBus.on(
       'shell.document.importSchema',
-      fn as any,
+      (payload) => {
+        const { document, schema } = payload
+        if (document === this) fn(schema)
+      },
     )
   }
 

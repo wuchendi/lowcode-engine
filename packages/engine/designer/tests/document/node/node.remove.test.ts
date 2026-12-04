@@ -36,8 +36,8 @@ beforeAll(() => {
   designer = new Designer({})
 })
 
-describe('节点模型删除测试', () => {
-  it('删除叶子节点', () => {
+describe('node model removal', () => {
+  it('remove a leaf node', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -61,7 +61,7 @@ describe('节点模型删除测试', () => {
     expect(nodesMap.size).toBe(originalNodeCnt - 2)
   })
 
-  it('删除叶子节点，带有 slot', () => {
+  it('remove a leaf node with slots', () => {
     const formSchemaWithSlot = set(
       cloneDeep(formSchema),
       'children[1].children[0].children[2].children[1].props.greeting.type',
@@ -83,7 +83,7 @@ describe('节点模型删除测试', () => {
     expect(nodesMap.size).toBe(originalNodeCnt - 3)
   })
 
-  it('删除分支节点', () => {
+  it('remove a branch node', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -100,7 +100,7 @@ describe('节点模型删除测试', () => {
     expect(nodesMap.size).toBe(originalNodeCnt - 3)
   })
 
-  it('删除分支节点，带有 slot', () => {
+  it('remove a branch node with slots', () => {
     const formSchemaWithSlot = set(
       cloneDeep(formSchema),
       'children[1].children[0].children[2].children[1].props.greeting.type',

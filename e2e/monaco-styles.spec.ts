@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test'
-import { openDesigner } from './designer'
+import { expect, openDesigner, showPanel, test } from './designer'
 
 declare global {
   interface Window {
@@ -10,6 +9,7 @@ declare global {
 
 test('creates the source editor after its styles have loaded', async ({
   page,
+  runtime,
 }) => {
   await page.addInitScript(() => {
     const observer = new MutationObserver(() => {
@@ -23,10 +23,8 @@ test('creates the source editor after its styles have loaded', async ({
     })
     observer.observe(document, { childList: true, subtree: true })
   })
-  await openDesigner(page, 3)
-  await page.evaluate(() =>
-    window.LowCodeEngine.skeleton.showPanel('codeEditor'),
-  )
+  await openDesigner(page, runtime)
+  await showPanel(page, 'codeEditor')
   await page.waitForFunction(() => window.monacoStyled !== undefined)
   expect(await page.evaluate(() => window.monacoStyled)).toBe(true)
 })

@@ -11,7 +11,7 @@ import settingSchema from '../../fixtures/schema/setting'
 
 const editor = new Editor()
 
-describe('setting-prop-entry 测试', () => {
+describe('SettingPropEntry', () => {
   let designer: Designer
   let doc: DocumentModel
   let setters: any
@@ -29,7 +29,7 @@ describe('setting-prop-entry 测试', () => {
     doc = null
   })
 
-  describe('纯粹的 UnitTest', () => {
+  describe('standalone unit', () => {
     let mockNode: Node
     let mockTopEntry: SettingTopEntry
     beforeEach(() => {
@@ -55,8 +55,8 @@ describe('setting-prop-entry 测试', () => {
       mockTopEntry = null
     })
 
-    it('常规方法', () => {
-      // type: group 类型
+    it('group entries ignore setKey and remove', () => {
+      // type: group
       const prop = new SettingPropEntry(mockTopEntry, 'xGroup', 'group')
       expect(prop.setKey('xxx')).toBeUndefined()
       expect(prop.remove()).toBeUndefined()
@@ -67,11 +67,11 @@ describe('setting-prop-entry 测试', () => {
     })
 
     it('setValue / getValue / onValueChange', () => {
-      // 获取已有的 prop
+      // Existing prop
       const prop1 = mockTopEntry.getProp('a')
       prop1.extraProps = {
         getValue: (prop, val) => `prefix ${val}`,
-        // prop 是 shell prop entry
+        // prop is a shell prop entry
         setValue: (prop, val) => {
           prop.setValue(`modified ${val}`, { disableMutator: true })
         },
@@ -143,8 +143,8 @@ describe('setting-prop-entry 测试', () => {
     })
   })
 
-  describe('node 构造函数生成 settingEntry', () => {
-    it('常规方法测试', () => {
+  describe('settingEntry created by a node', () => {
+    it('common methods', () => {
       const divNode = doc?.getNode('div')
 
       const { settingEntry } = divNode!
@@ -194,9 +194,30 @@ describe('setting-prop-entry 测试', () => {
       expect(divNode?.getProp('behavior').getValue()).toBeUndefined()
     })
 
-    it.skip('type: group 场景测试', () => {})
+    it('a group entry passes its path through to its fields', () => {
+      const divNode = doc?.getNode('div')
 
-    it('JSExpression 类型的 prop', () => {
+      const { settingEntry } = divNode!
+      const group = settingEntry.items.find(
+        (item: any) => item.name === 'groupkgzzeo41',
+      ) as any
+      expect(group.isGroup).toBeTruthy()
+      expect(group.type).toBe('group')
+      expect(group.path).toEqual([])
+
+      const fieldIdProp = group.items.find(
+        (item: any) => item.name === 'fieldId',
+      )
+      expect(fieldIdProp.isGroup).toBeFalsy()
+      expect(fieldIdProp.path).toEqual(['fieldId'])
+      expect(fieldIdProp.getValue()).toBe('div_k1ow3h1o')
+      expect(settingEntry.get('fieldId')).toBe(fieldIdProp)
+
+      fieldIdProp.setValue('div_k1ow3h1o_new')
+      expect(divNode?.getPropValue('fieldId')).toBe('div_k1ow3h1o_new')
+    })
+
+    it('a JSExpression prop', () => {
       designer.createComponentMeta(divMeta)
       designer.project.open(settingSchema)
       const { currentDocument } = designer.project

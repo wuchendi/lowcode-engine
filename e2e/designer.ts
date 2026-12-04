@@ -1,6 +1,29 @@
 import type { Frame, Page } from '@playwright/test'
+import { test as base } from '@playwright/test'
 
-export type VueVersion = 2 | 3
+export { expect } from '@playwright/test'
+
+/** Runtime of the designer canvas (`?runtime=`), one Playwright project each. */
+export type Runtime = 'vue2' | 'vue3' | 'react'
+
+/** The tests, with the `runtime` option set by the Playwright project. */
+export const test = base.extend<{ runtime: Runtime }>({
+  runtime: ['vue3', { option: true }],
+})
+
+export const isVue = (runtime: Runtime) => runtime !== 'react'
+
+/** The root element of the page in the canvas. */
+export function pageSelector(runtime: Runtime) {
+  return isVue(runtime) ? '.lc-page' : '.lce-page'
+}
+
+/** A component of the runtime's materials showing `text`. */
+export function textNode(runtime: Runtime, text: string) {
+  return isVue(runtime)
+    ? { componentName: 'VanButton', props: { text } }
+    : { componentName: 'Typography.Text', props: { children: text } }
+}
 
 /** Errors of the designer page and its simulator. */
 export function collectErrors(page: Page) {
@@ -28,36 +51,28 @@ export function collectExternalRequests(page: Page, baseURL?: string) {
   return external
 }
 
-/** Opens a designer page in Chinese and waits for its canvas to render. */
-async function openCanvas(
+/**
+ * Opens the designer with a runtime, in Chinese, and waits for its canvas to
+ * render.
+ */
+export async function openDesigner(
   page: Page,
-  url: string,
-  pageSelector: string,
+  runtime: Runtime,
 ): Promise<Frame> {
   await page.addInitScript(() =>
     localStorage.setItem('lowcode-config', JSON.stringify({ locale: 'zh-CN' })),
   )
-  await page.goto(url)
+  await page.goto(`/?runtime=${runtime}`)
   const element = await page.waitForSelector(
     'iframe.lc-simulator-content-frame',
   )
   const frame = await element.contentFrame()
   if (!frame) throw new Error('No simulator frame')
-  await frame.waitForSelector(pageSelector)
+  await frame.waitForSelector(pageSelector(runtime))
   await page.waitForFunction(
     () => window.LowCodeEngine?.project.currentDocument?.root,
   )
   return frame
-}
-
-/** Opens the designer with a Vue runtime. */
-export function openDesigner(page: Page, vue: VueVersion): Promise<Frame> {
-  return openCanvas(page, `/?runtime=vue${vue}`, '.lc-page')
-}
-
-/** Opens the designer with the React runtime. */
-export function openReactDesigner(page: Page): Promise<Frame> {
-  return openCanvas(page, '/?runtime=react', '.lce-page')
 }
 
 /** Removes every node of the current page. */
@@ -68,6 +83,27 @@ export async function clearPage(page: Page) {
     root.children.forEach((child: { remove(): void }) => children.push(child))
     for (const child of children) child.remove()
   })
+}
+
+/** Inserts a node at the end of the current page. */
+export function insert(page: Page, schema: object) {
+  return page.evaluate((schema) => {
+    const doc = window.LowCodeEngine.project.currentDocument
+    doc.insertNode(doc.root, schema)
+  }, schema)
+}
+
+/** Shows a panel of the designer skeleton. */
+export function showPanel(page: Page, name: string) {
+  return page.evaluate(
+    (name) => window.LowCodeEngine.skeleton.showPanel(name),
+    name,
+  )
+}
+
+/** A button of the top bar, by its text. */
+export function topButton(page: Page, text: string) {
+  return page.locator('.lc-top-area button', { hasText: text })
 }
 
 /** Dialogs of the designer (antd). */
@@ -83,8 +119,9 @@ export function dialogButton(page: Page, text: string) {
 
 declare global {
   interface Window {
-    // The engine's and Monaco's global APIs
+    // The engine's and Monaco's global APIs, the Vue canvas' Vue
     LowCodeEngine: any
     monaco: any
+    Vue?: { version: string }
   }
 }

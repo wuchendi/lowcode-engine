@@ -21,7 +21,7 @@ const mockNode = {
   },
 }
 
-describe('Designer 测试', () => {
+describe('Designer', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -202,7 +202,7 @@ describe('Designer 测试', () => {
   })
 
   it('addPropsReducer / transformProps', () => {
-    // 没有相应的 reducer
+    // No matching reducer
     expect(
       designer.transformProps(
         { num: 1 },
@@ -210,7 +210,7 @@ describe('Designer 测试', () => {
         IPublicEnumTransformStage.Init,
       ),
     ).toEqual({ num: 1 })
-    // props 是数组
+    // props is an array
     expect(
       designer.transformProps(
         [{ num: 1 }],
@@ -310,7 +310,7 @@ describe('Designer 测试', () => {
   })
 
   it('setProps', () => {
-    // 第一次设置 props
+    // First props update
     const initialProps = {
       simulatorComponent: { isSimulatorComp: true },
       simulatorProps: { designMode: 'design' },
@@ -338,7 +338,7 @@ describe('Designer 测试', () => {
     expect(designer.get('suspensed')).toBeTruthy()
     expect(designer.get('xxx')).toBeUndefined()
 
-    // 第二次设置 props
+    // Second props update
     const updatedProps = {
       simulatorComponent: { isSimulatorComp2: true },
       simulatorProps: { designMode: 'live' },
@@ -359,7 +359,7 @@ describe('Designer 测试', () => {
     } = (designer as any).props
     expect(others2).toEqual(updatedProps)
 
-    // 第三次设置 props，跟第二次值一样，for 覆盖率测试
+    // Third props update, same value as the second, for coverage
     const updatedProps2 = updatedProps
     designer.setProps(updatedProps2)
 

@@ -34,8 +34,8 @@ pnpm lint:type          # build, then type-check every package, root configs and
 pnpm test               # Vitest: engine-* projects (engine, React renderers), vue2, vue3,
                         # plugins, designer, materials, tools
 pnpm build:designer     # apps/designer/dist
-pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL);
-                        # --project vue|react
+pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL),
+                        # every runtime; --project=vue2|vue3|react for one
 pnpm check:publint      # packed manifests
 pnpm clean              # remove node_modules and build outputs
 ```
@@ -149,8 +149,8 @@ playwright install chromium`, or the
   as `src/lowcode/data-source.js`, and the page context `src/lowcode/index.js`
   as written in `src/lowcode/index.js` (React: `src/react/lowcode/index.js`);
   keep those files plain JavaScript.
-- E2E: `e2e/codegen.spec.ts` and `e2e/react/codegen.spec.ts` (dialog, zip);
-  `e2e/react-codegen-app.sh` (in the Playwright image, with npm access)
+- E2E: `e2e/codegen.spec.ts` (dialog, zip, every runtime);
+  `e2e/react-codegen-app.sh` with `e2e/codegen-app.spec.ts` (in the Playwright image, with npm access)
   installs, builds and runs the generated React project of the sample.
 
 ### Designer (`apps/designer`)

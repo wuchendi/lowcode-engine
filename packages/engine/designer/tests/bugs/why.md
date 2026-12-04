@@ -1,6 +1,6 @@
-背景：
-在 UT 的基础上，希望借助一些 Bug 修复来完成场景测试，从而进一步增强稳定性。
-至少在真正的 E2E 测试来临之前，我们保证不会重复犯两次相同的错误。
+Background:
+On top of the unit tests, bug fixes are turned into scenario tests to further improve stability.
+At least until real E2E tests arrive, this ensures the same mistake is not made twice.
 
-做法：
-Bugs 文件夹每个文件记录一个 bug 修复的场景测试~
+Approach:
+Each file in the bugs folder holds the scenario test for one bug fix.

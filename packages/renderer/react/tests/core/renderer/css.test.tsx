@@ -1,4 +1,4 @@
-import renderer from '../utils/test-renderer'
+import { render } from '@testing-library/react'
 import '../utils/react-env-init'
 import rendererFactory from '../../../src/core/renderer/renderer'
 import components from '../utils/components'
@@ -21,7 +21,7 @@ describe('schema css', () => {
       children: [],
     }
 
-    const component = renderer.create(
+    const component = render(
       <Renderer schema={schema as any} components={components as any} />,
     )
     expect(findStyle(css)).toBeDefined()

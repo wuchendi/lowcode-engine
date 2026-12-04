@@ -48,8 +48,8 @@ const mockPropsInst = {
 
 mockPropsInst.props = mockPropsInst
 
-describe('Prop 类测试', () => {
-  describe('基础类型', () => {
+describe('Prop class', () => {
+  describe('primitive types', () => {
     let boolProp: Prop
     let strProp: Prop
     let numProp: Prop
@@ -140,7 +140,7 @@ describe('Prop 类测试', () => {
       expect(strProp.code).toBe('"heihei"')
       expect(strProp.getValue()).toBe('heihei')
 
-      // TODO: 不确定为什么会有这个分支
+      // TODO: unclear why this branch exists
       strProp.code = 'state.a'
       expect(strProp.code).toBe('state.a')
       expect(strProp.getValue()).toEqual({
@@ -221,7 +221,7 @@ describe('Prop 类测试', () => {
     })
 
     it('slot', () => {
-      // 更新 slot
+      // Update the slot
       slotProp.setValue({
         type: 'JSSlot',
         value: [
@@ -232,12 +232,12 @@ describe('Prop 类测试', () => {
       })
       expect(slotNodeImportMockFn).toBeCalled()
 
-      // 节点类型转换
+      // Node type conversion
       slotProp.setValue(true)
       expect(slotNodeRemoveMockFn).toBeCalled()
     })
 
-    it('迭代器 / map / forEach', () => {
+    it('iterator / map / forEach', () => {
       const mockFn = vi.fn()
       for (const item of strProp) {
         mockFn()
@@ -259,8 +259,8 @@ describe('Prop 类测试', () => {
     })
   })
 
-  describe('复杂类型', () => {
-    describe('items(map 类型)', () => {
+  describe('complex types', () => {
+    describe('items (map type)', () => {
       let prop: Prop
       beforeEach(() => {
         prop = new Prop(mockPropsInst, {
@@ -316,12 +316,12 @@ describe('Prop 类测试', () => {
         expect(prop.get('m.m1').getValue()).toBe('newlyCreatedNestedProp')
 
         const newlyCreatedNestedProp2 = prop.get('m.m2', true)
-        // .m2 的值为 undefined，导出时将会被移除
+        // .m2 is undefined and is dropped on export
         expect(prop.get('m').getValue()).toEqual({
           m1: 'newlyCreatedNestedProp',
         })
 
-        // 对于空值的 list / map 类型，_items 应该为 null
+        // Empty list / map values keep _items as null
         expect(prop.get('emptyArr')._items).toBeNull()
         expect(prop.get('emptyObj')._items).toBeNull()
       })
@@ -358,7 +358,7 @@ describe('Prop 类测试', () => {
         expect(prop.has('z')).toBeTruthy()
         expect(prop.has('y')).toBeFalsy()
 
-        // 触发一下内部 maps 构造
+        // Build the internal maps
         prop.items
         expect(prop.has('z')).toBeTruthy()
 
@@ -380,7 +380,7 @@ describe('Prop 类测试', () => {
         expect(prop.get('a', false)?.getValue()).toBe(5)
       })
 
-      it('迭代器 / map / forEach', () => {
+      it('iterator / map / forEach', () => {
         const mockFn = vi.fn()
         for (const item of prop) {
           mockFn()
@@ -409,7 +409,7 @@ describe('Prop 类测试', () => {
       })
     })
 
-    describe('items(list 类型)', () => {
+    describe('items (list type)', () => {
       let prop: Prop
       beforeEach(() => {
         prop = new Prop(mockPropsInst, [1, true, 'haha'])
@@ -432,14 +432,14 @@ describe('Prop 类测试', () => {
         expect(prop.set('x', 'invalid')).toBeNull()
         expect(prop.get(0).getValue()).toBeTruthy()
 
-        // map / list 级联测试
+        // Nested map / list
         prop.get('loopArgs.0', true).setValue('newItem')
         expect(prop.get('loopArgs.0').getValue()).toBe('newItem')
       })
 
       it('export', () => {
         expect(prop.export()).toEqual([1, true, 'haha'])
-        // 触发构造
+        // Trigger construction
         prop.items
         expect(prop.export()).toEqual([1, true, 'haha'])
       })
@@ -464,7 +464,7 @@ describe('Prop 类测试', () => {
         expect(prop.getValue()).toEqual([undefined, undefined])
       })
 
-      it('迭代器 / map / forEach', () => {
+      it('iterator / map / forEach', () => {
         const listProp = new Prop(mockPropsInst, [1, 2])
         const mockFn = vi.fn()
         for (const item of listProp) {
@@ -513,7 +513,7 @@ describe('Prop 类测试', () => {
 
     expect(slotProp.slotNode?.componentName).toBe('Slot')
 
-    // TODO: id 总是变，不好断言
+    // TODO: the id changes every time, hard to assert
     expect(slotProp.code.includes('Button')).toBeTruthy()
 
     slotProp.export()
@@ -588,7 +588,7 @@ describe('Prop 类测试', () => {
   })
 })
 
-describe('其他导出函数', () => {
+describe('other exported functions', () => {
   it('isProp', () => {
     expect(isProp({ isProp: true })).toBeTruthy()
   })

@@ -1,1075 +1,297 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Base Render > renderComp 1`] = `
-<div
-  className="lce-page lce-test"
-  ref={[Function]}
-  style={
-    {
-      "padding": "0 5px 0 5px",
-    }
-  }
->
+<DocumentFragment>
   <div
-    __id="node_dockcy8n9xed"
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    data-component="Box"
-    forwardRef={[Function]}
-    ref={[Function]}
-    style={
-      {
-        "backgroundColor": "rgba(31,56,88,0.1)",
-        "padding": "12px 12px 12px 12px",
-      }
-    }
+    class="lce-page lce-test"
+    style="padding: 0px 5px;"
   >
     <div
-      __id="node_dockcy8n9xee"
-      __inner__={
-        {
-          "condition": true,
-          "hidden": undefined,
-        }
-      }
+      __id="node_dockcy8n9xed"
+      __inner__="[object Object]"
       data-component="Box"
-      forwardRef={[Function]}
-      ref={[Function]}
-      style={
-        {
-          "backgroundColor": "#ffffff",
-          "padding": "12px 12px 12px 12px",
-        }
-      }
+      style="background-color: rgba(31, 56, 88, 0.1); padding: 12px;"
     >
       <div
-        __id="node_dockcy8n9xef"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
-        component="nav"
-        data-component="Breadcrumb"
-        forwardRef={[Function]}
-        maxNode={100}
-        prefix="next-"
-        ref={[Function]}
+        __id="node_dockcy8n9xee"
+        __inner__="[object Object]"
+        data-component="Box"
+        style="padding: 12px; background-color: rgb(255, 255, 255);"
       >
         <div
-          __id="node_dockcy8n9xeg"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          data-component="Breadcrumb.Item"
-          forwardRef={[Function]}
+          __id="node_dockcy8n9xef"
+          __inner__="[object Object]"
+          component="nav"
+          data-component="Breadcrumb"
+          maxnode="100"
           prefix="next-"
-          ref={[Function]}
         >
-          首页
+          <div
+            __id="node_dockcy8n9xeg"
+            __inner__="[object Object]"
+            data-component="Breadcrumb.Item"
+            prefix="next-"
+          >
+            首页
+          </div>
+          <div
+            __id="node_dockcy8n9xei"
+            __inner__="[object Object]"
+            data-component="Breadcrumb.Item"
+            prefix="next-"
+          >
+            品质中台
+          </div>
+          <div
+            __id="node_dockcy8n9xek"
+            __inner__="[object Object]"
+            data-component="Breadcrumb.Item"
+            prefix="next-"
+          >
+            商家品质页面管理
+          </div>
+          <div
+            __id="node_dockcy8n9xem"
+            __inner__="[object Object]"
+            data-component="Breadcrumb.Item"
+            prefix="next-"
+          >
+            质检知识条配置
+          </div>
         </div>
+      </div>
+      <div
+        __id="node_dockcy8n9xeo"
+        __inner__="[object Object]"
+        data-component="Box"
+        style="margin-top: 12px; background-color: rgb(255, 255, 255);"
+      >
         <div
-          __id="node_dockcy8n9xei"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          data-component="Breadcrumb.Item"
-          forwardRef={[Function]}
-          prefix="next-"
-          ref={[Function]}
+          __events=""
+          __id="node_dockcy8n9xep"
+          __inner__="[object Object]"
+          data-component="Form"
+          style="margin-top: 12px; margin-right: 12px; margin-left: 12px;"
         >
-          品质中台
+          <div
+            __id="node_dockcy8n9xeq"
+            __inner__="[object Object]"
+            data-component="Form.Item"
+            label="类目名："
+            style="margin-bottom: 0px;"
+          >
+            <div
+              __id="node_dockcy8n9xer"
+              __inner__="[object Object]"
+              data-component="Select"
+              mode="single"
+              style="width: 150px;"
+            />
+          </div>
+          <div
+            __id="node_dockcy8n9xes"
+            __inner__="[object Object]"
+            data-component="Form.Item"
+            label="项目类型："
+            style="margin-bottom: 0px;"
+          >
+            <div
+              __id="node_dockcy8n9xet"
+              __inner__="[object Object]"
+              data-component="Select"
+              mode="single"
+              style="width: 200px;"
+            />
+          </div>
+          <div
+            __id="node_dockcy8n9xeu"
+            __inner__="[object Object]"
+            data-component="Form.Item"
+            label="项目 ID："
+            style="margin-bottom: 0px;"
+          >
+            <input
+              __id="node_dockcy8n9xev"
+              __inner__="[object Object]"
+              autocomplete="off"
+              data-component="Input"
+              readonly=""
+              style="width: 200px;"
+            />
+          </div>
+          <div
+            __id="node_dockcy8n9xew"
+            __inner__="[object Object]"
+            data-component="Button.Group"
+          >
+            <button
+              __id="node_dockcy8n9xex"
+              __inner__="[object Object]"
+              data-component="Button"
+              htmltype="submit"
+              style="margin: 0px 5px;"
+              type="primary"
+            >
+              搜索
+            </button>
+            <button
+              __id="node_dockcy8n9xe10"
+              __inner__="[object Object]"
+              data-component="Button"
+              htmltype="reset"
+              style="margin: 0px 5px;"
+              type="normal"
+            >
+              清空
+            </button>
+          </div>
         </div>
-        <div
-          __id="node_dockcy8n9xek"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          data-component="Breadcrumb.Item"
-          forwardRef={[Function]}
-          prefix="next-"
-          ref={[Function]}
+      </div>
+      <div
+        __id="node_dockcy8n9xe1f"
+        __inner__="[object Object]"
+        data-component="Box"
+        style="background-color: rgb(255, 255, 255); padding-bottom: 24px; display: flex; flex-direction: row; justify-content: flex-end;"
+      >
+        <button
+          __events="[object Object]"
+          __id="node_dockd5nrh9p4"
+          __inner__="[object Object]"
+          component="button"
+          data-component="Button"
+          htmltype="button"
+          type="primary"
         >
-          商家品质页面管理
-        </div>
+          新建配置
+        </button>
+      </div>
+      <div
+        __id="node_dockd5nrh9p5"
+        __inner__="[object Object]"
+        data-component="Box"
+      >
         <div
-          __id="node_dockcy8n9xem"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          data-component="Breadcrumb.Item"
-          forwardRef={[Function]}
-          prefix="next-"
-          ref={[Function]}
+          __id="node_dockjielosj1"
+          __inner__="[object Object]"
+          actionbar="[object Object],[object Object]"
+          actioncolumn="[object Object],[object Object]"
+          actionfixed="right"
+          actiontitle="操作"
+          actiontype="link"
+          actionwidth="180"
+          columns="[object Object],[object Object],[object Object]"
+          data="[object Object],[object Object],[object Object]"
+          data-component="Table"
+          maxwebshownactioncount="2"
+        />
+        <div
+          __id="node_dockd5nrh9pg"
+          __inner__="[object Object]"
+          data-component="Box"
+          style="display: flex; flex-direction: row; justify-content: flex-end;"
         >
-          质检知识条配置
+          <div
+            __id="node_dockd5nrh9pf"
+            __inner__="[object Object]"
+            data-component="Pagination"
+            defaultcurrent="1"
+            pageshowcount="5"
+            pagesize="10"
+            pagesizeposition="start"
+            prefix="next-"
+            shape="normal"
+            total="100"
+            type="normal"
+          />
         </div>
       </div>
     </div>
     <div
-      __id="node_dockcy8n9xeo"
-      __inner__={
-        {
-          "condition": true,
-          "hidden": undefined,
-        }
-      }
-      data-component="Box"
-      forwardRef={[Function]}
-      ref={[Function]}
-      style={
-        {
-          "backgroundColor": "#ffffff",
-          "marginTop": "12px",
-        }
-      }
+      __events="[object Object],[object Object],[object Object]"
+      __id="node_dockcy8n9xe1h"
+      __inner__="[object Object]"
+      align="cc cc"
+      closeable="esc,close"
+      data-component="Dialog"
+      events=""
+      footeractions="ok,cancel"
+      footeralign="right"
+      minmargin="40"
+      prefix="next-"
+      title="标题"
     >
       <div
-        __events={[]}
-        __id="node_dockcy8n9xep"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
+        __id="node_dockd5nrh9pi"
+        __inner__="[object Object]"
         data-component="Form"
-        forwardRef={[Function]}
-        inline={true}
-        ref={[Function]}
-        style={
-          {
-            "marginLeft": "12px",
-            "marginRight": "12px",
-            "marginTop": "12px",
-          }
-        }
+        labelalign="top"
+        labeltextalign="right"
       >
         <div
-          __id="node_dockcy8n9xeq"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
+          __id="node_dockd5nrh9pj"
+          __inner__="[object Object]"
           data-component="Form.Item"
-          forwardRef={[Function]}
-          label="类目名："
-          ref={[Function]}
-          style={
-            {
-              "marginBottom": "0",
-            }
-          }
+          label="商品类目"
+          style="margin-bottom: 0px; min-size: 200px 28px;"
         >
           <div
-            __id="node_dockcy8n9xer"
-            __inner__={
-              {
-                "condition": true,
-                "hidden": undefined,
-              }
-            }
-            cacheValue={true}
+            __id="node_dockd5nrh9pk"
+            __inner__="[object Object]"
             data-component="Select"
-            forwardRef={[Function]}
-            hasArrow={true}
             mode="single"
-            ref={[Function]}
-            style={
-              {
-                "width": "150px",
-              }
-            }
           />
         </div>
         <div
-          __id="node_dockcy8n9xes"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
+          __id="node_dockd5nrh9pl"
+          __inner__="[object Object]"
           data-component="Form.Item"
-          forwardRef={[Function]}
-          label="项目类型："
-          ref={[Function]}
-          style={
-            {
-              "marginBottom": "0",
-            }
-          }
+          label="商品类目"
+          style="margin-bottom: 0px; min-size: 200px 28px;"
         >
           <div
-            __id="node_dockcy8n9xet"
-            __inner__={
-              {
-                "condition": true,
-                "hidden": undefined,
-              }
-            }
-            cacheValue={true}
+            __id="node_dockd5nrh9pm"
+            __inner__="[object Object]"
             data-component="Select"
-            forwardRef={[Function]}
-            hasArrow={true}
             mode="single"
-            ref={[Function]}
-            style={
-              {
-                "width": "200px",
-              }
-            }
           />
         </div>
         <div
-          __id="node_dockcy8n9xeu"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
+          __id="node_dockd5nrh9pn"
+          __inner__="[object Object]"
           data-component="Form.Item"
-          forwardRef={[Function]}
-          label="项目 ID："
-          ref={[Function]}
-          style={
-            {
-              "marginBottom": "0",
-            }
-          }
+          label="商品类目"
+          style="margin-bottom: 0px; min-size: 200px 28px;"
+        >
+          <div
+            __id="node_dockd5nrh9po"
+            __inner__="[object Object]"
+            data-component="Select"
+            mode="single"
+          />
+        </div>
+        <div
+          __id="node_dockd5nrh9pp"
+          __inner__="[object Object]"
+          data-component="Form.Item"
+          label="商品类目"
+          style="margin-bottom: 0px; min-size: 200px 28px;"
         >
           <input
-            __id="node_dockcy8n9xev"
-            __inner__={
-              {
-                "condition": true,
-                "hidden": undefined,
-              }
-            }
-            autoComplete="off"
+            __id="node_dockd5nrh9pr"
+            __inner__="[object Object]"
+            autocomplete="off"
             data-component="Input"
-            forwardRef={[Function]}
-            hasBorder={true}
-            readOnly={true}
-            ref={[Function]}
-            size="medium"
-            style={
-              {
-                "width": "200px",
-              }
-            }
+            readonly=""
           />
         </div>
-        <div
-          __id="node_dockcy8n9xew"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          data-component="Button.Group"
-          forwardRef={[Function]}
-          ref={[Function]}
-        >
-          <button
-            __id="node_dockcy8n9xex"
-            __inner__={
-              {
-                "condition": true,
-                "hidden": undefined,
-              }
-            }
-            data-component="Button"
-            forwardRef={[Function]}
-            htmlType="submit"
-            ref={[Function]}
-            style={
-              {
-                "margin": "0 5px 0 5px",
-              }
-            }
-            type="primary"
-          >
-            搜索
-          </button>
-          <button
-            __id="node_dockcy8n9xe10"
-            __inner__={
-              {
-                "condition": true,
-                "hidden": undefined,
-              }
-            }
-            data-component="Button"
-            forwardRef={[Function]}
-            htmlType="reset"
-            ref={[Function]}
-            style={
-              {
-                "margin": "0 5px 0 5px",
-              }
-            }
-            type="normal"
-          >
-            清空
-          </button>
-        </div>
       </div>
     </div>
     <div
-      __id="node_dockcy8n9xe1f"
-      __inner__={
-        {
-          "condition": true,
-          "hidden": undefined,
-        }
-      }
-      data-component="Box"
-      forwardRef={[Function]}
-      ref={[Function]}
-      style={
-        {
-          "backgroundColor": "#ffffff",
-          "display": "flex",
-          "flexDirection": "row",
-          "justifyContent": "flex-end",
-          "paddingBottom": "24px",
-        }
-      }
-    >
-      <button
-        __events={
-          [
-            {
-              "name": "onClick",
-              "relatedEventName": "onClick",
-              "type": "componentEvent",
-            },
-          ]
-        }
-        __id="node_dockd5nrh9p4"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
-        component="button"
-        data-component="Button"
-        forwardRef={[Function]}
-        htmlType="button"
-        onClick={[Function]}
-        ref={[Function]}
-        size="medium"
-        style={{}}
-        type="primary"
-      >
-        新建配置
-      </button>
-    </div>
-    <div
-      __id="node_dockd5nrh9p5"
-      __inner__={
-        {
-          "condition": true,
-          "hidden": undefined,
-        }
-      }
-      data-component="Box"
-      forwardRef={[Function]}
-      ref={[Function]}
-    >
-      <div
-        __id="node_dockjielosj1"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
-        actionBar={
-          [
-            {
-              "title": "新增",
-              "type": "primary",
-            },
-            {
-              "title": "编辑",
-            },
-          ]
-        }
-        actionColumn={
-          [
-            {
-              "callback": [Function],
-              "device": [
-                "desktop",
-              ],
-              "title": "编辑",
-            },
-            {
-              "callback": [Function],
-              "mode": "EDIT",
-              "title": "保存",
-            },
-          ]
-        }
-        actionFixed="right"
-        actionHidden={false}
-        actionTitle="操作"
-        actionType="link"
-        actionWidth={180}
-        columns={
-          [
-            {
-              "align": "center",
-              "dataKey": "name",
-              "editType": "text",
-              "title": "姓名",
-              "width": 200,
-            },
-            {
-              "align": "center",
-              "dataKey": "age",
-              "title": "年龄",
-              "width": 200,
-            },
-            {
-              "align": "center",
-              "dataKey": "email",
-              "title": "邮箱",
-              "width": 200,
-            },
-          ]
-        }
-        data={
-          [
-            {
-              "age": 15000,
-              "email": "aaa@abc.com",
-              "id": "1",
-              "name": "王小",
-            },
-            {
-              "age": 25000,
-              "email": "bbb@abc.com",
-              "id": "2",
-              "name": "王中",
-            },
-            {
-              "age": 35000,
-              "email": "ccc@abc.com",
-              "id": "3",
-              "name": "王大",
-            },
-          ]
-        }
-        data-component="Table"
-        forwardRef={[Function]}
-        maxWebShownActionCount={2}
-        ref={[Function]}
-        showActionBar={true}
-        showMiniPager={true}
-      />
-      <div
-        __id="node_dockd5nrh9pg"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
-        data-component="Box"
-        forwardRef={[Function]}
-        ref={[Function]}
-        style={
-          {
-            "display": "flex",
-            "flexDirection": "row",
-            "justifyContent": "flex-end",
-          }
-        }
-      >
-        <div
-          __id="node_dockd5nrh9pf"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          data-component="Pagination"
-          defaultCurrent={1}
-          forwardRef={[Function]}
-          pageShowCount={5}
-          pageSize={10}
-          pageSizePosition="start"
-          prefix="next-"
-          ref={[Function]}
-          shape="normal"
-          showJump={true}
-          size="medium"
-          style={{}}
-          total={100}
-          type="normal"
-        />
-      </div>
-    </div>
-  </div>
-  <div
-    __events={
-      [
-        {
-          "name": "onCancel",
-          "relatedEventName": "closeDialog",
-          "type": "componentEvent",
-        },
-        {
-          "name": "onClose",
-          "relatedEventName": "closeDialog",
-          "type": "componentEvent",
-        },
-        {
-          "name": "onOk",
-          "relatedEventName": "testFunc",
-          "type": "componentEvent",
-        },
-      ]
-    }
-    __id="node_dockcy8n9xe1h"
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    align="cc cc"
-    closeable="esc,close"
-    data-component="Dialog"
-    events={[]}
-    footerActions={
-      [
-        "ok",
-        "cancel",
-      ]
-    }
-    footerAlign="right"
-    forwardRef={[Function]}
-    hasMask={true}
-    minMargin={40}
-    onCancel={[Function]}
-    onClose={[Function]}
-    onOk={[Function]}
-    prefix="next-"
-    ref={[Function]}
-    title="标题"
-    visible={false}
-  >
-    <div
-      __id="node_dockd5nrh9pi"
-      __inner__={
-        {
-          "condition": true,
-          "hidden": undefined,
-        }
-      }
-      data-component="Form"
-      forwardRef={[Function]}
-      inline={false}
-      labelAlign="top"
-      labelTextAlign="right"
-      ref={[Function]}
-      size="medium"
-    >
-      <div
-        __id="node_dockd5nrh9pj"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
-        data-component="Form.Item"
-        forwardRef={[Function]}
-        label="商品类目"
-        ref={[Function]}
-        style={
-          {
-            "marginBottom": "0",
-            "minHeight": "28px",
-            "minWidth": "200px",
-          }
-        }
-      >
-        <div
-          __id="node_dockd5nrh9pk"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          cacheValue={true}
-          data-component="Select"
-          forwardRef={[Function]}
-          hasArrow={true}
-          mode="single"
-          ref={[Function]}
-        />
-      </div>
-      <div
-        __id="node_dockd5nrh9pl"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
-        data-component="Form.Item"
-        forwardRef={[Function]}
-        label="商品类目"
-        ref={[Function]}
-        style={
-          {
-            "marginBottom": "0",
-            "minHeight": "28px",
-            "minWidth": "200px",
-          }
-        }
-      >
-        <div
-          __id="node_dockd5nrh9pm"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          cacheValue={true}
-          data-component="Select"
-          forwardRef={[Function]}
-          hasArrow={true}
-          mode="single"
-          ref={[Function]}
-        />
-      </div>
-      <div
-        __id="node_dockd5nrh9pn"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
-        asterisk={true}
-        data-component="Form.Item"
-        forwardRef={[Function]}
-        label="商品类目"
-        ref={[Function]}
-        style={
-          {
-            "marginBottom": "0",
-            "minHeight": "28px",
-            "minWidth": "200px",
-          }
-        }
-      >
-        <div
-          __id="node_dockd5nrh9po"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          cacheValue={true}
-          data-component="Select"
-          forwardRef={[Function]}
-          hasArrow={true}
-          mode="single"
-          ref={[Function]}
-        />
-      </div>
-      <div
-        __id="node_dockd5nrh9pp"
-        __inner__={
-          {
-            "condition": true,
-            "hidden": undefined,
-          }
-        }
-        data-component="Form.Item"
-        forwardRef={[Function]}
-        label="商品类目"
-        ref={[Function]}
-        style={
-          {
-            "marginBottom": "0",
-            "minHeight": "28px",
-            "minWidth": "200px",
-          }
-        }
-      >
-        <input
-          __id="node_dockd5nrh9pr"
-          __inner__={
-            {
-              "condition": true,
-              "hidden": undefined,
-            }
-          }
-          autoComplete="off"
-          data-component="Input"
-          forwardRef={[Function]}
-          hasBorder={true}
-          readOnly={true}
-          ref={[Function]}
-          size="medium"
-        />
-      </div>
-    </div>
-  </div>
-  <div
-    __id="node_dockd5nrh9pr"
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    data-component="Select"
-    forwardRef={[Function]}
-    name="error"
-    ref={[Function]}
-  />
-</div>
-`;
-
-exports[`JSExpression > JSExpression props 1`] = `
-<div
-  className="lce-page"
-  ref={[Function]}
-  style={{}}
->
-  <div
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    className="div-ut"
-    forwardRef={[Function]}
-    ref={[Function]}
-    visible={true}
-  />
-</div>
-`;
-
-exports[`JSExpression > JSExpression props with loop 1`] = `
-<div
-  className="lce-page"
-  ref={[Function]}
-  style={{}}
->
-  <div
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    className="div-ut"
-    forwardRef={[Function]}
-    name1="1"
-    name2="1"
-    ref={[Function]}
-  />
-  <div
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    className="div-ut"
-    forwardRef={[Function]}
-    name1="2"
-    name2="2"
-    ref={[Function]}
-  />
-</div>
-`;
-
-exports[`JSExpression > JSExpression props with loop, and thisRequiredInJSE is true 1`] = `
-<div
-  className="lce-page"
-  ref={[Function]}
-  style={{}}
->
-  <div
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    className="div-ut"
-    forwardRef={[Function]}
-    name1="1"
-    ref={[Function]}
-  />
-  <div
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    className="div-ut"
-    forwardRef={[Function]}
-    name1="2"
-    ref={[Function]}
-  />
-</div>
-`;
-
-exports[`JSExpression > JSFunction props 1`] = `
-<div
-  className="lce-page"
-  ref={[Function]}
-  style={{}}
->
-  <div
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    className="div-ut"
-    forwardRef={[Function]}
-    onClick={[Function]}
-    ref={[Function]}
-  />
-</div>
-`;
-
-exports[`JSExpression > JSSlot has loop 1`] = `
-<div
-  className="lce-page"
-  ref={[Function]}
-  style={{}}
->
-  <div
-    __id="node_ocl1ao1o7w3"
-    __inner__={
-      {
-        "condition": true,
-        "hidden": false,
-      }
-    }
-    __style__=":root {
- padding: 12px;
- background: #f2f2f2;
- border: 1px solid #ddd;
-}"
-    behavior="NORMAL"
-    className="div_l1ao7pfc"
-    customClassName=""
-    fieldId="div_l1ao7lvq"
-    forwardRef={[Function]}
-    ref={[Function]}
-    useFieldIdAsDomId={false}
-  >
-    <div
-      __id="node_ocl1ao1o7w4"
-      __inner__={
-        {
-          "condition": true,
-          "hidden": false,
-        }
-      }
-      __style__=":root {
- font-size: 14px;
- color: #666;
-}"
-      behavior="NORMAL"
-      className="text_l1ao7pfb"
-      content="这是一个低代码业务组件~"
-      fieldId="text_l1ao7lvp"
-      forwardRef={[Function]}
-      maxLine={0}
-      ref={[Function]}
-      showTitle={false}
-    >
-      这是一个低代码业务组件~
-    </div>
-  </div>
-  <div
-    __id="node_ocl1ao1o7w3"
-    __inner__={
-      {
-        "condition": true,
-        "hidden": false,
-      }
-    }
-    __style__=":root {
- padding: 12px;
- background: #f2f2f2;
- border: 1px solid #ddd;
-}"
-    behavior="NORMAL"
-    className="div_l1ao7pfc"
-    customClassName=""
-    fieldId="div_l1ao7lvq"
-    forwardRef={[Function]}
-    ref={[Function]}
-    useFieldIdAsDomId={false}
-  >
-    <div
-      __id="node_ocl1ao1o7w4"
-      __inner__={
-        {
-          "condition": true,
-          "hidden": false,
-        }
-      }
-      __style__=":root {
- font-size: 14px;
- color: #666;
-}"
-      behavior="NORMAL"
-      className="text_l1ao7pfb"
-      content="这是一个低代码业务组件~"
-      fieldId="text_l1ao7lvp"
-      forwardRef={[Function]}
-      maxLine={0}
-      ref={[Function]}
-      showTitle={false}
-    >
-      这是一个低代码业务组件~
-    </div>
-  </div>
-  <div
-    __id="node_ocl1ao1o7w3"
-    __inner__={
-      {
-        "condition": true,
-        "hidden": false,
-      }
-    }
-    __style__=":root {
- padding: 12px;
- background: #f2f2f2;
- border: 1px solid #ddd;
-}"
-    behavior="NORMAL"
-    className="div_l1ao7pfc"
-    customClassName=""
-    fieldId="div_l1ao7lvq"
-    forwardRef={[Function]}
-    ref={[Function]}
-    useFieldIdAsDomId={false}
-  >
-    <div
-      __id="node_ocl1ao1o7w4"
-      __inner__={
-        {
-          "condition": true,
-          "hidden": false,
-        }
-      }
-      __style__=":root {
- font-size: 14px;
- color: #666;
-}"
-      behavior="NORMAL"
-      className="text_l1ao7pfb"
-      content="这是一个低代码业务组件~"
-      fieldId="text_l1ao7lvp"
-      forwardRef={[Function]}
-      maxLine={0}
-      ref={[Function]}
-      showTitle={false}
-    >
-      这是一个低代码业务组件~
-    </div>
-  </div>
-</div>
-`;
-
-exports[`JSExpression > base props 1`] = `
-<div
-  className="lce-page"
-  ref={[Function]}
-  style={{}}
->
-  <div
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    className="div-ut"
-    forwardRef={[Function]}
-    ref={[Function]}
-    text="123"
-    visible={true}
-  />
-</div>
-`;
-
-exports[`designMode > designMode:default 1`] = `
-<div
-  className="lce-page"
-  ref={[Function]}
-  style={{}}
->
-  <div
-    __inner__={
-      {
-        "condition": true,
-        "hidden": undefined,
-      }
-    }
-    className="div-ut"
-    forwardRef={[Function]}
-    ref={[Function]}
-  >
-    <div
-      __inner__={
-        {
-          "condition": true,
-          "hidden": undefined,
-        }
-      }
-      className="div-ut-children"
-      forwardRef={[Function]}
-      ref={[Function]}
+      __id="node_dockd5nrh9pr"
+      __inner__="[object Object]"
+      data-component="Select"
+      name="error"
     />
   </div>
-</div>
+</DocumentFragment>
 `;

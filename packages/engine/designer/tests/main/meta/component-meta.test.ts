@@ -38,8 +38,8 @@ beforeAll(() => {
   designer = new Designer({} as any)
 })
 
-describe('组件元数据处理', () => {
-  it('构造函数', () => {
+describe('ComponentMeta', () => {
+  it('constructor', () => {
     const meta = new ComponentMeta(designer, divMeta)
     expect(meta.isContainer).toBeTruthy()
     expect(isComponentMeta(meta)).toBeTruthy()
@@ -69,37 +69,37 @@ describe('组件元数据处理', () => {
     expect(mockFn).toHaveBeenCalledTimes(1)
     offFn()
     meta.setMetadata(divMeta)
-    // 不会再触发函数
+    // The function is not called again
     expect(mockFn).toHaveBeenCalledTimes(1)
   })
 
-  it('构造函数 - 兼容场景（title 是个普通对象）', () => {
+  it('constructor: title as a plain object', () => {
     const meta = new ComponentMeta(designer, div2Meta)
     expect(meta.title).toEqual('容器')
   })
 
-  it('构造函数 - 兼容场景（title fallback 到 componentName）', () => {
+  it('constructor: title falls back to componentName', () => {
     const meta = new ComponentMeta(designer, div3Meta)
     expect(meta.title).toEqual('Div')
   })
 
-  it('构造函数 - 兼容场景（configure 是个数组）', () => {
+  it('constructor: configure as an array', () => {
     const meta = new ComponentMeta(designer, div4Meta)
     expect(meta.configure).toEqual(div4Meta.configure)
   })
 
-  it('构造函数 - 兼容场景（没有 configure.component）', () => {
+  it('constructor: no configure.component', () => {
     const meta = new ComponentMeta(designer, div7Meta)
     expect(meta.isContainer).toBeFalsy()
     expect(meta.isModal).toBeFalsy()
   })
 
-  it('构造函数 - 兼容场景（没有 configure）', () => {
+  it('constructor: no configure', () => {
     const meta = new ComponentMeta(designer, div8Meta)
     expect(meta.configure).toEqual([])
   })
 
-  it('构造函数 - 兼容场景（没有 npm）', () => {
+  it('constructor: no npm', () => {
     const meta = new ComponentMeta(designer, div9Meta)
     expect(meta.npm).toBeUndefined()
 
@@ -158,7 +158,7 @@ describe('组件元数据处理', () => {
     const mockNodeDiv = mockNode('Div')
     it('checkNestingUp', () => {
       const meta1 = new ComponentMeta(designer, divMeta)
-      // 没有配置 parentWhitelist，判断默认为 true
+      // Without parentWhitelist the check defaults to true
       expect(meta1.checkNestingUp(mockNodeDiv, mockNodeDiv)).toBeTruthy()
 
       const meta2 = new ComponentMeta(designer, div10Meta)
@@ -168,7 +168,7 @@ describe('组件元数据处理', () => {
 
     it('checkNestingDown', () => {
       const meta1 = new ComponentMeta(designer, divMeta)
-      // 没有配置 childWhitelist，判断默认为 true
+      // Without childWhitelist the check defaults to true
       expect(meta1.checkNestingDown(mockNodeDiv, mockNodeDiv)).toBeTruthy()
 
       const meta2 = new ComponentMeta(designer, div10Meta)
@@ -178,7 +178,7 @@ describe('组件元数据处理', () => {
   })
 })
 
-describe('帮助函数', () => {
+describe('helpers', () => {
   it('ensureAList', () => {
     expect(ensureAList()).toBeNull()
     expect(ensureAList(1)).toBeNull()

@@ -5,7 +5,6 @@ import {
   makeAutoObservable,
 } from '@cdlab996/lowcode-editor-core'
 import { History } from '../../../src/document/history'
-import { delay } from '../../utils/misc'
 
 class Node {
   data: number
@@ -30,11 +29,14 @@ class Node {
 
 let tree: Node = null
 beforeEach(() => {
+  // Sessions end on a timer
+  vi.useFakeTimers()
   tree = new Node(1)
   tree.addNode(new Node(2))
 })
 
 afterEach(() => {
+  vi.useRealTimers()
   tree = null
 })
 
@@ -78,7 +80,7 @@ describe('History', () => {
     expect(history.records).toHaveLength(1)
 
     // modify data after timeGap
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 5
     expect(mockDataFn).toHaveBeenCalledTimes(3)
     expect(mockDataFn).toHaveBeenCalledWith({
@@ -101,7 +103,7 @@ describe('History', () => {
     })
 
     // modify data after timeGap
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 7
     expect(mockDataFn).toHaveBeenCalledTimes(4)
     expect(mockDataFn).toHaveBeenCalledWith({
@@ -122,7 +124,7 @@ describe('History', () => {
 
     expect(history.isSavePoint()).toBeFalsy()
 
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 3
     expect(history.isSavePoint()).toBeTruthy()
 
@@ -147,13 +149,13 @@ describe('History', () => {
     // undoable ❌ & redoable ❌ & modified ❌
     expect(history.getState()).toBe(0)
 
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 3
 
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 5
 
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 7
 
     const dataCursor0 = { data: 1, children: [{ data: 2, children: [] }] }
@@ -237,10 +239,10 @@ describe('History', () => {
       },
     )
 
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 3
 
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 5
 
     history.go(-1)
@@ -321,7 +323,7 @@ describe('History', () => {
     // @ts-expect-error
     history.sleep()
 
-    await delay(1200)
+    await vi.advanceTimersByTimeAsync(1200)
     tree.data = 3
     // no record has been pushed into records because of history is asleep.
     // @ts-expect-error

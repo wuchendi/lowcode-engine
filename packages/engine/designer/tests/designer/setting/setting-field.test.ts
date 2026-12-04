@@ -12,7 +12,7 @@ import { delayObxTick } from '../../utils'
 
 const editor = new Editor()
 
-describe('setting-field 测试', () => {
+describe('SettingField', () => {
   let designer: Designer
   let doc: DocumentModel
   let setters: InnerSetters
@@ -30,7 +30,7 @@ describe('setting-field 测试', () => {
     doc = null
   })
 
-  describe('纯粹的 UnitTest', () => {
+  describe('standalone unit', () => {
     let mockNode: Node
     let mockTopEntry: SettingTopEntry
     beforeEach(() => {
@@ -56,8 +56,8 @@ describe('setting-field 测试', () => {
       mockTopEntry = null
     })
 
-    it('常规方法', () => {
-      // 普通 field
+    it('common methods', () => {
+      // Plain field
       const settingEntry = mockNode.settingEntry
       const field = settingEntry.get('behavior')
       expect(field.title).toBe('默认状态')
@@ -83,15 +83,15 @@ describe('setting-field 测试', () => {
       subField.setHotValue('heihei')
       expect(subField.getValue().mock).toBe('heihei')
 
-      // 不存在的 field
+      // Missing field
       const nonExistingField = mockNode.settingEntry.get('non-exsiting')
       expect(nonExistingField.setter).toBeNull()
 
-      // group 类型的 field
+      // Group field
       const groupField = settingEntry.get('groupkgzzeo41')
       expect(groupField.items).toEqual([])
 
-      // 有子节点的 field
+      // Field with child nodes
       const objField = settingEntry.get('obj')
       expect(objField.items).toHaveLength(3)
       objField.purge()
@@ -101,7 +101,7 @@ describe('setting-field 测试', () => {
     })
 
     it('setValue / getValue / setHotValue', () => {
-      // 获取已有的 prop
+      // Existing prop
       const settingEntry = mockNode.settingEntry as SettingTopEntry
       const field = settingEntry.get('behavior')
 
@@ -123,7 +123,7 @@ describe('setting-field 测试', () => {
       // dirty fix list setter
       field.setHotValue([{ __sid__: 1 }])
 
-      // 数组的 field
+      // Array field
       const arrField = settingEntry.get('arr')
       const subArrField = arrField.createField({
         name: 0,
@@ -219,8 +219,8 @@ describe('setting-field 测试', () => {
       const mockFnObjSubField = vi.fn()
 
       arrField.setValue([{ objSub: 'subMock0.Index.0' }])
-      // 这里需要 setValue 两遍，触发 prop 的 purge 方法，使 purged 为 true，之后的 purge 方法不会正常执行，prop 才能正常缓存，autorun 才能正常执行
-      // TODO: 该机制后续得研究一下，再确定是否要修改
+      // setValue twice: the first call purges the prop (purged = true) so later purges are no-ops, the prop gets cached and the autorun runs
+      // TODO: revisit whether this mechanism should change
       arrField.setValue([{ objSub: 'subMock0.Index.0' }])
 
       arrField.onEffect(() => {

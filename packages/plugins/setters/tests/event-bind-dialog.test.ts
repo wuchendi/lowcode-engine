@@ -75,6 +75,8 @@ function ok() {
 }
 
 beforeEach(() => {
+  // The dialog adds the new function to the code editor after a delay
+  vi.useFakeTimers()
   engine.emitted.length = 0
   engine.panels.length = 0
   container = document.createElement('div')
@@ -92,6 +94,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount())
   document.body.innerHTML = ''
+  vi.useRealTimers()
 })
 
 describe('EventBindDialog', () => {
@@ -112,7 +115,7 @@ describe('EventBindDialog', () => {
     expect(label?.querySelector('.anticon-question-circle')).toBeNull()
   })
 
-  it('binds a new method and adds it to the source panel', async () => {
+  it('binds a new method and adds it to the source panel', () => {
     open()
     ok()
     expect(engine.emitted).toContainEqual([
@@ -122,7 +125,7 @@ describe('EventBindDialog', () => {
       'onClick',
     ])
     expect(engine.panels).toEqual(['codeEditor'])
-    await new Promise((resolve) => setTimeout(resolve, 250))
+    vi.advanceTimersByTime(250)
     expect(engine.emitted).toContainEqual([
       'codeEditor.addFunction',
       {
@@ -132,7 +135,7 @@ describe('EventBindDialog', () => {
     ])
   })
 
-  it('binds an existing method without adding one', async () => {
+  it('binds an existing method without adding one', () => {
     open()
     const submit = [
       ...document.querySelectorAll('.event-list .ant-menu-item'),
@@ -145,7 +148,7 @@ describe('EventBindDialog', () => {
       undefined,
       'onClick',
     ])
-    await new Promise((resolve) => setTimeout(resolve, 250))
+    vi.advanceTimersByTime(250)
     expect(engine.panels).toEqual([])
     expect(
       engine.emitted.some(([name]) => name === 'codeEditor.addFunction'),

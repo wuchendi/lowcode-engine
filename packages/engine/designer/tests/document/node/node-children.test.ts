@@ -8,7 +8,7 @@ import type { Project } from '../../../src/project/project'
 import divMetadata from '../../fixtures/component-metadata/div'
 import formSchema from '../../fixtures/schema/form'
 
-describe('NodeChildren 方法测试', () => {
+describe('NodeChildren methods', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -75,7 +75,7 @@ describe('NodeChildren 方法测试', () => {
     expect(children.export().length).toBe(2)
   })
 
-  it('delete - 插入已有的节点', () => {
+  it('delete - insert an existing node', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
     firstBtn.parent!.insertBefore(firstBtn, firstBtn)
     const { children } = firstBtn.parent!

@@ -1,101 +1,323 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test } from '@playwright/test'
-import { clearPage, dialogButton, openDesigner } from './designer'
+import type { Page } from '@playwright/test'
+import type { Runtime } from './designer'
+import {
+  clearPage,
+  collectErrors,
+  dialogButton,
+  expect,
+  insert,
+  isVue,
+  openDesigner,
+  pageSelector,
+  showPanel,
+  test,
+  textNode,
+  topButton,
+} from './designer'
 
 const MARK = 'Exported button'
 
 test('exports a project and imports it into an empty designer', async ({
   browser,
+  runtime,
 }) => {
-  // Design: a page with one button, exported
+  // Design: a page with one component, exported
   const design = await browser.newPage()
-  const frame = await openDesigner(design, 3)
+  const frame = await openDesigner(design, runtime)
   await clearPage(design)
-  await design.evaluate((text) => {
-    const doc = window.LowCodeEngine.project.currentDocument
-    doc.insertNode(doc.root, {
-      componentName: 'VanButton',
-      props: { text },
-    })
-  }, MARK)
-  await expect(frame.locator('.lc-page')).toContainText(MARK)
+  await insert(design, textNode(runtime, MARK))
+  await expect(frame.locator(pageSelector(runtime))).toContainText(MARK)
   const [download] = await Promise.all([
     design.waitForEvent('download'),
-    design.locator('.lc-top-area button', { hasText: '导出' }).click(),
+    topButton(design, '导出').click(),
   ])
   const file = test.info().outputPath('project.json')
   await download.saveAs(file)
   const exported = JSON.parse(await readFile(file, 'utf8'))
   expect(exported).toMatchObject({
     format: 'lowcode-engine-project',
-    runtime: 'vue3',
+    runtime,
   })
   await design.close()
 
   // Import into another browser context (its own localStorage)
   const context = await browser.newContext()
   const page = await context.newPage()
-  await openDesigner(page, 3)
+  await openDesigner(page, runtime)
   const [chooser] = await Promise.all([
     page.waitForEvent('filechooser'),
-    page.locator('.lc-top-area button', { hasText: '导入' }).click(),
+    topButton(page, '导入').click(),
   ])
   await chooser.setFiles(file)
   await Promise.all([
     page.waitForEvent('load'),
     dialogButton(page, '确定').click(),
   ])
-  const imported = await openDesigner(page, 3)
-  await expect(imported.locator('.lc-page')).toContainText(MARK)
+  const imported = await openDesigner(page, runtime)
+  await expect(imported.locator(pageSelector(runtime))).toContainText(MARK)
   await context.close()
 })
 
-test('refuses a project of the other Vue version', async ({ page }) => {
-  await openDesigner(page, 2)
+test('refuses a project of the other Vue version', { tag: '@vue3' }, async ({
+  page,
+}) => {
+  await openDesigner(page, 'vue2')
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.locator('.lc-top-area button', { hasText: '导出' }).click(),
+    topButton(page, '导出').click(),
   ])
-  await openDesigner(page, 3)
+  await openDesigner(page, 'vue3')
   const [chooser] = await Promise.all([
     page.waitForEvent('filechooser'),
-    page.locator('.lc-top-area button', { hasText: '导入' }).click(),
+    topButton(page, '导入').click(),
   ])
   await chooser.setFiles(await download.path())
   await expect(page.getByText('这是 Vue 2.7 的项目')).toBeVisible()
 })
 
-test('previews the saved project', async ({ page }) => {
-  const frame = await openDesigner(page, 3)
+test('previews the current page', async ({ page, runtime }) => {
+  const frame = await openDesigner(page, runtime)
   await clearPage(page)
-  await page.evaluate((text) => {
-    const doc = window.LowCodeEngine.project.currentDocument
-    doc.insertNode(doc.root, { componentName: 'VanButton', props: { text } })
-  }, MARK)
-  await expect(frame.locator('.lc-page')).toContainText(MARK)
+  await insert(page, textNode(runtime, MARK))
+  await expect(frame.locator(pageSelector(runtime))).toContainText(MARK)
   const [preview] = await Promise.all([
     page.waitForEvent('popup'),
-    page.locator('.lc-top-area button', { hasText: '预览' }).click(),
+    topButton(page, '预览').click(),
   ])
-  await expect(preview.locator('.lowcode-preview')).toContainText(MARK)
+  await expect(preview.locator('body')).toContainText(MARK)
 })
 
-for (const vue of [2, 3] as const) {
-  test(`runs the sample page's setup code in the Vue ${vue} preview`, async ({
+test("runs the sample page's code in the preview", async ({
+  page,
+  runtime,
+}) => {
+  await openDesigner(page, runtime)
+  const [preview] = await Promise.all([
+    page.waitForEvent('popup'),
+    topButton(page, '预览').click(),
+  ])
+  // Vue 2 mounts in place of the container: the page's body
+  const content = preview.locator('body')
+  await expect(content).toContainText('按钮已点击 0 次')
+  await preview.getByRole('button', { name: '点我 +1' }).click()
+  await preview.getByRole('button', { name: '点我 +1' }).click()
+  await expect(content).toContainText('按钮已点击 2 次')
+  await preview.getByRole('button', { name: /重\s?置/ }).click()
+  await expect(content).toContainText('按钮已点击 0 次')
+})
+
+const MATERIAL = 'https://materials.example.test/demo/assets.json'
+
+/** The component of the material: a Vue component (2 and 3) or a React one. */
+const MATERIAL_CODE = {
+  vue: `window.DemoHello = { DemoHello: {
+    name: 'DemoHello',
+    props: ['name'],
+    render(h) {
+      const create = typeof h === 'function' ? h : window.Vue.h
+      return create('span', { class: 'demo-hello' }, 'Hello ' + this.name)
+    },
+  } }`,
+  react: `window.DemoHello = { DemoHello: function (props) {
+    return window.React.createElement('span', { className: 'demo-hello' }, 'Hello ' + props.name)
+  } }`,
+}
+
+/**
+ * A third-party material: one component greeting `name`. Served to every
+ * page of the context (the preview opens in a popup).
+ */
+async function serveMaterial(page: Page, runtime: Runtime) {
+  const context = page.context()
+  await context.route(MATERIAL, (route) =>
+    route.fulfill({
+      json: {
+        version: '1.0.0',
+        packages: [
+          {
+            package: '@demo/hello',
+            version: '1.0.0',
+            library: 'DemoHello',
+            urls: ['./index.js'],
+          },
+        ],
+        components: [
+          {
+            componentName: 'DemoHello',
+            title: 'Hello',
+            group: 'Demo',
+            npm: {
+              package: '@demo/hello',
+              version: '1.0.0',
+              exportName: 'DemoHello',
+              destructuring: true,
+            },
+            props: [{ name: 'name', title: 'name', setter: 'StringSetter' }],
+            snippets: [
+              {
+                title: 'Hello',
+                schema: {
+                  componentName: 'DemoHello',
+                  props: { name: 'World' },
+                },
+              },
+            ],
+          },
+        ],
+      },
+    }),
+  )
+  await context.route('https://materials.example.test/demo/index.js', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: MATERIAL_CODE[isVue(runtime) ? 'vue' : 'react'],
+    }),
+  )
+}
+
+test('adds a material by its assets.json and keeps it', async ({
+  page,
+  runtime,
+}) => {
+  await serveMaterial(page, runtime)
+  let frame = await openDesigner(page, runtime)
+  await clearPage(page)
+  await showPanel(page, 'materialsPane')
+  const pane = page.locator('.lowcode-materials-pane')
+  await pane.locator('input').fill(MATERIAL)
+  await pane.getByRole('button', { name: '添加物料' }).click()
+  await expect(pane).toContainText(MATERIAL)
+
+  await insert(page, { componentName: 'DemoHello', props: { name: 'World' } })
+  await expect(frame.locator('.demo-hello')).toHaveText('Hello World')
+
+  // Saved with the project: loaded again before the page renders
+  await topButton(page, '保存到本地').click()
+  await page.reload()
+  frame = await openDesigner(page, runtime)
+  await expect(frame.locator('.demo-hello')).toHaveText('Hello World')
+
+  const [preview] = await Promise.all([
+    page.waitForEvent('popup'),
+    topButton(page, '预览').click(),
+  ])
+  await expect(preview.locator('.demo-hello')).toHaveText('Hello World')
+})
+
+test.describe('React project', { tag: '@react' }, () => {
+  test('switches and adds pages, in the canvas locale', async ({
     page,
+    runtime,
   }) => {
-    await openDesigner(page, vue)
+    const errors = collectErrors(page)
+    const frame = await openDesigner(page, runtime)
+    await expect(
+      page.locator('.lc-top-area .lowcode-plugin-logo'),
+    ).toBeVisible()
+    await showPanel(page, 'pagesPane')
+    const pane = page.locator('.lowcode-pages-pane')
+    await expect(pane.locator('.lowcode-pages-page')).toHaveText([
+      '/',
+      '/about',
+    ])
+
+    await pane.locator('.lowcode-pages-page', { hasText: '/about' }).click()
+    await expect(frame.locator('.lce-page:visible')).toContainText('关于')
+    await page.locator('.lowcode-canvas-locale').click()
+    await page
+      .locator('.ant-select-item-option', { hasText: 'English' })
+      .click()
+    await expect(frame.locator('.lce-page:visible')).toContainText('About')
+
+    // The locale select closed the floating panel
+    await showPanel(page, 'pagesPane')
+    await pane.getByRole('button', { name: '新建页面' }).click()
+    await page.locator('.ant-modal input').fill('/contact')
+    await dialogButton(page, '确定').click()
+    await expect(pane.locator('.lowcode-pages-page')).toHaveText([
+      '/',
+      '/about',
+      '/contact',
+    ])
+    await insert(page, {
+      componentName: 'Typography.Text',
+      props: { children: 'Contact us' },
+    })
+    await expect(frame.locator('.lce-page:visible')).toContainText('Contact us')
+
+    // The preview opens the current page in the canvas locale, with links
     const [preview] = await Promise.all([
       page.waitForEvent('popup'),
-      page.locator('.lc-top-area button', { hasText: '预览' }).click(),
+      topButton(page, '预览').click(),
     ])
-    // Vue 2 mounts in place of the container: the page's body
-    const content = preview.locator('body')
-    await expect(content).toContainText('按钮已点击 0 次')
-    await preview.getByRole('button', { name: '点我 +1' }).click()
-    await preview.getByRole('button', { name: '点我 +1' }).click()
-    await expect(content).toContainText('按钮已点击 2 次')
-    await preview.getByRole('button', { name: /重\s?置/ }).click()
-    await expect(content).toContainText('按钮已点击 0 次')
+    await expect(preview.locator('#lce-container')).toContainText('Contact us')
+    await preview.getByRole('link', { name: '/about' }).click()
+    await expect(preview.locator('#lce-container')).toContainText('About')
+    await preview.getByRole('link', { name: '中文' }).click()
+    await expect(preview.locator('#lce-container')).toContainText('关于')
+    expect(errors).toEqual([])
   })
-}
+
+  test('uses a low-code component on a page', async ({ page, runtime }) => {
+    const frame = await openDesigner(page, runtime)
+    await showPanel(page, 'pagesPane')
+    const pane = page.locator('.lowcode-pages-pane')
+    await pane.getByRole('button', { name: '新建组件' }).click()
+    await page.locator('.ant-modal input').fill('UserCard')
+    await dialogButton(page, '确定').click()
+    await expect(pane.locator('.lowcode-pages-component')).toHaveText([
+      'UserCard',
+    ])
+    await insert(page, {
+      componentName: 'Typography.Text',
+      props: { children: 'Card body' },
+    })
+
+    await pane.locator('.lowcode-pages-page', { hasText: /^\/$/ }).click()
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          window.LowCodeEngine.material
+            .getAssets()
+            .components.some(
+              (c: { componentName: string }) => c.componentName === 'UserCard',
+            ),
+        ),
+      )
+      .toBe(true)
+    await insert(page, { componentName: 'UserCard' })
+    await expect(frame.locator('.lce-page:visible')).toContainText('Card body')
+
+    const [preview] = await Promise.all([
+      page.waitForEvent('popup'),
+      topButton(page, '预览').click(),
+    ])
+    await expect(preview.locator('#lce-container')).toContainText('Card body')
+  })
+
+  test('inserts a saved block', async ({ page, runtime }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'blocks:react',
+        JSON.stringify([
+          {
+            id: 'block_e2e',
+            name: 'Greeting',
+            createdAt: 0,
+            schema: {
+              componentName: 'Typography.Text',
+              props: { children: 'From a block' },
+            },
+          },
+        ]),
+      ),
+    )
+    const frame = await openDesigner(page, runtime)
+    await showPanel(page, 'blocksPane')
+    await page.locator('.lowcode-blocks-item', { hasText: 'Greeting' }).click()
+    await expect(frame.locator('.lce-page:visible')).toContainText(
+      'From a block',
+    )
+  })
+})

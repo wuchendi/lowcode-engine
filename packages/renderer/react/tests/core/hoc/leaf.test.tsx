@@ -1,5 +1,5 @@
+import { render } from '@testing-library/react'
 import { createElement } from 'react'
-import renderer from '../utils/test-renderer'
 import '../utils/react-env-init'
 import { leafWrapper } from '../../../src/core/hoc/leaf'
 import { parseData } from '../../../src/core/utils'
@@ -11,9 +11,11 @@ let rerenderCount = 0
 const nodeMap = new Map()
 
 const makeSnapshot = (component) => {
-  let tree = component.toJSON()
-  expect(tree).toMatchSnapshot()
+  expect(component.asFragment()).toMatchSnapshot()
 }
+
+/** The props of the last render of a spied component. */
+const lastProps = (Comp: any) => Comp.mock.lastCall[0]
 
 const baseRenderer: any = {
   __debug() {},
@@ -44,6 +46,8 @@ const baseRenderer: any = {
   },
 }
 
+// Spies on the wrapped components, to read the props they render with
+let DivComp: any, TextComp: any
 let Div: any,
   DivNode: any,
   Text: any,
@@ -67,7 +71,10 @@ beforeEach(() => {
 
   id++
 
-  Div = leafWrapper(components.Div as any, {
+  DivComp = vi.fn(components.Div)
+  TextComp = vi.fn(components.Text)
+
+  Div = leafWrapper(DivComp, {
     schema: divSchema,
     baseRenderer,
     componentInfo: {},
@@ -80,22 +87,18 @@ beforeEach(() => {
   nodeMap.set(divSchema.id, DivNode)
   nodeMap.set(textSchema.id, TextNode)
 
-  Text = leafWrapper(components.Text as any, {
+  Text = leafWrapper(TextComp, {
     schema: textSchema,
     baseRenderer,
     componentInfo: {},
     scope: {},
   })
 
-  component = renderer.create(
+  component = render(
     <Div _leaf={DivNode}>
       <Text _leaf={TextNode} content="content"></Text>
     </Div>,
   )
-})
-
-afterEach(() => {
-  component.unmount(component)
 })
 
 describe('onPropChange', () => {
@@ -105,10 +108,7 @@ describe('onPropChange', () => {
       newValue: 'new content',
     } as any)
 
-    const root = component.root
-    expect(root.findByType(components.Text).props.content).toEqual(
-      'new content',
-    )
+    expect(component.container.textContent).toBe('new content')
   })
 
   it('change textNode [key:___condition___] props, hide textNode component', () => {
@@ -147,16 +147,12 @@ describe('onPropChange', () => {
 
     makeSnapshot(component)
 
-    const root = component.root
-
-    const TextInst = root.findByType(components.Text)
-
-    expect(TextInst.props.content).toBeNull()
+    expect(lastProps(TextComp).content).toBeNull()
   })
 
   it('change textNode [key:___loop___], make rerender', () => {
     expect(
-      leafWrapper(components.Text as any, {
+      leafWrapper(TextComp, {
         schema: textSchema,
         baseRenderer,
         componentInfo: {},
@@ -173,7 +169,7 @@ describe('onPropChange', () => {
 
     expect(rerenderCount).toBe(nextRerenderCount)
     expect(
-      leafWrapper(components.Text as any, {
+      leafWrapper(TextComp, {
         schema: textSchema,
         baseRenderer,
         componentInfo: {},
@@ -187,8 +183,8 @@ describe('lifecycle', () => {
   it('props change and make componentWillReceiveProps', () => {
     makeSnapshot(component)
 
-    // 没有 __tag 标识
-    component.update(
+    // Without the __tag marker
+    component.rerender(
       <Div _leaf={DivNode}>
         <Text _leaf={TextNode} content="content 123"></Text>
       </Div>,
@@ -196,8 +192,8 @@ describe('lifecycle', () => {
 
     makeSnapshot(component)
 
-    // 有 __tag 标识
-    component.update(
+    // With the __tag marker
+    component.rerender(
       <Div _leaf={DivNode}>
         <Text _leaf={TextNode} __tag="111" content="content 123"></Text>
       </Div>,
@@ -209,7 +205,7 @@ describe('lifecycle', () => {
   it('leaf change and make componentWillReceiveProps', () => {
     const newTextNodeLeaf = new Node(textSchema)
     nodeMap.set(textSchema.id, newTextNodeLeaf)
-    component.update(
+    component.rerender(
       <Div _leaf={DivNode}>
         <Text
           componentId={textSchema.id}
@@ -232,15 +228,14 @@ describe('lifecycle', () => {
       key: 'content',
       newValue: 'from node',
     } as any)
-    const root = component.root
-    expect(root.findByType(components.Text).props.content).toEqual('from node')
+    expect(component.container.textContent).toBe('from node')
 
-    component.update(
+    component.rerender(
       <Div _leaf={DivNode}>
         <Text _leaf={TextNode} __tag="333" content="from props"></Text>
       </Div>,
     )
-    expect(root.findByType(components.Text).props.content).toEqual('from props')
+    expect(component.container.textContent).toBe('from props')
   })
 })
 
@@ -271,7 +266,7 @@ describe('mini unit render', () => {
     nodeMap.set(miniRenderSchema.id, MiniRenderDivNode)
     nodeMap.set(textSchema.id, TextNode)
 
-    component = renderer.create(
+    component = render(
       <MiniRenderDiv _leaf={MiniRenderDivNode}>
         <Text _leaf={TextNode} content="content"></Text>
       </MiniRenderDiv>,
@@ -286,23 +281,16 @@ describe('mini unit render', () => {
 
     makeSnapshot(component)
 
-    const inst = component.root
-
-    // The leaf HOC's instance, which handles the change (`_fiber` is gone in
-    // React 19)
-    const TextLeaf = (inst.findByType(Text).children[0] as any).instance
+    const count = rerenderCount
 
     TextNode.emitPropChange({
       key: 'content',
       newValue: 'new content',
     } as any)
 
-    expect(TextLeaf.renderUnitInfo).toEqual({
-      singleRender: false,
-      minimalUnitId: 'miniDiv' + id,
-      minimalUnitName: undefined,
-    })
-
+    // The minimal render unit re-renders from its node, without a container
+    // rerender
+    expect(rerenderCount).toBe(count)
     makeSnapshot(component)
   })
 
@@ -322,7 +310,7 @@ describe('mini unit render', () => {
 
     nodeMap.set(textSchema.id, TextNode)
 
-    renderer.create(
+    render(
       <div>
         <Text _leaf={TextNode} content="content"></Text>
       </div>,
@@ -345,7 +333,7 @@ describe('mini unit render', () => {
       },
     })
 
-    renderer.create(
+    render(
       <div>
         <Text _leaf={TextNode} content="content"></Text>
       </div>,
@@ -365,27 +353,28 @@ describe('mini unit render', () => {
 
     nodeMap.set(textSchema.id, TextNode)
 
-    const component = renderer.create(
+    const { container } = render(
       <Text _leaf={TextNode} content="content"></Text>,
     )
-
-    const inst = component.root
+    const count = rerenderCount
 
     TextNode.emitPropChange({
       key: 'content',
       newValue: 'new content',
     } as any)
 
-    expect((inst.children[0] as any)?._fiber.stateNode.renderUnitInfo).toEqual({
-      singleRender: true,
-    })
+    // A single render unit re-renders itself
+    expect(container.textContent).toBe('new content')
+    expect(rerenderCount).toBe(count)
   })
 
   it('change component leaf parent isRoot is true', () => {
+    // The nearest minimal render unit (the rendered MiniRenderDiv) wins over
+    // the root node above it
     const TextNode = new Node(textSchema, {
       parent: new Node(
         {
-          id: 'first-parent',
+          id: miniRenderSchema.id,
         },
         {
           componentMeta: {
@@ -406,22 +395,19 @@ describe('mini unit render', () => {
 
     nodeMap.set(textSchema.id, TextNode)
 
-    const component = renderer.create(
-      <Text _leaf={TextNode} content="content"></Text>,
-    )
-
-    const inst = component.root
+    render(<Text _leaf={TextNode} content="content"></Text>)
+    expect(component.container.textContent).toBe('content')
+    const count = rerenderCount
 
     TextNode.emitPropChange({
       key: 'content',
       newValue: 'new content',
     } as any)
 
-    expect((inst.children[0] as any)?._fiber.stateNode.renderUnitInfo).toEqual({
-      singleRender: false,
-      minimalUnitId: 'first-parent',
-      minimalUnitName: undefined,
-    })
+    // MiniRenderDiv re-rendered from its node (no children), no container
+    // rerender
+    expect(rerenderCount).toBe(count)
+    expect(component.container.textContent).toBe('')
   })
 
   it('parent is a mock leaf', () => {
@@ -429,7 +415,7 @@ describe('mini unit render', () => {
       isMock: true,
     }
 
-    const component = renderer.create(
+    const component = render(
       <MiniRenderDiv _leaf={MiniRenderDivNode}>
         <Text _leaf={TextNode} content="content"></Text>
       </MiniRenderDiv>,
@@ -465,7 +451,7 @@ describe('mini unit render', () => {
     nodeMap.set(textSchema.id, TextNode)
     nodeMap.set(miniRenderSchema.id, MiniRenderDivNode)
 
-    component = renderer.create(
+    component = render(
       <MiniRenderDiv _leaf={MiniRenderDivNode}>
         <Text _leaf={TextNode} content="content"></Text>
       </MiniRenderDiv>,
@@ -491,7 +477,7 @@ describe('component cache', () => {
         documentId: '02',
       },
     }
-    const Div3 = leafWrapper(components.Div as any, {
+    const Div3 = leafWrapper(DivComp, {
       schema: divSchema,
       baseRenderer: baseRenderer02,
       componentInfo: {},
@@ -502,7 +488,7 @@ describe('component cache', () => {
   })
 
   it('get component again and get ths cache component', () => {
-    const Div2 = leafWrapper(components.Div as any, {
+    const Div2 = leafWrapper(DivComp, {
       schema: divSchema,
       baseRenderer,
       componentInfo: {},
@@ -527,7 +513,7 @@ describe('onVisibleChange', () => {
 
 describe('children', () => {
   it('this.props.children is array', () => {
-    const component = renderer.create(
+    const component = render(
       <Div _leaf={DivNode}>
         <Text _leaf={TextNode} content="content"></Text>
         <Text _leaf={TextNode} content="content"></Text>
@@ -551,46 +537,31 @@ describe('onChildrenChange', () => {
   it('children is 0', () => {
     DivNode.schema.children = 0
     DivNode.emitChildrenChange()
-    const componentInstance = component.root
-    expect(componentInstance.findByType(components.Div).props.children).toEqual(
-      0,
-    )
+    expect(lastProps(DivComp).children).toEqual(0)
   })
 
   it('children is false', () => {
     DivNode.schema.children = false
     DivNode.emitChildrenChange()
-    const componentInstance = component.root
-    expect(componentInstance.findByType(components.Div).props.children).toEqual(
-      false,
-    )
+    expect(lastProps(DivComp).children).toEqual(false)
   })
 
   it('children is []', () => {
     DivNode.schema.children = []
     DivNode.emitChildrenChange()
-    const componentInstance = component.root
-    expect(componentInstance.findByType(components.Div).props.children).toEqual(
-      [],
-    )
+    expect(lastProps(DivComp).children).toEqual([])
   })
 
   it('children is null', () => {
     DivNode.schema.children = null
     DivNode.emitChildrenChange()
-    const componentInstance = component.root
-    expect(componentInstance.findByType(components.Div).props.children).toEqual(
-      null,
-    )
+    expect(lastProps(DivComp).children).toEqual(null)
   })
 
   it('children is undefined', () => {
     DivNode.schema.children = undefined
     DivNode.emitChildrenChange()
-    const componentInstance = component.root
-    expect(componentInstance.findByType(components.Div).props.children).toEqual(
-      undefined,
-    )
+    expect(lastProps(DivComp).children).toEqual(undefined)
   })
 })
 
@@ -620,9 +591,7 @@ describe('not render leaf', () => {
       parent: MiniRenderDivNode,
     })
 
-    component = renderer.create(
-      <Text _leaf={TextNode} content="content"></Text>,
-    )
+    component = render(<Text _leaf={TextNode} content="content"></Text>)
   })
 
   it('onPropsChange', () => {

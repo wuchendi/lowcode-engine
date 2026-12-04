@@ -9,7 +9,7 @@ import { delayObxTick } from '../../../utils'
 
 const mockOwner = { componentName: 'Page' }
 
-describe('Props 类测试', () => {
+describe('Props class', () => {
   let props: Props
   beforeEach(() => {
     props = new Props(
@@ -72,7 +72,7 @@ describe('Props 类测试', () => {
     expect(props.get('l').getValue()).toBe('newlyCreatedProp')
     expect(props.get('m.m1').getValue()).toBe('newlyCreatedNestedProp')
 
-    // map / list 级联测试
+    // Nested map / list
     props.get('loopArgs.0', true).setValue('newItem')
     expect(props.get('loopArgs.0').getValue()).toBe('newItem')
   })
@@ -228,7 +228,7 @@ describe('Props 类测试', () => {
     expect(props.get('d', false)).toBeNull()
   })
 
-  it('迭代器 / map / forEach', () => {
+  it('iterator / map / forEach', () => {
     const mockFn = vi.fn()
     for (const item of props) {
       mockFn()
@@ -265,7 +265,7 @@ describe('Props 类测试', () => {
     expect(new Props(mockOwner).export()).toEqual({})
   })
 
-  describe('list 类型', () => {
+  describe('list type', () => {
     let props: Props
     beforeEach(() => {
       props = new Props(mockOwner, [1, true, 'haha'], { condition: true })
@@ -292,7 +292,7 @@ describe('Props 类测试', () => {
   })
 })
 
-describe('其他函数', () => {
+describe('other functions', () => {
   it('getConvertedExtraKey', () => {
     expect(getConvertedExtraKey()).toBe('')
     expect(getConvertedExtraKey('a')).toBe('___a___')

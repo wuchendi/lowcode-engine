@@ -1,54 +1,36 @@
+import { render } from '@testing-library/react'
 import schema from '../fixtures/schema/basic'
-import renderer from '../utils/test-renderer'
 import '../utils/react-env-init'
 import rendererFactory from '../../../src/core/renderer/renderer'
 import components from '../utils/components'
 
 const Renderer = rendererFactory()
 
-function getComp(
-  schema,
-  comp = null,
-  others = {},
-): Promise<{
-  component
-  inst
-}> {
-  return new Promise((resolve, reject) => {
-    const component = renderer.create(
-      <Renderer schema={schema} components={components as any} {...others} />,
-    )
-
-    const componentInstance = component.root
-
-    setTimeout(() => {
-      resolve({
-        inst: comp ? componentInstance.findAllByType(comp) : null,
-        component,
-      })
-    }, 20)
-  })
+/** Renders the schema; `Div` is a spy, to read the props it rendered with. */
+async function getComp(schema, others = {}) {
+  const Div = vi.fn(components.Div)
+  const component = render(
+    <Renderer
+      schema={schema}
+      components={{ ...components, Div } as any}
+      {...others}
+    />,
+  )
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  const all = (selector: string) =>
+    Array.from(component.container.querySelectorAll(selector))
+  return { component, Div, all }
 }
 
-beforeEach(() => {})
-
-let componentSnapshot: any
-
-afterEach(() => {
-  if (componentSnapshot) {
-    let tree = componentSnapshot.toJSON()
-    expect(tree).toMatchSnapshot()
-    componentSnapshot = null
-  }
-})
+const lastProps = (Div: any) => Div.mock.lastCall[0]
 
 describe('Base Render', () => {
   it('renderComp', () => {
     const content = (
       <Renderer schema={schema as any} components={components as any} />
     )
-    const tree = renderer.create(content).toJSON()
-    expect(tree).toMatchSnapshot()
+    const { asFragment } = render(content)
+    expect(asFragment()).toMatchSnapshot()
   })
 })
 
@@ -69,12 +51,11 @@ describe('JSExpression', () => {
       ],
     }
 
-    await getComp(schema, components.Div).then(({ component, inst }) => {
-      expect(inst[0].props.text).toBe('123')
-      expect(inst[0].props.visible).toBeTruthy()
-
-      componentSnapshot = component
-    })
+    const { Div, all } = await getComp(schema)
+    const divs = all('.div-ut')
+    expect(divs).toHaveLength(1)
+    expect(divs[0].getAttribute('text')).toBe('123')
+    expect(lastProps(Div).visible).toBe(true)
   })
 
   it('JSExpression props', async () => {
@@ -98,10 +79,9 @@ describe('JSExpression', () => {
       ],
     }
 
-    await getComp(schema, components.Div).then(({ component, inst }) => {
-      expect(inst[0].props.visible).toBeTruthy()
-      componentSnapshot = component
-    })
+    const { Div, all } = await getComp(schema)
+    expect(all('.div-ut')).toHaveLength(1)
+    expect(lastProps(Div).visible).toBe(true)
   })
 
   it('JSExpression props with loop', async () => {
@@ -137,16 +117,12 @@ describe('JSExpression', () => {
       ],
     }
 
-    await getComp(schema, components.Div, {
-      thisRequiredInJSE: false,
-    }).then(({ component, inst }) => {
-      // expect(inst[0].props.visible).toBeTruthy();
-      expect(inst.length).toEqual(2)
-      ;[1, 2].forEach((i) => {
-        expect(inst[0].props[`name${i}`]).toBe('1')
-        expect(inst[1].props[`name${i}`]).toBe('2')
-      })
-      componentSnapshot = component
+    const { all } = await getComp(schema, { thisRequiredInJSE: false })
+    const divs = all('.div-ut')
+    expect(divs).toHaveLength(2)
+    ;[1, 2].forEach((i) => {
+      expect(divs[0].getAttribute(`name${i}`)).toBe('1')
+      expect(divs[1].getAttribute(`name${i}`)).toBe('2')
     })
   })
 
@@ -183,13 +159,12 @@ describe('JSExpression', () => {
       ],
     }
 
-    await getComp(schema, components.Div).then(({ component, inst }) => {
-      expect(inst.length).toEqual(2)
-      ;[0, 1].forEach((i) => {
-        expect(inst[i].props[`name1`]).toBe(i + 1 + '')
-        expect(inst[i].props[`name2`]).toBe(undefined)
-      })
-      componentSnapshot = component
+    const { all } = await getComp(schema)
+    const divs = all('.div-ut')
+    expect(divs).toHaveLength(2)
+    ;[0, 1].forEach((i) => {
+      expect(divs[i].getAttribute('name1')).toBe(i + 1 + '')
+      expect(divs[i].hasAttribute('name2')).toBe(false)
     })
   })
 
@@ -267,12 +242,11 @@ describe('JSExpression', () => {
       ],
     }
 
-    await getComp(schema, components.Div).then(({ component, inst }) => {
-      expect(!!inst[0].props.onClick).toBeTruthy()
-      expect(inst[0].props.onClick()).toBeTruthy()
-
-      componentSnapshot = component
-    })
+    const { Div, all } = await getComp(schema)
+    expect(all('.div-ut')).toHaveLength(1)
+    const { onClick } = lastProps(Div)
+    expect(typeof onClick).toBe('function')
+    expect(onClick()).toBe(true)
   })
 
   it('JSSlot has loop', async () => {
@@ -347,9 +321,13 @@ describe('JSExpression', () => {
       },
     }
 
-    await getComp(schema, components.Div).then(({ component, inst }) => {
-      expect(inst.length).toBe(3)
-      componentSnapshot = component
+    const { all } = await getComp(schema)
+    const divs = all('.div_l1ao7pfc')
+    expect(divs).toHaveLength(3)
+    divs.forEach((div) => {
+      expect(div.children).toHaveLength(1)
+      expect(div.firstElementChild!.className).toBe('text_l1ao7pfb')
+      expect(div.textContent).toBe('这是一个低代码业务组件~')
     })
   })
 })
@@ -378,12 +356,12 @@ describe('designMode', () => {
       ],
     }
 
-    await getComp(schema, components.Div).then(({ component, inst }) => {
-      expect(inst.length).toBe(2)
-      expect(inst[0].props.className).toBe('div-ut')
-      expect(inst[1].props.className).toBe('div-ut-children')
-      componentSnapshot = component
-    })
+    const { all } = await getComp(schema)
+    const outer = all('.div-ut')
+    expect(outer).toHaveLength(1)
+    const inner = all('.div-ut > .div-ut-children')
+    expect(inner).toHaveLength(1)
+    expect(inner[0].children).toHaveLength(0)
   })
   it('designMode:design', async () => {
     const schema = {
@@ -410,7 +388,7 @@ describe('designMode', () => {
       ],
     }
 
-    await getComp(schema, components.Div, {
+    const { all } = await getComp(schema, {
       designMode: 'design',
       getNode: (id) => {
         if (id === 'hiddenId') {
@@ -423,9 +401,8 @@ describe('designMode', () => {
           }
         }
       },
-    }).then(({ component, inst }) => {
-      expect(inst.length).toBe(1)
-      expect(inst[0].props.className).toBe('div-ut')
     })
+    expect(all('.div-ut')).toHaveLength(1)
+    expect(all('.div-ut-children')).toHaveLength(0)
   })
 })
