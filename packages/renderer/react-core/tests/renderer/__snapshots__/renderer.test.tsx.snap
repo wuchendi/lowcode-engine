@@ -3,6 +3,7 @@
 exports[`Base Render > renderComp 1`] = `
 <div
   className="lce-page lce-test"
+  ref={[Function]}
   style={
     {
       "padding": "0 5px 0 5px",
@@ -19,6 +20,7 @@ exports[`Base Render > renderComp 1`] = `
     }
     data-component="Box"
     forwardRef={[Function]}
+    ref={[Function]}
     style={
       {
         "backgroundColor": "rgba(31,56,88,0.1)",
@@ -36,6 +38,7 @@ exports[`Base Render > renderComp 1`] = `
       }
       data-component="Box"
       forwardRef={[Function]}
+      ref={[Function]}
       style={
         {
           "backgroundColor": "#ffffff",
@@ -56,6 +59,7 @@ exports[`Base Render > renderComp 1`] = `
         forwardRef={[Function]}
         maxNode={100}
         prefix="next-"
+        ref={[Function]}
       >
         <div
           __id="node_dockcy8n9xeg"
@@ -68,6 +72,7 @@ exports[`Base Render > renderComp 1`] = `
           data-component="Breadcrumb.Item"
           forwardRef={[Function]}
           prefix="next-"
+          ref={[Function]}
         >
           首页
         </div>
@@ -82,6 +87,7 @@ exports[`Base Render > renderComp 1`] = `
           data-component="Breadcrumb.Item"
           forwardRef={[Function]}
           prefix="next-"
+          ref={[Function]}
         >
           品质中台
         </div>
@@ -96,6 +102,7 @@ exports[`Base Render > renderComp 1`] = `
           data-component="Breadcrumb.Item"
           forwardRef={[Function]}
           prefix="next-"
+          ref={[Function]}
         >
           商家品质页面管理
         </div>
@@ -110,6 +117,7 @@ exports[`Base Render > renderComp 1`] = `
           data-component="Breadcrumb.Item"
           forwardRef={[Function]}
           prefix="next-"
+          ref={[Function]}
         >
           质检知识条配置
         </div>
@@ -125,6 +133,7 @@ exports[`Base Render > renderComp 1`] = `
       }
       data-component="Box"
       forwardRef={[Function]}
+      ref={[Function]}
       style={
         {
           "backgroundColor": "#ffffff",
@@ -144,6 +153,7 @@ exports[`Base Render > renderComp 1`] = `
         data-component="Form"
         forwardRef={[Function]}
         inline={true}
+        ref={[Function]}
         style={
           {
             "marginLeft": "12px",
@@ -163,6 +173,7 @@ exports[`Base Render > renderComp 1`] = `
           data-component="Form.Item"
           forwardRef={[Function]}
           label="类目名："
+          ref={[Function]}
           style={
             {
               "marginBottom": "0",
@@ -182,6 +193,7 @@ exports[`Base Render > renderComp 1`] = `
             forwardRef={[Function]}
             hasArrow={true}
             mode="single"
+            ref={[Function]}
             style={
               {
                 "width": "150px",
@@ -200,6 +212,7 @@ exports[`Base Render > renderComp 1`] = `
           data-component="Form.Item"
           forwardRef={[Function]}
           label="项目类型："
+          ref={[Function]}
           style={
             {
               "marginBottom": "0",
@@ -219,6 +232,7 @@ exports[`Base Render > renderComp 1`] = `
             forwardRef={[Function]}
             hasArrow={true}
             mode="single"
+            ref={[Function]}
             style={
               {
                 "width": "200px",
@@ -237,6 +251,7 @@ exports[`Base Render > renderComp 1`] = `
           data-component="Form.Item"
           forwardRef={[Function]}
           label="项目 ID："
+          ref={[Function]}
           style={
             {
               "marginBottom": "0",
@@ -256,6 +271,7 @@ exports[`Base Render > renderComp 1`] = `
             forwardRef={[Function]}
             hasBorder={true}
             readOnly={true}
+            ref={[Function]}
             size="medium"
             style={
               {
@@ -274,6 +290,7 @@ exports[`Base Render > renderComp 1`] = `
           }
           data-component="Button.Group"
           forwardRef={[Function]}
+          ref={[Function]}
         >
           <button
             __id="node_dockcy8n9xex"
@@ -286,6 +303,7 @@ exports[`Base Render > renderComp 1`] = `
             data-component="Button"
             forwardRef={[Function]}
             htmlType="submit"
+            ref={[Function]}
             style={
               {
                 "margin": "0 5px 0 5px",
@@ -306,6 +324,7 @@ exports[`Base Render > renderComp 1`] = `
             data-component="Button"
             forwardRef={[Function]}
             htmlType="reset"
+            ref={[Function]}
             style={
               {
                 "margin": "0 5px 0 5px",
@@ -328,6 +347,7 @@ exports[`Base Render > renderComp 1`] = `
       }
       data-component="Box"
       forwardRef={[Function]}
+      ref={[Function]}
       style={
         {
           "backgroundColor": "#ffffff",
@@ -360,6 +380,7 @@ exports[`Base Render > renderComp 1`] = `
         forwardRef={[Function]}
         htmlType="button"
         onClick={[Function]}
+        ref={[Function]}
         size="medium"
         style={{}}
         type="primary"
@@ -377,6 +398,7 @@ exports[`Base Render > renderComp 1`] = `
       }
       data-component="Box"
       forwardRef={[Function]}
+      ref={[Function]}
     >
       <div
         __id="node_dockjielosj1"
@@ -466,6 +488,7 @@ exports[`Base Render > renderComp 1`] = `
         data-component="Table"
         forwardRef={[Function]}
         maxWebShownActionCount={2}
+        ref={[Function]}
         showActionBar={true}
         showMiniPager={true}
       />
@@ -479,6 +502,7 @@ exports[`Base Render > renderComp 1`] = `
         }
         data-component="Box"
         forwardRef={[Function]}
+        ref={[Function]}
         style={
           {
             "display": "flex",
@@ -502,6 +526,7 @@ exports[`Base Render > renderComp 1`] = `
           pageSize={10}
           pageSizePosition="start"
           prefix="next-"
+          ref={[Function]}
           shape="normal"
           showJump={true}
           size="medium"
@@ -557,6 +582,7 @@ exports[`Base Render > renderComp 1`] = `
     onClose={[Function]}
     onOk={[Function]}
     prefix="next-"
+    ref={[Function]}
     title="标题"
     visible={false}
   >
@@ -573,6 +599,7 @@ exports[`Base Render > renderComp 1`] = `
       inline={false}
       labelAlign="top"
       labelTextAlign="right"
+      ref={[Function]}
       size="medium"
     >
       <div
@@ -586,6 +613,7 @@ exports[`Base Render > renderComp 1`] = `
         data-component="Form.Item"
         forwardRef={[Function]}
         label="商品类目"
+        ref={[Function]}
         style={
           {
             "marginBottom": "0",
@@ -607,6 +635,7 @@ exports[`Base Render > renderComp 1`] = `
           forwardRef={[Function]}
           hasArrow={true}
           mode="single"
+          ref={[Function]}
         />
       </div>
       <div
@@ -620,6 +649,7 @@ exports[`Base Render > renderComp 1`] = `
         data-component="Form.Item"
         forwardRef={[Function]}
         label="商品类目"
+        ref={[Function]}
         style={
           {
             "marginBottom": "0",
@@ -641,6 +671,7 @@ exports[`Base Render > renderComp 1`] = `
           forwardRef={[Function]}
           hasArrow={true}
           mode="single"
+          ref={[Function]}
         />
       </div>
       <div
@@ -655,6 +686,7 @@ exports[`Base Render > renderComp 1`] = `
         data-component="Form.Item"
         forwardRef={[Function]}
         label="商品类目"
+        ref={[Function]}
         style={
           {
             "marginBottom": "0",
@@ -676,6 +708,7 @@ exports[`Base Render > renderComp 1`] = `
           forwardRef={[Function]}
           hasArrow={true}
           mode="single"
+          ref={[Function]}
         />
       </div>
       <div
@@ -689,6 +722,7 @@ exports[`Base Render > renderComp 1`] = `
         data-component="Form.Item"
         forwardRef={[Function]}
         label="商品类目"
+        ref={[Function]}
         style={
           {
             "marginBottom": "0",
@@ -710,6 +744,7 @@ exports[`Base Render > renderComp 1`] = `
           forwardRef={[Function]}
           hasBorder={true}
           readOnly={true}
+          ref={[Function]}
           size="medium"
         />
       </div>
@@ -726,6 +761,7 @@ exports[`Base Render > renderComp 1`] = `
     data-component="Select"
     forwardRef={[Function]}
     name="error"
+    ref={[Function]}
   />
 </div>
 `;
@@ -733,6 +769,7 @@ exports[`Base Render > renderComp 1`] = `
 exports[`JSExpression > JSExpression props 1`] = `
 <div
   className="lce-page"
+  ref={[Function]}
   style={{}}
 >
   <div
@@ -744,6 +781,7 @@ exports[`JSExpression > JSExpression props 1`] = `
     }
     className="div-ut"
     forwardRef={[Function]}
+    ref={[Function]}
     visible={true}
   />
 </div>
@@ -752,6 +790,7 @@ exports[`JSExpression > JSExpression props 1`] = `
 exports[`JSExpression > JSExpression props with loop 1`] = `
 <div
   className="lce-page"
+  ref={[Function]}
   style={{}}
 >
   <div
@@ -765,6 +804,7 @@ exports[`JSExpression > JSExpression props with loop 1`] = `
     forwardRef={[Function]}
     name1="1"
     name2="1"
+    ref={[Function]}
   />
   <div
     __inner__={
@@ -777,6 +817,7 @@ exports[`JSExpression > JSExpression props with loop 1`] = `
     forwardRef={[Function]}
     name1="2"
     name2="2"
+    ref={[Function]}
   />
 </div>
 `;
@@ -784,6 +825,7 @@ exports[`JSExpression > JSExpression props with loop 1`] = `
 exports[`JSExpression > JSExpression props with loop, and thisRequiredInJSE is true 1`] = `
 <div
   className="lce-page"
+  ref={[Function]}
   style={{}}
 >
   <div
@@ -796,6 +838,7 @@ exports[`JSExpression > JSExpression props with loop, and thisRequiredInJSE is t
     className="div-ut"
     forwardRef={[Function]}
     name1="1"
+    ref={[Function]}
   />
   <div
     __inner__={
@@ -807,6 +850,7 @@ exports[`JSExpression > JSExpression props with loop, and thisRequiredInJSE is t
     className="div-ut"
     forwardRef={[Function]}
     name1="2"
+    ref={[Function]}
   />
 </div>
 `;
@@ -814,6 +858,7 @@ exports[`JSExpression > JSExpression props with loop, and thisRequiredInJSE is t
 exports[`JSExpression > JSFunction props 1`] = `
 <div
   className="lce-page"
+  ref={[Function]}
   style={{}}
 >
   <div
@@ -826,6 +871,7 @@ exports[`JSExpression > JSFunction props 1`] = `
     className="div-ut"
     forwardRef={[Function]}
     onClick={[Function]}
+    ref={[Function]}
   />
 </div>
 `;
@@ -833,6 +879,7 @@ exports[`JSExpression > JSFunction props 1`] = `
 exports[`JSExpression > JSSlot has loop 1`] = `
 <div
   className="lce-page"
+  ref={[Function]}
   style={{}}
 >
   <div
@@ -853,6 +900,7 @@ exports[`JSExpression > JSSlot has loop 1`] = `
     customClassName=""
     fieldId="div_l1ao7lvq"
     forwardRef={[Function]}
+    ref={[Function]}
     useFieldIdAsDomId={false}
   >
     <div
@@ -873,6 +921,7 @@ exports[`JSExpression > JSSlot has loop 1`] = `
       fieldId="text_l1ao7lvp"
       forwardRef={[Function]}
       maxLine={0}
+      ref={[Function]}
       showTitle={false}
     >
       这是一个低代码业务组件~
@@ -896,6 +945,7 @@ exports[`JSExpression > JSSlot has loop 1`] = `
     customClassName=""
     fieldId="div_l1ao7lvq"
     forwardRef={[Function]}
+    ref={[Function]}
     useFieldIdAsDomId={false}
   >
     <div
@@ -916,6 +966,7 @@ exports[`JSExpression > JSSlot has loop 1`] = `
       fieldId="text_l1ao7lvp"
       forwardRef={[Function]}
       maxLine={0}
+      ref={[Function]}
       showTitle={false}
     >
       这是一个低代码业务组件~
@@ -939,6 +990,7 @@ exports[`JSExpression > JSSlot has loop 1`] = `
     customClassName=""
     fieldId="div_l1ao7lvq"
     forwardRef={[Function]}
+    ref={[Function]}
     useFieldIdAsDomId={false}
   >
     <div
@@ -959,6 +1011,7 @@ exports[`JSExpression > JSSlot has loop 1`] = `
       fieldId="text_l1ao7lvp"
       forwardRef={[Function]}
       maxLine={0}
+      ref={[Function]}
       showTitle={false}
     >
       这是一个低代码业务组件~
@@ -970,6 +1023,7 @@ exports[`JSExpression > JSSlot has loop 1`] = `
 exports[`JSExpression > base props 1`] = `
 <div
   className="lce-page"
+  ref={[Function]}
   style={{}}
 >
   <div
@@ -981,6 +1035,7 @@ exports[`JSExpression > base props 1`] = `
     }
     className="div-ut"
     forwardRef={[Function]}
+    ref={[Function]}
     text="123"
     visible={true}
   />
@@ -990,6 +1045,7 @@ exports[`JSExpression > base props 1`] = `
 exports[`designMode > designMode:default 1`] = `
 <div
   className="lce-page"
+  ref={[Function]}
   style={{}}
 >
   <div
@@ -1001,6 +1057,7 @@ exports[`designMode > designMode:default 1`] = `
     }
     className="div-ut"
     forwardRef={[Function]}
+    ref={[Function]}
   >
     <div
       __inner__={
@@ -1011,6 +1068,7 @@ exports[`designMode > designMode:default 1`] = `
       }
       className="div-ut-children"
       forwardRef={[Function]}
+      ref={[Function]}
     />
   </div>
 </div>

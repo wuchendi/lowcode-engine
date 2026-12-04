@@ -50,8 +50,8 @@ function getLibraryMap(material: IPublicApiMaterial, framework: Framework) {
 }
 
 const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
-  const monacoRef = useRef<Monaco>()
-  const editorRef = useRef<Editor.ICodeEditor>()
+  const monacoRef = useRef<Monaco | undefined>(undefined)
+  const editorRef = useRef<Editor.ICodeEditor | undefined>(undefined)
   const codeRef = useRef<string>(props.jsCode || '')
 
   const [instance] = useState<JsEditorInst>(() => ({

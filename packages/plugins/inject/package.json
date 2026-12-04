@@ -57,12 +57,12 @@
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "@ant-design/icons": "^6.0.0",
+    "@ant-design/icons": "^6.3.4",
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
     "@cdlab996/lowcode-utils": "workspace:^",
-    "antd": "^6.0.0",
-    "react": "^18.0.0"
+    "antd": "^6.7.2",
+    "react": "^19.3.1"
   },
   "publishConfig": {
     "access": "public",

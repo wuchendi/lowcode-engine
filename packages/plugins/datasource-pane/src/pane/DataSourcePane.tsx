@@ -25,7 +25,7 @@ import { DataSourcePanelMode } from '../types'
 import { generateClassName } from '../utils/misc'
 import type { IDataSourcePaneContext } from '../utils/panel-context'
 import { DataSourcePaneContext } from '../utils/panel-context'
-import { createStateMachine } from '../utils/stateMachine'
+import { initialPaneState } from '../utils/stateMachine'
 
 export interface DataSourcePaneProps {
   className?: string
@@ -66,7 +66,7 @@ export class DataSourcePane extends PureComponent<
 
   state: DataSourcePaneState = {
     // TODO
-    current: createStateMachine(this.props.initialSchema?.list).initialState,
+    current: initialPaneState(this.props.initialSchema?.list),
     listMode: DataSourcePanelMode.NORMAL,
   }
 
@@ -81,17 +81,15 @@ export class DataSourcePane extends PureComponent<
   }
 
   componentDidMount() {
+    let list =
+      this.context?.stateService?.getSnapshot?.().context.dataSourceList
     this.serviceS = this.context?.stateService?.subscribe?.((state: any) => {
       this.setState({ current: state })
-      // 监听导入成功事件
-      if (
-        state.changed &&
-        (state.value === 'idle' || state.event?.type === 'FINISH_IMPORT')
-      ) {
+      // The list changed: imported, created, edited, removed, sorted
+      if (state.context.dataSourceList !== list) {
+        list = state.context.dataSourceList
         // TODO add hook
-        this.props.onSchemaChange?.({
-          list: state.context.dataSourceList,
-        })
+        this.props.onSchemaChange?.({ list })
       }
     })
     this.send({ type: 'UPDATE_DS', payload: this.props.initialSchema?.list })
@@ -110,19 +108,19 @@ export class DataSourcePane extends PureComponent<
   }
 
   handleFinishSort = () => {
-    this.send('FINISH_SORT')
+    this.send({ type: 'FINISH_SORT' })
   }
 
   handleCancelSort = () => {
-    this.send('CANCEL_SORT')
+    this.send({ type: 'CANCEL_SORT' })
   }
 
   handleCancelExport = () => {
-    this.send('FINISH_EXPORT')
+    this.send({ type: 'FINISH_EXPORT' })
   }
 
   handleStartExport = () => {
-    this.send('START_EXPORT')
+    this.send({ type: 'START_EXPORT' })
   }
 
   handleFinishExport = () => {
@@ -214,7 +212,7 @@ export class DataSourcePane extends PureComponent<
       })
     } else if (current.matches('detail.export')) {
       this.exportRef?.current?.submit().then(() => {
-        this.send('FINISH_EDIT')
+        this.send({ type: 'FINISH_EDIT' })
       })
     } else if (current.matches('detail.import')) {
       this.importRef?.current

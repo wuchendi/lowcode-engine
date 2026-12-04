@@ -88,7 +88,7 @@ export class DataSourceImport extends PureComponent<
       return []
     }
 
-    const ajv = new Ajv()
+    const ajv = new Ajv({ strict: false })
 
     return (result as DataSourceConfig[]).filter((dataSource) => {
       if (!dataSource.type) return false

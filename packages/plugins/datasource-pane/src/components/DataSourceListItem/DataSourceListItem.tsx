@@ -13,7 +13,7 @@ import cn from 'classnames'
 import _uniqueId from 'lodash/uniqueId'
 import type { CSSProperties } from 'react'
 import React, { Component, PureComponent } from 'react'
-import { DragSource, DropTarget } from 'react-dnd'
+import { useDrag, useDrop } from 'react-dnd'
 import type { DataSourceInfoTag } from '../../types'
 import { DataSourcePanelMode } from '../../types'
 import { generateClassName } from '../../utils/misc'
@@ -264,72 +264,39 @@ export class DataSourceListItemOperation extends PureComponent<DataSourceListIte
     )
   }
 }
-const DraggableDataSourceListItem = DragSource(
-  ListDndTypes.DATASOURCE_ITEM,
-  {
-    canDrag(props) {
-      return true
-    },
-
-    isDragging(props: any, monitor) {
-      // If your component gets unmounted while dragged
-      // (like a card in Kanban board dragged between lists)
-      // you can implement something like this to keep its
-      // appearance dragged:
-      return monitor.getItem().id === props?.dataSource?.id
-    },
-
-    beginDrag(props: any, monitor, component) {
-      // Return the data describing the dragged item
-      const item = { id: props?.dataSource?.id }
-      return item
-    },
-
-    endDrag(props: any, monitor, component) {
-      if (!monitor.didDrop()) {
-        // You can check whether the drop was successful
-        // or if the drag ended but nobody handled the drop
-        return
-      }
-
-      // When dropped on a compatible target, do something.
-      // Read the original dragged item from getItem():
-      const item = monitor.getItem()
-
-      // You may also read the drop result from the drop target
-      // that handled the drop, if it returned an object from
-      // its drop() method.
-      const dropResult = monitor.getDropResult()
-
-      // This is a good place to call some Flux action
-      // CardActions.moveCardToList(item.id, dropResult.listId)
-    },
-  },
-  (connect, monitor) => {
-    return {
-      connectDragSource: connect.dragSource(),
-      connectDragPreview: connect.dragPreview(),
-      isDragging: monitor.isDragging(),
-    }
-  },
-)(DataSourceListItem)
-
-export const DroppableDataSourceListItem = DropTarget(
-  ListDndTypes.DATASOURCE_ITEM,
-  {
-    drop: (props: any, monitor, component) => {
-      if (monitor.didDrop()) {
-        return
-      }
-      const item = monitor.getItem()
-      return { moved: true, from: item.id, to: props?.dataSource?.id }
-    },
-  },
-  (connect, monitor) => {
-    return {
-      connectDropTarget: connect.dropTarget(),
-      dropResult: monitor.getDropResult(),
-      isOver: monitor.isOver(),
-    }
-  },
-)(DraggableDataSourceListItem)
+/** A list item that can be dragged onto another to reorder the list. */
+// Untyped like the list passing it its props (`mode` as a string)
+export function DroppableDataSourceListItem(props: Record<string, any>) {
+  const id = props.dataSource?.id
+  const [{ isDragging }, connectDragSource, connectDragPreview] = useDrag(
+    () => ({
+      type: ListDndTypes.DATASOURCE_ITEM,
+      item: { id },
+      collect: (monitor) => ({ isDragging: monitor.isDragging() }),
+    }),
+    [id],
+  )
+  const [{ isOver, dropResult }, connectDropTarget] = useDrop(
+    () => ({
+      accept: ListDndTypes.DATASOURCE_ITEM,
+      drop: (item: { id: string }, monitor) =>
+        monitor.didDrop() ? undefined : { moved: true, from: item.id, to: id },
+      collect: (monitor) => ({
+        isOver: monitor.isOver(),
+        dropResult: monitor.getDropResult(),
+      }),
+    }),
+    [id],
+  )
+  return (
+    <DataSourceListItem
+      {...(props as DataSourceListItemProps)}
+      isDragging={isDragging}
+      isOver={isOver}
+      dropResult={dropResult}
+      connectDragSource={connectDragSource}
+      connectDragPreview={connectDragPreview}
+      connectDropTarget={connectDropTarget}
+    />
+  )
+}

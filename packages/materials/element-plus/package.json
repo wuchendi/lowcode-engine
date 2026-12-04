@@ -27,7 +27,7 @@
     "start": "lowcode-material dev"
   },
   "dependencies": {
-    "element-plus": "2.14.8"
+    "element-plus": "2.14.9"
   },
   "devDependencies": {
     "@cdlab996/lowcode-material-builder": "workspace:*",

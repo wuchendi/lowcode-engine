@@ -1084,3 +1084,24 @@ input prefixes for multi-value rows, full-width radio groups, antd
 `react-color` dropped), button grids for the background position and the
 border sides, a framed CSS editor. Verified: lint, lint:type, 1276 unit
 tests, publint, 64 E2E (new style setter E2E).
+
+## 2026-12-04 14:30 [progress]
+
+20261204-1300-deps-latest, batches 1-4 (see the plan): Playwright 1.65.2,
+Vue 3.5.47, vue-router 5.6.1, element-plus 2.14.9, pnpm 12.26.0, ajv 8,
+xstate 5, react-dnd 16, react-error-boundary 6, React 19 (the engine
+package builds the page's `React` / `ReactDOM` globals), react-router 8,
+history 5, monaco-editor 0.58, intl-messageformat 12. Peer dependencies
+name the versions in use (react / react-dom ^19.3.1, antd ^6.7.2,
+@ant-design/icons ^6.3.4, vue ^3.5.47, vue-router ^5.6.1, tailwindcss
+^4.3.5). CI ran the engine tests without `.only` (two leftovers from the
+official tests): `insertNode` with a text or an expression inserts a
+Leaf node, as its type allows. Verified: lint, lint:type, 1291 unit tests
+(CI=1), publint, 64 E2E.
+
+## 2026-12-04 14:30 [pitfall]
+
+CI forbids `.only` in tests (`CI` set), local runs do not: a leftover
+`.only` passes locally and fails CI. Run `CI=1 pnpm test` before pushing.
+The toolchain (oxc in Vite / rolldown / tsdown / vitest) compiles legacy
+decorators only: TC39 decorators reach the output untransformed.

@@ -1,14 +1,18 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`children > this.props.children is array 1`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content="content"
+    ref={null}
   >
     content
   </div>
   <div
     content="content"
+    ref={null}
   >
     content
   </div>
@@ -16,12 +20,15 @@ exports[`children > this.props.children is array 1`] = `
 `;
 
 exports[`lifecycle > leaf change and make componentWillReceiveProps 1`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     __id="text6"
     __tag="222"
     componentId="text6"
     content="content new leaf"
+    ref={null}
   >
     content new leaf
   </div>
@@ -29,9 +36,12 @@ exports[`lifecycle > leaf change and make componentWillReceiveProps 1`] = `
 `;
 
 exports[`lifecycle > props change and make componentWillReceiveProps 1`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content="content"
+    ref={null}
   >
     content
   </div>
@@ -39,9 +49,12 @@ exports[`lifecycle > props change and make componentWillReceiveProps 1`] = `
 `;
 
 exports[`lifecycle > props change and make componentWillReceiveProps 2`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content="content 123"
+    ref={null}
   >
     content 123
   </div>
@@ -49,10 +62,13 @@ exports[`lifecycle > props change and make componentWillReceiveProps 2`] = `
 `;
 
 exports[`lifecycle > props change and make componentWillReceiveProps 3`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     __tag="111"
     content="content 123"
+    ref={null}
   >
     content 123
   </div>
@@ -60,15 +76,20 @@ exports[`lifecycle > props change and make componentWillReceiveProps 3`] = `
 `;
 
 exports[`mini unit render > leaf has a loop, render from parent 1`] = `
-<div>
+<div
+  ref={null}
+>
   this is a new children
 </div>
 `;
 
 exports[`mini unit render > make text props change 1`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content="content"
+    ref={null}
   >
     content
   </div>
@@ -78,13 +99,17 @@ exports[`mini unit render > make text props change 1`] = `
 exports[`mini unit render > make text props change 2`] = `
 <div
   newPropKey="newPropValue"
+  ref={null}
 />
 `;
 
 exports[`mini unit render > parent is a mock leaf 1`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content="new content to mock"
+    ref={null}
   >
     new content to mock
   </div>
@@ -92,35 +117,49 @@ exports[`mini unit render > parent is a mock leaf 1`] = `
 `;
 
 exports[`mini unit render > props has new children 1`] = `
-<div>
+<div
+  ref={null}
+>
   children 01
   children 02
 </div>
 `;
 
 exports[`onChildrenChange > children is array string 1`] = `
-<div>
+<div
+  ref={null}
+>
   onChildrenChange content 01
   onChildrenChange content 02
 </div>
 `;
 
 exports[`onPropChange > change textNode [key:___condition___] props, but not hidden component 1`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content="content"
+    ref={null}
   >
     content
   </div>
 </div>
 `;
 
-exports[`onPropChange > change textNode [key:___condition___] props, hide textNode component 1`] = `<div />`;
+exports[`onPropChange > change textNode [key:___condition___] props, hide textNode component 1`] = `
+<div
+  ref={null}
+/>
+`;
 
 exports[`onPropChange > change textNode [key:content], content in this.props but not in leaf.export result 1`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content="content"
+    ref={null}
   >
     content
   </div>
@@ -128,19 +167,29 @@ exports[`onPropChange > change textNode [key:content], content in this.props but
 `;
 
 exports[`onPropChange > change textNode [key:content], content in this.props but not in leaf.export result 2`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content={null}
+    ref={null}
   />
 </div>
 `;
 
-exports[`onVisibleChange > visible is false 1`] = `<div />`;
+exports[`onVisibleChange > visible is false 1`] = `
+<div
+  ref={null}
+/>
+`;
 
 exports[`onVisibleChange > visible is true 1`] = `
-<div>
+<div
+  ref={null}
+>
   <div
     content="content"
+    ref={null}
   >
     content
   </div>

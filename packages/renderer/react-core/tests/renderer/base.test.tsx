@@ -31,7 +31,7 @@ vi.mock('../../src/utils', async (importOriginal) => {
 
 import baseRendererFactory from '../../src/renderer/base'
 import type { IBaseRendererProps } from '../../src/types'
-import TestRenderer from 'react-test-renderer'
+import TestRenderer from '../utils/test-renderer'
 import components from '../utils/components'
 import schema from '../fixtures/schema/basic'
 

@@ -4,7 +4,7 @@ import type { DataSourceInfoTag } from '../../types'
 import { generateClassName } from '../../utils/misc'
 import type { IDataSourcePaneContext } from '../../utils/panel-context'
 import { DataSourcePaneContext } from '../../utils/panel-context'
-import { createStateMachine } from '../../utils/stateMachine'
+import { initialPaneState } from '../../utils/stateMachine'
 import { DroppableDataSourceListItem } from '../DataSourceListItem'
 
 export interface DataSourceListProps {
@@ -62,7 +62,7 @@ export class DataSourceList extends PureComponent<
   private serviceS: any
 
   state = {
-    current: createStateMachine().initialState,
+    current: initialPaneState(),
     dataSource: [...this.props.dataSource],
     dragId: undefined,
   }

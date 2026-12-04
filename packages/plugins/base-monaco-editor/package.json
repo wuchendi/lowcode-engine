@@ -49,12 +49,12 @@
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "lodash": "catalog:shared",
-    "monaco-editor": "0.52.2",
+    "monaco-editor": "0.58.0",
     "react": "catalog:react",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "react": "^18.0.0"
+    "react": "^19.3.1"
   },
   "publishConfig": {
     "access": "public",

@@ -154,13 +154,16 @@ export const useEditor = <T = IEditorInstance>(
   const previousPath = usePrevious(path)
   const requireConfigRef = useRef(props.requireConfig)
   const optionRef = useRef(props.options)
-  const monacoRef = useRef<Monaco>()
-  const editorRef = useRef<IEditorInstance>()
-  const containerRef = useRef<HTMLDivElement>()
+  const monacoRef = useRef<Monaco | undefined>(undefined)
+  const editorRef = useRef<IEditorInstance | undefined>(undefined)
+  const containerRef = useRef<HTMLDivElement>(null)
   const typeRef = useRef(type)
-  const editorDidMountRef = useRef<ISingleMonacoEditorProps['editorDidMount']>()
-  const editorWillMountRef =
-    useRef<ISingleMonacoEditorProps['editorWillMount']>()
+  const editorDidMountRef = useRef<
+    ISingleMonacoEditorProps['editorDidMount'] | undefined
+  >(undefined)
+  const editorWillMountRef = useRef<
+    ISingleMonacoEditorProps['editorWillMount'] | undefined
+  >(undefined)
 
   const decomposeRef = useRef(false)
   const viewStatusRef = useRef<Map<any, oEditor.ICodeEditorViewState>>(
@@ -249,7 +252,7 @@ export const useEditor = <T = IEditorInstance>(
             languageRef.current,
           )
 
-          editor = monaco.editor.createDiffEditor(
+          const diffEditor = monaco.editor.createDiffEditor(
             containerRef.current,
             {
               automaticLayout: true,
@@ -258,8 +261,11 @@ export const useEditor = <T = IEditorInstance>(
             },
             overrideServices,
           )
-
-          editor.setModel({ original: originalModel, modified: modifiedModel })
+          diffEditor.setModel({
+            original: originalModel,
+            modified: modifiedModel,
+          })
+          editor = diffEditor
         }
         editorRef.current = editor
         enhancersRef.current.enhancers?.forEach((en: any) =>
@@ -417,7 +423,7 @@ function getOrCreateModel(
 }
 
 function usePrevious<T>(value: T) {
-  const ref = useRef<T>()
+  const ref = useRef<T | undefined>(undefined)
   useEffect(() => {
     ref.current = value
   }, [value])

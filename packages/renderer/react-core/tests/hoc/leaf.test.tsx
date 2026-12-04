@@ -1,4 +1,4 @@
-import renderer from 'react-test-renderer'
+import renderer from '../utils/test-renderer'
 import { createElement } from 'react'
 import '../utils/react-env-init'
 import { leafWrapper } from '../../src/hoc/leaf'
@@ -272,14 +272,16 @@ describe('mini unit render', () => {
 
     const inst = component.root
 
-    const TextInst = inst.findByType(Text).children[0]
+    // The leaf HOC's instance, which handles the change (`_fiber` is gone in
+    // React 19)
+    const TextLeaf = (inst.findByType(Text).children[0] as any).instance
 
     TextNode.emitPropChange({
       key: 'content',
       newValue: 'new content',
     } as any)
 
-    expect((TextInst as any)?._fiber.stateNode.renderUnitInfo).toEqual({
+    expect(TextLeaf.renderUnitInfo).toEqual({
       singleRender: false,
       minimalUnitId: 'miniDiv' + id,
       minimalUnitName: undefined,

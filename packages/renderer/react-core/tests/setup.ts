@@ -18,4 +18,5 @@ vi.mock('lodash', async (importOriginal) => {
 export const mockConsoleWarn = vi.fn()
 console.warn = mockConsoleWarn
 
-process.env.NODE_ENV = 'production'
+// Development React: `act` (React 19 has it in development builds only)
+process.env.NODE_ENV = 'test'

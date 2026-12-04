@@ -128,7 +128,9 @@ class Content extends Component<{ host: BuiltinSimulatorHost }> {
           name={`${viewName}-SimulatorRenderer`}
           className="lc-simulator-content-frame"
           style={frameStyle}
-          ref={(frame) => sim.mountContentFrame(frame)}
+          ref={(frame) => {
+            sim.mountContentFrame(frame)
+          }}
         />
       </div>
     )

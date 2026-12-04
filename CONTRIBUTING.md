@@ -171,7 +171,7 @@ Pages branch, `main` is production). It needs the repository secrets
 names the project (`lowcode-engine` by default, created on the first deploy).
 Cloudflare's Git integration works too: build command `pnpm build:designer`,
 output directory `apps/designer/dist`, variables `NODE_VERSION=24.15.0` and
-`PNPM_VERSION=12.25.1`.
+`PNPM_VERSION=12.26.0`.
 
 By hand:
 

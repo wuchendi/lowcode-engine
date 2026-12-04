@@ -1,4 +1,4 @@
-import renderer from 'react-test-renderer'
+import renderer from '../utils/test-renderer'
 import schema from '../fixtures/schema/basic'
 import '../utils/react-env-init'
 import rendererFactory from '../../src/renderer/renderer'

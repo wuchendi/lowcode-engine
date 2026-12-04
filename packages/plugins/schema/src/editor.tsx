@@ -43,7 +43,7 @@ export default function PluginSchema({
   const [schemaValue, setSchemaValue] = useState(() => {
     return getSchemaStr()
   })
-  const monacoEditorRef = useRef<IEditorInstance>()
+  const monacoEditorRef = useRef<IEditorInstance | undefined>(undefined)
 
   const resize = useCallback(() => {
     setEditorSize({

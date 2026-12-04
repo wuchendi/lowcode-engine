@@ -1,6 +1,13 @@
+import type { MemoryHistory } from 'history'
 import type { ComponentType, ReactInstance, ReactNode } from 'react'
-import { Fragment, Component, createElement } from 'react'
-import { Router, Route, Switch } from 'react-router'
+import {
+  Fragment,
+  Component,
+  createElement,
+  useLayoutEffect,
+  useState,
+} from 'react'
+import { Route, Router, Routes } from 'react-router'
 import cn from 'classnames'
 import type { Node } from '@cdlab996/lowcode-designer'
 import LowCodeRenderer from '@cdlab996/lowcode-react-renderer'
@@ -63,40 +70,61 @@ export default class SimulatorRendererView extends Component<{
   render() {
     const { rendererContainer } = this.props
     return (
-      <Router history={rendererContainer.history}>
+      <HistoryRouter history={rendererContainer.history}>
         <Layout rendererContainer={rendererContainer}>
-          <Routes rendererContainer={rendererContainer} />
+          <DocumentRoutes rendererContainer={rendererContainer} />
         </Layout>
-      </Router>
+      </HistoryRouter>
     )
   }
 }
 
+/** A router on the simulator's memory history (its pages' navigation). */
+function HistoryRouter({
+  history,
+  children,
+}: {
+  history: MemoryHistory
+  children: ReactNode
+}) {
+  const [state, setState] = useState({
+    action: history.action,
+    location: history.location,
+  })
+  useLayoutEffect(() => history.listen(setState), [history])
+  return (
+    <Router
+      location={state.location}
+      navigationType={state.action}
+      navigator={history}
+    >
+      {children}
+    </Router>
+  )
+}
+
+/** A route per document: its file name as the path. */
 @observer
-export class Routes extends Component<{
+export class DocumentRoutes extends Component<{
   rendererContainer: SimulatorRendererContainer
 }> {
   render() {
     const { rendererContainer } = this.props
     return (
-      <Switch>
-        {rendererContainer.documentInstances.map((instance) => {
-          return (
-            <Route
-              exact
-              path={instance.path}
-              key={instance.id}
-              render={(routeProps) => (
-                <Renderer
-                  documentInstance={instance}
-                  rendererContainer={rendererContainer}
-                  {...routeProps}
-                />
-              )}
-            />
-          )
-        })}
-      </Switch>
+      <Routes>
+        {rendererContainer.documentInstances.map((instance) => (
+          <Route
+            path={instance.path}
+            key={instance.id}
+            element={
+              <Renderer
+                documentInstance={instance}
+                rendererContainer={rendererContainer}
+              />
+            }
+          />
+        ))}
+      </Routes>
     )
   }
 }

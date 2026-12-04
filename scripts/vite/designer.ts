@@ -30,8 +30,14 @@ export const packages = resolve(
 
 /** A file of a package resolved from `from` (a file or directory URL / path). */
 export function packageFile(from: string, name: string, file: string) {
-  const require = createRequire(from)
-  return join(dirname(require.resolve(`${name}/package.json`)), file)
+  // The package directory along Node's lookup paths: an `exports` map may
+  // hide `<name>/package.json` (monaco-editor's does)
+  const paths = createRequire(from).resolve.paths(name) ?? []
+  const dir = paths
+    .map((path) => join(path, name))
+    .find((path) => existsSync(join(path, 'package.json')))
+  if (!dir) throw new Error(`Cannot find the package ${name} from ${from}`)
+  return join(dir, file)
 }
 
 /** Modules provided as globals by the vendor scripts of a designer page. */
@@ -52,8 +58,9 @@ export const DESIGNER_GLOBALS: Record<string, string> = {
 export function commonRuntimeFiles(from: string): Record<string, string> {
   const files: Record<string, string> = {}
   const vendor: Record<string, [string, string]> = {
-    'react.js': ['react', 'umd/react.production.min.js'],
-    'react-dom.js': ['react-dom', 'umd/react-dom.production.min.js'],
+    // React 19 ships no UMD builds: the engine package builds these globals
+    'react.js': ['@cdlab996/lowcode-engine', 'dist/js/react.js'],
+    'react-dom.js': ['@cdlab996/lowcode-engine', 'dist/js/react-dom.js'],
     'prop-types.js': ['prop-types', 'prop-types.min.js'],
     'lodash.js': ['lodash', 'lodash.min.js'],
     'dayjs.js': ['dayjs', 'dayjs.min.js'],
@@ -73,21 +80,51 @@ export function commonRuntimeFiles(from: string): Record<string, string> {
 }
 
 /**
- * Whether a file of the Monaco directory ships: Monaco loads languages and
- * translations on demand, only the used ones are kept.
+ * Which files of Monaco's `min/vs` ship: Monaco loads languages and
+ * translations on demand, only the used ones are kept. Language services
+ * are `language/<name>/`; tokenizers are chunks `<id>-<hash>.js` that its
+ * registry (`basic-languages/monaco.contribution.js`) loads by language id,
+ * with the chunks they import (javascript imports typescript).
  */
-export function isMonacoPublished(
-  file: string,
+export function monacoPublishFilter(
+  vs: string,
   languages: string[],
   tokenizers: string[],
 ) {
-  const [dir, name] = file.split('/')
-  if (/^nls\.messages\./.test(file)) return false
-  if (dir === 'language' && name) return languages.includes(name)
-  if (dir === 'basic-languages' && name && !name.includes('.')) {
-    return tokenizers.includes(name)
+  const registry = readFileSync(
+    join(vs, 'basic-languages/monaco.contribution.js'),
+    'utf8',
+  )
+  const chunks = new Map<string, string>()
+  for (const [, id, chunk] of registry.matchAll(
+    /id:"([\w-]+)"[^}]*?\(\["\.\.\/([\w-]+)"\]/g,
+  )) {
+    chunks.set(id, chunk)
   }
-  return true
+  const tokenizerChunks = new Set(chunks.values())
+  const kept = new Set<string>()
+  const keep = (chunk: string) => {
+    if (kept.has(chunk)) return
+    kept.add(chunk)
+    const source = readFileSync(join(vs, `${chunk}.js`), 'utf8')
+    const deps = source.match(/^define\("[^"]*",\[([^\]]*)\]/)?.[1] ?? ''
+    for (const [, dep] of deps.matchAll(/"\.\/([\w-]+)"/g)) {
+      if (tokenizerChunks.has(dep)) keep(dep)
+    }
+  }
+  for (const id of tokenizers) {
+    const chunk = chunks.get(id)
+    if (!chunk) throw new Error(`Monaco has no tokenizer for "${id}"`)
+    keep(chunk)
+  }
+  return (file: string) => {
+    if (file.startsWith('nls/lang/')) return false
+    const [dir, name] = file.split('/')
+    if (dir === 'language' && name) return languages.includes(name)
+    const chunk = file.replace(/\.js$/, '')
+    if (tokenizerChunks.has(chunk)) return kept.has(chunk)
+    return true
+  }
 }
 
 /** Content types of the runtime files that are not scripts. */

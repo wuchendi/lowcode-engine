@@ -6,6 +6,7 @@ import React, {
   forwardRef,
 } from 'react'
 import ReactDOM from 'react-dom'
+import { findDOMNode } from '@cdlab996/lowcode-utils'
 import {
   adapter,
   pageRendererFactory,
@@ -26,7 +27,7 @@ adapter.setRuntime({
   createContext,
   createElement,
   forwardRef,
-  findDOMNode: ReactDOM.findDOMNode,
+  findDOMNode,
 })
 
 adapter.setRenderers({

@@ -1,4 +1,5 @@
-import renderer from 'react-test-renderer'
+import { act } from 'react'
+import renderer from '../../../../react-core/tests/utils/test-renderer'
 import rendererContainer from '../../../src/renderer'
 import SimulatorRendererView from '../../../src/renderer-view'
 import { Text } from '../../utils/components'
@@ -21,7 +22,7 @@ describe('Base', () => {
 
     expect(!!(rendererContainer.components as any).Text).toBeTruthy()
 
-    rendererContainer.rerender()
+    act(() => rendererContainer.rerender())
 
     let tree = component.toJSON()
     expect(tree).toMatchSnapshot()

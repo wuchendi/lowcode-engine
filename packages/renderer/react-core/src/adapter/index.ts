@@ -28,7 +28,6 @@ class Adapter {
     const Component: IGeneralConstructor = class<T = any, S = any> {
       state: Readonly<S>
       props: Readonly<T> & Readonly<{ children?: any | undefined }>
-      refs: Record<string, unknown>
       context: Record<string, unknown>
       setState() {}
       forceUpdate() {}
@@ -37,7 +36,6 @@ class Adapter {
     const PureComponent = class<T = any, S = any> {
       state: Readonly<S>
       props: Readonly<T> & Readonly<{ children?: any | undefined }>
-      refs: Record<string, unknown>
       context: Record<string, unknown>
       setState() {}
       forceUpdate() {}

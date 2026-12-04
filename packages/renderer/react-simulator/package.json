@@ -54,11 +54,9 @@
   "devDependencies": {
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@tsdown/css": "catalog:dev",
-    "@types/history": "catalog:react-renderer",
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
-    "@types/react-router": "catalog:react-renderer",
     "@types/react-test-renderer": "catalog:react-renderer",
     "react": "catalog:react",
     "react-dom": "catalog:react",
@@ -67,8 +65,8 @@
     "vite": "catalog:dev"
   },
   "peerDependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "publishConfig": {
     "access": "public",

@@ -1,4 +1,4 @@
-import renderer from 'react-test-renderer'
+import renderer from '../../react-core/tests/utils/test-renderer'
 import { uiComponents } from '../../react-core/tests/utils/ui-components'
 import ReactRenderer from '../src'
 import schema from './fixtures/schema/basic'

@@ -1,3 +1,5 @@
+// The node's events update the rendered tree: flushed with `act` (React 19)
+import { act } from 'react'
 import type { IPublicTypePropChangeOptions } from '@ali/lowcode-designer'
 import EventEmitter from 'events'
 
@@ -55,7 +57,9 @@ export default class Node {
   }
 
   emitChildrenChange() {
-    this.emitter?.emit('onChildrenChange', {})
+    act(() => {
+      this.emitter?.emit('onChildrenChange', {})
+    })
   }
 
   onPropChange(fn: any) {
@@ -73,7 +77,9 @@ export default class Node {
       }
     }
 
-    this.emitter?.emit('onPropChange', val)
+    act(() => {
+      this.emitter?.emit('onPropChange', val)
+    })
   }
 
   onVisibleChange(fn: any) {
@@ -84,7 +90,9 @@ export default class Node {
   }
 
   emitVisibleChange(val: boolean) {
-    this.emitter?.emit('onVisibleChange', val)
+    act(() => {
+      this.emitter?.emit('onVisibleChange', val)
+    })
   }
   export() {
     return this.schema

@@ -337,7 +337,7 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
       initialEntries: [initialEntry],
     })
     this.history = history
-    history.listen((location) => {
+    history.listen(({ location }) => {
       const instance = [...documentInstanceMap.values()].find(
         (item) => item.path === location.pathname,
       )

@@ -19,7 +19,6 @@ interface IGeneralComponent<P = {}, S = {}, SS = any>
   extends ComponentLifecycle<P, S, SS> {
   readonly props: Readonly<P> & Readonly<{ children?: any | undefined }>
   state: Readonly<S>
-  refs: Record<string, any>
   context: any
   setState<K extends keyof S>(
     state:

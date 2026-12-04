@@ -6,7 +6,7 @@ import { defineConfig } from 'vite'
 import {
   commonRuntimeFiles,
   designerRuntime,
-  isMonacoPublished,
+  monacoPublishFilter,
   packageFile,
   packages,
 } from '../../scripts/vite/designer'
@@ -85,14 +85,14 @@ function runtimeFiles(dev: boolean): Record<string, string> {
  * generator reads the imports, `codegen`, from it) and the screenshots (not
  * its `.min` copies).
  */
+const isMonacoPublished = monacoPublishFilter(
+  packageFile(import.meta.url, 'monaco-editor', 'min/vs'),
+  ['typescript', 'json', 'css', 'html'],
+  ['javascript', 'typescript', 'css', 'html', 'markdown', 'yaml'],
+)
+
 function isPublished(route: string, file: string) {
-  if (route === 'runtime/monaco/vs') {
-    return isMonacoPublished(
-      file,
-      ['typescript', 'json', 'css', 'html'],
-      ['javascript', 'typescript', 'css', 'html', 'markdown', 'yaml'],
-    )
-  }
+  if (route === 'runtime/monaco/vs') return isMonacoPublished(file)
   if (route.startsWith('materials/')) {
     return /^(index\.(js|css)|meta\.js|assets\.json|screenshots(\/.*)?)$/.test(
       file,

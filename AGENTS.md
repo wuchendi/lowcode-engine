@@ -44,7 +44,7 @@ Run `pnpm lint`, `pnpm lint:type` and `pnpm test` before reporting work as
 done; run the E2E checks when the engine, the designer, the renderer, the
 materials or the code generator change. Browsers for E2E: `pnpm exec
 playwright install chromium`, or the
-`mcr.microsoft.com/playwright:v1.65.1-noble` image.
+`mcr.microsoft.com/playwright:v1.65.2-noble` image.
 
 ## Rules by area
 
