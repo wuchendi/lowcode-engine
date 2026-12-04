@@ -1,5 +1,5 @@
 // @ts-nocheck
-import adapter, { Env } from '../../src/adapter'
+import adapter from '../../src/adapter'
 
 describe('test src/adapter ', () => {
   it('adapter basic use works', () => {
@@ -83,12 +83,6 @@ describe('test src/adapter ', () => {
     // won`t work when invalid runtime paased in.
     adapter.setRuntime([] as any)
     expect(adapter.getRuntime()).toBe(validRuntime)
-  })
-
-  it('setEnv/.env/isReact works', () => {
-    adapter.setEnv(Env.React)
-    expect(adapter.env).toBe(Env.React)
-    expect(adapter.isReact()).toBeTruthy()
   })
 
   it('setRenderers/getRenderers works', () => {

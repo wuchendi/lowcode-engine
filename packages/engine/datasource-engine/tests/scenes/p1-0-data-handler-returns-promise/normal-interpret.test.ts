@@ -1,9 +1,8 @@
-import test from '../../_helpers/ava'
-import type { ExecutionContext } from '../../_helpers/ava'
-import sinon from 'sinon'
 import type { SinonFakeTimers } from 'sinon'
-
+import sinon from 'sinon'
 import { create } from '../../../src/interpret'
+import type { ExecutionContext } from '../../_helpers/ava'
+import test from '../../_helpers/ava'
 
 import { DATA_SOURCE_SCHEMA } from './_datasource-schema'
 import { normalScene } from './_macro-normal'

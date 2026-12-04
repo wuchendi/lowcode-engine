@@ -1,8 +1,8 @@
 // import { uniqueId } from '@cdlab996/lowcode-utils';
 
-import { Widget } from './widget'
 import type { ISkeleton } from '../skeleton'
 import type { WidgetConfig } from '../types'
+import { Widget } from './widget'
 
 export interface StageConfig extends WidgetConfig {
   isRoot?: boolean

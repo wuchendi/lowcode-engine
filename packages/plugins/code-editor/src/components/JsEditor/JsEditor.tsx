@@ -1,10 +1,12 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
+import type {
+  IEditorInstance,
+  Monaco,
+} from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
 import type {
   IPublicApiMaterial,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
-import type { Monaco } from '@monaco-editor/loader'
 import type { editor as Editor } from 'monaco-editor'
 import type { MutableRefObject } from 'react'
 import React, {
@@ -135,20 +137,20 @@ const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
     editorRef.current = editor as Editor.ICodeEditor
     monacoRef.current = monaco
 
-    monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({
+    monaco.typescript.typescriptDefaults.setDiagnosticsOptions({
       noSemanticValidation: false,
       noSyntaxValidation: false,
       noSuggestionDiagnostics: true,
     })
 
-    monaco.languages.typescript.typescriptDefaults.setCompilerOptions({
-      target: monaco.languages.typescript.ScriptTarget.ESNext,
+    monaco.typescript.typescriptDefaults.setCompilerOptions({
+      target: monaco.typescript.ScriptTarget.ESNext,
       allowNonTsExtensions: true,
-      moduleResolution: monaco.languages.typescript.ModuleResolutionKind.NodeJs,
-      module: monaco.languages.typescript.ModuleKind.ESNext,
+      moduleResolution: monaco.typescript.ModuleResolutionKind.NodeJs,
+      module: monaco.typescript.ModuleKind.ESNext,
       noEmit: true,
       esModuleInterop: true,
-      jsx: monaco.languages.typescript.JsxEmit.Preserve,
+      jsx: monaco.typescript.JsxEmit.Preserve,
       allowJs: true,
       typeRoots: ['node_modules/@types'],
     })

@@ -1,6 +1,6 @@
+import classNames from 'classnames'
 import type { ElementType, ReactElement } from 'react'
 import { createElement } from 'react'
-import classNames from 'classnames'
 
 const supportedEvents = [
   // MouseEvents

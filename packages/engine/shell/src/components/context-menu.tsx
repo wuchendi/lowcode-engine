@@ -1,13 +1,13 @@
-import {
-  createContextMenu,
-  parseContextMenuAsItems,
-  parseContextMenuProperties,
-} from '@cdlab996/lowcode-utils'
 import { engineConfig } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelPluginContext,
   IPublicTypeContextMenuAction,
 } from '@cdlab996/lowcode-types'
+import {
+  createContextMenu,
+  parseContextMenuAsItems,
+  parseContextMenuProperties,
+} from '@cdlab996/lowcode-utils'
 import React, { useCallback } from 'react'
 
 export function ContextMenu({

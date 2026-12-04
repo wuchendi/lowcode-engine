@@ -12,46 +12,10 @@ import {
   getPublicPath,
   globalLocale,
   makeObservable,
-  reaction,
   observable,
   observableRef,
+  reaction,
 } from '@cdlab996/lowcode-editor-core'
-import type { Component, DropContainer, ISimulatorHost } from '../simulator'
-import Viewport from './viewport'
-import { createSimulator } from './create-simulator'
-import type { INode, Node } from '../document'
-import { contains, isLowCodeComponent, isRootNode } from '../document'
-import ResourceConsumer from './resource-consumer'
-import type { Asset, AssetList, UtilsMetadata } from '@cdlab996/lowcode-utils'
-import {
-  AssetLevel,
-  AssetType,
-  assetBundle,
-  assetItem,
-  getClosestNode,
-  hasOwnProperty,
-  isDragAnyObject,
-  isDragNodeObject,
-  isElement,
-  isFormEvent,
-  isLocationData,
-  Logger,
-  transactionManager,
-} from '@cdlab996/lowcode-utils'
-import type {
-  CanvasPoint,
-  Designer,
-  IDesigner,
-  ILocateEvent,
-} from '../designer'
-import {
-  getRectTarget,
-  isChildInline,
-  isRowContainer,
-  isShaken,
-} from '../designer'
-import { parseMetadata } from './utils/parse-metadata'
-import { getClosestClickableNode } from './utils/clickable'
 import type {
   IPublicModelNode,
   IPublicTypeComponentInstance,
@@ -66,15 +30,47 @@ import {
   IPublicEnumTransitionType,
   IPublicTypeLocationDetailType,
 } from '@cdlab996/lowcode-types'
-import type { BuiltinSimulatorRenderer } from './renderer'
-import { clipboard } from '../designer/clipboard'
-import { LiveEditing } from './live-editing/live-editing'
-import type { IProject, Project } from '../project'
-import type { IScroller } from '../designer/scroller'
-import { isDOMNodeVisible, isElementNode } from '../utils/misc'
+import type { Asset, AssetList, UtilsMetadata } from '@cdlab996/lowcode-utils'
+import {
+  AssetLevel,
+  AssetType,
+  assetBundle,
+  assetItem,
+  getClosestNode,
+  hasOwnProperty,
+  isDragAnyObject,
+  isDragNodeObject,
+  isElement,
+  isFormEvent,
+  isLocationData,
+  transactionManager,
+} from '@cdlab996/lowcode-utils'
 import { debounce } from 'lodash'
-
-const logger = new Logger({ level: 'warn', bizName: 'designer' })
+import type {
+  CanvasPoint,
+  Designer,
+  IDesigner,
+  ILocateEvent,
+} from '../designer'
+import {
+  getRectTarget,
+  isChildInline,
+  isRowContainer,
+  isShaken,
+} from '../designer'
+import { clipboard } from '../designer/clipboard'
+import type { IScroller } from '../designer/scroller'
+import type { INode, Node } from '../document'
+import { contains, isLowCodeComponent, isRootNode } from '../document'
+import type { IProject, Project } from '../project'
+import type { Component, DropContainer, ISimulatorHost } from '../simulator'
+import { isDOMNodeVisible, isElementNode } from '../utils/misc'
+import { createSimulator } from './create-simulator'
+import { LiveEditing } from './live-editing/live-editing'
+import type { BuiltinSimulatorRenderer } from './renderer'
+import ResourceConsumer from './resource-consumer'
+import { getClosestClickableNode } from './utils/clickable'
+import Viewport from './viewport'
 
 export type LibraryItem = IPublicTypePackage & {
   package: string
@@ -133,7 +129,6 @@ const defaultSimulatorUrl = (() => {
 })()
 
 const defaultEnvironment = [
-  // https://g.alicdn.com/mylib/??react/16.11.0/umd/react.production.min.js,react-dom/16.8.6/umd/react-dom.production.min.js,prop-types/15.7.2/prop-types.min.js
   assetItem(
     AssetType.JSText,
     'window.React=parent.React;window.ReactDOM=parent.ReactDOM;window.__is_simulator_env__=true;',
@@ -142,7 +137,7 @@ const defaultEnvironment = [
   ),
   assetItem(
     AssetType.JSText,
-    'window.PropTypes=parent.PropTypes;React.PropTypes=parent.PropTypes; window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = window.parent.__REACT_DEVTOOLS_GLOBAL_HOOK__;',
+    'window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = window.parent.__REACT_DEVTOOLS_GLOBAL_HOOK__;',
   ),
 ]
 
@@ -420,15 +415,16 @@ export class BuiltinSimulatorHost
    *   "exportName":"bizcharts",
    *   "version":"4.0.14",
    *   "urls":[
-   *      "https://g.alicdn.com/code/lib/bizcharts/4.0.14/BizCharts.js"
+   *      "https://cdn.example.com/bizcharts/4.0.14/BizCharts.js"
    *   ],
    *   "library":"BizCharts"
    * }
-   * package：String 资源 npm 包名
-   * exportName：String umd 包导出名字，用于适配部分物料包 define name 不一致的问题，例如把 BizCharts 改成 bizcharts，用来兼容物料用 define 声明的 bizcharts
-   * version：String 版本号
-   * urls：Array 资源 cdn 地址，必须是 umd 类型，可以是.js 或者.css
-   * library：String umd 包直接导出的 name
+   * package: npm package name of the resource
+   * exportName: name exported by the UMD bundle, for materials whose define
+   *   name differs (e.g. BizCharts exposed as bizcharts)
+   * version: version
+   * urls: resource URLs, UMD only (.js or .css)
+   * library: name the UMD bundle exports directly
    */
   buildLibrary(library?: LibraryItem[]) {
     const _library = library || (this.get('library') as LibraryItem[])
@@ -484,10 +480,6 @@ export class BuiltinSimulatorHost
     this._contentDocument = this._contentWindow.document
 
     const libraryAsset: AssetList = this.buildLibrary()
-
-    if (this.renderEnv === 'rax') {
-      logger.error('After LowcodeEngine v1.3.0, Rax is no longer supported.')
-    }
 
     const vendors = [
       // required & use once
@@ -951,13 +943,9 @@ export class BuiltinSimulatorHost
       }
     }
 
-    // TODO:
-    // 1. generate builtin div/p/h1/h2
-    // 2. read propTypes
-
     return {
       componentName,
-      ...parseMetadata(component),
+      ...(component as any).componentMetadata,
     }
   }
 

@@ -1,13 +1,14 @@
+import type { IDropLocation } from '@cdlab996/lowcode-designer'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   action,
   createModuleEventBus,
   engineConfig,
   makeObservable,
-  runWithGlobalEventOff,
-  wrapWithEventSwitch,
   observableRef,
   observableShallow,
+  runWithGlobalEventOff,
+  wrapWithEventSwitch,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelDocumentModel,
@@ -22,7 +23,6 @@ import type {
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import type { IDropLocation } from '@cdlab996/lowcode-designer'
 import {
   isDOMText,
   isDragNodeDataObject,
@@ -32,18 +32,18 @@ import {
   isNodeSchema,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
-import type { IProject } from '../project'
-import type { ISimulatorHost } from '../simulator'
 import type { IComponentMeta } from '../component-meta'
 import type { IDesigner, IHistory } from '../designer'
+import type { IProject } from '../project'
+import type { ISimulatorHost } from '../simulator'
+import { EDITOR_EVENT } from '../types'
+import { History } from './history'
+import type { IModalNodesManager } from './node'
+import { ModalNodesManager, Node } from './node'
 import type { INode, IRootNode } from './node/node'
 import { insertChild, insertChildren } from './node/node'
 import type { ISelection } from './selection'
 import { Selection } from './selection'
-import { History } from './history'
-import type { IModalNodesManager } from './node'
-import { ModalNodesManager, Node } from './node'
-import { EDITOR_EVENT } from '../types'
 
 export type GetDataType<T, NodeType> = T extends undefined
   ? NodeType extends {
@@ -252,9 +252,6 @@ export class DocumentModel
     if (!schema) {
       this._blank = true
     }
-
-    // 兼容 vision
-    this.id = project.getSchema()?.id || this.id
 
     this.rootNode = this.createNode<IRootNode, IPublicTypeRootSchema>(
       schema || {

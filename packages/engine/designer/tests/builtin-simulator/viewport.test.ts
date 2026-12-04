@@ -1,11 +1,11 @@
 import '../fixtures/window'
-import { delay, getMockElement, getMockWindow } from '../utils'
 import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../src/project/project'
-import type { DocumentModel } from '../../src/document/document-model'
+import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 import Viewport from '../../src/builtin-simulator/viewport'
 import { Designer } from '../../src/designer/designer'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
+import type { DocumentModel } from '../../src/document/document-model'
+import type { Project } from '../../src/project/project'
+import { delay, getMockElement, getMockWindow } from '../utils'
 
 describe('Viewport 测试', () => {
   let editor: Editor

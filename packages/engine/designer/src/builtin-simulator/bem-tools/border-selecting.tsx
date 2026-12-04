@@ -1,3 +1,18 @@
+import {
+  computed,
+  engineConfig,
+  intl,
+  makeObservable,
+  observer,
+} from '@cdlab996/lowcode-editor-core'
+import type { IPublicTypeActionContentObject } from '@cdlab996/lowcode-types'
+import {
+  createIcon,
+  isActionContentObject,
+  isReactComponent,
+} from '@cdlab996/lowcode-utils'
+import { Tooltip } from 'antd'
+import classNames from 'classnames'
 import type { ComponentType, ReactNode } from 'react'
 import {
   Component,
@@ -6,25 +21,10 @@ import {
   Fragment,
   isValidElement,
 } from 'react'
-import classNames from 'classnames'
-import { Tooltip } from 'antd'
-import {
-  computed,
-  engineConfig,
-  intl,
-  observer,
-  makeObservable,
-} from '@cdlab996/lowcode-editor-core'
-import {
-  createIcon,
-  isActionContentObject,
-  isReactComponent,
-} from '@cdlab996/lowcode-utils'
-import type { IPublicTypeActionContentObject } from '@cdlab996/lowcode-types'
-import type { BuiltinSimulatorHost } from '../host'
 import type { INode, OffsetObserver } from '../../designer'
-import NodeSelector from '../node-selector'
 import type { ISimulatorHost } from '../../simulator'
+import type { BuiltinSimulatorHost } from '../host'
+import NodeSelector from '../node-selector'
 
 export class BorderSelectingInstance extends Component<{
   observed: OffsetObserver

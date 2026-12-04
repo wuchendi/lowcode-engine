@@ -1,19 +1,19 @@
 import '../fixtures/window'
 import { Editor, globalContext, Setters } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../src/project/project'
-import type { DocumentModel } from '../../src/document/document-model'
-import { Designer } from '../../src/designer/designer'
-import { Dragon } from '../../src/designer/dragon'
-import formSchema from '../fixtures/schema/form'
-import buttonMetadata from '../fixtures/component-metadata/button'
-import divMetadata from '../fixtures/component-metadata/div'
-import { delayObxTick } from '../utils'
-import { fireEvent } from '@testing-library/react'
 import {
   IPublicEnumDragObjectType,
   IPublicEnumTransformStage,
 } from '@cdlab996/lowcode-types'
+import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../src/designer/designer'
+import { Dragon } from '../../src/designer/dragon'
+import type { DocumentModel } from '../../src/document/document-model'
+import type { Project } from '../../src/project/project'
+import buttonMetadata from '../fixtures/component-metadata/button'
+import divMetadata from '../fixtures/component-metadata/div'
+import formSchema from '../fixtures/schema/form'
+import { delayObxTick } from '../utils'
 
 const mockNode = {
   internalToShellNode() {
@@ -380,9 +380,8 @@ describe('Designer 测试', () => {
     designer.createComponentMeta({
       componentName: 'Div',
       title: '容器',
-      docUrl:
-        'http://gitlab.alibaba-inc.com/vision-components/vc-block/blob/master/README.md',
-      devMode: 'procode',
+      docUrl: 'https://example.com/README.md',
+      devMode: 'proCode',
       tags: ['布局'],
     })
 
@@ -393,9 +392,8 @@ describe('Designer 测试', () => {
     designer.createComponentMeta({
       componentName: 'Div',
       title: '容器',
-      docUrl:
-        'http://gitlab.alibaba-inc.com/vision-components/vc-block/blob/master/README.md',
-      devMode: 'procode',
+      docUrl: 'https://example.com/README.md',
+      devMode: 'proCode',
       tags: ['布局'],
     })
 
@@ -418,8 +416,7 @@ describe('Designer 测试', () => {
           {
             componentName: 'Div2',
             title: '容器',
-            docUrl:
-              'http://gitlab.alibaba-inc.com/vision-components/vc-block/blob/master/README.md',
+            docUrl: 'https://example.com/README.md',
             devMode: 'proCode',
             tags: ['布局'],
           },

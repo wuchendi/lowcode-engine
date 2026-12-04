@@ -1,4 +1,3 @@
-import type { ComponentType } from 'react'
 import type {
   IReactionDisposer,
   IReactionOptions,
@@ -36,27 +35,28 @@ import {
   Logger,
   mergeAssets,
 } from '@cdlab996/lowcode-utils'
-import type { IProject } from '../project'
-import { Project } from '../project'
-import type { DocumentModel, INode, Node } from '../document'
-import { insertChildren } from '../document'
+import type { ComponentType } from 'react'
+import { BemToolsManager } from '../builtin-simulator/bem-tools/manager'
+import { ComponentActions } from '../component-actions'
 import type { IComponentMeta } from '../component-meta'
 import { ComponentMeta } from '../component-meta'
+import type { IContextMenuActions } from '../context-menu-actions'
+import { ContextMenuActions } from '../context-menu-actions'
+import type { DocumentModel, INode, Node } from '../document'
+import { insertChildren } from '../document'
+import type { IProject } from '../project'
+import { Project } from '../project'
 import type { Component, INodeSelector } from '../simulator'
-import { Scroller } from './scroller'
-import type { IDragon } from './dragon'
-import { Dragon } from './dragon'
 import { ActiveTracker } from './active-tracker'
 import { Detecting } from './detecting'
+import type { IDragon } from './dragon'
+import { Dragon } from './dragon'
 import { DropLocation } from './location'
 import type { OffsetObserver } from './offset-observer'
 import { createOffsetObserver } from './offset-observer'
+import { Scroller } from './scroller'
 import type { ISettingTopEntry } from './setting'
 import { SettingTopEntry } from './setting'
-import { BemToolsManager } from '../builtin-simulator/bem-tools/manager'
-import { ComponentActions } from '../component-actions'
-import type { IContextMenuActions } from '../context-menu-actions'
-import { ContextMenuActions } from '../context-menu-actions'
 
 const logger = new Logger({ level: 'warn', bizName: 'designer' })
 

@@ -51,16 +51,14 @@ playwright install chromium`, or the
 ### Engine (`packages/engine`)
 
 - The runtime contract of the browser bundle is fixed: global
-  `window.AliLowCodeEngine` (plugins use its public API only: `common`,
+  `window.LowCodeEngine` (plugins use its public API only: `common`,
   `commonUI`, `setters`, ...; no engine internals), page globals `React`,
-  `ReactDOM`, `PropTypes`, `antd`, `icons` (`@ant-design/icons`), `dayjs`,
-  `_`, and setters from `window.AliLowCodeEngineExt`.
+  `ReactDOM`, `antd`, `icons` (`@ant-design/icons`), `dayjs`, `_`, and
+  setters from `window.LowCodeEngineExt`.
   The designers, the plugins and the simulator renderers depend on it.
-- Import order is significant: packages import their own entry
-  (`@cdlab996/lowcode-utils` inside utils, ...) and each other in cycles, so
-  the order of `export *` in barrels decides initialization. Biome's import
-  sorting is off for `packages/engine/**` and the React renderers; do not
-  reorder imports or exports in bulk.
+- Biome sorts imports everywhere, so initialization must not depend on
+  import order: a package never imports its own entry at runtime (type-only
+  self imports are fine) and runtime imports inside a package stay acyclic.
 - mobx models declare their annotations without decorators:
   `makeObservable(this, { field: observable, getter: computed, method: action })`
   in the constructor (`observableRef` / `observableShallow` for references and
@@ -80,7 +78,7 @@ playwright install chromium`, or the
   (`utils/src/icon-font.css`).
 - Styles are plain CSS (and Tailwind for new UI); no Less or Sass in the
   repository.
-- React 18; our code avoids what React 19 removes: no `findDOMNode` (use `findDOMNode` from
+- React 19; our code avoids what React 19 removes: no `findDOMNode` (use `findDOMNode` from
   `@cdlab996/lowcode-utils`, a fiber lookup), `createRoot` instead of
   `render`, no `defaultProps` on function components.
 - No `@alilc/*` or Fusion (`@alifd/*`) package is a dependency.
@@ -142,13 +140,13 @@ playwright install chromium`, or the
   shared. The top bar switch saves the project and reloads.
 
 - No third-party CDN: the engine (`@cdlab996/lowcode-engine`'s UMD bundle),
-  React, antd, dayjs, lodash and Monaco are served from packages (`vite.config.mts`, `runtimeFiles`, on the
-  shared `scripts/vite/designer.ts`); fonts, images and icon
-  scripts the packages load from alicdn are kept in `public/vendor` and their URLs rewritten
-  by file name. A new URL must be added there; the E2E checks fail on any
-  third-party request.
-- Monaco loads on the first editor and only the languages listed in
-  `vite.config.mts` (`isPublished`) ship: add one when an editor uses a new
+  React, antd, dayjs, lodash are served from packages (`vite.config.mts`, `runtimeFiles`, on the
+  shared `scripts/vite/designer.ts`); fonts, images and icon sprites live
+  in the package that uses them, referenced relatively so its build bundles
+  them. The E2E checks fail on any third-party request.
+- Monaco is bundled as ESM (`src/monaco.ts`, registered with
+  `setMonacoLoader` in `src/editor.ts`) and loads on the first editor; only
+  the languages imported there ship: add one when an editor uses a new
   language.
 - Browser bundles read page globals through `scripts/vite/globals.ts`
   (`globals`, `PAGE_GLOBALS`); `material-builder` keeps its own copy (it is

@@ -1,14 +1,14 @@
-import { Component } from 'react'
-import classNames from 'classnames'
 import type { Focusable } from '@cdlab996/lowcode-editor-core'
 import { observer } from '@cdlab996/lowcode-editor-core'
-import type { Area } from '../area'
-import { LeftPanePanels, PanelSlots } from './left-pane-panels'
-import type { Panel } from '../widget/panel'
 import type {
   IPublicApiProject,
   IPublicTypePanelConfig,
 } from '@cdlab996/lowcode-types'
+import classNames from 'classnames'
+import { Component } from 'react'
+import type { Area } from '../area'
+import type { Panel } from '../widget/panel'
+import { LeftPanePanels, PanelSlots } from './left-pane-panels'
 
 export default class LeftFloatPane extends Component<{
   area: Area<IPublicTypePanelConfig, Panel>

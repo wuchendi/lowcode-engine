@@ -1,11 +1,11 @@
 // @ts-nocheck
 import '../../../fixtures/window'
-import { delayObxTick } from '../../../utils'
 import {
   getConvertedExtraKey,
   getOriginalExtraKey,
   Props,
 } from '../../../../src/document/node/props/props'
+import { delayObxTick } from '../../../utils'
 
 const mockOwner = { componentName: 'Page' }
 

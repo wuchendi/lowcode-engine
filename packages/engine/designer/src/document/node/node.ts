@@ -1,14 +1,14 @@
-import type { ReactElement } from 'react'
+import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   action,
   computed,
   createModuleEventBus,
   makeObservable,
-  runInAction,
-  wrapWithEventSwitch,
   observableRef,
   observableShallow,
+  runInAction,
+  wrapWithEventSwitch,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   GlobalEvent,
@@ -33,20 +33,20 @@ import {
   isNode,
   isNodeSchema,
 } from '@cdlab996/lowcode-utils'
-import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
-import type { IProps } from './props/props'
-import { getConvertedExtraKey, Props } from './props/props'
+import type { ReactElement } from 'react'
+import type { IComponentMeta } from '../../component-meta'
+import type { NodeRemoveOptions } from '../../types'
+import { EDITOR_EVENT } from '../../types'
+import { includeSlot, removeSlot } from '../../utils/slot'
+import { foreachReverse } from '../../utils/tree'
 import type { IDocumentModel } from '../document-model'
+import type { IExclusiveGroup } from './exclusive-group'
+import { ExclusiveGroup, isExclusiveGroup } from './exclusive-group'
 import type { INodeChildren } from './node-children'
 import { NodeChildren } from './node-children'
 import type { IProp } from './props/prop'
-import type { IComponentMeta } from '../../component-meta'
-import type { IExclusiveGroup } from './exclusive-group'
-import { ExclusiveGroup, isExclusiveGroup } from './exclusive-group'
-import { includeSlot, removeSlot } from '../../utils/slot'
-import { foreachReverse } from '../../utils/tree'
-import type { NodeRemoveOptions } from '../../types'
-import { EDITOR_EVENT } from '../../types'
+import type { IProps } from './props/props'
+import { getConvertedExtraKey, Props } from './props/props'
 
 export interface NodeStatus {
   locking: boolean

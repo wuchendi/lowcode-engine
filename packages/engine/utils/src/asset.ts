@@ -6,6 +6,7 @@ import type {
   IPublicTypeAssetsJson,
 } from '@cdlab996/lowcode-types'
 import { AssetLevel, AssetLevels, AssetType } from '@cdlab996/lowcode-types'
+
 export type {
   Asset,
   AssetBundle,
@@ -14,9 +15,9 @@ export type {
   IPublicTypeAssetsJson,
 } from '@cdlab996/lowcode-types'
 export { AssetLevel, AssetLevels, AssetType } from '@cdlab996/lowcode-types'
-import { isCSSUrl } from './is-css-url'
 
 import { createDefer } from './create-defer'
+import { isCSSUrl } from './is-css-url'
 // API 向下兼容
 import { evaluate, load } from './script'
 

@@ -1,6 +1,6 @@
-import { isLocationChildrenDetail } from '../../../src/check-types/is-location-children-detail'
 import type { IPublicTypeLocationChildrenDetail } from '@cdlab996/lowcode-types'
 import { IPublicTypeLocationDetailType } from '@cdlab996/lowcode-types'
+import { isLocationChildrenDetail } from '../../../src/check-types/is-location-children-detail'
 
 describe('isLocationChildrenDetail', () => {
   it('should return true when obj is IPublicTypeLocationChildrenDetail', () => {

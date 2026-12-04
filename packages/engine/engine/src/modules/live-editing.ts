@@ -25,7 +25,6 @@ function getText(node: DocNode, prop: string) {
 }
 
 export function liveEditingRule(target: EditingTarget) {
-  // for vision components specific
   const { node, event } = target
 
   const targetElement = event.target as HTMLElement

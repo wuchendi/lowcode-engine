@@ -1,5 +1,5 @@
-import type { IPublicTypePluginConfig } from './'
 import type { IPublicModelPluginContext } from '../model'
+import type { IPublicTypePluginConfig } from './'
 
 // eslint-disable-next-line max-len
 export type IPublicTypePluginCreater = (

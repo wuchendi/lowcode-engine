@@ -4,11 +4,11 @@ import {
   engineConfig,
   makeObservable,
   mobx,
-  runInAction,
-  untracked,
   observable,
   observableRef,
   observableShallow,
+  runInAction,
+  untracked,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelProp,
@@ -26,9 +26,9 @@ import {
   isPlainObject,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
-import { valueToSource } from './value-to-source'
-import type { IPropParent, IProps } from './props'
 import type { INode, ISlotNode } from '../node'
+import type { IPropParent, IProps } from './props'
+import { valueToSource } from './value-to-source'
 
 const { set: mobxSet, isObservableArray } = mobx
 export const UNSET = Symbol.for('unset')

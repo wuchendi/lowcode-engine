@@ -1,34 +1,21 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
 import type { Hotkey as InnerHotkey } from '@cdlab996/lowcode-editor-core'
-import { globalContext } from '@cdlab996/lowcode-editor-core'
-import { hotkeySymbol } from '../symbols'
 import type {
   IPublicApiHotkey,
   IPublicTypeDisposable,
   IPublicTypeHotkeyCallback,
   IPublicTypeHotkeyCallbacks,
 } from '@cdlab996/lowcode-types'
+import { hotkeySymbol } from '../symbols'
 
 const innerHotkeySymbol = Symbol('innerHotkey')
 
 export class Hotkey implements IPublicApiHotkey {
   private readonly [innerHotkeySymbol]: InnerHotkey
   get [hotkeySymbol](): InnerHotkey {
-    if (this.workspaceMode) {
-      return this[innerHotkeySymbol]
-    }
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    if (workspace.isActive) {
-      return workspace.window.innerHotkey!
-    }
-
     return this[innerHotkeySymbol]
   }
 
-  constructor(
-    hotkey: InnerHotkey,
-    readonly workspaceMode: boolean = false,
-  ) {
+  constructor(hotkey: InnerHotkey) {
     this[innerHotkeySymbol] = hotkey
   }
 

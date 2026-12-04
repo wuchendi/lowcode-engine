@@ -1,5 +1,3 @@
-import { skeletonItemSymbol } from '../symbols'
-import type { IPublicModelSkeletonItem } from '@cdlab996/lowcode-types'
 import type {
   Dock,
   IWidget,
@@ -8,6 +6,8 @@ import type {
   Stage,
   Widget,
 } from '@cdlab996/lowcode-editor-skeleton'
+import type { IPublicModelSkeletonItem } from '@cdlab996/lowcode-types'
+import { skeletonItemSymbol } from '../symbols'
 
 export class SkeletonItem implements IPublicModelSkeletonItem {
   private [skeletonItemSymbol]:

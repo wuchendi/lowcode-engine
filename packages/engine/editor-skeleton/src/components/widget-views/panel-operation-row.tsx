@@ -1,11 +1,11 @@
-import { Component, Fragment } from 'react'
-import { Button } from 'antd'
-import { action, makeObservable } from '@cdlab996/lowcode-editor-core'
 import {
   CloseOutlined,
   PushpinFilled,
   PushpinOutlined,
 } from '@ant-design/icons'
+import { action, makeObservable } from '@cdlab996/lowcode-editor-core'
+import { Button } from 'antd'
+import { Component, Fragment } from 'react'
 import type { Panel } from '../../widget/panel'
 
 export default class PanelOperationRow extends Component<{ panel: Panel }> {

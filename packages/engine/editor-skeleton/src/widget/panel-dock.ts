@@ -6,12 +6,12 @@ import {
 import { findDOMNode, uniqueId } from '@cdlab996/lowcode-utils'
 import type { ReactInstance, ReactNode } from 'react'
 import { createElement } from 'react'
+import { PanelDockView, WidgetView } from '../components/widget-views'
 import type { ISkeleton } from '../skeleton'
 import type { PanelDockConfig } from '../types'
 import type { Panel } from './panel'
-import { PanelDockView, WidgetView } from '../components/widget-views'
-import type { IWidget } from './widget'
 import { composeTitle } from './utils'
+import type { IWidget } from './widget'
 
 export class PanelDock implements IWidget {
   readonly isWidget = true

@@ -1,7 +1,7 @@
-import EventEmitter from 'events'
 import { EventBus } from '@cdlab996/lowcode-editor-core'
 import type { ISkeleton } from '@cdlab996/lowcode-editor-skeleton'
 import { SkeletonEvents } from '@cdlab996/lowcode-editor-skeleton'
+import { EventEmitter } from '@cdlab996/lowcode-utils'
 import { Skeleton } from '../src/api/skeleton'
 
 const cases = [
@@ -21,7 +21,6 @@ describe('Skeleton listeners', () => {
       const skeleton = new Skeleton(
         { editor: { eventBus } } as unknown as ISkeleton,
         'test',
-        true,
       )
       const listener = vi.fn()
 

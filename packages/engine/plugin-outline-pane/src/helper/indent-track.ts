@@ -1,8 +1,8 @@
-import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelDropLocation,
   IPublicModelNode,
 } from '@cdlab996/lowcode-types'
+import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 
 // the designer's locations also carry the source of the drag
 type DropLocationWithSource = IPublicModelDropLocation & { source?: string }

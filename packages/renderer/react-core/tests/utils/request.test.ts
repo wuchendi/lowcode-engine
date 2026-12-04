@@ -20,7 +20,7 @@ vi.mock('fetch-jsonp', () => ({
   },
 }))
 
-import { get, post, buildUrl, request, jsonp } from '../../src/utils/request'
+import { buildUrl, get, jsonp, post, request } from '../../src/utils/request'
 
 describe('test utils/request.ts ', () => {
   it('buildUrl should be working properly', () => {

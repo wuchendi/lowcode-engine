@@ -8,7 +8,7 @@ for (const vue of [2, 3] as const) {
     const frame = await openDesigner(page, vue)
     await clearPage(page)
     await page.evaluate(() => {
-      const doc = window.AliLowCodeEngine.project.currentDocument
+      const doc = window.LowCodeEngine.project.currentDocument
       doc.insertNode(doc.root, {
         componentName: 'VanButton',
         props: { text: 'Before' },
@@ -22,7 +22,7 @@ for (const vue of [2, 3] as const) {
     await expect
       .poll(() =>
         page.evaluate(() =>
-          window.AliLowCodeEngine.project.currentDocument.selection
+          window.LowCodeEngine.project.currentDocument.selection
             .getNodes()
             .map((node: { componentName: string }) => node.componentName),
         ),
@@ -41,7 +41,7 @@ for (const vue of [2, 3] as const) {
 
     // Undo restores it
     await page.evaluate(() =>
-      window.AliLowCodeEngine.project.currentDocument.history.back(),
+      window.LowCodeEngine.project.currentDocument.history.back(),
     )
     await expect(button).toContainText('Before')
   })
@@ -54,7 +54,7 @@ for (const vue of [2, 3] as const) {
     const frame = await openDesigner(page, vue)
     await clearPage(page)
     await page.evaluate(() => {
-      const doc = window.AliLowCodeEngine.project.currentDocument
+      const doc = window.LowCodeEngine.project.currentDocument
       const node = doc.insertNode(doc.root, {
         componentName: 'VanButton',
         props: { text: 'Icon' },

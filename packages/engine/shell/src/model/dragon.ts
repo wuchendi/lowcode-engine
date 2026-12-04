@@ -1,58 +1,38 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
 import type {
   IDragon,
   INode,
   ILocateEvent as InnerLocateEvent,
 } from '@cdlab996/lowcode-designer'
-import { dragonSymbol, nodeSymbol } from '../symbols'
-import LocateEvent from './locate-event'
-import { DragObject } from './drag-object'
-import { globalContext } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelDragObject,
   IPublicModelDragon,
-  IPublicModelEditor,
   IPublicModelLocateEvent,
   IPublicModelNode,
   IPublicTypeDragNodeDataObject,
   IPublicTypeDragObject,
 } from '@cdlab996/lowcode-types'
+import { dragonSymbol, nodeSymbol } from '../symbols'
+import { DragObject } from './drag-object'
+import LocateEvent from './locate-event'
 
 export const innerDragonSymbol = Symbol('innerDragonSymbol')
 
 export class Dragon implements IPublicModelDragon {
   private readonly [innerDragonSymbol]: IDragon
 
-  constructor(
-    innerDragon: IDragon,
-    readonly workspaceMode: boolean,
-  ) {
+  constructor(innerDragon: IDragon) {
     this[innerDragonSymbol] = innerDragon
   }
 
   get [dragonSymbol](): IDragon {
-    if (this.workspaceMode) {
-      return this[innerDragonSymbol]
-    }
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    let editor = globalContext.get<IPublicModelEditor>('editor')
-
-    if (workspace.isActive) {
-      editor = workspace.window.editor!
-    }
-
-    const designer = editor.get('designer')
-    return designer.dragon
+    return this[innerDragonSymbol]
   }
 
-  static create(
-    dragon: IDragon | null,
-    workspaceMode: boolean,
-  ): IPublicModelDragon | null {
+  static create(dragon: IDragon | null): IPublicModelDragon | null {
     if (!dragon) {
       return null
     }
-    return new Dragon(dragon, workspaceMode)
+    return new Dragon(dragon)
   }
 
   /**

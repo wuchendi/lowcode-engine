@@ -1,5 +1,3 @@
-import type { IPublicTypePropType } from './prop-types'
-
 // 定义命令处理函数的参数类型
 export interface IPublicTypeCommandHandlerArgs {
   [key: string]: any
@@ -11,11 +9,6 @@ export interface IPublicTypeCommandParameter {
    * 参数名称
    */
   name: string
-
-  /**
-   * 参数类型或详细类型描述
-   */
-  propType: string | IPublicTypePropType
 
   /**
    * 参数描述

@@ -6,7 +6,6 @@ import './index.css'
 
 export interface TitleSetterProps {
   field?: IPublicModelSettingField
-  prop?: IPublicModelSettingField
   value: string
   defaultValue: string
   defaultChecked?: boolean
@@ -14,10 +13,9 @@ export interface TitleSetterProps {
 }
 
 const TitleSetter = (props: TitleSetterProps) => {
-  const { value, defaultValue, defaultChecked, onChange, field, prop } = props
+  const { value, defaultValue, defaultChecked, onChange, field } = props
   const [checked, setChecked] = useState(defaultChecked)
-  const target = field || prop
-  const theVal = target?.getValue() || defaultValue || value
+  const theVal = field?.getValue() || defaultValue || value
 
   const handleToggle = (vis: boolean) => {
     onChange?.(vis ? theVal : '')

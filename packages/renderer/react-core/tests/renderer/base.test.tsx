@@ -1,10 +1,11 @@
 import {
   Component,
+  createContext,
   createElement,
   forwardRef,
   PureComponent,
-  createContext,
 } from 'react'
+
 const mockGetRenderers = vi.fn()
 const mockGetRuntime = vi.fn()
 const mockParseExpression = vi.fn()
@@ -31,9 +32,9 @@ vi.mock('../../src/utils', async (importOriginal) => {
 
 import baseRendererFactory from '../../src/renderer/base'
 import type { IBaseRendererProps } from '../../src/types'
-import TestRenderer from '../utils/test-renderer'
-import components from '../utils/components'
 import schema from '../fixtures/schema/basic'
+import components from '../utils/components'
+import TestRenderer from '../utils/test-renderer'
 
 describe('Base Render factory', () => {
   it('customBaseRenderer logic works', () => {

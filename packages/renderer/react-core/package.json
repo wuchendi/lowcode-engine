@@ -42,12 +42,9 @@
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
     "classnames": "catalog:shared",
-    "debug": "catalog:shared",
     "fetch-jsonp": "catalog:react-renderer",
     "intl-messageformat": "catalog:shared",
     "lodash": "catalog:shared",
-    "prop-types": "catalog:shared",
-    "react-is": "catalog:react",
     "whatwg-fetch": "catalog:react-renderer"
   },
   "devDependencies": {
@@ -55,7 +52,6 @@
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@testing-library/react": "catalog:dev",
     "@tsdown/css": "catalog:dev",
-    "@types/debug": "catalog:shared",
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",

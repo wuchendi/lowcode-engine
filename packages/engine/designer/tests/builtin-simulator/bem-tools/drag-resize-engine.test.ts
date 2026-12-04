@@ -1,12 +1,12 @@
 import '../../fixtures/window'
 import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../../src/project/project'
-import type { DocumentModel } from '../../../src/document/document-model'
-import { Designer } from '../../../src/designer/designer'
-import DragResizeEngine from '../../../src/builtin-simulator/bem-tools/drag-resize-engine'
-import formSchema from '../../fixtures/schema/form'
 import { createEvent, fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import DragResizeEngine from '../../../src/builtin-simulator/bem-tools/drag-resize-engine'
+import { Designer } from '../../../src/designer/designer'
+import type { DocumentModel } from '../../../src/document/document-model'
+import type { Project } from '../../../src/project/project'
+import formSchema from '../../fixtures/schema/form'
 
 describe('DragResizeEngine 测试', () => {
   let editor: Editor

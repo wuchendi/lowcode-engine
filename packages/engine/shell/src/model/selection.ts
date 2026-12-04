@@ -3,13 +3,13 @@ import type {
   INode as InnerNode,
   ISelection,
 } from '@cdlab996/lowcode-designer'
-import { Node as ShellNode } from './node'
-import { selectionSymbol } from '../symbols'
 import type {
   IPublicModelNode,
   IPublicModelSelection,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
+import { selectionSymbol } from '../symbols'
+import { Node as ShellNode } from './node'
 
 export class Selection implements IPublicModelSelection {
   private readonly [selectionSymbol]: ISelection

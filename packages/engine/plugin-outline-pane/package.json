@@ -39,9 +39,7 @@
   "dependencies": {
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
-    "classnames": "catalog:shared",
-    "events": "catalog:shared",
-    "ric-shim": "catalog:shared"
+    "classnames": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",

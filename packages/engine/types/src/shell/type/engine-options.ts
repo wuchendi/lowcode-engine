@@ -120,7 +120,7 @@ export interface IPublicTypeEngineOptions {
   simulatorUrl?: string[]
 
   /**
-   * 与 react-renderer 的 appHelper 一致，https://lowcode-engine.cn/site/docs/guide/expand/runtime/renderer#apphelper
+   * Same shape as the renderer's appHelper
    */
   appHelper?: {
     /** 全局公共函数 */
@@ -151,17 +151,6 @@ export interface IPublicTypeEngineOptions {
    * 配置指定节点为根组件
    */
   focusNodeSelector?: (rootNode: Node) => Node
-
-  /**
-   * 开启应用级设计模式
-   */
-  enableWorkspaceMode?: boolean
-
-  /**
-   * @default true
-   * 应用级设计模式下，自动打开第一个窗口
-   */
-  enableAutoOpenFirstWindow?: boolean
 
   /**
    * @default false

@@ -9,6 +9,7 @@ import { Alert, Button } from 'antd'
 import React, { PureComponent } from 'react'
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
+import type { FallbackProps } from 'react-error-boundary'
 import { ErrorBoundary } from 'react-error-boundary'
 import type Logger from 'zen-logger'
 import { DataSourceImport } from '../components/DataSourceImport'
@@ -35,7 +36,7 @@ export interface DataSourcePanePluginProps {
   importPlugins?: DataSourcePaneImportPlugin[]
   dataSourceTypes: DataSourceType[]
   logger: Logger
-  onError?: (error: Error) => void
+  onError?: (error: unknown) => void
 }
 
 export interface DataSourcePanePluginState {
@@ -178,16 +179,14 @@ export default class DataSourcePanePlugin extends PureComponent<
   }
 }
 
-interface ErrorFallbackProps {
-  error: Error
-  resetErrorBoundary: () => void
-}
-function ErrorFallback(props: ErrorFallbackProps) {
+function ErrorFallback(props: FallbackProps) {
   return (
     <Alert
       type="error"
       title="渲染异常"
-      description={props.error.message}
+      description={
+        props.error instanceof Error ? props.error.message : String(props.error)
+      }
       action={<Button onClick={props.resetErrorBoundary}>刷新面板</Button>}
     />
   )

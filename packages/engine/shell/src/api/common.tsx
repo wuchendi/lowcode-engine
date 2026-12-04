@@ -1,9 +1,12 @@
 import {
-  getNodeSchemaById as innerGetNodeSchemaById,
-  isFormEvent as innerIsFormEvent,
-  isNodeSchema as innerIsNodeSchema,
-  transactionManager,
-} from '@cdlab996/lowcode-utils'
+  getConvertedExtraKey as innerGetConvertedExtraKey,
+  getOriginalExtraKey as innerGetOriginalExtraKey,
+} from '@cdlab996/lowcode-designer'
+import {
+  globalLocale,
+  createIntl as innerCreateIntl,
+  intl as innerIntl,
+} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiCommon,
   IPublicApiCommonUtils,
@@ -12,14 +15,11 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
 import {
-  getConvertedExtraKey as innerGetConvertedExtraKey,
-  getOriginalExtraKey as innerGetOriginalExtraKey,
-} from '@cdlab996/lowcode-designer'
-import {
-  createIntl as innerCreateIntl,
-  globalLocale,
-  intl as innerIntl,
-} from '@cdlab996/lowcode-editor-core'
+  getNodeSchemaById as innerGetNodeSchemaById,
+  isFormEvent as innerIsFormEvent,
+  isNodeSchema as innerIsNodeSchema,
+  transactionManager,
+} from '@cdlab996/lowcode-utils'
 import type { ReactNode } from 'react'
 
 class Utils implements IPublicApiCommonUtils {

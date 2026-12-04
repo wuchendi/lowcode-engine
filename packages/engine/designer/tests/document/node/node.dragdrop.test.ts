@@ -1,6 +1,6 @@
 import '../../fixtures/window'
-import { Project } from '../../../src/project/project'
 import { Designer } from '../../../src/designer/designer'
+import { Project } from '../../../src/project/project'
 import formSchema from '../../fixtures/schema/form'
 import { getIdsFromSchema, getNodeFromSchemaById } from '../../utils'
 

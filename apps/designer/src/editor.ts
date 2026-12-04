@@ -1,9 +1,24 @@
 import './tailwind.css'
 import { init, project } from '@cdlab996/lowcode-engine'
+import { setMonacoLoader } from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import { setupDesignerEnvironment } from '@cdlab996/lowcode-vue3/designer'
 import registerPlugins from './plugins/registry'
 import { isVue, runtimeFiles } from './runtime'
 import './editor.css'
+
+declare global {
+  interface Window {
+    monaco?: typeof import('./monaco')
+  }
+}
+
+// Every code editor of the page (the plugins and engine-ext) loads this one,
+// also the page's `window.monaco` (the E2E checks read the editor models)
+setMonacoLoader(async () => {
+  const monaco = await import('./monaco')
+  window.monaco = monaco
+  return monaco
+})
 
 void (async () => {
   const preference = new Map()

@@ -2,11 +2,11 @@ import { Editor } from '@cdlab996/lowcode-editor-core'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { isPlainObject } from '@cdlab996/lowcode-utils'
 import '../fixtures/window'
+import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
 import { DocumentModel } from '../../src/document/document-model'
 import type { Project } from '../../src/project/project'
 import formSchema from '../fixtures/schema/form'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 
 /**
  * bug 背景：

@@ -12,4 +12,6 @@ export default defineConfig({
   dts: true,
   clean: true,
   css: { fileName: 'index.css', inject: true },
+  // The full-screen icons index.css references
+  copy: ['./src/*.png'],
 })

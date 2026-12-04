@@ -1,5 +1,5 @@
-import renderer from '../utils/test-renderer'
 import schema from '../fixtures/schema/basic'
+import renderer from '../utils/test-renderer'
 import '../utils/react-env-init'
 import rendererFactory from '../../src/renderer/renderer'
 import components from '../utils/components'

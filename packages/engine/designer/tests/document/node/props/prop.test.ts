@@ -1,5 +1,7 @@
 import '../../../fixtures/window'
 import { Editor, engineConfig } from '@cdlab996/lowcode-editor-core'
+import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { shellModelFactory } from '../../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../../src/designer/designer'
 import { DocumentModel } from '../../../../src/document/document-model'
 import {
@@ -7,8 +9,6 @@ import {
   isValidArrayIndex,
   Prop,
 } from '../../../../src/document/node/props/prop'
-import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import { shellModelFactory } from '../../../../../engine/src/modules/shell-model-factory'
 
 const slotNodeImportMockFn = vi.fn()
 const slotNodeRemoveMockFn = vi.fn()

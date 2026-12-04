@@ -14,6 +14,7 @@
     "preview": "vite preview --port 5577"
   },
   "dependencies": {
+    "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*",
     "@cdlab996/lowcode-plugin-code-editor": "workspace:*",
     "@cdlab996/lowcode-plugin-code-generator": "workspace:*",
     "@cdlab996/lowcode-plugin-components-pane": "workspace:*",
@@ -49,15 +50,12 @@
     "@cdlab996/lowcode-vue2": "workspace:*",
     "@cdlab996/lowcode-vue3": "workspace:*",
     "@tailwindcss/vite": "catalog:dev",
-    "@types/prop-types": "^15.7.15",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
     "antd": "catalog:ui",
     "dayjs": "catalog:ui",
-    "events": "^3.3.0",
     "lodash": "catalog:materials",
     "monaco-editor": "0.58.0",
-    "prop-types": "^15.8.1",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "tailwindcss": "catalog:dev",

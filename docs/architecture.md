@@ -34,7 +34,7 @@ apps/designer       one designer for Vue 2.7, Vue 3 and React (?runtime=vue2|vue
 The renderer, the designer plugins and the code generator use the engine's
 types and helpers (`@cdlab996/lowcode-types`, `-utils`, `-designer`; the
 plugins call the `@cdlab996/lowcode-engine` API, which the designer page
-provides as `window.AliLowCodeEngine`). Nothing else depends on another
+provides as `window.LowCodeEngine`). Nothing else depends on another
 package of the repository at runtime: the materials, the material builder
 and the scaffold stand alone (materials are built with the material
 builder, a dev dependency).
@@ -78,15 +78,12 @@ The engine packages (`packages/engine/*`) and how they depend on each other.
   including the settings pane.
 - `shell`: the public model layer handed to plugins (`project`, `skeleton`,
   `material`, `setters`, `common`, ...).
-- `workspace`: workspace mode (several resources and windows).
 - `plugin-*`: built-in plugins (canvas, outline pane, commands).
 - `engine`: `init()`, the inner plugins and the public exports; its browser
-  bundle is the whole engine as `window.AliLowCodeEngine`.
+  bundle is the whole engine as `window.LowCodeEngine`.
 
-Cycles are part of the inherited design (`editor-skeleton`, `shell` and
-`workspace` depend on each other);
-packages also import their own entry. Initialization therefore depends on
-import order (see AGENTS.md).
+The package graph has no cycles, but packages import their own entry.
+Initialization therefore depends on import order (see AGENTS.md).
 
 ### Builds
 
@@ -99,7 +96,7 @@ import order (see AGENTS.md).
   `dist/css/engine-core.css`. React, ReactDOM, PropTypes, antd and lodash
   are read from page globals through a resolve plugin, which also
   covers `require()` calls of bundled CommonJS dependencies.
-- The version shown by `AliLowCodeEngine.version` comes from
+- The version shown by `window.LowCodeEngine.version` comes from
   `packages/engine/engine/package.json` (`VERSION_PLACEHOLDER`).
 
 ### Canvas

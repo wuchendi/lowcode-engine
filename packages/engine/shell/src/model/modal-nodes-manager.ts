@@ -6,8 +6,8 @@ import type {
   IPublicModelModalNodesManager,
   IPublicModelNode,
 } from '@cdlab996/lowcode-types'
-import { Node as ShellNode } from './node'
 import { modalNodesManagerSymbol, nodeSymbol } from '../symbols'
+import { Node as ShellNode } from './node'
 
 export class ModalNodesManager implements IPublicModelModalNodesManager {
   private readonly [modalNodesManagerSymbol]: InnerModalNodesManager

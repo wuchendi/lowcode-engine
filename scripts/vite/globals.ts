@@ -6,7 +6,6 @@ export const PAGE_GLOBALS: Record<string, string> = {
   'react-dom': 'ReactDOM',
   // React 18's UMD build carries createRoot
   'react-dom/client': 'ReactDOM',
-  'prop-types': 'PropTypes',
   lodash: '_',
 }
 

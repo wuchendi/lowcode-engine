@@ -1,22 +1,19 @@
-import '../fixtures/window'
+import 'designer/tests/fixtures/window'
+import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-designer'
+import { Designer, LowCodePluginManager } from '@cdlab996/lowcode-designer'
 import {
   Editor,
   globalContext,
   Hotkey as InnerHotkey,
 } from '@cdlab996/lowcode-editor-core'
-import { Designer } from '../../src/designer/designer'
-import formSchema from '../fixtures/schema/form'
-import { fireEvent } from '@testing-library/react'
-import { builtinHotkey } from '../../../engine/src/inner-plugins/builtin-hotkey'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
-import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-designer'
-import { LowCodePluginManager } from '@cdlab996/lowcode-designer'
-import type { IPublicApiPlugins } from '@cdlab996/lowcode-types'
 import { Canvas, Logger, Project } from '@cdlab996/lowcode-shell'
-import { Workspace } from '@cdlab996/lowcode-workspace'
+import type { IPublicApiPlugins } from '@cdlab996/lowcode-types'
+import { fireEvent } from '@testing-library/react'
+import formSchema from 'designer/tests/fixtures/schema/form'
+import { builtinHotkey } from '../src/inner-plugins/builtin-hotkey'
+import { shellModelFactory } from '../src/modules/shell-model-factory'
 
 const editor = new Editor()
-const workspace = new Workspace()
 
 let designer: Designer
 
@@ -42,7 +39,6 @@ describe('快捷键测试', () => {
       pluginManager.register(builtinHotkey)
       globalContext.register(editor, Editor)
       globalContext.register(editor, 'editor')
-      globalContext.register(workspace, 'workspace')
       pluginManager.init().then(() => {
         resolve({})
       })

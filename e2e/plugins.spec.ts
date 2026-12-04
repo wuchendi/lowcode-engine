@@ -6,7 +6,7 @@ test('creates a data source in the data source pane', async ({ page }) => {
   await openDesigner(page, 3)
   await clearPage(page)
   await page.evaluate(() =>
-    window.AliLowCodeEngine.skeleton.showPanel('dataSourcePane'),
+    window.LowCodeEngine.skeleton.showPanel('dataSourcePane'),
   )
   const pane = page.locator('.lowcode-plugin-datasource-pane-container')
   await pane.getByRole('button', { name: '新建' }).hover()
@@ -39,8 +39,8 @@ test('creates a data source in the data source pane', async ({ page }) => {
   ).toContainText(['users'])
   const list = await page.evaluate(
     () =>
-      window.AliLowCodeEngine.project.exportSchema().componentsTree[0]
-        .dataSource.list,
+      window.LowCodeEngine.project.exportSchema().componentsTree[0].dataSource
+        .list,
   )
   expect(list.find((item: { id: string }) => item.id === 'users')).toEqual({
     type: 'jsonp',
@@ -73,7 +73,7 @@ test('creates a data source in the data source pane', async ({ page }) => {
 test('styles the components pane', async ({ page }) => {
   await openDesigner(page, 3)
   await page.evaluate(() =>
-    window.AliLowCodeEngine.skeleton.showPanel('componentsPane'),
+    window.LowCodeEngine.skeleton.showPanel('componentsPane'),
   )
   const card = page.locator('.lowcode-component-panel .snippet').first()
   await expect(card).toBeVisible()

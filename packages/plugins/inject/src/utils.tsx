@@ -1,3 +1,4 @@
+import type { IPublicTypePackage } from '@cdlab996/lowcode-types'
 import { buildComponents } from '@cdlab996/lowcode-utils'
 import { notification } from 'antd'
 import { pascal } from 'case'
@@ -34,7 +35,7 @@ const searchParams = new URLSearchParams(window.location.search)
 export const needInject =
   searchParams.has('debug') || (window as any).injectConfig
 
-let urlCache = null
+let urlCache: any[] | null = null
 
 export function setInjectServerHost(finalInjectServerHost) {
   injectServerHost = finalInjectServerHost
@@ -45,6 +46,13 @@ export interface InjectOptions {
   filter?: (url: string) => boolean
 }
 
+// A resource registered by an injected script through the jsonp callback
+export interface InjectedResource {
+  name: string
+  type?: string
+  module: any
+}
+
 // 获取 inject 资源的 url，格式：['url1', 'url2']
 function getInjectUrls(
   resourceType,
@@ -52,8 +60,9 @@ function getInjectUrls(
   injectOptions?: InjectOptions,
 ): Promise<any> {
   const filter = (_urls) => {
-    if (injectOptions?.filter) {
-      _urls = _urls.filter((url) => injectOptions.filter(url))
+    const urlFilter = injectOptions?.filter
+    if (urlFilter) {
+      _urls = _urls.filter((url) => urlFilter(url))
     }
     if (!resourceType) {
       return type === 'url' ? _urls.map((item) => item.url || item) : _urls
@@ -143,7 +152,10 @@ function loadComponentFromSources(sources) {
 }
 
 // 获取 inject 的资源，格式 [{name, module, pluginType}]
-export async function getInjectedResource(type, injectOptions?: InjectOptions) {
+export async function getInjectedResource(
+  type,
+  injectOptions?: InjectOptions,
+): Promise<InjectedResource[]> {
   const urls = await getInjectUrls(type, undefined, injectOptions)
   await loadComponentFromSources(urls)
   return window[arrayFlag]
@@ -185,8 +197,7 @@ function envFilter(injects) {
 
   const urlParams = queryString.parse(window.location.search)
 
-  const env =
-    window.injectEnv || (window.AliLowCodeEngine ? 'design' : 'preview')
+  const env = window.injectEnv || (window.LowCodeEngine ? 'design' : 'preview')
 
   let device =
     urlParams[injectDeviceFlag] ||
@@ -341,7 +352,8 @@ export async function injectComponents(
   const injectedComponentsForRenderer = await buildComponents(
     libraryMap,
     componentsMap,
-    undefined,
+    // componentsMap only holds npm infos, so no schema component is created
+    () => null,
   )
   if (Object.keys(injectedComponents).length > 0) {
     notification.success({
@@ -361,13 +373,13 @@ export async function injectComponents(
 }
 
 export async function filterPackages(
-  packages = [],
+  packages: IPublicTypePackage[] = [],
   injectOptions?: InjectOptions,
 ) {
   if (!needInject) return packages
   const injectUrls = await getInjectUrls('component', 'item', injectOptions)
   const injectedComponents = getComponentFromUrlItems(injectUrls)
   return packages.filter((item) => {
-    return !(item.package in injectedComponents)
+    return !(item.package && item.package in injectedComponents)
   })
 }

@@ -1,7 +1,8 @@
 // The node's events update the rendered tree: flushed with `act` (React 19)
-import { act } from 'react'
+
 import type { IPublicTypePropChangeOptions } from '@ali/lowcode-designer'
-import EventEmitter from 'events'
+import { EventEmitter } from '@cdlab996/lowcode-utils'
+import { act } from 'react'
 
 export default class Node {
   private emitter: EventEmitter

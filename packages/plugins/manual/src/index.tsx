@@ -5,23 +5,19 @@ import { name, version } from '../package.json'
 
 interface Options {
   /**
-   * Link address, default is 'https://lowcode-engine.cn/index'
+   * Link address
    */
-  href?: string
+  href: string
   /**
    * Link target, default is '_blank'
    */
   target?: '_blank' | '_self' | '_parent' | '_top' | string
 }
 
-const PluginManual = (
-  ctx: IPublicModelPluginContext,
-  options: Options = {},
-) => {
+const PluginManual = (ctx: IPublicModelPluginContext, options: Options) => {
   return {
     init() {
-      const { href = 'https://lowcode-engine.cn/index', target = '_blank' } =
-        options
+      const { href, target = '_blank' } = options
 
       ctx.skeleton.add({
         area: 'leftArea',

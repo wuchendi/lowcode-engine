@@ -1,6 +1,4 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
 import type { ILowCodePluginManager } from '@cdlab996/lowcode-designer'
-import { globalContext } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiPlugins,
   IPublicModelPluginInstance,
@@ -15,21 +13,10 @@ const innerPluginsSymbol = Symbol('plugin')
 export class Plugins implements IPublicApiPlugins {
   private readonly [innerPluginsSymbol]: ILowCodePluginManager
   get [pluginsSymbol](): ILowCodePluginManager {
-    if (this.workspaceMode) {
-      return this[innerPluginsSymbol]
-    }
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    if (workspace.isActive) {
-      return workspace.window.innerPlugins!
-    }
-
     return this[innerPluginsSymbol]
   }
 
-  constructor(
-    plugins: ILowCodePluginManager,
-    public workspaceMode: boolean = false,
-  ) {
+  constructor(plugins: ILowCodePluginManager) {
     this[innerPluginsSymbol] = plugins
   }
 

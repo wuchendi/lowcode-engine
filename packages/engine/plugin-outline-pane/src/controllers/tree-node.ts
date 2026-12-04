@@ -5,11 +5,11 @@ import type {
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
 import {
+  EventEmitter,
   isI18nData,
   isLocationChildrenDetail,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
-import EventEmitter from 'events'
 import type { Tree } from './tree'
 import type { IOutlinePanelPluginContext } from './tree-master'
 

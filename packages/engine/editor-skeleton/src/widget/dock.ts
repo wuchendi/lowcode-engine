@@ -1,11 +1,14 @@
+import {
+  getEvent,
+  makeObservable,
+  observableRef,
+} from '@cdlab996/lowcode-editor-core'
+import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
 import type { ReactNode } from 'react'
 import { createElement } from 'react'
-import { makeObservable, observableRef } from '@cdlab996/lowcode-editor-core'
-import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
-import { getEvent } from '@cdlab996/lowcode-shell'
-import type { DockConfig } from '../types'
-import type { ISkeleton } from '../skeleton'
 import { DockView, WidgetView } from '../components/widget-views'
+import type { ISkeleton } from '../skeleton'
+import type { DockConfig } from '../types'
 import type { IWidget } from './widget'
 
 /**

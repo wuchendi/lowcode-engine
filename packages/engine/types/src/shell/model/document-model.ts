@@ -1,12 +1,17 @@
 import type {
+  IPublicTypeNodeData,
+  IPublicTypeNodeSchema,
+  IPublicTypeOnChangeOptions,
+} from '@cdlab996/lowcode-types'
+import type { IPublicApiProject } from '../api'
+import type { IPublicEnumTransformStage } from '../enum'
+import type {
   IPublicTypeDisposable,
   IPublicTypeDragNodeDataObject,
   IPublicTypeDragNodeObject,
   IPublicTypePropChangeOptions,
   IPublicTypeRootSchema,
 } from '../type'
-import type { IPublicEnumTransformStage } from '../enum'
-import type { IPublicApiProject } from '../api'
 import type {
   IPublicModelDetecting,
   IPublicModelDropLocation,
@@ -15,11 +20,6 @@ import type {
   IPublicModelNode,
   IPublicModelSelection,
 } from './'
-import type {
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypeOnChangeOptions,
-} from '@cdlab996/lowcode-types'
 
 export interface IPublicModelDocumentModel<
   Selection = IPublicModelSelection,

@@ -1,14 +1,13 @@
 # @cdlab996/lowcode-engine-ext-vue
 
 Setters and binding dialogs for [Alibaba LowCode Engine](https://github.com/alibaba/lowcode-engine),
-adapted to Vue component metas; see the
-[setter documentation](https://lowcode-engine.cn/site/docs/guide/appendix/setters).
+adapted to Vue component metas.
 
 [![npm version](https://img.shields.io/npm/v/@cdlab996/lowcode-engine-ext-vue.svg)](https://www.npmjs.com/package/@cdlab996/lowcode-engine-ext-vue)
 
 ## Usage
 
-The package is a browser bundle that registers `window.AliLowCodeEngineExt`.
+The package is a browser bundle that registers `window.LowCodeEngineExt`.
 Load it after the engine:
 
 ```html
@@ -16,17 +15,17 @@ Load it after the engine:
 <script src="https://unpkg.com/@cdlab996/lowcode-engine-ext-vue/dist/engine-ext.js"></script>
 ```
 
-It reads `React`, `ReactDOM`, `PropTypes`, `_` (lodash), `antd`, `icons`
-(`@ant-design/icons`), `dayjs` and `AliLowCodeEngine` from the page. The
+It reads `React`, `ReactDOM`, `_` (lodash), `antd`, `icons`
+(`@ant-design/icons`), `dayjs` and `LowCodeEngine` from the page. The
 setters are antd components.
 
 Register its plugin, which registers the setters and the binding dialogs:
 
 ```js
-await AliLowCodeEngine.plugins.register(AliLowCodeEngineExt.plugin)
+await LowCodeEngine.plugins.register(LowCodeEngineExt.plugin)
 ```
 
-`AliLowCodeEngineExt.setters` is the map of setters by name.
+`LowCodeEngineExt.setters` is the map of setters by name.
 
 ## Setters
 

@@ -16,7 +16,7 @@ const MESSAGES = {
 async function i18nPage(page: Page) {
   await clearPage(page)
   await page.evaluate((messages) => {
-    const { project } = window.AliLowCodeEngine
+    const { project } = window.LowCodeEngine
     project.setI18n(messages)
     const doc = project.currentDocument
     doc.insertNode(doc.root, {
@@ -37,7 +37,7 @@ for (const vue of [2, 3] as const) {
       const frame = await openDesigner(page, vue)
       await clearPage(page)
       await page.evaluate(() => {
-        const doc = window.AliLowCodeEngine.project.currentDocument
+        const doc = window.LowCodeEngine.project.currentDocument
         doc.insertNode(doc.root, {
           componentName: 'VanButton',
           props: { text: 'Loading' },
@@ -49,7 +49,7 @@ for (const vue of [2, 3] as const) {
       })
       const setLoading = (value: boolean) =>
         page.evaluate((value) => {
-          const doc = window.AliLowCodeEngine.project.currentDocument
+          const doc = window.LowCodeEngine.project.currentDocument
           doc.root.children.get(0).setPropValue('v-loading', value)
         }, value)
       // The directive of Element UI / Element Plus, on a Vant component that
@@ -73,7 +73,7 @@ for (const vue of [2, 3] as const) {
       const frame = await openDesigner(page, vue)
       await clearPage(page)
       await page.evaluate(() => {
-        const doc = window.AliLowCodeEngine.project.currentDocument
+        const doc = window.LowCodeEngine.project.currentDocument
         doc.insertNode(doc.root, {
           componentName: 'VanTabs',
           children: [
@@ -90,7 +90,7 @@ for (const vue of [2, 3] as const) {
       // directives by index, so the vnode must not be patched in place
       for (const value of [true, false, true]) {
         await page.evaluate((value) => {
-          const doc = window.AliLowCodeEngine.project.currentDocument
+          const doc = window.LowCodeEngine.project.currentDocument
           const tab = doc.root.children.get(0).children.get(0)
           tab.setPropValue('v-loading', value)
         }, value)
@@ -107,7 +107,7 @@ for (const vue of [2, 3] as const) {
       const frame = await openDesigner(page, vue)
       await clearPage(page)
       await page.evaluate(() => {
-        const doc = window.AliLowCodeEngine.project.currentDocument
+        const doc = window.LowCodeEngine.project.currentDocument
         doc.insertNode(doc.root, {
           componentName: 'VanButton',
           props: { text: 'Context' },
@@ -160,7 +160,7 @@ for (const vue of [2, 3] as const) {
       const frame = await openDesigner(page, vue)
       await clearPage(page)
       await page.evaluate(() => {
-        const doc = window.AliLowCodeEngine.project.currentDocument
+        const doc = window.LowCodeEngine.project.currentDocument
         doc.insertNode(doc.root, {
           componentName: 'VanButton',
           props: { text: 'Mine' },
@@ -192,7 +192,7 @@ test('saves the project with the keyboard shortcut', async ({ page }) => {
   let frame = await openDesigner(page, 3)
   await clearPage(page)
   await page.evaluate(() => {
-    const doc = window.AliLowCodeEngine.project.currentDocument
+    const doc = window.LowCodeEngine.project.currentDocument
     doc.insertNode(doc.root, {
       componentName: 'VanButton',
       props: { text: 'Shortcut' },
@@ -338,7 +338,7 @@ for (const vue of [2, 3] as const) {
     let frame = await openDesigner(page, vue)
     await clearPage(page)
     await page.evaluate(() =>
-      window.AliLowCodeEngine.skeleton.showPanel('materialsPane'),
+      window.LowCodeEngine.skeleton.showPanel('materialsPane'),
     )
     const pane = page.locator('.lowcode-materials-pane')
     await pane.locator('input').fill(MATERIAL)
@@ -346,7 +346,7 @@ for (const vue of [2, 3] as const) {
     await expect(pane).toContainText(MATERIAL)
 
     await page.evaluate(() => {
-      const doc = window.AliLowCodeEngine.project.currentDocument
+      const doc = window.LowCodeEngine.project.currentDocument
       doc.insertNode(doc.root, {
         componentName: 'DemoHello',
         props: { name: 'World' },

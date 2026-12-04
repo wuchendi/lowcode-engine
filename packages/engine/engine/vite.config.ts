@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import { globals, PAGE_GLOBALS } from '../../../scripts/vite/globals'
 import pkg from './package.json' with { type: 'json' }
 
-// The browser bundle: the whole engine as `window.AliLowCodeEngine`, with its
+// The browser bundle: the whole engine as `window.LowCodeEngine`, with its
 // styles in one stylesheet. Runs after tsdown, which owns `dist/index.*`.
 export default defineConfig({
   plugins: [
@@ -27,7 +27,7 @@ export default defineConfig({
     cssCodeSplit: false,
     lib: {
       entry: './src/index.ts',
-      name: 'AliLowCodeEngine',
+      name: 'LowCodeEngine',
       formats: ['umd'],
       fileName: () => 'js/engine-core.js',
       cssFileName: 'css/engine-core',

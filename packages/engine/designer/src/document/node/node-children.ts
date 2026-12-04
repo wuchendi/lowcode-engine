@@ -5,7 +5,6 @@ import {
   makeObservable,
   observableShallow,
 } from '@cdlab996/lowcode-editor-core'
-import type { INode } from './node'
 import type {
   IPublicModelNodeChildren,
   IPublicTypeDisposable,
@@ -13,8 +12,9 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { isNodeSchema, shallowEqual } from '@cdlab996/lowcode-utils'
-import { foreachReverse } from '../../utils/tree'
 import type { NodeRemoveOptions } from '../../types'
+import { foreachReverse } from '../../utils/tree'
+import type { INode } from './node'
 
 export interface IOnChangeOptions {
   type: string

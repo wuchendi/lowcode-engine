@@ -1,3 +1,5 @@
+import type { IDesigner } from '@cdlab996/lowcode-designer'
+import { ScrollTarget as InnerScrollTarget } from '@cdlab996/lowcode-designer'
 import type {
   IPublicApiCanvas,
   IPublicModelActiveTracker,
@@ -10,15 +12,13 @@ import type {
   IPublicTypeLocationData,
   IPublicTypeScrollable,
 } from '@cdlab996/lowcode-types'
-import type { IDesigner } from '@cdlab996/lowcode-designer'
-import { ScrollTarget as InnerScrollTarget } from '@cdlab996/lowcode-designer'
-import { designerSymbol, editorSymbol, nodeSymbol } from '../symbols'
 import {
   DropLocation,
   ActiveTracker as ShellActiveTracker,
   Clipboard as ShellClipboard,
   Dragon as ShellDragon,
 } from '../model'
+import { designerSymbol, editorSymbol, nodeSymbol } from '../symbols'
 
 const clipboardInstanceSymbol = Symbol('clipboardInstace')
 
@@ -31,7 +31,7 @@ export class Canvas implements IPublicApiCanvas {
   }
 
   get dragon(): IPublicModelDragon | null {
-    return ShellDragon.create(this[designerSymbol].dragon, this.workspaceMode)
+    return ShellDragon.create(this[designerSymbol].dragon)
   }
 
   get activeTracker(): IPublicModelActiveTracker | null {
@@ -52,10 +52,7 @@ export class Canvas implements IPublicApiCanvas {
     return this[clipboardInstanceSymbol]
   }
 
-  constructor(
-    editor: IPublicModelEditor,
-    readonly workspaceMode: boolean = false,
-  ) {
+  constructor(editor: IPublicModelEditor) {
     this[editorSymbol] = editor
     this[clipboardInstanceSymbol] = new ShellClipboard()
   }

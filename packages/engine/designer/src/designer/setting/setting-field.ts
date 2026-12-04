@@ -1,3 +1,11 @@
+import {
+  action,
+  computed,
+  intl,
+  makeObservable,
+  observableRef,
+  untracked,
+} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeCustomView,
   IPublicTypeDisposable,
@@ -8,22 +16,12 @@ import type {
   IPublicTypeSetValueOptions,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
-import { Transducer } from './utils'
-import { SettingPropEntry } from './setting-prop-entry'
 import {
-  action,
-  computed,
-  intl,
-  makeObservable,
-  untracked,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
-import {
-  cloneDeep,
   isCustomView,
   isDynamicSetter,
   isJSExpression,
 } from '@cdlab996/lowcode-utils'
+import { SettingPropEntry } from './setting-prop-entry'
 import type { ISettingTopEntry } from './setting-top-entry'
 
 function getSettingFieldCollectorKey(
@@ -46,11 +44,7 @@ export class SettingField extends SettingPropEntry {
 
   readonly isRequired: boolean
 
-  readonly transducer: Transducer
-
   private _config: IPublicTypeFieldConfig
-
-  private hotValue: any
 
   parent: ISettingTopEntry | ISettingField
 
@@ -87,7 +81,6 @@ export class SettingField extends SettingPropEntry {
       _expanded: observableRef,
       setter: computed,
       setValue: action,
-      setMiniAppDataSourceValue: action,
       setHotValue: action,
     })
     const { title, items, setter, extraProps, ...rest } = config
@@ -109,9 +102,6 @@ export class SettingField extends SettingPropEntry {
     if (this.type !== 'group' && settingFieldCollector && config.name) {
       settingFieldCollector(getSettingFieldCollectorKey(parent, config), this)
     }
-
-    // compatiable old config
-    this.transducer = new Transducer(this, { setter })
   }
 
   get setter(): IPublicTypeSetterType | null {
@@ -179,28 +169,6 @@ export class SettingField extends SettingPropEntry {
     this.disposeItems()
   }
 
-  // ======= compatibles for vision ======
-
-  getConfig<K extends keyof IPublicTypeFieldConfig>(
-    configName?: K,
-  ): IPublicTypeFieldConfig[K] | IPublicTypeFieldConfig {
-    if (configName) {
-      return this.config[configName]
-    }
-    return this._config
-  }
-
-  getItems(
-    filter?: (item: ISettingField | IPublicTypeCustomView) => boolean,
-  ): Array<ISettingField | IPublicTypeCustomView> {
-    return this._items.filter((item) => {
-      if (filter) {
-        return filter(item)
-      }
-      return true
-    })
-  }
-
   setValue(
     val: any,
     isHotValue?: boolean,
@@ -214,34 +182,7 @@ export class SettingField extends SettingPropEntry {
     super.setValue(val, false, false, extraOptions)
   }
 
-  getHotValue(): any {
-    if (this.hotValue) {
-      return this.hotValue
-    }
-    // avoid View modify
-    let v = cloneDeep(this.getMockOrValue())
-    if (v == null) {
-      v = this.extraProps.defaultValue
-    }
-    return this.transducer.toHot(v)
-  }
-
-  /* istanbul ignore next */
-  setMiniAppDataSourceValue(data: any, options?: any) {
-    this.hotValue = data
-    const v = this.transducer.toNative(data)
-    this.setValue(v, false, false, options)
-    // dirty fix list setter
-    if (Array.isArray(data) && data[0] && data[0].__sid__) {
-      return
-    }
-
-    this.valueChange()
-  }
-
-  setHotValue(data: any, options?: IPublicTypeSetValueOptions) {
-    this.hotValue = data
-    const value = this.transducer.toNative(data)
+  setHotValue(value: any, options?: IPublicTypeSetValueOptions) {
     if (options) {
       options.fromSetHotValue = true
     } else {
@@ -277,7 +218,7 @@ export class SettingField extends SettingPropEntry {
     }
 
     // dirty fix list setter
-    if (Array.isArray(data) && data[0] && data[0].__sid__) {
+    if (Array.isArray(value) && value[0] && value[0].__sid__) {
       return
     }
 

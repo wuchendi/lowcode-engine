@@ -125,7 +125,7 @@ export class DataSourceListItem extends Component<DataSourceListItemProps> {
 
     // 拖拽中，需要向右偏移 8p，避免覆盖
     const offsetStyle =
-      mode === DataSourcePanelMode.SORTING ? { marginLeft: '8px' } : null
+      mode === DataSourcePanelMode.SORTING ? { marginLeft: '8px' } : undefined
 
     return this.props?.connectDropTarget?.(
       this.props?.connectDragPreview?.(
@@ -228,7 +228,7 @@ interface DataSourceListItemOperationProps {
   title: string
   icon?: string
   type: string
-  onOperationClick: (operationType: string, dataSourceId: string) => void
+  onOperationClick?: (operationType: string, dataSourceId: string) => void
 }
 
 export class DataSourceListItemOperation extends PureComponent<DataSourceListItemOperationProps> {

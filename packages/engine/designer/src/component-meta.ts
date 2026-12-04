@@ -1,4 +1,14 @@
-import type { ReactElement } from 'react'
+import {
+  AppstoreOutlined,
+  ContainerOutlined,
+  FileOutlined,
+} from '@ant-design/icons'
+import type { IEventBus } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  createModuleEventBus,
+  makeObservable,
+} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelComponentMeta,
   IPublicTypeAdvanced,
@@ -15,20 +25,10 @@ import type {
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import { isNode, isRegExp, isTitleConfig } from '@cdlab996/lowcode-utils'
-import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  computed,
-  createModuleEventBus,
-  makeObservable,
-} from '@cdlab996/lowcode-editor-core'
+import type { ReactElement } from 'react'
+import type { Designer } from './designer'
 import type { INode } from './document'
 import { Node } from './document'
-import type { Designer } from './designer'
-import {
-  AppstoreOutlined,
-  ContainerOutlined,
-  FileOutlined,
-} from '@ant-design/icons'
 
 export function ensureAList(list?: string | string[]): string[] | null {
   if (!list) {

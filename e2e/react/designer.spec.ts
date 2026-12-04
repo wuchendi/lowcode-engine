@@ -20,7 +20,7 @@ test.describe('React designer', () => {
   test('sets the style of the page', async ({ page }) => {
     await openDesigner(page)
     await page.evaluate(() =>
-      window.AliLowCodeEngine.project.currentDocument.root.select(),
+      window.LowCodeEngine.project.currentDocument.root.select(),
     )
     const tabs = page.locator('.lc-right-area .ant-tabs-tab')
     await expect(tabs).toHaveText(['属性', '样式'])
@@ -37,7 +37,7 @@ test.describe('React designer', () => {
   }) => {
     await openDesigner(page)
     await page.evaluate(() =>
-      window.AliLowCodeEngine.project.currentDocument
+      window.LowCodeEngine.project.currentDocument
         .getNodeById('node_button')
         .select(),
     )
@@ -74,7 +74,7 @@ test.describe('React designer', () => {
     await openDesigner(page)
     for (const panel of ['componentsPane', 'dataSourcePane']) {
       await page.evaluate(
-        (name) => window.AliLowCodeEngine.skeleton.showPanel(name),
+        (name) => window.LowCodeEngine.skeleton.showPanel(name),
         panel,
       )
       await page.waitForTimeout(2000)
@@ -85,7 +85,7 @@ test.describe('React designer', () => {
   test('scrolls the components pane', async ({ page }) => {
     await openDesigner(page)
     await page.evaluate(() =>
-      window.AliLowCodeEngine.skeleton.showPanel('componentsPane'),
+      window.LowCodeEngine.skeleton.showPanel('componentsPane'),
     )
     const pane = page.locator('.lowcode-component-panel')
     const last = pane.locator('.snippet').last()
@@ -107,7 +107,7 @@ test.describe('React designer', () => {
   test('lists the antd materials in the components pane', async ({ page }) => {
     await openDesigner(page)
     await page.evaluate(() =>
-      window.AliLowCodeEngine.skeleton.showPanel('componentsPane'),
+      window.LowCodeEngine.skeleton.showPanel('componentsPane'),
     )
     const snippets = page.locator('.snippet')
     await expect(snippets.first()).toBeVisible()
@@ -119,7 +119,7 @@ test.describe('React designer', () => {
   }) => {
     const frame = await openDesigner(page)
     await page.evaluate(() => {
-      const doc = window.AliLowCodeEngine.project.currentDocument
+      const doc = window.LowCodeEngine.project.currentDocument
       const node = doc.insertNode(doc.root, {
         componentName: 'Input',
         props: { placeholder: 'e2e input' },
@@ -134,7 +134,7 @@ test.describe('React designer', () => {
     await expect(settings).toContainText('placeholder')
     await page.evaluate(() => {
       const [node] =
-        window.AliLowCodeEngine.project.currentDocument.selection.getNodes()
+        window.LowCodeEngine.project.currentDocument.selection.getNodes()
       node.setPropValue('placeholder', 'edited')
     })
     await expect(frame.locator('input[placeholder="edited"]')).toBeVisible()
@@ -146,7 +146,7 @@ test.describe('React designer', () => {
   }) => {
     await openDesigner(page)
     await page.evaluate(() => {
-      const doc = window.AliLowCodeEngine.project.currentDocument
+      const doc = window.LowCodeEngine.project.currentDocument
       doc.insertNode(doc.root, {
         componentName: 'Button',
         props: { children: 'Saved button' },

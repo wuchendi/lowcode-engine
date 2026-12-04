@@ -1,22 +1,20 @@
-/* eslint-disable react/no-unused-prop-types */
-
-import type { ErrorInfo, MouseEvent, ReactNode } from 'react'
-import { Component } from 'react'
-import { isObject } from 'lodash'
-import classNames from 'classnames'
 import { Title } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelEditor,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
+import classNames from 'classnames'
+import { isObject } from 'lodash'
+import type { ErrorInfo, MouseEvent, ReactNode } from 'react'
+import { Component } from 'react'
 import type { PopupPipe } from '../popup'
 import { PopupContext } from '../popup'
 import './index.css'
-import InlineTip from './inlinetip'
-import { intl } from '../../locale'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons'
-import { Collapse } from 'antd'
 import { Logger } from '@cdlab996/lowcode-utils'
+import { Collapse } from 'antd'
+import { intl } from '../../locale'
+import InlineTip from './inlinetip'
 
 const logger = new Logger({ level: 'warn', bizName: 'skeleton:field' })
 

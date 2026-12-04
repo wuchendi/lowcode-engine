@@ -1,13 +1,22 @@
-import type { MouseEvent, ReactNode } from 'react'
-import { Component, Fragment } from 'react'
+import type {
+  IComponentMeta,
+  ISettingEntry,
+  ISettingField,
+  ISettingTopEntry,
+} from '@cdlab996/lowcode-designer'
 import {
   engineConfig,
+  makeObservable,
+  observable,
   observer,
   runInAction,
   shallowIntl,
-  makeObservable,
-  observable,
 } from '@cdlab996/lowcode-editor-core'
+import type { Skeleton, Stage } from '@cdlab996/lowcode-editor-skeleton'
+import type {
+  IPublicApiSetters,
+  IPublicTypeCustomView,
+} from '@cdlab996/lowcode-types'
 import {
   createContent,
   isJSSlot,
@@ -15,21 +24,12 @@ import {
   isSettingField,
   shouldUseVariableSetter,
 } from '@cdlab996/lowcode-utils'
-import type { Skeleton, Stage } from '@cdlab996/lowcode-editor-skeleton'
-import type {
-  IPublicApiSetters,
-  IPublicTypeCustomView,
-} from '@cdlab996/lowcode-types'
-import type {
-  IComponentMeta,
-  ISettingEntry,
-  ISettingField,
-  ISettingTopEntry,
-} from '@cdlab996/lowcode-designer'
-import { createField } from '../field'
-import PopupService, { PopupPipe } from '../popup'
+import type { MouseEvent, ReactNode } from 'react'
+import { Component, Fragment } from 'react'
 import { SkeletonContext } from '../../context'
 import { intl } from '../../locale'
+import { createField } from '../field'
+import PopupService, { PopupPipe } from '../popup'
 
 function isStandardComponent(componentMeta: IComponentMeta | null | undefined) {
   if (!componentMeta) return false
@@ -294,7 +294,6 @@ class SettingFieldView extends Component<
           forceInline: extraProps.forceInline,
           key: field.id,
           // === injection
-          prop: field.internalToShellField(), // for compatible vision
           selected: field.top?.getNode()?.internalToShellNode(),
           field: field.internalToShellField(),
           // === IO
@@ -449,8 +448,7 @@ export class SettingsPane extends Component<SettingsPaneProps> {
   private pipe = this.popupPipe.create()
 
   private handleClick = (e: MouseEvent) => {
-    // compatiable vision stageBox
-    // TODO: optimize these codes
+    // open the stage of a clicked `data-stage-target` element
     const { usePopup = true } = this.props
     if (!usePopup) return
     const pane = e.currentTarget as HTMLDivElement

@@ -36,23 +36,24 @@ pnpm -C apps/designer dev:bare
 
 The designer loads nothing from a CDN. The engine (the UMD bundle of
 `@cdlab996/lowcode-engine`, built in this repository), React, antd, dayjs,
-lodash and Monaco are served from their packages under
-`/runtime/vendor/`, Monaco under `/runtime/monaco/` and the Vue setters
-under `/runtime/engine-ext/`; `index.html` loads them as scripts and
+lodash are served from their packages under `/runtime/vendor/` and the Vue
+setters under `/runtime/engine-ext/`; `index.html` loads them as scripts and
 `vite.config.mts` maps their imports to those globals. The fonts, images and
-icon scripts these packages and the plugins reference on alicdn are kept in
-`public/vendor`, and their URLs are rewritten there (by file name). The
+icon scripts of these packages and the plugins live in the package that uses
+them and are bundled with it. The
 renderer bundles of `packages/renderer/vue{2,3}/dist`, the React renderer and
 simulator and the material builds
 are served under `/runtime/` and `/materials/` (copied into the output on
 build), so rebuild a package and reload to see a change.
 
-Monaco loads when a code editor first opens: the CDN path the editors'
-loader is configured with is rewritten to `/runtime/monaco/vs`. Only the
-Monaco languages the editors use and the material files the designer loads
-(`index.js`, `index.css`, `meta.js`, screenshots) are served and copied
-(`isPublished` in `vite.config.mts`): add a language there when an editor
-starts using it (a missing one is a 404, also in development).
+Monaco is bundled from its ESM build (`src/monaco.ts`, with its workers) and
+loads when a code editor first opens: `src/editor.ts` registers it with
+`setMonacoLoader` of `@cdlab996/lowcode-plugin-base-monaco-editor`, so the
+editors of engine-ext and the plugins share it. Only the languages the
+editors use ship: add one to `src/monaco.ts` when an editor starts using it.
+Only the material files the designer loads (`index.js`, `index.css`,
+`meta.js`, screenshots) are served and copied (`isPublished` in
+`vite.config.mts`).
 
 ## Pages
 

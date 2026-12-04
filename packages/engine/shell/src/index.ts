@@ -1,4 +1,19 @@
 import {
+  Canvas,
+  Command,
+  Common,
+  CommonUI,
+  Config,
+  Hotkey,
+  Logger,
+  Material,
+  Plugins,
+  Project,
+  Setters,
+  SimulatorHost,
+  Skeleton,
+} from './api'
+import {
   Clipboard,
   Detecting,
   DocumentModel,
@@ -11,26 +26,7 @@ import {
   SettingField,
   SettingTopEntry,
   SkeletonItem,
-  Window,
 } from './model'
-import {
-  Canvas,
-  Command,
-  Common,
-  CommonUI,
-  Config,
-  Event,
-  getEvent,
-  Hotkey,
-  Logger,
-  Material,
-  Plugins,
-  Project,
-  Setters,
-  SimulatorHost,
-  Skeleton,
-  Workspace,
-} from './api'
 
 export * from './symbols'
 
@@ -51,8 +47,6 @@ export {
   Detecting,
   DocumentModel,
   Dragon,
-  Event,
-  getEvent,
   History,
   Hotkey,
   Logger,
@@ -70,6 +64,4 @@ export {
   SimulatorHost,
   Skeleton,
   SkeletonItem,
-  Window,
-  Workspace,
 }

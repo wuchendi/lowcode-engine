@@ -2,10 +2,10 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 import { isJSFunction } from '@cdlab996/lowcode-utils'
-import { transformArrayToMap, transformStringToFunction } from './common'
-import { jsonp, request, get, post } from './request'
-import logger from './logger'
 import type { DataSource, DataSourceItem, IRendererAppHelper } from '../types'
+import { transformArrayToMap, transformStringToFunction } from './common'
+import logger from './logger'
+import { get, jsonp, post, request } from './request'
 
 const DS_STATUS = {
   INIT: 'init',

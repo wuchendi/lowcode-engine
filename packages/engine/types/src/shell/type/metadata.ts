@@ -1,5 +1,5 @@
-import type { IPublicTypeComponentAction, IPublicTypePropType } from './'
 import type { IPublicModelNode } from '../model'
+import type { IPublicTypeComponentAction, IPublicTypePropType } from './'
 
 /**
  * 嵌套控制函数

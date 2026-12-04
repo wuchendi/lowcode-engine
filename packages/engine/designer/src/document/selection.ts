@@ -4,10 +4,10 @@ import {
   makeObservable,
   observableShallow,
 } from '@cdlab996/lowcode-editor-core'
+import type { IPublicModelSelection } from '@cdlab996/lowcode-types'
+import type { DocumentModel } from './document-model'
 import type { INode } from './node/node'
 import { comparePosition, PositionNO } from './node/node'
-import type { DocumentModel } from './document-model'
-import type { IPublicModelSelection } from '@cdlab996/lowcode-types'
 
 export interface ISelection extends Omit<IPublicModelSelection<INode>, 'node'> {
   containsNode(node: INode, excludeRoot: boolean): boolean

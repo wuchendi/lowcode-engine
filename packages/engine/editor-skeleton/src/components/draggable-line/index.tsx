@@ -1,5 +1,5 @@
-import { Component } from 'react'
 import classNames from 'classnames'
+import { Component } from 'react'
 import './index.css'
 
 export interface DraggableLineProps {

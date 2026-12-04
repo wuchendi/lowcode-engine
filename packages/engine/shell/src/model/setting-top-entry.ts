@@ -1,11 +1,11 @@
 import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
-import { settingTopEntrySymbol } from '../symbols'
-import { Node as ShellNode } from './node'
 import type {
   IPublicModelNode,
   IPublicModelSettingField,
   IPublicModelSettingTopEntry,
 } from '@cdlab996/lowcode-types'
+import { settingTopEntrySymbol } from '../symbols'
+import { Node as ShellNode } from './node'
 import { SettingField } from './setting-field'
 
 export class SettingTopEntry implements IPublicModelSettingTopEntry {

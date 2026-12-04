@@ -11,10 +11,7 @@ import type {
   IPublicApiProject,
   IPublicApiSetters,
   IPublicApiSkeleton,
-  IPublicApiWorkspace,
-  IPublicEnumPluginRegisterLevel,
   IPublicModelEngineConfig,
-  IPublicModelWindow,
   IPublicTypePlugin,
   IPublicTypePluginConfig,
   IPublicTypePluginMeta,
@@ -63,10 +60,6 @@ export interface ILowCodePluginContextPrivate {
   set logger(plugins: IPublicApiLogger)
   set pluginEvent(event: IPublicApiEvent)
   set canvas(canvas: IPublicApiCanvas)
-  set workspace(workspace: IPublicApiWorkspace)
-  set editorWindow(window: IPublicModelWindow)
-  set registerLevel(level: IPublicEnumPluginRegisterLevel)
-  set isPluginRegisteredInWorkspace(flag: boolean)
   set commonUI(commonUI: IPublicApiCommonUI)
   set command(command: IPublicApiCommand)
 }

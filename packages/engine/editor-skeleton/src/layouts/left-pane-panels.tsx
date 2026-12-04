@@ -1,6 +1,6 @@
+import { observer } from '@cdlab996/lowcode-editor-core'
 import { Component, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { observer } from '@cdlab996/lowcode-editor-core'
 import type { ISkeleton } from '../skeleton'
 import type { Panel } from '../widget/panel'
 

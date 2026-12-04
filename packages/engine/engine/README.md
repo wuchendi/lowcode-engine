@@ -1,6 +1,6 @@
 # @cdlab996/lowcode-engine
 
-LowCode Engine: the public API and the `window.AliLowCodeEngine` bundle.
+LowCode Engine: the public API and the `window.LowCodeEngine` bundle.
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).
 

@@ -1,9 +1,10 @@
-import type { IEditor, IEventBus } from '@cdlab996/lowcode-editor-core'
-import { getLogger, isPluginEventName } from '@cdlab996/lowcode-utils'
 import type {
   IPublicApiEvent,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
+import { getLogger, isPluginEventName } from '@cdlab996/lowcode-utils'
+import type { IEditor } from './editor'
+import type { IEventBus } from './event-bus'
 
 const logger = getLogger({ level: 'warn', bizName: 'shell-event' })
 
@@ -17,11 +18,7 @@ export class Event implements IPublicApiEvent {
   private readonly [eventBusSymbol]: IEventBus
   private readonly options: EventOptions
 
-  constructor(
-    eventBus: IEventBus,
-    options: EventOptions,
-    public workspaceMode = false,
-  ) {
+  constructor(eventBus: IEventBus, options: EventOptions) {
     this[eventBusSymbol] = eventBus
     this.options = options
     if (!this.options.prefix) {

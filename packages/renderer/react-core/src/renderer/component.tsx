@@ -1,5 +1,5 @@
+import type { IBaseRenderComponent, IBaseRendererProps } from '../types'
 import baseRendererFactory from './base'
-import type { IBaseRendererProps, IBaseRenderComponent } from '../types'
 
 export default function componentRendererFactory(): IBaseRenderComponent {
   const BaseRenderer = baseRendererFactory()

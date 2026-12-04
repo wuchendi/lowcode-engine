@@ -2,11 +2,11 @@ import type {
   IDocumentModel as InnerDocumentModel,
   IHistory as InnerHistory,
 } from '@cdlab996/lowcode-designer'
-import { documentSymbol, historySymbol } from '../symbols'
 import type {
   IPublicModelHistory,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
+import { documentSymbol, historySymbol } from '../symbols'
 
 export class History implements IPublicModelHistory {
   private readonly [documentSymbol]: InnerDocumentModel

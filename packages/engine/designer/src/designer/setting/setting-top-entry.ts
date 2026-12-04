@@ -1,10 +1,3 @@
-import type {
-  IPublicApiSetters,
-  IPublicModelEditor,
-  IPublicModelSettingTopEntry,
-  IPublicTypeCustomView,
-} from '@cdlab996/lowcode-types'
-import { isCustomView } from '@cdlab996/lowcode-utils'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   computed,
@@ -12,12 +5,19 @@ import {
   makeObservable,
   observableRef,
 } from '@cdlab996/lowcode-editor-core'
+import type {
+  IPublicApiSetters,
+  IPublicModelEditor,
+  IPublicModelSettingTopEntry,
+  IPublicTypeCustomView,
+} from '@cdlab996/lowcode-types'
+import { isCustomView } from '@cdlab996/lowcode-utils'
+import type { IComponentMeta } from '../../component-meta'
+import type { INode } from '../../document'
+import type { IDesigner } from '../designer'
+import type { ISettingEntry } from './setting-entry-type'
 import type { ISettingField } from './setting-field'
 import { SettingField } from './setting-field'
-import type { ISettingEntry } from './setting-entry-type'
-import type { INode } from '../../document'
-import type { IComponentMeta } from '../../component-meta'
-import type { IDesigner } from '../designer'
 
 function generateSessionId(nodes: INode[]) {
   return nodes
@@ -265,17 +265,6 @@ export class SettingTopEntry
   getProp(propName: string | number) {
     return this.get(propName)
   }
-
-  // ==== copy some Node api =====
-  getStatus() {}
-
-  setStatus() {}
-
-  getChildren() {
-    // this.nodes.map()
-  }
-
-  getDOMNode() {}
 
   getId() {
     return this.id

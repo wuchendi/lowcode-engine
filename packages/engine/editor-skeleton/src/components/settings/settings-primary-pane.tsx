@@ -1,23 +1,23 @@
-import type { ReactElement } from 'react'
-import { Component } from 'react'
-import { Breadcrumb, Tabs } from 'antd'
+import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import type { Editor } from '@cdlab996/lowcode-editor-core'
 import {
   engineConfig,
   globalContext,
   makeObservable,
+  observableRef,
   observer,
   Title,
-  observableRef,
 } from '@cdlab996/lowcode-editor-core'
-import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
+import { createIcon, isSettingField } from '@cdlab996/lowcode-utils'
+import { Breadcrumb, Tabs } from 'antd'
 import classNames from 'classnames'
-import { SettingsMain } from './main'
-import { SettingsPane } from './settings-pane'
-import { StageBox } from '../stage-box'
+import type { ReactElement } from 'react'
+import { Component } from 'react'
 import { SkeletonContext } from '../../context'
 import { intl } from '../../locale'
-import { createIcon, isSettingField } from '@cdlab996/lowcode-utils'
+import { StageBox } from '../stage-box'
+import { SettingsMain } from './main'
+import { SettingsPane } from './settings-pane'
 
 interface ISettingsPrimaryPaneProps {
   engineEditor: Editor

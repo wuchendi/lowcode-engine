@@ -1,6 +1,6 @@
 import { getLogger } from '@cdlab996/lowcode-utils'
+import type { IBaseRenderComponent, IBaseRendererProps } from '../types'
 import baseRendererFactory from './base'
-import type { IBaseRendererProps, IBaseRenderComponent } from '../types'
 
 const logger = getLogger({ level: 'warn', bizName: 'renderer-core:page' })
 

@@ -1,16 +1,14 @@
-import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelNode,
   IPublicModelPluginContext,
   IPublicTypeActiveTarget,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumPluginRegisterLevel } from '@cdlab996/lowcode-types'
-import type TreeNode from './tree-node'
-import { Tree } from './tree'
-import EventEmitter from 'events'
-import { enUS, zhCN } from '../locale'
+import { EventEmitter, isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 import type { ComponentType, ReactNode } from 'react'
+import { enUS, zhCN } from '../locale'
+import { Tree } from './tree'
+import type TreeNode from './tree-node'
 
 export interface ITreeBoard {
   readonly at: string | symbol
@@ -46,27 +44,7 @@ export class TreeMaster {
     },
   ) {
     this.setPluginContext(pluginContext)
-    const { workspace } = this.pluginContext
     this.initEvent()
-    if (
-      pluginContext.registerLevel === IPublicEnumPluginRegisterLevel.Workspace
-    ) {
-      this.setPluginContext(workspace.window?.currentEditorView)
-      let dispose: IPublicTypeDisposable | undefined
-      const windowViewTypeChangeEvent = () => {
-        dispose = workspace.window?.onChangeViewType(() => {
-          this.setPluginContext(workspace.window?.currentEditorView)
-        })
-      }
-
-      windowViewTypeChangeEvent()
-
-      workspace.onChangeActiveWindow(() => {
-        this.setPluginContext(workspace.window?.currentEditorView)
-        dispose && dispose()
-        windowViewTypeChangeEvent()
-      })
-    }
   }
 
   private setPluginContext(
@@ -125,7 +103,7 @@ export class TreeMaster {
       canvas.dragon?.onDragstart(() => {
         startTime = Date.now() / 1000
         // needs?
-        this.toVision()
+        this.collapseSelectedNodes()
       }),
       canvas.activeTracker?.onChange(setExpandByActiveTracker),
       canvas.dragon?.onDragend(() => {
@@ -158,7 +136,7 @@ export class TreeMaster {
     }
   }
 
-  private toVision() {
+  private collapseSelectedNodes() {
     const tree = this.currentTree
     if (tree) {
       const selection =

@@ -15,7 +15,7 @@ function snippets(page: Page, groups: string[]): Promise<Snippet[]> {
     for (const [
       name,
       meta,
-    ] of window.AliLowCodeEngine.material.getComponentMetasMap()) {
+    ] of window.LowCodeEngine.material.getComponentMetasMap()) {
       const m = meta.getMetadata()
       if (!groups.includes(m.group) || !m.snippets?.length) continue
       const parents = m.configure?.component?.nestingRule?.parentWhitelist
@@ -99,7 +99,7 @@ export async function expectSnippetsRender(
       : snippet.schema
     const id = await page
       .evaluate((schema) => {
-        const doc = window.AliLowCodeEngine.project.currentDocument
+        const doc = window.LowCodeEngine.project.currentDocument
         return doc.insertNode(doc.root, schema, undefined, true)?.id
       }, schema)
       .catch((error: Error) => record(`insert: ${error.message}`))
@@ -113,7 +113,7 @@ export async function expectSnippetsRender(
     await page
       .evaluate(
         (id) =>
-          window.AliLowCodeEngine.project.currentDocument
+          window.LowCodeEngine.project.currentDocument
             .getNodeById(id)
             ?.remove(),
         id,

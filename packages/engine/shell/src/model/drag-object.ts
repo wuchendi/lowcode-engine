@@ -1,10 +1,10 @@
-import { dragObjectSymbol } from '../symbols'
 import type {
   IPublicModelDragObject as InnerDragObject,
   IPublicModelDragObject,
   IPublicTypeDragNodeDataObject,
   IPublicTypeNodeSchema,
 } from '@cdlab996/lowcode-types'
+import { dragObjectSymbol } from '../symbols'
 import { Node } from './node'
 
 export class DragObject implements IPublicModelDragObject {

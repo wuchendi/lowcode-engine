@@ -1,8 +1,8 @@
 import '../../fixtures/window'
 import { Editor } from '@cdlab996/lowcode-editor-core'
-import { Designer } from '../../../src/designer/designer'
-import { BemToolsManager } from '../../../src/builtin-simulator/bem-tools/manager'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { BemToolsManager } from '../../../src/builtin-simulator/bem-tools/manager'
+import { Designer } from '../../../src/designer/designer'
 
 describe('Node 方法测试', () => {
   let editor: Editor

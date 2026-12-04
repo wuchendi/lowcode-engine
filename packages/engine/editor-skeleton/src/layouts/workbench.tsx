@@ -1,18 +1,18 @@
-import { Component } from 'react'
 import { observer } from '@cdlab996/lowcode-editor-core'
 import classNames from 'classnames'
+import { Component } from 'react'
 import type { ISkeleton } from '../skeleton'
-import TopArea from './top-area'
+import BottomArea from './bottom-area'
 import LeftArea from './left-area'
 import LeftFixedPane from './left-fixed-pane'
 import LeftFloatPane from './left-float-pane'
-import Toolbar from './toolbar'
 import MainArea from './main-area'
-import BottomArea from './bottom-area'
 import RightArea from './right-area'
+import Toolbar from './toolbar'
+import TopArea from './top-area'
 import './workbench.css'
-import { SkeletonContext } from '../context'
 import type { EditorConfig, PluginClassSet } from '@cdlab996/lowcode-types'
+import { SkeletonContext } from '../context'
 
 export class Workbench extends Component<{
   skeleton: ISkeleton

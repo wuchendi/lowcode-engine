@@ -1,6 +1,3 @@
-import { adapt2Runtime } from '../core/adapter'
-import { RuntimeDataSourceItem } from '../core/RuntimeDataSourceItem'
-import { reloadDataSourceFactory } from '../core/reloadDataSourceFactory'
 import type {
   DataHandler,
   IDataSourceRuntimeContext,
@@ -10,6 +7,9 @@ import type {
   RuntimeDataSource,
   RuntimeDataSourceConfig,
 } from '@cdlab996/lowcode-types'
+import { adapt2Runtime } from '../core/adapter'
+import { RuntimeDataSourceItem } from '../core/RuntimeDataSourceItem'
+import { reloadDataSourceFactory } from '../core/reloadDataSourceFactory'
 import { getRequestHandler } from '../helpers'
 
 /**

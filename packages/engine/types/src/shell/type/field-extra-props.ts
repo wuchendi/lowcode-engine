@@ -63,7 +63,7 @@ export interface IPublicTypeFieldExtraProps {
   supportVariable?: boolean
 
   /**
-   * compatiable vision display
+   * how the field is laid out in the settings pane
    */
   display?: 'accordion' | 'inline' | 'block' | 'plain' | 'popup' | 'entry'
 

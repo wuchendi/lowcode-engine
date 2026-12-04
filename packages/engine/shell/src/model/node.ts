@@ -19,15 +19,15 @@ import type {
   IPublicTypePropsMap,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import { Prop as ShellProp } from './prop'
-import { Props as ShellProps } from './props'
+import type { ReactElement } from 'react'
+import { documentSymbol, nodeSymbol } from '../symbols'
+import { ComponentMeta as ShellComponentMeta } from './component-meta'
+import { ConditionGroup } from './condition-group'
 import { DocumentModel as ShellDocumentModel } from './document-model'
 import { NodeChildren as ShellNodeChildren } from './node-children'
-import { ComponentMeta as ShellComponentMeta } from './component-meta'
+import { Prop as ShellProp } from './prop'
+import { Props as ShellProps } from './props'
 import { SettingTopEntry as ShellSettingTopEntry } from './setting-top-entry'
-import { documentSymbol, nodeSymbol } from '../symbols'
-import type { ReactElement } from 'react'
-import { ConditionGroup } from './condition-group'
 
 const shellNodeSymbol = Symbol('shellNodeSymbol')
 

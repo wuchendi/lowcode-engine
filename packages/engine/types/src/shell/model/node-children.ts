@@ -1,5 +1,5 @@
-import type { IPublicTypeNodeData, IPublicTypeNodeSchema } from '../type'
 import type { IPublicEnumTransformStage } from '../enum'
+import type { IPublicTypeNodeData, IPublicTypeNodeSchema } from '../type'
 import type { IPublicModelNode } from './'
 
 export interface IPublicModelNodeChildren<Node = IPublicModelNode> {

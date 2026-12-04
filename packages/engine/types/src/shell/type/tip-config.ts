@@ -1,5 +1,5 @@
-import type { IPublicTypeI18nData } from '..'
 import type { ReactNode } from 'react'
+import type { IPublicTypeI18nData } from '..'
 
 export interface IPublicTypeTipConfig {
   /**

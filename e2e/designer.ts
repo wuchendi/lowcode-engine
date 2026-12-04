@@ -19,10 +19,7 @@ async function openCanvas(
   pageSelector: string,
 ): Promise<Frame> {
   await page.addInitScript(() =>
-    localStorage.setItem(
-      'ali-lowcode-config',
-      JSON.stringify({ locale: 'zh-CN' }),
-    ),
+    localStorage.setItem('lowcode-config', JSON.stringify({ locale: 'zh-CN' })),
   )
   await page.goto(url)
   const element = await page.waitForSelector(
@@ -32,7 +29,7 @@ async function openCanvas(
   if (!frame) throw new Error('No simulator frame')
   await frame.waitForSelector(pageSelector)
   await page.waitForFunction(
-    () => window.AliLowCodeEngine?.project.currentDocument?.root,
+    () => window.LowCodeEngine?.project.currentDocument?.root,
   )
   return frame
 }
@@ -50,7 +47,7 @@ export function openReactDesigner(page: Page): Promise<Frame> {
 /** Removes every node of the current page. */
 export async function clearPage(page: Page) {
   await page.evaluate(() => {
-    const { root } = window.AliLowCodeEngine.project.currentDocument
+    const { root } = window.LowCodeEngine.project.currentDocument
     const children: { remove(): void }[] = []
     root.children.forEach((child: { remove(): void }) => children.push(child))
     for (const child of children) child.remove()
@@ -71,7 +68,7 @@ export function dialogButton(page: Page, text: string) {
 declare global {
   interface Window {
     // The engine's and Monaco's global APIs
-    AliLowCodeEngine: any
+    LowCodeEngine: any
     monaco: any
   }
 }

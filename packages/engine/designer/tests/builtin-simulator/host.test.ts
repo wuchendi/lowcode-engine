@@ -1,30 +1,27 @@
 import type { IPublicTypePluginMeta } from './../../../../lib/packages/types/src/shell/type/plugin-meta.d'
 import '../fixtures/window'
+import type {
+  ILowCodePluginContextApiAssembler,
+  ILowCodePluginContextPrivate,
+} from '@cdlab996/lowcode-designer'
+import { LowCodePluginManager } from '@cdlab996/lowcode-designer'
 import {
   Editor,
   globalContext,
   Hotkey as InnerHotkey,
   Setters as InnerSetters,
 } from '@cdlab996/lowcode-editor-core'
-import { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
-import { AssetType } from '@cdlab996/lowcode-utils'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
-import type { Project } from '../../src/project/project'
-import pageMetadata from '../fixtures/component-metadata/page'
-import { Designer } from '../../src/designer/designer'
-import type { DocumentModel } from '../../src/document/document-model'
-import formSchema from '../fixtures/schema/form'
-import { getMockDocument, getMockEvent, getMockWindow } from '../utils'
-import { BuiltinSimulatorHost } from '../../src/builtin-simulator/host'
+import { AssetType } from '@cdlab996/lowcode-utils'
 import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
-import { Setters, Workspace } from '@cdlab996/lowcode-shell'
-import type {
-  ILowCodePluginContextApiAssembler,
-  ILowCodePluginContextPrivate,
-} from '@cdlab996/lowcode-designer'
-import { LowCodePluginManager } from '@cdlab996/lowcode-designer'
-import { Skeleton as InnerSkeleton } from '@cdlab996/lowcode-editor-skeleton'
+import { BuiltinSimulatorHost } from '../../src/builtin-simulator/host'
+import { Designer } from '../../src/designer/designer'
+import type { DocumentModel } from '../../src/document/document-model'
+import type { Project } from '../../src/project/project'
+import pageMetadata from '../fixtures/component-metadata/page'
+import formSchema from '../fixtures/schema/form'
+import { getMockDocument, getMockEvent, getMockWindow } from '../utils'
 
 describe('Host 测试', () => {
   let editor: Editor
@@ -44,20 +41,15 @@ describe('Host 测试', () => {
       ) => {
         context.project = project
         const eventPrefix = meta?.eventPrefix || 'common'
-        context.workspace = workspace
       },
     }
     const innerPlugins = new LowCodePluginManager(pluginContextApiAssembler)
-    const innerWorkspace = new InnerWorkspace(() => {}, {})
-    const workspace = new Workspace(innerWorkspace)
-    const innerSkeleton = new InnerSkeleton(editor)
-    editor.set('skeleton' as any, innerSkeleton)
+    // The host mounts the skeleton's focus tracker on the canvas window
+    editor.set('skeleton' as any, { focusTracker: { mount() {} } })
     editor.set('innerHotkey', new InnerHotkey())
-    editor.set('setters', new Setters(new InnerSetters()))
+    editor.set('setters', new InnerSetters())
     editor.set('innerPlugins' as any, innerPlugins)
     !globalContext.has(Editor) && globalContext.register(editor, Editor)
-    !globalContext.has('workspace') &&
-      globalContext.register(innerWorkspace, 'workspace')
   })
 
   beforeEach(() => {
@@ -87,7 +79,7 @@ describe('Host 测试', () => {
       expect(host.deviceClassName).toBeUndefined()
       expect(host.requestHandlersMap).toBeNull()
       host.setProps({
-        renderEnv: 'rax',
+        renderEnv: 'react',
         device: 'mobile',
         deviceClassName: 'mobile-rocks',
         componentsAsset: [
@@ -106,7 +98,7 @@ describe('Host 测试', () => {
         },
         requestHandlersMap: {},
       })
-      expect(host.renderEnv).toBe('rax')
+      expect(host.renderEnv).toBe('react')
       expect(host.device).toBe('mobile')
       expect(host.deviceClassName).toBe('mobile-rocks')
       expect(host.componentsAsset).toEqual([

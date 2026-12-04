@@ -1,9 +1,9 @@
-import { isElement } from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelScroller,
   IPublicModelScrollTarget,
   IPublicTypeScrollable,
 } from '@cdlab996/lowcode-types'
+import { isElement } from '@cdlab996/lowcode-utils'
 
 export interface IScrollTarget extends IPublicModelScrollTarget {}
 

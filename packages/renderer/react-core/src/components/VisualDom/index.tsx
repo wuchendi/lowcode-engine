@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types'
 import adapter from '../../adapter'
 import type { IGeneralConstructor } from '../../types'
 import './index.css'
@@ -7,13 +6,6 @@ export default function visualDomFactory(): IGeneralConstructor {
   const { PureComponent, createElement } = adapter.getRuntime()
   const VisualDom = class extends PureComponent {
     static displayName = 'VisualDom'
-
-    static propTypes = {
-      children: PropTypes.oneOfType([
-        PropTypes.element,
-        PropTypes.arrayOf(PropTypes.element),
-      ]),
-    }
 
     static defaultProps = {
       children: null,

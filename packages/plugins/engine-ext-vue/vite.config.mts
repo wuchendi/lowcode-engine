@@ -1,4 +1,3 @@
-import { createRequire } from 'node:module'
 import { defineConfig } from 'vite'
 import { globals, PAGE_GLOBALS } from '../../../scripts/vite/globals'
 
@@ -9,7 +8,7 @@ export default defineConfig({
       antd: 'antd',
       '@ant-design/icons': 'icons',
       dayjs: 'dayjs',
-      '@cdlab996/lowcode-engine': 'AliLowCodeEngine',
+      '@cdlab996/lowcode-engine': 'LowCodeEngine',
     }),
   ],
   // The setters are React components rendered by the engine's React
@@ -19,25 +18,22 @@ export default defineConfig({
     global: 'window',
   },
   resolve: {
-    alias: [
-      // @cdlab996/lowcode-utils needs Node's events
-      {
-        find: /^events$/,
-        replacement: createRequire(import.meta.url).resolve('events/'),
-      },
-      { find: /^~(?=[@\w])/, replacement: '' },
-    ],
+    alias: [{ find: /^~(?=[@\w])/, replacement: '' }],
   },
   build: {
     target: 'es2018',
     lib: {
       entry: './src/index.tsx',
       formats: ['iife'],
-      // The entry assigns `window.AliLowCodeEngineExt` itself
+      // The entry assigns `window.LowCodeEngineExt` itself
       name: '__lowcodeEngineExt',
       fileName: () => 'engine-ext.js',
       cssFileName: 'engine-ext',
     },
-    rolldownOptions: { output: { exports: 'named' } },
+    rolldownOptions: {
+      // Loaded by the page (setMonacoLoader of base-monaco-editor)
+      external: ['monaco-editor'],
+      output: { exports: 'named' },
+    },
   },
 })

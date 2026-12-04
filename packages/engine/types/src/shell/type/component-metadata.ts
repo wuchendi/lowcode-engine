@@ -5,8 +5,8 @@ import type {
   IPublicTypeI18nData,
   IPublicTypeIconType,
   IPublicTypeNpmInfo,
-  IPublicTypePropConfig,
   IPublicTypeProjectSchema,
+  IPublicTypePropConfig,
   IPublicTypeSnippet,
   IPublicTypeTitleContent,
 } from './'

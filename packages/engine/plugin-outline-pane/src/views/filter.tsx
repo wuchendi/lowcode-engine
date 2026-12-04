@@ -1,10 +1,9 @@
 import { PureComponent } from 'react'
 import './style.css'
-import { FilterOutlined } from '@ant-design/icons'
-import { SearchOutlined } from '@ant-design/icons'
+import { FilterOutlined, SearchOutlined } from '@ant-design/icons'
 import { Button, Checkbox, Divider, Input, Popover, Space } from 'antd'
-import type TreeNode from '../controllers/tree-node'
 import type { Tree } from '../controllers/tree'
+import type TreeNode from '../controllers/tree-node'
 import { FILTER_OPTIONS, matchTreeNode } from './filter-tree'
 
 export default class Filter extends PureComponent<

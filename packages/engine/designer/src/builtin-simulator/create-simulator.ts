@@ -1,6 +1,5 @@
 // NOTE: 仅用作类型标注，切勿作为实体使用
 
-import type { BuiltinSimulatorHost } from './host'
 import type { AssetList } from '@cdlab996/lowcode-utils'
 import {
   AssetLevel,
@@ -11,6 +10,7 @@ import {
   isAssetItem,
   isCSSUrl,
 } from '@cdlab996/lowcode-utils'
+import type { BuiltinSimulatorHost } from './host'
 
 import type { BuiltinSimulatorRenderer } from './renderer'
 
@@ -23,7 +23,7 @@ export function createSimulator(
   const doc = iframe.contentDocument!
   const innerPlugins = host.designer.editor.get('innerPlugins')
 
-  win.AliLowCodeEngine = innerPlugins._getLowCodePluginContext({})
+  win.LowCodeEngine = innerPlugins._getLowCodePluginContext({})
   win.LCSimulatorHost = host
   win._ = window._
 

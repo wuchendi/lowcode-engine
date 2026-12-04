@@ -32,7 +32,7 @@ for (const vue of [2, 3] as const) {
       // The panels with their own assets: component screenshots, the editor
       for (const panel of ['componentsPane', 'codeEditor']) {
         await page.evaluate(
-          (name) => window.AliLowCodeEngine.skeleton.showPanel(name),
+          (name) => window.LowCodeEngine.skeleton.showPanel(name),
           panel,
         )
         await page.waitForTimeout(2000)
@@ -45,7 +45,7 @@ for (const vue of [2, 3] as const) {
     }) => {
       await openDesigner(page, vue)
       await page.evaluate(() =>
-        window.AliLowCodeEngine.skeleton.showPanel('codeEditor'),
+        window.LowCodeEngine.skeleton.showPanel('codeEditor'),
       )
       await page.waitForFunction(() =>
         window.monaco?.editor
@@ -64,7 +64,7 @@ for (const vue of [2, 3] as const) {
         const { monaco } = window
         const uri = monaco.Uri.parse('file:///e2e.ts')
         const model = monaco.editor.createModel(code, 'typescript', uri)
-        const worker = await monaco.languages.typescript.getTypeScriptWorker()
+        const worker = await monaco.typescript.getTypeScriptWorker()
         const client = await worker(uri)
         const found = await client.getSemanticDiagnostics(uri.toString())
         model.dispose()

@@ -1,5 +1,5 @@
-import type { IPublicModelNode } from './'
 import type { IPublicTypeDisposable } from '../type'
+import type { IPublicModelNode } from './'
 
 export interface IPublicModelSelection<Node = IPublicModelNode> {
   /**

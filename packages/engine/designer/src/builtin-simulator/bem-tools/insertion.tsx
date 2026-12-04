@@ -1,10 +1,10 @@
-import { Component } from 'react'
 import { observer } from '@cdlab996/lowcode-editor-core'
-import type { BuiltinSimulatorHost } from '../host'
+import { Component } from 'react'
 import type { IDropLocation } from '../../designer'
 import { isVertical } from '../../designer'
-import type { ISimulatorHost } from '../../simulator'
 import type { INode } from '../../document'
+import type { ISimulatorHost } from '../../simulator'
+import type { BuiltinSimulatorHost } from '../host'
 import './insertion.css'
 import type {
   IPublicTypeLocationChildrenDetail,

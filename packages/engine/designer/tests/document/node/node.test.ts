@@ -5,8 +5,9 @@ import {
   globalContext,
   Setters as InnerSetters,
 } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../../src/project/project'
-import { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
+import { isNode } from '@cdlab996/lowcode-utils'
+import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
 import { DocumentModel } from '../../../src/document/document-model'
 import {
   comparePosition,
@@ -15,14 +16,11 @@ import {
   Node,
   PositionNO,
 } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import formSchema from '../../fixtures/schema/form'
-import divMetadata from '../../fixtures/component-metadata/div'
+import type { Project } from '../../../src/project/project'
 import btnMetadata from '../../fixtures/component-metadata/button'
+import divMetadata from '../../fixtures/component-metadata/div'
 import formMetadata from '../../fixtures/component-metadata/form'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
-import { isNode } from '@cdlab996/lowcode-utils'
-import { Setters } from '@cdlab996/lowcode-shell'
+import formSchema from '../../fixtures/schema/form'
 
 describe('Node 方法测试', () => {
   let editor: Editor
@@ -35,10 +33,8 @@ describe('Node 方法测试', () => {
     designer = new Designer({ editor, shellModelFactory })
     project = designer.project
     doc = new DocumentModel(project, formSchema)
-    editor.set('setters', new Setters(new InnerSetters()))
+    editor.set('setters', new InnerSetters())
     !globalContext.has(Editor) && globalContext.register(editor, Editor)
-    !globalContext.has('workspace') &&
-      globalContext.register(new InnerWorkspace(), 'workspace')
   })
 
   afterEach(() => {

@@ -1,22 +1,21 @@
 // @ts-nocheck
 import '../../fixtures/window'
 import { Editor, Setters as InnerSetters } from '@cdlab996/lowcode-editor-core'
-import type { Setters } from '@cdlab996/lowcode-shell'
+import type { DocumentModel } from 'designer/src/document'
+import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
 import type { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
 import { Node } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import settingSchema from '../../fixtures/schema/setting'
 import buttonMeta from '../../fixtures/component-metadata/button'
-import type { DocumentModel } from 'designer/src/document'
+import settingSchema from '../../fixtures/schema/setting'
 import { delayObxTick } from '../../utils'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 
 const editor = new Editor()
 
 describe('setting-field 测试', () => {
   let designer: Designer
   let doc: DocumentModel
-  let setters: Setters
+  let setters: InnerSetters
   beforeEach(() => {
     setters = new InnerSetters()
     editor.set('setters', setters)
@@ -66,14 +65,7 @@ describe('setting-field 测试', () => {
       field.setExpanded(false)
       expect(field.expanded).toBeFalsy()
       expect(field.config).toMatchSnapshot()
-      expect(field.getConfig()).toMatchSnapshot()
-      expect(field.getConfig('extraProps')).toEqual({
-        display: 'inline',
-        defaultValue: 'NORMAL',
-      })
       expect(field.items).toHaveLength(0)
-      expect(field.getItems()).toHaveLength(0)
-      expect(field.getItems((x) => x)).toHaveLength(0)
 
       expect(field.setter.componentName).toBe('MixedSetter')
       field.purge()
@@ -89,7 +81,6 @@ describe('setting-field 测试', () => {
         mock: 'haha',
       })
       subField.setHotValue('heihei')
-      expect(subField.getHotValue('heihei'))
       expect(subField.getValue().mock).toBe('heihei')
 
       // 不存在的 field
@@ -103,34 +94,31 @@ describe('setting-field 测试', () => {
       // 有子节点的 field
       const objField = settingEntry.get('obj')
       expect(objField.items).toHaveLength(3)
-      expect(objField.getItems()).toHaveLength(3)
-      expect(objField.getItems((x) => x.name === 'a')).toHaveLength(1)
       objField.purge()
       expect(objField.items).toHaveLength(0)
       const objAField = settingEntry.get('obj.a')
       expect(objAField.setter).toBe('StringSetter')
     })
 
-    it('setValue / getValue / setHotValue / getHotValue', () => {
+    it('setValue / getValue / setHotValue', () => {
       // 获取已有的 prop
       const settingEntry = mockNode.settingEntry as SettingTopEntry
       const field = settingEntry.get('behavior')
 
-      // 会读取 extraProps.defaultValue
-      expect(field.getHotValue()).toBe('NORMAL')
+      expect(field.getDefaultValue()).toBe('NORMAL')
 
       field.setValue('HIDDEN')
       expect(field.getValue()).toBe('HIDDEN')
-      expect(field.getHotValue()).toBe('HIDDEN')
+      expect(field.getValue()).toBe('HIDDEN')
 
       field.setHotValue('DISABLED')
-      expect(field.getHotValue()).toBe('DISABLED')
+      expect(field.getValue()).toBe('DISABLED')
 
       field.setHotValue('NORMAL', { fromSetHotValue: true })
-      expect(field.getHotValue()).toBe('NORMAL')
+      expect(field.getValue()).toBe('NORMAL')
 
       field.setValue('HIDDEN', true)
-      expect(field.getHotValue()).toBe('HIDDEN')
+      expect(field.getValue()).toBe('HIDDEN')
 
       // dirty fix list setter
       field.setHotValue([{ __sid__: 1 }])
@@ -154,12 +142,12 @@ describe('setting-field 测试', () => {
       expect(subArrField02.path).toEqual(['arr', 1])
       subArrField02.setValue({ name: '2' })
       expect(subArrField.getValue()).toEqual({ name: '1' })
-      expect(arrField.getHotValue()).toEqual([{ name: '1' }, { name: '2' }])
+      expect(arrField.getValue()).toEqual([{ name: '1' }, { name: '2' }])
       subArrField.clearValue()
       expect(subArrField.getValue()).toBeUndefined()
-      expect(arrField.getHotValue()).toEqual([undefined, { name: '2' }])
+      expect(arrField.getValue()).toEqual([undefined, { name: '2' }])
       subArrField03.setValue({ name: '3' })
-      expect(arrField.getHotValue()).toEqual([
+      expect(arrField.getValue()).toEqual([
         undefined,
         { name: '2' },
         { name: '3' },

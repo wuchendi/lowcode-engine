@@ -1,6 +1,6 @@
+import type { IPublicTypeCustomView } from '@cdlab996/lowcode-types'
 import type React from 'react'
 import { isCustomView } from '../../../src/check-types/is-custom-view'
-import type { IPublicTypeCustomView } from '@cdlab996/lowcode-types'
 
 describe('isCustomView', () => {
   test('should return true when obj is a valid React element', () => {

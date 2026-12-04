@@ -18,7 +18,7 @@ one designer app for all three.
 - **The engine** (`packages/engine`) continues the official one, which is no
   longer maintained: document model, simulator host, drag and drop, the
   skeleton with its panels and settings pane, the plugin system and the
-  public API exposed as `window.AliLowCodeEngine`. Its designer shell is
+  public API exposed as `window.LowCodeEngine`. Its designer shell is
   React (React 18, Ant Design 6).
 - **The designer plugins** (`packages/plugins`): the official ones
   (components pane, data source pane, schema, undo / redo, language switch,
@@ -40,15 +40,15 @@ See [docs/architecture.md](./docs/architecture.md).
 
 ## Which package
 
-| You want to                                | Install                                                                                                 |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| build a designer                           | `@cdlab996/lowcode-engine` (API and `dist/js/engine-core.js`), plugins, a simulator renderer            |
-| design React pages                         | `@cdlab996/lowcode-react-simulator-renderer` (`dist/js/react-simulator-renderer.js`) on the canvas      |
-| render them in a page                      | `@cdlab996/lowcode-react-renderer` (also `dist/js/react-renderer.js`, `window.AliLowCodeReactRenderer`) |
-| design Vue pages                           | `@cdlab996/lowcode-vue3` / `-vue2` (`dist/simulator.umd.js`) and `@cdlab996/lowcode-engine-ext-vue`     |
-| render low-code pages in a Vue application | `@cdlab996/lowcode-vue3` or `@cdlab996/lowcode-vue2` (`dist/renderer.umd.js` without a bundler)         |
-| offer a Vue component library              | a `@cdlab996/lowcode-materials-*` package; your own with `pnpm create @cdlab996/lowcode`                |
-| turn a schema into a Vite + Vue project    | `@cdlab996/lowcode-code-generator` (API and `lowcode-codegen` CLI)                                      |
+| You want to                                | Install                                                                                              |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| build a designer                           | `@cdlab996/lowcode-engine` (API and `dist/js/engine-core.js`), plugins, a simulator renderer         |
+| design React pages                         | `@cdlab996/lowcode-react-simulator-renderer` (`dist/js/react-simulator-renderer.js`) on the canvas   |
+| render them in a page                      | `@cdlab996/lowcode-react-renderer` (also `dist/js/react-renderer.js`, `window.LowCodeReactRenderer`) |
+| design Vue pages                           | `@cdlab996/lowcode-vue3` / `-vue2` (`dist/simulator.umd.js`) and `@cdlab996/lowcode-engine-ext-vue`  |
+| render low-code pages in a Vue application | `@cdlab996/lowcode-vue3` or `@cdlab996/lowcode-vue2` (`dist/renderer.umd.js` without a bundler)      |
+| offer a Vue component library              | a `@cdlab996/lowcode-materials-*` package; your own with `pnpm create @cdlab996/lowcode`             |
+| turn a schema into a Vite + Vue project    | `@cdlab996/lowcode-code-generator` (API and `lowcode-codegen` CLI)                                   |
 
 Every public package is released under the same version.
 
@@ -63,7 +63,6 @@ Every public package is released under the same version.
 | `@cdlab996/lowcode-editor-core`         | editor, setters, hotkeys, intl, shared widgets                        |
 | `@cdlab996/lowcode-editor-skeleton`     | areas, panels, widgets, settings pane                                 |
 | `@cdlab996/lowcode-shell`               | public model layer handed to plugins                                  |
-| `@cdlab996/lowcode-workspace`           | workspace mode                                                        |
 | `@cdlab996/lowcode-plugin-command`      | built-in commands                                                     |
 | `@cdlab996/lowcode-plugin-designer`     | the canvas plugin                                                     |
 | `@cdlab996/lowcode-plugin-outline-pane` | outline pane                                                          |
@@ -73,7 +72,7 @@ Every public package is released under the same version.
 | `@cdlab996/lowcode-datasource-engine`   | runs the data sources of a schema                                     |
 
 `@cdlab996/lowcode-engine` also builds the whole engine for a page:
-`dist/js/engine-core.js` (UMD, global `AliLowCodeEngine`) and
+`dist/js/engine-core.js` (UMD, global `LowCodeEngine`) and
 `dist/css/engine-core.css`. It reads `React`, `ReactDOM`, `PropTypes`, `antd`
 and `_` (lodash) from page globals. It registers no setters: register the
 plugin of `@cdlab996/lowcode-engine-ext-vue` (or your own setters).
@@ -153,7 +152,7 @@ and `@cdlab996/lowcode-code-generator`.
 packages/
   engine/                 the designer engine (React)
     engine/               @cdlab996/lowcode-engine (API + engine-core.js)
-    designer/ editor-core/ editor-skeleton/ shell/ workspace/ types/ utils/
+    designer/ editor-core/ editor-skeleton/ shell/ types/ utils/
     plugin-command/ plugin-designer/ plugin-outline-pane/
     datasource-types/ datasource-engine/
   plugins/                designer plugins (React)

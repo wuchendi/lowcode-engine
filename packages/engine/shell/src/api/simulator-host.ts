@@ -1,11 +1,11 @@
 import type { BuiltinSimulatorHost } from '@cdlab996/lowcode-designer'
-import { nodeSymbol, simulatorHostSymbol } from '../symbols'
 import type {
   IPublicApiSimulatorHost,
   IPublicModelNode,
   IPublicModelSimulatorRender,
 } from '@cdlab996/lowcode-types'
 import { SimulatorRender } from '../model/simulator-render'
+import { nodeSymbol, simulatorHostSymbol } from '../symbols'
 
 export class SimulatorHost implements IPublicApiSimulatorHost {
   private readonly [simulatorHostSymbol]: BuiltinSimulatorHost

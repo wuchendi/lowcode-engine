@@ -1,6 +1,6 @@
-import Debug from 'debug'
+import { getLogger } from './logger'
 
-const debug = Debug('request')
+const logger = getLogger({ level: 'warn', bizName: 'request' })
 
 export function serialize(obj?: object): string {
   if (!obj) {
@@ -142,7 +142,7 @@ export function request(
         }
       })
       .catch((err: Error): void => {
-        debug(err)
+        logger.debug(err)
         reject(err)
       })
   })

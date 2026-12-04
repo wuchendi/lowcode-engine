@@ -1,4 +1,3 @@
-import type { ComponentType } from 'react'
 import type {
   IPublicModelSensor,
   IPublicTypeComponentInstance,
@@ -8,8 +7,9 @@ import type {
   IPublicTypePackage,
   IPublicTypeScrollable,
 } from '@cdlab996/lowcode-types'
-import type { IDesigner, ILocateEvent, Point, ScrollTarget } from './designer'
+import type { ComponentType } from 'react'
 import type { BuiltinSimulatorRenderer } from './builtin-simulator/renderer'
+import type { IDesigner, ILocateEvent, Point, ScrollTarget } from './designer'
 import type { INode } from './document'
 import type { IProject } from './project'
 

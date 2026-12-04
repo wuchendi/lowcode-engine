@@ -38,7 +38,7 @@ export class JSFunctionComp extends PureComponent<
     return (
       <div className={className}>
         <MonacoEditor
-          theme="vs-vision"
+          theme="vs"
           value={value?.value ?? ''}
           language="javascript"
           onChange={this.handleEditorChange}

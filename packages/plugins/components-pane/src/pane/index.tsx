@@ -1,7 +1,7 @@
 import { SearchOutlined } from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
-import { Input, Tabs } from 'antd'
+import { Empty, Input, Tabs } from 'antd'
 import debounce from 'lodash.debounce'
 import React from 'react'
 import Category from '../components/Category'
@@ -48,7 +48,7 @@ export default class ComponentPane extends React.Component<
 
   store = store
 
-  t: (input: Text) => string
+  t: (input?: Text) => string
 
   getStrKeywords: (keywords: Text[]) => string
 
@@ -193,10 +193,7 @@ export default class ComponentPane extends React.Component<
   renderEmptyContent() {
     return (
       <div className="tw:flex tw:flex-auto tw:flex-col tw:items-center tw:justify-center">
-        <img
-          className="tw:size-[100px]"
-          src="//g.alicdn.com/uxcore/pic/empty.png"
-        />
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={false} />
         <div className="tw:leading-loose">
           {this.t(
             createI18n(

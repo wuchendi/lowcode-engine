@@ -12,14 +12,14 @@ const topButton = (page: Page, text: string) =>
 
 function showPanel(page: Page, name: string) {
   return page.evaluate(
-    (name) => window.AliLowCodeEngine.skeleton.showPanel(name),
+    (name) => window.LowCodeEngine.skeleton.showPanel(name),
     name,
   )
 }
 
 function insert(page: Page, schema: object) {
   return page.evaluate((schema) => {
-    const doc = window.AliLowCodeEngine.project.currentDocument
+    const doc = window.LowCodeEngine.project.currentDocument
     doc.insertNode(doc.root, schema)
   }, schema)
 }
@@ -86,7 +86,7 @@ test('uses a low-code component on a page', async ({ page }) => {
   await expect
     .poll(() =>
       page.evaluate(() =>
-        window.AliLowCodeEngine.material
+        window.LowCodeEngine.material
           .getAssets()
           .components.some(
             (c: { componentName: string }) => c.componentName === 'UserCard',

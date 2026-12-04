@@ -1,17 +1,17 @@
-import { Component, Fragment } from 'react'
-import DragResizeEngine from './drag-resize-engine'
 import {
   computed,
-  observer,
   makeObservable,
+  observer,
 } from '@cdlab996/lowcode-editor-core'
+import type { IPublicModelNode } from '@cdlab996/lowcode-types'
 import classNames from 'classnames'
-import { SimulatorContext } from '../context'
-import type { BuiltinSimulatorHost } from '../host'
+import { Component, Fragment } from 'react'
 import type { Designer, INode, OffsetObserver } from '../../designer'
 import type { Node } from '../../document'
-import type { IPublicModelNode } from '@cdlab996/lowcode-types'
 import { normalizeTriggers } from '../../utils/misc'
+import { SimulatorContext } from '../context'
+import type { BuiltinSimulatorHost } from '../host'
+import DragResizeEngine from './drag-resize-engine'
 
 type ResizeHookEvent = MouseEvent & {
   trigger: string

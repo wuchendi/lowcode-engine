@@ -1,21 +1,21 @@
+import type { Node } from '@cdlab996/lowcode-designer'
+import LowCodeRenderer from '@cdlab996/lowcode-react-renderer'
+import { GlobalEvent } from '@cdlab996/lowcode-types'
+import { getClosestNode, isReactComponent } from '@cdlab996/lowcode-utils'
+import cn from 'classnames'
 import type { MemoryHistory } from 'history'
+import { observer } from 'mobx-react'
 import type { ComponentType, ReactInstance, ReactNode } from 'react'
 import {
-  Fragment,
   Component,
   createElement,
+  Fragment,
   useLayoutEffect,
   useState,
 } from 'react'
 import { Route, Router, Routes } from 'react-router'
-import cn from 'classnames'
-import type { Node } from '@cdlab996/lowcode-designer'
-import LowCodeRenderer from '@cdlab996/lowcode-react-renderer'
-import { observer } from 'mobx-react'
-import { getClosestNode, isReactComponent } from '@cdlab996/lowcode-utils'
-import { GlobalEvent } from '@cdlab996/lowcode-types'
-import type { SimulatorRendererContainer, DocumentInstance } from './renderer'
 import { host } from './host'
+import type { DocumentInstance, SimulatorRendererContainer } from './renderer'
 import { isRendererDetached } from './utils/misc'
 import './renderer.css'
 import { createIntl } from './locale'
@@ -128,26 +128,6 @@ export class DocumentRoutes extends Component<{
   }
 }
 observer(DocumentRoutes)
-function ucfirst(s: string) {
-  return s.charAt(0).toUpperCase() + s.substring(1)
-}
-function getDeviceView(view: any, device: string, mode: string) {
-  if (!view || typeof view === 'string') {
-    return view
-  }
-
-  // compatible vision Mobile | Preview
-  device = ucfirst(device)
-  if (device === 'Mobile' && view.hasOwnProperty(device)) {
-    view = view[device]
-  }
-  mode = ucfirst(mode)
-  if (mode === 'Preview' && view.hasOwnProperty(mode)) {
-    view = view[mode]
-  }
-  return view
-}
-
 class Layout extends Component<{
   children?: ReactNode
   rendererContainer: SimulatorRendererContainer
@@ -307,11 +287,7 @@ class Renderer extends Component<{
               : Array.isArray(children)
                 ? children
                 : [children]
-          return createElement(
-            getDeviceView(Component, device, designMode),
-            viewProps,
-            ...kids,
-          )
+          return createElement(Component, viewProps, ...kids)
         }}
         __host={host}
         __container={container}

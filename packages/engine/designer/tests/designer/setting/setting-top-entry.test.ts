@@ -1,11 +1,11 @@
 import '../../fixtures/window'
 import { Editor, reaction, Setters } from '@cdlab996/lowcode-editor-core'
-import type { Node } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import settingSchema from '../../fixtures/schema/setting'
-import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
-import divMeta from '../../fixtures/component-metadata/div'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
+import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
+import type { Node } from '../../../src/document/node/node'
+import divMeta from '../../fixtures/component-metadata/div'
+import settingSchema from '../../fixtures/schema/setting'
 
 const editor = new Editor()
 
@@ -132,25 +132,6 @@ describe('setting-top-entry 测试', () => {
 
       // 执行purge方法，期望_first被设置为null，触发reaction回调
       entry.purge()
-    })
-
-    it('vision 兼容测试', () => {
-      designer.createComponentMeta(divMeta)
-      designer.project.open(settingSchema)
-      const { currentDocument } = designer.project
-      const divNode = currentDocument?.getNode('div')
-
-      // console.log(divNode?.getPropValue('behavior'));
-      const { settingEntry } = divNode!
-
-      expect(typeof settingEntry.getChildren).toBe('function')
-      expect(typeof settingEntry.getDOMNode).toBe('function')
-      expect(typeof settingEntry.getStatus).toBe('function')
-      expect(typeof settingEntry.setStatus).toBe('function')
-      settingEntry.getStatus()
-      settingEntry.setStatus()
-      settingEntry.getChildren()
-      settingEntry.getDOMNode()
     })
 
     it('没有 node', () => {

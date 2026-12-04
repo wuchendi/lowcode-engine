@@ -1,6 +1,3 @@
-import { isEqual } from 'lodash'
-import { globalContext } from './di'
-import type { IEditor } from './editor'
 import type {
   IPublicApiHotkey,
   IPublicTypeDisposable,
@@ -8,6 +5,9 @@ import type {
   IPublicTypeHotkeyCallbackConfig,
   IPublicTypeHotkeyCallbacks,
 } from '@cdlab996/lowcode-types'
+import { isEqual } from 'lodash'
+import { globalContext } from './di'
+import type { IEditor } from './editor'
 
 interface KeyMap {
   [key: number]: string
@@ -332,13 +332,7 @@ function fireCallback(
   sequence?: string,
 ): void {
   try {
-    const workspace = globalContext.get<{
-      isActive: boolean
-      window?: { editor: IEditor }
-    }>('workspace')
-    const editor = workspace.isActive
-      ? workspace.window?.editor
-      : globalContext.get<IEditor>('editor')
+    const editor = globalContext.get<IEditor>('editor')
     const designer = editor?.get('designer')
     const node = designer?.currentSelection?.getNodes()?.[0]
     const npm = node?.componentMeta?.npm

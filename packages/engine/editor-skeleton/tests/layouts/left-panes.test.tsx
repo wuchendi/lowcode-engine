@@ -1,11 +1,11 @@
+import { Editor } from '@cdlab996/lowcode-editor-core'
 import { act, useEffect, useState } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
-import { Editor } from '@cdlab996/lowcode-editor-core'
+import LeftFixedPane from '../../src/layouts/left-fixed-pane'
+import LeftFloatPane from '../../src/layouts/left-float-pane'
 import { Skeleton } from '../../src/skeleton'
 import type { Panel } from '../../src/widget/panel'
-import LeftFloatPane from '../../src/layouts/left-float-pane'
-import LeftFixedPane from '../../src/layouts/left-fixed-pane'
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean

@@ -1,15 +1,14 @@
-import Debug from 'debug'
-import adapter from '../adapter'
-import contextFactory from '../context'
-import { isFileSchema, isEmpty } from '../utils'
-import baseRendererFactory from './base'
-import divFactory from '../components/Div'
-import type { IRenderComponent, IRendererProps, IRendererState } from '../types'
 import type {
   IPublicTypeNodeSchema,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
+import adapter from '../adapter'
+import divFactory from '../components/Div'
+import contextFactory from '../context'
+import type { IRenderComponent, IRendererProps, IRendererState } from '../types'
+import { isEmpty, isFileSchema } from '../utils'
 import logger from '../utils/logger'
+import baseRendererFactory from './base'
 
 export default function rendererFactory(): IRenderComponent {
   const { PureComponent, Component, createElement, findDOMNode } =
@@ -18,8 +17,6 @@ export default function rendererFactory(): IRenderComponent {
   const BaseRenderer = baseRendererFactory()
   const AppContext = contextFactory()
   const Div = divFactory()
-
-  const debug = Debug('renderer:entry')
 
   class FaultComponent extends PureComponent<IPublicTypeNodeSchema | any> {
     render() {
@@ -86,21 +83,25 @@ export default function rendererFactory(): IRenderComponent {
     constructor(props: IRendererProps, context: any) {
       super(props, context)
       this.state = {}
-      debug(`entry.constructor - ${props?.schema?.componentName}`)
+      logger.debug(`entry.constructor - ${props?.schema?.componentName}`)
     }
 
     async componentDidMount() {
-      debug(
+      logger.debug(
         `entry.componentDidMount - ${this.props.schema && this.props.schema.componentName}`,
       )
     }
 
     async componentDidUpdate() {
-      debug(`entry.componentDidUpdate - ${this.props?.schema?.componentName}`)
+      logger.debug(
+        `entry.componentDidUpdate - ${this.props?.schema?.componentName}`,
+      )
     }
 
     async componentWillUnmount() {
-      debug(`entry.componentWillUnmount - ${this.props?.schema?.componentName}`)
+      logger.debug(
+        `entry.componentWillUnmount - ${this.props?.schema?.componentName}`,
+      )
     }
 
     componentDidCatch(error: Error) {
@@ -174,7 +175,7 @@ export default function rendererFactory(): IRenderComponent {
         )
         return '模型结构异常'
       }
-      debug('entry.render')
+      logger.debug('entry.render')
       const allComponents = { ...RENDERER_COMPS, ...components }
       let Comp = this.getComp()
 

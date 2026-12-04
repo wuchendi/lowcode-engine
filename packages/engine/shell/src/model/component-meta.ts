@@ -14,8 +14,8 @@ import type {
   IPublicTypeNpmInfo,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
-import { componentMetaSymbol, nodeSymbol } from '../symbols'
 import type { ReactElement } from 'react'
+import { componentMetaSymbol, nodeSymbol } from '../symbols'
 
 export class ComponentMeta implements IPublicModelComponentMeta {
   private readonly [componentMetaSymbol]: InnerComponentMeta

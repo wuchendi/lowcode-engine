@@ -221,7 +221,7 @@ export default class MixedSetter extends Component<
     return firstMatched || firstDefault || this.setters[0]
   }
 
-  // dirty fix vision variable setter logic
+  // A popup VariableSetter replaces the inline setter switch.
   private hasVariableSetter = this.setters.some(
     (item) => item.name === 'VariableSetter',
   )
@@ -464,7 +464,6 @@ export default class MixedSetter extends Component<
       | undefined
 
     if (this.hasVariableSetter) {
-      // polyfill vision variable setter logic
       const setterComponent = popupVariableSetter()
       if (setterComponent) {
         contents = this.contentsFromPolyfill(setterComponent)

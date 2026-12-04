@@ -1,9 +1,9 @@
-import TreeNode from './tree-node'
 import type {
   IPublicModelNode,
   IPublicTypePropChangeOptions,
 } from '@cdlab996/lowcode-types'
 import type { IOutlinePanelPluginContext, TreeMaster } from './tree-master'
+import TreeNode from './tree-node'
 
 export class Tree {
   private treeNodesMap = new Map<string, TreeNode>()

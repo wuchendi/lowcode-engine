@@ -1,5 +1,15 @@
 import '../../fixtures/window'
+import {
+  buildFilter,
+  ComponentMeta,
+  ensureAList,
+  isComponentMeta,
+} from '../../../src/component-meta'
 import { Designer } from '../../../src/designer/designer'
+import abcgroup from '../../fixtures/component-metadata/abcgroup'
+import abcitem from '../../fixtures/component-metadata/abcitem'
+import abcnode from '../../fixtures/component-metadata/abcnode'
+import abcoption from '../../fixtures/component-metadata/abcoption'
 import divMeta from '../../fixtures/component-metadata/div'
 import div2Meta from '../../fixtures/component-metadata/div2'
 import div3Meta from '../../fixtures/component-metadata/div3'
@@ -9,17 +19,7 @@ import div7Meta from '../../fixtures/component-metadata/div7'
 import div8Meta from '../../fixtures/component-metadata/div8'
 import div9Meta from '../../fixtures/component-metadata/div9'
 import div10Meta from '../../fixtures/component-metadata/div10'
-import abcgroup from '../../fixtures/component-metadata/abcgroup'
-import abcitem from '../../fixtures/component-metadata/abcitem'
-import abcnode from '../../fixtures/component-metadata/abcnode'
-import abcoption from '../../fixtures/component-metadata/abcoption'
 import page2Meta from '../../fixtures/component-metadata/page2'
-import {
-  buildFilter,
-  ComponentMeta,
-  ensureAList,
-  isComponentMeta,
-} from '../../../src/component-meta'
 
 vi.mock('../../../src/designer/designer', async () => {
   const { ComponentActions } = await import('../../../src/component-actions')
@@ -178,18 +178,6 @@ describe('组件元数据处理', () => {
   })
 })
 
-describe('组件元数据 transducers', () => {
-  it('legacyIssues', () => {
-    const legacyMeta: any = {
-      ...divMeta,
-      devMode: 'procode',
-    }
-    const meta = new ComponentMeta(designer, legacyMeta)
-    const metadata = meta.getMetadata()
-    expect(metadata.devMode).toBe('proCode')
-  })
-})
-
 describe('帮助函数', () => {
   it('ensureAList', () => {
     expect(ensureAList()).toBeNull()
@@ -217,8 +205,7 @@ describe('帮助函数', () => {
   it('registerMetadataTransducer', () => {
     expect(
       designer.componentActions.getRegisteredMetadataTransducers(),
-    ).toHaveLength(2)
-    // 插入到 legacy-issues 和 component-defaults 的中间
+    ).toHaveLength(1)
     designer.componentActions.registerMetadataTransducer(
       (metadata) => metadata,
       3,
@@ -226,12 +213,12 @@ describe('帮助函数', () => {
     )
     expect(
       designer.componentActions.getRegisteredMetadataTransducers(),
-    ).toHaveLength(3)
+    ).toHaveLength(2)
 
     designer.componentActions.registerMetadataTransducer((metadata) => metadata)
     expect(
       designer.componentActions.getRegisteredMetadataTransducers(),
-    ).toHaveLength(4)
+    ).toHaveLength(3)
   })
 
   it('modifyBuiltinComponentAction', () => {

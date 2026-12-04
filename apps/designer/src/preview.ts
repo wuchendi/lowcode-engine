@@ -7,7 +7,7 @@ void (async () => {
     await import('./preview/vue')
     return
   }
-  for (const name of ['react', 'react-dom', 'prop-types', 'lodash']) {
+  for (const name of ['react', 'react-dom', 'lodash']) {
     await loadScript(`/runtime/vendor/${name}.js`)
   }
   await loadScript(runtimeFiles.renderer)

@@ -1,10 +1,10 @@
 import type { ILocateEvent } from '@cdlab996/lowcode-designer'
-import { locateEventSymbol } from '../symbols'
-import { DragObject } from './drag-object'
 import type {
   IPublicModelDragObject,
   IPublicModelLocateEvent,
 } from '@cdlab996/lowcode-types'
+import { locateEventSymbol } from '../symbols'
+import { DragObject } from './drag-object'
 
 export default class LocateEvent implements IPublicModelLocateEvent {
   private readonly [locateEventSymbol]: ILocateEvent

@@ -1,41 +1,3 @@
-import React from 'react'
-import type { ReactInstance } from 'react'
-import { createElement } from 'react'
-import { flushSync } from 'react-dom'
-import type { Root } from 'react-dom/client'
-import { createRoot } from 'react-dom/client'
-import { host } from './host'
-import SimulatorRendererView from './renderer-view'
-import {
-  computed,
-  untracked,
-  makeObservable,
-  configure,
-  observable,
-  observableRef,
-} from 'mobx'
-import { getClientRects } from './utils/get-client-rects'
-import {
-  reactFindDOMNodes,
-  getReactInternalFiber,
-} from './utils/react-find-dom-nodes'
-import type { Asset } from '@cdlab996/lowcode-utils'
-import {
-  isElement,
-  cursor,
-  setNativeSelection,
-  buildComponents,
-  getSubComponent,
-  isPlainObject,
-  AssetLoader,
-  getProjectUtils,
-} from '@cdlab996/lowcode-utils'
-import type {
-  IPublicTypeComponentSchema,
-  IPublicTypeNodeInstance,
-  IPublicTypeProjectSchema,
-} from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 // just use types
 import type {
   BuiltinSimulatorRenderer,
@@ -44,12 +6,49 @@ import type {
   INode,
 } from '@cdlab996/lowcode-designer'
 import LowCodeRenderer from '@cdlab996/lowcode-react-renderer'
+import type {
+  IPublicTypeComponentSchema,
+  IPublicTypeNodeInstance,
+  IPublicTypeProjectSchema,
+} from '@cdlab996/lowcode-types'
+import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import type { Asset } from '@cdlab996/lowcode-utils'
+import {
+  AssetLoader,
+  buildComponents,
+  cursor,
+  getProjectUtils,
+  getSubComponent,
+  isElement,
+  isPlainObject,
+  setNativeSelection,
+} from '@cdlab996/lowcode-utils'
 import type { MemoryHistory } from 'history'
 import { createMemoryHistory } from 'history'
-import Slot from './builtin-components/slot'
-import Leaf from './builtin-components/leaf'
-import { withQueryParams, parseQuery } from './utils/url'
 import { merge } from 'lodash'
+import {
+  computed,
+  configure,
+  makeObservable,
+  observable,
+  observableRef,
+  untracked,
+} from 'mobx'
+import type { ReactInstance } from 'react'
+import React, { createElement } from 'react'
+import { flushSync } from 'react-dom'
+import type { Root } from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
+import Leaf from './builtin-components/leaf'
+import Slot from './builtin-components/slot'
+import { host } from './host'
+import SimulatorRendererView from './renderer-view'
+import { getClientRects } from './utils/get-client-rects'
+import {
+  getReactInternalFiber,
+  reactFindDOMNodes,
+} from './utils/react-find-dom-nodes'
+import { parseQuery, withQueryParams } from './utils/url'
 
 const loader = new AssetLoader()
 configure({ enforceActions: 'never' })
@@ -595,9 +594,8 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
       container.id = containerId
     }
 
-    // ==== compatible vision
     document.documentElement.classList.add('engine-page')
-    document.body.classList.add('engine-document') // important! Stylesheet.invoke depends
+    document.body.classList.add('engine-document')
 
     this.root = createRoot(container)
     // Synchronously: the host reads the rendered instances once ready

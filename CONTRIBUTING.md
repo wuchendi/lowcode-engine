@@ -55,9 +55,8 @@ preset: `customConditions: ["source"]`), their tests and the engine's UMD
 build and the React renderers read the sources and need no build; the
 plugins, the Vue packages and the apps consume the built engine like any npm
 consumer, so `pnpm install` (which runs
-`pnpm build`) comes first. `editor-skeleton`, `shell` and `workspace` depend
-on each other (and the `designer` tests on `workspace`);
-`ignoreWorkspaceCycles` lets pnpm run their scripts anyway.
+`pnpm build`) comes first. The package manifests (dev and peer dependencies
+included) form no cycles; pnpm warns when one appears.
 
 `@cdlab996/lowcode-vue-core` exports its sources inside the repository;
 `publishConfig` points every published package at `dist`.

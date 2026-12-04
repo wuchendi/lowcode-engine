@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import type { IPublicEnumTransformStage } from '../enum'
 import type {
   IPublicTypeCompositeValue,
   IPublicTypeI18nData,
@@ -7,7 +8,6 @@ import type {
   IPublicTypePropsList,
   IPublicTypePropsMap,
 } from '../type'
-import type { IPublicEnumTransformStage } from '../enum'
 import type {
   IPublicModelComponentMeta,
   IPublicModelDocumentModel,

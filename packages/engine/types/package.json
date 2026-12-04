@@ -36,9 +36,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@cdlab996/lowcode-datasource-types": "workspace:*",
-    "events": "catalog:shared",
-    "strict-event-emitter-types": "catalog:shared"
+    "@cdlab996/lowcode-datasource-types": "workspace:*"
   },
   "devDependencies": {
     "@cdlab996/lowcode-tsconfig": "workspace:*",

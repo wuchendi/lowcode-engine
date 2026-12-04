@@ -43,7 +43,8 @@ export interface ParamValueProps {
   style?: React.CSSProperties
   value?: any
   onChange?: (value: any) => void
-  types?: ParamValueType[]
+  /** Optional for callers: filled in by `defaultProps`. */
+  types: ParamValueType[]
 }
 
 export interface ParamValueState {
@@ -67,11 +68,19 @@ const TYPE_LABEL_MAP = {
 class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
   static displayName = 'ParamValue'
 
-  static defaultProps = {
-    types: ['string', 'boolean', 'number', 'expression', 'jsonstring', 'json'],
-    className: '',
-    style: {},
-  }
+  static defaultProps: Pick<ParamValueProps, 'types' | 'className' | 'style'> =
+    {
+      types: [
+        'string',
+        'boolean',
+        'number',
+        'expression',
+        'jsonstring',
+        'json',
+      ],
+      className: '',
+      style: {},
+    }
 
   state: ParamValueState = {
     type: 'string',
@@ -281,7 +290,7 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
             <EditorContext.Consumer>
               {({ setters }) => {
                 const ExpressionSetter = setters?.getSetter('ExpressionSetter')
-                  .component as React.ComponentType<any>
+                  ?.component as React.ComponentType<any>
                 if (!ExpressionSetter) return null
                 return (
                   <ExpressionSetter

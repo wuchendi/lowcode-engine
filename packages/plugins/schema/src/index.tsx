@@ -19,7 +19,7 @@ const plugin = (ctx: IPublicModelPluginContext, options: any) => {
       // 往引擎增加面板
       ctx.skeleton.add({
         area: 'leftArea',
-        name: 'LowcodePluginAliLowcodePluginSchema',
+        name: 'LowcodePluginSchema',
         type: 'PanelDock',
         props: {
           align: 'bottom',
@@ -40,7 +40,7 @@ const plugin = (ctx: IPublicModelPluginContext, options: any) => {
   }
 }
 
-plugin.pluginName = 'LowcodePluginAliLowcodePluginSchema'
+plugin.pluginName = 'LowcodePluginSchema'
 plugin.meta = {
   preferenceDeclaration: {
     title: 'schema 面板配置',

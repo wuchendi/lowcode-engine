@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/indent */
-import merge from 'lodash/merge'
+
 import type {
   IDataSourceRuntimeContext,
   IRuntimeDataSource,
@@ -9,6 +9,7 @@ import type {
   UrlParamsHandler,
 } from '@cdlab996/lowcode-types'
 import { RuntimeDataSourceStatus } from '@cdlab996/lowcode-types'
+import merge from 'lodash/merge'
 
 class RuntimeDataSourceItem<
   TParams extends Record<string, unknown> = Record<string, unknown>,

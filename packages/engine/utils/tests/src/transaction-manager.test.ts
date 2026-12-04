@@ -1,6 +1,6 @@
-import { transactionManager } from '../../src/transaction-manager'
 import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
 import type { Mock } from 'vitest'
+import { transactionManager } from '../../src/transaction-manager'
 
 const type = IPublicEnumTransitionType.REPAINT
 

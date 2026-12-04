@@ -1,10 +1,10 @@
 import '../fixtures/window'
 import { Editor, engineConfig } from '@cdlab996/lowcode-editor-core'
-import { LowCodePluginManager } from '../../src/plugin/plugin-manager'
 import type {
   IPublicApiPlugins,
   IPublicModelPluginContext,
 } from '@cdlab996/lowcode-types'
+import { LowCodePluginManager } from '../../src/plugin/plugin-manager'
 import type { ILowCodePluginContextPrivate } from '../../src/plugin/plugin-types'
 
 const editor = new Editor()
@@ -173,52 +173,6 @@ describe('plugin 测试', () => {
       await pluginManager.init()
       expect(mockFn).toHaveBeenNthCalledWith(1, 'demo2')
       expect(mockFn).toHaveBeenNthCalledWith(2, 'demo1')
-    })
-
-    it('dependencies 依赖 - 兼容 dep', async () => {
-      const mockFn = vi.fn()
-      const creator21 = (ctx: IPublicModelPluginContext) => {
-        return {
-          dep: ['demo4'],
-          init: () => mockFn('demo3'),
-        }
-      }
-      creator21.pluginName = 'demo3'
-      pluginManager.register(creator21)
-      const creator22 = (ctx: IPublicModelPluginContext) => {
-        return {
-          init: () => mockFn('demo4'),
-        }
-      }
-      creator22.pluginName = 'demo4'
-      pluginManager.register(creator22)
-
-      await pluginManager.init()
-      expect(mockFn).toHaveBeenNthCalledWith(1, 'demo4')
-      expect(mockFn).toHaveBeenNthCalledWith(2, 'demo3')
-    })
-
-    it('dependencies 依赖 - 兼容 dep & string', async () => {
-      const mockFn = vi.fn()
-      const creator21 = (ctx: IPublicModelPluginContext) => {
-        return {
-          dep: 'demo4',
-          init: () => mockFn('demo3'),
-        }
-      }
-      creator21.pluginName = 'demo3'
-      pluginManager.register(creator21)
-      const creator22 = (ctx: IPublicModelPluginContext) => {
-        return {
-          init: () => mockFn('demo4'),
-        }
-      }
-      creator22.pluginName = 'demo4'
-      pluginManager.register(creator22)
-
-      await pluginManager.init()
-      expect(mockFn).toHaveBeenNthCalledWith(1, 'demo4')
-      expect(mockFn).toHaveBeenNthCalledWith(2, 'demo3')
     })
   })
 
@@ -502,17 +456,17 @@ describe('plugin 测试', () => {
     expect(expectedCtx2.preference.getPreferenceValue('key1')).toBeUndefined()
   })
 
-  it('注册插件，没有填写 pluginName，默认值为 anonymous', async () => {
-    const mockFn = vi.fn()
-
+  it('rejects a plugin without pluginName', async () => {
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {
         name: 'xxx',
-        init: () => mockFn('anonymous'),
+        init: () => {},
       }
     }
-    await pluginManager.register(creator2)
-    expect(pluginManager.get('anonymous')).toBeUndefined()
+    await expect(pluginManager.register(creator2)).rejects.toThrow(
+      'pluginName required',
+    )
+    expect(pluginManager.get('xxx')).toBeUndefined()
   })
 
   it('自定义/扩展 plugin context', async () => {

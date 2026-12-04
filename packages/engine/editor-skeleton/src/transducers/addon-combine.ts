@@ -1,10 +1,10 @@
+import { BlockOutlined } from '@ant-design/icons'
+import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
 import type {
   IPublicModelSettingField,
   IPublicTypeFieldConfig,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
-import { BlockOutlined } from '@ant-design/icons'
-import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
 
 export default function (
   metadata: IPublicTypeTransformedComponentMetadata,

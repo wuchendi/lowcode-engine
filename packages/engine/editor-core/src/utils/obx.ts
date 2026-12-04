@@ -1,5 +1,5 @@
-import { observer } from 'mobx-react'
 import { configure } from 'mobx'
+import { observer } from 'mobx-react'
 
 configure({ enforceActions: 'never' })
 

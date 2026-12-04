@@ -1,9 +1,6 @@
 /* eslint-disable no-console */
 /* eslint-disable max-len */
 
-import { EventEmitter } from 'events'
-import type { IEventBus } from './event-bus'
-import { EventBus } from './event-bus'
 import type {
   EditorConfig,
   HookConfig,
@@ -14,14 +11,14 @@ import type {
   IPublicTypeRemoteComponentDescription,
   PluginClassSet,
 } from '@cdlab996/lowcode-types'
+import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
+import { AssetLoader, EventEmitter } from '@cdlab996/lowcode-utils'
 import { engineConfig } from './config'
+import type { IEventBus } from './event-bus'
+import { EventBus } from './event-bus'
 import { globalLocale } from './intl'
 import { makeObservable, observableShallow } from './utils'
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
-import { AssetLoader } from '@cdlab996/lowcode-utils'
 import { assetsTransform } from './utils/assets-transform'
-
-EventEmitter.defaultMaxListeners = 100
 
 // inner instance keys which should not be stored in config
 const keyBlacklist = [
@@ -78,10 +75,7 @@ export class Editor extends EventEmitter implements IEditor {
     }>
   >()
 
-  constructor(
-    readonly viewName: string = 'global',
-    readonly workspaceMode: boolean = false,
-  ) {
+  constructor(readonly viewName: string = 'global') {
     // eslint-disable-next-line constructor-super
     super()
     makeObservable<this, 'context'>(this, {

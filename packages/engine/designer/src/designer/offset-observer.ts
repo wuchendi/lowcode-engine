@@ -1,12 +1,11 @@
-import requestIdleCallback, { cancelIdleCallback } from 'ric-shim'
 import {
   computed,
   makeObservable,
   observable,
 } from '@cdlab996/lowcode-editor-core'
-import { uniqueId } from '@cdlab996/lowcode-utils'
-import type { INodeSelector, IViewport } from '../simulator'
+import { cancelIdle, requestIdle, uniqueId } from '@cdlab996/lowcode-utils'
 import type { INode } from '../document'
+import type { INodeSelector, IViewport } from '../simulator'
 
 export class OffsetObserver {
   readonly id = uniqueId('oobx')
@@ -171,7 +170,7 @@ export class OffsetObserver {
         this._bottom = rect.bottom
         this.hasOffset = true
       }
-      this.pid = requestIdleCallback(compute)
+      this.pid = requestIdle(compute)
       pid = this.pid
     }
 
@@ -180,13 +179,13 @@ export class OffsetObserver {
     // try first
     compute()
     // try second, ensure the dom mounted
-    this.pid = requestIdleCallback(compute)
+    this.pid = requestIdle(compute)
     pid = this.pid
   }
 
   purge() {
     if (this.pid) {
-      cancelIdleCallback(this.pid)
+      cancelIdle(this.pid)
     }
     this.pid = undefined
   }

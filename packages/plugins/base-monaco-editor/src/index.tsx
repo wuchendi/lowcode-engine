@@ -2,11 +2,10 @@ import classNames from 'classnames'
 import * as React from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './index.css'
-import type { editor } from 'monaco-editor'
+import type { editor, IDisposable } from 'monaco-editor'
 import type { IDiffMonacoEditorProps, ISingleMonacoEditorProps } from './helper'
 import { INITIAL_OPTIONS, useEditor, WORD_EDITOR_INITIALIZING } from './helper'
 
-export * from './controller'
 export * from './monaco'
 
 const SingleMonacoEditor = (props: ISingleMonacoEditorProps) => {
@@ -31,7 +30,7 @@ const SingleMonacoEditor = (props: ISingleMonacoEditorProps) => {
     editorRef,
     valueRef,
   } = useEditor<editor.IStandaloneCodeEditor>('single', props)
-  const subscriptionRef = useRef(null)
+  const subscriptionRef = useRef<IDisposable | undefined>(undefined)
 
   const className = classNames('lc-code-control', props.className, {
     've-focused': focused,
@@ -54,10 +53,10 @@ const SingleMonacoEditor = (props: ISingleMonacoEditorProps) => {
       const editorInstance = editorRef.current
       subscriptionRef.current?.dispose()
       subscriptionRef.current = editorInstance?.onDidChangeModelContent(
-        (event: any) => {
-          const editorValue = editorInstance?.getModel().getValue()
+        (event) => {
+          const editorValue = editorInstance.getModel()?.getValue()
 
-          if (valueRef.current !== editorValue) {
+          if (editorValue !== undefined && valueRef.current !== editorValue) {
             onChangeRef.current?.(editorValue, event)
           }
         },
@@ -76,14 +75,12 @@ const SingleMonacoEditor = (props: ISingleMonacoEditorProps) => {
   }, [editorRef])
 
   useEffect(() => {
-    if (!isEditorReady) {
+    const model = editorRef.current?.getModel()
+    if (!isEditorReady || !model || !language) {
       return
     }
 
-    monacoRef.current?.editor.setModelLanguage(
-      editorRef.current?.getModel(),
-      language,
-    )
+    monacoRef.current?.editor.setModelLanguage(model, language)
   }, [editorRef, isEditorReady, language, monacoRef])
 
   const fullScreen = () => {
@@ -159,25 +156,25 @@ const DiffMonacoEditor = (props: IDiffMonacoEditorProps) => {
     if (!isEditorReady) {
       return
     }
-    editorRef.current.getModel().original.setValue(original ?? '')
+    editorRef.current?.getModel()?.original.setValue(original ?? '')
   }, [editorRef, isEditorReady, original])
 
   useEffect(() => {
     return () => {
-      editorRef.current?.getModel().original?.dispose()
-      editorRef.current?.getModel().modified?.dispose()
+      editorRef.current?.getModel()?.original.dispose()
+      editorRef.current?.getModel()?.modified.dispose()
       // eslint-disable-next-line react-hooks/exhaustive-deps
       editorRef.current?.dispose()
     }
   }, [editorRef])
 
   useEffect(() => {
-    if (!isEditorReady) {
+    const models = editorRef.current?.getModel()
+    if (!isEditorReady || !models || !language) {
       return
     }
 
-    const { original: originalModel, modified: modifiedModel } =
-      editorRef.current?.getModel()
+    const { original: originalModel, modified: modifiedModel } = models
 
     monacoRef.current?.editor.setModelLanguage(originalModel, language)
     monacoRef.current?.editor.setModelLanguage(modifiedModel, language)
@@ -206,7 +203,6 @@ const DiffMonacoEditorComponent = Object.assign(DiffMonacoEditor, {
     editorDidMount: noop,
     editorWillMount: noop,
     onChange: noop,
-    requireConfig: {},
   },
 })
 
@@ -221,7 +217,6 @@ export const SingleMonacoEditorComponent = Object.assign(SingleMonacoEditor, {
     editorDidMount: noop,
     editorWillMount: noop,
     onChange: noop,
-    requireConfig: {},
   },
   MonacoDiffEditor: DiffMonacoEditorComponent,
 })

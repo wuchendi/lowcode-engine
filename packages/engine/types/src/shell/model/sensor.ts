@@ -1,10 +1,10 @@
-import type { IPublicTypeNodeInstance } from '../type/node-instance'
 import type {
   IPublicModelDropLocation,
   IPublicModelLocateEvent,
   IPublicModelNode,
   IPublicTypeComponentInstance,
 } from '..'
+import type { IPublicTypeNodeInstance } from '../type/node-instance'
 
 /**
  * 拖拽敏感板

@@ -1,10 +1,10 @@
-import renderer from '../utils/test-renderer'
 import { createElement } from 'react'
+import renderer from '../utils/test-renderer'
 import '../utils/react-env-init'
 import { leafWrapper } from '../../src/hoc/leaf'
+import { parseData } from '../../src/utils'
 import components from '../utils/components'
 import Node from '../utils/node'
-import { parseData } from '../../src/utils'
 
 let rerenderCount = 0
 
@@ -225,6 +225,22 @@ describe('lifecycle', () => {
     })
 
     makeSnapshot(component)
+  })
+
+  it('a new __tag resets the state, so new props replace node changes', () => {
+    TextNode.emitPropChange({
+      key: 'content',
+      newValue: 'from node',
+    } as any)
+    const root = component.root
+    expect(root.findByType(components.Text).props.content).toEqual('from node')
+
+    component.update(
+      <Div _leaf={DivNode}>
+        <Text _leaf={TextNode} __tag="333" content="from props"></Text>
+      </Div>,
+    )
+    expect(root.findByType(components.Text).props.content).toEqual('from props')
   })
 })
 

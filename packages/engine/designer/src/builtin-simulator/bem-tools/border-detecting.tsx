@@ -1,13 +1,13 @@
-import { Component, Fragment, PureComponent } from 'react'
-import classNames from 'classnames'
 import {
   computed,
+  makeObservable,
   observer,
   Title,
-  makeObservable,
 } from '@cdlab996/lowcode-editor-core'
 import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
 import { getClosestNode } from '@cdlab996/lowcode-utils'
+import classNames from 'classnames'
+import { Component, Fragment, PureComponent } from 'react'
 import { intl } from '../../locale'
 import type { BuiltinSimulatorHost } from '../host'
 

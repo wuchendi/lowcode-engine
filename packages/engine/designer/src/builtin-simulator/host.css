@@ -37,8 +37,7 @@
   width: 375px;
   height: 812px;
   max-height: calc(100vh - 50px);
-  background: url(https://img.alicdn.com/tfs/TB1b4DHilFR4u4jSZFPXXanzFXa-750-1574.png)
-    no-repeat top;
+  background: url("./iphonex.png") no-repeat top;
   background-size: 375px 812px;
   border-radius: 44px;
   box-shadow: var(--color-block-background-shallow, rgba(0, 0, 0, 0.1)) 0 36px
@@ -56,8 +55,7 @@
   left: 50%;
   width: 375px;
   transform: translateX(-50%);
-  background: url(https://img.alicdn.com/tps/TB12GetLpXXXXXhXFXXXXXXXXXX-756-1544.png)
-    no-repeat top;
+  background: url("./iphone6.png") no-repeat top;
   background-size: 375px 772px;
   top: 8px;
 }

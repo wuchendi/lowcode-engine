@@ -14,6 +14,7 @@ import { js_beautify } from 'js-beautify'
 import React, { PureComponent } from 'react'
 import './index.css'
 import { intl } from '../../locale'
+import functionIcon from './function.png'
 
 const SETTER_NAME = 'function-setter'
 
@@ -172,10 +173,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
     const functionName = this.parseFunctionName(this.props.value?.value ?? '')
     return (
       <div className="function-container">
-        <img
-          className="funtion-icon"
-          src="https://gw.alicdn.com/tfs/TB1NXNhk639YK4jSZPcXXXrUFXa-200-200.png"
-        />
+        <img className="funtion-icon" src={functionIcon} />
         <span
           className="function-name"
           onClick={() => this.focusFunctionName(functionName)}

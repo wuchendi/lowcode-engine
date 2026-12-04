@@ -1,5 +1,5 @@
-import { composeTitle } from '../../src/widget/utils'
 import * as React from 'react'
+import { composeTitle } from '../../src/widget/utils'
 
 const label = React.createElement('div')
 

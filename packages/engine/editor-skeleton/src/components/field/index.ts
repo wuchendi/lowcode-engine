@@ -1,6 +1,6 @@
+import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
 import type { ReactNode } from 'react'
 import { createElement } from 'react'
-import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
 import './index.css'
 import { EntryField, Field, PlainField, PopupField } from './fields'
 

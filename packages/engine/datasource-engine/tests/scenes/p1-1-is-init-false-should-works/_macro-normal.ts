@@ -1,16 +1,14 @@
 import type {
-  InterpretDataSource,
   IDataSourceEngine,
   IDataSourceRuntimeContext,
+  InterpretDataSource,
   RuntimeDataSource,
 } from '@cdlab996/lowcode-types'
 import { RuntimeDataSourceStatus } from '@cdlab996/lowcode-types'
-import sinon from 'sinon'
-
-import { bindRuntimeContext, delay, MockContext } from '../../_helpers'
-
-import type { ExecutionContext, Macro } from '../../_helpers/ava'
 import type { SinonFakeTimers } from 'sinon'
+import sinon from 'sinon'
+import { bindRuntimeContext, delay, MockContext } from '../../_helpers'
+import type { ExecutionContext, Macro } from '../../_helpers/ava'
 
 export const normalScene: Macro<
   [

@@ -28,8 +28,8 @@ vi.mock('../../src/utils/request', () => {
   }
 })
 
-import { DataHelper, doRequest } from '../../src/utils/data-helper'
 import { parseData } from '../../src/utils/common'
+import { DataHelper, doRequest } from '../../src/utils/data-helper'
 
 describe('test DataHelper ', () => {
   beforeEach(() => {

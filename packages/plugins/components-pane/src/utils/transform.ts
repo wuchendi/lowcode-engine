@@ -47,7 +47,7 @@ export interface IgnoreComponents {
   [key: string]: string[]
 }
 
-export default function transform(raw: any, t: (input: Text) => string) {
+export default function transform(raw: any, t: (input?: Text) => string) {
   let groupList: Text[] = []
   let categoryList: Text[] = []
   let ignoreComponents: IgnoreComponents = {}
@@ -80,7 +80,7 @@ export default function transform(raw: any, t: (input: Text) => string) {
         return !ignore
       })
       .map((component: StandardComponentMeta) => {
-        component.snippets.forEach((snippet) => {
+        component.snippets?.forEach((snippet) => {
           snippet.id = `${t(component.group)}_${t(component.category)}_${component.componentName}_${snippet.title}`
           snippets.push(snippet)
         })
@@ -91,7 +91,8 @@ export default function transform(raw: any, t: (input: Text) => string) {
         } = component
         component.group = group
         component.priority = componentPriority
-        const indexOfCategory = categoryList.indexOf(category)
+        const indexOfCategory =
+          category === undefined ? -1 : categoryList.indexOf(category)
         const categoryPriority =
           indexOfCategory === -1 ? -1 : categoryList.length - indexOfCategory
         if (!map[t(group)]) {
@@ -125,7 +126,7 @@ export default function transform(raw: any, t: (input: Text) => string) {
       })
   }
   groups.sort((a, b) => {
-    return b.priority - a.priority
+    return (b.priority ?? 0) - (a.priority ?? 0)
   })
   groups.forEach((group) => {
     if (!group.categories || !group.categories.length) {
@@ -151,7 +152,7 @@ export default function transform(raw: any, t: (input: Text) => string) {
 }
 
 export function getTextReader(lang: string) {
-  return (input: Text): string => {
+  return (input?: Text): string => {
     if (typeof input === 'string') {
       return input
     }

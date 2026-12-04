@@ -7,6 +7,7 @@ import { act } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import CustomIcon from '../src/components/custom-icon'
 import BoolSetter from '../src/setter/bool-setter'
 import LibraryIconSetter from '../src/setter/library-icon-setter'
 import NumberSetter from '../src/setter/number-setter'
@@ -119,5 +120,15 @@ describe('setters', () => {
       ;(large.querySelector('input') ?? large).click()
     })
     expect(onChange).toHaveBeenCalledWith('large')
+  })
+
+  it('CustomIcon draws a bundled symbol without loading a script', () => {
+    const root = render(CustomIcon, { type: 'icon-yinying' })
+    expect(document.querySelector('script')).toBeNull()
+    const use = root.querySelector('svg use')!
+    expect(use.getAttribute('xlink:href') ?? use.getAttribute('href')).toBe(
+      '#icon-yinying',
+    )
+    expect(document.getElementById('icon-yinying')?.tagName).toBe('symbol')
   })
 })

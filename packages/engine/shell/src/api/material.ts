@@ -1,8 +1,5 @@
-import { globalContext } from '@cdlab996/lowcode-editor-core'
 import type { IDesigner } from '@cdlab996/lowcode-designer'
 import { isComponentMeta } from '@cdlab996/lowcode-designer'
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
-import { getLogger } from '@cdlab996/lowcode-utils'
 import type {
   IPublicApiMaterial,
   IPublicModelComponentMeta,
@@ -15,30 +12,16 @@ import type {
   IPublicTypeMetadataTransducer,
   IPublicTypeNpmInfo,
 } from '@cdlab996/lowcode-types'
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
-import { designerSymbol, editorSymbol } from '../symbols'
-import { ComponentMeta as ShellComponentMeta } from '../model'
+import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
 import type { ComponentType } from 'react'
-
-const logger = getLogger({ level: 'warn', bizName: 'shell-material' })
+import { ComponentMeta as ShellComponentMeta } from '../model'
+import { designerSymbol, editorSymbol } from '../symbols'
 
 const innerEditorSymbol = Symbol('editor')
 export class Material implements IPublicApiMaterial {
   private readonly [innerEditorSymbol]: IPublicModelEditor
 
   get [editorSymbol](): IPublicModelEditor {
-    if (this.workspaceMode) {
-      return this[innerEditorSymbol]
-    }
-    const workspace: InnerWorkspace = globalContext.get('workspace')
-    if (workspace.isActive) {
-      if (!workspace.window.editor) {
-        logger.error('Material api 调用时机出现问题，请检查')
-        return this[innerEditorSymbol]
-      }
-      return workspace.window.editor
-    }
-
     return this[innerEditorSymbol]
   }
 
@@ -46,10 +29,7 @@ export class Material implements IPublicApiMaterial {
     return this[editorSymbol].get('designer')!
   }
 
-  constructor(
-    editor: IPublicModelEditor,
-    readonly workspaceMode: boolean = false,
-  ) {
+  constructor(editor: IPublicModelEditor) {
     this[innerEditorSymbol] = editor
   }
 

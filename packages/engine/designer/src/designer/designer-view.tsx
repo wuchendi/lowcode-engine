@@ -1,9 +1,9 @@
-import { Component } from 'react'
 import classNames from 'classnames'
-import BuiltinDragGhostComponent from './drag-ghost'
+import { Component } from 'react'
+import { ProjectView } from '../project'
 import type { DesignerProps, IDesigner } from './designer'
 import { Designer } from './designer'
-import { ProjectView } from '../project'
+import BuiltinDragGhostComponent from './drag-ghost'
 import './designer.css'
 
 // shellModelFactory is only needed when the view creates the designer
@@ -26,6 +26,7 @@ export class DesignerView extends Component<IProps> {
     } else {
       this.designer = new Designer(designerProps as DesignerProps)
     }
+    this.designer.purge()
   }
 
   shouldComponentUpdate(nextProps: IProps) {
@@ -47,10 +48,6 @@ export class DesignerView extends Component<IProps> {
       onMount(this.designer)
     }
     this.designer.postEvent('mount', this.designer)
-  }
-
-  UNSAFE_componentWillMount() {
-    this.designer.purge()
   }
 
   render() {

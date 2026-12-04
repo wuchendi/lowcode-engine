@@ -1,8 +1,8 @@
-import { Component } from 'react'
-import classNames from 'classnames'
 import { observer } from '@cdlab996/lowcode-editor-core'
-import type { IDocumentModel } from './document-model'
+import classNames from 'classnames'
+import { Component } from 'react'
 import { BuiltinSimulatorHostView } from '../builtin-simulator'
+import type { IDocumentModel } from './document-model'
 
 export class DocumentView extends Component<{ document: IDocumentModel }> {
   render() {

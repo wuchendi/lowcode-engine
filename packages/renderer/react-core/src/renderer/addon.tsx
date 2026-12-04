@@ -1,12 +1,11 @@
-import PropTypes from 'prop-types'
-import baseRendererFactory from './base'
-import { isEmpty } from '../utils'
 import type {
-  IRendererAppHelper,
-  IBaseRendererProps,
   IBaseRenderComponent,
+  IBaseRendererProps,
+  IRendererAppHelper,
 } from '../types'
+import { isEmpty } from '../utils'
 import logger from '../utils/logger'
+import baseRendererFactory from './base'
 
 export default function addonRendererFactory(): IBaseRenderComponent {
   const BaseRenderer = baseRendererFactory()
@@ -14,11 +13,6 @@ export default function addonRendererFactory(): IBaseRenderComponent {
     static displayName = 'AddonRenderer'
 
     __namespace = 'addon'
-
-    static propTypes = {
-      config: PropTypes.object,
-      __schema: PropTypes.object,
-    }
 
     static defaultProps = {
       config: {},

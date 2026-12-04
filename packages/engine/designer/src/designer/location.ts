@@ -1,5 +1,3 @@
-import type { IDocumentModel, INode } from '../document'
-import type { ILocateEvent } from './dragon'
 import type {
   IPublicModelDropLocation,
   IPublicModelLocateEvent,
@@ -7,6 +5,8 @@ import type {
   IPublicTypeLocationDetail,
   IPublicTypeRect,
 } from '@cdlab996/lowcode-types'
+import type { IDocumentModel, INode } from '../document'
+import type { ILocateEvent } from './dragon'
 
 export interface Point {
   clientX: number

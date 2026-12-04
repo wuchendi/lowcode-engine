@@ -6,7 +6,7 @@ import { collectErrors, openReactDesigner as openDesigner } from '../designer'
 async function openStyle(page: Page) {
   await openDesigner(page)
   await page.evaluate(() =>
-    window.AliLowCodeEngine.project.currentDocument
+    window.LowCodeEngine.project.currentDocument
       .getNodeById('node_button')
       .select(),
   )
@@ -19,7 +19,7 @@ async function openStyle(page: Page) {
 function style(page: Page) {
   return page.evaluate(
     () =>
-      window.AliLowCodeEngine.project.currentDocument
+      window.LowCodeEngine.project.currentDocument
         .getNodeById('node_button')
         .getPropValue('style') ?? {},
   )

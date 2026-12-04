@@ -8,9 +8,6 @@ import {
   observableRef,
   observableShallow,
 } from '@cdlab996/lowcode-editor-core'
-import type { IDesigner } from '../designer'
-import type { IDocumentModel } from '../document'
-import { DocumentModel, isDocumentModel } from '../document'
 import type {
   IBaseApiProject,
   IPublicTypeComponentsMap,
@@ -23,6 +20,9 @@ import {
   isLowCodeComponentType,
   isProCodeComponentType,
 } from '@cdlab996/lowcode-utils'
+import type { IDesigner } from '../designer'
+import type { IDocumentModel } from '../document'
+import { DocumentModel, isDocumentModel } from '../document'
 import type { ISimulatorHost } from '../simulator'
 
 export interface IProject

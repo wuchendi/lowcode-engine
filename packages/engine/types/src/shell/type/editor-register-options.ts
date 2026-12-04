@@ -1,7 +1,5 @@
 /**
- * duck-typed power-di
- *
- * @see https://www.npmjs.com/package/power-di
+ * Options of `IPublicModelEditor.register`.
  */
 export interface IPublicTypeEditorRegisterOptions {
   /**

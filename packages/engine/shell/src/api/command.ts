@@ -1,3 +1,4 @@
+import type { ICommand, ICommandOptions } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiCommand,
   IPublicModelPluginContext,
@@ -6,7 +7,6 @@ import type {
   IPublicTypeListCommand,
 } from '@cdlab996/lowcode-types'
 import { commandSymbol, pluginContextSymbol } from '../symbols'
-import type { ICommand, ICommandOptions } from '@cdlab996/lowcode-editor-core'
 
 const optionsSymbol = Symbol('options')
 const commandScopeSet = new Set<string>()

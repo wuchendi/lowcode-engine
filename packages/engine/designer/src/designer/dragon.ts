@@ -10,8 +10,8 @@ import type {
   IPublicModelLocateEvent,
   IPublicModelNode,
   IPublicModelSensor,
-  IPublicTypeDragObject,
   IPublicTypeDragNodeObject,
+  IPublicTypeDragObject,
 } from '@cdlab996/lowcode-types'
 import {
   cursor,
@@ -21,8 +21,8 @@ import {
 import type { INode } from '../document'
 import type { ISimulatorHost } from '../simulator'
 import { isSimulatorHost } from '../simulator'
-import type { IDesigner } from './designer'
 import { makeEventsHandler } from '../utils/misc'
+import type { IDesigner } from './designer'
 
 /** What can be dragged: the shell's drag objects or the designer's own nodes. */
 export type IDragObjectInput =

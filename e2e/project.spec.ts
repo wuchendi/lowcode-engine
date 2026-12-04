@@ -12,7 +12,7 @@ test('exports a project and imports it into an empty designer', async ({
   const frame = await openDesigner(design, 3)
   await clearPage(design)
   await design.evaluate((text) => {
-    const doc = window.AliLowCodeEngine.project.currentDocument
+    const doc = window.LowCodeEngine.project.currentDocument
     doc.insertNode(doc.root, {
       componentName: 'VanButton',
       props: { text },
@@ -69,7 +69,7 @@ test('previews the saved project', async ({ page }) => {
   const frame = await openDesigner(page, 3)
   await clearPage(page)
   await page.evaluate((text) => {
-    const doc = window.AliLowCodeEngine.project.currentDocument
+    const doc = window.LowCodeEngine.project.currentDocument
     doc.insertNode(doc.root, { componentName: 'VanButton', props: { text } })
   }, MARK)
   await expect(frame.locator('.lc-page')).toContainText(MARK)

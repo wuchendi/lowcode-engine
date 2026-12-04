@@ -1,3 +1,5 @@
+import type { IPublicEnumTransformStage } from '../enum'
+import type { IPublicModelDocumentModel } from '../model'
 import type {
   IPublicTypeAppConfig,
   IPublicTypeDisposable,
@@ -5,9 +7,7 @@ import type {
   IPublicTypePropsTransducer,
   IPublicTypeRootSchema,
 } from '../type'
-import type { IPublicEnumTransformStage } from '../enum'
 import type { IPublicApiSimulatorHost } from './'
-import type { IPublicModelDocumentModel } from '../model'
 
 export interface IBaseApiProject<DocumentModel> {
   /**

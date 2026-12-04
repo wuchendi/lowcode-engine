@@ -1,20 +1,20 @@
-import type { ReactElement, ReactNode } from 'react'
-import { Component } from 'react'
-import classNames from 'classnames'
+import { HelpTip, intl, observer, Title } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeTipConfig,
   IPublicTypeTitleConfig,
 } from '@cdlab996/lowcode-types'
 import { createIcon, isTitleConfig } from '@cdlab996/lowcode-utils'
 import { Button, Tooltip } from 'antd'
-import { HelpTip, intl, observer, Title } from '@cdlab996/lowcode-editor-core'
+import classNames from 'classnames'
+import type { ReactElement, ReactNode } from 'react'
+import { Component } from 'react'
+import { SkeletonEvents } from '../../skeleton'
 import type { DockProps } from '../../types'
+import type { Panel } from '../../widget/panel'
 import type { PanelDock } from '../../widget/panel-dock'
 import { composeTitle } from '../../widget/utils'
-import type { WidgetContainer } from '../../widget/widget-container'
-import type { Panel } from '../../widget/panel'
 import type { IWidget } from '../../widget/widget'
-import { SkeletonEvents } from '../../skeleton'
+import type { WidgetContainer } from '../../widget/widget-container'
 import DraggableLine from '../draggable-line'
 import PanelOperationRow from './panel-operation-row'
 

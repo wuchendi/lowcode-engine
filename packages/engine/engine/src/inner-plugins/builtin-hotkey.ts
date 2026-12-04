@@ -1,6 +1,5 @@
 /* eslint-disable max-len */
 
-import { isFormEvent, isNode, isNodeSchema } from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelNode,
   IPublicModelPluginContext,
@@ -12,6 +11,7 @@ import {
   IPublicEnumDragObjectType,
   IPublicEnumTransformStage,
 } from '@cdlab996/lowcode-types'
+import { isFormEvent, isNode, isNodeSchema } from '@cdlab996/lowcode-utils'
 
 function insertChild(
   container: IPublicModelNode,

@@ -18,7 +18,7 @@ function row(page: Page, id: string) {
 /** The ids and names of the page's children. */
 function children(page: Page) {
   return page.evaluate(() => {
-    const { root } = window.AliLowCodeEngine.project.currentDocument
+    const { root } = window.LowCodeEngine.project.currentDocument
     const list: { id: string; componentName: string }[] = []
     root.children.forEach((child: { id: string; componentName: string }) =>
       list.push({ id: child.id, componentName: child.componentName }),
@@ -39,7 +39,7 @@ test('lists the nodes and selects one on click', async ({ page }) => {
   await expect
     .poll(() =>
       page.evaluate(() =>
-        window.AliLowCodeEngine.project.currentDocument.selection.selected.join(),
+        window.LowCodeEngine.project.currentDocument.selection.selected.join(),
       ),
     )
     .toBe(last.id)
@@ -55,8 +55,7 @@ test('hides and shows a node from its row', async ({ page }) => {
   const hidden = () =>
     page.evaluate(
       (id) =>
-        !window.AliLowCodeEngine.project.currentDocument.getNodeById(id)
-          .visible,
+        !window.LowCodeEngine.project.currentDocument.getNodeById(id).visible,
       first.id,
     )
 

@@ -1,5 +1,5 @@
-import type { ReactInstance } from 'react'
 import { isElement } from '@cdlab996/lowcode-utils'
+import type { ReactInstance } from 'react'
 import { isDOMNode } from './is-dom-node'
 
 export const getReactInternalFiber = (el: any) => {

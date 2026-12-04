@@ -1,17 +1,3 @@
-import type React from 'react'
-import type { ReactElement, ReactNode } from 'react'
-import type {
-  IPublicModelSettingField,
-  IPublicModelSettingTopEntry,
-} from '../model'
-import type {
-  IPublicTypeContextMenuAction,
-  IPublicTypeCustomView,
-  IPublicTypeHelpTipConfig,
-  IPublicTypeIconConfig,
-  IPublicTypeTipConfig,
-  IPublicTypeTitleContent,
-} from '../type'
 import type {
   Breadcrumb,
   Button,
@@ -24,6 +10,7 @@ import type {
   Input,
   InputNumber,
   Modal,
+  message,
   Pagination,
   Popover,
   Radio,
@@ -38,8 +25,21 @@ import type {
   Tree,
   TreeSelect,
   Upload,
-  message,
 } from 'antd'
+import type React from 'react'
+import type { ReactElement, ReactNode } from 'react'
+import type {
+  IPublicModelSettingField,
+  IPublicModelSettingTopEntry,
+} from '../model'
+import type {
+  IPublicTypeContextMenuAction,
+  IPublicTypeCustomView,
+  IPublicTypeHelpTipConfig,
+  IPublicTypeIconConfig,
+  IPublicTypeTipConfig,
+  IPublicTypeTitleContent,
+} from '../type'
 
 /** Opens content next to the settings pane (`commonUI.PopupContext`). */
 export interface IPublicTypeSettingsPopup {

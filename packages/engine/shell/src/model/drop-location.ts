@@ -1,11 +1,11 @@
 import type { IDropLocation as InnerDropLocation } from '@cdlab996/lowcode-designer'
-import { dropLocationSymbol } from '../symbols'
-import { Node as ShellNode } from './node'
 import type {
   IPublicModelDropLocation,
   IPublicModelLocateEvent,
   IPublicTypeLocationDetail,
 } from '@cdlab996/lowcode-types'
+import { dropLocationSymbol } from '../symbols'
+import { Node as ShellNode } from './node'
 
 export class DropLocation implements IPublicModelDropLocation {
   private readonly [dropLocationSymbol]: InnerDropLocation

@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react'
+import type { IPublicModelComponentMeta } from '../model'
 import type {
   IPublicTypeAssetsJson,
   IPublicTypeComponentAction,
@@ -7,8 +9,6 @@ import type {
   IPublicTypeMetadataTransducer,
   IPublicTypeNpmInfo,
 } from '../type'
-import type { IPublicModelComponentMeta } from '../model'
-import type { ComponentType } from 'react'
 
 export interface IPublicApiMaterial {
   /**

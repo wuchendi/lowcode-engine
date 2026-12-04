@@ -13,19 +13,12 @@ function patchDidCatch(Comp: any, { baseRenderer }: Options) {
   }
   Comp.patchedCatch = true
   const { PureComponent } = adapter.getRuntime()
-  // Rax 的 getDerivedStateFromError 有 BUG，这里先用 componentDidCatch 来替代
-  // @see https://github.com/alibaba/rax/issues/2211
-  const originalDidCatch = Comp.prototype.componentDidCatch
-  Comp.prototype.componentDidCatch = function didCatch(
-    this: any,
-    error: Error,
-    errorInfo: any,
-  ) {
-    this.setState({ engineRenderError: true, error })
-    if (originalDidCatch && typeof originalDidCatch === 'function') {
-      originalDidCatch.call(this, error, errorInfo)
-    }
-  }
+  const originalGetDerivedStateFromError = Comp.getDerivedStateFromError
+  Comp.getDerivedStateFromError = (error: Error) => ({
+    ...originalGetDerivedStateFromError?.call(Comp, error),
+    engineRenderError: true,
+    error,
+  })
 
   const { engine } = baseRenderer.context
   const originRender = Comp.prototype.render
@@ -60,11 +53,7 @@ const cache = new Map<string, { Comp: any; WrapperComponent: any }>()
 
 export function compWrapper(Comp: any, options: Options) {
   const { createElement, Component, forwardRef } = adapter.getRuntime()
-  if (
-    Comp?.prototype?.isReactComponent || // react
-    Comp?.prototype?.setState || // rax
-    Comp?.prototype instanceof Component
-  ) {
+  if (Comp?.prototype?.isReactComponent) {
     patchDidCatch(Comp, options)
     return Comp
   }

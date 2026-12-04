@@ -1,7 +1,7 @@
 {
   "name": "@cdlab996/lowcode-react-renderer",
   "version": "2.0.0",
-  "description": "React renderer of the LowCode Engine, also as a browser bundle (window.AliLowCodeReactRenderer).",
+  "description": "React renderer of the LowCode Engine, also as a browser bundle (window.LowCodeReactRenderer).",
   "keywords": [
     "lowcode",
     "lowcode-engine",

@@ -3,8 +3,8 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  runInAction,
   observableRef,
+  runInAction,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiSetters,
@@ -19,12 +19,12 @@ import {
   isSettingField,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
-import type { ISettingEntry } from './setting-entry-type'
-import type { INode } from '../../document'
 import type { IComponentMeta } from '../../component-meta'
+import type { INode } from '../../document'
 import type { IDesigner } from '../designer'
-import type { ISettingTopEntry } from './setting-top-entry'
+import type { ISettingEntry } from './setting-entry-type'
 import type { ISettingField } from './setting-field'
+import type { ISettingTopEntry } from './setting-top-entry'
 
 export interface ISettingPropEntry extends ISettingEntry {
   readonly isGroup: boolean
@@ -327,13 +327,8 @@ export class SettingPropEntry implements ISettingPropEntry {
     this.top.setExtraPropValue(propName, value)
   }
 
-  // ======= compatibles for vision ======
   getNode() {
     return this.nodes[0]
-  }
-
-  getName(): string {
-    return this.path.join('.')
   }
 
   getProps() {
@@ -374,27 +369,6 @@ export class SettingPropEntry implements ISettingPropEntry {
     return this.extraProps.defaultValue
   }
 
-  isIgnore() {
-    return false
-  }
-
-  getVariableValue() {
-    const v = this.getValue()
-    if (isJSExpression(v)) {
-      return v.value
-    }
-    return ''
-  }
-
-  setVariableValue(value: string) {
-    const v = this.getValue()
-    this.setValue({
-      type: 'JSExpression',
-      value,
-      mock: isJSExpression(v) ? v.mock : v,
-    })
-  }
-
   setUseVariable(flag: boolean) {
     if (this.isUseVariable() === flag) {
       return
@@ -413,10 +387,6 @@ export class SettingPropEntry implements ISettingPropEntry {
 
   isUseVariable() {
     return isJSExpression(this.getValue())
-  }
-
-  get useVariable() {
-    return this.isUseVariable()
   }
 
   getMockOrValue() {

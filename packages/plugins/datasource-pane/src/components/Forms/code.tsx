@@ -41,7 +41,7 @@ export class CodeComp extends PureComponent<CodeProps, CodeState> {
     return (
       <div style={{ width: '100%', height: 150 }}>
         <MonacoEditor
-          theme="vs-vision"
+          theme="vs"
           value={value ?? ''}
           language={language}
           onChange={this.handleEditorChange}

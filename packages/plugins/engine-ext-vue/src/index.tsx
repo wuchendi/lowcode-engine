@@ -246,11 +246,11 @@ const engineExt = {
 
 declare global {
   interface Window {
-    AliLowCodeEngineExt: typeof engineExt
+    LowCodeEngineExt: typeof engineExt
   }
 }
 
-window.AliLowCodeEngineExt = engineExt
+window.LowCodeEngineExt = engineExt
 console.log(
   `%c ${engineExt.name} %c v`.concat(engineExt.version, ' '),
   'padding: 2px 1px; border-radius: 3px 0 0 3px; color: #fff; background: #5584ff; font-weight: bold;',

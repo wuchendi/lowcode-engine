@@ -5,6 +5,8 @@ import { Button, Input, Popover } from 'antd'
 import React, { Component } from 'react'
 import './index.css'
 import { intl, isEnglish } from '../../locale'
+import i18nIcon from './i18n.png'
+import i18nSelectedIcon from './i18n-selected.png'
 import lang from './lang.json'
 
 /** Text of one language. */
@@ -273,14 +275,14 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
 
         {!i18nValue.key ? (
           <div className="i18n-icon" onClick={this.showSearchPopUp}>
-            <img src="https://gw.alicdn.com/imgextra/i2/O1CN01kvqrSB22B9CKB4yVl_!!6000000007081-2-tps-200-200.png"></img>
+            <img src={i18nIcon}></img>
           </div>
         ) : (
           <div
             className="i18n-icon i18n-icon-selected"
             onClick={this.showBindDataPopUp}
           >
-            <img src="https://gw.alicdn.com/imgextra/i3/O1CN01VpNCcg1wfTjbdHK8I_!!6000000006335-2-tps-200-200.png"></img>
+            <img src={i18nSelectedIcon}></img>
           </div>
         )}
         {isShowSearchPopUp && (

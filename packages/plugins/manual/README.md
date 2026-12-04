@@ -16,7 +16,7 @@ await plugins.register(Manual, { href: 'https://example.com/guide' })
 
 | Option   | Description                                                  |
 | -------- | ------------------------------------------------------------ |
-| `href`   | Link to open (default `https://lowcode-engine.cn/index`).    |
+| `href`   | Link to open (required).                                     |
 | `target` | Link target: `_blank` (default), `_self`, `_parent`, `_top`. |
 
 ## License

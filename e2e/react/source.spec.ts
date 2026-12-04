@@ -5,7 +5,7 @@ import { collectErrors, openReactDesigner as openDesigner } from '../designer'
 /** Opens the source panel and replaces the page code. */
 async function writeSource(page: Page, code: string) {
   await page.evaluate(() =>
-    window.AliLowCodeEngine.skeleton.showPanel('codeEditor'),
+    window.LowCodeEngine.skeleton.showPanel('codeEditor'),
   )
   await page.waitForFunction(() =>
     window.monaco?.editor
@@ -57,8 +57,7 @@ test('edits the page function in the source panel and runs it in the preview', a
   await expect
     .poll(() =>
       page.evaluate(() => {
-        const root =
-          window.AliLowCodeEngine.project.currentDocument.exportSchema()
+        const root = window.LowCodeEngine.project.currentDocument.exportSchema()
         return {
           state: root.state,
           methods: Object.keys(root.methods ?? {}),
@@ -76,7 +75,7 @@ test('edits the page function in the source panel and runs it in the preview', a
 
   // A button showing the state and calling the method
   await page.evaluate(() => {
-    const doc = window.AliLowCodeEngine.project.currentDocument
+    const doc = window.LowCodeEngine.project.currentDocument
     doc.insertNode(doc.root, {
       componentName: 'Button',
       props: {
@@ -116,7 +115,7 @@ test('refuses JSX in the page function', async ({ page }) => {
 test('follows a schema import and keeps it when saving', async ({ page }) => {
   await openDesigner(page)
   await page.evaluate(() =>
-    window.AliLowCodeEngine.skeleton.showPanel('codeEditor'),
+    window.LowCodeEngine.skeleton.showPanel('codeEditor'),
   )
   await page.waitForFunction(() =>
     window.monaco?.editor
@@ -128,7 +127,7 @@ test('follows a schema import and keeps it when saving', async ({ page }) => {
 
   // What the schema panel does: import an edited schema
   await page.evaluate(() => {
-    const doc = window.AliLowCodeEngine.project.currentDocument
+    const doc = window.LowCodeEngine.project.currentDocument
     const schema = doc.exportSchema()
     doc.importSchema({
       ...schema,
@@ -159,8 +158,7 @@ test('follows a schema import and keeps it when saving', async ({ page }) => {
   await expect
     .poll(() =>
       page.evaluate(() => {
-        const root =
-          window.AliLowCodeEngine.project.currentDocument.exportSchema()
+        const root = window.LowCodeEngine.project.currentDocument.exportSchema()
         return {
           methods: Object.keys(root.methods ?? {}),
           css: root.css,

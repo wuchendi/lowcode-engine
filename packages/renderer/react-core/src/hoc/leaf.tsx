@@ -3,17 +3,17 @@ import type {
   IPublicTypePropChangeOptions,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicTypeNodeSchema,
   IPublicTypeEngineOptions,
+  IPublicTypeNodeSchema,
 } from '@cdlab996/lowcode-types'
 import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import {
-  isReactComponent,
   cloneEnumerableProperty,
+  isReactComponent,
 } from '@cdlab996/lowcode-utils'
-import { debounce } from '../utils/common'
 import adapter from '../adapter'
 import type * as types from '../types/index'
+import { debounce } from '../utils/common'
 import logger from '../utils/logger'
 
 export interface IComponentHocInfo {
@@ -225,6 +225,30 @@ export function leafWrapper(
     return cache.component.get(componentCacheId).LeafWrapper
   }
 
+  const getLeaf = (props: IComponentHocProps): INode | undefined => {
+    if (props._leaf?.isMock) {
+      // 低代码组件作为一个整体更新，其内部的组件不需要监听相关事件
+      return undefined
+    }
+
+    return getNode?.(componentCacheId)
+  }
+
+  const getDefaultState = (props: any) => {
+    const { hidden = false, condition = true } =
+      props.__inner__ ||
+      getLeaf(props)?.export?.(IPublicEnumTransformStage.Render) ||
+      {}
+    return {
+      nodeChildren: null,
+      childrenInState: false,
+      visible: !hidden,
+      condition: __parseData?.(condition, scope),
+      nodeCacheProps: {},
+      nodeProps: {},
+    }
+  }
+
   class LeafHoc extends Component {
     recordInfo: {
       startTime?: number | null
@@ -285,10 +309,10 @@ export function leafWrapper(
 
       let cacheState = cache.state.get(componentCacheId)
       if (!cacheState || cacheState.__tag !== props.__tag) {
-        cacheState = this.getDefaultState(props)
+        cacheState = getDefaultState(props)
       }
 
-      this.state = cacheState
+      this.state = { ...cacheState, __tag: props.__tag }
     }
 
     recordTime = () => {
@@ -318,7 +342,26 @@ export function leafWrapper(
       return container?.autoRepaintNode
     }
 
-    componentDidUpdate() {
+    static getDerivedStateFromProps(props: IProps, state: any) {
+      if (props.__tag === state.__tag) {
+        return null
+      }
+      const { visible, ...resetState } = getDefaultState(props)
+      return { ...resetState, __tag: props.__tag }
+    }
+
+    componentDidUpdate(prevProps: IProps) {
+      if (prevProps.__tag !== this.props.__tag) {
+        const _leaf = getNode?.(this.props.componentId)
+        if (_leaf && this.curEventLeaf && _leaf !== this.curEventLeaf) {
+          this.disposeFunctions.forEach((fn) => fn())
+          this.disposeFunctions = []
+          this.initOnChildrenChangeEvent(_leaf)
+          this.initOnPropsChangeEvent(_leaf)
+          this.initOnVisibleChangeEvent(_leaf)
+          this.curEventLeaf = _leaf
+        }
+      }
       this.recordTime()
     }
 
@@ -328,21 +371,6 @@ export function leafWrapper(
       this.initOnChildrenChangeEvent(_leaf)
       this.initOnVisibleChangeEvent(_leaf)
       this.recordTime()
-    }
-
-    getDefaultState(nextProps: any) {
-      const { hidden = false, condition = true } =
-        nextProps.__inner__ ||
-        this.leaf?.export?.(IPublicEnumTransformStage.Render) ||
-        {}
-      return {
-        nodeChildren: null,
-        childrenInState: false,
-        visible: !hidden,
-        condition: __parseData?.(condition, scope),
-        nodeCacheProps: {},
-        nodeProps: {},
-      }
     }
 
     setState(state: any) {
@@ -418,26 +446,6 @@ export function leafWrapper(
       if (leaf.parent) {
         this.getRenderUnitInfo(leaf.parent)
       }
-    }
-
-    UNSAFE_componentWillReceiveProps(nextProps: any) {
-      let { componentId } = nextProps
-      if (nextProps.__tag === this.props.__tag) {
-        return null
-      }
-
-      const _leaf = getNode?.(componentId)
-      if (_leaf && this.curEventLeaf && _leaf !== this.curEventLeaf) {
-        this.disposeFunctions.forEach((fn) => fn())
-        this.disposeFunctions = []
-        this.initOnChildrenChangeEvent(_leaf)
-        this.initOnPropsChangeEvent(_leaf)
-        this.initOnVisibleChangeEvent(_leaf)
-        this.curEventLeaf = _leaf
-      }
-
-      const { visible, ...resetState } = this.getDefaultState(nextProps)
-      this.setState(resetState)
     }
 
     /** 监听参数变化 */
@@ -603,12 +611,7 @@ export function leafWrapper(
     }
 
     get leaf(): INode | undefined {
-      if (this.props._leaf?.isMock) {
-        // 低代码组件作为一个整体更新，其内部的组件不需要监听相关事件
-        return undefined
-      }
-
-      return getNode?.(componentCacheId)
+      return getLeaf(this.props)
     }
 
     render() {

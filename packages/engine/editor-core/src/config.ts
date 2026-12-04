@@ -1,10 +1,10 @@
-import { get as lodashGet } from 'lodash'
-import { isPlainObject } from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelEngineConfig,
   IPublicModelPreference,
   IPublicTypeEngineOptions,
 } from '@cdlab996/lowcode-types'
+import { isPlainObject } from '@cdlab996/lowcode-utils'
+import { get as lodashGet } from 'lodash'
 import { getLogger } from './utils/logger'
 import Preference from './utils/preference'
 
@@ -119,7 +119,7 @@ const VALID_ENGINE_OPTIONS = {
     type: 'array',
     description: '自定义 simulatorUrl 的地址',
   },
-  // 与 react-renderer 的 appHelper 一致，https://lowcode-engine.cn/site/docs/guide/expand/runtime/renderer#apphelper
+  // same shape as the renderer's appHelper
   appHelper: {
     type: 'object',
     description: '定义 utils 和 constants 等对象',
@@ -139,20 +139,6 @@ const VALID_ENGINE_OPTIONS = {
   focusNodeSelector: {
     type: 'function',
     description: '配置指定节点为根组件',
-  },
-  enableAutoOpenFirstWindow: {
-    type: 'boolean',
-    description: '应用级设计模式下，自动打开第一个窗口',
-    default: true,
-  },
-  enableWorkspaceMode: {
-    type: 'boolean',
-    description: '是否开启应用级设计模式',
-    default: false,
-  },
-  workspaceEmptyComponent: {
-    type: 'function',
-    description: '应用级设计模式下，窗口为空时展示的占位组件',
   },
   enableContextMenu: {
     type: 'boolean',

@@ -1,14 +1,14 @@
-import type { ReactNode } from 'react'
-import { Component, isValidElement } from 'react'
-import classNames from 'classnames'
-import { createIcon, isI18nData, isTitleConfig } from '@cdlab996/lowcode-utils'
 import type {
-  IPublicTypeTipConfig,
   IPublicTypeI18nData,
+  IPublicTypeTipConfig,
   IPublicTypeTitleConfig,
   IPublicTypeTitleProps,
 } from '@cdlab996/lowcode-types'
+import { createIcon, isI18nData, isTitleConfig } from '@cdlab996/lowcode-utils'
 import { Tooltip, Typography } from 'antd'
+import classNames from 'classnames'
+import type { ReactNode } from 'react'
+import { Component, isValidElement } from 'react'
 import { intl } from '../../intl'
 import './title.css'
 

@@ -23,15 +23,15 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { isDragNodeObject } from '@cdlab996/lowcode-utils'
-import { Node as ShellNode } from './node'
-import { Selection as ShellSelection } from './selection'
-import { Detecting as ShellDetecting } from './detecting'
-import { History as ShellHistory } from './history'
-import { DropLocation as ShellDropLocation } from './drop-location'
 import { Project as ShellProject } from '../api'
-import { Prop as ShellProp } from './prop'
-import { ModalNodesManager } from './modal-nodes-manager'
 import { documentSymbol, editorSymbol, nodeSymbol } from '../symbols'
+import { Detecting as ShellDetecting } from './detecting'
+import { DropLocation as ShellDropLocation } from './drop-location'
+import { History as ShellHistory } from './history'
+import { ModalNodesManager } from './modal-nodes-manager'
+import { Node as ShellNode } from './node'
+import { Prop as ShellProp } from './prop'
+import { Selection as ShellSelection } from './selection'
 
 const shellDocSymbol = Symbol('shellDocSymbol')
 
@@ -83,7 +83,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * @returns
    */
   get project(): IPublicApiProject {
-    return ShellProject.create(this[documentSymbol].project, true)
+    return ShellProject.create(this[documentSymbol].project)
   }
 
   /**

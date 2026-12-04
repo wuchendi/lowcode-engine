@@ -1,5 +1,5 @@
-import { isJSSlot } from '../../../src/check-types/is-jsslot'
 import type { IPublicTypeJSSlot } from '@cdlab996/lowcode-types'
+import { isJSSlot } from '../../../src/check-types/is-jsslot'
 
 describe('isJSSlot', () => {
   it('should return true when input is of type IPublicTypeJSSlot', () => {

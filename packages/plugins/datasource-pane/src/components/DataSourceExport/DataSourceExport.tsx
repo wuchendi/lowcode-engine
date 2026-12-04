@@ -140,7 +140,7 @@ export class DataSourceExport extends PureComponent<
     return (
       <div className={generateClassName('export')}>
         <MonacoEditor
-          theme="vs-vision"
+          theme="vs"
           width={1000}
           height={300}
           value={code}

@@ -1,25 +1,25 @@
 /* eslint-disable no-console */
 /* eslint-disable no-new-func */
-import logger from './logger'
 import type {
-  IPublicTypeRootSchema,
-  IPublicTypeNodeSchema,
   IPublicTypeJSSlot,
+  IPublicTypeNodeSchema,
+  IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
 import { isI18nData, isJSExpression } from '@cdlab996/lowcode-utils'
-import { isEmpty } from 'lodash'
 import IntlMessageFormat from 'intl-messageformat'
+import { isEmpty } from 'lodash'
 import pkg from '../../package.json'
+import logger from './logger'
 
 ;(window as any).sdkVersion = pkg.version
 
 export {
-  pick,
-  isEqualWith as deepEqual,
   cloneDeep as clone,
-  isEmpty,
-  throttle,
   debounce,
+  isEmpty,
+  isEqualWith as deepEqual,
+  pick,
+  throttle,
 } from 'lodash'
 
 const EXPRESSION_TYPE = {

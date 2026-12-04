@@ -1,18 +1,15 @@
-import { Component } from 'react'
 import { engineConfig, observer } from '@cdlab996/lowcode-editor-core'
-import type { Designer } from '../designer'
+import { Spin } from 'antd'
+import { Component } from 'react'
 import { BuiltinSimulatorHostView } from '../builtin-simulator'
+import type { Designer } from '../designer'
 import './project.css'
 
 export class BuiltinLoading extends Component {
   render() {
     return (
       <div id="engine-loading-wrapper">
-        <img
-          width="154"
-          height="100"
-          src="https://img.alicdn.com/tfs/TB1CmVgayERMeJjy0FcXXc7opXa-308-200.gif"
-        />
+        <Spin size="large" />
       </div>
     )
   }

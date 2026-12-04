@@ -1,5 +1,5 @@
-import { isI18NObject } from './is-object'
 import { get } from 'lodash'
+import { isI18NObject } from './is-object'
 export function isUseI18NSetter(prototype: any, propName: string) {
   const configure = prototype?.options?.configure
   if (Array.isArray(configure)) {

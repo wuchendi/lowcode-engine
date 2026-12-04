@@ -1,8 +1,5 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
-import { globalContext } from '@cdlab996/lowcode-editor-core'
 import type { ISkeleton } from '@cdlab996/lowcode-editor-skeleton'
 import { SkeletonEvents } from '@cdlab996/lowcode-editor-skeleton'
-import { skeletonSymbol } from '../symbols'
 import type {
   IPublicApiSkeleton,
   IPublicModelSkeletonItem,
@@ -11,38 +8,20 @@ import type {
   IPublicTypeSkeletonConfig,
   IPublicTypeWidgetConfigArea,
 } from '@cdlab996/lowcode-types'
-import { getLogger } from '@cdlab996/lowcode-utils'
 import { SkeletonItem } from '../model/skeleton-item'
+import { skeletonSymbol } from '../symbols'
 
 const innerSkeletonSymbol = Symbol('skeleton')
-
-const logger = getLogger({ level: 'warn', bizName: 'shell-skeleton' })
 
 export class Skeleton implements IPublicApiSkeleton {
   private readonly [innerSkeletonSymbol]: ISkeleton
   private readonly pluginName: string
 
   get [skeletonSymbol](): ISkeleton {
-    if (this.workspaceMode) {
-      return this[innerSkeletonSymbol]
-    }
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    if (workspace.isActive) {
-      if (!workspace.window?.innerSkeleton) {
-        logger.error('skeleton api 调用时机出现问题，请检查')
-        return this[innerSkeletonSymbol]
-      }
-      return workspace.window.innerSkeleton
-    }
-
     return this[innerSkeletonSymbol]
   }
 
-  constructor(
-    skeleton: ISkeleton,
-    pluginName: string,
-    readonly workspaceMode: boolean = false,
-  ) {
+  constructor(skeleton: ISkeleton, pluginName: string) {
     this[innerSkeletonSymbol] = skeleton
     this.pluginName = pluginName
   }

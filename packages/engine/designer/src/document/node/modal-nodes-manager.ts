@@ -1,8 +1,8 @@
-import type { INode } from './node'
-import type { DocumentModel } from '../document-model'
-import type { IPublicModelModalNodesManager } from '@cdlab996/lowcode-types'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { IPublicModelModalNodesManager } from '@cdlab996/lowcode-types'
+import type { DocumentModel } from '../document-model'
+import type { INode } from './node'
 
 export function getModalNodes(node: INode) {
   if (!node) return []

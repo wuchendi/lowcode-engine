@@ -1,55 +1,54 @@
 /* eslint-disable no-console */
 /* eslint-disable max-len */
-/* eslint-disable react/prop-types */
-import classnames from 'classnames'
+
 import { create as createDataSourceEngine } from '@cdlab996/lowcode-datasource-engine/interpret'
 import type {
-  IPublicTypeNodeSchema,
-  IPublicTypeNodeData,
-  IPublicTypeJSONValue,
   IPublicTypeCompositeValue,
+  IPublicTypeJSONValue,
+  IPublicTypeNodeData,
+  IPublicTypeNodeSchema,
 } from '@cdlab996/lowcode-types'
 import {
-  checkPropTypes,
   isI18nData,
   isJSExpression,
   isJSFunction,
 } from '@cdlab996/lowcode-utils'
+import classnames from 'classnames'
 import adapter from '../adapter'
 import divFactory from '../components/Div'
 import visualDomFactory from '../components/VisualDom'
 import contextFactory from '../context'
-import {
-  forEach,
-  getValue,
-  parseData,
-  parseExpression,
-  parseThisRequiredExpression,
-  parseI18n,
-  isEmpty,
-  isSchema,
-  isFileSchema,
-  transformArrayToMap,
-  transformStringToFunction,
-  getI18n,
-  getFileCssName,
-  capitalizeFirstLetter,
-  DataHelper,
-  isJSSlot,
-} from '../utils'
-import type {
-  IBaseRendererProps,
-  INodeInfo,
-  IBaseRenderComponent,
-  IBaseRendererContext,
-  IRendererAppHelper,
-  DataSource,
-} from '../types'
 import { compWrapper } from '../hoc'
 import type { IComponentConstruct } from '../hoc/leaf'
 import { leafWrapper } from '../hoc/leaf'
-import logger from '../utils/logger'
+import type {
+  DataSource,
+  IBaseRenderComponent,
+  IBaseRendererContext,
+  IBaseRendererProps,
+  INodeInfo,
+  IRendererAppHelper,
+} from '../types'
+import {
+  capitalizeFirstLetter,
+  DataHelper,
+  forEach,
+  getFileCssName,
+  getI18n,
+  getValue,
+  isEmpty,
+  isFileSchema,
+  isJSSlot,
+  isSchema,
+  parseData,
+  parseExpression,
+  parseI18n,
+  parseThisRequiredExpression,
+  transformArrayToMap,
+  transformStringToFunction,
+} from '../utils'
 import isUseLoop from '../utils/is-use-loop'
+import logger from '../utils/logger'
 
 /**
  * execute method in schema.lifeCycles with context
@@ -946,27 +945,15 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       let props = originalProps
       const { schema, Comp, componentInfo = {} } = info
       const propInfo = getValue(componentInfo.props, path)
-      // FIXME: 将这行逻辑外置，解耦，线上环境不要验证参数，调试环境可以有，通过传参自定义
-      const propType = propInfo?.extra?.propType
-
-      const checkProps = (value: any) => {
-        if (!propType) {
-          return value
-        }
-        return checkPropTypes(value, path, propType, componentInfo.name)
-          ? value
-          : undefined
-      }
-
       const parseReactNode = (data: any, params: any) => {
         if (isEmpty(params)) {
           const virtualDom = this.__createVirtualDom(data, scope, {
             schema,
             Comp,
           } as INodeInfo)
-          return checkProps(virtualDom)
+          return virtualDom
         }
-        return checkProps((...argValues: any[]) => {
+        return (...argValues: any[]) => {
           const args: any = {}
           if (Array.isArray(params) && params.length) {
             params.forEach((item, idx) => {
@@ -982,14 +969,14 @@ export default function baseRendererFactory(): IBaseRenderComponent {
             schema,
             Comp,
           } as INodeInfo)
-        })
+        }
       }
 
       if (isJSExpression(props)) {
         props = this.__parseExpression(props, scope)
         // 只有当变量解析出来为模型结构的时候才会继续解析
         if (!isSchema(props) && !isJSSlot(props)) {
-          return checkProps(props)
+          return props
         }
       }
 
@@ -1029,23 +1016,21 @@ export default function baseRendererFactory(): IBaseRenderComponent {
         return parseReactNode(props, params)
       }
       if (Array.isArray(props)) {
-        return checkProps(
-          props.map((item, idx) =>
-            this.__parseProps(
-              item,
-              scope,
-              path ? `${path}.${idx}` : `${idx}`,
-              info,
-            ),
+        return props.map((item, idx) =>
+          this.__parseProps(
+            item,
+            scope,
+            path ? `${path}.${idx}` : `${idx}`,
+            info,
           ),
         )
       }
       if (typeof props === 'function') {
-        return checkProps(props.bind(scope))
+        return props.bind(scope)
       }
       if (props && typeof props === 'object') {
         if (props.$$typeof) {
-          return checkProps(props)
+          return props
         }
         const res: any = {}
         forEach(props, (val: any, key: string) => {
@@ -1060,9 +1045,9 @@ export default function baseRendererFactory(): IBaseRenderComponent {
             info,
           )
         })
-        return checkProps(res)
+        return res
       }
-      return checkProps(props)
+      return props
     }
 
     $(filedId: string, instance?: any) {

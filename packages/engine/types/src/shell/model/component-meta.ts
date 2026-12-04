@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react'
 import type {
   IPublicTypeAdvanced,
   IPublicTypeComponentAction,
@@ -9,7 +10,6 @@ import type {
   IPublicTypeNpmInfo,
   IPublicTypeTransformedComponentMetadata,
 } from '../type'
-import type { ReactElement } from 'react'
 import type { IPublicModelNode } from './node'
 
 export interface IPublicModelComponentMeta<Node = IPublicModelNode> {

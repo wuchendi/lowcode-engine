@@ -2,8 +2,8 @@ import type {
   IPublicApiSetters,
   IPublicModelEditor,
 } from '@cdlab996/lowcode-types'
-import type { IDesigner } from '../designer'
 import type { INode } from '../../document'
+import type { IDesigner } from '../designer'
 import type { ISettingField } from './setting-field'
 
 export interface ISettingEntry {

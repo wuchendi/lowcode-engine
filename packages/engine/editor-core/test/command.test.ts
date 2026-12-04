@@ -100,14 +100,10 @@ describe('executeCommand', () => {
   beforeEach(() => {
     commandInstance = new Command()
     mockHandler = vi.fn()
-    // 注册一个带参数校验的命令
     const command = {
       name: 'testCommand',
       handler: mockHandler,
-      parameters: [
-        { name: 'param1', propType: 'string' },
-        { name: 'param2', propType: 'number' },
-      ],
+      parameters: [{ name: 'param1' }, { name: 'param2' }],
     }
     commandInstance.registerCommand(command, { commandScope: 'testScope' })
   })
@@ -126,15 +122,6 @@ describe('executeCommand', () => {
     expect(() => {
       commandInstance.executeCommand(nonExistingCommandName, {})
     }).toThrow(`Command '${nonExistingCommandName}' is not registered.`)
-  })
-
-  it('should throw an error if arguments are invalid', () => {
-    const commandName = 'testScope:testCommand'
-    const invalidArgs = { param1: 'test', param2: 'not-a-number' } // param2 should be a number
-
-    expect(() => {
-      commandInstance.executeCommand(commandName, invalidArgs)
-    }).toThrow(`Command '${commandName}' arguments param2 is invalid.`)
   })
 
   it('should handle errors thrown by the command handler', () => {
@@ -244,13 +231,13 @@ describe('listCommands', () => {
       name: 'testCommand1',
       handler: mockHandler,
       description: 'Test Command 1',
-      parameters: [{ name: 'param1', propType: 'string' }],
+      parameters: [{ name: 'param1' }],
     }
     const command2 = {
       name: 'testCommand2',
       handler: mockHandler,
       description: 'Test Command 2',
-      parameters: [{ name: 'param2', propType: 'number' }],
+      parameters: [{ name: 'param2' }],
     }
     commandInstance.registerCommand(command1, { commandScope: 'testScope' })
     commandInstance.registerCommand(command2, { commandScope: 'testScope' })
@@ -263,12 +250,12 @@ describe('listCommands', () => {
         expect.objectContaining({
           name: 'testScope:testCommand1',
           description: 'Test Command 1',
-          parameters: [{ name: 'param1', propType: 'string' }],
+          parameters: [{ name: 'param1' }],
         }),
         expect.objectContaining({
           name: 'testScope:testCommand2',
           description: 'Test Command 2',
-          parameters: [{ name: 'param2', propType: 'number' }],
+          parameters: [{ name: 'param2' }],
         }),
       ]),
     )

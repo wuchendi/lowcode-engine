@@ -1,6 +1,5 @@
 import type { IPublicApiEvent } from '@cdlab996/lowcode-types'
-import { Logger } from '@cdlab996/lowcode-utils'
-import EventEmitter from 'events'
+import { EventEmitter, Logger } from '@cdlab996/lowcode-utils'
 
 const logger = new Logger({ level: 'warn', bizName: 'event-bus' })
 const moduleLogger = new Logger({ level: 'warn', bizName: 'module-event-bus' })
@@ -97,11 +96,11 @@ export class EventBus implements IEventBus {
     event: string | symbol,
     listener: (...args: any[]) => void,
   ): any {
-    return this.eventEmitter.removeListener(event, listener)
+    return this.eventEmitter.off(event, listener)
   }
 
   addListener(event: string | symbol, listener: (...args: any[]) => void): any {
-    return this.eventEmitter.addListener(event, listener)
+    return this.eventEmitter.on(event, listener)
   }
 
   setMaxListeners(n: number): any {

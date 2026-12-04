@@ -1,12 +1,12 @@
 import '../fixtures/window'
 import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../src/project/project'
-import type { DocumentModel } from '../../src/document/document-model'
-import { Scroller, ScrollTarget } from '../../src/designer/scroller'
+import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
 import { Dragon } from '../../src/designer/dragon'
+import { Scroller, ScrollTarget } from '../../src/designer/scroller'
+import type { DocumentModel } from '../../src/document/document-model'
+import type { Project } from '../../src/project/project'
 import formSchema from '../fixtures/schema/form'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 
 describe('Scroller 测试', () => {
   let editor: Editor

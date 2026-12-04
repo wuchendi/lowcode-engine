@@ -7,7 +7,7 @@ describe('Project.removeDocument', () => {
   it('removes the document through its own remove()', () => {
     const innerProject = { removeDocument: vi.fn() }
     const innerDocument = { remove: vi.fn() }
-    const project = new Project(innerProject as unknown as IProject, true)
+    const project = new Project(innerProject as unknown as IProject)
 
     project.removeDocument({
       [documentSymbol]: innerDocument,

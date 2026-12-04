@@ -8,8 +8,8 @@ import type {
   IPublicTypeNodeData,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import { Node as ShellNode } from './node'
 import { nodeChildrenSymbol, nodeSymbol } from '../symbols'
+import { Node as ShellNode } from './node'
 
 export class NodeChildren implements IPublicModelNodeChildren {
   private readonly [nodeChildrenSymbol]: INodeChildren

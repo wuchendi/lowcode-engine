@@ -18,7 +18,7 @@ async function expectCentered(page: Page, dialog: Locator) {
 test('the new page dialog is centered', async ({ page }) => {
   await openDesigner(page, 3)
   await page.evaluate(() =>
-    window.AliLowCodeEngine.skeleton.showPanel('pagesPane'),
+    window.LowCodeEngine.skeleton.showPanel('pagesPane'),
   )
   await page.getByRole('button', { name: '新建页面' }).click()
   await expectCentered(page, page.locator(DIALOG).last())

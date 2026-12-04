@@ -1,3 +1,4 @@
+import { engineConfig } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiMaterial,
   IPublicModelPluginContext,
@@ -5,14 +6,13 @@ import type {
   IPublicTypeContextMenuItem,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
-import type { IDesigner, INode } from './designer'
 import {
   createContextMenu,
   parseContextMenuAsItems,
   parseContextMenuProperties,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
-import { engineConfig } from '@cdlab996/lowcode-editor-core'
+import type { IDesigner, INode } from './designer'
 
 let adjustMenuLayoutFn: Function = (actions: IPublicTypeContextMenuAction[]) =>
   actions

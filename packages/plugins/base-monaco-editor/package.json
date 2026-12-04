@@ -40,7 +40,6 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@monaco-editor/loader": "^1.7.0",
     "classnames": "catalog:shared"
   },
   "devDependencies": {
@@ -54,6 +53,7 @@
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
+    "monaco-editor": "^0.58.0",
     "react": "^19.3.1"
   },
   "publishConfig": {

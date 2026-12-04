@@ -45,7 +45,6 @@
     "@cdlab996/lowcode-utils": "workspace:*",
     "acorn": "^8.10.0",
     "magic-string": "^1.4.5",
-    "prop-types": "^15.8.1",
     "short-uuid": "^6.0.3"
   },
   "devDependencies": {
@@ -53,9 +52,7 @@
     "@cdlab996/lowcode-style": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
-    "@monaco-editor/loader": "^1.3.3",
     "@tailwindcss/vite": "catalog:dev",
-    "@types/prop-types": "^15.7.15",
     "@types/react": "catalog:react",
     "@vitejs/plugin-react": "catalog:dev",
     "antd": "catalog:ui",

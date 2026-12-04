@@ -1,11 +1,11 @@
+import { QuestionCircleOutlined } from '@ant-design/icons'
 import type {
   IPublicTypeHelpTipConfig,
+  IPublicTypeIconConfig,
   IPublicTypeTipConfig,
 } from '@cdlab996/lowcode-types'
 import { Tooltip } from 'antd'
 import { intl } from '../intl'
-import type { IPublicTypeIconConfig } from '@cdlab996/lowcode-types'
-import { QuestionCircleOutlined } from '@ant-design/icons'
 
 /** Font sizes of the named icon sizes. */
 const SIZES: Record<string, number> = { xxs: 8, xs: 12, small: 16, medium: 20 }

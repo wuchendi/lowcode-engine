@@ -29,7 +29,7 @@ export default async function registerPlugins() {
   // Inject：支持调试功能
   await plugins.register(Inject)
 
-  // 高级设置面板中设置 ref-id（实现：https://lowcode-engine.cn/site/docs/api/material#%E7%A4%BA%E4%BE%8B-8）
+  // 高级设置面板中设置 ref-id
   await plugins.register(SetRefPropPlugin)
 
   // 高级面板中设置 v-loading 指令
@@ -68,12 +68,12 @@ export default async function registerPlugins() {
   // 注册 Schema 面板
   await plugins.register(SchemaPlugin)
 
-  // 注册 使用手册
-  await plugins.register(ManualPlugin, {
-    href: isVue
-      ? 'https://wcd.pages.dev/posts/lowcode-engine-vue-guide/'
-      : 'https://lowcode-engine.cn/site/docs/guide/quickStart/intro',
-  })
+  // 注册 使用手册（只有 Vue 运行时的指南）
+  if (isVue) {
+    await plugins.register(ManualPlugin, {
+      href: 'https://wcd.pages.dev/posts/lowcode-engine-vue-guide/',
+    })
+  }
 
   // 画布切换
   await plugins.register(SimulatorResizer)

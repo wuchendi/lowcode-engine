@@ -1,13 +1,13 @@
-import { Pane } from './views/pane'
 import { ApartmentOutlined } from '@ant-design/icons'
 import type {
   IPublicModelDocumentModel,
   IPublicModelPluginContext,
 } from '@cdlab996/lowcode-types'
-import { BackupPaneName, MasterPaneName } from './helper/consts'
-import { TreeMaster } from './controllers/tree-master'
-import { PaneController } from './controllers/pane-controller'
 import { useEffect, useState } from 'react'
+import { PaneController } from './controllers/pane-controller'
+import { TreeMaster } from './controllers/tree-master'
+import { BackupPaneName, MasterPaneName } from './helper/consts'
+import { Pane } from './views/pane'
 
 export function OutlinePaneContext(props: {
   treeMaster?: TreeMaster

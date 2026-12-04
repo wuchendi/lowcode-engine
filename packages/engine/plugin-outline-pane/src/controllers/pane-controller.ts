@@ -1,12 +1,5 @@
 /* eslint-disable max-len */
 
-import requestIdleCallback, { cancelIdleCallback } from 'ric-shim'
-import {
-  isDragAnyObject,
-  isDragNodeObject,
-  isLocationChildrenDetail,
-  uniqueId,
-} from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelDragObject,
   IPublicModelDropLocation,
@@ -21,15 +14,23 @@ import type {
   IPublicTypeScrollable,
 } from '@cdlab996/lowcode-types'
 import { IPublicTypeLocationDetailType } from '@cdlab996/lowcode-types'
-import type TreeNode from './tree-node'
+import {
+  cancelIdle,
+  isDragAnyObject,
+  isDragNodeObject,
+  isLocationChildrenDetail,
+  requestIdle,
+  uniqueId,
+} from '@cdlab996/lowcode-utils'
+import DwellTimer from '../helper/dwell-timer'
 import { IndentTrack } from '../helper/indent-track'
 import { nodeRow, rowOf, subtreeRect } from '../helper/rows'
-import DwellTimer from '../helper/dwell-timer'
 import type {
   IOutlinePanelPluginContext,
   ITreeBoard,
   TreeMaster,
 } from './tree-master'
+import type TreeNode from './tree-node'
 
 type NestingDragObject =
   | IPublicTypeDragNodeObject
@@ -344,7 +345,7 @@ export class PaneController
    */
   scrollToNode(treeNode: TreeNode, detail?: any, tryTimes = 0) {
     if (tryTimes < 1 && this.tryScrollAgain) {
-      cancelIdleCallback(this.tryScrollAgain)
+      cancelIdle(this.tryScrollAgain)
       this.tryScrollAgain = null
     }
     if (!this.bounds || !this.scroller || !this.scrollTarget) {
@@ -361,7 +362,7 @@ export class PaneController
 
     if (!rect) {
       if (tryTimes < 3) {
-        this.tryScrollAgain = requestIdleCallback(() =>
+        this.tryScrollAgain = requestIdle(() =>
           this.scrollToNode(treeNode, detail, tryTimes + 1),
         )
       }
@@ -382,7 +383,7 @@ export class PaneController
     }
     // make tail scroll be sure
     if (tryTimes < 4) {
-      this.tryScrollAgain = requestIdleCallback(() =>
+      this.tryScrollAgain = requestIdle(() =>
         this.scrollToNode(treeNode, detail, 4),
       )
     }

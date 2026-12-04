@@ -1,9 +1,9 @@
-import { Component } from 'react'
 import { observer } from '@cdlab996/lowcode-editor-core'
+import { Component } from 'react'
+import type { Project } from '../project'
+import { BemTools } from './bem-tools'
 import type { BuiltinSimulatorProps } from './host'
 import { BuiltinSimulatorHost } from './host'
-import { BemTools } from './bem-tools'
-import type { Project } from '../project'
 import './host.css'
 
 /*

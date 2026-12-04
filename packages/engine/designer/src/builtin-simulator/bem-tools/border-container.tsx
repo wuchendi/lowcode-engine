@@ -1,20 +1,20 @@
-import type { ReactElement } from 'react'
-import { Component, Fragment, PureComponent } from 'react'
-import classNames from 'classnames'
 import {
   computed,
   globalLocale,
+  makeObservable,
   observer,
   Title,
-  makeObservable,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeI18nData,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
 import { isI18nData } from '@cdlab996/lowcode-utils'
-import type { DropLocation } from '../../designer'
+import classNames from 'classnames'
+import type { ReactElement } from 'react'
+import { Component, Fragment, PureComponent } from 'react'
 import type { BuiltinSimulatorHost } from '../../builtin-simulator/host'
+import type { DropLocation } from '../../designer'
 import type { INode } from '../../document/node'
 
 export class BorderContainerInstance extends PureComponent<{

@@ -1,10 +1,10 @@
 import type { ComponentType, ReactElement } from 'react'
+import type { IPublicModelNode } from '../model'
 import type {
   IPublicTypeCallbacks,
   IPublicTypeLiveTextEditingConfig,
   IPublicTypeNodeData,
 } from './'
-import type { IPublicModelNode } from '../model'
 
 /**
  * 高级特性配置

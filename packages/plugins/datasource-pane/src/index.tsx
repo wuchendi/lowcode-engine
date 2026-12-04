@@ -55,7 +55,7 @@ const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
 
       schemaDock && schemaDock.disable()
       ctx.project.onSimulatorRendererReady(() => {
-        schemaDock.enable()
+        schemaDock?.enable()
       })
     },
   }

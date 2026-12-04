@@ -1,12 +1,12 @@
+import { observer } from '@cdlab996/lowcode-editor-core'
+import classNames from 'classnames'
 import type React from 'react'
 import { Component } from 'react'
-import classNames from 'classnames'
-import { observer } from '@cdlab996/lowcode-editor-core'
-import StageChain from './stage-chain'
-import Stage from './stage'
 import type { ISkeleton } from '../../skeleton'
-import PopupService, { PopupPipe } from '../popup'
 import type { Stage as StageWidget } from '../../widget/stage'
+import PopupService, { PopupPipe } from '../popup'
+import Stage from './stage'
+import StageChain from './stage-chain'
 
 export const StageBoxDefaultProps = {}
 

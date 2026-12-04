@@ -12,14 +12,14 @@ import type {
   IPublicTypeSetterType,
   IPublicTypeSetValueOptions,
 } from '@cdlab996/lowcode-types'
+import { isCustomView } from '@cdlab996/lowcode-utils'
 import { settingFieldSymbol } from '../symbols'
+import { ComponentMeta as ShellComponentMeta } from './component-meta'
 import { Node as ShellNode } from './node'
 import {
   SettingTopEntry,
   SettingTopEntry as ShellSettingTopEntry,
 } from './setting-top-entry'
-import { ComponentMeta as ShellComponentMeta } from './component-meta'
-import { isCustomView } from '@cdlab996/lowcode-utils'
 
 export class SettingField implements IPublicModelSettingField {
   private readonly [settingFieldSymbol]: ISettingField

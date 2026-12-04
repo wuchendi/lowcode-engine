@@ -1,17 +1,18 @@
 import type {
-  InterpretDataSource,
   IDataSourceEngine,
   IDataSourceRuntimeContext,
+  InterpretDataSource,
   RuntimeDataSource,
 } from '@cdlab996/lowcode-types'
 import { RuntimeDataSourceStatus } from '@cdlab996/lowcode-types'
 import sinon from 'sinon'
 
 import { delay, MockContext } from '../../_helpers'
+
 // import { DATA_SOURCE_SCHEMA } from './_datasource-schema';
 
-import type { ExecutionContext, Macro } from '../../_helpers/ava'
 import type { SinonFakeTimers } from 'sinon'
+import type { ExecutionContext, Macro } from '../../_helpers/ava'
 
 export const abnormalScene: Macro<
   [

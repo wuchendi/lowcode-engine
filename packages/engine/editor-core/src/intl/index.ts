@@ -1,10 +1,10 @@
+import type { IPublicTypeI18nData } from '@cdlab996/lowcode-types'
+import { isI18nData } from '@cdlab996/lowcode-utils'
+import { IntlMessageFormat } from 'intl-messageformat'
 import type { ReactNode } from 'react'
 import { Component, createElement } from 'react'
-import { IntlMessageFormat } from 'intl-messageformat'
-import { globalLocale } from './global-locale'
-import { isI18nData } from '@cdlab996/lowcode-utils'
 import { observer } from '../utils'
-import type { IPublicTypeI18nData } from '@cdlab996/lowcode-types'
+import { globalLocale } from './global-locale'
 
 function generateTryLocales(locale: string) {
   const tries = [locale, locale.replace('-', '_')]

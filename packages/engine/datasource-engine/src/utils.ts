@@ -1,17 +1,16 @@
 /* eslint-disable no-new-func */
 
 import type {
+  CompositeValue,
+  JSONObject,
+} from '@cdlab996/lowcode-datasource-types'
+import type {
   IDataSourceRuntimeContext,
   InterpretDataSourceConfig,
   IPublicTypeJSExpression,
   IPublicTypeJSFunction,
   RuntimeOptionsConfig,
 } from '@cdlab996/lowcode-types'
-
-import type {
-  CompositeValue,
-  JSONObject,
-} from '@cdlab996/lowcode-datasource-types'
 
 // The guards of @cdlab996/lowcode-utils, without pulling it into the runtime
 function isJSExpression(value: unknown): value is IPublicTypeJSExpression {

@@ -56,7 +56,7 @@ export default function PluginSchema({
   useLayoutEffect(() => {
     const cancelListenShowPanel = skeleton.onShowPanel(
       (pluginName?: string) => {
-        if (pluginName == 'LowcodePluginAliLowcodePluginSchema') {
+        if (pluginName == 'LowcodePluginSchema') {
           setSchemaValue(getSchemaStr())
         }
       },
@@ -85,7 +85,10 @@ export default function PluginSchema({
             | undefined
           json = JSON.parse(codeEditor?.getValue() ?? schemaValue)
         } catch (err) {
-          message.error('Cannot save schema. Schema Parse Error.' + err.message)
+          message.error(
+            'Cannot save schema. Schema Parse Error.' +
+              (err instanceof Error ? err.message : String(err)),
+          )
           return
         }
         if (showProjectSchema) {
@@ -95,7 +98,7 @@ export default function PluginSchema({
           project.simulatorHost?.renderer?.rerender()
         }
         message.success('Schema Saved!')
-        skeleton.hidePanel('LowcodePluginAliLowcodePluginSchema')
+        skeleton.hidePanel('LowcodePluginSchema')
       },
     })
   }
@@ -126,7 +129,6 @@ export default function PluginSchema({
           monacoEditor.addAction({
             id: 'my-unique-id',
             label: 'Save Schema',
-            keybindingContext: null,
             contextMenuGroupId: 'navigation',
             contextMenuOrder: 1.5,
             run: onSave,

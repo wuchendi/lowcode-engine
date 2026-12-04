@@ -1,11 +1,13 @@
 import {
-  getRuntimeValueFromConfig,
-  getRuntimeJsValue,
   buildOptions,
   buildShouldFetch,
+  getRuntimeJsValue,
+  getRuntimeValueFromConfig,
 } from './../utils'
+
 // 将不同渠道给的 schema 转为 runtime 需要的类型
 
+import type { ExtraConfig } from '@cdlab996/lowcode-datasource-types'
 import type {
   DataSourceMap,
   IDataSourceRuntimeContext,
@@ -13,8 +15,6 @@ import type {
   InterpretDataSourceConfig,
   RuntimeDataSourceConfig,
 } from '@cdlab996/lowcode-types'
-
-import type { ExtraConfig } from '@cdlab996/lowcode-datasource-types'
 
 import { defaultDataHandler, defaultWillFetch } from '../helpers'
 

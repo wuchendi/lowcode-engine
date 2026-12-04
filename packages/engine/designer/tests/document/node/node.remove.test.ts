@@ -1,8 +1,8 @@
-import set from 'lodash/set'
 import cloneDeep from 'lodash/cloneDeep'
+import set from 'lodash/set'
 import '../../fixtures/window'
-import { Project } from '../../../src/project/project'
 import { Designer } from '../../../src/designer/designer'
+import { Project } from '../../../src/project/project'
 import formSchema from '../../fixtures/schema/form'
 import { getIdsFromSchema } from '../../utils'
 

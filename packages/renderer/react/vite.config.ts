@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import { globals, PAGE_GLOBALS } from '../../../scripts/vite/globals'
 
-// The browser bundle, as `window.AliLowCodeReactRenderer`. Runs after tsdown, which owns
+// The browser bundle, as `window.LowCodeReactRenderer`. Runs after tsdown, which owns
 // `dist/index.*`.
 export default defineConfig({
   plugins: [globals(PAGE_GLOBALS)],
@@ -15,7 +15,7 @@ export default defineConfig({
     cssCodeSplit: false,
     lib: {
       entry: './src/index.ts',
-      name: 'AliLowCodeReactRenderer',
+      name: 'LowCodeReactRenderer',
       formats: ['umd'],
       fileName: () => 'js/react-renderer.js',
       cssFileName: 'css/react-renderer',

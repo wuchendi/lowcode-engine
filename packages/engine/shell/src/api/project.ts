@@ -1,9 +1,7 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
 import type {
   BuiltinSimulatorHost,
   IProject as InnerProject,
 } from '@cdlab996/lowcode-designer'
-import { globalContext } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiProject,
   IPublicApiSimulatorHost,
@@ -17,34 +15,19 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { DocumentModel as ShellDocumentModel } from '../model'
-import { SimulatorHost } from './simulator-host'
 import {
   documentSymbol,
   editorSymbol,
   projectSymbol,
   simulatorHostSymbol,
 } from '../symbols'
-import { getLogger } from '@cdlab996/lowcode-utils'
-
-const logger = getLogger({ level: 'warn', bizName: 'shell-project' })
+import { SimulatorHost } from './simulator-host'
 
 const innerProjectSymbol = Symbol('innerProject')
 export class Project implements IPublicApiProject {
   private readonly [innerProjectSymbol]: InnerProject
   private [simulatorHostSymbol]: BuiltinSimulatorHost
   get [projectSymbol](): InnerProject {
-    if (this.workspaceMode) {
-      return this[innerProjectSymbol]
-    }
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    if (workspace.isActive) {
-      if (!workspace.window?.innerProject) {
-        logger.error('project api 调用时机出现问题，请检查')
-        return this[innerProjectSymbol]
-      }
-      return workspace.window.innerProject
-    }
-
     return this[innerProjectSymbol]
   }
 
@@ -52,15 +35,12 @@ export class Project implements IPublicApiProject {
     return this[projectSymbol]?.designer.editor
   }
 
-  constructor(
-    project: InnerProject,
-    public workspaceMode: boolean = false,
-  ) {
+  constructor(project: InnerProject) {
     this[innerProjectSymbol] = project
   }
 
-  static create(project: InnerProject, workspaceMode: boolean = false) {
-    return new Project(project, workspaceMode)
+  static create(project: InnerProject) {
+    return new Project(project)
   }
 
   /**

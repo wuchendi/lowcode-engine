@@ -1,7 +1,8 @@
 import '../fixtures/window'
 import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../src/project/project'
-import type { DocumentModel } from '../../src/document/document-model'
+import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { fireEvent } from '@testing-library/react'
+import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
 import {
   Dragon,
@@ -11,10 +12,9 @@ import {
   isShaken,
   setShaken,
 } from '../../src/designer/dragon'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import type { DocumentModel } from '../../src/document/document-model'
+import type { Project } from '../../src/project/project'
 import formSchema from '../fixtures/schema/form'
-import { fireEvent } from '@testing-library/react'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 
 describe('Dragon 测试', () => {
   let editor: Editor

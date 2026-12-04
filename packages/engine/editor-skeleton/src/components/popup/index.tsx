@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react'
-import { Component, createContext, PureComponent } from 'react'
-import { Button, ConfigProvider, Flex, Popover } from 'antd'
 import { CloseOutlined } from '@ant-design/icons'
-import { uniqueId } from '@cdlab996/lowcode-utils'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import { uniqueId } from '@cdlab996/lowcode-utils'
+import { Button, ConfigProvider, Flex, Popover } from 'antd'
+import type { ReactNode } from 'react'
+import { Component, createContext, PureComponent } from 'react'
 import './style.css'
 
 export interface PopupExtProps {

@@ -11,7 +11,7 @@ import {
 async function selectButton(page: Page) {
   await clearPage(page)
   await page.evaluate(() => {
-    const doc = window.AliLowCodeEngine.project.currentDocument
+    const doc = window.LowCodeEngine.project.currentDocument
     doc
       .insertNode(doc.root, {
         componentName: 'VanButton',
@@ -25,7 +25,7 @@ async function selectButton(page: Page) {
 function selectedProp(page: Page, name: string) {
   return page.evaluate(
     (name) =>
-      window.AliLowCodeEngine.project.currentDocument.selection
+      window.LowCodeEngine.project.currentDocument.selection
         .getNodes()[0]
         .exportSchema().props?.[name],
     name,

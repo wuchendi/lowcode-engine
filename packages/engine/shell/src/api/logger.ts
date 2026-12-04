@@ -1,5 +1,5 @@
-import { getLogger } from '@cdlab996/lowcode-utils'
 import type { ILoggerOptions, IPublicApiLogger } from '@cdlab996/lowcode-types'
+import { getLogger } from '@cdlab996/lowcode-utils'
 
 const innerLoggerSymbol = Symbol('logger')
 

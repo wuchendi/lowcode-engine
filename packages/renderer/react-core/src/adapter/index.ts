@@ -1,8 +1,4 @@
-import type { IRuntime, IRendererModules, IGeneralConstructor } from '../types'
-
-export enum Env {
-  React = 'react',
-}
+import type { IGeneralConstructor, IRendererModules, IRuntime } from '../types'
 
 class Adapter {
   runtime: IRuntime
@@ -15,8 +11,6 @@ class Adapter {
     'forwardRef',
     'findDOMNode',
   ]
-
-  env: Env
 
   renderers: IRendererModules
 
@@ -77,14 +71,6 @@ class Adapter {
 
   getRuntime() {
     return this.runtime
-  }
-
-  setEnv(env: Env) {
-    this.env = env
-  }
-
-  isReact() {
-    return this.env === Env.React
   }
 
   setRenderers(renderers: IRendererModules) {

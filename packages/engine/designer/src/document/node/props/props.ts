@@ -13,9 +13,9 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { uniqueId } from '@cdlab996/lowcode-utils'
+import type { INode } from '../node'
 import type { IProp } from './prop'
 import { Prop, UNSET } from './prop'
-import type { INode } from '../node'
 
 interface ExtrasObject {
   [key: string]: any

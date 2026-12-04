@@ -1,15 +1,15 @@
-import { Node as ShellNode } from './node'
 import type {
   Detecting as InnerDetecting,
   IDocumentModel as InnerDocumentModel,
   INode as InnerNode,
 } from '@cdlab996/lowcode-designer'
-import { detectingSymbol, documentSymbol } from '../symbols'
 import type {
   IPublicModelDetecting,
   IPublicModelNode,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
+import { detectingSymbol, documentSymbol } from '../symbols'
+import { Node as ShellNode } from './node'
 
 export class Detecting implements IPublicModelDetecting {
   private readonly [documentSymbol]: InnerDocumentModel

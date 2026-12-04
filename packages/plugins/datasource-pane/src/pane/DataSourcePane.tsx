@@ -138,7 +138,7 @@ export class DataSourcePane extends PureComponent<
   }
 
   handleOperationClick = (operationType: string, dataSourceId: string) => {
-    const { dataSourceTypes } = this.props
+    const { dataSourceTypes = [] } = this.props
 
     if (operationType === 'view') {
       this.send({
@@ -257,7 +257,7 @@ export class DataSourcePane extends PureComponent<
   renderDetail = () => {
     const { current } = this.state
     const { dataSourceTypes = [], importPlugins = [] } = this.props
-    let content = null
+    let content: React.ReactNode = null
 
     if (current.matches('detail.edit')) {
       content = (

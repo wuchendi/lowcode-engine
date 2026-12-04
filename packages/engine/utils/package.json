@@ -39,11 +39,8 @@
   "dependencies": {
     "@cdlab996/lowcode-types": "workspace:*",
     "classnames": "catalog:shared",
-    "events": "catalog:shared",
     "lodash": "catalog:shared",
-    "mobx": "catalog:shared",
-    "prop-types": "catalog:shared",
-    "react-is": "catalog:react"
+    "mobx": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",

@@ -137,7 +137,7 @@ export class DataSourceImport extends PureComponent<
     return (
       <div className="lowcode-plugin-datasource-import-plugin-code">
         <MonacoEditor
-          theme="vs-vision"
+          theme="vs"
           width={800}
           height={400}
           value={code}

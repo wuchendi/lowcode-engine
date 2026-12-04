@@ -1,19 +1,19 @@
-import type { ComponentLifecycle, CSSProperties } from 'react'
 import type {
   BuiltinSimulatorHost,
   BuiltinSimulatorRenderer,
 } from '@cdlab996/lowcode-designer'
 import type {
-  RequestHandler,
+  IPublicTypeJSONObject,
   IPublicTypeNodeSchema,
   IPublicTypeRootSchema,
-  IPublicTypeJSONObject,
+  RequestHandler,
 } from '@cdlab996/lowcode-types'
+import type { ComponentLifecycle, CSSProperties } from 'react'
 
 export type ISchema = IPublicTypeNodeSchema | IPublicTypeRootSchema
 
 /*
- ** Duck typed component type supporting both react and rax
+ ** Structural type of a React class component
  */
 interface IGeneralComponent<P = {}, S = {}, SS = any>
   extends ComponentLifecycle<P, S, SS> {
@@ -127,8 +127,7 @@ export interface IRendererProps {
   locale?: string
 
   /**
-   * 多语言语料
-   * 配置规范参见《低代码搭建组件描述协议》https://lowcode-engine.cn/lowcode 中 2.6 国际化多语言支持
+   * i18n messages, as described in the component description protocol (2.6 i18n)
    * */
   messages?: Record<string, any>
 
@@ -136,8 +135,8 @@ export interface IRendererProps {
   appHelper?: IRendererAppHelper
 
   /**
-   * 配置规范参见《低代码搭建组件描述协议》https://lowcode-engine.cn/lowcode
-   * 主要在搭建场景中使用，用于提升用户搭建体验。
+   * Components map, as described in the component description protocol.
+   * Used while designing to improve the editing experience.
    *
    * > 在生产环境下不需要设置
    */

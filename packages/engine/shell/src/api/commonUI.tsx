@@ -1,3 +1,9 @@
+import type { IEditor } from '@cdlab996/lowcode-editor-core'
+import { HelpTip, Title as InnerTitle } from '@cdlab996/lowcode-editor-core'
+import {
+  createSettingFieldView,
+  PopupContext,
+} from '@cdlab996/lowcode-editor-skeleton'
 import type {
   IPublicApiCommonUI,
   IPublicModelPluginContext,
@@ -6,8 +12,7 @@ import type {
   IPublicTypeContextMenuAction,
   IPublicTypeCustomView,
 } from '@cdlab996/lowcode-types'
-import type { IEditor } from '@cdlab996/lowcode-editor-core'
-import { HelpTip, Title as InnerTitle } from '@cdlab996/lowcode-editor-core'
+import { createIcon } from '@cdlab996/lowcode-utils'
 import {
   Breadcrumb,
   Button,
@@ -20,6 +25,7 @@ import {
   Input,
   InputNumber,
   Modal,
+  message,
   Pagination,
   Popover,
   Radio,
@@ -34,20 +40,14 @@ import {
   Tree,
   TreeSelect,
   Upload,
-  message,
 } from 'antd'
-import {
-  createSettingFieldView,
-  PopupContext,
-} from '@cdlab996/lowcode-editor-skeleton'
-import { createIcon } from '@cdlab996/lowcode-utils'
+import type { ReactElement } from 'react'
 import { ContextMenu } from '../components/context-menu'
 import {
   editorSymbol,
   settingFieldSymbol,
   settingTopEntrySymbol,
 } from '../symbols'
-import type { ReactElement } from 'react'
 
 export class CommonUI implements IPublicApiCommonUI {
   [editorSymbol]: IEditor

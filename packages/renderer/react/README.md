@@ -1,6 +1,6 @@
 # @cdlab996/lowcode-react-renderer
 
-React renderer of the LowCode Engine, also as a browser bundle (window.AliLowCodeReactRenderer).
+React renderer of the LowCode Engine, also as a browser bundle (window.LowCodeReactRenderer).
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).
 
