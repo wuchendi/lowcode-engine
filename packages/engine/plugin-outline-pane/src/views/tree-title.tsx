@@ -13,13 +13,12 @@ import {
   EyeOutlined,
   LockOutlined,
   RetweetOutlined,
-  RightOutlined,
   SettingOutlined,
   UnlockOutlined,
 } from '@ant-design/icons'
-import { Tooltip } from 'antd'
+import { Input, Tooltip } from 'antd'
 
-function emitOutlineEvent(
+export function emitOutlineEvent(
   event: IPublicApiEvent,
   type: string,
   treeNode: TreeNode,
@@ -40,10 +39,8 @@ function emitOutlineEvent(
 export default class TreeTitle extends PureComponent<{
   treeNode: TreeNode
   isModal?: boolean
-  expanded: boolean
   hidden: boolean
   locked: boolean
-  expandable: boolean
 }> {
   state: {
     editing: boolean
@@ -62,8 +59,6 @@ export default class TreeTitle extends PureComponent<{
     matchSelf: false,
   }
 
-  private lastInput?: HTMLInputElement
-
   private enableEdit = (e: MouseEvent) => {
     e.preventDefault()
     this.setState({
@@ -75,7 +70,6 @@ export default class TreeTitle extends PureComponent<{
     this.setState({
       editing: false,
     })
-    this.lastInput = undefined
   }
 
   private saveEdit = (
@@ -100,16 +94,6 @@ export default class TreeTitle extends PureComponent<{
     if (e.keyCode === 27) {
       this.cancelEdit()
     }
-  }
-
-  private setCaret = (input: HTMLInputElement | null) => {
-    if (!input || this.lastInput === input) {
-      return
-    }
-    input.focus()
-    input.select()
-    // 光标定位最后一个
-    // input.selectionStart = input.selectionEnd;
   }
 
   componentDidMount() {
@@ -177,15 +161,6 @@ export default class TreeTitle extends PureComponent<{
       : []
     const isNodeParent = node.isParentalNode
     const isContainer = node.isContainerNode
-    let style: any
-    if (isCNode) {
-      const { depth } = treeNode
-      const indent = depth * 12
-      style = {
-        paddingLeft: indent + (isModal ? 12 : 0),
-        marginLeft: -indent,
-      }
-    }
     const Extra = pluginContext.extraTitle
     const { intlNode, commonUI, config } = pluginContext
     const { Title } = commonUI
@@ -205,7 +180,6 @@ export default class TreeTitle extends PureComponent<{
     return (
       <div
         className={classNames('tree-node-title', { editing })}
-        style={style}
         data-id={treeNode.nodeId}
         onClick={() => {
           if (isModal) {
@@ -239,21 +213,16 @@ export default class TreeTitle extends PureComponent<{
             <CheckCircleOutlined className="tree-node-modal-radio" />
           </div>
         )}
-        {isCNode && (
-          <ExpandBtn
-            expandable={this.props.expandable}
-            expanded={this.props.expanded}
-            treeNode={treeNode}
-          />
-        )}
         <div className="tree-node-icon">{createIcon(treeNode.icon)}</div>
         <div className="tree-node-title-label">
           {editing ? (
-            <input
+            <Input
+              size="small"
+              autoFocus
               className="tree-node-title-input"
               defaultValue={this.state.title}
+              onFocus={(e) => e.target.select()}
               onBlur={this.saveEdit}
-              ref={this.setCaret}
               onKeyUp={this.handleKeyUp}
             />
           ) : (
@@ -392,37 +361,6 @@ class HideBtn extends PureComponent<
           {hidden ? <EyeOutlined /> : <EyeInvisibleOutlined />}
         </div>
       </Tooltip>
-    )
-  }
-}
-
-class ExpandBtn extends PureComponent<{
-  treeNode: TreeNode
-  expanded: boolean
-  expandable: boolean
-}> {
-  render() {
-    const { treeNode, expanded, expandable } = this.props
-    if (!expandable) {
-      return <i className="tree-node-expand-placeholder" />
-    }
-    return (
-      <div
-        className="tree-node-expand-btn"
-        onClick={(e) => {
-          if (expanded) {
-            e.stopPropagation()
-          }
-          emitOutlineEvent(
-            treeNode.pluginContext.event,
-            expanded ? 'collapse' : 'expand',
-            treeNode,
-          )
-          treeNode.setExpanded(!expanded)
-        }}
-      >
-        <RightOutlined />
-      </div>
     )
   }
 }

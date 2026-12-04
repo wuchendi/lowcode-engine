@@ -23,6 +23,7 @@ import type {
 import { IPublicTypeLocationDetailType } from '@cdlab996/lowcode-types'
 import type TreeNode from './tree-node'
 import { IndentTrack } from '../helper/indent-track'
+import { nodeRow, rowOf, subtreeRect } from '../helper/rows'
 import DwellTimer from '../helper/dwell-timer'
 import type {
   IOutlinePanelPluginContext,
@@ -671,31 +672,24 @@ export class PaneController
     return this._shell.querySelector('.insertion')?.getBoundingClientRect()
   }
 
+  /** The rect of a node's row and its subtree. */
   private getTreeNodeRect(treeNode: TreeNode): DOMRect | undefined {
-    if (!this._shell) {
-      return undefined
-    }
-    return this._shell
-      .querySelector(`.tree-node[data-id="${treeNode.nodeId}"]`)
-      ?.getBoundingClientRect()
+    const row = this._shell && nodeRow(this._shell, treeNode.nodeId)
+    return row ? subtreeRect(row) : undefined
   }
 
+  /** The rect of a node's row. */
   private getTreeTitleRect(treeNode: TreeNode): DOMRect | undefined {
-    if (!this._shell) {
-      return undefined
-    }
-    return this._shell
-      .querySelector(`.tree-node-title[data-id="${treeNode.nodeId}"]`)
-      ?.getBoundingClientRect()
+    const row = this._shell && nodeRow(this._shell, treeNode.nodeId)
+    return row?.getBoundingClientRect()
   }
 
+  /** The rect of a node's slots heading and the slots under it. */
   private getTreeSlotsRect(treeNode: TreeNode): DOMRect | undefined {
-    if (!this._shell) {
-      return undefined
-    }
-    return this._shell
-      .querySelector(`.tree-node-slots[data-id="${treeNode.nodeId}"]`)
-      ?.getBoundingClientRect()
+    const row =
+      this._shell &&
+      rowOf(this._shell, `.tree-node-slots[data-id="${treeNode.nodeId}"]`)
+    return row ? subtreeRect(row) : undefined
   }
 }
 
@@ -725,7 +719,10 @@ function getPosFromEvent(
   if (target.matches('.insertion')) {
     return 'unchanged'
   }
-  const closest = target.closest('[data-id]')
+  // the titled element of the row (its title, or its switcher and indent)
+  const closest =
+    target.closest('[data-id]') ??
+    target.closest('.ant-tree-treenode')?.querySelector('[data-id]')
   if (!closest || !stop.contains(closest)) {
     return null
   }

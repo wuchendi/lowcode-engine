@@ -187,6 +187,13 @@ export default class TreeNode {
   }
 
   constructor(tree: Tree, node: IPublicModelNode) {
+    // every change of a node re-renders the tree
+    const emit = this.event.emit.bind(this.event)
+    this.event.emit = (name, ...args) => {
+      const result = emit(name, ...args)
+      this.tree.notifyChange()
+      return result
+    }
     this.tree = tree
     this.pluginContext = tree.pluginContext
     this._node = node

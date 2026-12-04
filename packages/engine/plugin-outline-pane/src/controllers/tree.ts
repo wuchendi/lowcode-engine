@@ -8,6 +8,24 @@ import type { IOutlinePanelPluginContext, TreeMaster } from './tree-master'
 export class Tree {
   private treeNodesMap = new Map<string, TreeNode>()
 
+  private changeListeners = new Set<() => void>()
+
+  private changeFrame = 0
+
+  /** Calls `fn` (once per frame) when a node of the tree changes. */
+  onChange(fn: () => void): () => void {
+    this.changeListeners.add(fn)
+    return () => this.changeListeners.delete(fn)
+  }
+
+  notifyChange() {
+    if (this.changeFrame) return
+    this.changeFrame = requestAnimationFrame(() => {
+      this.changeFrame = 0
+      for (const fn of this.changeListeners) fn()
+    })
+  }
+
   readonly id: string | undefined
 
   readonly pluginContext: IOutlinePanelPluginContext
@@ -58,6 +76,7 @@ export class Tree {
 
     doc?.onImportSchema(() => {
       this.treeNodesMap = new Map<string, TreeNode>()
+      this.notifyChange()
     })
   }
 
