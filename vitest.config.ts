@@ -119,6 +119,7 @@ export default defineConfig({
       engine('editor-core', 'test/**/*.test.{ts,tsx}'),
       engine('editor-skeleton', 'tests/**/*.test.{ts,tsx}'),
       engine('plugin-command', '__tests__/**/*.test.{ts,tsx}'),
+      engine('shell', 'tests/**/*.test.{ts,tsx}'),
       engine('utils', 'tests/**/*.test.{ts,tsx}', [
         '@testing-library/jest-dom/vitest',
       ]),
