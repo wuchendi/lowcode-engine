@@ -1242,3 +1242,10 @@ test-overhaul and docs-rewrite once the packages are consolidated.
 banners, ArraySetter zero-height loop and purge fixed, vant materials without
 the alicdn font fallback, code generator loaded lazily by its plugin, one
 page-globals plugin in the material builder, `pnpm dev` on turbo watch.
+
+## 2026-12-05 00:00 [decision]
+
+20261204-2200-codegen-parity: a falsy literal `loop` (0, false, '', null,
+undefined) means no loop; any other non-array loop value renders nothing; a
+Fragment with children renders them inline with its condition and loop in
+every runtime and generator; a missing i18n message is '' everywhere.

@@ -1,6 +1,6 @@
 # 20261204-2200-codegen-parity Generated code matches the renderers on the remaining node forms
 
-- **status**: pending
+- **status**: completed
 - **priority**: P2
 - **owner**: (unassigned)
 - **createdAt**: 2026-12-04 22:00
@@ -34,3 +34,12 @@ Aligning generated code with the renderers
 ## Notes
 
 Deferred items of batch 1.
+
+Completed 2026-12-04 (commit `fix: render the remaining node forms the same in
+renderers and generated code`). Decisions: a falsy literal loop means no
+loop; a Fragment with children renders them inline with its condition and
+loop applied in every runtime; the Vue renderer resolves i18n values.
+Follow-up candidates: the Vue 2 generated `<Text>` resolves to the SVG
+`text` element (needs a tag alias for materials named like reserved tags);
+under the Vue 2 compiler the newline before a named slot's `</template>`
+becomes a space before a following default text child.
