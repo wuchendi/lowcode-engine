@@ -6,7 +6,7 @@ import { Designer } from '../../src/designer/designer'
 import formSchema from '../fixtures/schema/form'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 
-describe.only('Project 方法测试', () => {
+describe('Project 方法测试', () => {
   let editor: Editor
   let designer: Designer
   let project: Project

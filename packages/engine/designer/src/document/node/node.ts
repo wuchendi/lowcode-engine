@@ -1320,7 +1320,8 @@ export function insertChild(
     node = container.document?.createNode(nodeSchema)
   } else if (isNode<INode>(thing)) {
     node = thing
-  } else if (isNodeSchema(thing)) {
+  } else if (isNodeSchema(thing) || isDOMText(thing) || isJSExpression(thing)) {
+    // text and expressions become a Leaf node
     node = container.document?.createNode(thing)
   }
 
