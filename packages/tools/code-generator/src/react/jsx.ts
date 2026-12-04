@@ -31,6 +31,13 @@ interface Child {
   code: string
 }
 
+/** A node with a condition other than `true`. */
+const conditional = (node: unknown) =>
+  isPlainObject(node) &&
+  node.condition !== undefined &&
+  node.condition !== null &&
+  node.condition !== true
+
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/
 const ATTRIBUTE = /^[A-Za-z_$][\w$-]*$/
 /** Text that reads the same as JSX text. */
@@ -51,6 +58,8 @@ const NAMESPACES: Record<string, string> = {
  */
 export class JsxBuilder {
   readonly components = new Map<string, ResolvedComponent>()
+  /** A looped Fragment uses `Fragment` of `react` (for its key). */
+  usesFragment = false
   /** Loop arguments and slot params, innermost last. */
   private readonly scopes: string[][] = []
 
@@ -201,28 +210,39 @@ export class JsxBuilder {
       return { kind: 'expression', code: this.value(node) }
     if (!isPlainObject(node) || typeof node.componentName !== 'string')
       return null
-    const schema = node as unknown as NodeSchema
+    let schema = node as unknown as NodeSchema
     if (schema.condition === false) return null
+    // Like the renderer, a string `text` is the children of a Text
+    if (
+      schema.componentName === 'Text' &&
+      typeof schema.props?.text === 'string'
+    )
+      schema = { ...schema, children: [schema.props.text] }
     if (schema.componentName === 'Leaf') {
       return { kind: 'expression', code: this.fragment(schema.children) }
     }
 
-    const hasCondition =
-      schema.condition !== undefined &&
-      schema.condition !== null &&
-      schema.condition !== true
+    const hasCondition = conditional(schema)
+    const fragment = this.fragmentChildren(schema)
     // The renderer evaluates the condition of a loop node for each item
     const build = (key?: string) => {
-      const element = this.element(schema, key)
+      const element = fragment
+        ? this.fragmentElement(fragment, key)
+        : this.element(schema, key)
       return hasCondition
         ? `!!(${this.value(schema.condition)}) && ${element}`
         : element
     }
-    if (schema.loop !== undefined && schema.loop !== null) {
+    // Like the renderer, a falsy literal loop renders the node once
+    if (schema.loop) {
       const args = loopArgsOf(schema)
+      // Like the renderer, only an array iterates
+      const value = this.value(schema.loop)
       const list = Array.isArray(schema.loop)
-        ? this.value(schema.loop)
-        : `(${this.value(schema.loop)} || [])`
+        ? value
+        : isJSExpression(schema.loop)
+          ? `(Array.isArray(${value}) ? ${value} : [])`
+          : '[]'
       const item = this.withScope(args, () => build(args[1]))
       return {
         kind: 'expression',
@@ -238,9 +258,33 @@ export class JsxBuilder {
     if (children === undefined || children === null || children === '')
       return []
     const list = Array.isArray(children) ? children : [children]
-    return list
-      .map((child) => this.node(child))
-      .filter((child): child is Child => !!child)
+    return list.flatMap((child) => {
+      // Without a condition or a loop, a Fragment's children render inline
+      const fragment = this.fragmentChildren(child)
+      if (fragment && !conditional(child) && !(child as NodeSchema).loop)
+        return this.children(fragment)
+      const built = this.node(child)
+      return built ? [built] : []
+    })
+  }
+
+  /**
+   * A Fragment with a condition or a loop: its children in `<>...</>`, or in
+   * a keyed `<Fragment>` inside a loop.
+   */
+  private fragmentElement(children: unknown, key?: string) {
+    const content = this.content(this.children(children))
+    if (!key) return `<>${content}</>`
+    this.usesFragment = true
+    return `<Fragment key={${key}}>${content}</Fragment>`
+  }
+
+  /** The children of a Fragment that has some: the renderer renders them. */
+  private fragmentChildren(node: unknown) {
+    if (!isPlainObject(node) || node.componentName !== 'Fragment') return
+    const { slots, children } = splitNodeSchema(node as unknown as NodeSchema)
+    if (slots.default) return slots.default.children
+    return children.length ? children : undefined
   }
 
   /** Children as JSX content. */

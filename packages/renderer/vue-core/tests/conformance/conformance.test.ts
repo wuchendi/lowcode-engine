@@ -10,8 +10,10 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getAdapter } from '@cdlab996/lowcode-vue-core'
+import { moduleRunnerTransform } from 'vite'
 import { afterEach, describe, expect, it } from 'vitest'
 import * as Vue from 'vue'
+import pageContext from '../../../../tools/code-generator/src/lowcode/index.js?raw'
 import { TemplateBuilder } from '../../../../tools/code-generator/src/template'
 import type {
   MountedRenderer,
@@ -39,6 +41,48 @@ const vueDir = realpathSync(
 const compiler = createRequire(import.meta.url)(
   join(vueDir, 'compiler-sfc/index.js'),
 )
+
+/** `src/lowcode/project.js` of the generated project: the fixture messages. */
+const project = {
+  locale: 'zh-CN',
+  messages: {} as Record<string, Record<string, string>>,
+  utils: {},
+  constants: {},
+}
+
+/**
+ * `i18n` of the page context generated projects get (`src/lowcode/index.js`
+ * as it is copied), run with `project` as its `./project`.
+ */
+const { i18n } = await (async () => {
+  const imports: Record<string, unknown> = {
+    vue: Vue,
+    './project': project,
+    './data-source': { createDataSourceManager: () => ({}) },
+  }
+  const exports: Record<string, unknown> = {}
+  const transformed = await moduleRunnerTransform(
+    pageContext,
+    null,
+    'lowcode/index.js',
+    pageContext,
+  )
+  const AsyncFunction = (async () => {}).constructor as new (
+    ...args: string[]
+  ) => (...args: unknown[]) => Promise<void>
+  await new AsyncFunction(
+    '__vite_ssr_import__',
+    '__vite_ssr_exportName__',
+    '__vite_ssr_exports__',
+    transformed!.code,
+  )(
+    (specifier: string) => imports[specifier],
+    (name: string, get: () => unknown) =>
+      Object.defineProperty(exports, name, { get, enumerable: true }),
+    exports,
+  )
+  return exports as { i18n: (...args: unknown[]) => string }
+})()
 
 /** Calls of the page methods, for both sides. */
 const calls: unknown[][] = []
@@ -73,6 +117,14 @@ const stubs: TestComponentsMap = {
         },
       }),
   }),
+  Text: testComponent({
+    name: 'Text',
+    props: ['text'],
+    render: ({ props, slots }) =>
+      h('p', { class: 'x-text', 'data-text': props.text }, {
+        default: () => (slots.default ? slots.default() : []),
+      } as never),
+  }),
   XButton: testComponent({
     name: 'XButton',
     render: ({ emit, slots }) =>
@@ -91,6 +143,12 @@ interface Fixture {
   click?: string[]
   /** Vue versions the fixture applies to. */
   vue?: (2 | 3)[]
+  /** Root schema holding the node (default `Page`). */
+  root?: 'Block'
+  /** Messages by locale; the page locale is `zh-CN`. */
+  i18n?: Record<string, Record<string, string>>
+  /** Also compares the raw text, whitespace included. */
+  exact?: boolean
 }
 
 const expr = (value: string) => ({ type: 'JSExpression', value })
@@ -103,6 +161,238 @@ const fixtures: Fixture[] = [
     name: 'text and expressions',
     node: { componentName: 'div', children: ['Hello', expr('this.name')] },
     state: { name: 'Ada' },
+  },
+  {
+    name: 'text with a trailing space before an expression',
+    node: { componentName: 'div', children: ['Hello ', expr('this.name')] },
+    state: { name: 'Ada' },
+    exact: true,
+  },
+  {
+    name: 'text with a leading space after an expression',
+    node: { componentName: 'div', children: [expr('this.name'), ' world'] },
+    state: { name: 'Ada' },
+    exact: true,
+  },
+  {
+    name: 'texts with spaces around an expression',
+    node: { componentName: 'div', children: ['a ', expr('this.name'), ' b'] },
+    state: { name: 'Ada' },
+    exact: true,
+  },
+  {
+    name: 'text with inner multiple spaces',
+    node: { componentName: 'div', children: ['a   b'] },
+    exact: true,
+  },
+  {
+    name: 'spaced text with markup and mustache characters',
+    node: { componentName: 'div', children: [' a<b> {{ c }} & d '] },
+    exact: true,
+  },
+  {
+    name: 'a whitespace-only text between two elements',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', children: 'a' },
+        ' ',
+        { componentName: 'span', children: 'b' },
+      ],
+    },
+    exact: true,
+  },
+  {
+    name: 'Fragment children inline among siblings',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', children: 'before' },
+        {
+          componentName: 'Fragment',
+          children: [
+            { componentName: 'span', children: 'a' },
+            { componentName: 'span', children: 'b' },
+          ],
+        },
+        { componentName: 'span', children: 'after' },
+      ],
+    },
+  },
+  {
+    name: 'Fragment with an expression child',
+    node: {
+      componentName: 'div',
+      children: [
+        'Hello',
+        {
+          componentName: 'Fragment',
+          children: [
+            expr('this.name'),
+            { componentName: 'span', children: '!' },
+          ],
+        },
+      ],
+    },
+    state: { name: 'Ada' },
+  },
+  {
+    name: 'Fragment with a condition',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'Fragment',
+          condition: expr('this.flag'),
+          children: [{ componentName: 'span', children: 'shown' }],
+        },
+        {
+          componentName: 'Fragment',
+          condition: expr('!this.flag'),
+          children: [{ componentName: 'span', children: 'hidden' }],
+        },
+        { componentName: 'span', children: 'sibling' },
+      ],
+    },
+    state: { flag: true },
+  },
+  {
+    name: 'Fragment with condition',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'Fragment',
+          condition: false,
+          children: [{ componentName: 'span', children: 'literal' }],
+        },
+        {
+          componentName: 'Fragment',
+          condition: expr('this.flag'),
+          children: [
+            { componentName: 'span', children: 'shown' },
+            { componentName: 'span', children: '!' },
+          ],
+        },
+        {
+          componentName: 'Fragment',
+          condition: expr('!this.flag'),
+          children: [{ componentName: 'span', children: 'hidden' }],
+        },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+    state: { flag: true },
+  },
+  {
+    name: 'Fragment with a loop (children once per item)',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'Fragment',
+          loop: expr('this.list'),
+          loopArgs: ['row', 'i'],
+          children: [
+            { componentName: 'span', children: [expr('row.name')] },
+            { componentName: 'div', children: [expr('i')] },
+          ],
+        },
+        { componentName: 'span', children: 'sibling' },
+      ],
+    },
+    state: { list: [{ name: 'a' }, { name: 'b' }] },
+  },
+  {
+    name: 'Fragment with a condition and a loop',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'Fragment',
+          condition: expr('this.flag'),
+          loop: expr('this.list'),
+          children: [{ componentName: 'span', children: [expr('item')] }],
+        },
+        {
+          componentName: 'Fragment',
+          condition: expr('!this.flag'),
+          loop: expr('this.list'),
+          children: [{ componentName: 'div', children: [expr('item')] }],
+        },
+      ],
+    },
+    state: { flag: true, list: [1, 2] },
+  },
+  {
+    name: 'Fragment with a non-array loop (renders nothing)',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'Fragment',
+          loop: expr('this.n'),
+          children: [{ componentName: 'span', children: [expr('item')] }],
+        },
+        { componentName: 'span', children: 'sibling' },
+      ],
+    },
+    state: { n: 3 },
+  },
+  {
+    name: 'Fragment as the only content of a slot (inline, no wrapper)',
+    node: {
+      componentName: 'XBox',
+      props: {
+        header: {
+          type: 'JSSlot',
+          params: ['scope'],
+          value: [
+            {
+              componentName: 'Fragment',
+              children: [
+                { componentName: 'span', children: [expr('scope.label')] },
+                { componentName: 'span', children: 'h' },
+              ],
+            },
+          ],
+        },
+      },
+    },
+  },
+  {
+    name: 'Fragment as a Block root (Vue 2: inside the Block <div>)',
+    root: 'Block',
+    node: {
+      componentName: 'Fragment',
+      children: [
+        { componentName: 'span', children: [expr('this.name')] },
+        { componentName: 'span', children: 'b' },
+      ],
+    },
+    state: { name: 'Ada' },
+  },
+  {
+    name: 'looped Fragment as a Block root (Vue 2: inside the Block <div>)',
+    root: 'Block',
+    node: {
+      componentName: 'Fragment',
+      loop: expr('this.list'),
+      children: [{ componentName: 'span', children: [expr('item')] }],
+    },
+    state: { list: [1, 2] },
+  },
+  {
+    name: 'Text with props.text (prop, no renderer rule on Vue)',
+    // Vue 2 resolves a `<Text>` tag to the reserved SVG `text` element
+    vue: [3],
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'Text', props: { text: 'hello' } },
+        { componentName: 'Text', props: { text: 'over' }, children: 'kept' },
+      ],
+    },
   },
   {
     name: 'conditions',
@@ -154,6 +444,126 @@ const fixtures: Fixture[] = [
       ],
     },
     state: { flag: false, list: [1, 2] },
+  },
+  {
+    name: 'a loop evaluating to a number (renders nothing)',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'span',
+          loop: expr('this.n'),
+          children: [expr('item')],
+        },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+    state: { n: 3, obj: { a: 1, b: 2 }, str: 'ab', none: null },
+  },
+  {
+    name: 'a loop evaluating to a plain object (renders nothing)',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'span',
+          loop: expr('this.obj'),
+          children: [expr('item')],
+        },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+    state: { n: 3, obj: { a: 1, b: 2 }, str: 'ab', none: null },
+  },
+  {
+    name: 'a loop evaluating to a string (renders nothing)',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'span',
+          loop: expr('this.str'),
+          children: [expr('item')],
+        },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+    state: { n: 3, obj: { a: 1, b: 2 }, str: 'ab', none: null },
+  },
+  {
+    name: 'a loop evaluating to null (renders nothing)',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'span',
+          loop: expr('this.none'),
+          children: [expr('item')],
+        },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+    state: { n: 3, obj: { a: 1, b: 2 }, str: 'ab', none: null },
+  },
+  {
+    name: 'a literal non-array loop (renders nothing)',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', loop: 3, children: [expr('item')] },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a falsy literal loop 0 (renders once)',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', loop: 0, children: 'once' },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a falsy literal loop false (renders once)',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', loop: false, children: 'once' },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a falsy literal loop of an empty string (renders once)',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', loop: '', children: 'once' },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a falsy literal loop null (renders once)',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', loop: null, children: 'once' },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a falsy literal loop undefined (renders once)',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', loop: undefined, children: 'once' },
+        { componentName: 'div', children: 'sibling' },
+      ],
+    },
   },
   {
     name: 'named slots with params and default children',
@@ -260,6 +670,79 @@ const fixtures: Fixture[] = [
     methods: { onPress: record },
     click: ['.x-button'],
   },
+  {
+    // The renderer resolves no `{ type: 'i18n' }` values; the generated
+    // template calls `i18n(...)` for them, so call it the same way here
+    name: 'i18n in props and children',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'XBox',
+          props: { title: { type: 'i18n', key: 'title' } },
+          children: [
+            { type: 'i18n', key: 'hello', params: { name: 'Ada' } },
+            { type: 'i18n', key: 'missing' },
+          ],
+        },
+        {
+          componentName: 'span',
+          children: [expr('this.i18n("hello", { name: "Bob" })')],
+        },
+      ],
+    },
+    i18n: { 'zh-CN': { title: '标题', hello: '你好 {name}' } },
+  },
+  {
+    name: 'i18n in slot content',
+    node: {
+      componentName: 'XBox',
+      props: {
+        header: {
+          type: 'JSSlot',
+          params: ['scope'],
+          value: [
+            {
+              componentName: 'span',
+              props: { title: { type: 'i18n', key: 'title' } },
+              children: [
+                { type: 'i18n', key: 'hello', params: { name: 'Ada' } },
+              ],
+            },
+            { type: 'i18n', key: 'title' },
+          ],
+        },
+      },
+      children: [
+        {
+          componentName: 'span',
+          children: [{ type: 'i18n', key: 'hello', params: { name: 'Bob' } }],
+        },
+      ],
+    },
+    i18n: { 'zh-CN': { title: '标题', hello: '你好 {name}' } },
+  },
+  {
+    name: 'i18n in looped nodes',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'span',
+          loop: [
+            { type: 'i18n', key: 'title' },
+            { type: 'i18n', key: 'hello', params: { name: 'Ada' } },
+          ],
+          props: { title: { type: 'i18n', key: 'title' } },
+          children: [
+            expr('this.item'),
+            { type: 'i18n', key: 'hello', params: { name: 'Bob' } },
+          ],
+        },
+      ],
+    },
+    i18n: { 'zh-CN': { title: '标题', hello: '你好 {name}' } },
+  },
 ]
 
 /**
@@ -309,9 +792,13 @@ function mountGenerated(fixture: Fixture) {
       throw new Error(message)
     },
   )
-  const template = `<div class="lc-page" style="height: 100%">\n${builder
-    .children([fixture.node], 1)
-    .join('\n')}\n</div>`
+  const template = fixture.root
+    ? builder
+        .root({ componentName: fixture.root, children: [fixture.node] })
+        .template.replace(/^<template>\n|\n<\/template>$/g, '')
+    : `<div class="lc-page" style="height: 100%">\n${builder
+        .children([fixture.node], 1)
+        .join('\n')}\n</div>`
   const compiled = compileGenerated(template)
   const methods = Object.fromEntries(
     Object.entries(fixture.methods ?? {}).map(([name, code]) => [
@@ -323,7 +810,7 @@ function mountGenerated(fixture: Fixture) {
   const component = Vue.defineComponent({
     components,
     data: () => JSON.parse(JSON.stringify(fixture.state ?? {})),
-    methods,
+    methods: { i18n, ...methods },
     ...compiled,
   } as never)
   const container = document.createElement('div')
@@ -361,7 +848,7 @@ describe(`renderer and code generator conformance (Vue ${vueVersion})`, () => {
     it(fixture.name, async () => {
       const rendered: MountedRenderer = await mountRenderer({
         schema: {
-          componentName: 'Page',
+          componentName: fixture.root ?? 'Page',
           id: 'page',
           state: fixture.state ?? {},
           methods: Object.fromEntries(
@@ -373,18 +860,30 @@ describe(`renderer and code generator conformance (Vue ${vueVersion})`, () => {
           children: [fixture.node],
         },
         components: stubs,
+        locale: project.locale,
+        messages: fixture.i18n ?? {},
       })
       cleanups.push(rendered.destroy)
+      for (const locale of Object.keys(project.messages)) {
+        delete project.messages[locale]
+      }
+      Object.assign(project.messages, fixture.i18n)
       const generated = mountGenerated(fixture)
       cleanups.push(generated.destroy)
       await Vue.nextTick()
 
+      // Every root node: a Block may have several (Vue 3)
       const html = () => [
-        normalize(rendered.el.outerHTML),
-        normalize(generated.el.outerHTML),
+        normalize(rendered.el.parentElement!.innerHTML),
+        normalize(generated.el.parentElement!.innerHTML),
       ]
       const [before, generatedBefore] = html()
       expect(generatedBefore, generated.template).toBe(before)
+      if (fixture.exact) {
+        expect(generated.el.textContent, generated.template).toBe(
+          rendered.el.textContent,
+        )
+      }
 
       for (const selector of fixture.click ?? []) {
         const byRenderer: unknown[][] = []

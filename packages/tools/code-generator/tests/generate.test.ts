@@ -99,7 +99,7 @@ describe('generateProject (Vue 3)', async () => {
     )
     expect(home).toContain('Click &quot;me&quot; &lt;now>')
     expect(home).toMatch(
-      /<template v-if="visible">\s*<div v-for="\(row, i\) in list" :key="i">/,
+      /<template v-if="visible">\s*<div v-for="\(row, i\) in \(Array\.isArray\(list\) \? list : \[\]\)" :key="i">/,
     )
     expect(home).toContain('{{ row.name }}')
     expect(home).toMatch(
@@ -433,4 +433,125 @@ describe('sub-components in the manifests', () => {
     expect(page).toContain('const ASelectOption = ASelect.Option')
     expect(page).toMatch(/components: \{[^}]*ASelectOption/)
   })
+})
+
+describe('Fragment', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [{ devMode: 'lowCode', componentName: 'span' }],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        state: { list: [1, 2] },
+        children: [
+          {
+            componentName: 'Fragment',
+            children: [{ componentName: 'span', children: 'a' }],
+          },
+          {
+            componentName: 'Fragment',
+            loop: { type: 'JSExpression', value: 'this.list' },
+            children: [{ componentName: 'span', children: 'b' }],
+          },
+        ],
+      },
+    ],
+  } as unknown as typeof project
+
+  it.each([2, 3] as const)(
+    'renders the children inline, with <template> for a loop (Vue %i)',
+    async (vue) => {
+      const { files, warnings } = await generateProject(schema, {
+        framework: 'vue',
+        vue,
+        packages,
+      })
+      const page = files['src/pages/index.vue']
+      expect(warnings).toEqual([])
+      expect(page).not.toContain('Fragment')
+      expect(page).toMatch(
+        vue === 3
+          ? /<template v-for="\(item, index\) in [^"]+" :key="index">/
+          : /<template v-for="\(item, index\) in [^"]+">/,
+      )
+      expect(compileErrors('src/pages/index.vue', page)).toEqual([])
+    },
+  )
+})
+
+describe('falsy literal loops', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [{ devMode: 'lowCode', componentName: 'span' }],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        children: [0, false, ''].map((loop) => ({
+          componentName: 'span',
+          loop,
+          children: 'once',
+        })),
+      },
+    ],
+  } as unknown as typeof project
+
+  it.each([{ framework: 'vue', vue: 3 }, { framework: 'react' }] as const)(
+    'render the node once, without a loop ($framework)',
+    async (options) => {
+      const { files, warnings } = await generateProject(schema, {
+        ...options,
+        packages,
+      })
+      expect(warnings).toEqual([])
+      const page = Object.entries(files).find(([path]) =>
+        path.startsWith('src/pages/'),
+      )![1]
+      expect(page).not.toMatch(/v-for|\.map\(/)
+      expect(page.match(/<span>once<\/span>/g)).toHaveLength(3)
+    },
+  )
+})
+
+describe('text whitespace', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [{ devMode: 'lowCode', componentName: 'span' }],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        state: { name: 'Ada' },
+        children: [
+          {
+            componentName: 'span',
+            children: [
+              'Hello ',
+              { type: 'JSExpression', value: 'this.name' },
+              ' <and> }} ',
+            ],
+          },
+        ],
+      },
+    ],
+  } as unknown as typeof project
+
+  it.each([false, true])(
+    'keeps significant whitespace (formatted: %s)',
+    async (format) => {
+      const { files, warnings } = await generateProject(schema, {
+        framework: 'vue',
+        vue: 3,
+        packages,
+        format,
+      })
+      const page = files['src/pages/index.vue']
+      expect(warnings).toEqual([])
+      expect(page.replace(/'/g, '"')).toContain(
+        '<span>{{ "Hello " }}{{ name }}{{ " \\u003cand> \\u007d\\u007d " }}</span>',
+      )
+      expect(compileErrors('src/pages/index.vue', page)).toEqual([])
+    },
+  )
 })

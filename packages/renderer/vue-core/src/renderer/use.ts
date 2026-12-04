@@ -8,6 +8,7 @@ import {
   ensureArray,
   isEventKey,
   isFunction,
+  isI18nData,
   isJSExpression,
   isJSFunction,
   isJSSlot,
@@ -163,20 +164,30 @@ export function useLeaf(
     // 若 schema 不为 IPublicTypeNodeSchema，则直接渲染
     if (isString(schema)) {
       return adapter.text(schema as unknown as string)
-    } else if (isJSExpression(schema)) {
-      const result = parseExpression(schema, mergedScope)
+    } else if (isJSExpression(schema) || isI18nData(schema)) {
+      const result = parseSchema(schema, mergedScope)
       return adapter.text(toDisplayString(result))
     }
 
     const nodeSchema = schema as IPublicTypeNodeSchema
+    const state = resolveState(nodeSchema)
+
+    // A Fragment with children renders them inline, without a component
+    const fragment =
+      !comp &&
+      nodeSchema.componentName === 'Fragment' &&
+      Array.isArray(state.slots.default) &&
+      state.slots.default.length
+        ? state.slots.default
+        : null
 
     // 若不传入 comp，则根据节点的 componentName 推断
-    if (!comp) {
+    if (!comp && !fragment) {
       // read at render time: the component map may be replaced
       comp = context.components[nodeSchema.componentName]
     }
 
-    if (!comp) {
+    if (!comp && !fragment) {
       return adapter.h('div', null, {
         default: () => [
           adapter.text(`component not found: ${nodeSchema.componentName}`),
@@ -185,11 +196,13 @@ export function useLeaf(
     }
 
     const target = isDesignMode && nodeSchema.id ? getNode(nodeSchema.id) : null
-    const baseKey =
+    const keySuffix =
+      (mergedScope as { __keySuffix?: string }).__keySuffix ?? ''
+    const nodeKey =
       target && nodeSchema.id
         ? store.keyOf(nodeSchema.id, target)
         : nodeSchema.id
-    const state = resolveState(nodeSchema)
+    const baseKey = nodeKey && nodeKey + keySuffix
     const { hidden, condition, loop, loopArgs } = state
     if (hidden) return null
     if (
@@ -199,10 +212,18 @@ export function useLeaf(
     )
       return null
 
-    const nodeComp = comp
-    const renderNode = (key: string | undefined, scope: RuntimeScope) => {
+    const nodeComp = comp ?? null
+    const renderNode = (
+      key: string | undefined,
+      scope: RuntimeScope,
+    ): VNode | VNode[] => {
       // A scope change (new bindings) renders the node again
       void scopeVersion.value
+      if (fragment) {
+        return fragment.flatMap((child) =>
+          ensureArray(renderComp(child, null, undefined, scope)),
+        )
+      }
       const ctx: NodeContext = { scope, node: target, comp: nodeComp }
       const extraProps =
         isDesignMode && key !== undefined
@@ -210,7 +231,7 @@ export function useLeaf(
           : undefined
       const slots = buildSlots(state.slots, ctx)
       return adapter.h(
-        nodeComp,
+        nodeComp!,
         { ...buildProps(state.props, ctx, extraProps), key },
         // Passed slots make Vue update the component on every parent render
         Object.keys(slots).length ? slots : undefined,
@@ -227,7 +248,7 @@ export function useLeaf(
 
     const offset = mergedScope.__loopRefOffset ?? 0
     const [itemKey, indexKey] = loopArgs
-    return items.map((item, index) =>
+    return items.flatMap((item, index) =>
       renderNode(
         `${baseKey}-${index}`,
         mergeScope(mergedScope, {
@@ -236,6 +257,9 @@ export function useLeaf(
           __loopScope: true,
           __loopRefIndex: offset + index,
           __loopRefOffset: items.length * index,
+          // The children of a looped Fragment repeat in one parent: keep
+          // their keys apart
+          ...(fragment && { __keySuffix: `${keySuffix}-${index}` }),
         }),
       ),
     )
@@ -256,6 +280,9 @@ export function useLeaf(
     if (isJSExpression(schema) || isJSFunction(schema)) {
       // 处理表达式和函数
       return parseExpression(schema, scope)
+    } else if (isI18nData(schema)) {
+      // The message of the current locale
+      return parseSchema(schema, scope)
     } else if (isJSSlot(schema)) {
       // 处理属性插槽
       let slotParams: string[]

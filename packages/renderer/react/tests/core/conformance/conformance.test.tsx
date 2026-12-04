@@ -50,6 +50,11 @@ const stubs: Record<string, React.ElementType> = {
       {children}
     </button>
   ),
+  Text: ({ text, children }: any) => (
+    <p className="x-text" data-text={text}>
+      {children}
+    </p>
+  ),
   XList: ({ items, renderItem }: any) => (
     <ul>
       {(items as unknown[]).map((item, index) => (
@@ -71,6 +76,8 @@ interface Fixture {
   click?: string[]
   /** JSON bodies of `fetch`, by URL. */
   fetch?: Record<string, unknown>
+  /** Text content both sides must show. */
+  text?: string
 }
 
 const fixtures: Fixture[] = [
@@ -166,6 +173,121 @@ const fixtures: Fixture[] = [
         },
       ],
     },
+  },
+  {
+    name: 'a loop evaluating to a number (renders nothing)',
+    page: {
+      state: { n: 3, obj: { a: 1, b: 2 }, str: 'ab', none: null },
+      children: [
+        {
+          componentName: 'span',
+          loop: expr('this.state.n'),
+          children: [expr('this.item')],
+        },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a loop evaluating to a plain object (renders nothing)',
+    page: {
+      state: { n: 3, obj: { a: 1, b: 2 }, str: 'ab', none: null },
+      children: [
+        {
+          componentName: 'span',
+          loop: expr('this.state.obj'),
+          children: [expr('this.item')],
+        },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a loop evaluating to a string (renders nothing)',
+    page: {
+      state: { n: 3, obj: { a: 1, b: 2 }, str: 'ab', none: null },
+      children: [
+        {
+          componentName: 'span',
+          loop: expr('this.state.str'),
+          children: [expr('this.item')],
+        },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a loop evaluating to null (renders nothing)',
+    page: {
+      state: { n: 3, obj: { a: 1, b: 2 }, str: 'ab', none: null },
+      children: [
+        {
+          componentName: 'span',
+          loop: expr('this.state.none'),
+          children: [expr('this.item')],
+        },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a literal non-array loop (renders nothing)',
+    page: {
+      children: [
+        { componentName: 'span', loop: 3, children: [expr('this.item')] },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+  },
+  {
+    name: 'a falsy literal loop 0 (renders once)',
+    page: {
+      children: [
+        { componentName: 'span', loop: 0, children: 'once' },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+    text: 'oncesibling',
+  },
+  {
+    name: 'a falsy literal loop false (renders once)',
+    page: {
+      children: [
+        { componentName: 'span', loop: false, children: 'once' },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+    text: 'oncesibling',
+  },
+  {
+    name: 'a falsy literal loop of an empty string (renders once)',
+    page: {
+      children: [
+        { componentName: 'span', loop: '', children: 'once' },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+    text: 'oncesibling',
+  },
+  {
+    name: 'a falsy literal loop null (renders once)',
+    page: {
+      children: [
+        { componentName: 'span', loop: null, children: 'once' },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+    text: 'oncesibling',
+  },
+  {
+    name: 'a falsy literal loop undefined (renders once)',
+    page: {
+      children: [
+        { componentName: 'span', loop: undefined, children: 'once' },
+        { componentName: 'b', children: 'sibling' },
+      ],
+    },
+    text: 'oncesibling',
   },
   {
     name: 'named slots with and without params',
@@ -358,6 +480,124 @@ const fixtures: Fixture[] = [
       'zh-CN': { title: '标题', hello: '你好 {name}' },
       'en-US': { title: 'Title', hello: 'Hello {name}' },
     },
+  },
+  {
+    name: 'Fragment with static children (inline, no wrapper)',
+    page: {
+      children: [
+        {
+          componentName: 'Fragment',
+          children: [
+            { componentName: 'span', children: 'a' },
+            'text',
+            { componentName: 'b', children: 'b' },
+          ],
+        },
+      ],
+    },
+    text: 'atextb',
+  },
+  {
+    name: 'Fragment with an expression child',
+    page: {
+      state: { name: 'Ada' },
+      children: [
+        { componentName: 'Fragment', children: expr('this.state.name') },
+      ],
+    },
+    text: 'Ada',
+  },
+  {
+    name: 'Fragment nested in a parent with siblings',
+    page: {
+      children: [
+        {
+          componentName: 'div',
+          children: [
+            { componentName: 'i', children: 'before' },
+            {
+              componentName: 'Fragment',
+              children: [
+                { componentName: 'span', children: 'x' },
+                { componentName: 'span', children: 'y' },
+              ],
+            },
+            { componentName: 'i', children: 'after' },
+          ],
+        },
+      ],
+    },
+    text: 'beforexyafter',
+  },
+  {
+    name: 'Fragment with condition',
+    page: {
+      state: { flag: true },
+      children: [
+        {
+          componentName: 'Fragment',
+          condition: false,
+          children: [{ componentName: 'span', children: 'literal' }],
+        },
+        {
+          componentName: 'Fragment',
+          condition: expr('this.state.flag'),
+          children: [
+            { componentName: 'span', children: 'shown' },
+            { componentName: 'b', children: '!' },
+          ],
+        },
+        {
+          componentName: 'Fragment',
+          condition: expr('!this.state.flag'),
+          children: [{ componentName: 'span', children: 'hidden' }],
+        },
+        { componentName: 'i', children: 'sibling' },
+      ],
+    },
+    text: 'shown!sibling',
+  },
+  {
+    name: 'Fragment with loop',
+    page: {
+      state: { list: [{ name: 'a' }, { name: 'b' }] },
+      children: [
+        {
+          componentName: 'Fragment',
+          loop: expr('this.state.list'),
+          loopArgs: ['row', 'i'],
+          children: [
+            { componentName: 'span', children: [expr('this.row.name')] },
+            { componentName: 'i', children: [expr('this.i')] },
+          ],
+        },
+        {
+          componentName: 'Fragment',
+          loop: expr('this.state.list'),
+          children: [
+            { componentName: 'b', children: [expr('this.item.name')] },
+          ],
+        },
+        { componentName: 'i', children: 'sibling' },
+      ],
+    },
+    text: 'a0b1absibling',
+  },
+  {
+    name: 'Text with props.text (component with the text as children)',
+    page: {
+      state: { n: 1 },
+      children: [
+        { componentName: 'Text', props: { text: 'hello', className: 't' } },
+        {
+          componentName: 'Text',
+          props: { text: 'over' },
+          children: 'ignored',
+        },
+        { componentName: 'Text', props: { text: expr('this.state.n') } },
+      ],
+    },
+    text: 'helloover',
   },
 ]
 
@@ -552,6 +792,9 @@ describe('React renderer and code generator conformance', () => {
       ]
       const [before, generatedBefore] = html()
       expect(generatedBefore, files['src/pages/home.jsx']).toBe(before)
+      if (fixture.text !== undefined) {
+        expect(rendered.el.textContent).toBe(fixture.text)
+      }
       // Both sides requested the same
       const requests = fetch.mock.calls.map(([url]) => String(url)).sort()
       expect(requests.filter((_, i) => i % 2)).toEqual(

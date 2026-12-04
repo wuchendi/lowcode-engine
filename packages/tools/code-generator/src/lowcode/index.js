@@ -35,9 +35,12 @@ function resolve(value, getVm) {
   return value
 }
 
-/** `i18n(key, params)`: the message of the current locale, `{name}` replaced. */
+/**
+ * `i18n(key, params)`: the message of the current locale, `{name}` replaced;
+ * empty without a message, like the renderer.
+ */
 export function i18n(key, params = {}) {
-  const message = (messages[locale] || {})[key] ?? key
+  const message = (messages[locale] || {})[key] || ''
   return String(message).replace(/\{(\w+)\}/g, (match, name) =>
     name in params ? String(params[name]) : match,
   )

@@ -238,7 +238,9 @@ describe('React page components', async () => {
   it('writes conditions and loops with their arguments', () => {
     expect(page).toContain('{!!state.visible && (')
     expect(page).toContain('<Info />')
-    expect(page).toContain('{(state.list || []).map(')
+    expect(page).toContain(
+      '{(Array.isArray(state.list) ? state.list : []).map(',
+    )
     expect(page).toContain('(row, i) =>')
     expect(page).toContain("!!(row.name !== 'x') && (")
     expect(page).toContain('<Tag key={i} color={row.name}>')

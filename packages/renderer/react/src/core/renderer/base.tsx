@@ -574,11 +574,40 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           return
         }
         // 解析占位组件
+        // A Fragment with children renders them inline; like other nodes, a
+        // loop repeats them with the loop arguments in scope and the
+        // condition is evaluated for each item
         if (schema.componentName === 'Fragment' && _children) {
-          const tarChildren = isJSExpression(_children)
-            ? this.__parseExpression(_children, scope)
-            : _children
-          return this.__createVirtualDom(tarChildren, scope, parentInfo)
+          const fragment = schema
+          const renderChildren = (childScope: any) => {
+            if (
+              fragment.condition != null &&
+              !this.__parseData(fragment.condition, childScope)
+            ) {
+              return null
+            }
+            const tarChildren = isJSExpression(_children)
+              ? this.__parseExpression(_children, childScope)
+              : _children
+            return this.__createVirtualDom(tarChildren, childScope, parentInfo)
+          }
+          // A falsy literal loop is no loop: the children render once
+          if (fragment.loop) {
+            const loop = this.__parseData(fragment.loop, scope)
+            if (Array.isArray(loop) && loop.length === 0) return null
+            if (isUseLoop(loop, this.__designModeIsDesign)) {
+              if (!Array.isArray(loop)) return null
+              const [itemArg, indexArg] = loopArgsOf(fragment)
+              return loop.map((item: any, i: number) => {
+                const loopSelf: any = { [itemArg]: item, [indexArg]: i }
+                loopSelf.__proto__ = scope
+                const vdom = renderChildren(loopSelf)
+                // Each item in its own array: its keys stay apart
+                return Array.isArray(vdom) ? vdom : [vdom]
+              })
+            }
+          }
+          return renderChildren(scope)
         }
 
         if (
@@ -625,7 +654,8 @@ export default function baseRendererFactory(): IBaseRenderComponent {
           )
         }
 
-        if (schema.loop != null) {
+        // A falsy literal loop is no loop: the node renders once
+        if (schema.loop) {
           const loop = this.__parseData(schema.loop, scope)
           if (Array.isArray(loop) && loop.length === 0) return null
           const useLoop = isUseLoop(loop, this.__designModeIsDesign)

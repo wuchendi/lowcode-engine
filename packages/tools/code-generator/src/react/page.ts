@@ -84,6 +84,7 @@ export function reactPage(input: ReactPageInput): ReactPageResult {
   let useStateName = 'useState'
   let usePageName = 'usePage'
   let importsUseState = false
+  let importsFragment = false
   let lowcodeImport: AstNode | undefined
   for (const node of program.body as AstNode[]) {
     if (node.type !== 'ImportDeclaration') continue
@@ -98,6 +99,8 @@ export function reactPage(input: ReactPageInput): ReactPageResult {
       } else if (from === 'lowcode') {
         if (imported === 'usePage') usePageName = spec.local.name
       } else {
+        if (imported === 'Fragment' && spec.local.name === 'Fragment')
+          importsFragment = true
         kept.push(code.slice(spec.start, spec.end))
       }
     }
@@ -247,6 +250,9 @@ export function reactPage(input: ReactPageInput): ReactPageResult {
   if (lowcodeImport)
     s.overwrite(lowcodeImport.start, lowcodeImport.end, lowcodeLine)
   const header = [
+    ...(builder.usesFragment && !importsFragment
+      ? ["import { Fragment } from 'react';"]
+      : []),
     ...(lowcodeLine && !lowcodeImport ? [lowcodeLine] : []),
     ...imports.map((line) => `${line};`),
     ...(input.css ? [`import '${input.css}';`] : []),

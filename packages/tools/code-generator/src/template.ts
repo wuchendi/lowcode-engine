@@ -48,8 +48,19 @@ export const BOUND_HANDLER =
 const escapeAttr = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 
+/**
+ * Text as the renderer shows it. Whitespace Vue would condense or the layout
+ * would trim (leading, trailing, runs, other than a space) is kept in an
+ * interpolated string literal.
+ */
 function escapeText(text: string) {
-  if (text.includes('{{')) return `{{ ${JSON.stringify(text)} }}`
+  if (text.includes('{{') || /^\s|\s$|\s\s|[^\S ]/.test(text)) {
+    // `<` and `}` would end the interpolation early
+    const literal = JSON.stringify(text)
+      .replace(/</g, '\\u003c')
+      .replace(/\}/g, '\\u007d')
+    return `{{ ${literal} }}`
+  }
   return text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -171,43 +182,63 @@ export class TemplateBuilder {
     if (children === undefined || children === null || children === '')
       return []
     const list = Array.isArray(children) ? children : [children]
-    return list.map((child) => this.node(child, depth)).filter(Boolean)
+    return list.flatMap((child) => this.node(child, depth)).filter(Boolean)
   }
 
-  node(node: unknown, depth: number): string {
+  /** Top-level entries of a node: several for an inline Fragment. */
+  node(node: unknown, depth: number): string[] {
     const pad = INDENT.repeat(depth)
-    if (typeof node === 'string') return pad + escapeText(node)
+    if (typeof node === 'string') return [pad + escapeText(node)]
     if (typeof node === 'number' || typeof node === 'boolean')
-      return pad + String(node)
+      return [pad + String(node)]
     if (isJSExpression(node) || isI18nData(node))
-      return `${pad}{{ ${this.value(node)} }}`
+      return [`${pad}{{ ${this.value(node)} }}`]
     if (!isPlainObject(node) || typeof node.componentName !== 'string')
-      return ''
+      return []
     const schema = node as unknown as NodeSchema
-    if (schema.condition === false) return ''
+    if (schema.condition === false) return []
 
     if (schema.componentName === 'Leaf')
-      return this.children(splitNodeSchema(schema).children, depth).join('\n')
+      return this.children(splitNodeSchema(schema).children, depth)
 
-    const { tag } = this.resolve(schema.componentName)
+    // A Fragment with children renders them inline, without a component
+    const fragment =
+      schema.componentName === 'Fragment'
+        ? splitNodeSchema(schema).children
+        : []
+    const tag = fragment.length
+      ? 'template'
+      : this.resolve(schema.componentName).tag
     const directives: string[] = []
     const hasCondition =
       schema.condition !== undefined && schema.condition !== true
-    const hasLoop = schema.loop !== undefined && schema.loop !== null
+    // Like the renderer, a falsy literal loop renders the node once
+    const hasLoop = !!schema.loop
     const condition = hasCondition ? this.value(schema.condition) : ''
     if (hasLoop) {
       const [item, index] = loopArgsOf(schema)
-      directives.push(
-        `v-for="(${item}, ${index}) in ${escapeAttr(this.value(schema.loop))}"`,
-      )
-      directives.push(`:key="${index}"`)
+      // Like the renderer, only an array iterates
+      const value = this.value(schema.loop)
+      const list = Array.isArray(schema.loop)
+        ? value
+        : isJSExpression(schema.loop)
+          ? `(Array.isArray(${value}) ? ${value} : [])`
+          : '[]'
+      directives.push(`v-for="(${item}, ${index}) in ${escapeAttr(list)}"`)
+      // Vue 2 cannot key a <template>
+      if (!fragment.length || this.vue === 3) directives.push(`:key="${index}"`)
     } else if (hasCondition) {
       directives.push(`v-if="${escapeAttr(condition)}"`)
     }
+    // A <template> without a directive is a native element in Vue 3
+    if (fragment.length && !directives.length)
+      return this.children(fragment, depth)
 
     const innerDepth = hasLoop && hasCondition ? depth + 1 : depth
     const innerPad = INDENT.repeat(innerDepth)
-    const { attrs, slots, children } = this.props(schema, innerDepth + 1)
+    const { attrs, slots, children } = fragment.length
+      ? { attrs: [], slots: [], children: fragment }
+      : this.props(schema, innerDepth + 1)
     const open = [tag, ...directives, ...attrs].join(' ')
     const body = [...this.children(children, innerDepth + 1), ...slots]
     let element: string
@@ -219,9 +250,11 @@ export class TemplateBuilder {
       element = `${innerPad}<${open}>\n${body.join('\n')}\n${innerPad}</${tag}>`
     }
     // The condition is evaluated before the loop, in the outer scope
-    return hasLoop && hasCondition
-      ? `${pad}<template v-if="${escapeAttr(condition)}">\n${element}\n${pad}</template>`
-      : element
+    return [
+      hasLoop && hasCondition
+        ? `${pad}<template v-if="${escapeAttr(condition)}">\n${element}\n${pad}</template>`
+        : element,
+    ]
   }
 
   /** Template of a root (Page, Block, Component). */
