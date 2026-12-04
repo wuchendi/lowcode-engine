@@ -25,9 +25,6 @@ const meta = {
             componentName: 'ColorSetter',
           },
           {
-            componentName: 'NumberSetter',
-          },
-          {
             componentName: 'JsonSetter',
           },
         ],

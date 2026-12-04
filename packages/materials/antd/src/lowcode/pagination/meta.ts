@@ -33,21 +33,7 @@ const meta = {
           },
           tip: '自定义内部组件',
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'SlotSetter',
-            initialValue: {
-              type: 'JSSlot',
-              value: [],
-            },
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {
@@ -214,20 +200,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
             componentName: 'BoolSetter',
           },
           {
             componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'SlotSetter',
-            initialValue: {
-              type: 'JSSlot',
-              value: [],
-            },
           },
         ],
         supportVariable: true,

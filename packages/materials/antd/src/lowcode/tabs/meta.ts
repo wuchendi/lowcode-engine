@@ -118,36 +118,7 @@ const meta = {
           },
           tip: '自定义指示条的长度和对齐方式',
         },
-        setter: [
-          {
-            componentName: 'RadioGroupSetter',
-            props: {
-              options: [
-                {
-                  title: 'start',
-                  value: 'start',
-                },
-                {
-                  title: 'center',
-                  value: 'center',
-                },
-                {
-                  title: 'end',
-                  value: 'end',
-                },
-              ],
-            },
-          },
-          {
-            componentName: 'NumberSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'FunctionSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {

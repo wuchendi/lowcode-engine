@@ -20,24 +20,7 @@ const meta = {
           },
           tip: 'motion 是否开启折叠动画，icon 自定义折叠图标。可在自定义图标上设置 aria-label 覆盖本地化的控件名称',
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'BoolSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'SlotSetter',
-            initialValue: {
-              type: 'JSSlot',
-              value: [],
-            },
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {

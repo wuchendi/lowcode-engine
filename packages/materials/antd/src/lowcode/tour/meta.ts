@@ -79,14 +79,7 @@ const meta = {
           },
           tip: '控制高亮区域的圆角边框和显示间距',
         },
-        setter: [
-          {
-            componentName: 'NumberSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {
@@ -186,9 +179,6 @@ const meta = {
           tip: '是否启用蒙层，也可传入配置改变蒙层样式和填充色',
         },
         setter: [
-          {
-            componentName: 'StringSetter',
-          },
           {
             componentName: 'BoolSetter',
           },
@@ -305,9 +295,6 @@ const meta = {
           tip: '自定义操作按钮',
         },
         setter: [
-          {
-            componentName: 'NumberSetter',
-          },
           {
             componentName: 'JsonSetter',
           },

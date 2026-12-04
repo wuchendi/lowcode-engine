@@ -398,16 +398,6 @@ const meta = {
           {
             componentName: 'JsonSetter',
           },
-          {
-            componentName: 'FunctionSetter',
-          },
-          {
-            componentName: 'SlotSetter',
-            initialValue: {
-              type: 'JSSlot',
-              value: [],
-            },
-          },
         ],
         supportVariable: true,
         defaultValue: true,

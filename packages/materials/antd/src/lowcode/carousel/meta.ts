@@ -99,9 +99,6 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
             componentName: 'BoolSetter',
           },
           {

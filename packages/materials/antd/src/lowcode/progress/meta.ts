@@ -132,17 +132,7 @@ const meta = {
           },
           tip: '成功进度条相关配置',
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {

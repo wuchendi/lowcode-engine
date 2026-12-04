@@ -62,9 +62,6 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'BoolSetter',
-          },
-          {
             componentName: 'JsonSetter',
           },
           {
@@ -366,9 +363,6 @@ const meta = {
           tip: '自定义子菜单的弹出框',
         },
         setter: [
-          {
-            componentName: 'StringSetter',
-          },
           {
             componentName: 'JsonSetter',
           },

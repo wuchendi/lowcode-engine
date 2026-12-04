@@ -344,16 +344,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'NumberSetter',
-          },
-          {
             componentName: 'BoolSetter',
           },
           {
             componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'FunctionSetter',
           },
         ],
         supportVariable: true,

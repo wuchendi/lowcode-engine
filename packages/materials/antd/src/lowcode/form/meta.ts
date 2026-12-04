@@ -322,21 +322,7 @@ const meta = {
           },
           tip: '配置提示属性',
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'SlotSetter',
-            initialValue: {
-              type: 'JSSlot',
-              value: [],
-            },
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {

@@ -20,17 +20,7 @@ const meta = {
           },
           tip: '设置最多显示相关配置',
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {

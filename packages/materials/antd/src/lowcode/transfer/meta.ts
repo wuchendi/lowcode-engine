@@ -138,21 +138,7 @@ const meta = {
           },
           tip: '各种语言',
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'SlotSetter',
-            initialValue: {
-              type: 'JSSlot',
-              value: [],
-            },
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {
@@ -180,9 +166,6 @@ const meta = {
           tip: '使用分页样式，自定义渲染列表下无效',
         },
         setter: [
-          {
-            componentName: 'NumberSetter',
-          },
           {
             componentName: 'BoolSetter',
           },
@@ -231,9 +214,6 @@ const meta = {
           tip: '自定义顶部多选框标题的集合',
         },
         setter: [
-          {
-            componentName: 'NumberSetter',
-          },
           {
             componentName: 'JsonSetter',
           },
@@ -284,9 +264,6 @@ const meta = {
           tip: '是否显示搜索框，或可对两侧搜索框进行配置',
         },
         setter: [
-          {
-            componentName: 'StringSetter',
-          },
           {
             componentName: 'BoolSetter',
           },

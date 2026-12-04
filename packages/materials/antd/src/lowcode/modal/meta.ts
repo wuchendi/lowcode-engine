@@ -191,14 +191,7 @@ const meta = {
           },
           tip: '对话框内焦点管理的配置',
         },
-        setter: [
-          {
-            componentName: 'BoolSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {

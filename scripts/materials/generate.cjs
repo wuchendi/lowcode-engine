@@ -332,16 +332,21 @@ const ICON_LIBRARY = { 'element-ui': 'element', vant2: 'vant', vant4: 'vant' }
 
 function setterOf(name, row, runtimeProp) {
   const t = (row.type || '').toLowerCase()
+  // the members of the union, not those of an object type in it
+  let top = t
+  while (/\{[^{}]*\}/.test(top)) top = top.replace(/\{[^{}]*\}/g, ' object ')
   const types = new Set()
-  if (/bool/.test(t)) types.add('bool')
-  if (/number/.test(t)) types.add('number')
-  if (/string|date|css/.test(t)) types.add('string')
-  if (/func|=>|\(\)/.test(t)) types.add('function')
-  if (/object|array|\[\]|record|\{|map/.test(t)) types.add('json')
-  if (/vnode|slot|component|render|reactnode|reactelement/.test(t))
+  if (/bool/.test(top)) types.add('bool')
+  if (/number/.test(top)) types.add('number')
+  if (/string|date|css/.test(top)) types.add('string')
+  if (/func|=>|\(\)/.test(top)) types.add('function')
+  if (/object|array|\[\]|record|map/.test(top)) types.add('json')
+  if (/vnode|slot|component|render|reactnode|reactelement/.test(top))
     types.add('slot')
   // a React node is also a string: offer both
-  if (L.react && types.has('slot') && !/=>/.test(t)) types.add('string')
+  const nodeString =
+    L.react && types.has('slot') && !/=>/.test(t) && !types.has('string')
+  if (nodeString) types.add('string')
   if (!types.size && runtimeProp) {
     const rt = [runtimeProp.type ?? runtimeProp].flat()
     for (const x of rt) {
@@ -394,6 +399,16 @@ function setterOf(name, row, runtimeProp) {
       componentName: 'SlotSetter',
       initialValue: { type: 'JSSlot', value: [] },
     })
+  // the string a ReactNode allows comes after the declared types
+  if (nodeString && (types.has('bool') || types.has('number'))) {
+    const at = setters.indexOf('StringSetter')
+    const last = Math.max(
+      setters.indexOf('BoolSetter'),
+      setters.indexOf('NumberSetter'),
+    )
+    if (at !== -1 && at < last)
+      setters.splice(last, 0, ...setters.splice(at, 1))
+  }
   const kind =
     setters[0] === 'BoolSetter'
       ? 'bool'

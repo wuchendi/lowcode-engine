@@ -51,6 +51,11 @@ describe('antd meta setters', () => {
     expect(setterNames(button.htmlType)[0]).toBe('RadioGroupSetter')
   })
 
+  it('puts the declared type before the string a ReactNode allows', () => {
+    // boolean | { delay, icon: ReactNode }
+    expect(setterNames(props('button').loading)[0]).toBe('BoolSetter')
+  })
+
   it('reads boolean and number defaults of props with several setters', () => {
     const button = props('button')
     expect(button.loading.defaultValue).toBe(false)

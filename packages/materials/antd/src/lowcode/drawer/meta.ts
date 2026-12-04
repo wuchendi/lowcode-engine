@@ -35,32 +35,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'RadioGroupSetter',
-            props: {
-              options: [
-                {
-                  title: 'start',
-                  value: 'start',
-                },
-                {
-                  title: 'end',
-                  value: 'end',
-                },
-              ],
-            },
-          },
-          {
             componentName: 'BoolSetter',
           },
           {
             componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'SlotSetter',
-            initialValue: {
-              type: 'JSSlot',
-              value: [],
-            },
           },
         ],
         supportVariable: true,
@@ -152,14 +130,7 @@ const meta = {
           },
           tip: '抽屉内焦点管理的配置',
         },
-        setter: [
-          {
-            componentName: 'BoolSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {
@@ -299,12 +270,6 @@ const meta = {
           tip: '用于设置多层 Drawer 的推动行为',
         },
         setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
-          },
           {
             componentName: 'BoolSetter',
           },

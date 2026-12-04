@@ -220,23 +220,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
-          },
-          {
             componentName: 'BoolSetter',
           },
           {
             componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'SlotSetter',
-            initialValue: {
-              type: 'JSSlot',
-              value: [],
-            },
           },
         ],
         supportVariable: true,

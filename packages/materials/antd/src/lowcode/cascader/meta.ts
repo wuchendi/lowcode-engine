@@ -124,9 +124,6 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
             componentName: 'JsonSetter',
           },
           {

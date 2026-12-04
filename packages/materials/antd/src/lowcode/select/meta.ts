@@ -432,9 +432,6 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'NumberSetter',
-          },
-          {
             componentName: 'JsonSetter',
           },
           {

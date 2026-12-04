@@ -59,14 +59,7 @@ const meta = {
           },
           tip: '设置输入框 id 属性。',
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {

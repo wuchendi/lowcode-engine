@@ -381,10 +381,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'NumberSetter',
           },
           {
-            componentName: 'NumberSetter',
+            componentName: 'StringSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -506,9 +506,6 @@ const meta = {
           tip: '排序函数，本地排序使用一个函数(参考 Array.sort 的 compareFunction)。需要服务端排序可设为 true（单列排序） 或 { multiple: number }（多列排序）',
         },
         setter: [
-          {
-            componentName: 'NumberSetter',
-          },
           {
             componentName: 'BoolSetter',
           },
