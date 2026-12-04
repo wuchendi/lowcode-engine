@@ -160,14 +160,13 @@ no longer matches its package (`readme.cjs --check` reports the same).
   the designer builds on Node 24 and 26, and the E2E checks of the designer, for every push to
   `main` and every pull request.
 - Every public package carries the same version. `pnpm release` runs
-  bumpp with `bump.config.ts`: it bumps `package.json` and
-  `packages/*/*/package.json`, rewrites the `@cdlab996/lowcode-material-builder`
+  bumpp with `bump.config.ts`: it bumps `package.json`,
+  `packages/*/package.json` and `packages/*/*/package.json`, rewrites the `@cdlab996/lowcode-material-builder`
   and `@cdlab996/lowcode-types` ranges in the scaffold templates
   (`packages/tools/create-lowcode/template/vue{2,3}/package.json`), commits
-  all of it, tags `v<version>` and pushes. The globs do not cover
-  `packages/protocol/package.json`: bump it by hand until they do.
+  all of it, tags `v<version>` and pushes.
 - `.github/workflows/release.yml` runs on that tag: it checks that every
-  public `packages/*/*` package has the tag's version, runs the checks, and publishes all of
+  public package (`packages/*` and `packages/*/*`) has the tag's version, runs the checks, and publishes all of
   them (`pnpm publish -r`, dependencies first, versions already on npm
   skipped) through trusted publishing (OIDC).
 - `pnpm check:publint` lints the packed manifests (exports, files, types); CI

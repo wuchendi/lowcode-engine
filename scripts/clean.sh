@@ -9,6 +9,7 @@ DIRS_TO_DELETE=(
   "apps/*/node_modules"
   "apps/*/dist"
   "packages/*/node_modules"
+  "packages/*/dist"
   "packages/*/*/node_modules"
   "packages/*/*/dist"
   "packages/tools/material-builder/tests/fixtures/*/dist"

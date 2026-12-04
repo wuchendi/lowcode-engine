@@ -12,7 +12,11 @@ const TEMPLATES = [
 // them, commits, tags `v<version>` and pushes; the tag publishes to npm
 // (.github/workflows/release.yml).
 export default defineConfig({
-  files: ['package.json', 'packages/*/*/package.json'],
+  files: [
+    'package.json',
+    'packages/*/package.json',
+    'packages/*/*/package.json',
+  ],
   execute: ({ state }) => {
     for (const file of TEMPLATES) {
       const text = readFileSync(file, 'utf8')
