@@ -455,6 +455,10 @@ body {
   .lc-left-float-pane.lc-area-visible {
   display: block;
 }
+.lc-left-pane-slot,
+.lc-left-pane-panel {
+  display: contents;
+}
 .lc-workbench .lc-workbench-body .lc-left-area,
 .lc-workspace-workbench .lc-workbench-body .lc-left-area,
 .lc-workbench .lc-workspace-workbench-body .lc-left-area,

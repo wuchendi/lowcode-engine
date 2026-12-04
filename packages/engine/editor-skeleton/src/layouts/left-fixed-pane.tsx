@@ -1,7 +1,8 @@
-import { Component, Fragment } from 'react'
+import { Component } from 'react'
 import classNames from 'classnames'
 import { observer } from '@cdlab996/lowcode-editor-core'
 import type { Area } from '../area'
+import { PanelSlots } from './left-pane-panels'
 import type { Panel } from '../widget/panel'
 import type { IPublicTypePanelConfig } from '@cdlab996/lowcode-types'
 
@@ -29,21 +30,9 @@ export default class LeftFixedPane extends Component<{
         })}
         style={style}
       >
-        <Contents area={area} />
+        <PanelSlots panels={area.container.items} />
       </div>
     )
   }
 }
 observer(LeftFixedPane)
-
-class Contents extends Component<{
-  area: Area<IPublicTypePanelConfig, Panel>
-}> {
-  render() {
-    const { area } = this.props
-    return (
-      <Fragment>{area.container.items.map((panel) => panel.content)}</Fragment>
-    )
-  }
-}
-observer(Contents)

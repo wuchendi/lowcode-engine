@@ -1,8 +1,9 @@
-import { Component, Fragment } from 'react'
+import { Component } from 'react'
 import classNames from 'classnames'
 import type { Focusable } from '@cdlab996/lowcode-editor-core'
 import { observer } from '@cdlab996/lowcode-editor-core'
 import type { Area } from '../area'
+import { LeftPanePanels, PanelSlots } from './left-pane-panels'
 import type { Panel } from '../widget/panel'
 import type {
   IPublicApiProject,
@@ -140,19 +141,10 @@ export default class LeftFloatPane extends Component<{
         })}
         style={style}
       >
-        <Contents area={area} />
+        <PanelSlots panels={area.container.items} />
+        <LeftPanePanels skeleton={area.skeleton} />
       </div>
     )
   }
 }
 observer(LeftFloatPane)
-
-class Contents extends Component<{ area: Area<any, Panel> }> {
-  render() {
-    const { area } = this.props
-    return (
-      <Fragment>{area.container.items.map((panel) => panel.content)}</Fragment>
-    )
-  }
-}
-observer(Contents)
