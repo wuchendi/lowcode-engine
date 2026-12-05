@@ -13,6 +13,7 @@ import React, { PureComponent } from 'react'
 import type { DataSourcePaneImportPluginComponentProps } from '../../types'
 
 import './index.css'
+import { intl } from '../../locale'
 
 export interface DataSourceImportProps
   extends DataSourcePaneImportPluginComponentProps {
@@ -55,7 +56,7 @@ export class DataSourceImport extends PureComponent<
     return new Promise((resolve, reject) => {
       const { isCodeValid, code } = this.state
 
-      if (!isCodeValid) reject(new Error('导入格式有误'))
+      if (!isCodeValid) reject(new Error(intl('InvalidImportFormat')))
 
       // Resolve only the data that passes schema validation
       resolve(this.deriveValue(JSON.parse(code)))
@@ -145,7 +146,7 @@ export class DataSourceImport extends PureComponent<
           onChange={this.handleEditorChange}
           editorDidMount={this.handleEditorDidMount}
         />
-        {!isCodeValid && <p className="error-msg">格式有误</p>}
+        {!isCodeValid && <p className="error-msg">{intl('InvalidFormat')}</p>}
       </div>
     )
   }

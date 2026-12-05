@@ -406,3 +406,27 @@ describe('designMode', () => {
     expect(all('.div-ut-children')).toHaveLength(0)
   })
 })
+
+describe('error placeholders', () => {
+  it('renders an English message for an invalid root schema', async () => {
+    const { component } = await getComp({ componentName: 'Unknown', props: {} })
+    expect(component.container.textContent).toBe('Invalid schema structure')
+  })
+
+  it('renders an English fault placeholder when a component throws', async () => {
+    const Broken = () => {
+      throw new Error('boom')
+    }
+    const { component } = await getComp(
+      {
+        componentName: 'Page',
+        props: {},
+        children: [{ componentName: 'Broken', props: {} }],
+      },
+      { components: { ...components, Broken } },
+    )
+    expect(component.container.textContent).toContain(
+      'failed to render, see the console log',
+    )
+  })
+})

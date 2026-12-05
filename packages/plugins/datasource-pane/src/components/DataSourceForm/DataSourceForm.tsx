@@ -3,6 +3,7 @@ import { isJSExpression } from '@cdlab996/lowcode-utils'
 import type { FormInstance } from 'antd'
 import { Button, Form, Input, InputNumber, Select, Space, Switch } from 'antd'
 import React, { createRef, PureComponent } from 'react'
+import { intl } from '../../locale'
 import type { DataSourceFormProps } from '../../types'
 import type { FieldDesc } from '../../utils/form-schema'
 import {
@@ -74,7 +75,7 @@ function Rows({ field, disabled }: { field: FieldDesc; disabled?: boolean }) {
               icon={<PlusOutlined />}
               onClick={() => add({ name: '', value: '' })}
             >
-              添加
+              {intl('Add')}
             </Button>
           )}
         </div>
@@ -95,7 +96,12 @@ function Field({ field, disabled, rules = [] }: FieldProps) {
   const value = Form.useWatch(field.path, form)
   const expression = field.expression && isJSExpression(value)
   const required = field.required
-    ? [{ required: true, message: `${field.title ?? ''}是必填项` }]
+    ? [
+        {
+          required: true,
+          message: intl('FieldRequired', { title: field.title ?? '' }),
+        },
+      ]
     : []
   const extra = field.expression ? (
     <ComponentSwitchBtn
@@ -172,7 +178,7 @@ export class DataSourceForm extends PureComponent<DataSourceFormProps> {
             {
               validator: (_: unknown, value: string) =>
                 dataSourceList.some((item) => item.id === value)
-                  ? Promise.reject(new Error('该数据源已存在'))
+                  ? Promise.reject(new Error(intl('DataSourceExists')))
                   : Promise.resolve(),
             },
           ]

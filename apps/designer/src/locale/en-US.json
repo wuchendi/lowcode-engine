@@ -1,3 +1,5 @@
 {
-  "SwitchRuntime": "Switch runtime"
+  "SwitchRuntime": "Switch runtime",
+  "JsonpCallbackParam": "Callback parameter name",
+  "JsonpCallbackFunction": "Callback function name"
 }

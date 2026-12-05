@@ -62,19 +62,33 @@ export const Slot = withMetadata(
         props: [
           {
             name: '___title',
-            title: '插槽标题',
+            title: { type: 'i18n', 'zh-CN': '插槽标题', 'en-US': 'Slot Title' },
             setter: 'StringSetter',
-            defaultValue: '插槽容器',
+            defaultValue: {
+              type: 'i18n',
+              'zh-CN': '插槽容器',
+              'en-US': 'Slot Container',
+            },
           },
           {
             name: '___params',
-            title: '插槽入参',
+            title: {
+              type: 'i18n',
+              'zh-CN': '插槽入参',
+              'en-US': 'Slot Params',
+            },
             setter: {
               componentName: 'ArraySetter',
               props: {
                 itemSetter: {
                   componentName: 'StringSetter',
-                  props: { placeholder: '参数名称' },
+                  props: {
+                    placeholder: {
+                      type: 'i18n',
+                      'zh-CN': '参数名称',
+                      'en-US': 'Argument Name',
+                    },
+                  },
                 },
               },
             },

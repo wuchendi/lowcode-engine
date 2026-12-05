@@ -16,6 +16,7 @@ import { DataSourceForm } from '../components/DataSourceForm'
 import { DataSourceImport as ImportDetail } from '../components/DataSourceImport'
 import { DataSourceList } from '../components/DataSourceList'
 import { DataSourceOperations } from '../components/DataSourceOperations'
+import { intl } from '../locale'
 import type {
   DataSourceInfoTag,
   DataSourcePaneImportPlugin,
@@ -163,7 +164,7 @@ export class DataSourcePane extends PureComponent<
     }
     if (operationType === 'remove') {
       Modal.confirm({
-        content: '确定要删除吗？',
+        content: intl('ConfirmDelete'),
         centered: true,
         onOk: () => {
           this.send({ type: 'REMOVE', dataSourceId })
@@ -225,7 +226,7 @@ export class DataSourcePane extends PureComponent<
             })
           }
           if (!_isArray(data) || data.length === 0) {
-            message.error('没有找到可导入的数据源')
+            message.error(intl('NoImportableDataSources'))
             return
           }
           const repeatedDataSourceList = data.filter(
@@ -237,9 +238,11 @@ export class DataSourcePane extends PureComponent<
           if (repeatedDataSourceList.length > 0) {
             Modal.confirm({
               centered: true,
-              content: `数据源（${repeatedDataSourceList
-                .map((item) => item.id)
-                .join('，')}）已存在，如果导入会替换原数据源，是否继续？`,
+              content: intl('ConfirmReplace', {
+                ids: repeatedDataSourceList
+                  .map((item) => item.id)
+                  .join(intl('ListSeparator')),
+              }),
               onOk: () => {
                 importDataSourceList()
               },
@@ -324,11 +327,11 @@ export class DataSourcePane extends PureComponent<
           <div className={generateClassName('detail-actions')}>
             {current.context.detail.ok !== false && (
               <Button type="link" onClick={this.handleOperationFinish}>
-                {current.context.detail.okText || '确认'}
+                {current.context.detail.okText || intl('Confirm')}
               </Button>
             )}
             <Button type="text" onClick={this.handleOperationCancel}>
-              {current.context.detail.cancelText || '取消'}
+              {current.context.detail.cancelText || intl('Cancel')}
             </Button>
           </div>
         </div>
@@ -350,7 +353,9 @@ export class DataSourcePane extends PureComponent<
 
     if (!dataSourceTypes || dataSourceTypes.length === 0) {
       return (
-        <div className={generateClassName('error')}>没有找到数据源类型</div>
+        <div className={generateClassName('error')}>
+          {intl('NoDataSourceTypes')}
+        </div>
       )
     }
 
@@ -372,7 +377,7 @@ export class DataSourcePane extends PureComponent<
         {helpLink && (
           <div className={generateClassName('title')}>
             <Button type="link" href={helpLink}>
-              使用帮助
+              {intl('Help')}
             </Button>
           </div>
         )}

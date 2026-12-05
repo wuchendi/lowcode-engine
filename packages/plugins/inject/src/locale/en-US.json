@@ -1,0 +1,7 @@
+{
+  "component": "Component: ",
+  "designerPlugin": "Designer plugin: ",
+  "injectedComponents": "Successfully injected the following components",
+  "injectedPlugins": "Successfully injected the following plugins",
+  "setter": "Setter: "
+}

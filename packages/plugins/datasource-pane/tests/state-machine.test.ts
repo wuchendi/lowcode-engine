@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { createStateService } from '../src/utils/stateMachine'
+
+vi.mock('@cdlab996/lowcode-engine', () => import('./engine-mock'))
 
 describe('data source pane state', () => {
   it('runs the create, sort and import flows', () => {

@@ -1,11 +1,10 @@
 import { jsonp } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypePackage } from '@cdlab996/lowcode-types'
 import { buildComponents } from '@cdlab996/lowcode-utils'
-import { notification } from 'antd'
 import { pascal } from 'case'
 import queryString from 'query-string'
-import * as React from 'react'
 import { matchesInjectedResource, matchesInjectUrl } from './filter'
+import { notifyInjected } from './notify'
 
 const debugFlag = 'debug'
 const arrayFlag = '__components'
@@ -284,18 +283,10 @@ export async function injectAssets(assets, injectOptions?: InjectOptions) {
       })
     })
     if (Object.keys(components).length > 0) {
-      notification.success({
-        title: '成功注入以下组件',
-        description: (
-          <div>
-            {Object.keys(components).map((name) => (
-              <p>
-                组件：<b>{name}</b>
-              </p>
-            ))}
-          </div>
-        ),
-      })
+      notifyInjected(
+        'injectedComponents',
+        Object.keys(components).map((name) => ['component', name]),
+      )
     }
   } catch (err) {}
   return assets
@@ -326,18 +317,10 @@ export async function injectComponents(
     () => null,
   )
   if (Object.keys(injectedComponents).length > 0) {
-    notification.success({
-      title: '成功注入以下组件',
-      description: (
-        <div>
-          {Object.keys(injectedComponents).map((name) => (
-            <p>
-              组件：<b>{name}</b>
-            </p>
-          ))}
-        </div>
-      ),
-    })
+    notifyInjected(
+      'injectedComponents',
+      Object.keys(injectedComponents).map((name) => ['component', name]),
+    )
   }
   return { ...components, ...injectedComponentsForRenderer }
 }

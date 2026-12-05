@@ -12,7 +12,7 @@ export function getClosestNodeInstance(
   specId: string | undefined,
 ): IPublicTypeNodeInstance<ComponentRecord> | null {
   if (!document.contains(el)) {
-    console.warn('当前元素已经不存在', el)
+    console.warn('The element no longer exists', el)
     return null
   }
   return getClosestNodeInstanceByElement(el, specId)

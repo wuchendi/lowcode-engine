@@ -1,3 +1,6 @@
 {
-  "Save Schema": "保存 Schema"
+  "Save Schema": "保存 Schema",
+  "Confirm Save Schema": "确定要保存吗？错误的 Schema 可能导致低代码编辑器崩溃。",
+  "Schema Parse Error": "无法保存 Schema，Schema 解析失败：{error}",
+  "Schema Saved": "Schema 已保存"
 }

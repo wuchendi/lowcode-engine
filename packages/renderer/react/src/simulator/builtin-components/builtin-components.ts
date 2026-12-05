@@ -6,150 +6,170 @@ const supportedEvents = [
   // MouseEvents
   {
     name: 'onClick',
-    description: '点击时',
+    description: { type: 'i18n', 'zh-CN': '点击时', 'en-US': 'On click' },
   },
   {
     name: 'onDoubleClick',
-    description: '双击时',
+    description: {
+      type: 'i18n',
+      'zh-CN': '双击时',
+      'en-US': 'On double click',
+    },
   },
   {
     name: 'onMouseDown',
-    description: '鼠标按下',
+    description: { type: 'i18n', 'zh-CN': '鼠标按下', 'en-US': 'Mouse down' },
   },
   {
     name: 'onMouseEnter',
-    description: '鼠标进入',
+    description: { type: 'i18n', 'zh-CN': '鼠标进入', 'en-US': 'Mouse enter' },
   },
   {
     name: 'onMouseMove',
-    description: '鼠标移动',
+    description: { type: 'i18n', 'zh-CN': '鼠标移动', 'en-US': 'Mouse move' },
   },
   {
     name: 'onMouseOut',
-    description: '鼠标移出',
+    description: { type: 'i18n', 'zh-CN': '鼠标移出', 'en-US': 'Mouse out' },
   },
   {
     name: 'onMouseOver',
-    description: '鼠标悬停',
+    description: { type: 'i18n', 'zh-CN': '鼠标悬停', 'en-US': 'Mouse over' },
   },
   {
     name: 'onMouseUp',
-    description: '鼠标松开',
+    description: { type: 'i18n', 'zh-CN': '鼠标松开', 'en-US': 'Mouse up' },
   },
   // Focus Events
   {
     name: 'onFocus',
-    description: '获得焦点',
+    description: { type: 'i18n', 'zh-CN': '获得焦点', 'en-US': 'Focus' },
     snippet: '',
   },
   {
     name: 'onBlur',
-    description: '失去焦点',
+    description: { type: 'i18n', 'zh-CN': '失去焦点', 'en-US': 'Blur' },
     snippet: '',
   },
   // Form Events
   {
     name: 'onChange',
-    description: '值改变时',
+    description: {
+      type: 'i18n',
+      'zh-CN': '值改变时',
+      'en-US': 'On value change',
+    },
     snippet: '',
   },
   {
     name: 'onSelect',
-    description: '选择',
+    description: { type: 'i18n', 'zh-CN': '选择', 'en-US': 'Select' },
   },
   {
     name: 'onInput',
-    description: '输入',
+    description: { type: 'i18n', 'zh-CN': '输入', 'en-US': 'Input' },
     snippet: '',
   },
   {
     name: 'onReset',
-    description: '重置',
+    description: { type: 'i18n', 'zh-CN': '重置', 'en-US': 'Reset' },
     snippet: '',
   },
   {
     name: 'onSubmit',
-    description: '提交',
+    description: { type: 'i18n', 'zh-CN': '提交', 'en-US': 'Submit' },
     snippet: '',
   },
   // Clipboard Events
   {
     name: 'onCopy',
-    description: '复制',
+    description: { type: 'i18n', 'zh-CN': '复制', 'en-US': 'Copy' },
     snippet: '',
   },
   {
     name: 'onCut',
-    description: '剪切',
+    description: { type: 'i18n', 'zh-CN': '剪切', 'en-US': 'Cut' },
     snippet: '',
   },
   {
     name: 'onPaste',
-    description: '粘贴',
+    description: { type: 'i18n', 'zh-CN': '粘贴', 'en-US': 'Paste' },
     snippet: '',
   },
 
   // Keyboard Events
   {
     name: 'onKeyDown',
-    description: '键盘按下',
+    description: { type: 'i18n', 'zh-CN': '键盘按下', 'en-US': 'Key down' },
     snippet: '',
   },
   {
     name: 'onKeyPress',
-    description: '键盘按下并释放',
+    description: {
+      type: 'i18n',
+      'zh-CN': '键盘按下并释放',
+      'en-US': 'Key press',
+    },
     snippet: '',
   },
   {
     name: 'onKeyUp',
-    description: '键盘松开',
+    description: { type: 'i18n', 'zh-CN': '键盘松开', 'en-US': 'Key up' },
     snippet: '',
   },
   // Touch Events
   {
     name: 'onTouchCancel',
-    description: '触摸退出',
+    description: { type: 'i18n', 'zh-CN': '触摸退出', 'en-US': 'Touch cancel' },
     snippet: '',
   },
   {
     name: 'onTouchEnd',
-    description: '触摸结束',
+    description: { type: 'i18n', 'zh-CN': '触摸结束', 'en-US': 'Touch end' },
     snippet: '',
   },
   {
     name: 'onTouchMove',
-    description: '触摸移动',
+    description: { type: 'i18n', 'zh-CN': '触摸移动', 'en-US': 'Touch move' },
     snippet: '',
   },
   {
     name: 'onTouchStart',
-    description: '触摸开始',
+    description: { type: 'i18n', 'zh-CN': '触摸开始', 'en-US': 'Touch start' },
     snippet: '',
   },
   // UI Events
   {
     name: 'onScroll',
-    description: '滚动',
+    description: { type: 'i18n', 'zh-CN': '滚动', 'en-US': 'Scroll' },
     snippet: '',
   },
   {
     name: 'onLoad',
-    description: '加载完毕',
+    description: { type: 'i18n', 'zh-CN': '加载完毕', 'en-US': 'Loaded' },
     snippet: '',
   },
   {
     name: 'onWheel',
-    description: '滚轮事件',
+    description: { type: 'i18n', 'zh-CN': '滚轮事件', 'en-US': 'Wheel' },
     snippet: '',
   },
   // Animation Events
   {
     name: 'onAnimationStart',
-    description: '动画开始',
+    description: {
+      type: 'i18n',
+      'zh-CN': '动画开始',
+      'en-US': 'Animation start',
+    },
   },
   {
     name: 'onAnimationEnd',
-    description: '动画结束',
+    description: {
+      type: 'i18n',
+      'zh-CN': '动画结束',
+      'en-US': 'Animation end',
+    },
   },
 ]
 

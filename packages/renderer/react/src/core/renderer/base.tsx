@@ -81,14 +81,17 @@ export function executeLifeCycleMethod(
   }
 
   if (typeof fn !== 'function') {
-    logger.error(`生命周期${method}类型不符`, fn)
+    logger.error(`Lifecycle method ${method} is not a function`, fn)
     return
   }
 
   try {
     return fn.apply(context, args)
   } catch (e) {
-    logger.error(`[${schema.componentName}]生命周期${method}出错`, e)
+    logger.error(
+      `[${schema.componentName}] lifecycle method ${method} failed`,
+      e,
+    )
   }
 }
 

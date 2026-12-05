@@ -1,14 +1,10 @@
-import { common, material } from '@cdlab996/lowcode-engine'
+import { material } from '@cdlab996/lowcode-engine'
 import type {
   IPublicTypeFieldConfig,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import React from 'react'
-
-const { intl } = common.utils.createIntl({
-  'zh-CN': { Documentation: '使用文档' },
-  'en-US': { Documentation: 'Documentation' },
-})
+import { intl } from './locale'
 
 function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
   const { componentName, configure = {} } = metadata
@@ -31,7 +27,7 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
       return (
         <div>
           <a href={docUrl} target="_blank" rel="noreferrer">
-            {intl('Documentation')}
+            {intl('documentation')}
           </a>
         </div>
       )

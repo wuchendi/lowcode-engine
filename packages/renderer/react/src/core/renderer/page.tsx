@@ -47,7 +47,7 @@ export default function pageRendererFactory(): IBaseRenderComponent {
     render() {
       const { __schema, __components } = this.props
       if (this.__checkSchema(__schema)) {
-        return '页面schema结构异常！'
+        return 'Invalid page schema structure'
       }
       this.__debug(`${PageRenderer.displayName} render - ${__schema.fileName}`)
 

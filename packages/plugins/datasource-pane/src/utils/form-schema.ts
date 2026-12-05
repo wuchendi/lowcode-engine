@@ -5,6 +5,7 @@ import _isArray from 'lodash/isArray'
 import _isPlainObject from 'lodash/isPlainObject'
 import _mergeWith from 'lodash/mergeWith'
 import _set from 'lodash/set'
+import { intl } from '../locale'
 import type { DataSourceType } from '../types'
 import { filterXDisplay } from './filter-x-display'
 
@@ -17,96 +18,101 @@ import { filterXDisplay } from './filter-x-display'
  * `x-component-props`, and `x-expression` (the value can switch to a
  * JS expression).
  */
-export const BASE_SCHEMA = {
-  type: 'object',
-  properties: {
-    type: { title: '类型', type: 'string', readOnly: true },
-    id: { type: 'string', title: '数据源 ID', required: true },
-    isInit: {
-      title: '是否自动请求',
-      type: 'boolean',
-      default: true,
-      'x-expression': true,
-    },
-    options: {
-      type: 'object',
-      title: '请求配置',
-      properties: {
-        uri: {
-          type: 'string',
-          title: '请求地址',
-          required: true,
-          'x-expression': true,
+export function baseSchema() {
+  return {
+    type: 'object',
+    properties: {
+      type: { title: intl('FieldType'), type: 'string', readOnly: true },
+      id: { type: 'string', title: intl('FieldId'), required: true },
+      isInit: {
+        title: intl('FieldIsInit'),
+        type: 'boolean',
+        default: true,
+        'x-expression': true,
+      },
+      options: {
+        type: 'object',
+        title: intl('FieldOptions'),
+        properties: {
+          uri: {
+            type: 'string',
+            title: intl('FieldUri'),
+            required: true,
+            'x-expression': true,
+          },
+          params: {
+            title: intl('FieldParams'),
+            type: 'array',
+            default: [],
+            'x-expression': true,
+          },
+          method: {
+            type: 'string',
+            title: intl('FieldMethod'),
+            required: true,
+            enum: ['GET', 'POST', 'OPTIONS', 'PUT', 'PATCH', 'DELETE'],
+            default: 'GET',
+            'x-expression': true,
+          },
+          isCors: {
+            type: 'boolean',
+            title: intl('FieldIsCors'),
+            required: true,
+            default: true,
+            'x-expression': true,
+          },
+          timeout: {
+            type: 'number',
+            title: intl('FieldTimeout'),
+            default: 5000,
+            'x-expression': true,
+          },
+          headers: {
+            title: intl('FieldHeaders'),
+            type: 'array',
+            default: [],
+            'x-expression': true,
+          },
         },
-        params: {
-          title: '请求参数',
-          type: 'array',
-          default: [],
-          'x-expression': true,
-        },
-        method: {
-          type: 'string',
-          title: '请求方法',
-          required: true,
-          enum: ['GET', 'POST', 'OPTIONS', 'PUT', 'PATCH', 'DELETE'],
-          default: 'GET',
-          'x-expression': true,
-        },
-        isCors: {
-          type: 'boolean',
-          title: '是否支持跨域',
-          required: true,
-          default: true,
-          'x-expression': true,
-        },
-        timeout: {
-          type: 'number',
-          title: '超时时长（毫秒）',
-          default: 5000,
-          'x-expression': true,
-        },
-        headers: {
-          title: '请求头信息',
-          type: 'array',
-          default: [],
-          'x-expression': true,
+      },
+      lifecycles: {
+        type: 'void',
+        title: intl('FieldLifecycles'),
+        'x-component': 'FormLazyObj',
+        properties: {
+          shouldFetch: {
+            title: intl('FieldShouldFetch'),
+            'x-component': 'JSFunction',
+            default: {
+              type: 'JSFunction',
+              value: 'function() { return true; }',
+            },
+          },
+          willFetch: {
+            title: intl('FieldWillFetch'),
+            'x-component': 'JSFunction',
+            default: {
+              type: 'JSFunction',
+              value: 'function(options) { return options; }',
+            },
+          },
+          dataHandler: {
+            title: intl('FieldDataHandler'),
+            'x-component': 'JSFunction',
+            default: {
+              type: 'JSFunction',
+              value: 'function(res) { return res.data }',
+            },
+          },
+          errorHandler: {
+            title: intl('FieldErrorHandler'),
+            'x-component': 'JSFunction',
+            default: { type: 'JSFunction', value: 'function(err) {}' },
+          },
         },
       },
     },
-    lifecycles: {
-      type: 'void',
-      title: '添加数据处理函数',
-      'x-component': 'FormLazyObj',
-      properties: {
-        shouldFetch: {
-          title: '是否发起请求的计算函数',
-          'x-component': 'JSFunction',
-          default: { type: 'JSFunction', value: 'function() { return true; }' },
-        },
-        willFetch: {
-          title: '请求前对参数的处理函数',
-          'x-component': 'JSFunction',
-          default: {
-            type: 'JSFunction',
-            value: 'function(options) { return options; }',
-          },
-        },
-        dataHandler: {
-          title: '请求成功对结果的处理函数',
-          'x-component': 'JSFunction',
-          default: {
-            type: 'JSFunction',
-            value: 'function(res) { return res.data }',
-          },
-        },
-        errorHandler: {
-          title: '请求失败对异常的处理函数',
-          'x-component': 'JSFunction',
-          default: { type: 'JSFunction', value: 'function(err) {}' },
-        },
-      },
-    },
-  },
+  }
 }
 
 /** Paths whose values are `{ name: value }` objects edited as rows. */
@@ -159,7 +165,7 @@ const TYPE_KINDS: Record<string, FieldKind> = {
 export function mergeSchema(dataSourceType: DataSourceType): SchemaNode {
   const schema = _mergeWith(
     {},
-    BASE_SCHEMA,
+    baseSchema(),
     dataSourceType.schema,
     (objValue, srcValue) => (_isArray(objValue) ? srcValue : undefined),
   )

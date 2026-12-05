@@ -20,6 +20,7 @@ import { EditorContext } from '../../utils/editor-context'
 import { generateClassName, safeParse } from '../../utils/misc'
 import { JSONComp } from './json'
 import './param-value.css'
+import { intl } from '../../locale'
 
 enum ParamValueEnum {
   STRING = 'string',
@@ -57,12 +58,12 @@ function isBoolean(val: boolean | string) {
 }
 
 const TYPE_LABEL_MAP = {
-  string: '字符串',
-  number: '数字',
-  boolean: '布尔',
-  expression: '表达式',
-  jsonstring: '对象字符串',
-  json: '对象',
+  string: intl('TypeString'),
+  number: intl('TypeNumber'),
+  boolean: intl('TypeBoolean'),
+  expression: intl('TypeExpression'),
+  jsonstring: intl('TypeJsonString'),
+  json: intl('TypeJson'),
 }
 
 class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {

@@ -10,12 +10,24 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const engine = vi.hoisted(() => ({
   emitted: [] as unknown[][],
   panels: [] as string[],
+  // the engine locale the setters' createIntl reads
+  locale: 'zh-CN',
 }))
 
 vi.mock('@cdlab996/lowcode-engine', () => {
   const bus = new EventEmitter()
   return {
-    common: {},
+    common: {
+      utils: {
+        createIntl: (messages: Record<string, Record<string, string>>) => ({
+          intl: (key: string, params: Record<string, unknown> = {}) =>
+            messages[engine.locale][key].replace(/\{(\w+)\}/g, (_, name) =>
+              String(params[name]),
+            ),
+          getLocale: () => engine.locale,
+        }),
+      },
+    },
     event: {
       on: (name: string, listener: (...args: unknown[]) => void) =>
         bus.on(name, listener),
@@ -78,6 +90,7 @@ beforeEach(() => {
   // The dialog adds the new function to the code editor after a delay
   vi.useFakeTimers()
   engine.emitted.length = 0
+  engine.locale = 'zh-CN'
   engine.panels.length = 0
   container = document.createElement('div')
   document.body.appendChild(container)
@@ -153,5 +166,28 @@ describe('EventBindDialog', () => {
     expect(
       engine.emitted.some(([name]) => name === 'codeEditor.addFunction'),
     ).toBe(false)
+  })
+
+  it('renders only en-US texts in English', () => {
+    engine.locale = 'en-US'
+    open()
+    const modal = document
+      .querySelector('.ant-modal')!
+      .cloneNode(true) as Element
+    // the code editor's loading text comes from base-monaco-editor
+    for (const loading of modal.querySelectorAll('.loading')) loading.remove()
+    const text = modal.textContent ?? ''
+    for (const label of [
+      'Event binding',
+      'Events',
+      'New event',
+      'Event name',
+      'Extra parameters',
+      'Cancel',
+      'OK',
+    ]) {
+      expect(text).toContain(label)
+    }
+    expect(text).not.toMatch(/[\u4e00-\u9fff]/)
   })
 })

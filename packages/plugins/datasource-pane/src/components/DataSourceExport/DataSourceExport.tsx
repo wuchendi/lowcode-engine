@@ -13,6 +13,7 @@ import _isPlainObject from 'lodash/isPlainObject'
 import type { editor } from 'monaco-editor'
 import React, { PureComponent } from 'react'
 import { CopyToClipboard } from 'react-copy-to-clipboard'
+import { intl } from '../../locale'
 import type { DataSourceType } from '../../types'
 import { generateClassName } from '../../utils/misc'
 
@@ -45,7 +46,7 @@ export class DataSourceExport extends PureComponent<
     return new Promise((resolve, reject) => {
       const { isCodeValid, code } = this.state
 
-      if (isCodeValid) reject(new Error('格式有误'))
+      if (isCodeValid) reject(new Error(intl('InvalidFormat')))
       resolve({ schema: code })
     })
   }
@@ -102,7 +103,7 @@ export class DataSourceExport extends PureComponent<
   }
 
   handleCopy = () => {
-    message.success('粘贴成功！')
+    message.success(intl('PasteSucceeded'))
   }
 
   handleEditorChange = (newValue) => {
@@ -150,12 +151,12 @@ export class DataSourceExport extends PureComponent<
           onChange={this.handleEditorChange}
           editorDidMount={this.handleEditorDidMount}
         />
-        {!isCodeValid && <p className="error-msg">格式有误</p>}
+        {!isCodeValid && <p className="error-msg">{intl('InvalidFormat')}</p>}
         <p className={generateClassName('export-btns')}>
           <CopyToClipboard text={code} onCopy={this.handleCopy}>
-            <Button type="primary">将代码复制到粘贴板</Button>
+            <Button type="primary">{intl('CopyCodeToClipboard')}</Button>
           </CopyToClipboard>
-          <Button onClick={this.handleReset}>重置</Button>
+          <Button onClick={this.handleReset}>{intl('Reset')}</Button>
         </p>
       </div>
     )

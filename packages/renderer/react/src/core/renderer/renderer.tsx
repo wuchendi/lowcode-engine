@@ -21,7 +21,7 @@ export default function rendererFactory(): IRenderComponent {
   class FaultComponent extends PureComponent<IPublicTypeNodeSchema | any> {
     render() {
       logger.error(
-        `%c${this.props.componentName || ''} 组件渲染异常, 异常原因: ${this.props.error?.message || this.props.error || '未知'}`,
+        `%c${this.props.componentName || ''} failed to render, reason: ${this.props.error?.message || this.props.error || 'unknown'}`,
         'color: #ff0000;',
       )
       return createElement(
@@ -37,7 +37,7 @@ export default function rendererFactory(): IRenderComponent {
             border: '2px solid #ff0000',
           },
         },
-        `${this.props.componentName || ''} 组件渲染异常，请查看控制台日志`,
+        `${this.props.componentName || ''} failed to render, see the console log`,
       )
     }
   }
@@ -173,7 +173,7 @@ export default function rendererFactory(): IRenderComponent {
           'The root component name needs to be one of Page、Block、Component, please check the schema: ',
           schema,
         )
-        return '模型结构异常'
+        return 'Invalid schema structure'
       }
       logger.debug('entry.render')
       const allComponents = { ...RENDERER_COMPS, ...components }

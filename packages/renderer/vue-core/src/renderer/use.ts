@@ -41,6 +41,7 @@ import type {
 import { getAdapter, markScopedSlot } from '../adapter'
 import type { RendererContext } from '../context'
 import { getRendererContextKey, useRendererContext } from '../context'
+import { createIntl } from '../simulator/locale'
 import type { LeafProps, RendererProps } from './base'
 import type { LeafState } from './leaf'
 import { createLeafState, useLeafStore } from './leaf'
@@ -495,8 +496,13 @@ export function useLeaf(
    *
    * @param slot - slot render function
    * @param node - designer node
+   * @param scope - current scope, its `currentLocale` picks the placeholder language
    */
-  const decorateDefaultSlot = (slot: Slot, node: Node): Slot => {
+  const decorateDefaultSlot = (
+    slot: Slot,
+    node: Node,
+    scope: RuntimeScope,
+  ): Slot => {
     return (...args: unknown[]) => {
       const vnodes = slot(...args)
       if (!vnodes.length) {
@@ -505,9 +511,12 @@ export function useLeaf(
           'lc-container-locked': locked,
           'lc-container-placeholder': true,
         }
-        const placeholder = locked
-          ? '锁定元素及子元素无法编辑'
-          : '拖拽组件或模板到这里'
+        const intl = createIntl(scope.currentLocale)
+        const placeholder = intl(
+          locked
+            ? 'Locked elements and child elements cannot be edited'
+            : 'Drag and drop components or templates here',
+        )
         vnodes.push(
           adapter.h(
             'div',
@@ -580,7 +589,7 @@ export function useLeaf(
 
         prev[next] =
           isDefaultSlot && isDesignMode && node?.isContainer()
-            ? decorateDefaultSlot(renderSlot, node) // Decorate the default slot for container nodes in design mode
+            ? decorateDefaultSlot(renderSlot, node, scope) // Decorate the default slot for container nodes in design mode
             : renderSlot
 
         return prev

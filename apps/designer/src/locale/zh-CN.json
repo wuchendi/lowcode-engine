@@ -1,3 +1,5 @@
 {
-  "SwitchRuntime": "切换运行时"
+  "SwitchRuntime": "切换运行时",
+  "JsonpCallbackParam": "回调参数名",
+  "JsonpCallbackFunction": "回调函数名"
 }

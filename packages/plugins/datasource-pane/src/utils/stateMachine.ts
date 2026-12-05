@@ -1,6 +1,7 @@
 import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import _uniqueId from 'lodash/uniqueId'
 import { assign, createActor, createMachine } from 'xstate'
+import { intl } from '../locale'
 import type { DataSourceType } from '../types'
 
 export interface DataSourcePaneStateContext {
@@ -150,7 +151,7 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
               detail: ({ context, event }) => {
                 return {
                   visible: true,
-                  title: '导出',
+                  title: intl('Export'),
                   // okText: 'Create',
                   target: 'export',
                   data: event.payload,
@@ -316,8 +317,10 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
         actions: assign({
           detail: ({ context, event }) => ({
             visible: true,
-            title: `创建数据源 ${event.dataSourceType.type}`,
-            okText: '创建',
+            title: intl('CreateDataSource', {
+              type: event.dataSourceType.type,
+            }),
+            okText: intl('Create'),
             // target: 'FINISH_CREATE',
             data: {
               dataSourceType: event.dataSourceType,
@@ -337,7 +340,7 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
             )
             return {
               visible: true,
-              title: `编辑数据源 ${dataSourceType?.type}`,
+              title: intl('EditDataSource', { type: dataSourceType?.type }),
               data: {
                 dataSource,
                 dataSourceType,
@@ -355,9 +358,9 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
             )
             return {
               visible: true,
-              title: '查看数据源',
+              title: intl('ViewDataSource'),
               ok: false,
-              cancelText: '关闭',
+              cancelText: intl('Close'),
               data: {
                 dataSource,
                 dataSourceType: event.dataSourceTypes.find(
@@ -377,7 +380,7 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
             )
             return {
               visible: true,
-              title: '复制数据源',
+              title: intl('DuplicateDataSource'),
               data: {
                 dataSource: {
                   ...dataSource,
@@ -407,7 +410,7 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
           detail: ({ context, event }) => {
             return {
               visible: true,
-              title: '导入',
+              title: intl('Import'),
               data: {
                 pluginName: event.pluginName,
               },

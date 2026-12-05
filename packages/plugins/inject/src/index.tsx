@@ -4,8 +4,7 @@ import type {
   IPublicTypePlugin,
   IPublicTypePluginRegisterOptions,
 } from '@cdlab996/lowcode-types'
-import { notification } from 'antd'
-import * as React from 'react'
+import { notifyInjected } from './notify'
 import type { InjectedResource, InjectOptions } from './utils'
 import {
   filterPackages,
@@ -98,23 +97,16 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
         setters.registerSetter(item.module.displayName, item.module)
       })
       if (injectedPlugins.length > 0 || injectedSetters.length > 0) {
-        notification.success({
-          title: '成功注入以下插件',
-          description: (
-            <div>
-              {injectedPlugins.map((item) => (
-                <p>
-                  设计器插件：<b>{item.name}</b>
-                </p>
-              ))}
-              {injectedSetters.map((item) => (
-                <p>
-                  setter：<b>{item.name}</b>
-                </p>
-              ))}
-            </div>
-          ),
-        })
+        notifyInjected('injectedPlugins', [
+          ...injectedPlugins.map((item): ['designerPlugin', string] => [
+            'designerPlugin',
+            item.name,
+          ]),
+          ...injectedSetters.map((item): ['setter', string] => [
+            'setter',
+            item.name,
+          ]),
+        ])
       }
     },
   }
@@ -126,12 +118,12 @@ export default Inject
 Inject.meta = {
   dependencies: [],
   preferenceDeclaration: {
-    title: '注入资源的主机地址',
+    title: 'Inject server host',
     properties: [
       {
         key: 'injectServerHost',
         type: 'string',
-        description: '注入资源的主机地址',
+        description: 'Host of the server that serves the injected resources',
       },
     ],
   },

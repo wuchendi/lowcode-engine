@@ -3,6 +3,7 @@
 import type { editor as oEditor } from 'monaco-editor'
 import type { CSSProperties, MutableRefObject } from 'react'
 import { useEffect, useRef, useState } from 'react'
+import { intl } from './locale'
 import type { Monaco } from './monaco'
 import { getMonaco } from './monaco'
 
@@ -60,14 +61,7 @@ export interface IDiffMonacoEditorProps extends IGeneralManacoEditorProps {
   original?: string
 }
 
-const CURRENT_LANGUAGE =
-  (
-    (window as any).locale ||
-    window.localStorage.getItem('vdev-locale') ||
-    ''
-  ).replace(/_/, '-') || 'zh-CN'
-export const WORD_EDITOR_INITIALIZING =
-  CURRENT_LANGUAGE === 'en-US' ? 'Initializing Editor' : '编辑器初始化中'
+export const WORD_EDITOR_INITIALIZING = intl('editorInitializing')
 
 export const INITIAL_OPTIONS: oEditor.IStandaloneEditorConstructionOptions = {
   fontSize: 12,

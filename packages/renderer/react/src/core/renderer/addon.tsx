@@ -65,7 +65,7 @@ export default function addonRendererFactory(): IBaseRenderComponent {
       const { __schema } = this.props
 
       if (this.__checkSchema(__schema)) {
-        return '插件 schema 结构异常！'
+        return 'Invalid addon schema structure'
       }
 
       this.__debug(`${AddonRenderer.displayName} render - ${__schema.fileName}`)

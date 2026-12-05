@@ -1,6 +1,7 @@
 import { FunctionOutlined } from '@ant-design/icons'
 import { Button, Tooltip } from 'antd'
 import React from 'react'
+import { intl } from '../../locale'
 import { generateClassName } from '../../utils/misc'
 
 export interface ComponentSwitchBtnProps {
@@ -17,7 +18,7 @@ export function ComponentSwitchBtn({
   disabled,
 }: ComponentSwitchBtnProps) {
   return (
-    <Tooltip title={active ? '取消绑定变量' : '绑定变量'}>
+    <Tooltip title={active ? intl('UnbindVariable') : intl('BindVariable')}>
       <Button
         className={generateClassName('component-switchbtn')}
         type="text"

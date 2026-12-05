@@ -6,6 +6,7 @@ import {
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { Flex, InputNumber, Segmented } from 'antd'
 import React from 'react'
+import { intl } from './locale'
 
 import './simulator-select.css'
 
@@ -107,7 +108,7 @@ export class SimulatorResizePane extends React.Component<{
           style={{ width: 105 }}
           suffix="px"
           controls={false}
-          placeholder="请输入"
+          placeholder={intl('simulatorWidthPlaceholder')}
           onPressEnter={this.handlePressEnter}
           value={currentWidth}
           onChange={(value) => {
@@ -133,7 +134,7 @@ const plugin = (ctx: IPublicModelPluginContext) => {
         name: 'SimulatorResizePane',
         type: 'Widget',
         props: {
-          description: '切换画布尺寸',
+          description: intl('simulatorDescription'),
           align: 'center',
         },
         content: (

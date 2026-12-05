@@ -4,6 +4,7 @@ import type {
   IPublicTypeTransformedComponentMetadata as TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import { v4 as uuidv4 } from 'uuid'
+import { intl } from './locale'
 
 function addonCombine(metadata: TransformedComponentMetadata) {
   const { componentName, configure = {} } = metadata
@@ -20,7 +21,7 @@ function addonCombine(metadata: TransformedComponentMetadata) {
   const refItem: FieldConfig = {
     title: {
       label: 'refId',
-      tip: '用于获取组件实例，调用物料内部方法',
+      tip: intl('refIdTip'),
       icon: '',
     },
     name: 'ref',

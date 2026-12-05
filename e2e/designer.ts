@@ -52,15 +52,18 @@ export function collectExternalRequests(page: Page, baseURL?: string) {
 }
 
 /**
- * Opens the designer with a runtime, in Chinese, and waits for its canvas to
- * render.
+ * Opens the designer with a runtime, in Chinese unless `locale` says
+ * otherwise, and waits for its canvas to render.
  */
 export async function openDesigner(
   page: Page,
   runtime: Runtime,
+  locale: 'zh-CN' | 'en-US' = 'zh-CN',
 ): Promise<Frame> {
-  await page.addInitScript(() =>
-    localStorage.setItem('lowcode-config', JSON.stringify({ locale: 'zh-CN' })),
+  await page.addInitScript(
+    (locale) =>
+      localStorage.setItem('lowcode-config', JSON.stringify({ locale })),
+    locale,
   )
   await page.goto(`/?runtime=${runtime}`)
   const element = await page.waitForSelector(

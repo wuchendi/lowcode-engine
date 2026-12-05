@@ -7,6 +7,7 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { Button, Space, Tooltip } from 'antd'
 import React, { PureComponent } from 'react'
+import { intl } from './locale'
 
 export interface IProps extends PluginProps {
   logo?: string
@@ -67,14 +68,14 @@ class UndoRedo extends PureComponent<IProps, IState> {
     const { undoEnable, redoEnable } = this.state
     return (
       <Space.Compact className="lowcode-plugin-undo-redo">
-        <Tooltip title="撤销" placement="bottom">
+        <Tooltip title={intl('undo')} placement="bottom">
           <Button
             icon={<UndoOutlined />}
             onClick={this.handleUndoClick}
             disabled={!undoEnable}
           />
         </Tooltip>
-        <Tooltip title="恢复" placement="bottom">
+        <Tooltip title={intl('redo')} placement="bottom">
           <Button
             icon={<RedoOutlined />}
             onClick={this.handleRedoClick}

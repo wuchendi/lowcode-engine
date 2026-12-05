@@ -145,8 +145,8 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
 
     if (Object.keys(i18nSchema).length === 0) {
       // If the i18n structure is empty, create Chinese and English by default
-      i18nSchema['zh-CN'] = { [newI18nKey]: '你好' }
-      i18nSchema['en-US'] = { [newI18nKey]: 'Hello' }
+      i18nSchema['zh-CN'] = { [newI18nKey]: '' }
+      i18nSchema['en-US'] = { [newI18nKey]: '' }
     }
 
     const i18nPageDataList = this.transfromI18nData(i18nSchema)

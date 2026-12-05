@@ -3,7 +3,8 @@ import {
   LinkOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
-import { event, project, skeleton } from '@cdlab996/lowcode-engine'
+import { common, event, project, skeleton } from '@cdlab996/lowcode-engine'
+import type { IPublicTypeI18nData } from '@cdlab996/lowcode-types'
 import { Menu, Radio, Table } from 'antd'
 import React, { Component } from 'react'
 import nativeEvents from './native-events'
@@ -29,7 +30,7 @@ const SETTER_NAME = 'event-setter'
 
 interface EventItem {
   name: string
-  description?: string
+  description?: string | IPublicTypeI18nData
   disabled?: boolean
 }
 
@@ -491,7 +492,7 @@ export default class EventsSetter extends Component<
                   <span>{item.name}</span>
                   {item.description && (
                     <span className="event-menu-helper">
-                      {item.description}
+                      {common.utils.intl(item.description)}
                     </span>
                   )}
                 </div>

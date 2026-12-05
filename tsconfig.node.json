@@ -7,6 +7,7 @@
     "./vitest.config.ts",
     "./bump.config.ts",
     "./packages/engine/engine/vite.config.ts",
-    "./packages/renderer/react/vite.config.ts"
+    "./packages/renderer/react/vite.config.ts",
+    "./tests/**/*.ts"
   ]
 }

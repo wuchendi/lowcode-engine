@@ -92,7 +92,7 @@ export function insertFunction(code: string, params: FunctionEventParams) {
   if (methodNode) {
     if (methodNode.type !== 'ObjectExpression') {
       console.error(
-        '[code-editor]: 组件 methods 选项不是对象字面量，无法自动注册事件处理函数',
+        '[code-editor]: the component `methods` option is not an object literal, cannot register the event handler',
       )
       return code
     }
@@ -109,7 +109,7 @@ export function insertFunction(code: string, params: FunctionEventParams) {
   const rootNode = findOptionNode(ast, 'root')
   if (!rootNode) {
     console.error(
-      '[code-editor]: 组件 Options 未找到，无法自动注册事件处理函数',
+      '[code-editor]: the component options were not found, cannot register the event handler',
     )
     return code
   }

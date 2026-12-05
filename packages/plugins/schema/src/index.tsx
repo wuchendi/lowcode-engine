@@ -43,12 +43,12 @@ const plugin = (ctx: IPublicModelPluginContext, options: any) => {
 plugin.pluginName = 'LowcodePluginSchema'
 plugin.meta = {
   preferenceDeclaration: {
-    title: 'schema 面板配置',
+    title: 'Schema panel settings',
     properties: [
       {
         key: 'isProjectSchema',
         type: 'boolean',
-        description: '是否是项目级 schema',
+        description: 'Whether the panel shows the project schema',
         default: false,
       },
     ],

@@ -22,6 +22,7 @@ import { createStateService } from '../utils/stateMachine'
 import { DataSourcePane } from './DataSourcePane'
 
 import './index.css'
+import { intl } from '../locale'
 
 export interface DataSource {
   list: InterpretDataSourceConfig[]
@@ -50,7 +51,7 @@ export interface DataSourcePanePluginState {
 const BUILTIN_IMPORT_PLUGINS: DataSourcePaneImportPlugin[] = [
   {
     name: 'default',
-    title: '源码',
+    title: intl('SourceCode'),
     component: DataSourceImport,
   },
 ]
@@ -141,9 +142,9 @@ export default class DataSourcePanePlugin extends PureComponent<
       IPublicEnumTransformStage.Save,
     )?.dataSource as DataSource | undefined
     if (!isSchemaValid(schema)) {
-      logger.warn('发现不合法的 schema', schema)
+      logger.warn('Found an invalid schema', schema)
       schema = correctSchema(schema)
-      logger.log('进行修正', schema)
+      logger.log('Corrected the schema', schema)
     }
 
     return (
@@ -183,11 +184,15 @@ function ErrorFallback(props: FallbackProps) {
   return (
     <Alert
       type="error"
-      title="渲染异常"
+      title={intl('RenderError')}
       description={
         props.error instanceof Error ? props.error.message : String(props.error)
       }
-      action={<Button onClick={props.resetErrorBoundary}>刷新面板</Button>}
+      action={
+        <Button onClick={props.resetErrorBoundary}>
+          {intl('RefreshPane')}
+        </Button>
+      }
     />
   )
 }

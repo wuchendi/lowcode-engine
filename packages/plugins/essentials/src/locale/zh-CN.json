@@ -1,0 +1,8 @@
+{
+  "documentation": "使用文档",
+  "redo": "恢复",
+  "refIdTip": "用于获取组件实例，调用物料内部方法",
+  "simulatorDescription": "切换画布尺寸",
+  "simulatorWidthPlaceholder": "请输入",
+  "undo": "撤销"
+}

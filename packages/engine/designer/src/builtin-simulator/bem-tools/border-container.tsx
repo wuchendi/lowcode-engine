@@ -16,6 +16,7 @@ import { Component, Fragment, PureComponent } from 'react'
 import type { BuiltinSimulatorHost } from '../../builtin-simulator/host'
 import type { DropLocation } from '../../designer'
 import type { INode } from '../../document/node'
+import { intl } from '../../locale'
 
 export class BorderContainerInstance extends PureComponent<{
   title: IPublicTypeTitleContent
@@ -50,7 +51,7 @@ function getTitle(title: string | IPublicTypeI18nData | ReactElement) {
   if (typeof title === 'string') return title
   if (isI18nData(title)) {
     const locale = globalLocale.getLocale() || 'zh-CN'
-    return `将放入到此${title[locale]}`
+    return intl('Drop into {title}', { title: title[locale] })
   }
   return ''
 }

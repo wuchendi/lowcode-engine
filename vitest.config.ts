@@ -94,6 +94,15 @@ const tools = {
   },
 }
 
+/** Repository-wide checks (locale key parity). */
+const repo = {
+  test: {
+    name: 'repo',
+    environment: 'node',
+    include: ['tests/**/*.test.ts'],
+  },
+}
+
 /**
  * One project per engine package that has tests, in jsdom by default. Rooted
  * in the package so that oxc picks up its tsconfig (JSX runtime).
@@ -181,6 +190,7 @@ export default defineConfig({
       designer,
       materials,
       tools,
+      repo,
     ],
   },
 })

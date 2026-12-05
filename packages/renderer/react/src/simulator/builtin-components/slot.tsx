@@ -16,7 +16,11 @@ class Slot extends Component<{ children?: ReactNode }> {
             'zh-CN': '插槽标题',
           },
           setter: 'StringSetter',
-          defaultValue: '插槽容器',
+          defaultValue: {
+            type: 'i18n',
+            'en-US': 'Slot Container',
+            'zh-CN': '插槽容器',
+          },
         },
         {
           name: '___params',

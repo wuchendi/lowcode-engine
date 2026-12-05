@@ -177,12 +177,12 @@ export const OutlinePlugin = (ctx: IPublicModelPluginContext, options: any) => {
 OutlinePlugin.meta = {
   eventPrefix: 'OutlinePlugin',
   preferenceDeclaration: {
-    title: '大纲树插件配置',
+    title: 'Outline tree plugin preferences',
     properties: [
       {
         key: 'extraTitle',
         type: 'object',
-        description: '副标题',
+        description: 'Extra title',
       },
     ],
   },

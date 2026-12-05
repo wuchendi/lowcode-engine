@@ -262,7 +262,8 @@ export function createSimulatorRenderer(
   disposeFunctions.push(
     router.guard({
       query: getDesignerQuery,
-      onBlocked: () => console.warn('编辑态不允许路由跳转'),
+      onBlocked: () =>
+        console.warn('Route navigation is not allowed in design mode'),
     }),
   )
 

@@ -37,9 +37,9 @@ function onItemChange(
   const targetPath: Array<string | number> = target?.path
   if (!targetPath || targetPath.length < 2) {
     console.warn(
-      `[ArraySetter] onItemChange 接收的 target.path <${
+      `[ArraySetter] onItemChange got an invalid target.path <${
         targetPath || 'undefined'
-      }> 格式非法需为 [propName, arrayIndex, key?]`,
+      }>, expected [propName, arrayIndex, key?]`,
     )
     return
   }

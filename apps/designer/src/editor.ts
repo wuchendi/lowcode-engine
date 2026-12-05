@@ -2,6 +2,7 @@ import './tailwind.css'
 import { init, project } from '@cdlab996/lowcode-engine'
 import { setMonacoLoader } from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import { setupDesignerEnvironment } from '@cdlab996/lowcode-vue3/designer'
+import { intl } from './locale'
 import registerPlugins from './plugins/registry'
 import { isVue, runtimeFiles } from './runtime'
 import './editor.css'
@@ -37,11 +38,11 @@ void (async () => {
                   type: 'object',
                   properties: {
                     jsonpCallback: {
-                      title: '回调参数名',
+                      title: intl('JsonpCallbackParam'),
                       type: 'string',
                     },
                     jsonpCallbackFunction: {
-                      title: '回调函数名',
+                      title: intl('JsonpCallbackFunction'),
                       type: 'string',
                     },
                   },

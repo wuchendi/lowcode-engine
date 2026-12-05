@@ -1,5 +1,7 @@
 import { DatabaseOutlined } from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import enUS from './locale/en-US.json'
+import zhCN from './locale/zh-CN.json'
 import DataSourcePanePlugin from './pane'
 import type { DataSourcePaneImportPlugin, DataSourceType } from './types'
 
@@ -33,8 +35,8 @@ const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
           icon: <DatabaseOutlined />,
           description: {
             type: 'i18n',
-            'zh-CN': '数据源',
-            'en-US': 'Data sources',
+            'zh-CN': zhCN.DataSources,
+            'en-US': enUS.DataSources,
           },
         },
         panelProps: {
@@ -63,7 +65,7 @@ const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
 plugin.pluginName = 'DataSourcePane'
 plugin.meta = {
   preferenceDeclaration: {
-    title: '数据源面板插件参数定义',
+    title: 'Data source pane plugin preferences',
     properties: [
       {
         key: 'importPlugins',
@@ -73,7 +75,7 @@ plugin.meta = {
       {
         key: 'dataSourceTypes',
         type: 'array',
-        description: '数据源类型',
+        description: 'Data source types',
       },
     ],
   },
