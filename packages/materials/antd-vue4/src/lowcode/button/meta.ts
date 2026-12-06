@@ -149,13 +149,23 @@ const meta = {
             'en-US': 'set the icon of button, see: Icon component',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {

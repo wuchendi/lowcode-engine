@@ -91,13 +91,23 @@ const meta = {
               'customize icon. When you pass component, whose render will receive full TreeNode props as component props',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd3',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {

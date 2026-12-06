@@ -73,7 +73,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'YYYY-MM',
       },
       {
         name: 'monthCellContentRender',

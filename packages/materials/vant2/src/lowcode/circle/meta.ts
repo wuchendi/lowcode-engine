@@ -151,7 +151,7 @@ const meta = {
             'en-US': 'Fill color',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: 'none',
       },

@@ -133,6 +133,8 @@ async function fetchLibrary(lib) {
     if (!existsSync(target)) writeFileSync(target, await get(url))
   }
   const noEn = en.filter(([, path]) => !path).map(([page]) => page)
+  // The pages generate.cjs accepts without an English doc
+  writeFileSync(join(out, 'no-en.json'), JSON.stringify(noEn))
   console.log(
     lib,
     ref,

@@ -210,6 +210,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['ElForm'],
       },
@@ -226,6 +227,7 @@ const meta = {
       schema: {
         componentName: 'ElFormItem',
         props: {},
+        children: '表单',
       },
     },
   ],

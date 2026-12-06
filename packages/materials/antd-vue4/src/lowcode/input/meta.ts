@@ -113,13 +113,23 @@ const meta = {
             'en-US': 'custom clear icon when allowClear',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -205,7 +215,26 @@ const meta = {
             'en-US': 'The prefix icon for the Input.',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -290,7 +319,26 @@ const meta = {
             'en-US': 'The suffix icon for the Input.',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

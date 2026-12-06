@@ -149,7 +149,17 @@ const meta = {
               "the trigger mode which executes the drop-down action, hover doesn't work on mobile device",
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -189,7 +199,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

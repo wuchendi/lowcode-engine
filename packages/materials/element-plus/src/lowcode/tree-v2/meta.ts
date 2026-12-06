@@ -42,7 +42,67 @@ const meta = {
             'en-US': 'tree data',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"id":Math.random().toString(36).slice(2, 8),"label":"节点"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'id',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -142,13 +202,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'checkOnClickLeaf',
+            'zh-CN': '点击叶节点',
             'en-US': 'checkOnClickLeaf',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether to check or uncheck node when clicking on leaf node (last children).',
+            'zh-CN': '点击叶节点(最后一个子节点)时是否检查或取消节点',
             'en-US':
               'whether to check or uncheck node when clicking on leaf node (last children).',
           },
@@ -171,7 +230,17 @@ const meta = {
             'en-US': 'array of keys of initially expanded nodes',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -226,7 +295,17 @@ const meta = {
             'en-US': 'array of keys of initially checked nodes',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -323,12 +402,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'itemSize',
+            'zh-CN': '自定义树节点的高度',
             'en-US': 'Custom tree node height',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom tree node height',
+            'zh-CN': '自定义树节点的高度',
             'en-US': 'custom tree node height',
           },
         },
@@ -341,12 +420,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'scrollbarAlwaysOn',
+            'zh-CN': '总是显示滚动条',
             'en-US': 'Always show scrollbar',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'always show scrollbar',
+            'zh-CN': '总是显示滚动条',
             'en-US': 'always show scrollbar',
           },
         },
@@ -377,12 +456,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'empty',
+            'zh-CN': '当数据为空时自定义的内容',
             'en-US': 'empty',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom content when data is empty',
+            'zh-CN': '当数据为空时自定义的内容',
             'en-US': 'custom content when data is empty',
           },
         },
@@ -403,7 +482,7 @@ const meta = {
           name: 'onNodeClick',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a node is clicked',
+            'zh-CN': '当节点被点击的时候触发',
             'en-US': 'triggers when a node is clicked',
           },
           template:
@@ -413,7 +492,7 @@ const meta = {
           name: 'onNodeDrop',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when drag something and drop on a node',
+            'zh-CN': '拖放到节点时触发器',
             'en-US': 'triggers when drag something and drop on a node',
           },
           template:
@@ -423,7 +502,7 @@ const meta = {
           name: 'onNodeContextmenu',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a node is clicked by right button',
+            'zh-CN': '当某一节点被鼠标右键点击时会触发该事件',
             'en-US': 'triggers when a node is clicked by right button',
           },
           template:
@@ -433,7 +512,7 @@ const meta = {
           name: 'onCheckChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the selected state of the node changes',
+            'zh-CN': '当复选框被点击的时候触发',
             'en-US': 'triggers when the selected state of the node changes',
           },
           template:
@@ -443,7 +522,7 @@ const meta = {
           name: 'onCheck',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers after clicking the checkbox of a node',
+            'zh-CN': '点击节点复选框之后触发',
             'en-US': 'triggers after clicking the checkbox of a node',
           },
           template:
@@ -453,7 +532,7 @@ const meta = {
           name: 'onCurrentChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when current node changes',
+            'zh-CN': '当前选中节点变化时触发的事件',
             'en-US': 'triggers when current node changes',
           },
           template:
@@ -463,7 +542,7 @@ const meta = {
           name: 'onNodeExpand',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when current node open',
+            'zh-CN': '节点被展开时触发的事件',
             'en-US': 'triggers when current node open',
           },
           template:
@@ -473,7 +552,7 @@ const meta = {
           name: 'onNodeCollapse',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when current node close',
+            'zh-CN': '节点被关闭时触发的事件',
             'en-US': 'triggers when current node close',
           },
           template:

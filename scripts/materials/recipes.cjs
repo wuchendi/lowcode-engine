@@ -7,21 +7,127 @@ const PREFIX = {
   antd1: 'A',
   antd4: 'A',
 }
+/**
+ * Containers the canvas puts no placeholder into when they are empty: they
+ * take every child for data, or show something else without children.
+ */
+exports.NO_PLACEHOLDER = {
+  antd1: {
+    AList: 'the placeholder replaces the items of its dataSource',
+    AMenu: 'throws on the placeholder',
+    AMenuItemGroup: 'its menu throws on the placeholder',
+    AMenuSubMenu: 'its menu throws on the placeholder',
+    ASelect: 'throws on the placeholder',
+    ASelectOptGroup: 'its select throws on the placeholder',
+  },
+  antd4: {
+    AList: 'the placeholder replaces the items of its dataSource',
+    ASteps: 'shows the placeholder after its items',
+    ATree: 'recurses endlessly into the placeholder',
+    ATreeSelect: 'recurses endlessly into the placeholder',
+  },
+  'element-ui': {
+    ElPopover: 'the placeholder replaces its content',
+  },
+  'element-plus': {
+    ElAvatarGroup: 'takes the placeholder apart, only its text shows',
+    ElCheckboxGroup: 'the placeholder replaces its options',
+    ElPopover: 'the placeholder replaces its content',
+    ElRadioGroup: 'the placeholder replaces its options',
+    ElTimeline: 'takes the placeholder apart, only its text shows',
+    ElTourStep: 'the placeholder replaces its description',
+  },
+  vant2: {
+    VanCell: 'the placeholder replaces its value',
+    VanDialog: 'the placeholder replaces its message',
+    VanGridItem: 'the placeholder replaces its icon and text',
+    VanNotify: 'the placeholder replaces its message',
+    VanPopover: 'the placeholder replaces its actions',
+    VanSkeleton: 'has no size before it has rows',
+    VanUploader: 'the placeholder replaces its upload area',
+  },
+  vant4: {
+    VanCell: 'the placeholder replaces its value',
+    VanDialog: 'the placeholder replaces its message',
+    VanGridItem: 'the placeholder replaces its icon and text',
+    VanNotify: 'the placeholder replaces its message',
+    VanPopover: 'the placeholder replaces its actions',
+    VanSkeleton: 'has no size before it has rows',
+    VanUploader: 'the placeholder replaces its upload area',
+  },
+}
+
 const TEXTUAL =
   /^(Alert|Avatar|Button|Link|Tag|Text|Radio|Checkbox|RadioButton|CheckboxButton|BreadcrumbItem|DropdownItem|MenuItem|Divider|TimelineItem|TypographyText|TypographyTitle|TypographyParagraph|TypographyLink|Title|Paragraph|Badge)$/
 
-/** Components showing a string prop (`text`) or a text slot: never a container. */
-exports.textual = (spec) => {
-  const base = spec.componentName.replace(/^(El|Van|A)(?=[A-Z])/, '')
-  const textProp = spec.props.find((p) => p.name === 'text')
-  const stringText =
-    textProp &&
-    [textProp.setter]
-      .flat()
-      .some((x) =>
-        /StringSetter/.test(typeof x === 'string' ? x : x?.componentName),
-      )
-  return TEXTUAL.test(base) || !!stringText
+/** Ant Design Vue: the header is dark. */
+const LAYOUT = {
+  LayoutHeader: { style: { color: '#fff' } },
+  LayoutContent: { style: { minHeight: '120px', padding: '24px 50px' } },
+}
+const DRAGGER_ICON = { fontSize: '48px', color: '#1677ff' }
+const DRAGGER_TEXT = '点击或拖拽文件到此区域上传'
+
+/** Snippets of one library, where the components of the same name differ. */
+const SNIPPETS = {
+  'element-ui': {
+    // it finds a header among its children by the tag `el-header` only
+    Container: (node) => ({
+      props: { direction: 'vertical' },
+      children: [
+        node('Header', {}, 'Header'),
+        node('Main', {}, 'Main'),
+        node('Footer', {}, 'Footer'),
+      ],
+    }),
+    Main: () => ({ props: {}, children: 'Main' }),
+    DropdownMenu: (node) => ({
+      children: [
+        node('DropdownItem', {}, '菜单一'),
+        node('DropdownItem', {}, '菜单二'),
+      ],
+    }),
+    Icon: () => ({ props: { name: 'star-on', style: { fontSize: '24px' } } }),
+    Scrollbar: () => ({
+      props: { style: { height: '120px' } },
+      children: ['一', '二', '三', '四', '五', '六'].map((n) => ({
+        componentName: 'div',
+        props: { style: { lineHeight: '36px' } },
+        children: `内容${n}`,
+      })),
+    }),
+    TimeSelect: () => ({
+      props: {
+        placeholder: '选择时间',
+        pickerOptions: { start: '09:00', step: '00:30', end: '18:00' },
+      },
+    }),
+    ButtonGroup: (node) => ({
+      children: [
+        node('Button', { type: 'primary' }, '上一页'),
+        node('Button', { type: 'primary' }, '下一页'),
+      ],
+    }),
+  },
+  vant2: {
+    Dialog: () => ({
+      props: { title: '标题', showCancelButton: true },
+      children: [
+        {
+          componentName: 'div',
+          props: { style: { padding: '16px 24px', textAlign: 'center' } },
+          children: '弹出框内容',
+        },
+      ],
+    }),
+    ImagePreview: () => ({
+      props: { images: ['https://img01.yzcdn.cn/vant/cat.jpeg'] },
+    }),
+    Notify: () => ({
+      props: { 'v-model': true, type: 'primary' },
+      children: '消息提示',
+    }),
+  },
 }
 
 exports.snippet = (lib, spec, specs) => {
@@ -43,6 +149,8 @@ exports.snippet = (lib, spec, specs) => {
   const antd = lib.startsWith('antd')
   const vant = lib.startsWith('vant')
 
+  const own = SNIPPETS[lib]?.[base]
+  if (own) return own(node)
   switch (base) {
     case 'Select':
       return antd
@@ -90,6 +198,8 @@ exports.snippet = (lib, spec, specs) => {
           ),
         }
       return {
+        // without one it shows none of them
+        props: { [vue3 ? 'modelValue' : 'value']: 'first' },
         children: list(
           node('TabPane', { label: '标签一', name: 'first' }, '内容一'),
           node('TabPane', { label: '标签二', name: 'second' }, '内容二'),
@@ -294,7 +404,7 @@ exports.snippet = (lib, spec, specs) => {
     case 'FloatButton.BackTop':
       // shown before any scroll
       return { props: { visibilityHeight: 0 } }
-    case 'Image.PreviewGroup':
+    case 'ImagePreviewGroup':
       return {
         children: list(
           node('Image', {
@@ -342,7 +452,9 @@ exports.snippet = (lib, spec, specs) => {
         : { props: { title: '提示信息', type: 'info' }, children: '说明文字' }
     case 'Icon':
       return antd
-        ? { props: { type: 'smile' } }
+        ? vue3
+          ? { props: { type: 'SmileOutlined', style: { fontSize: '24px' } } }
+          : { props: { type: 'smile' } }
         : vant
           ? { props: { name: 'chat-o', size: '24px' } }
           : { props: { size: 24 }, children: '★' }
@@ -355,6 +467,19 @@ exports.snippet = (lib, spec, specs) => {
               children: list(node('Button', { text: '消息' })),
             }
           : { props: { value: 5 }, children: list(node('Button', {}, '消息')) }
+    case 'ConfigProvider':
+    case 'LocaleProvider':
+      if (!antd) break
+      // without an element of its own; the one of Vue 2 renders its first child
+      return {
+        children: [
+          {
+            componentName: 'div',
+            props: {},
+            children: list(node('Button', {}, '按钮')),
+          },
+        ],
+      }
     case 'Affix':
     case 'Sticky':
       return { children: list(node('Button', {}, short)) }
@@ -378,12 +503,49 @@ exports.snippet = (lib, spec, specs) => {
       return antd
         ? {
             children: list(
-              node('LayoutHeader', {}, 'Header'),
-              node('LayoutContent', {}, 'Content'),
+              node('LayoutHeader', LAYOUT.LayoutHeader, 'Header'),
+              node('LayoutContent', LAYOUT.LayoutContent, 'Content'),
               node('LayoutFooter', {}, 'Footer'),
             ),
           }
         : {}
+    case 'LayoutHeader':
+    case 'LayoutContent':
+    case 'LayoutFooter':
+      return { props: LAYOUT[base] ?? {}, children: base.slice(6) }
+    case 'ButtonGroup':
+      if (!antd) break
+      return {
+        children: list(
+          node('Button', {}, '按钮一'),
+          node('Button', {}, '按钮二'),
+        ),
+      }
+    case 'CardGrid':
+      return { props: { style: { width: '50%' } }, children: '内容' }
+    case 'AnchorLink':
+      if (!antd) break
+      return { props: { href: '#anchor', title: '锚点' } }
+    case 'FormModelItem':
+      return { props: { label: '名称' }, children: list(node('Input', {})) }
+    case 'CheckableTag':
+    case 'TagCheckableTag':
+      return { props: { checked: true }, children: '标签' }
+    case 'TypographyLink':
+      return {
+        props: { href: 'https://antdv.com', target: '_blank' },
+        children: '链接',
+      }
+    case 'UploadDragger':
+      return {
+        children: list(
+          node('Icon', {
+            type: vue3 ? 'InboxOutlined' : 'inbox',
+            style: DRAGGER_ICON,
+          }),
+          { componentName: 'div', props: {}, children: DRAGGER_TEXT },
+        ),
+      }
     case 'Container':
       return {
         children: list(
@@ -542,10 +704,14 @@ exports.snippet = (lib, spec, specs) => {
         ? { props: { value: 'option' }, children: '选项' }
         : { props: { label: '选项', value: 'option' } }
     case 'TabPane':
+    case 'TabsTabPane':
       return {
-        props: antd ? { tab: '标签' } : { label: '标签', name: 'tab' },
+        props: antd ? { tab: '标签' } : { label: '标签' },
         children: '内容',
       }
+    case 'RadioButton':
+      if (lib === 'antd1') return { props: { value: 'c' }, children: '选项三' }
+      break
     case 'Tab':
       return {
         props: { title: '标签' },
@@ -621,41 +787,6 @@ const TREE = [
   { title: '节点二', value: '2', key: '2' },
 ]
 
-/** Components holding child nodes (their `children` is the page content). */
-const REACT_CONTAINERS = new Set([
-  'Affix',
-  'Badge',
-  'Badge.Ribbon',
-  'BorderBeam',
-  'Card',
-  'Card.Grid',
-  'Carousel',
-  'Col',
-  'Drawer',
-  'Dropdown',
-  'Flex',
-  'Form',
-  'Form.Item',
-  'Layout',
-  'Layout.Content',
-  'Layout.Footer',
-  'Layout.Header',
-  'Layout.Sider',
-  'Masonry',
-  'Modal',
-  'Popconfirm',
-  'Popover',
-  'Row',
-  'Space',
-  'Space.Compact',
-  'Spin',
-  'Splitter.Panel',
-  'Tooltip',
-  'Watermark',
-])
-
-exports.reactContainer = (spec) => REACT_CONTAINERS.has(spec.componentName)
-
 exports.reactSnippet = (spec, specs) => {
   const node = (componentName, props = {}, children) =>
     specs.has(componentName)
@@ -670,6 +801,10 @@ exports.reactSnippet = (spec, specs) => {
   switch (spec.componentName) {
     case 'Button':
       return text('按钮', { type: 'primary' })
+    case 'Icon':
+      return { props: { type: 'SmileOutlined', style: { fontSize: '24px' } } }
+    case 'Typography.Link':
+      return text('链接', { href: 'https://ant.design', target: '_blank' })
     case 'Typography.Text':
       return text('文本')
     case 'Typography.Title':
@@ -692,6 +827,15 @@ exports.reactSnippet = (spec, specs) => {
     case 'Mentions':
     case 'Cascader':
       return { props: { style: { width: '200px' }, options: OPTIONS } }
+    case 'Cascader.Panel':
+      return {
+        props: {
+          options: OPTIONS.map((option) => ({
+            ...option,
+            children: [{ label: '子选项', value: `${option.value}-1` }],
+          })),
+        },
+      }
     case 'TreeSelect':
       return { props: { style: { width: '200px' }, treeData: TREE } }
     case 'Tree':
@@ -911,6 +1055,23 @@ exports.reactSnippet = (spec, specs) => {
             width: 80,
             src: 'https://gw.alipayobjects.com/zos/antfincdn/aPkFc8Sj7n/method-draw-image.svg',
           }),
+        ),
+      }
+    case 'Skeleton.Node':
+      return {
+        props: { active: true },
+        children: list(
+          node('Icon', {
+            type: 'DotChartOutlined',
+            style: { fontSize: '40px', color: '#bfbfbf' },
+          }),
+        ),
+      }
+    case 'Upload.Dragger':
+      return {
+        children: list(
+          node('Icon', { type: 'InboxOutlined', style: DRAGGER_ICON }),
+          node('Typography.Paragraph', {}, DRAGGER_TEXT),
         ),
       }
     case 'Watermark':

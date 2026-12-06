@@ -245,7 +245,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'v-model:current',
@@ -263,7 +262,6 @@ const meta = {
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'scrollIntoViewOptions',

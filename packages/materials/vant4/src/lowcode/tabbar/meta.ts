@@ -50,7 +50,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: '0',
       },
       {
         name: 'fixed',
@@ -254,7 +253,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

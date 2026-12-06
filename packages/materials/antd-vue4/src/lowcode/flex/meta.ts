@@ -185,7 +185,6 @@ const meta = {
           },
         },
         supportVariable: true,
-        defaultValue: 'div',
       },
     ],
     supports: {
@@ -195,7 +194,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

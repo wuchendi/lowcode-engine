@@ -49,12 +49,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'effect',
+            'zh-CN': 'Tooltip 主题',
             'en-US': 'Tooltip theme',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Tooltip theme, built-in theme: dark / light',
+            'zh-CN': 'Tooltip 主题，内置了 dark / light 两种',
             'en-US': 'Tooltip theme, built-in theme: dark / light',
           },
         },
@@ -222,7 +222,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'QuestionFilled',
       },
       {
         name: 'iconColor',
@@ -368,12 +367,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'actions',
+            'zh-CN': '页脚的内容',
             'en-US': 'actions',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content of the Popconfirm footer',
+            'zh-CN': '页脚的内容',
             'en-US': 'content of the Popconfirm footer',
           },
         },

@@ -42,15 +42,49 @@
     }
   ],
   "sort": {
-    "groupList": ["Ant Design 组件"],
+    "groupList": [
+      {
+        "type": "i18n",
+        "zh-CN": "Ant Design 组件",
+        "en-US": "Ant Design Components"
+      }
+    ],
     "categoryList": [
-      "通用",
-      "布局",
-      "导航",
-      "数据录入",
-      "数据展示",
-      "反馈",
-      "其他"
+      {
+        "type": "i18n",
+        "zh-CN": "通用",
+        "en-US": "General"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "布局",
+        "en-US": "Layout"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "导航",
+        "en-US": "Navigation"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "数据录入",
+        "en-US": "Data Entry"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "数据展示",
+        "en-US": "Data Display"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "反馈",
+        "en-US": "Feedback"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "其他",
+        "en-US": "Other"
+      }
     ]
   }
 }

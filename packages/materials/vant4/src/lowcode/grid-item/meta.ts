@@ -53,12 +53,17 @@ const meta = {
             'en-US': 'Icon name or URL',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -236,6 +241,8 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
+      noPlaceholder: true,
       nestingRule: {
         parentWhitelist: ['VanGrid'],
       },

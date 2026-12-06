@@ -67,7 +67,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
@@ -79,11 +81,19 @@ const meta = {
       screenshot: './screenshots/container.webp',
       schema: {
         componentName: 'ElContainer',
+        props: {
+          direction: 'vertical',
+        },
         children: [
           {
             componentName: 'ElHeader',
             props: {},
             children: 'Header',
+          },
+          {
+            componentName: 'ElMain',
+            props: {},
+            children: 'Main',
           },
           {
             componentName: 'ElFooter',

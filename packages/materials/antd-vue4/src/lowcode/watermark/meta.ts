@@ -159,7 +159,6 @@ const meta = {
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'Font',
       },
       {
         name: 'gap',
@@ -204,7 +203,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

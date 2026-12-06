@@ -65,7 +65,6 @@ const meta = {
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'direction',
@@ -208,7 +207,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

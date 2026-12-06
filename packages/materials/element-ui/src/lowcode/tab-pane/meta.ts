@@ -120,6 +120,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['ElTabs'],
       },
@@ -137,7 +138,6 @@ const meta = {
         componentName: 'ElTabPane',
         props: {
           label: '标签',
-          name: 'tab',
         },
         children: '内容',
       },

@@ -128,7 +128,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -297,29 +300,7 @@ const meta = {
         supportVariable: true,
       },
       {
-        name: 'titlev',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '自定义标题内容',
-            'en-US': 'Custom title',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '自定义标题内容',
-            'en-US': 'Custom title',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
-      },
-      {
-        name: 'columns-topv',
+        name: 'columns-top',
         title: {
           label: {
             type: 'i18n',
@@ -341,7 +322,7 @@ const meta = {
         },
       },
       {
-        name: 'columns-bottomv',
+        name: 'columns-bottom',
         title: {
           label: {
             type: 'i18n',

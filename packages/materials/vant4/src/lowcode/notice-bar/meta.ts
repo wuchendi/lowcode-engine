@@ -108,7 +108,7 @@ const meta = {
             'en-US': 'Background color',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: '#fffbe8',
       },
@@ -126,7 +126,17 @@ const meta = {
             'en-US': 'Left Icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -250,13 +260,23 @@ const meta = {
             'en-US': 'Custom right icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+              component: 'VanIcon',
+              nameProp: 'name',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
     ],
     supports: {

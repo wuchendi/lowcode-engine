@@ -60,7 +60,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -116,7 +119,49 @@ const meta = {
             'en-US': 'Address search result',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  name: '地点',
+                  address: '浙江省杭州市',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '名称',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'address',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '地址',
+                          'en-US': 'Address',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

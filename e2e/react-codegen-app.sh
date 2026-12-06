@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Downloads the generated React project of the designer sample (codegen), installs
-# it, builds it with Vite and runs its page in the served build. Runs in the
+# Downloads the generated React project of the designer sample and icons (codegen),
+# installs it, builds it with Vite and runs its page in the served build. Runs in the
 # Playwright image with npm access; DESIGNER_URL points to the designer.
 set -euo pipefail
 

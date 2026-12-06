@@ -72,7 +72,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'YYYY-wo',
       },
       {
         name: 'v-model',

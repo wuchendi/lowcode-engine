@@ -45,7 +45,6 @@ const meta = {
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'iconRender',
@@ -296,7 +295,155 @@ const meta = {
             'en-US': 'StepItem content',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  title: '步骤',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'title',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '标题',
+                          'en-US': 'Title',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'content',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '描述',
+                          'en-US': 'Content',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'subTitle',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '子标题',
+                          'en-US': 'Subtitle',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'icon',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '图标',
+                          'en-US': 'Icon',
+                        },
+                        setter: [
+                          {
+                            componentName: 'CIconSetter',
+                            props: {
+                              library: 'antd',
+                              component: 'Icon',
+                              nameProp: 'type',
+                            },
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'status',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '状态',
+                          'en-US': 'Status',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'wait',
+                                value: 'wait',
+                              },
+                              {
+                                title: 'process',
+                                value: 'process',
+                              },
+                              {
+                                title: 'finish',
+                                value: 'finish',
+                              },
+                              {
+                                title: 'error',
+                                value: 'error',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
     ],

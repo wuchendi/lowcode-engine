@@ -70,13 +70,24 @@ const meta = {
             'en-US': 'step icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {

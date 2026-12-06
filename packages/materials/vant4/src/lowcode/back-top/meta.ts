@@ -195,9 +195,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {

@@ -64,6 +64,16 @@ const stubs: Record<string, React.ElementType> = {
   ),
 }
 
+/** Exports of `icons`; `XIcon` shows the one its `name` names. */
+const icons: Record<string, React.ElementType> = {
+  Star: (props: any) => <i className="star" {...ownProps(props)} />,
+  Sun: (props: any) => <i className="sun" {...ownProps(props)} />,
+}
+const XIcon = ({ name, ...props }: any) => {
+  const Icon = icons[name]
+  return Icon ? <Icon {...props} /> : null
+}
+
 const expr = (value: string) => ({ type: 'JSExpression', value })
 const fn = (value: string) => ({ type: 'JSFunction', value })
 
@@ -74,6 +84,8 @@ interface Fixture {
   i18n?: Record<string, Record<string, string>>
   /** Elements clicked, in order, before comparing again. */
   click?: string[]
+  /** Warnings of the code generator. */
+  warnings?: RegExp[]
   /** JSON bodies of `fetch`, by URL. */
   fetch?: Record<string, unknown>
   /** Text content both sides must show. */
@@ -155,6 +167,66 @@ const fixtures: Fixture[] = [
         { componentName: 'HtmlContent', props: { html: 'safe', ...HOSTILE } },
       ],
     },
+  },
+  {
+    name: 'a component whose library export a prop names',
+    page: {
+      state: { list: ['a', 'b'], on: false },
+      children: [
+        {
+          componentName: 'XIcon',
+          props: {
+            name: 'Star',
+            id: 'star',
+            style: { color: 'red' },
+            onClick: fn(
+              'function () { globalThis.conformanceCalls.push(["star"]) }',
+            ),
+          },
+        },
+        {
+          componentName: 'XBox',
+          props: {
+            header: {
+              type: 'JSSlot',
+              value: [{ componentName: 'XIcon', props: { name: 'Sun' } }],
+            },
+          },
+        },
+        {
+          componentName: 'XIcon',
+          loop: expr('this.state.list'),
+          props: { name: 'Star', title: expr('this.item') },
+        },
+        {
+          componentName: 'XIcon',
+          condition: expr('this.state.on'),
+          props: { name: 'Sun' },
+        },
+      ],
+    },
+    click: ['#star'],
+  },
+  {
+    name: 'a component whose prop names no library export',
+    page: {
+      children: [
+        { componentName: 'XIcon', props: { name: 'Nope' } },
+        { componentName: 'XIcon' },
+        {
+          componentName: 'XBox',
+          props: {
+            header: {
+              type: 'JSSlot',
+              value: [{ componentName: 'XIcon', props: { name: 'Nope' } }],
+            },
+          },
+          children: 'rest',
+        },
+      ],
+    },
+    text: 'rest',
+    warnings: [/Nope/, /XIcon/],
   },
   {
     name: 'text and expressions',
@@ -691,12 +763,19 @@ const packages = [
   {
     package: 'stubs',
     codegen: {
-      exports: Object.fromEntries(
-        Object.keys(stubs).map((name) => [
-          name,
-          { package: 'stubs', exportName: name },
-        ]),
-      ),
+      exports: {
+        ...Object.fromEntries(
+          Object.keys(stubs).map((name) => [
+            name,
+            { package: 'stubs', exportName: name },
+          ]),
+        ),
+        XIcon: {
+          package: 'icons',
+          exportProp: 'name',
+          exportNames: Object.keys(icons),
+        },
+      },
       styles: [],
       dependencies: {},
     },
@@ -714,6 +793,7 @@ const AsyncFunction = (async () => {}).constructor as new (
 async function loadModule(files: Record<string, string>, entry: string) {
   const external: Record<string, unknown> = {
     react: React,
+    icons,
     'react/jsx-runtime': JsxRuntime,
     stubs,
   }
@@ -834,12 +914,15 @@ describe('React renderer and code generator conformance', () => {
         } as never,
         { framework: 'react', packages },
       )
-      expect(warnings).toEqual([])
+      expect(warnings).toEqual(
+        (fixture.warnings ?? []).map((w) => expect.stringMatching(w)),
+      )
       const Page = (await loadModule(files, 'src/pages/home.jsx'))
         .default as React.ElementType
 
       const components = {
         ...stubs,
+        XIcon,
         ...Object.fromEntries(
           ['div', 'span', 'i', 'b', 'em'].map((tag) => [tag, native(tag)]),
         ),

@@ -321,7 +321,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
     ],
     supports: {
@@ -343,7 +342,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

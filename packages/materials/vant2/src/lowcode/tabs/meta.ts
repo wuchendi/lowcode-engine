@@ -45,7 +45,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: '0',
       },
       {
         name: 'type',
@@ -97,7 +96,7 @@ const meta = {
             'en-US': 'Background color',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: 'white',
       },
@@ -518,7 +517,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

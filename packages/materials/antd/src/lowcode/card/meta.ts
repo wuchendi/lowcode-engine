@@ -291,7 +291,95 @@ const meta = {
             'en-US': "List of TabPane's head",
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"label":"标签"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'icon',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '图标',
+                          'en-US': 'Icon',
+                        },
+                        setter: [
+                          {
+                            componentName: 'CIconSetter',
+                            props: {
+                              library: 'antd',
+                              component: 'Icon',
+                              nameProp: 'type',
+                            },
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

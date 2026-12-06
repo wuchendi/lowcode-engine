@@ -44,7 +44,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Back',
       },
       {
         name: 'title',
@@ -86,12 +85,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'extra',
+            'zh-CN': '扩展设置',
             'en-US': 'Extra',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'extra',
+            'zh-CN': '扩展设置',
             'en-US': 'extra',
           },
         },
@@ -108,12 +107,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'breadcrumb',
+            'zh-CN': '面包屑导航内容',
             'en-US': 'Content as breadcrumb',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content as breadcrumb',
+            'zh-CN': '面包屑导航内容',
             'en-US': 'content as breadcrumb',
           },
         },
@@ -134,7 +133,7 @@ const meta = {
           name: 'onBack',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when right side is clicked',
+            'zh-CN': '点击左侧区域触发',
             'en-US': 'triggers when right side is clicked',
           },
           template:

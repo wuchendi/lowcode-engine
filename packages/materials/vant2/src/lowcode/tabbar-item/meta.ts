@@ -60,12 +60,17 @@ const meta = {
             'en-US': 'Icon name',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

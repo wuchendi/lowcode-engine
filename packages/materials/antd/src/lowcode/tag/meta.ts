@@ -71,7 +71,12 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -79,6 +84,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,
@@ -152,7 +160,12 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -160,6 +173,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,

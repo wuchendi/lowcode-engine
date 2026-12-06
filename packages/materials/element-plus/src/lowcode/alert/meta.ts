@@ -32,12 +32,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'title',
+            'zh-CN': 'Alert 标题',
             'en-US': 'Alert title',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'alert title.',
+            'zh-CN': 'Alert 标题。',
             'en-US': 'alert title.',
           },
         },
@@ -49,12 +49,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': 'Alert 类型',
             'en-US': 'Alert type',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'alert type.',
+            'zh-CN': 'Alert 类型。',
             'en-US': 'alert type.',
           },
         },
@@ -93,12 +93,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'description',
+            'zh-CN': '描述性文本',
             'en-US': 'Descriptive text',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'descriptive text.',
+            'zh-CN': '描述性文本',
             'en-US': 'descriptive text.',
           },
         },
@@ -110,12 +110,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'closable',
+            'zh-CN': '是否可以关闭',
             'en-US': 'closable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether alert can be dismissed.',
+            'zh-CN': '是否可以关闭',
             'en-US': 'whether alert can be dismissed.',
           },
         },
@@ -128,12 +128,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'center',
+            'zh-CN': '文字是否居中',
             'en-US': 'center',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether content is placed in the center.',
+            'zh-CN': '文字是否居中',
             'en-US': 'whether content is placed in the center.',
           },
         },
@@ -146,12 +146,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'closeText',
+            'zh-CN': '自定义关闭按钮文本',
             'en-US': 'Customized close button text',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'customized close button text.',
+            'zh-CN': '自定义关闭按钮文本',
             'en-US': 'customized close button text.',
           },
         },
@@ -163,12 +163,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showIcon',
+            'zh-CN': '是否显示类型图标',
             'en-US': 'showIcon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether a type icon is displayed.',
+            'zh-CN': '是否显示类型图标',
             'en-US': 'whether a type icon is displayed.',
           },
         },
@@ -181,12 +181,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'effect',
+            'zh-CN': '主题样式',
             'en-US': 'Theme style',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'theme style.',
+            'zh-CN': '主题样式',
             'en-US': 'theme style.',
           },
         },
@@ -213,12 +213,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'icon',
+            'zh-CN': 'icon 的内容',
             'en-US': 'icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content of the alert icon.',
+            'zh-CN': 'icon 的内容',
             'en-US': 'content of the alert icon.',
           },
         },

@@ -460,7 +460,138 @@ const meta = {
             'en-US': 'Rules for field validation. Click here to see an example',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  required: true,
+                  message: '必填项',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'required',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否必填',
+                          'en-US': 'Required',
+                        },
+                        setter: 'BoolSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'message',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '错误信息',
+                          'en-US': 'Message',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'type',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '类型',
+                          'en-US': 'Type',
+                        },
+                        setter: {
+                          componentName: 'SelectSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'string',
+                                value: 'string',
+                              },
+                              {
+                                title: 'number',
+                                value: 'number',
+                              },
+                              {
+                                title: 'boolean',
+                                value: 'boolean',
+                              },
+                              {
+                                title: 'url',
+                                value: 'url',
+                              },
+                              {
+                                title: 'email',
+                                value: 'email',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                      {
+                        name: 'min',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '最小值',
+                          'en-US': 'Min',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'max',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '最大值',
+                          'en-US': 'Max',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'len',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '长度',
+                          'en-US': 'Length',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'whitespace',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '禁止空白',
+                          'en-US': 'Whitespace',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'validator',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '自定义校验',
+                          'en-US': 'Validator',
+                        },
+                        setter: 'FunctionSetter',
+                      },
+                      {
+                        name: 'warningOnly',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '仅警告',
+                          'en-US': 'Warning only',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

@@ -179,7 +179,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Font',
       },
       {
         name: 'gap',

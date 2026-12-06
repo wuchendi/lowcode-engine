@@ -38,7 +38,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'defaultChecked',
@@ -105,7 +104,7 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['Radio', 'Radio.Group'],
+        parentWhitelist: ['Radio.Group'],
       },
     },
   },

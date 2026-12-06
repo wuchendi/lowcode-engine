@@ -53,7 +53,26 @@ const meta = {
             'en-US': 'icon of the step, optional property',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd3',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -74,7 +93,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'wait',
       },
       {
         name: 'title',

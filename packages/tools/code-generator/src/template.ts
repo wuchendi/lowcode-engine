@@ -265,11 +265,18 @@ export class TemplateBuilder {
       return [`${pad}{{ ${this.value(node)} }}`]
     if (!isPlainObject(node) || typeof node.componentName !== 'string')
       return []
-    const schema = node as unknown as NodeSchema
+    let schema = node as unknown as NodeSchema
     if (schema.condition === false) return []
 
     if (schema.componentName === 'Leaf')
       return this.children(splitNodeSchema(schema).children, depth)
+
+    const named = this.resolver.named(schema)
+    if (!named.node) {
+      this.warn(named.warning)
+      return []
+    }
+    schema = named.node
 
     // A Fragment with children renders them inline, without a component
     const fragment =

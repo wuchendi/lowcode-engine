@@ -80,7 +80,124 @@
     }
   ],
   "sort": {
-    "groupList": [],
-    "categoryList": []
+    "groupList": [
+      {
+        "type": "i18n",
+        "zh-CN": "Ant Design 组件",
+        "en-US": "Ant Design Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "Element 组件",
+        "en-US": "Element Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "Vant 组件",
+        "en-US": "Vant Components"
+      }
+    ],
+    "categoryList": [
+      {
+        "type": "i18n",
+        "zh-CN": "通用",
+        "en-US": "General"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "基础组件",
+        "en-US": "Basic"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "基础组件",
+        "en-US": "Basic Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "布局",
+        "en-US": "Layout"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "导航",
+        "en-US": "Navigation"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "导航组件",
+        "en-US": "Navigation"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "导航组件",
+        "en-US": "Navigation Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "数据录入",
+        "en-US": "Data Entry"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "表单组件",
+        "en-US": "Form"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "表单组件",
+        "en-US": "Form Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "数据展示",
+        "en-US": "Data Display"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "数据展示",
+        "en-US": "Data"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "展示组件",
+        "en-US": "Display Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "反馈",
+        "en-US": "Feedback"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "反馈组件",
+        "en-US": "Notice"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "反馈组件",
+        "en-US": "Action Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "业务组件",
+        "en-US": "Business Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "其他",
+        "en-US": "Other"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "其他",
+        "en-US": "Others"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "废弃",
+        "en-US": "Deprecated"
+      }
+    ]
   }
 }

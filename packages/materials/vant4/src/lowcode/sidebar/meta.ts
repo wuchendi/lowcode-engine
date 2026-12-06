@@ -51,7 +51,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: '0',
       },
     ],
     supports: {
@@ -72,7 +71,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

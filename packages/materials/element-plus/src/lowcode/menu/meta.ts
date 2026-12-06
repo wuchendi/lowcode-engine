@@ -102,13 +102,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'ellipsisIcon',
+            'zh-CN': '自定义省略图标',
             'en-US': 'Custom ellipsis icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'custom ellipsis icon (available only in horizontal mode and ellipsis is true)',
+            'zh-CN': '自定义省略图标 (仅在水平模式下可用)',
             'en-US':
               'custom ellipsis icon (available only in horizontal mode and ellipsis is true)',
           },
@@ -121,12 +120,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'popperOffset',
+            'zh-CN': '弹出层的偏移量',
             'en-US': 'Offset of the popper',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'offset of the popper (effective for all submenus)',
+            'zh-CN': '弹出层的偏移量(对所有子菜单有效)',
             'en-US': 'offset of the popper (effective for all submenus)',
           },
         },
@@ -168,7 +167,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -270,13 +272,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'popperEffect',
+            'zh-CN': 'Tooltip 主题',
             'en-US': 'Tooltip theme',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'Tooltip theme, built-in theme: dark / light when menu is collapsed',
+              'Tooltip 主题，内置了 dark / light 两种主题，当菜单折叠时生效。',
             'en-US':
               'Tooltip theme, built-in theme: dark / light when menu is collapsed',
           },
@@ -304,13 +306,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'closeOnClickOutside',
+            'zh-CN': '单击外部时是否折叠菜单',
             'en-US': 'closeOnClickOutside',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'optional, whether menu is collapsed when clicking outside',
+            'zh-CN': '可选，单击外部时是否折叠菜单',
             'en-US':
               'optional, whether menu is collapsed when clicking outside',
           },
@@ -329,8 +330,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              "custom class name for all popup menus and titles' tooltips",
+            'zh-CN': '用于所有弹出菜单和标题提示的自定义类名',
             'en-US':
               "custom class name for all popup menus and titles' tooltips",
           },
@@ -348,7 +348,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "custom style for all popup menus and titles' tooltips",
+            'zh-CN': '用于所有弹出菜单和标题提示的自定义样式',
             'en-US': "custom style for all popup menus and titles' tooltips",
           },
         },
@@ -367,12 +367,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showTimeout',
+            'zh-CN': '菜单出现前的延迟',
             'en-US': 'showTimeout',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'control timeout for all menus before showing',
+            'zh-CN': '菜单出现前的延迟',
             'en-US': 'control timeout for all menus before showing',
           },
         },
@@ -385,12 +385,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'hideTimeout',
+            'zh-CN': '菜单消失前的延迟',
             'en-US': 'hideTimeout',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'control timeout for all menus before hiding',
+            'zh-CN': '菜单消失前的延迟',
             'en-US': 'control timeout for all menus before hiding',
           },
         },
@@ -409,7 +409,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'when menu inactive and persistent is false , dropdown menu will be destroyed',
+              '当菜单处于非活动状态且 persistent 为 false 时，下拉菜单将被销毁',
             'en-US':
               'when menu inactive and persistent is false , dropdown menu will be destroyed',
           },

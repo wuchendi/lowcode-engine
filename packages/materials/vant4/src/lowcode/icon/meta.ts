@@ -43,7 +43,17 @@ const meta = {
             'en-US': 'Icon name or URL',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

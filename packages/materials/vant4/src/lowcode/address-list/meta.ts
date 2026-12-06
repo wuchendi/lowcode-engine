@@ -69,7 +69,85 @@ const meta = {
             'en-US': 'Address list',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"id":Math.random().toString(36).slice(2, 8),"name":"张三","tel":"13000000000","address":"浙江省杭州市"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '姓名',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'tel',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '电话',
+                          'en-US': 'Phone',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'address',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '地址',
+                          'en-US': 'Address',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'id',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'ID',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'isDefault',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否默认',
+                          'en-US': 'Default',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -86,7 +164,85 @@ const meta = {
             'en-US': 'Disabled address list',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"id":Math.random().toString(36).slice(2, 8),"name":"张三","tel":"13000000000","address":"浙江省杭州市"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '姓名',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'tel',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '电话',
+                          'en-US': 'Phone',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'address',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '地址',
+                          'en-US': 'Address',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'id',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'ID',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'isDefault',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否默认',
+                          'en-US': 'Default',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -190,7 +346,17 @@ const meta = {
             'en-US': 'Right Icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'edit',
       },

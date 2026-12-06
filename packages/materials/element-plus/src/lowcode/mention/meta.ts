@@ -32,16 +32,75 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'options',
+            'zh-CN': '提及选项列表',
             'en-US': 'Mention options list',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'mention options list',
+            'zh-CN': '提及选项列表',
             'en-US': 'mention options list',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -49,12 +108,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'props',
+            'zh-CN': 'options 的配置',
             'en-US': 'Configuration options',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'configuration options',
+            'zh-CN': 'options 的配置',
             'en-US': 'configuration options',
           },
         },
@@ -66,13 +125,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'prefix',
+            'zh-CN': '触发字段的前缀',
             'en-US': 'prefix',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'prefix character to trigger mentions. The string length must be exactly 1',
+            'zh-CN': '触发字段的前缀。字符串长度必须且只能为 1',
             'en-US':
               'prefix character to trigger mentions. The string length must be exactly 1',
           },
@@ -92,13 +150,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'split',
+            'zh-CN': '用于拆分提及的字符',
             'en-US': 'Character to split mentions',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'character to split mentions. The string length must be exactly 1',
+            'zh-CN': '用于拆分提及的字符。字符串长度必须且只能为 1',
             'en-US':
               'character to split mentions. The string length must be exactly 1',
           },
@@ -112,12 +169,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'filterOption',
+            'zh-CN': '定制筛选器选项逻辑',
             'en-US': 'Customize filter option logic',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'customize filter option logic',
+            'zh-CN': '定制筛选器选项逻辑',
             'en-US': 'customize filter option logic',
           },
         },
@@ -139,12 +196,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'placement',
+            'zh-CN': '弹出位置',
             'en-US': 'Popup placement',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'set popup placement',
+            'zh-CN': '设置弹出位置',
             'en-US': 'set popup placement',
           },
         },
@@ -171,12 +228,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showArrow',
+            'zh-CN': '下拉菜单的内容是否有箭头',
             'en-US': 'showArrow',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether the dropdown panel has an arrow',
+            'zh-CN': '下拉菜单的内容是否有箭头',
             'en-US': 'whether the dropdown panel has an arrow',
           },
         },
@@ -189,12 +246,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'offset',
+            'zh-CN': '下拉面板偏移量',
             'en-US': 'offset',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'offset of the dropdown panel',
+            'zh-CN': '下拉面板偏移量',
             'en-US': 'offset of the dropdown panel',
           },
         },
@@ -207,13 +264,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'whole',
+            'zh-CN': '当退格键被按下做删除操作时',
             'en-US': 'whole',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'when backspace is pressed to delete, whether the mention content is deleted as a whole',
+            'zh-CN': '当退格键被按下做删除操作时，是否将提及部分作为整体删除',
             'en-US':
               'when backspace is pressed to delete, whether the mention content is deleted as a whole',
           },
@@ -227,13 +283,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'checkIsWhole',
+            'zh-CN': '当退格键被按下做删除操作时',
             'en-US': 'checkIsWhole',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'when backspace is pressed to delete, check if the mention is a whole',
+              '当退格键被按下做删除操作时，检查是否将提及部分作为整体删除',
             'en-US':
               'when backspace is pressed to delete, check if the mention is a whole',
           },
@@ -261,8 +317,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether the dropdown panel of mentions is in a loading state',
+            'zh-CN': '提及的下拉面板是否处于加载状态',
             'en-US':
               'whether the dropdown panel of mentions is in a loading state',
           },
@@ -276,12 +331,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
+            'zh-CN': '输入值',
             'en-US': 'Input value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'input value',
+            'zh-CN': '输入值',
             'en-US': 'input value',
           },
         },
@@ -293,12 +348,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'popperClass',
+            'zh-CN': '自定义浮层类名',
             'en-US': 'popperClass',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom class name for dropdown panel',
+            'zh-CN': '自定义浮层类名',
             'en-US': 'custom class name for dropdown panel',
           },
         },
@@ -317,12 +372,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'popperStyle',
+            'zh-CN': '自定义浮层类名',
             'en-US': 'popperStyle',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom style for dropdown panel',
+            'zh-CN': '自定义浮层类名',
             'en-US': 'custom style for dropdown panel',
           },
         },
@@ -341,12 +396,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'popperOptions',
+            'zh-CN': 'popper.js 参数',
             'en-US': 'Popper',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'popper.js parameters',
+            'zh-CN': 'popper.js 参数',
             'en-US': 'popper.js parameters',
           },
         },
@@ -450,7 +505,7 @@ const meta = {
           name: 'onSearch',
           description: {
             type: 'i18n',
-            'zh-CN': 'trigger when prefix hit',
+            'zh-CN': '按下触发字段时触发',
             'en-US': 'trigger when prefix hit',
           },
           template:
@@ -460,7 +515,7 @@ const meta = {
           name: 'onSelect',
           description: {
             type: 'i18n',
-            'zh-CN': 'trigger when user select the option',
+            'zh-CN': '当用户选择选项时触发',
             'en-US': 'trigger when user select the option',
           },
           template:
@@ -471,7 +526,7 @@ const meta = {
           description: {
             type: 'i18n',
             'zh-CN':
-              'trigger when a whole mention is removed and whole is true or check-is-whole is true',
+              '当整个 mention 被移除，且 whole 为 true 或 check-is-whole 为 true 时触发。',
             'en-US':
               'trigger when a whole mention is removed and whole is true or check-is-whole is true',
           },

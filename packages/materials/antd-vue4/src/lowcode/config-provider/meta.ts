@@ -391,7 +391,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
@@ -403,7 +405,19 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AConfigProvider',
-        props: {},
+        children: [
+          {
+            componentName: 'div',
+            props: {},
+            children: [
+              {
+                componentName: 'AButton',
+                props: {},
+                children: '按钮',
+              },
+            ],
+          },
+        ],
       },
     },
   ],

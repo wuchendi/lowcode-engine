@@ -301,7 +301,146 @@ const meta = {
             'en-US': 'collapse items content',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"label":"面板","children":"内容"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'children',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '内容',
+                          'en-US': 'Content',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'extra',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '额外内容',
+                          'en-US': 'Extra',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'showArrow',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否显示箭头',
+                          'en-US': 'Show arrow',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'forceRender',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '强制渲染',
+                          'en-US': 'Force render',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'collapsible',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '触发区域',
+                          'en-US': 'Collapsible',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'header',
+                                value: 'header',
+                              },
+                              {
+                                title: 'icon',
+                                value: 'icon',
+                              },
+                              {
+                                title: 'disabled',
+                                value: 'disabled',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
     ],

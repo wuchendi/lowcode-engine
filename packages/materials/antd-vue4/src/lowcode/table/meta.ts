@@ -99,7 +99,203 @@ const meta = {
             'en-US': 'Columns of table config',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"title":"列","dataIndex":"name","key":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'title',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '标题',
+                          'en-US': 'Title',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'dataIndex',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '数据字段',
+                          'en-US': 'Data index',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                      },
+                      {
+                        name: 'width',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '宽度',
+                          'en-US': 'Width',
+                        },
+                        setter: [
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                          {
+                            componentName: 'StringSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'align',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '对齐方式',
+                          'en-US': 'Align',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'left',
+                                value: 'left',
+                              },
+                              {
+                                title: 'center',
+                                value: 'center',
+                              },
+                              {
+                                title: 'right',
+                                value: 'right',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                      {
+                        name: 'fixed',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '固定列',
+                          'en-US': 'Fixed',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'left',
+                                value: 'left',
+                              },
+                              {
+                                title: 'right',
+                                value: 'right',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                      {
+                        name: 'ellipsis',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '自动省略',
+                          'en-US': 'Ellipsis',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'filters',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '筛选项',
+                          'en-US': 'Filters',
+                        },
+                        setter: [
+                          {
+                            componentName: 'ArraySetter',
+                            props: {
+                              itemSetter: {
+                                componentName: 'ObjectSetter',
+                                initialValue: {
+                                  type: 'JSFunction',
+                                  value:
+                                    '() => ({"text":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                                },
+                                props: {
+                                  config: {
+                                    items: [
+                                      {
+                                        name: 'text',
+                                        title: {
+                                          type: 'i18n',
+                                          'zh-CN': '文本',
+                                          'en-US': 'Text',
+                                        },
+                                        setter: 'StringSetter',
+                                        isRequired: true,
+                                      },
+                                      {
+                                        name: 'value',
+                                        title: {
+                                          type: 'i18n',
+                                          'zh-CN': '值',
+                                          'en-US': 'Value',
+                                        },
+                                        setter: [
+                                          {
+                                            componentName: 'StringSetter',
+                                          },
+                                          {
+                                            componentName: 'NumberSetter',
+                                          },
+                                        ],
+                                        isRequired: true,
+                                      },
+                                    ],
+                                  },
+                                },
+                              },
+                            },
+                          },
+                          {
+                            componentName: 'JsonSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'customRender',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '渲染函数',
+                          'en-US': 'Render',
+                        },
+                        setter: 'FunctionSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -157,13 +353,23 @@ const meta = {
             'en-US': 'Customized filter icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'customHeaderRow',
@@ -257,7 +463,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -303,7 +512,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -776,7 +988,17 @@ const meta = {
             'en-US': 'Supported sort way, could be ascend, descend',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -956,7 +1178,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

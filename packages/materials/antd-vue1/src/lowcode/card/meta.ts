@@ -228,7 +228,50 @@ const meta = {
               "List of TabPane's head, Custom tabs can be created with the scopedSlots property",
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"tab":"标签"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'tab',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '标题',
+                          'en-US': 'Title',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -325,7 +368,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

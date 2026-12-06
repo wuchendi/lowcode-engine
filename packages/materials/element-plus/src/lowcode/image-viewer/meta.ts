@@ -38,7 +38,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -261,13 +264,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'progress',
+            'zh-CN': '自定义进度内容',
             'en-US': 'Custom progress content',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'custom progress content (Priority is higher than show-progress prop)',
+            'zh-CN': '自定义进度内容 (优先级高于 show-progress prop)',
             'en-US':
               'custom progress content (Priority is higher than show-progress prop)',
           },
@@ -285,12 +287,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'toolbar',
+            'zh-CN': '自定义工具栏内容',
             'en-US': 'Custom toolbar content',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom toolbar content',
+            'zh-CN': '自定义工具栏内容',
             'en-US': 'custom toolbar content',
           },
         },
@@ -313,7 +315,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              "custom placeholder content when the image hasn't loaded yet.",
+              'custom placeholder content when the image hasn&#39;t loaded yet.',
             'en-US':
               "custom placeholder content when the image hasn't loaded yet.",
           },
@@ -331,12 +333,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'viewer-error',
+            'zh-CN': '自定义图像加载失败的内容',
             'en-US': 'viewer-error',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom image load failed content.',
+            'zh-CN': '自定义图像加载失败的内容',
             'en-US': 'custom image load failed content.',
           },
         },
@@ -358,7 +360,7 @@ const meta = {
           description: {
             type: 'i18n',
             'zh-CN':
-              'trigger when clicking on close button or when hide-on-click-modal enabled clicking on backdrop.',
+              '当点击 X 按钮或者在hide-on-click-modal为 true 时点击遮罩层时触发',
             'en-US':
               'trigger when clicking on close button or when hide-on-click-modal enabled clicking on backdrop.',
           },
@@ -369,7 +371,7 @@ const meta = {
           name: 'onError',
           description: {
             type: 'i18n',
-            'zh-CN': 'same as native error.',
+            'zh-CN': '图片加载失败触发',
             'en-US': 'same as native error.',
           },
           template:
@@ -379,7 +381,7 @@ const meta = {
           name: 'onSwitch',
           description: {
             type: 'i18n',
-            'zh-CN': 'trigger when switching images.',
+            'zh-CN': '切换图像时触发。',
             'en-US': 'trigger when switching images.',
           },
           template:
@@ -389,7 +391,7 @@ const meta = {
           name: 'onRotate',
           description: {
             type: 'i18n',
-            'zh-CN': 'trigger when rotating images.',
+            'zh-CN': '旋转图像时触发。',
             'en-US': 'trigger when rotating images.',
           },
           template:

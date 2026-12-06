@@ -94,7 +94,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Primary',
       },
       {
         name: 'cancelButtonType',
@@ -112,7 +111,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Text',
       },
       {
         name: 'icon',
@@ -128,12 +126,17 @@ const meta = {
             'en-US': 'Icon',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'element',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'el-icon-question',
       },

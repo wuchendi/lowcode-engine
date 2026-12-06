@@ -85,6 +85,8 @@
   overflow: hidden;
 }
 .lc-simulator-content-frame {
+  /* Inline, the space below it lets the browser scroll it away from the tools */
+  display: block;
   border: none;
   transform-origin: 0 0;
   height: 100%;

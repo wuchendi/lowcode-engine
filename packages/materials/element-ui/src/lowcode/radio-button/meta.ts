@@ -102,7 +102,7 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['ElRadio', 'ElRadioGroup'],
+        parentWhitelist: ['ElRadioGroup'],
       },
     },
   },

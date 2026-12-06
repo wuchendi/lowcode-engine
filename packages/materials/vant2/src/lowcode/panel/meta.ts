@@ -87,12 +87,17 @@ const meta = {
             'en-US': 'Left Icon',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

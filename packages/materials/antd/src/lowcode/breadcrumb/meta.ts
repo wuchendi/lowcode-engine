@@ -44,7 +44,12 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -52,6 +57,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,
@@ -72,7 +80,68 @@ const meta = {
               'The routing stack information of router (>=5.3.0 recommended, use Breadcrumb.Item children for older versions)',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  title: '页面',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'title',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '标题',
+                          'en-US': 'Title',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'href',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '地址',
+                          'en-US': 'URL',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'path',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '路径',
+                          'en-US': 'Path',
+                        },
+                        setter: 'StringSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

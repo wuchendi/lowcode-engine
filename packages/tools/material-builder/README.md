@@ -80,6 +80,24 @@ When the material entry re-exports components from packages
 of each component, the bare style imports of the entry and the versions of
 those packages.
 
+A component of the material's own that stands for many exports of a library,
+one of which a prop names (an icon component), is declared in a `codegen.json`
+next to the entry; `exportNames` lists the exports the prop can name:
+
+```json
+{
+  "Icon": {
+    "package": "some-icons",
+    "exportProp": "type",
+    "exportNames": ["Moon", "Star"]
+  }
+}
+```
+
+The entry exports the component (`export { Icon } from './icon'`), which
+renders in the canvas; generated code imports `Star` from `some-icons` for
+`<Icon type="Star" />`. The library must be a dependency of the material.
+
 A material can bring directives for `v-<name>` props: export them from the
 entry as `directives`, and the renderer registers them when it loads the
 library (on Vue 3 nothing else would: a library script cannot register a

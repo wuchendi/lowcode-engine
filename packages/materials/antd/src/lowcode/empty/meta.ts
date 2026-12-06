@@ -83,7 +83,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'PRESENTED_IMAGE_DEFAULT',
       },
     ],
     supports: {
@@ -93,7 +92,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

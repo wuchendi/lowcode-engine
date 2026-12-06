@@ -51,7 +51,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: '0',
       },
       {
         name: 'tabs',
@@ -69,7 +68,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -237,7 +239,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

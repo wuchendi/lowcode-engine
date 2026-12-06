@@ -36,7 +36,7 @@ not import it.
 ```text
 src/
   adapter.ts        VueAdapter: the per-version operations (h, text, mount,
-                    set/del, refs, model, directives, unmountedHook, route
+                    set/del, refs, model, directives, instanceProps, route
                     guards), set by the vue2 / vue3 packages with
                     setAdapter(); RouterAdapter (simulator only), set with
                     setRouterAdapter()
@@ -66,6 +66,9 @@ src/
   node's vnode is created, so a change re-renders the node's container.
   Instances are reported to the simulator through stable `ref` and
   unmount-hook props.
+- An empty container gets a placeholder child in design mode. A component that
+  cannot take one sets `configure.component.noPlaceholder` in its meta: it
+  gets no slot and the class `lc-container-empty`, which gives it a size.
 - Vue 2: default slot content without slot props is passed as children (as
   templates do), so `$slots.default` holds the rendered vnodes. Slots with
   params are marked with `markScopedSlot`.

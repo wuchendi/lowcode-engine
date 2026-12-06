@@ -54,7 +54,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
@@ -63,10 +65,35 @@ const meta = {
         'zh-CN': '布局',
         'en-US': 'Layout',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/layout.webp',
       schema: {
         componentName: 'ALayout',
-        children: [],
+        children: [
+          {
+            componentName: 'ALayoutHeader',
+            props: {
+              style: {
+                color: '#fff',
+              },
+            },
+            children: 'Header',
+          },
+          {
+            componentName: 'ALayoutContent',
+            props: {
+              style: {
+                minHeight: '120px',
+                padding: '24px 50px',
+              },
+            },
+            children: 'Content',
+          },
+          {
+            componentName: 'ALayoutFooter',
+            props: {},
+            children: 'Footer',
+          },
+        ],
       },
     },
   ],

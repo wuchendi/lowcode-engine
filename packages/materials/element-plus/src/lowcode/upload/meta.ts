@@ -32,12 +32,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'action',
+            'zh-CN': '请求 URL',
             'en-US': 'Request URL',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'request URL.',
+            'zh-CN': '请求 URL',
             'en-US': 'request URL.',
           },
         },
@@ -50,12 +50,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'headers',
+            'zh-CN': '上传的请求头部',
             'en-US': 'Request headers',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'request headers.',
+            'zh-CN': '设置上传的请求头部',
             'en-US': 'request headers.',
           },
         },
@@ -67,12 +67,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'method',
+            'zh-CN': '上传请求方法',
             'en-US': 'Upload request method',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'set upload request method.',
+            'zh-CN': '设置上传请求方法',
             'en-US': 'set upload request method.',
           },
         },
@@ -85,12 +85,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'multiple',
+            'zh-CN': '是否支持多选文件',
             'en-US': 'multiple',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether uploading multiple files is permitted.',
+            'zh-CN': '是否支持多选文件',
             'en-US': 'whether uploading multiple files is permitted.',
           },
         },
@@ -109,7 +109,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'additions options of request. support Awaitable data and Function since v2.3.13.',
+              '上传时附带的额外参数从 v2.3.13 支持 Awaitable 数据，和 Function',
             'en-US':
               'additions options of request. support Awaitable data and Function since v2.3.13.',
           },
@@ -129,12 +129,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'name',
+            'zh-CN': '上传的文件字段名',
             'en-US': 'name',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'key name for uploaded file.',
+            'zh-CN': '上传的文件字段名',
             'en-US': 'key name for uploaded file.',
           },
         },
@@ -152,7 +152,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether cookies are sent.',
+            'zh-CN': '支持发送 cookie 凭证信息',
             'en-US': 'whether cookies are sent.',
           },
         },
@@ -165,12 +165,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showFileList',
+            'zh-CN': '是否显示已上传文件列表',
             'en-US': 'showFileList',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to show the uploaded file list.',
+            'zh-CN': '是否显示已上传文件列表',
             'en-US': 'whether to show the uploaded file list.',
           },
         },
@@ -183,12 +183,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'drag',
+            'zh-CN': '是否启用拖拽上传',
             'en-US': 'drag',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to activate drag and drop mode.',
+            'zh-CN': '是否启用拖拽上传',
             'en-US': 'whether to activate drag and drop mode.',
           },
         },
@@ -201,13 +201,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'accept',
+            'zh-CN': '接受上传的文件类型',
             'en-US': 'Accepted file types',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'accepted file types, will not work when thumbnail-mode === true.',
+            'zh-CN': '接受上传的文件类型（thumbnail-mode 模式下此参数无效）',
             'en-US':
               'accepted file types, will not work when thumbnail-mode === true.',
           },
@@ -225,7 +224,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'native attribute crossorigin.',
+            'zh-CN': '原生属性 crossorigin',
             'en-US': 'native attribute crossorigin.',
           },
         },
@@ -256,7 +255,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'hook function when clicking the uploaded files.',
+            'zh-CN': '点击文件列表中已上传的文件时的钩子',
             'en-US': 'hook function when clicking the uploaded files.',
           },
         },
@@ -268,12 +267,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onRemove',
+            'zh-CN': '文件列表移除文件时的钩子',
             'en-US': 'onRemove',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'hook function when files are removed.',
+            'zh-CN': '文件列表移除文件时的钩子',
             'en-US': 'hook function when files are removed.',
           },
         },
@@ -285,12 +284,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onSuccess',
+            'zh-CN': '文件上传成功时的钩子',
             'en-US': 'onSuccess',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'hook function when uploaded successfully.',
+            'zh-CN': '文件上传成功时的钩子',
             'en-US': 'hook function when uploaded successfully.',
           },
         },
@@ -302,12 +301,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onError',
+            'zh-CN': '文件上传失败时的钩子',
             'en-US': 'onError',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'hook function when some errors occurs.',
+            'zh-CN': '文件上传失败时的钩子',
             'en-US': 'hook function when some errors occurs.',
           },
         },
@@ -319,12 +318,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onProgress',
+            'zh-CN': '文件上传时的钩子',
             'en-US': 'onProgress',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'hook function when some progress occurs.',
+            'zh-CN': '文件上传时的钩子',
             'en-US': 'hook function when some progress occurs.',
           },
         },
@@ -336,13 +335,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onChange',
+            'zh-CN': '文件状态改变时的钩子',
             'en-US': 'onChange',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'hook function when select file or upload file success or upload file fail.',
+              '文件状态改变时的钩子，添加文件、上传成功和上传失败时都会被调用',
             'en-US':
               'hook function when select file or upload file success or upload file fail.',
           },
@@ -355,12 +354,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onExceed',
+            'zh-CN': '当超出限制时',
             'en-US': 'onExceed',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'hook function when limit is exceeded.',
+            'zh-CN': '当超出限制时，执行的钩子函数',
             'en-US': 'hook function when limit is exceeded.',
           },
         },
@@ -379,13 +378,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'beforeUpload',
+            'zh-CN': '上传文件之前的钩子',
             'en-US': 'beforeUpload',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'hook function before uploading with the file to be uploaded as its parameter. If false is returned or a Promise is returned and then is rejected, uploading will be aborted.',
+              '上传文件之前的钩子，参数为上传的文件，若返回false或者返回 Promise 且被 reject，则停止上传。',
             'en-US':
               'hook function before uploading with the file to be uploaded as its parameter. If false is returned or a Promise is returned and then is rejected, uploading will be aborted.',
           },
@@ -398,13 +397,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'beforeRemove',
+            'zh-CN': '删除文件之前的钩子',
             'en-US': 'beforeRemove',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'hook function before removing a file with the file and file list as its parameters. If false is returned or a Promise is returned and then is rejected, removing will be aborted.',
+              '删除文件之前的钩子，参数为上传的文件和文件列表，若返回 false 或者返回 Promise 且被 reject，则停止删除。',
             'en-US':
               'hook function before removing a file with the file and file list as its parameters. If false is returned or a Promise is returned and then is rejected, removing will be aborted.',
           },
@@ -417,16 +416,58 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model:file-list',
+            'zh-CN': '默认上传文件',
             'en-US': 'Default uploaded files',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'default uploaded files.',
+            'zh-CN': '默认上传文件',
             'en-US': 'default uploaded files.',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  name: 'food.jpg',
+                  url: '#',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文件名',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'url',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '地址',
+                          'en-US': 'URL',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -434,12 +475,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'listType',
+            'zh-CN': '文件列表的类型',
             'en-US': 'Type of file list',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'type of file list.',
+            'zh-CN': '文件列表的类型',
             'en-US': 'type of file list.',
           },
         },
@@ -470,12 +511,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'autoUpload',
+            'zh-CN': '是否自动上传文件',
             'en-US': 'autoUpload',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to auto upload file.',
+            'zh-CN': '是否自动上传文件',
             'en-US': 'whether to auto upload file.',
           },
         },
@@ -488,32 +529,30 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'httpRequest',
+            'zh-CN': '覆盖默认的 Xhr 行为',
             'en-US': 'Override default xhr behavior',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              "override default xhr behavior, allowing you to implement your own upload-file's request.",
+            'zh-CN': '覆盖默认的 Xhr 行为，允许自行实现上传文件的请求',
             'en-US':
               "override default xhr behavior, allowing you to implement your own upload-file's request.",
           },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
-        defaultValue: 'ajaxUpload see',
       },
       {
         name: 'disabled',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '是否禁用上传',
             'en-US': 'Whether to disable upload',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to disable upload.',
+            'zh-CN': '是否禁用上传',
             'en-US': 'whether to disable upload.',
           },
         },
@@ -526,12 +565,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'limit',
+            'zh-CN': '允许上传文件的最大数量',
             'en-US': 'limit',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'maximum number of uploads allowed.',
+            'zh-CN': '允许上传文件的最大数量',
             'en-US': 'maximum number of uploads allowed.',
           },
         },
@@ -543,13 +582,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'directory',
+            'zh-CN': '是否支持上传文件夹',
             'en-US': 'directory',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'whether to support uploading directory. After enabling it, only folders can be selected, and after selecting a folder, the files within the folder will be flattened.',
+              '是否支持上传文件夹。启用后，只能选择文件夹；选择文件夹后，文件夹内的文件将被扁平化处理。',
             'en-US':
               'whether to support uploading directory. After enabling it, only folders can be selected, and after selecting a folder, the files within the folder will be flattened.',
           },
@@ -563,12 +602,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'trigger',
+            'zh-CN': '触发文件选择框的内容',
             'en-US': 'trigger',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content which triggers file dialog.',
+            'zh-CN': '触发文件选择框的内容',
             'en-US': 'content which triggers file dialog.',
           },
         },
@@ -585,12 +624,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tip',
+            'zh-CN': '提示说明文字',
             'en-US': 'Content of tips',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content of tips.',
+            'zh-CN': '提示说明文字',
             'en-US': 'content of tips.',
           },
         },
@@ -607,12 +646,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'file',
+            'zh-CN': '缩略图模板的内容',
             'en-US': 'Content of thumbnail template',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content of thumbnail template.',
+            'zh-CN': '缩略图模板的内容',
             'en-US': 'content of thumbnail template.',
           },
         },

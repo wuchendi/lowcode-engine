@@ -123,12 +123,17 @@ const meta = {
             'en-US': 'Left Icon',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -415,13 +420,23 @@ const meta = {
             'en-US': 'Custom right icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+              component: 'VanIcon',
+              nameProp: 'name',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'extra',
@@ -466,6 +481,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [

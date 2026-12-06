@@ -43,7 +43,6 @@ const meta = {
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'max',
@@ -190,7 +189,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'ColorSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'ColorSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -276,7 +278,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Star',
       },
       {
         name: 'disabledVoidIcon',
@@ -294,7 +295,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'StarFilled',
       },
       {
         name: 'showText',
@@ -367,7 +367,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -397,12 +400,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'clearable',
+            'zh-CN': '是否可以重置值为 0',
             'en-US': 'clearable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether value can be reset to 0',
+            'zh-CN': '是否可以重置值为 0',
             'en-US': 'whether value can be reset to 0',
           },
         },
@@ -437,7 +440,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as aria-label in Rate',
+            'zh-CN': '和 Rate 的 aria-label 属性保持一致',
             'en-US': 'same as aria-label in Rate',
           },
         },

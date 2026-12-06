@@ -32,30 +32,29 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'color',
+            'zh-CN': 'svg 的 fill 颜色',
             'en-US': "SVG tag's fill attribute",
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "SVG tag's fill attribute",
+            'zh-CN': 'svg 的 fill 颜色',
             'en-US': "SVG tag's fill attribute",
           },
         },
         setter: 'ColorSetter',
         supportVariable: true,
-        defaultValue: 'inherit from color',
       },
       {
         name: 'size',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
+            'zh-CN': 'SVG 图标的大小',
             'en-US': 'SVG icon size',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'SVG icon size, size x size',
+            'zh-CN': 'SVG 图标的大小，size x size',
             'en-US': 'SVG icon size, size x size',
           },
         },
@@ -68,7 +67,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'inherit from font size',
       },
     ],
     supports: {

@@ -333,7 +333,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
@@ -348,7 +350,24 @@ const meta = {
         props: {
           dropdown: {
             type: 'JSSlot',
-            value: [],
+            value: [
+              {
+                componentName: 'ElDropdownMenu',
+                props: {},
+                children: [
+                  {
+                    componentName: 'ElDropdownItem',
+                    props: {},
+                    children: '菜单一',
+                  },
+                  {
+                    componentName: 'ElDropdownItem',
+                    props: {},
+                    children: '菜单二',
+                  },
+                ],
+              },
+            ],
           },
         },
         children: [

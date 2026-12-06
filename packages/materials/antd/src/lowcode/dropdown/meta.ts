@@ -205,7 +205,17 @@ const meta = {
               "The trigger mode which executes the dropdown action. Note that hover can't be used on touchscreens",
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

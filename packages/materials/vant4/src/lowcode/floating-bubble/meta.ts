@@ -132,12 +132,17 @@ const meta = {
             'en-US': 'Bubble icon',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -212,9 +217,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {

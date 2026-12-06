@@ -258,6 +258,97 @@ const meta = {
         supportVariable: true,
         defaultValue: 'default',
       },
+      {
+        name: 'steps',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '进度条总共步数',
+            'en-US': 'The total step count',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条总共步数',
+            'en-US': 'The total step count',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'strokeWidth',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '圆形进度条线的宽度',
+            'en-US': 'strokeWidth',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '圆形进度条线的宽度，单位是进度条画布宽度的百分比',
+            'en-US':
+              'To set the width of the circular progress, unit: percentage of the canvas width',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'gapDegree',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口角度',
+            'en-US': 'gapDegree',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口角度，可取值 0 ~ 295',
+            'en-US': 'The gap degree of half circle, 0 ~ 295',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'gapPosition',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口位置',
+            'en-US': 'The gap position',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口位置',
+            'en-US': 'The gap position, options: top bottom left right',
+          },
+        },
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'top',
+                value: 'top',
+              },
+              {
+                title: 'bottom',
+                value: 'bottom',
+              },
+              {
+                title: 'left',
+                value: 'left',
+              },
+              {
+                title: 'right',
+                value: 'right',
+              },
+            ],
+          },
+        },
+        supportVariable: true,
+      },
     ],
     supports: {
       style: true,

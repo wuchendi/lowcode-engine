@@ -213,13 +213,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'activeActionIcon',
+            'zh-CN': 'on状态下显示的图标组件',
             'en-US': 'activeActionIcon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'component of the icon displayed in action when in on state',
+            'zh-CN': 'on状态下显示的图标组件',
             'en-US':
               'component of the icon displayed in action when in on state',
           },
@@ -232,13 +231,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'inactiveActionIcon',
+            'zh-CN': 'off状态下显示的图标组件',
             'en-US': 'inactiveActionIcon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'component of the icon displayed in action when in off state',
+            'zh-CN': 'off状态下显示的图标组件',
             'en-US':
               'component of the icon displayed in action when in off state',
           },
@@ -446,12 +444,100 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as aria-label in native input',
+            'zh-CN': '等价于原生 input aria-label 属性',
             'en-US': 'same as aria-label in native input',
           },
         },
         setter: 'StringSetter',
         supportVariable: true,
+      },
+      {
+        name: 'active-action',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义 active 行为',
+            'en-US': 'Customize active action',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 active 行为',
+            'en-US': 'customize active action',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'inactive-action',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'inactive-action',
+            'en-US': 'Customize inactive action',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 inactive 行为',
+            'en-US': 'customize inactive action',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'active',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义 on 状态的内容',
+            'en-US': 'Customize active content',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 on 状态的内容',
+            'en-US': 'customize active content',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'inactive',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义 off 状态的内容',
+            'en-US': 'Customize inactive content',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 off 状态的内容',
+            'en-US': 'customize inactive content',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
       },
     ],
     supports: {
@@ -462,7 +548,7 @@ const meta = {
           name: 'onChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when value changes',
+            'zh-CN': 'switch 状态发生变化时的回调函数',
             'en-US': 'triggers when value changes',
           },
           template:

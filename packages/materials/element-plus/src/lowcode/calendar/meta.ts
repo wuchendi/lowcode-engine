@@ -75,12 +75,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'controllerType',
+            'zh-CN': '日历头部的控制器类型',
             'en-US': 'controllerType',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'type of the controller for Calendar header',
+            'zh-CN': '日历头部的控制器类型',
             'en-US': 'type of the controller for Calendar header',
           },
         },
@@ -112,7 +112,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "format label when controller-type is 'select'",
+            'zh-CN': '当 controller-type 为“select”时的格式标签',
             'en-US': "format label when controller-type is 'select'",
           },
         },

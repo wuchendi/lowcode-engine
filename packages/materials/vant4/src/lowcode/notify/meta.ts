@@ -44,7 +44,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'type',
@@ -173,7 +172,7 @@ const meta = {
             'en-US': 'Background color',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
       {
@@ -276,6 +275,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [

@@ -32,16 +32,76 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'data',
+            'zh-CN': '展示数据',
             'en-US': 'Tree data',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'tree data',
+            'zh-CN': '展示数据',
             'en-US': 'tree data',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"id":Math.random().toString(36).slice(2, 8),"label":"节点"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'id',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -49,12 +109,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'emptyText',
+            'zh-CN': '内容为空的时候展示的文本',
             'en-US': 'emptyText',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'text displayed when data is void',
+            'zh-CN': '内容为空的时候展示的文本',
             'en-US': 'text displayed when data is void',
           },
         },
@@ -71,8 +131,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'unique identity key name for nodes, its value should be unique across the whole tree',
+            'zh-CN': '每个树节点用来作为唯一标识的属性，整棵树应该是唯一的',
             'en-US':
               'unique identity key name for nodes, its value should be unique across the whole tree',
           },
@@ -85,12 +144,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'props',
+            'zh-CN': '配置选项',
             'en-US': 'Configuration options',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'configuration options, see the following table',
+            'zh-CN': '配置选项，具体看下表',
             'en-US': 'configuration options, see the following table',
           },
         },
@@ -107,8 +166,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether to render child nodes only after a parent node is expanded for the first time',
+            'zh-CN': '是否在第一次展开某个树节点后才渲染其子节点',
             'en-US':
               'whether to render child nodes only after a parent node is expanded for the first time',
           },
@@ -122,13 +180,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'load',
+            'zh-CN': '加载子树数据的方法',
             'en-US': 'load',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'method for loading subtree data, only works when lazy is true',
+            'zh-CN': '加载子树数据的方法，仅当 lazy 属性为true 时生效',
             'en-US':
               'method for loading subtree data, only works when lazy is true',
           },
@@ -146,7 +203,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'render function for tree node',
+            'zh-CN': '树节点的内容区的渲染 Function',
             'en-US': 'render function for tree node',
           },
         },
@@ -165,12 +222,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'highlightCurrent',
+            'zh-CN': '是否高亮当前选中节点',
             'en-US': 'highlightCurrent',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether current node is highlighted',
+            'zh-CN': '是否高亮当前选中节点，默认值是 false。',
             'en-US': 'whether current node is highlighted',
           },
         },
@@ -183,12 +240,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'defaultExpandAll',
+            'zh-CN': '是否默认展开所有节点',
             'en-US': 'defaultExpandAll',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to expand all nodes by default',
+            'zh-CN': '是否默认展开所有节点',
             'en-US': 'whether to expand all nodes by default',
           },
         },
@@ -207,7 +264,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'whether to expand or collapse node when clicking on the node, if false, then expand or collapse node only when clicking on the arrow icon.',
+              '是否在点击节点的时候展开或者收缩节点， 默认值为 true，如果为 false，则只有点箭头图标的时候才会展开或者收缩节点。',
             'en-US':
               'whether to expand or collapse node when clicking on the node, if false, then expand or collapse node only when clicking on the arrow icon.',
           },
@@ -221,13 +278,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'checkOnClickNode',
+            'zh-CN': '是否在点击节点的时候选中节点',
             'en-US': 'checkOnClickNode',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'whether to check or uncheck node when clicking on the node, if false, the node can only be checked or unchecked by clicking on the checkbox.',
+              '是否在点击节点的时候选中节点，默认值为 false，即只有在点击复选框时才会选中节点。',
             'en-US':
               'whether to check or uncheck node when clicking on the node, if false, the node can only be checked or unchecked by clicking on the checkbox.',
           },
@@ -241,13 +298,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'checkOnClickLeaf',
+            'zh-CN': '点击叶节点',
             'en-US': 'checkOnClickLeaf',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether to check or uncheck node when clicking on leaf node (last children).',
+            'zh-CN': '点击叶节点(最后一个子节点)时是否选中或取消选中节点。',
             'en-US':
               'whether to check or uncheck node when clicking on leaf node (last children).',
           },
@@ -266,8 +322,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether to expand father node when a child node is expanded',
+            'zh-CN': '展开子节点的时候是否自动展开父节点',
             'en-US':
               'whether to expand father node when a child node is expanded',
           },
@@ -286,11 +341,21 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'array of keys of initially expanded nodes',
+            'zh-CN': '默认展开的节点的 key 的数组',
             'en-US': 'array of keys of initially expanded nodes',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -298,12 +363,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showCheckbox',
+            'zh-CN': '节点是否可被选择',
             'en-US': 'Whether node is selectable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether node is selectable',
+            'zh-CN': '节点是否可被选择',
             'en-US': 'whether node is selectable',
           },
         },
@@ -316,13 +381,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'checkStrictly',
+            'zh-CN': '在显示复选框的情况下',
             'en-US': 'checkStrictly',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'whether checked state of a node not affects its father and child nodes when show-checkbox is true',
+              '在显示复选框的情况下，是否严格的遵循父子不互相关联的做法，默认为 false',
             'en-US':
               'whether checked state of a node not affects its father and child nodes when show-checkbox is true',
           },
@@ -341,11 +406,21 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'array of keys of initially checked nodes',
+            'zh-CN': '默认勾选的节点的 key 的数组',
             'en-US': 'array of keys of initially checked nodes',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -353,12 +428,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'currentNodeKey',
+            'zh-CN': '当前选中的节点',
             'en-US': 'currentNodeKey',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'key of initially selected node',
+            'zh-CN': '当前选中的节点',
             'en-US': 'key of initially selected node',
           },
         },
@@ -377,13 +452,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'filterNodeMethod',
+            'zh-CN': '对树节点进行筛选时执行的方法',
             'en-US': 'filterNodeMethod',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'this function will be executed on each node when use filter method. if return false, tree node will be hidden.',
+              '对树节点进行筛选时执行的方法，返回 false 则表示这个节点会被隐藏',
             'en-US':
               'this function will be executed on each node when use filter method. if return false, tree node will be hidden.',
           },
@@ -408,8 +483,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether only one node among the same level can be expanded at one time',
+            'zh-CN': '是否每次只打开一个同级树节点展开',
             'en-US':
               'whether only one node among the same level can be expanded at one time',
           },
@@ -423,13 +497,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'indent',
+            'zh-CN': '相邻级节点间的水平缩进',
             'en-US': 'indent',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'horizontal indentation of nodes in adjacent levels in pixels',
+            'zh-CN': '相邻级节点间的水平缩进，单位为像素',
             'en-US':
               'horizontal indentation of nodes in adjacent levels in pixels',
           },
@@ -443,12 +516,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'icon',
+            'zh-CN': '自定义树节点图标组件',
             'en-US': 'icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom tree node icon component',
+            'zh-CN': '自定义树节点图标组件',
             'en-US': 'custom tree node icon component',
           },
         },
@@ -460,12 +533,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'lazy',
+            'zh-CN': '是否懒加载子节点',
             'en-US': 'lazy',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to lazy load leaf node, used with load attribute',
+            'zh-CN': '是否懒加载子节点，需与 load 方法结合使用',
             'en-US': 'whether to lazy load leaf node, used with load attribute',
           },
         },
@@ -478,12 +551,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'draggable',
+            'zh-CN': '是否开启拖拽节点功能',
             'en-US': 'draggable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether enable tree nodes drag and drop',
+            'zh-CN': '是否开启拖拽节点功能',
             'en-US': 'whether enable tree nodes drag and drop',
           },
         },
@@ -501,8 +574,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'this function will be executed before dragging a node. If false is returned, the node can not be dragged',
+            'zh-CN': '判断节点能否被拖拽如果返回 false ，节点不能被拖动',
             'en-US':
               'this function will be executed before dragging a node. If false is returned, the node can not be dragged',
           },
@@ -528,40 +600,12 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              "this function will be executed before the dragging node is dropped. If false is returned, the dragging node can not be dropped at the target node. type has three possible values: 'prev' (inserting the dragging node before the target node), 'inner' (inserting the dragging node to the target node) and 'next' (inserting the dragging node after the target node)",
+              '拖拽时判定目标节点能否成为拖动目标位置。如果返回 false ，拖动节点不能被拖放到目标节点。 type 参数有三种情况：&#39;prev&#39;、&#39;inner&#39; 和 &#39;next&#39;，分别表示放置在目标节点前、插入至目标节点和放置在目标节点后',
             'en-US':
               "this function will be executed before the dragging node is dropped. If false is returned, the dragging node can not be dropped at the target node. type has three possible values: 'prev' (inserting the dragging node before the target node), 'inner' (inserting the dragging node to the target node) and 'next' (inserting the dragging node after the target node)",
           },
         },
         setter: [
-          {
-            componentName: 'BoolSetter',
-          },
-          {
-            componentName: 'FunctionSetter',
-          },
-        ],
-        supportVariable: true,
-      },
-      {
-        name: 'disabled',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': 'disabled',
-            'en-US': 'disabled',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '指定节点选择框是否禁用为节点对象的某个属性值',
-            'en-US':
-              "specify which key of node object represents if node's checkbox is disabled",
-          },
-        },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
           {
             componentName: 'BoolSetter',
           },
@@ -576,12 +620,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'empty',
+            'zh-CN': '当数据为空时自定义的内容',
             'en-US': 'empty',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom content when data is empty',
+            'zh-CN': '当数据为空时自定义的内容',
             'en-US': 'custom content when data is empty',
           },
         },
@@ -602,7 +646,7 @@ const meta = {
           name: 'onNodeClick',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a node is clicked',
+            'zh-CN': '当节点被点击的时候触发',
             'en-US': 'triggers when a node is clicked',
           },
           template:
@@ -612,7 +656,7 @@ const meta = {
           name: 'onNodeContextmenu',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a node is clicked by right button',
+            'zh-CN': '当某一节点被鼠标右键点击时会触发该事件',
             'en-US': 'triggers when a node is clicked by right button',
           },
           template:
@@ -622,7 +666,7 @@ const meta = {
           name: 'onCheckChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the selected state of the node changes',
+            'zh-CN': '当复选框被点击的时候触发',
             'en-US': 'triggers when the selected state of the node changes',
           },
           template:
@@ -632,7 +676,7 @@ const meta = {
           name: 'onCheck',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers after clicking the checkbox of a node',
+            'zh-CN': '点击节点复选框之后触发',
             'en-US': 'triggers after clicking the checkbox of a node',
           },
           template:
@@ -642,7 +686,7 @@ const meta = {
           name: 'onCurrentChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when current node changes',
+            'zh-CN': '当前选中节点变化时触发的事件',
             'en-US': 'triggers when current node changes',
           },
           template:
@@ -652,7 +696,7 @@ const meta = {
           name: 'onNodeExpand',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when current node open',
+            'zh-CN': '节点被展开时触发的事件',
             'en-US': 'triggers when current node open',
           },
           template:
@@ -662,7 +706,7 @@ const meta = {
           name: 'onNodeCollapse',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when current node close',
+            'zh-CN': '节点被关闭时触发的事件',
             'en-US': 'triggers when current node close',
           },
           template:
@@ -672,7 +716,7 @@ const meta = {
           name: 'onNodeDragStart',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when dragging starts',
+            'zh-CN': '节点开始拖拽时触发的事件',
             'en-US': 'triggers when dragging starts',
           },
           template:
@@ -682,7 +726,7 @@ const meta = {
           name: 'onNodeDragEnter',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the dragging node enters another node',
+            'zh-CN': '拖拽进入其他节点时触发的事件',
             'en-US': 'triggers when the dragging node enters another node',
           },
           template:
@@ -692,7 +736,7 @@ const meta = {
           name: 'onNodeDragLeave',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the dragging node leaves a node',
+            'zh-CN': '拖拽离开某个节点时触发的事件',
             'en-US': 'triggers when the dragging node leaves a node',
           },
           template:
@@ -702,8 +746,7 @@ const meta = {
           name: 'onNodeDragOver',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'triggers when dragging over a node (like mouseover event)',
+            'zh-CN': '在拖拽节点时触发的事件（类似浏览器的 mouseover 事件）',
             'en-US':
               'triggers when dragging over a node (like mouseover event)',
           },
@@ -714,7 +757,7 @@ const meta = {
           name: 'onNodeDragEnd',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when dragging ends',
+            'zh-CN': '拖拽结束时（可能未成功）触发的事件',
             'en-US': 'triggers when dragging ends',
           },
           template:
@@ -724,7 +767,7 @@ const meta = {
           name: 'onNodeDrop',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers after the dragging node is dropped',
+            'zh-CN': '拖拽成功完成时触发的事件',
             'en-US': 'triggers after the dragging node is dropped',
           },
           template:

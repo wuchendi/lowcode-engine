@@ -43,7 +43,6 @@ const meta = {
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'decimalSeparator',

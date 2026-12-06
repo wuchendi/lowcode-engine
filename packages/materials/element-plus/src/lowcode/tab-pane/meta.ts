@@ -146,7 +146,6 @@ const meta = {
         componentName: 'ElTabPane',
         props: {
           label: '标签',
-          name: 'tab',
         },
         children: '内容',
       },

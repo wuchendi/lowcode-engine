@@ -131,7 +131,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: true,
       },
       {
         name: 'plain',

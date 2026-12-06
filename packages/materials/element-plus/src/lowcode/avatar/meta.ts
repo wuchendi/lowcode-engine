@@ -34,13 +34,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'icon',
+            'zh-CN': 'Avatar 的图标类型',
             'en-US': 'Representation type to icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'representation type to icon, more info on icon component.',
+            'zh-CN': '设置 Avatar 的图标类型，具体参考 Icon 组件',
             'en-US':
               'representation type to icon, more info on icon component.',
           },
@@ -53,12 +52,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
+            'zh-CN': 'Avatar 大小',
             'en-US': 'Avatar size',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'avatar size.',
+            'zh-CN': 'Avatar 大小',
             'en-US': 'avatar size.',
           },
         },
@@ -93,12 +92,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'shape',
+            'zh-CN': 'Avatar 形状',
             'en-US': 'Avatar shape',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'avatar shape.',
+            'zh-CN': 'Avatar 形状',
             'en-US': 'avatar shape.',
           },
         },
@@ -124,12 +123,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'src',
+            'zh-CN': 'Avatar 图片的源地址',
             'en-US': 'src',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the source of the image for an image avatar.',
+            'zh-CN': 'Avatar 图片的源地址',
             'en-US': 'the source of the image for an image avatar.',
           },
         },
@@ -146,7 +145,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'native attribute srcset of image avatar.',
+            'zh-CN': '图片 Avatar 的原生 srcset 属性',
             'en-US': 'native attribute srcset of image avatar.',
           },
         },
@@ -163,7 +162,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'native attribute alt of image avatar.',
+            'zh-CN': '图片 Avatar 的原生 alt 属性',
             'en-US': 'native attribute alt of image avatar.',
           },
         },
@@ -175,12 +174,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'fit',
+            'zh-CN': '当展示类型为图片的时候',
             'en-US': 'fit',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'set how the image fit its container for an image avatar.',
+            'zh-CN': '当展示类型为图片的时候，设置图片如何适应容器',
             'en-US': 'set how the image fit its container for an image avatar.',
           },
         },
@@ -223,7 +222,7 @@ const meta = {
           name: 'onError',
           description: {
             type: 'i18n',
-            'zh-CN': 'trigger when image load error.',
+            'zh-CN': '图片加载失败时触发',
             'en-US': 'trigger when image load error.',
           },
           template:

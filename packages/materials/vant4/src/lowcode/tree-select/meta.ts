@@ -50,7 +50,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: '0',
       },
       {
         name: 'v-model:active-id',
@@ -78,7 +77,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: '0',
       },
       {
         name: 'items',
@@ -94,7 +92,132 @@ const meta = {
             'en-US': 'Required datasets for the component',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  text: '分类',
+                  children: [],
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'text',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Text',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'badge',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '徽标',
+                          'en-US': 'Badge',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'dot',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '小红点',
+                          'en-US': 'Dot',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'children',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '选项',
+                          'en-US': 'Options',
+                        },
+                        setter: [
+                          {
+                            componentName: 'ArraySetter',
+                            props: {
+                              itemSetter: {
+                                componentName: 'ObjectSetter',
+                                initialValue: {
+                                  type: 'JSFunction',
+                                  value:
+                                    '() => ({"text":"选项","id":Math.random().toString(36).slice(2, 8)})',
+                                },
+                                props: {
+                                  config: {
+                                    items: [
+                                      {
+                                        name: 'text',
+                                        title: {
+                                          type: 'i18n',
+                                          'zh-CN': '文本',
+                                          'en-US': 'Text',
+                                        },
+                                        setter: 'StringSetter',
+                                        isRequired: true,
+                                      },
+                                      {
+                                        name: 'id',
+                                        title: {
+                                          type: 'i18n',
+                                          'zh-CN': '唯一标识',
+                                          'en-US': 'ID',
+                                        },
+                                        setter: [
+                                          {
+                                            componentName: 'StringSetter',
+                                          },
+                                          {
+                                            componentName: 'NumberSetter',
+                                          },
+                                        ],
+                                        isRequired: true,
+                                      },
+                                      {
+                                        name: 'disabled',
+                                        title: {
+                                          type: 'i18n',
+                                          'zh-CN': '是否禁用',
+                                          'en-US': 'Disabled',
+                                        },
+                                        setter: 'BoolSetter',
+                                      },
+                                    ],
+                                  },
+                                },
+                              },
+                            },
+                          },
+                          {
+                            componentName: 'JsonSetter',
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -145,7 +268,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'Infinity',
       },
       {
         name: 'selectedIcon',
@@ -161,17 +283,27 @@ const meta = {
             'en-US': 'Selected icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'success',
       },
       {
-        name: 'nav-textv',
+        name: 'nav-text',
         title: {
           label: {
             type: 'i18n',
             'zh-CN': '自定义导航名称',
-            'en-US': 'nav-textv',
+            'en-US': 'nav-text',
           },
           tip: {
             type: 'i18n',

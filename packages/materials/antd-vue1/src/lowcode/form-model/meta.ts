@@ -22,8 +22,8 @@ const meta = {
   },
   category: {
     type: 'i18n',
-    'zh-CN': '其他',
-    'en-US': 'Others',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
   },
   docUrl: 'https://1x.antdv.com/components/form-model-cn/',
   devMode: 'proCode',
@@ -225,40 +225,6 @@ const meta = {
         supportVariable: true,
         defaultValue: false,
       },
-      {
-        name: 'max',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '最大长度',
-            'en-US': 'max',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '最大长度',
-            'en-US': 'validate a max length of a field',
-          },
-        },
-        setter: 'NumberSetter',
-        supportVariable: true,
-      },
-      {
-        name: 'min',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '最小长度',
-            'en-US': 'min',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '最小长度',
-            'en-US': 'validate a min length of a field',
-          },
-        },
-        setter: 'NumberSetter',
-        supportVariable: true,
-      },
     ],
     supports: {
       style: true,
@@ -289,7 +255,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

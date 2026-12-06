@@ -27,7 +27,60 @@ const meta = {
   docUrl: 'https://antdv.com/components/affix-cn',
   devMode: 'proCode',
   configure: {
-    props: [],
+    props: [
+      {
+        name: 'offsetBottom',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'offsetBottom',
+            'en-US': 'offsetBottom',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '距离窗口底部达到指定偏移量后触发',
+            'en-US': 'Offset from the bottom of the viewport (in pixels)',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'offsetTop',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'offsetTop',
+            'en-US': 'offsetTop',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '距离窗口顶部达到指定偏移量后触发',
+            'en-US': 'Offset from the top of the viewport (in pixels)',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'target',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'target',
+            'en-US': 'target',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '设置 Affix 需要监听其滚动事件的元素，值为一个返回对应 DOM 元素的函数',
+            'en-US': 'Specifies the scrollable area DOM node',
+          },
+        },
+        setter: 'FunctionSetter',
+        supportVariable: true,
+      },
+    ],
     supports: {
       style: true,
       className: true,
@@ -46,7 +99,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

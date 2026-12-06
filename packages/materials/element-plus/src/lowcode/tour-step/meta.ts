@@ -376,6 +376,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
       nestingRule: {
         parentWhitelist: ['ElTour'],
       },

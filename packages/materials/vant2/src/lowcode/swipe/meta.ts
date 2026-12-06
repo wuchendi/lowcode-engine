@@ -124,7 +124,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'auto',
       },
       {
         name: 'height',
@@ -149,7 +148,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'auto',
       },
       {
         name: 'loop',

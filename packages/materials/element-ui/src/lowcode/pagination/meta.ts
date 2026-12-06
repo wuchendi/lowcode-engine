@@ -153,7 +153,6 @@ const meta = {
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 1,
       },
       {
         name: 'layout',
@@ -226,7 +225,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'NumberSetter',
+            },
           },
           {
             componentName: 'JsonSetter',

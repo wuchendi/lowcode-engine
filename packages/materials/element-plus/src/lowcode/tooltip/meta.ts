@@ -197,7 +197,17 @@ const meta = {
             'en-US': 'List of possible positions for Tooltip popper.js',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -296,8 +306,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'Controls the offset (padding) of the tooltip’s arrow relative to the popper.',
+            'zh-CN': '控制Tooltip的箭头相对于弹出窗口的偏移(添加)。',
             'en-US':
               'Controls the offset (padding) of the tooltip’s arrow relative to the popper.',
           },
@@ -557,7 +566,17 @@ const meta = {
               'When you click the mouse to focus on the trigger element, you can define a set of keyboard codes to control the display of tooltip through the keyboard, not valid in controlled mode',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -589,7 +608,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Same as aria-label',
+            'zh-CN': '和 aria-label 属性保持一致',
             'en-US': 'Same as aria-label',
           },
         },
@@ -601,13 +620,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'focusOnTarget',
+            'zh-CN': '当通过悬停触发提示时',
             'en-US': 'focusOnTarget',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'When triggering tooltips through hover, whether to focus the trigger element, which improves accessibility',
+            'zh-CN': '当通过悬停触发提示时，是否聚焦触发元素，以提升可访问性',
             'en-US':
               'When triggering tooltips through hover, whether to focus the trigger element, which improves accessibility',
           },
@@ -625,8 +643,7 @@ const meta = {
           name: 'onBeforeShow',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'Triggers before tooltip is shown. Passes trigger reason as argument.',
+            'zh-CN': '在显示提示框之前触发。 将触发原因作为参数传入。',
             'en-US':
               'Triggers before tooltip is shown. Passes trigger reason as argument.',
           },
@@ -637,8 +654,7 @@ const meta = {
           name: 'onShow',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'Triggers when tooltip is shown. Passes trigger reason as argument.',
+            'zh-CN': '在提示框显示时触发。 将触发原因作为参数传入。',
             'en-US':
               'Triggers when tooltip is shown. Passes trigger reason as argument.',
           },
@@ -649,8 +665,7 @@ const meta = {
           name: 'onBeforeHide',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'Triggers before tooltip is hidden. Passes trigger reason as argument.',
+            'zh-CN': '在提示框隐藏之前触发。 将触发原因作为参数传入。',
             'en-US':
               'Triggers before tooltip is hidden. Passes trigger reason as argument.',
           },
@@ -661,8 +676,7 @@ const meta = {
           name: 'onHide',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'Triggers when tooltip is hidden. Passes trigger reason as argument.',
+            'zh-CN': '在提示框隐藏时触发。 将触发原因作为参数传入。',
             'en-US':
               'Triggers when tooltip is hidden. Passes trigger reason as argument.',
           },

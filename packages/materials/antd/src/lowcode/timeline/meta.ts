@@ -41,7 +41,136 @@ const meta = {
             'en-US': 'Each node of timeline',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  content: '内容',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'content',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '内容',
+                          'en-US': 'Content',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'title',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '标题',
+                          'en-US': 'Title',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'color',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '颜色',
+                          'en-US': 'Color',
+                        },
+                        setter: 'ColorSetter',
+                      },
+                      {
+                        name: 'icon',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '图标',
+                          'en-US': 'Icon',
+                        },
+                        setter: [
+                          {
+                            componentName: 'CIconSetter',
+                            props: {
+                              library: 'antd',
+                              component: 'Icon',
+                              nameProp: 'type',
+                            },
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'loading',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否加载中',
+                          'en-US': 'Loading',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'placement',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '位置',
+                          'en-US': 'Placement',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'start',
+                                value: 'start',
+                              },
+                              {
+                                title: 'end',
+                                value: 'end',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

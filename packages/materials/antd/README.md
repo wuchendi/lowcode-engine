@@ -7,7 +7,7 @@ for **React 19**, rendered by `@cdlab996/lowcode-react-renderer`.
 
 ## Components
 
-102 components: every component documented by `antd` 6.7.2
+108 components: every component documented by `antd` 6.7.2
 has a meta, with the props, events and slots of [its docs](https://ant.design/components/overview-cn),
 a snippet and a `docUrl` to its page.
 

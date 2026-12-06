@@ -97,7 +97,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: true,
       },
     ],
     supports: {
@@ -123,16 +122,6 @@ const meta = {
           },
           template:
             "onClose(extParams) {\n  // Callback executed when tag is closed\n  console.log('onClose', extParams)\n}",
-        },
-        {
-          name: 'onChange',
-          description: {
-            type: 'i18n',
-            'zh-CN': '点击标签时触发的回调',
-            'en-US': 'Callback executed when Tag is checked/unchecked',
-          },
-          template:
-            "onChange(extParams) {\n  // Callback executed when Tag is checked/unchecked\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,

@@ -163,13 +163,23 @@ const meta = {
             'en-US': 'Custom loading icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+              component: 'VanIcon',
+              nameProp: 'name',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
     ],
     supports: {
@@ -179,9 +189,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {

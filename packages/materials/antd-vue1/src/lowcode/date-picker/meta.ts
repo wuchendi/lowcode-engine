@@ -177,7 +177,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'date',
       },
       {
         name: 'open',
@@ -287,13 +286,23 @@ const meta = {
             'en-US': 'The custom suffix icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd3',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -433,7 +442,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'YYYY-MM-DD',
       },
       {
         name: 'renderExtraFooter',

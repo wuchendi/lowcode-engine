@@ -194,7 +194,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'Function',
       },
       {
         name: 'getPopupContainer',
@@ -345,7 +344,6 @@ const meta = {
           },
         },
         supportVariable: true,
-        defaultValue: 'Not Found',
       },
       {
         name: 'placeholder',
@@ -480,7 +478,6 @@ const meta = {
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'SHOW_CHILD',
       },
       {
         name: 'showSearch',
@@ -565,13 +562,23 @@ const meta = {
             'en-US': 'The custom suffix icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -673,7 +680,85 @@ const meta = {
               'Data of the treeNodes, manual construction work is no longer needed if this property has been set(ensure the Uniqueness of each value)',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"value":Math.random().toString(36).slice(2, 8),"label":"节点"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'disableCheckbox',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '禁用复选框',
+                          'en-US': 'Disable checkbox',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'selectable',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否可选中',
+                          'en-US': 'Selectable',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -729,10 +814,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -756,10 +841,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -829,7 +914,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -872,7 +960,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'title',
       },
       {
         name: 'v-model:value',
@@ -979,7 +1066,10 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+      noPlaceholder: true,
+    },
   },
   snippets: [
     {

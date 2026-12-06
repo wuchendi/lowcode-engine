@@ -91,22 +91,35 @@ const folderOf = (name, prefix) =>
   const metas = await page.evaluate(
     ([groups, only]) => {
       const out = []
-      for (const [
-        name,
-        meta,
-      ] of window.LowCodeEngine.material.getComponentMetasMap()) {
+      const all = window.LowCodeEngine.material.getComponentMetasMap()
+      // a child of one parent only: some throw outside of it
+      const inParent = (m) => {
+        const schema = m.snippets[0].schema
+        const [name] =
+          m.configure?.component?.nestingRule?.parentWhitelist ?? []
+        const parent = all.get(name)?.getMetadata()
+        return parent?.snippets?.length
+          ? {
+              componentName: name,
+              props: parent.snippets[0].schema.props ?? {},
+              children: [schema],
+            }
+          : schema
+      }
+      for (const [name, meta] of all) {
         const m = meta.getMetadata()
+        const group = m.group?.['zh-CN'] ?? m.group
         if (
-          !groups.includes(m.group) ||
+          !groups.includes(group) ||
           !m.snippets?.length ||
           (only && !only.split(',').includes(name))
         )
           continue
         out.push({
           name,
-          group: m.group,
+          group,
           modal: !!m.configure?.component?.isModal,
-          schema: m.snippets[0].schema,
+          schema: inParent(m),
         })
       }
       return out

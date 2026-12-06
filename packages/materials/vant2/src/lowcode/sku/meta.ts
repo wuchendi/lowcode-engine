@@ -38,7 +38,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'sku',
@@ -688,12 +687,12 @@ const meta = {
         },
       },
       {
-        name: 'sku-header-image-extrav',
+        name: 'sku-header-image-extra',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'sku-header-image-extrav',
-            'en-US': 'sku-header-image-extrav',
+            'zh-CN': 'sku-header-image-extra',
+            'en-US': 'sku-header-image-extra',
           },
           tip: {
             type: 'i18n',
@@ -820,7 +819,7 @@ const meta = {
         },
       },
       {
-        name: 'before-sku-messagesv',
+        name: 'before-sku-messages',
         title: {
           label: {
             type: 'i18n',
@@ -842,7 +841,7 @@ const meta = {
         },
       },
       {
-        name: 'after-sku-messagesv',
+        name: 'after-sku-messages',
         title: {
           label: {
             type: 'i18n',

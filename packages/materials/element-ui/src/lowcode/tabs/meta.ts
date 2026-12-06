@@ -256,7 +256,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
@@ -268,6 +270,9 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElTabs',
+        props: {
+          value: 'first',
+        },
         children: [
           {
             componentName: 'ElTabPane',

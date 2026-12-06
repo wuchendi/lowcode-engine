@@ -111,12 +111,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'sub-title',
+            'zh-CN': 'sub title 的内容',
             'en-US': 'sub-title',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content as result sub title',
+            'zh-CN': 'sub title 的内容',
             'en-US': 'content as result sub title',
           },
         },
@@ -133,12 +133,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'extra',
+            'zh-CN': '内容额外区域的内容',
             'en-US': 'extra',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content as result extra area',
+            'zh-CN': '内容额外区域的内容',
             'en-US': 'content as result extra area',
           },
         },

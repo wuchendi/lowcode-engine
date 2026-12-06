@@ -117,12 +117,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'modelModifiers',
+            'zh-CN': 'v-model 修饰符',
             'en-US': 'V-model modifiers',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'v-model modifiers, reference Vue modifiers',
+            'zh-CN': 'v-model 修饰符，参考 Vue 修饰符',
             'en-US': 'v-model modifiers, reference Vue modifiers',
           },
         },
@@ -202,12 +202,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'wordLimitPosition',
+            'zh-CN': '字数统计的位置',
             'en-US': 'Word count position',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'word count position, valid when show-word-limit is true',
+            'zh-CN': '字数统计的位置，仅当 show-word-limit 为 true 时生效。',
             'en-US': 'word count position, valid when show-word-limit is true',
           },
         },
@@ -270,12 +270,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'clearIcon',
+            'zh-CN': '自定义清除图标',
             'en-US': 'Custom clear icon component',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom clear icon component',
+            'zh-CN': '自定义清除图标',
             'en-US': 'custom clear icon component',
           },
         },
@@ -288,7 +288,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'CircleClose',
       },
       {
         name: 'formatter',
@@ -684,7 +683,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as aria-label in native input',
+            'zh-CN': '等价于原生 input aria-label 属性',
             'en-US': 'same as aria-label in native input',
           },
         },
@@ -767,7 +766,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as inputmode in native input',
+            'zh-CN': '等价于原生 input inputmode 属性',
             'en-US': 'same as inputmode in native input',
           },
         },
@@ -779,13 +778,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'countGraphemes',
+            'zh-CN': '自定义函数用于计算字形',
             'en-US': 'countGraphemes',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'custom function to count graphemes; when set, native maxlength/minlength constraints are bypassed. Component uses Intl.Segmenter (Chrome 87+, Firefox 125+, Safari 14.1+) for proper grapheme clustering; older browsers fall back to Array.from() for code-point iteration',
+              '自定义函数用于计算字形；设置后，将绕过原生的 maxlength/minlength 约束。组件使用 Intl.Segmenter（Chrome 87+、Firefox 125+、Safari 14.1+）进行正确的字素聚类；旧版浏览器回退到使用 Array.from() 进行码点迭代。',
             'en-US':
               'custom function to count graphemes; when set, native maxlength/minlength constraints are bypassed. Component uses Intl.Segmenter (Chrome 87+, Firefox 125+, Safari 14.1+) for proper grapheme clustering; older browsers fall back to Array.from() for code-point iteration',
           },
@@ -900,13 +899,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'password-icon',
+            'zh-CN': '作为输入密码图标的内容',
             'en-US': 'password-icon',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'content as Input password icon, only works when show-password is true. The scope variable is { visible: boolean }',
+              '作为输入密码图标的内容，仅在 show-password 为 true 时生效。 作用域变量为 { visible: boolean }',
             'en-US':
               'content as Input password icon, only works when show-password is true. The scope variable is { visible: boolean }',
           },

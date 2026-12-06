@@ -106,7 +106,79 @@ const meta = {
             'en-US': 'Masonry items',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"data":{},"children":"内容"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'children',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '内容',
+                          'en-US': 'Content',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'column',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '所在列',
+                          'en-US': 'Column',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'height',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '高度',
+                          'en-US': 'Height',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -156,9 +228,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {

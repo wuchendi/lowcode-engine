@@ -115,13 +115,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'loading',
+            'zh-CN': '浏览器加载图像的策略',
             'en-US': 'loading',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'Indicates how the browser should load the image, same as native.',
+            'zh-CN': '浏览器加载图像的策略，和 浏览器原生能力一致',
             'en-US':
               'Indicates how the browser should load the image, same as native.',
           },
@@ -268,7 +267,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -391,12 +393,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'scale',
+            'zh-CN': '预览图像缩放',
             'en-US': 'The preview image scale',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the preview image scale.',
+            'zh-CN': '预览图像缩放。',
             'en-US': 'the preview image scale.',
           },
         },
@@ -414,7 +416,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the min scale of the image viewer zoom event.',
+            'zh-CN': '图像查看器缩放事件的最小缩放比例',
             'en-US': 'the min scale of the image viewer zoom event.',
           },
         },
@@ -432,7 +434,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the max scale of the image viewer zoom event.',
+            'zh-CN': '图像查看器缩放事件的最大缩放比例',
             'en-US': 'the max scale of the image viewer zoom event.',
           },
         },
@@ -445,12 +447,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showProgress',
+            'zh-CN': '是否在预览图片时显示进度条',
             'en-US': 'showProgress',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to display the preview image progress content.',
+            'zh-CN': '是否在预览图片时显示进度条',
             'en-US': 'whether to display the preview image progress content.',
           },
         },

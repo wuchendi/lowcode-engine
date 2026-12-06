@@ -44,7 +44,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'actions',
@@ -60,7 +59,93 @@ const meta = {
             'en-US': 'Options',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  name: '选项',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '名称',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'subname',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '描述',
+                          'en-US': 'Description',
+                        },
+                        setter: 'StringSetter',
+                      },
+                      {
+                        name: 'color',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '颜色',
+                          'en-US': 'Color',
+                        },
+                        setter: 'ColorSetter',
+                      },
+                      {
+                        name: 'icon',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '图标',
+                          'en-US': 'Icon',
+                        },
+                        setter: [
+                          {
+                            componentName: 'CIconSetter',
+                            props: {
+                              library: 'vant',
+                            },
+                          },
+                          {
+                            componentName: 'StringSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'loading',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否加载中',
+                          'en-US': 'Loading',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -146,7 +231,17 @@ const meta = {
             'en-US': 'Close icon name',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'cross',
       },

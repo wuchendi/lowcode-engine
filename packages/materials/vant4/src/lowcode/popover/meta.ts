@@ -43,7 +43,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'actions',
@@ -59,7 +58,76 @@ const meta = {
             'en-US': 'Actions',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  text: '选项',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'text',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Text',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'icon',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '图标',
+                          'en-US': 'Icon',
+                        },
+                        setter: [
+                          {
+                            componentName: 'CIconSetter',
+                            props: {
+                              library: 'vant',
+                            },
+                          },
+                          {
+                            componentName: 'StringSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'color',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '颜色',
+                          'en-US': 'Color',
+                        },
+                        setter: 'ColorSetter',
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -458,6 +526,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [

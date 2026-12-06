@@ -135,7 +135,7 @@ const meta = {
             'en-US': 'border and background color when button is active',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: '#409eff',
       },
@@ -149,7 +149,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as aria-label in RadioGroup',
+            'zh-CN': '与 RadioGroup 中的 aria-label 属性相同',
             'en-US': 'same as aria-label in RadioGroup',
           },
         },
@@ -195,18 +195,77 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'options',
+            'zh-CN': '选项的数据源',
             'en-US': 'Data of the options',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'data of the options, the key of value and label and disabled can be customize by props',
+              '选项的数据源， value 的 key 和 label 和  disabled可以通过 props自定义.',
             'en-US':
               'data of the options, the key of value and label and disabled can be customize by props',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -214,12 +273,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'props',
+            'zh-CN': 'options 的配置',
             'en-US': 'Configuration options',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'configuration options',
+            'zh-CN': 'options 的配置',
             'en-US': 'configuration options',
           },
         },
@@ -231,12 +290,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': '用于渲染选项的组件类型',
             'en-US': 'type',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "component type to render options (e.g. 'button')",
+            'zh-CN': '用于渲染选项的组件类型（例如 &#39;button&#39;）',
             'en-US': "component type to render options (e.g. 'button')",
           },
         },
@@ -279,6 +338,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [

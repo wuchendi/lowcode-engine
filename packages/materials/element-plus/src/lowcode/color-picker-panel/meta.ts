@@ -32,16 +32,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
+            'zh-CN': '绑定值',
             'en-US': 'Binding value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'binding value',
+            'zh-CN': '绑定值',
             'en-US': 'binding value',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
       {
@@ -49,12 +49,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'border',
+            'zh-CN': '颜色选择器面板是否有边框',
             'en-US': 'border',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether the color picker panel is bordered',
+            'zh-CN': '颜色选择器面板是否有边框',
             'en-US': 'whether the color picker panel is bordered',
           },
         },
@@ -67,12 +67,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to disable the color picker',
+            'zh-CN': '是否禁用',
             'en-US': 'whether to disable the color picker',
           },
         },
@@ -85,12 +85,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showAlpha',
+            'zh-CN': '是否显示 alpha 滑块',
             'en-US': 'showAlpha',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to display the alpha slider',
+            'zh-CN': '是否显示 alpha 滑块',
             'en-US': 'whether to display the alpha slider',
           },
         },
@@ -108,7 +108,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'color format of v-model',
+            'zh-CN': '写入 v-model 的颜色的格式',
             'en-US': 'color format of v-model',
           },
         },
@@ -166,18 +166,21 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'predefine',
+            'zh-CN': '预定义颜色',
             'en-US': 'Predefined color options',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'predefined color options',
+            'zh-CN': '预定义颜色',
             'en-US': 'predefined color options',
           },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'ColorSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -190,12 +193,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validateEvent',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to trigger form validation',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'whether to trigger form validation',
           },
         },
@@ -213,7 +216,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'class names will be passed to hue-slider',
+            'zh-CN': '类名将会传递给 hue-slider',
             'en-US': 'class names will be passed to hue-slider',
           },
         },
@@ -237,7 +240,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'styles will be passed to hue-slider',
+            'zh-CN': '样式将会传递给 hue-slider',
             'en-US': 'styles will be passed to hue-slider',
           },
         },
@@ -256,12 +259,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footer',
+            'zh-CN': '输入框之后要附加的内容',
             'en-US': 'footer',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content to append after the Input',
+            'zh-CN': '输入框之后要附加的内容',
             'en-US': 'content to append after the Input',
           },
         },

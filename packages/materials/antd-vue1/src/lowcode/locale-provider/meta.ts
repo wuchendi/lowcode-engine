@@ -22,7 +22,7 @@ const meta = {
   category: {
     type: 'i18n',
     'zh-CN': '其他',
-    'en-US': 'Others',
+    'en-US': 'Other',
   },
   docUrl: 'https://1x.antdv.com/components/locale-provider-cn/',
   devMode: 'proCode',
@@ -55,7 +55,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
@@ -67,7 +69,19 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ALocaleProvider',
-        props: {},
+        children: [
+          {
+            componentName: 'div',
+            props: {},
+            children: [
+              {
+                componentName: 'AButton',
+                props: {},
+                children: '按钮',
+              },
+            ],
+          },
+        ],
       },
     },
   ],

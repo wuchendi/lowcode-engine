@@ -85,7 +85,51 @@ const meta = {
             'en-US': 'The routing stack information of router',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"path":Math.random().toString(36).slice(2, 8),"breadcrumbName":"页面"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'breadcrumbName',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'path',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '路径',
+                          'en-US': 'Path',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -113,7 +157,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

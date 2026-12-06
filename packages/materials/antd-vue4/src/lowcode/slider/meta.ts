@@ -297,7 +297,6 @@ const meta = {
         },
         setter: 'FunctionSetter',
         supportVariable: true,
-        defaultValue: 'IDENTITY',
       },
       {
         name: 'tooltipPlacement',

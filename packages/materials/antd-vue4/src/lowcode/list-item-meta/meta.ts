@@ -89,7 +89,7 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['AList'],
+        parentWhitelist: ['AListItem'],
       },
     },
   },

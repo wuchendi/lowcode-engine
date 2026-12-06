@@ -65,12 +65,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'lazy',
+            'zh-CN': '是否使用懒加载',
             'en-US': 'lazy',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Whether to enable lazy mode',
+            'zh-CN': '是否使用懒加载',
             'en-US': 'Whether to enable lazy mode',
           },
         },
@@ -120,8 +120,7 @@ const meta = {
           name: 'onCollapse',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'Triggered when a panel is collapsed, index is the drag bar index',
+            'zh-CN': '当面板折叠时触发，index 是拖拽条的索引。',
             'en-US':
               'Triggered when a panel is collapsed, index is the drag bar index',
           },
@@ -132,7 +131,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

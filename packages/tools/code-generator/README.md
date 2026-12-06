@@ -147,6 +147,13 @@ Component imports come from the `codegen` manifest that
 }
 ```
 
+An entry with `exportProp` and `exportNames` instead of `exportName` is a
+component standing for many exports of a library: with
+`"Icon": { "package": "some-icons", "exportProp": "type", "exportNames": ["Star"] }`
+the node `Icon` with `type: 'Star'` becomes `<Star />`, imported from
+`some-icons` (`LcStar` when the file has another `Star`). A node whose prop is
+missing, a variable or not in `exportNames` is left out, with a warning.
+
 ## License
 
 [MIT](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)

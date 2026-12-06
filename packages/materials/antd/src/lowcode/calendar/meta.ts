@@ -110,7 +110,6 @@ const meta = {
           },
         },
         supportVariable: true,
-        defaultValue: 'month',
       },
     ],
     supports: {

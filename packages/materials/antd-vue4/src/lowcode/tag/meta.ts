@@ -59,13 +59,23 @@ const meta = {
             'en-US': 'Custom close icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -99,13 +109,23 @@ const meta = {
             'en-US': 'Set the icon of tag',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -150,16 +170,6 @@ const meta = {
           },
           template:
             "onClose(extParams) {\n  // Callback executed when tag is closed\n  console.log('onClose', extParams)\n}",
-        },
-        {
-          name: 'onChange',
-          description: {
-            type: 'i18n',
-            'zh-CN': '点击标签时触发的回调',
-            'en-US': 'Callback executed when Tag is checked/unchecked',
-          },
-          template:
-            "onChange(extParams) {\n  // Callback executed when Tag is checked/unchecked\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,

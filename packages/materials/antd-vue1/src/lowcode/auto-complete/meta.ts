@@ -220,7 +220,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'children',
       },
       {
         name: 'placeholder',

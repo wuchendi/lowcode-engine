@@ -367,13 +367,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'scrollIntoViewOptions',
+            'zh-CN': '当校验有失败结果时',
             'en-US': 'When validation fails',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'When validation fails, it scrolls to the first error item based on the scrollIntoView option. scrollIntoView.',
+              '当校验有失败结果时，滚动到第一个失败的表单项目可通过 scrollIntoView 配置',
             'en-US':
               'When validation fails, it scrolls to the first error item based on the scrollIntoView option. scrollIntoView.',
           },

@@ -60,7 +60,12 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -68,6 +73,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,
@@ -181,7 +189,133 @@ const meta = {
             'en-US': 'Configure tab content',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"label":"标签","children":"内容"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'children',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '内容',
+                          'en-US': 'Content',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'icon',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '图标',
+                          'en-US': 'Icon',
+                        },
+                        setter: [
+                          {
+                            componentName: 'CIconSetter',
+                            props: {
+                              library: 'antd',
+                              component: 'Icon',
+                              nameProp: 'type',
+                            },
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'closable',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否可关闭',
+                          'en-US': 'Closable',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'forceRender',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '强制渲染',
+                          'en-US': 'Force render',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -218,7 +352,12 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -226,6 +365,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,

@@ -105,12 +105,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'direction',
+            'zh-CN': '展示的方向',
             'en-US': 'Display direction',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'display direction',
+            'zh-CN': '展示的方向',
             'en-US': 'display direction',
           },
         },

@@ -113,8 +113,21 @@ export const vue2Adapter: VueAdapter = {
       | undefined
     return { prop: model?.prop ?? 'value', event: model?.event ?? 'input' }
   },
-  // Components emit `hook:destroyed` (native tags are wrapped components)
-  unmountedHook: (callback) => ({ 'onHook:destroyed': callback }),
+  // Components emit `hook:updated` and `hook:destroyed` (native tags are
+  // wrapped components)
+  instanceProps(mounted, unmounted) {
+    let current: ComponentInstance | null = null
+    return {
+      ref: (instance: ComponentInstance | null) => {
+        current = instance
+        if (instance) mounted(instance)
+      },
+      'onHook:updated': () => {
+        if (current) mounted(current)
+      },
+      'onHook:destroyed': unmounted,
+    }
+  },
   refsOf: (instance) => instance.$refs,
   onCreated(callback) {
     // Setup bindings reach the instance only after setup returns; Vue 2 then

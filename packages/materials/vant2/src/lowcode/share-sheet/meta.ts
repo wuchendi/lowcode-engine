@@ -42,7 +42,58 @@ const meta = {
             'en-US': 'Share options',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  name: '微信',
+                  icon: 'wechat',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '名称',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'icon',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '图标',
+                          'en-US': 'Icon',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'description',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '描述',
+                          'en-US': 'Description',
+                        },
+                        setter: 'StringSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

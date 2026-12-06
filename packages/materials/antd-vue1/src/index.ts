@@ -1,6 +1,8 @@
 import 'ant-design-vue/dist/antd.css'
 import {
+  Anchor,
   Breadcrumb,
+  Button,
   Card,
   Checkbox,
   Collapse,
@@ -8,6 +10,7 @@ import {
   Descriptions,
   Dropdown,
   Form,
+  FormModel,
   Input,
   Layout,
   List,
@@ -19,9 +22,11 @@ import {
   Steps,
   Table,
   Tabs,
+  Tag,
   Timeline,
   Tree,
   TreeSelect,
+  Upload,
 } from 'ant-design-vue'
 
 export {
@@ -39,6 +44,7 @@ export {
   Carousel as ACarousel,
   Cascader as ACascader,
   Checkbox as ACheckbox,
+  Col as ACol,
   Collapse as ACollapse,
   Comment as AComment,
   ConfigProvider as AConfigProvider,
@@ -67,6 +73,7 @@ export {
   Radio as ARadio,
   Rate as ARate,
   Result as AResult,
+  Row as ARow,
   Select as ASelect,
   Skeleton as ASkeleton,
   Slider as ASlider,
@@ -86,8 +93,11 @@ export {
   TreeSelect as ATreeSelect,
   Upload as AUpload,
 } from 'ant-design-vue'
+export const AAnchorLink = Anchor.Link
 export const ABreadcrumbItem = Breadcrumb.Item
 export const ABreadcrumbSeparator = Breadcrumb.Separator
+export const AButtonGroup = Button.Group
+export const ACardGrid = Card.Grid
 export const ACardMeta = Card.Meta
 export const ACheckboxGroup = Checkbox.Group
 export const ACollapsePanel = Collapse.Panel
@@ -97,17 +107,23 @@ export const ADatePickerWeekPicker = DatePicker.WeekPicker
 export const ADescriptionsItem = Descriptions.Item
 export const ADropdownButton = Dropdown.Button
 export const AFormItem = Form.Item
+export const AFormModelItem = FormModel.Item
 export const AInputGroup = Input.Group
 export const AInputPassword = Input.Password
 export const AInputSearch = Input.Search
 export const AInputTextArea = Input.TextArea
+export const ALayoutContent = Layout.Content
+export const ALayoutFooter = Layout.Footer
+export const ALayoutHeader = Layout.Header
 export const ALayoutSider = Layout.Sider
 export const AListItem = List.Item
 export const AListItemMeta = List.Item.Meta
 export const AMentionsOption = Mentions.Option
+export const AMenuDivider = Menu.Divider
 export const AMenuItem = Menu.Item
 export const AMenuItemGroup = Menu.ItemGroup
 export const AMenuSubMenu = Menu.SubMenu
+export const ARadioButton = Radio.Button
 export const ARadioGroup = Radio.Group
 export const ASelectOptGroup = Select.OptGroup
 export const ASelectOption = Select.Option
@@ -116,7 +132,9 @@ export const AStepsStep = Steps.Step
 export const ATableColumn = Table.Column
 export const ATableColumnGroup = Table.ColumnGroup
 export const ATabsTabPane = Tabs.TabPane
+export const ATagCheckableTag = Tag.CheckableTag
 export const ATimelineItem = Timeline.Item
 export const ATreeDirectoryTree = Tree.DirectoryTree
 export const ATreeSelectTreeNode = TreeSelect.TreeNode
 export const ATreeTreeNode = Tree.TreeNode
+export const AUploadDragger = Upload.Dragger

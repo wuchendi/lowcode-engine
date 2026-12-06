@@ -325,15 +325,17 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'specify which keys on the keyboard can trigger when pressed',
+            'zh-CN': '指定键盘上哪些按键可以触发操作',
             'en-US':
               'specify which keys on the keyboard can trigger when pressed',
           },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -346,12 +348,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'virtualTriggering',
+            'zh-CN': '是否启用虚拟触发器',
             'en-US': 'virtualTriggering',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'indicates whether virtual triggering is enabled',
+            'zh-CN': '是否启用虚拟触发器',
             'en-US': 'indicates whether virtual triggering is enabled',
           },
         },
@@ -363,13 +365,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'virtualRef',
+            'zh-CN': '指示下拉框所依附的参考元素',
             'en-US': 'virtualRef',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'indicates the reference element to which the dropdown is attached',
+            'zh-CN': '指示下拉框所依附的参考元素',
             'en-US':
               'indicates the reference element to which the dropdown is attached',
           },
@@ -405,7 +406,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether the tooltip content has an arrow',
+            'zh-CN': 'tooltip 的内容是否有箭头',
             'en-US': 'whether the tooltip content has an arrow',
           },
         },
@@ -563,12 +564,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'popperStyle',
+            'zh-CN': '自定义浮层类名',
             'en-US': 'popperStyle',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "custom style for Dropdown's dropdown",
+            'zh-CN': '自定义浮层类名',
             'en-US': "custom style for Dropdown's dropdown",
           },
         },
@@ -609,7 +610,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether the dropdown popup is teleported to the body',
+            'zh-CN': '是否将下拉列表插入至 body 元素',
             'en-US': 'whether the dropdown popup is teleported to the body',
           },
         },
@@ -627,7 +628,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'which element the dropdown CONTENT appends to',
+            'zh-CN': 'dropdown 的内容将挂载到哪一个元素上',
             'en-US': 'which element the dropdown CONTENT appends to',
           },
         },
@@ -645,7 +646,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'when dropdown inactive and persistent is false , dropdown menu will be destroyed',
+              '当下拉菜单处于非活动状态且 persistent 为 false 时，下拉菜单将被销毁',
             'en-US':
               'when dropdown inactive and persistent is false , dropdown menu will be destroyed',
           },

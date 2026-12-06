@@ -65,7 +65,67 @@ const meta = {
               'data of the options, the key of value and label can be customize by CascaderProps.',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -91,12 +151,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'virtualScroll',
+            'zh-CN': '是否为大数据启用虚拟滚动',
             'en-US': 'virtualScroll',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to enable virtual scrolling for large data',
+            'zh-CN': '是否为大数据启用虚拟滚动',
             'en-US': 'whether to enable virtual scrolling for large data',
           },
         },
@@ -109,12 +169,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'itemSize',
+            'zh-CN': '虚拟滚动的节点高度',
             'en-US': 'itemSize',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'node height for virtual scrolling (px)',
+            'zh-CN': '虚拟滚动的节点高度 (px)',
             'en-US': 'node height for virtual scrolling (px)',
           },
         },
@@ -127,12 +187,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'height',
+            'zh-CN': '虚拟滚动的菜单高度',
             'en-US': 'height',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'menu height for virtual scrolling (px)',
+            'zh-CN': '虚拟滚动的菜单高度 (px)',
             'en-US': 'menu height for virtual scrolling (px)',
           },
         },
@@ -145,12 +205,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'empty',
+            'zh-CN': '没有数据时面板的内容',
             'en-US': 'empty',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the content of the panel when there is no data.',
+            'zh-CN': '没有数据时面板的内容。',
             'en-US': 'the content of the panel when there is no data.',
           },
         },
@@ -202,11 +262,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      nestingRule: {
-        parentWhitelist: ['ElCascader'],
-      },
-    },
+    component: {},
   },
   snippets: [
     {

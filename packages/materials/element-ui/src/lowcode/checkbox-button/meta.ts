@@ -149,7 +149,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
     ],
     supports: {
@@ -172,7 +171,7 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['ElCheckbox', 'ElCheckboxGroup'],
+        parentWhitelist: ['ElCheckboxGroup'],
       },
     },
   },

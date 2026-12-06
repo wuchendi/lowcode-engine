@@ -38,17 +38,16 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
           },
         ],
         supportVariable: true,
-        defaultValue: 'A-Z',
       },
       {
         name: 'zIndex',
@@ -158,7 +157,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

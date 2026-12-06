@@ -21,6 +21,7 @@ import {
   defineComponent,
   Fragment,
   isVNode,
+  markRaw,
   onBeforeMount,
   resolveDirective,
   withDirectives,
@@ -111,6 +112,34 @@ function internal(instance: ComponentInstance): ComponentInternalInstance {
   return (instance as unknown as ComponentPublicInstance).$
 }
 
+const functionalInstances = new WeakMap<
+  ComponentInternalInstance,
+  ComponentInstance
+>()
+
+/** What stands for the public instance a functional component does not have. */
+function functionalInstance(
+  component: ComponentInternalInstance,
+): ComponentInstance {
+  let instance = functionalInstances.get(component)
+  if (!instance) {
+    instance = markRaw({
+      $: component,
+      $refs: {},
+      get $el() {
+        return component.vnode.el as Node | null
+      },
+      get $parent() {
+        let { parent } = component
+        while (parent && !parent.proxy) parent = parent.parent
+        return (parent?.proxy ?? null) as ComponentInstance | null
+      },
+    })
+    functionalInstances.set(component, instance)
+  }
+  return instance
+}
+
 // DOM lookup for multi-root (fragment) components: walk the rendered tree.
 function isUsableNode(node: unknown): node is Element | Text {
   if (!node || typeof node !== 'object' || !('nodeType' in node)) return false
@@ -154,7 +183,25 @@ export const vue3Adapter: VueAdapter = {
     registeredDirectives.set(name, directive as Directive)
   },
   modelOf: () => ({ prop: 'modelValue', event: 'update:modelValue' }),
-  unmountedHook: (callback) => ({ onVnodeUnmounted: callback }),
+  instanceProps(mounted, unmounted) {
+    let current: ComponentInstance | null = null
+    // The ref of a functional component is its element, not an instance
+    const functional = ({ component }: VNode) => {
+      if (component && !component.proxy) mounted(functionalInstance(component))
+    }
+    return {
+      ref: (instance: ComponentInstance | Element | null) => {
+        current = instance && '$' in instance ? instance : null
+        if (current) mounted(current)
+      },
+      onVnodeMounted: functional,
+      onVnodeUpdated: (vnode: VNode) => {
+        if (current) mounted(current)
+        else functional(vnode)
+      },
+      onVnodeUnmounted: unmounted,
+    }
+  },
   refsOf(instance) {
     // A fresh instance shares a frozen empty object; give it its own
     const inst = internal(instance) as { refs: Record<string, unknown> }

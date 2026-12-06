@@ -333,7 +333,142 @@ const meta = {
             'en-US': 'An array of column definitions.',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"dataKey":"name","title":"列","width":150})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'title',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '标题',
+                          'en-US': 'Title',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'dataKey',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '数据字段',
+                          'en-US': 'Data key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'width',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '宽度',
+                          'en-US': 'Width',
+                        },
+                        setter: 'NumberSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'align',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '对齐方式',
+                          'en-US': 'Align',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'left',
+                                value: 'left',
+                              },
+                              {
+                                title: 'center',
+                                value: 'center',
+                              },
+                              {
+                                title: 'right',
+                                value: 'right',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                      {
+                        name: 'flexGrow',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '放大比例',
+                          'en-US': 'Flex grow',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'minWidth',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '最小宽度',
+                          'en-US': 'Min width',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'maxWidth',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '最大宽度',
+                          'en-US': 'Max width',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'sortable',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否可排序',
+                          'en-US': 'Sortable',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'hidden',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否隐藏',
+                          'en-US': 'Hidden',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -420,7 +555,17 @@ const meta = {
               'An array of keys for expanded rows, can be used with v-model',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -438,7 +583,17 @@ const meta = {
               'An array of keys for default expanded rows, **NON REACTIVE**',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -465,12 +620,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'width',
+            'zh-CN': '表格的宽度',
             'en-US': 'Width of the table',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Width of the table',
+            'zh-CN': '表格的宽度',
             'en-US': 'Width of the table',
           },
         },
@@ -482,12 +637,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'height',
+            'zh-CN': '表格的高度',
             'en-US': 'Height of the table',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Height of the table',
+            'zh-CN': '表格的高度',
             'en-US': 'Height of the table',
           },
         },

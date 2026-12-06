@@ -13,6 +13,7 @@ import { getAdapter } from '@cdlab996/lowcode-vue-core'
 import { moduleRunnerTransform } from 'vite'
 import { afterEach, describe, expect, it } from 'vitest'
 import * as Vue from 'vue'
+import { ComponentResolver } from '../../../../tools/code-generator/src/components'
 import pageContext from '../../../../tools/code-generator/src/lowcode/index.js?raw'
 import { TemplateBuilder } from '../../../../tools/code-generator/src/template'
 import type {
@@ -134,6 +135,55 @@ const stubs: TestComponentsMap = {
   }),
 }
 
+/** Exports of `icons`; `XIcon` shows the one its `name` names. */
+const icon = (className: string) =>
+  testComponent({
+    name: className,
+    props: ['title'],
+    render: ({ props, emit }) =>
+      h('i', {
+        class: className,
+        'data-title': props.title,
+        onClick: () => emit('press', className),
+      }),
+  })
+const icons: TestComponentsMap = { Star: icon('star'), Sun: icon('sun') }
+const XIcon = testComponent({
+  name: 'XIcon',
+  props: ['name', 'title'],
+  render: ({ props, emit }) =>
+    props.name in icons
+      ? h('i', {
+          class: String(props.name).toLowerCase(),
+          'data-title': props.title,
+          onClick: () => emit('press', String(props.name).toLowerCase()),
+        })
+      : h('i', { class: 'none' }),
+})
+
+/** The material of the test components; the other tags are native. */
+const packages = [
+  {
+    package: 'stubs',
+    codegen: {
+      exports: {
+        ...Object.fromEntries(
+          Object.keys(stubs)
+            .filter((name) => typeof stubs[name] === 'object')
+            .map((name) => [name, { package: 'stubs', exportName: name }]),
+        ),
+        XIcon: {
+          package: 'icons',
+          exportProp: 'name',
+          exportNames: Object.keys(icons),
+        },
+      },
+      styles: [],
+      dependencies: {},
+    },
+  },
+]
+
 interface Fixture {
   name: string
   node: Record<string, unknown>
@@ -231,6 +281,45 @@ const fixtures: Fixture[] = [
       ],
     },
     state: { html: '<b>{{ bound }}</b>' },
+  },
+  {
+    name: 'a component whose library export a prop names',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'XIcon',
+          props: {
+            name: 'Star',
+            onPress: fn(
+              'function(){return this.onPress.apply(this,Array.prototype.slice.call(arguments).concat([{ "k": 1 }])) }',
+            ),
+          },
+        },
+        {
+          componentName: 'XBox',
+          props: {
+            header: {
+              type: 'JSSlot',
+              value: [{ componentName: 'XIcon', props: { name: 'Sun' } }],
+            },
+          },
+        },
+        {
+          componentName: 'XIcon',
+          loop: expr('this.list'),
+          props: { name: 'Star', title: expr('this.item') },
+        },
+        {
+          componentName: 'XIcon',
+          condition: expr('this.on'),
+          props: { name: 'Sun' },
+        },
+      ],
+    },
+    state: { list: ['a', 'b'], on: false },
+    methods: { onPress: record },
+    click: ['.star'],
   },
   {
     name: 'text and expressions',
@@ -856,19 +945,7 @@ function compileGenerated(template: string) {
 function mountGenerated(fixture: Fixture) {
   // The test components are imported, the other tags are native
   const builder = new TemplateBuilder(
-    {
-      resolve: (componentName: string) =>
-        typeof stubs[componentName] === 'object'
-          ? {
-              tag: componentName,
-              importFrom: {
-                source: 'stubs',
-                imported: componentName,
-                local: componentName,
-              },
-            }
-          : { tag: componentName },
-    } as never,
+    new ComponentResolver(packages, [], new Map()),
     vueVersion,
     (message) => {
       throw new Error(message)
@@ -886,7 +963,7 @@ function mountGenerated(fixture: Fixture) {
       new Function(`return (${code})`)(),
     ]),
   )
-  const testComponents = buildTestComponents(stubs)
+  const testComponents = buildTestComponents({ ...stubs, ...icons })
   // Registered under the generated tags (aliases of reserved tag names)
   const components = Object.fromEntries(
     [...result.components].map(([tag, { importFrom }]) => [
@@ -946,7 +1023,7 @@ describe(`renderer and code generator conformance (Vue ${vueVersion})`, () => {
           ),
           children: [fixture.node],
         },
-        components: stubs,
+        components: { ...stubs, XIcon },
         locale: project.locale,
         messages: fixture.i18n ?? {},
       })

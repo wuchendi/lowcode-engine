@@ -43,12 +43,17 @@ const meta = {
               'set representation type to Icon, more info on Icon Component',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'element',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

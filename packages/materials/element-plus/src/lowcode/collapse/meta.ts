@@ -76,12 +76,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'expandIconPosition',
+            'zh-CN': '展开图标位置',
             'en-US': 'Expand icon position',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'set expand icon position',
+            'zh-CN': '设置展开图标位置',
             'en-US': 'set expand icon position',
           },
         },
@@ -108,13 +108,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'beforeCollapse',
+            'zh-CN': '折叠状态更改之前的折叠钩子',
             'en-US': 'beforeCollapse',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'before-collapse hook before the collapse state changes. If false is returned or a Promise is returned and then is rejected, will stop collapsing',
+              '折叠状态更改之前的折叠钩子。返回 false 或者返回 Promise 且被 reject 则停止切换',
             'en-US':
               'before-collapse hook before the collapse state changes. If false is returned or a Promise is returned and then is rejected, will stop collapsing',
           },

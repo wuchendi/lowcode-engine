@@ -136,12 +136,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'text',
+            'zh-CN': '是否为文字按钮',
             'en-US': 'text',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "determine whether it's a text button",
+            'zh-CN': '是否为文字按钮',
             'en-US': "determine whether it's a text button",
           },
         },
@@ -154,13 +154,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'bg',
+            'zh-CN': '是否显示文字按钮背景颜色',
             'en-US': 'bg',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'determine whether the text button background color is always on',
+            'zh-CN': '是否显示文字按钮背景颜色',
             'en-US':
               'determine whether the text button background color is always on',
           },
@@ -174,12 +173,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'link',
+            'zh-CN': '是否为链接按钮',
             'en-US': 'link',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "determine whether it's a link button",
+            'zh-CN': '是否为链接按钮',
             'en-US': "determine whether it's a link button",
           },
         },
@@ -228,12 +227,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'dashed',
+            'zh-CN': '是否是虚线按钮',
             'en-US': 'dashed',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "determine whether it's a dashed button",
+            'zh-CN': '是否是虚线按钮',
             'en-US': "determine whether it's a dashed button",
           },
         },
@@ -275,7 +274,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Loading',
       },
       {
         name: 'disabled',
@@ -429,12 +427,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tag',
+            'zh-CN': '自定义元素标签',
             'en-US': 'Custom element tag',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom element tag',
+            'zh-CN': '自定义元素标签',
             'en-US': 'custom element tag',
           },
         },

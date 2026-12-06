@@ -20,7 +20,7 @@ const meta = {
   },
   category: {
     type: 'i18n',
-    'zh-CN': '其它',
+    'zh-CN': '其他',
     'en-US': 'Other',
   },
   docUrl: 'https://antdv.com/components/app-cn',
@@ -69,7 +69,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

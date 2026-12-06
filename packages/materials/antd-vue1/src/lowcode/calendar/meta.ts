@@ -123,7 +123,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'month',
       },
       {
         name: 'validRange',

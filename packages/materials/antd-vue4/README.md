@@ -7,7 +7,7 @@ for **Vue 3**, rendered by `@cdlab996/lowcode-vue3`.
 
 ## Components
 
-107 components: every component documented by `ant-design-vue` 4.2.6
+126 components: every component documented by `ant-design-vue` 4.2.6
 has a meta, with the props, events and slots of [its docs](https://antdv.com/docs/vue/introduce-cn),
 a snippet and a `docUrl` to its page.
 

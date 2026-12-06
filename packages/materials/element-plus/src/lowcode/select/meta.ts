@@ -81,18 +81,77 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'options',
+            'zh-CN': '选项的数据源',
             'en-US': 'Data of the options',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'data of the options, the key of value and label and disabled can be customize by props',
+              '选项的数据源， value 的 key 和 label 和  disabled可以通过 props自定义.',
             'en-US':
               'data of the options, the key of value and label and disabled can be customize by props',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -100,12 +159,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'props',
+            'zh-CN': 'options 的配置',
             'en-US': 'Configuration options',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'configuration options',
+            'zh-CN': 'options 的配置',
             'en-US': 'configuration options',
           },
         },
@@ -226,13 +285,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'collapseTagsTooltip',
+            'zh-CN': '当鼠标悬停于折叠标签的文本时',
             'en-US': 'collapseTagsTooltip',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'whether show all selected tags when mouse hover text of collapse-tags. To use this, collapse-tags must be true',
+              '当鼠标悬停于折叠标签的文本时，是否显示所有选中的标签。要使用此属性，collapse-tags属性必须设定为 true',
             'en-US':
               'whether show all selected tags when mouse hover text of collapse-tags. To use this, collapse-tags must be true',
           },
@@ -246,13 +305,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tagTooltip',
+            'zh-CN': '折叠标签工具提示的配置对象',
             'en-US': 'tagTooltip',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'configuration object for the collapse-tags tooltip. To use this, collapse-tags and collapse-tags-tooltip must be true',
+              '折叠标签工具提示的配置对象。要使用此项， collapse-tags 和 collapse-tags-tooltip 必须为 true',
             'en-US':
               'configuration object for the collapse-tags tooltip. To use this, collapse-tags and collapse-tags-tooltip must be true',
           },
@@ -468,12 +527,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'debounce',
+            'zh-CN': '远程搜索时的防抖延迟',
             'en-US': 'debounce',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'debounce delay during remote search, in milliseconds',
+            'zh-CN': '远程搜索时的防抖延迟（以毫秒为单位）',
             'en-US': 'debounce delay during remote search, in milliseconds',
           },
         },
@@ -627,7 +686,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "custom style for Select's dropdown and tags' tooltip",
+            'zh-CN': '为 Select 下拉菜单和标签提示设置自定义样式',
             'en-US': "custom style for Select's dropdown and tags' tooltip",
           },
         },
@@ -711,7 +770,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'which element the select dropdown appends to',
+            'zh-CN': '下拉框挂载到哪个 DOM 元素',
             'en-US': 'which element the select dropdown appends to',
           },
         },
@@ -781,7 +840,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'CircleClose',
       },
       {
         name: 'fitInputWidth',
@@ -825,7 +883,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'ArrowDown',
       },
       {
         name: 'tagType',
@@ -872,12 +929,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tagEffect',
+            'zh-CN': '标签效果',
             'en-US': 'Tag effect',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'tag effect',
+            'zh-CN': '标签效果',
             'en-US': 'tag effect',
           },
         },
@@ -926,12 +983,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'offset',
+            'zh-CN': '下拉面板偏移量',
             'en-US': 'Offset of the dropdown',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'offset of the dropdown',
+            'zh-CN': '下拉面板偏移量',
             'en-US': 'offset of the dropdown',
           },
         },
@@ -944,12 +1001,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showArrow',
+            'zh-CN': '下拉菜单的内容是否有箭头',
             'en-US': 'showArrow',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether the dropdown has an arrow',
+            'zh-CN': '下拉菜单的内容是否有箭头',
             'en-US': 'whether the dropdown has an arrow',
           },
         },
@@ -962,12 +1019,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'placement',
+            'zh-CN': '下拉框出现的位置',
             'en-US': 'Position of dropdown',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'position of dropdown',
+            'zh-CN': '下拉框出现的位置',
             'en-US': 'position of dropdown',
           },
         },
@@ -1039,11 +1096,21 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'list of possible positions for dropdown popper.js',
+            'zh-CN': 'dropdown 可用的 positions 请查看popper.js 文档',
             'en-US': 'list of possible positions for dropdown popper.js',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -1057,7 +1124,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'the max tags number to be shown. To use this, collapse-tags must be true',
+              '需要显示的 Tag 的最大数量只有当 collapse-tags 设置为 true 时才会生效。',
             'en-US':
               'the max tags number to be shown. To use this, collapse-tags must be true',
           },
@@ -1093,7 +1160,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as aria-label in native input',
+            'zh-CN': '等价于原生 input aria-label 属性',
             'en-US': 'same as aria-label in native input',
           },
         },
@@ -1105,12 +1172,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'emptyValues',
+            'zh-CN': '组件的空值配置',
             'en-US': 'Empty values of component',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'empty values of component, see config-provider',
+            'zh-CN': '组件的空值配置， 参考config-provider',
             'en-US': 'empty values of component, see config-provider',
           },
         },
@@ -1122,12 +1189,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'valueOnClear',
+            'zh-CN': '清空选项的值',
             'en-US': 'Clear return value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'clear return value, see config-provider',
+            'zh-CN': '清空选项的值， 参考config-provider',
             'en-US': 'clear return value, see config-provider',
           },
         },
@@ -1157,7 +1224,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'tabindex for input',
+            'zh-CN': 'input 的 tabindex',
             'en-US': 'tabindex for input',
           },
         },
@@ -1176,12 +1243,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'header',
+            'zh-CN': '下拉列表顶部的内容',
             'en-US': 'header',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content at the top of the dropdown',
+            'zh-CN': '下拉列表顶部的内容',
             'en-US': 'content at the top of the dropdown',
           },
         },
@@ -1198,12 +1265,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footer',
+            'zh-CN': '下拉列表底部的内容',
             'en-US': 'footer',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content at the bottom of the dropdown',
+            'zh-CN': '下拉列表底部的内容',
             'en-US': 'content at the bottom of the dropdown',
           },
         },
@@ -1270,7 +1337,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'content as Select tag, subTags data, selectDisabled and deleteTag introduced in ^(2.10.3)',
+              '作为 Select 组件的内容时，子标签 data、selectDisabled 和 deleteTag 是在版本 2.10.3 中新增的。',
             'en-US':
               'content as Select tag, subTags data, selectDisabled and deleteTag introduced in ^(2.10.3)',
           },
@@ -1293,7 +1360,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content as Select label. index introduced in ^(2.11.2)',
+            'zh-CN': 'select 组件自定义标签内容 index 引入于2.11.2',
             'en-US': 'content as Select label. index introduced in ^(2.11.2)',
           },
         },
@@ -1314,7 +1381,7 @@ const meta = {
           name: 'onChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the selected value changes',
+            'zh-CN': '选中值发生变化时触发',
             'en-US': 'triggers when the selected value changes',
           },
           template:
@@ -1324,7 +1391,7 @@ const meta = {
           name: 'onVisibleChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the dropdown appears/disappears',
+            'zh-CN': '下拉框出现/隐藏时触发',
             'en-US': 'triggers when the dropdown appears/disappears',
           },
           template:
@@ -1334,7 +1401,7 @@ const meta = {
           name: 'onRemoveTag',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a tag is removed in multiple mode',
+            'zh-CN': '多选模式下移除tag时触发',
             'en-US': 'triggers when a tag is removed in multiple mode',
           },
           template:
@@ -1344,8 +1411,7 @@ const meta = {
           name: 'onClear',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'triggers when the clear icon is clicked in a clearable Select',
+            'zh-CN': '可清空的单选模式下用户点击清空按钮时触发',
             'en-US':
               'triggers when the clear icon is clicked in a clearable Select',
           },
@@ -1356,7 +1422,7 @@ const meta = {
           name: 'onBlur',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when Input blurs',
+            'zh-CN': '当 input 失去焦点时触发',
             'en-US': 'triggers when Input blurs',
           },
           template:
@@ -1366,7 +1432,7 @@ const meta = {
           name: 'onFocus',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when Input focuses',
+            'zh-CN': '当 input 获得焦点时触发',
             'en-US': 'triggers when Input focuses',
           },
           template:
@@ -1376,7 +1442,7 @@ const meta = {
           name: 'onPopupScroll',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when dropdown scrolls',
+            'zh-CN': '下拉滚动时触发',
             'en-US': 'triggers when dropdown scrolls',
           },
           template:
@@ -1386,7 +1452,7 @@ const meta = {
           name: 'onEndReached',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when dropdown scroll reaches an end',
+            'zh-CN': '下拉滚动到结束时触发器',
             'en-US': 'triggers when dropdown scroll reaches an end',
           },
           template:

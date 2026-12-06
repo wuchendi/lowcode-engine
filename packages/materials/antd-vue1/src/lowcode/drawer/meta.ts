@@ -81,7 +81,6 @@ const meta = {
         },
         setter: 'FunctionSetter',
         supportVariable: true,
-        defaultValue: 'body',
       },
       {
         name: 'maskClosable',
@@ -431,11 +430,24 @@ const meta = {
     supports: {
       style: true,
       className: true,
-      events: [],
+      events: [
+        {
+          name: 'onClose',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击遮罩层或右上角叉或取消按钮的回调',
+            'en-US':
+              'Specify a callback that will be called when a user clicks mask, close button or Cancel button.',
+          },
+          template:
+            "onClose(...args, extParams) {\n  // Specify a callback that will be called when a user clicks mask, close button or Cancel button.\n  console.log('onClose', ...args)\n}",
+        },
+      ],
       loop: true,
       condition: true,
     },
     component: {
+      isContainer: true,
       isModal: true,
     },
   },

@@ -38,19 +38,18 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'disabled',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether the check-tag is disabled',
+            'zh-CN': '是否禁用',
             'en-US': 'whether the check-tag is disabled',
           },
         },
@@ -63,12 +62,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': 'CheckTag 类型',
             'en-US': 'Type of CheckTag',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'type of CheckTag',
+            'zh-CN': 'CheckTag 类型',
             'en-US': 'type of CheckTag',
           },
         },
@@ -131,9 +130,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {

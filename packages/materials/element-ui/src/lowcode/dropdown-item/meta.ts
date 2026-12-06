@@ -100,12 +100,17 @@ const meta = {
             'en-US': 'icon class name',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'element',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
     ],
@@ -118,7 +123,7 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['ElDropdown'],
+        parentWhitelist: ['ElDropdownMenu'],
       },
     },
   },

@@ -1,12 +1,12 @@
 import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 
-// Generated from the ant-design-vue docs (form-model); see https://1x.antdv.com/components/form-model-cn/
+// Generated from the ant-design-vue docs (form); see https://1x.antdv.com/components/form-cn/
 const meta = {
   componentName: 'AFormItem',
   title: {
     type: 'i18n',
     'zh-CN': '表单 Item',
-    'en-US': 'FormModel Item',
+    'en-US': 'Form Item',
   },
   group: {
     type: 'i18n',
@@ -15,10 +15,10 @@ const meta = {
   },
   category: {
     type: 'i18n',
-    'zh-CN': '其他',
-    'en-US': 'Others',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
   },
-  docUrl: 'https://1x.antdv.com/components/form-model-cn/',
+  docUrl: 'https://1x.antdv.com/components/form-cn/',
   devMode: 'proCode',
   configure: {
     props: [
@@ -266,8 +266,9 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
-        parentWhitelist: ['AFormModel'],
+        parentWhitelist: ['AForm'],
       },
     },
   },
@@ -276,7 +277,7 @@ const meta = {
       title: {
         type: 'i18n',
         'zh-CN': '表单 Item',
-        'en-US': 'FormModel Item',
+        'en-US': 'Form Item',
       },
       screenshot: './screenshots/fallback.svg',
       schema: {

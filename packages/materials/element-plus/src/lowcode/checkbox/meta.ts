@@ -59,12 +59,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'value',
+            'zh-CN': '选中状态的值',
             'en-US': 'value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'value of the Checkbox when used inside a checkbox-group',
+            'zh-CN':
+              '选中状态的值（只有在checkbox-group或者绑定对象类型为array时有效）',
             'en-US': 'value of the Checkbox when used inside a checkbox-group',
           },
         },
@@ -121,12 +122,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'trueValue',
+            'zh-CN': '选中时的值',
             'en-US': 'trueValue',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "value of the Checkbox if it's checked",
+            'zh-CN': '选中时的值',
             'en-US': "value of the Checkbox if it's checked",
           },
         },
@@ -145,12 +146,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'falseValue',
+            'zh-CN': '没有选中时的值',
             'en-US': 'falseValue',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "value of the Checkbox if it's not checked",
+            'zh-CN': '没有选中时的值',
             'en-US': "value of the Checkbox if it's not checked",
           },
         },
@@ -268,7 +269,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'indeterminate',
@@ -358,8 +358,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'same as aria-controls, takes effect when indeterminate is true',
+            'zh-CN': '与 aria-control一致, 当 indeterminate为 true时生效',
             'en-US':
               'same as aria-controls, takes effect when indeterminate is true',
           },
@@ -377,7 +376,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'native aria-label attribute',
+            'zh-CN': '原生 aria-label属性',
             'en-US': 'native aria-label attribute',
           },
         },

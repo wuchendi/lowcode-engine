@@ -169,12 +169,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'labelWidth',
+            'zh-CN': '每一列的标签宽度',
             'en-US': 'labelWidth',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'label width of every column',
+            'zh-CN': '每一列的标签宽度',
             'en-US': 'label width of every column',
           },
         },

@@ -156,12 +156,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showZero',
+            'zh-CN': '值为零时是否显示 Badge',
             'en-US': 'showZero',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Whether to show badge when value is zero.',
+            'zh-CN': '值为零时是否显示 Badge',
             'en-US': 'Whether to show badge when value is zero.',
           },
         },
@@ -174,12 +174,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'color',
+            'zh-CN': '背景色',
             'en-US': 'color',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'background color of the dot',
+            'zh-CN': '背景色',
             'en-US': 'background color of the dot',
           },
         },
@@ -191,12 +191,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'offset',
+            'zh-CN': 'badge 的偏移量',
             'en-US': 'Offset of badge',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'offset of badge',
+            'zh-CN': 'badge 的偏移量',
             'en-US': 'offset of badge',
           },
         },
@@ -215,12 +215,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'badgeStyle',
+            'zh-CN': '自定义 badge 样式',
             'en-US': 'Custom style of badge',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom style of badge',
+            'zh-CN': '自定义 badge 样式',
             'en-US': 'custom style of badge',
           },
         },
@@ -239,12 +239,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'badgeClass',
+            'zh-CN': '自定义 badge 类名',
             'en-US': 'Custom class of badge',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom class of badge',
+            'zh-CN': '自定义 badge 类名',
             'en-US': 'custom class of badge',
           },
         },
@@ -256,12 +256,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'content',
+            'zh-CN': '自定义显示内容',
             'en-US': 'Customize badge content',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'customize badge content',
+            'zh-CN': '自定义显示内容',
             'en-US': 'customize badge content',
           },
         },
@@ -281,7 +281,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

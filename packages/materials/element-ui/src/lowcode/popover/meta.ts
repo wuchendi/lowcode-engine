@@ -226,7 +226,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'offset',
@@ -443,7 +442,10 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+      noPlaceholder: true,
+    },
   },
   snippets: [
     {

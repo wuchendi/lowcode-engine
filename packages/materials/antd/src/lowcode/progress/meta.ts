@@ -244,6 +244,140 @@ const meta = {
         supportVariable: true,
         defaultValue: 'medium',
       },
+      {
+        name: 'steps',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '进度条总共步数',
+            'en-US': 'The total step count',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条总共步数',
+            'en-US': 'The total step count',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'rounding',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '用于四舍五入数值的函数',
+            'en-US': 'rounding',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于四舍五入数值的函数',
+            'en-US': 'The function to round the value',
+          },
+        },
+        setter: [
+          {
+            componentName: 'NumberSetter',
+          },
+          {
+            componentName: 'FunctionSetter',
+          },
+        ],
+        supportVariable: true,
+      },
+      {
+        name: 'percentPosition',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '进度数值位置',
+            'en-US': 'Progress value position',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '进度数值位置，传入对象，align 表示数值的水平位置，type 表示数值在进度条内部还是外部',
+            'en-US':
+              'Progress value position, passed in object, align indicates the horizontal position of the value, type indicates whether the value is inside or outside the progress bar',
+          },
+        },
+        setter: 'JsonSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'strokeWidth',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '圆形进度条线的宽度',
+            'en-US': 'strokeWidth',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '圆形进度条线的宽度，单位是进度条画布宽度的百分比',
+            'en-US':
+              'To set the width of the circular progress, unit: percentage of the canvas width',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'gapDegree',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口角度',
+            'en-US': 'gapDegree',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口角度，可取值 0 ~ 295',
+            'en-US': 'The gap degree of half circle, 0 ~ 295',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'gapPlacement',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口位置',
+            'en-US': 'The gap placement',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口位置',
+            'en-US': 'The gap placement, options: top bottom start end',
+          },
+        },
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'top',
+                value: 'top',
+              },
+              {
+                title: 'bottom',
+                value: 'bottom',
+              },
+              {
+                title: 'start',
+                value: 'start',
+              },
+              {
+                title: 'end',
+                value: 'end',
+              },
+            ],
+          },
+        },
+        supportVariable: true,
+      },
     ],
     supports: {
       style: true,

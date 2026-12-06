@@ -211,7 +211,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'NumberSetter',
+            },
           },
           {
             componentName: 'JsonSetter',

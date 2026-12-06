@@ -77,7 +77,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'auto',
       },
       {
         name: 'rightWidth',
@@ -102,7 +101,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'auto',
       },
       {
         name: 'threshold',

@@ -141,11 +141,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      nestingRule: {
-        parentWhitelist: ['Skeleton'],
-      },
-    },
+    component: {},
   },
   snippets: [
     {

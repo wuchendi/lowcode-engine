@@ -1,4 +1,5 @@
 import 'vant/lib/index.css'
+import { Dialog, ImagePreview, Notify } from 'vant'
 
 export {
   ActionSheet as VanActionSheet,
@@ -83,3 +84,6 @@ export {
   TreeSelect as VanTreeSelect,
   Uploader as VanUploader,
 } from 'vant'
+export const VanDialog = Dialog.Component
+export const VanImagePreview = ImagePreview.Component
+export const VanNotify = Notify.Component

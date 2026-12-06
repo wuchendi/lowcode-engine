@@ -189,6 +189,102 @@ const meta = {
         supportVariable: true,
         defaultValue: 0,
       },
+      {
+        name: 'strokeWidth',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '进度条线的宽度',
+            'en-US': 'strokeWidth',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条线的宽度，单位 px',
+            'en-US': 'to set the width of the progress bar, unit: px',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'width',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '圆形进度条画布宽度',
+            'en-US': 'width',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '圆形进度条画布宽度，单位 px',
+            'en-US':
+              'to set the canvas width of the circular progress, unit: px',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'gapDegree',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口角度',
+            'en-US': 'gapDegree',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口角度，可取值 0 ~ 360',
+            'en-US': 'the gap degree of half circle, 0 ~ 360',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'gapPosition',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口位置',
+            'en-US': 'The gap position',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '仪表盘进度条缺口位置',
+            'en-US': 'the gap position, options: top bottom left right',
+          },
+        },
+        setter: [
+          {
+            componentName: 'RadioGroupSetter',
+            props: {
+              options: [
+                {
+                  title: 'top',
+                  value: 'top',
+                },
+                {
+                  title: 'bottom',
+                  value: 'bottom',
+                },
+                {
+                  title: 'left',
+                  value: 'left',
+                },
+                {
+                  title: 'right',
+                  value: 'right',
+                },
+              ],
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
+        supportVariable: true,
+      },
     ],
     supports: {
       style: true,

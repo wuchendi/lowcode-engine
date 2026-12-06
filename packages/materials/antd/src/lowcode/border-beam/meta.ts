@@ -107,7 +107,88 @@ const meta = {
               'Per-beam configurations. The array length determines the number of beams and takes precedence over count. Omitted item properties inherit the top-level color, lineWidth, outset, and size',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  color: '#1677ff',
+                  size: 100,
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'color',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '颜色',
+                          'en-US': 'Color',
+                        },
+                        setter: 'ColorSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'size',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '尺寸',
+                          'en-US': 'Size',
+                        },
+                        setter: [
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                          {
+                            componentName: 'StringSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'lineWidth',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '线宽',
+                          'en-US': 'Line width',
+                        },
+                        setter: [
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                          {
+                            componentName: 'StringSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'outset',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '外扩距离',
+                          'en-US': 'Outset',
+                        },
+                        setter: [
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                          {
+                            componentName: 'StringSetter',
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

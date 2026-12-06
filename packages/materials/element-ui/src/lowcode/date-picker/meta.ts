@@ -285,7 +285,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'yyyy-MM-dd',
       },
       {
         name: 'align',
@@ -483,7 +482,17 @@ const meta = {
             'en-US': 'Custom prefix icon class',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'el-icon-date',
       },
@@ -501,7 +510,17 @@ const meta = {
             'en-US': 'Custom clear icon class',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'el-icon-circle-close',
       },
@@ -545,7 +564,38 @@ const meta = {
     supports: {
       style: true,
       className: true,
-      events: [],
+      events: [
+        {
+          name: 'onChange',
+          description: {
+            type: 'i18n',
+            'zh-CN': '用户确认选定的值时触发',
+            'en-US': 'triggers when user confirms the value',
+          },
+          template:
+            "onChange(extParams) {\n  // triggers when user confirms the value\n  console.log('onChange', extParams)\n}",
+        },
+        {
+          name: 'onBlur',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当 input 失去焦点时触发',
+            'en-US': 'triggers when Input blurs',
+          },
+          template:
+            "onBlur(extParams) {\n  // triggers when Input blurs\n  console.log('onBlur', extParams)\n}",
+        },
+        {
+          name: 'onFocus',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当 input 获得焦点时触发',
+            'en-US': 'triggers when Input focuses',
+          },
+          template:
+            "onFocus(extParams) {\n  // triggers when Input focuses\n  console.log('onFocus', extParams)\n}",
+        },
+      ],
       loop: true,
       condition: true,
     },

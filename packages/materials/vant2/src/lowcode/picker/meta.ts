@@ -42,7 +42,58 @@ const meta = {
             'en-US': 'Columns data',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  values: ['选项一', '选项二'],
+                  defaultIndex: 0,
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'values',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '选项',
+                          'en-US': 'Values',
+                        },
+                        setter: [
+                          {
+                            componentName: 'ArraySetter',
+                            props: {
+                              itemSetter: 'StringSetter',
+                            },
+                          },
+                          {
+                            componentName: 'JsonSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'defaultIndex',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '默认选中项的索引',
+                          'en-US': 'Default index',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -305,7 +356,7 @@ const meta = {
         defaultValue: '1000',
       },
       {
-        name: 'confirmv',
+        name: 'confirm',
         title: {
           label: {
             type: 'i18n',
@@ -327,7 +378,7 @@ const meta = {
         },
       },
       {
-        name: 'cancelv',
+        name: 'cancel',
         title: {
           label: {
             type: 'i18n',
@@ -349,7 +400,7 @@ const meta = {
         },
       },
       {
-        name: 'optionv',
+        name: 'option',
         title: {
           label: {
             type: 'i18n',
@@ -453,9 +504,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {
@@ -467,8 +516,9 @@ const meta = {
       screenshot: './screenshots/picker.webp',
       schema: {
         componentName: 'VanPicker',
-        props: {},
-        children: '选择器',
+        props: {
+          title: '选择器',
+        },
       },
     },
   ],

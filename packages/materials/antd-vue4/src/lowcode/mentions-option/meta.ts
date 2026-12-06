@@ -39,7 +39,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'number',
       },
       {
         name: 'label',

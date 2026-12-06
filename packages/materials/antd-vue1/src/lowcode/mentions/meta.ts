@@ -111,7 +111,6 @@ const meta = {
           },
         },
         supportVariable: true,
-        defaultValue: 'Not Found',
       },
       {
         name: 'placement',
@@ -290,7 +289,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

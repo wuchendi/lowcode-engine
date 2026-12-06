@@ -68,18 +68,17 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'icon',
+            'zh-CN': '折叠项目的图标',
             'en-US': 'icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'icon of the collapse item',
+            'zh-CN': '折叠项目的图标',
             'en-US': 'icon of the collapse item',
           },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'ArrowRight',
       },
       {
         name: 'disabled',

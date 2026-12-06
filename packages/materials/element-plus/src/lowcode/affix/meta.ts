@@ -32,12 +32,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'offset',
+            'zh-CN': '偏移距离',
             'en-US': 'Offset distance',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'offset distance',
+            'zh-CN': '偏移距离',
             'en-US': 'offset distance',
           },
         },
@@ -50,12 +50,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'position',
+            'zh-CN': '固钉位置',
             'en-US': 'Position of affix',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'position of affix',
+            'zh-CN': '固钉位置',
             'en-US': 'position of affix',
           },
         },
@@ -82,12 +82,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'target',
+            'zh-CN': '指定容器',
             'en-US': 'Target container',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'target container (CSS selector)',
+            'zh-CN': '指定容器（CSS 选择器）',
             'en-US': 'target container (CSS selector)',
           },
         },
@@ -104,7 +104,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'z-index of affix',
+            'zh-CN': 'z-index',
             'en-US': 'z-index of affix',
           },
         },
@@ -123,7 +123,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'whether affix element is teleported, if true it will be teleported to where append-to sets',
+              'Affix 元素是否使用 teleport 特性，设置为 true 将会使得该元素“传送”至 append-to 设置的位置',
             'en-US':
               'whether affix element is teleported, if true it will be teleported to where append-to sets',
           },
@@ -142,7 +142,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'which element the affix element appends to',
+            'zh-CN': 'Affix 元素将被挂载至哪个元素',
             'en-US': 'which element the affix element appends to',
           },
         },
@@ -159,7 +159,7 @@ const meta = {
           name: 'onChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when fixed state changed',
+            'zh-CN': '固钉状态改变时触发的事件',
             'en-US': 'triggers when fixed state changed',
           },
           template:
@@ -169,7 +169,7 @@ const meta = {
           name: 'onScroll',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when scrolling',
+            'zh-CN': '滚动时触发的事件',
             'en-US': 'triggers when scrolling',
           },
           template:

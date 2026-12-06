@@ -54,6 +54,11 @@ export interface IPublicTypeComponentConfigure {
   isContainer?: boolean
 
   /**
+   * A container the Vue canvas renders no placeholder into when it is empty: the component reads every child as data, or shows something else without children
+   */
+  noPlaceholder?: boolean
+
+  /**
    * Whether the component has an overlay; an overlay dropped into the designer covers the canvas, so extra interaction is needed to avoid blocking it
    */
   isModal?: boolean

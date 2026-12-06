@@ -129,12 +129,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'lineClamp',
+            'zh-CN': '最大行数',
             'en-US': 'Maximum lines',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'maximum lines',
+            'zh-CN': '最大行数',
             'en-US': 'maximum lines',
           },
         },

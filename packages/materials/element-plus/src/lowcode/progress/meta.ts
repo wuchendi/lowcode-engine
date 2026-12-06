@@ -51,12 +51,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': '进度条类型',
             'en-US': 'type',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the type of progress bar',
+            'zh-CN': '进度条类型',
             'en-US': 'the type of progress bar',
           },
         },
@@ -87,12 +87,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'strokeWidth',
+            'zh-CN': '进度条的宽度',
             'en-US': 'strokeWidth',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the width of progress bar',
+            'zh-CN': '进度条的宽度',
             'en-US': 'the width of progress bar',
           },
         },
@@ -105,13 +105,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'textInside',
+            'zh-CN': '进度条显示文字内置在进度条内',
             'en-US': 'textInside',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              "whether to place the percentage inside progress bar, only works when type is 'line'",
+              '进度条显示文字内置在进度条内（仅 type 为 &#39;line&#39; 时可用）',
             'en-US':
               "whether to place the percentage inside progress bar, only works when type is 'line'",
           },
@@ -125,12 +125,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'status',
+            'zh-CN': '进度条当前状态',
             'en-US': 'status',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the current status of progress bar',
+            'zh-CN': '进度条当前状态',
             'en-US': 'the current status of progress bar',
           },
         },
@@ -160,12 +160,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'indeterminate',
+            'zh-CN': '是否为动画进度条',
             'en-US': 'Indeterminate progress',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'set indeterminate progress',
+            'zh-CN': '是否为动画进度条',
             'en-US': 'set indeterminate progress',
           },
         },
@@ -183,8 +183,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'control the animation duration of indeterminate progress or striped flow progress',
+            'zh-CN': '控制动画进度条速度和条纹进度条流动速度',
             'en-US':
               'control the animation duration of indeterminate progress or striped flow progress',
           },
@@ -198,12 +197,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'color',
+            'zh-CN': '进度条背景色',
             'en-US': 'color',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'background color of progress bar. Overrides status prop',
+            'zh-CN': '进度条背景色（会覆盖 status 状态颜色）',
             'en-US': 'background color of progress bar. Overrides status prop',
           },
         },
@@ -228,12 +227,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'width',
+            'zh-CN': '环形进度条画布宽度',
             'en-US': 'width',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the canvas width of circle progress bar',
+            'zh-CN':
+              '环形进度条画布宽度（只在 type 为 circle 或 dashboard 时可用）',
             'en-US': 'the canvas width of circle progress bar',
           },
         },
@@ -246,12 +246,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showText',
+            'zh-CN': '是否显示进度条文字内容',
             'en-US': 'Whether to show percentage',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to show percentage',
+            'zh-CN': '是否显示进度条文字内容',
             'en-US': 'whether to show percentage',
           },
         },
@@ -269,7 +269,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'circle/dashboard type shape at the end path',
+            'zh-CN': 'circle/dashboard 类型路径两端的形状',
             'en-US': 'circle/dashboard type shape at the end path',
           },
         },
@@ -300,12 +300,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'format',
+            'zh-CN': '指定进度条文字内容',
             'en-US': 'Custom text format',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom text format',
+            'zh-CN': '指定进度条文字内容',
             'en-US': 'custom text format',
           },
         },
@@ -327,12 +327,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'striped',
+            'zh-CN': '在进度条上增加条纹',
             'en-US': 'striped',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "stripe over the progress bar's color",
+            'zh-CN': '在进度条上增加条纹',
             'en-US': "stripe over the progress bar's color",
           },
         },
@@ -345,12 +345,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'stripedFlow',
+            'zh-CN': '让进度条上的条纹流动起来',
             'en-US': 'stripedFlow',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'get the stripes to flow',
+            'zh-CN': '让进度条上的条纹流动起来',
             'en-US': 'get the stripes to flow',
           },
         },

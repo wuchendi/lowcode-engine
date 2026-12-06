@@ -197,7 +197,6 @@ const meta = {
         },
         setter: 'FunctionSetter',
         supportVariable: true,
-        defaultValue: 'body',
       },
       {
         name: 'keyboard',
@@ -294,7 +293,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'placement',

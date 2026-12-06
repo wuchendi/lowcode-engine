@@ -59,7 +59,7 @@ function kindOf(header, english) {
       !h.some((x) => /类型|type/.test(x)))
   )
     return 'slots'
-  if (/参数|属性|attribute|^name$|^prop|^property|^名称$/.test(first))
+  if (/参数|属性|^成员$|attribute|^name$|^prop|^property|^名称$/.test(first))
     return 'props'
   if (english && /^(param(eter)?|argument)s?$/.test(first)) return 'props'
   return null
@@ -71,7 +71,10 @@ function kindOfHeading(heading) {
   if (
     /样式变量|css ?variables|主题|theme|数据结构|类型定义|\btypes?\b|typing|config ?provider/.test(
       h,
-    )
+    ) ||
+    // rules, values and arguments; `props`: the fields of the prop (Element)
+    /校验规则|填充模式|^回调参数/.test(h) ||
+    heading === 'props'
   )
     return null
   if (/方法|methods?\b|exposes?\b|instance/.test(h)) return 'methods'
@@ -120,6 +123,9 @@ function optionsOf(type, desc, optionsCell) {
   return [...new Set(found)]
 }
 
+/** `current (v-model)` -> `current` */
+const baseName = (name) => name.replace(/\s*\(.*$/, '')
+
 /**
  * `english`: an English doc paired with a Chinese one; also reads `Param`
  * tables and tables without leading pipes (element-ui).
@@ -143,6 +149,10 @@ function parseMarkdown(md, english) {
   const intro = introOf(lines, front, Boolean(fm))
   const sections = []
   let heading = ''
+  // under `type="circle"`: the props of one type of the component
+  let variant = false
+  // the kind of the last table under the heading
+  let last
   let inCode = false
   const isRow = (x) =>
     /^\s*\|/.test(x) || (english && /\|/.test(x) && x.trim() !== '')
@@ -156,7 +166,10 @@ function parseMarkdown(md, english) {
     if (inCode) continue
     const h = l.match(/^(#{2,4})\s+(.*)$/)
     if (h) {
-      heading = strip(h[2]).replace(/\s+/g, ' ')
+      const text = strip(h[2]).replace(/\s+/g, ' ')
+      variant = /^`?type=/.test(text)
+      if (!variant) heading = text.replace(/\bscoped (?=slots?$)/i, '')
+      last = undefined
       continue
     }
     if (isRow(l) && sep.test(lines[i + 1] || '')) {
@@ -168,8 +181,14 @@ function parseMarkdown(md, english) {
       for (; j < lines.length && isRow(lines[j]); j++)
         rows.push(splitRow(lines[j]))
       i = j - 1
-      if (rows.length && rows.every((r) => /\(\)?\s*$|\(/.test(strip(r[0]))))
+      // `focus()`, not `value(v-model)` or `size ^(2.1.0)`
+      if (
+        rows.length &&
+        rows.every((r) => /^`?\w+\((?!v-|slot)/.test(strip(r[0])))
+      )
         kind = 'methods'
+      // a second table of props: the fields of an object
+      if (kind === 'props' && last === 'props') kind = null
       if (!kind) continue
       const col = (re) =>
         header.findIndex((x) => re.test(strip(x).toLowerCase()))
@@ -179,6 +198,20 @@ function parseMarkdown(md, english) {
         opts: col(/可选值|accepted/),
         def: col(/默认|default/),
       }
+      // callbacks, which have a default, listed as methods
+      if (
+        kind === 'methods' &&
+        ci.type >= 0 &&
+        ci.def >= 0 &&
+        rows.every((r) => /^function\(/i.test(strip(r[ci.type])))
+      )
+        kind = 'events'
+      last = kind
+      const known = new Set(
+        sections
+          .filter((s) => s.heading === heading && s.kind === kind)
+          .flatMap((s) => s.rows.map((r) => baseName(r.name))),
+      )
       sections.push({
         heading,
         kind,
@@ -197,8 +230,11 @@ function parseMarkdown(md, english) {
             return {
               name: strip(r[0])
                 .replace(/`/g, '')
-                .replace(/\s*\d+\.\d+(\.\d+)?\s*$/, '')
-                .trim(),
+                // the version: `loading v2.10.1`
+                .replace(/\s*(\bv)?\d+\.\d+(\.\d+)?\s*$/, '')
+                .trim()
+                // the slot without a name (element-ui)
+                .replace(/^[—-]$/, kind === 'slots' ? 'default' : '$&'),
               desc,
               type,
               options: optionsOf(
@@ -206,13 +242,16 @@ function parseMarkdown(md, english) {
                 ci.desc >= 0 ? strip(r[ci.desc]) : '',
                 ci.opts >= 0 ? r[ci.opts] : '',
               ),
+              // that of one type is not the one of the component
               default:
-                ci.def >= 0
+                ci.def >= 0 && !variant
                   ? strip(r[ci.def]).replace(/`/g, '').replace(/^_|_$/g, '')
                   : '',
             }
           })
-          .filter((r) => r.name && !/^[—-]+$/.test(r.name)),
+          .filter((r) => r.name && !/^[—-]+$/.test(r.name))
+          // those of every type come first
+          .filter((r) => !variant || !known.has(baseName(r.name))),
       })
     }
   }
@@ -326,11 +365,22 @@ function addEnglish(page, en, missing) {
   }
 }
 
+/** Headings compared across the languages (element-plus): `Tabs 事件` is `Tabs Events`. */
+const headingKey = (heading) =>
+  heading
+    .toLowerCase()
+    .replace('属性', 'attribute')
+    .replace('事件', 'event')
+    .replace('插槽', 'slot')
+    .replace(/\^\([^)]*\)/g, '')
+    .replace(/[^a-z\u4e00-\u9fff]/g, '')
+    .replace(/s$/, '')
+
 /** Chinese title, intro and descriptions (heading -> name -> description) of the element-plus site. */
 function zhDescriptions(html) {
   const out = {}
   const re =
-    /<h3 id="([^"]+)"[^>]*>([\s\S]*?)<\/h3>\s*<div class="vp-table"><table>([\s\S]*?)<\/table>/g
+    /<h3 id="([^"]+)"[^>]*>((?:(?!<\/h3>)[\s\S])*)<\/h3>\s*<div class="vp-table"><table>([\s\S]*?)<\/table>/g
   let m
   while ((m = re.exec(html))) {
     const heading = strip(m[2])
@@ -345,7 +395,7 @@ function zhDescriptions(html) {
       ).trim()
       rows[name] = strip(tds[1])
     }
-    out[heading.toLowerCase()] = rows
+    out[headingKey(heading)] = rows
   }
   const title = strip((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '')
   const intro = plain(
@@ -354,8 +404,8 @@ function zhDescriptions(html) {
   return { title, intro, sections: out }
 }
 
-const only = process.argv.slice(2)
-for (const lib of only.length ? only : LIBS) {
+/** The pages of a library, the text of its parsed.json and what has no English. */
+function parseLibrary(lib) {
   const dir = join(root, lib)
   const nav = navTitles(lib, dir)
   const missing = { pages: [], rows: [] }
@@ -385,8 +435,9 @@ for (const lib of only.length ? only : LIBS) {
         entry.titleZh = zh.title.replace(/\s*​.*$/, '')
         entry.introZh = zh.intro
         for (const s of entry.sections) {
-          const rows = zh.sections[s.heading.toLowerCase()] || {}
-          for (const r of s.rows) r.desc = rows[r.name] || r.desc
+          const rows = zh.sections[headingKey(s.heading)] || {}
+          for (const r of s.rows)
+            r.desc = rows[r.name.replace(/\s*\^\([^)]*\)/g, '')] || r.desc
         }
       }
     } else {
@@ -410,23 +461,36 @@ for (const lib of only.length ? only : LIBS) {
     }
     pages.push(entry)
   }
-  writeFileSync(join(dir, 'parsed.json'), JSON.stringify(pages, null, 1))
-  writeFileSync(join(dir, 'missing-en.json'), JSON.stringify(missing, null, 1))
-  const rows = pages.flatMap((p) => p.sections.flatMap((s) => s.rows))
-  const withApi = pages.filter((p) =>
-    p.sections.some((s) => s.kind === 'props'),
-  )
-  console.log(
-    lib,
-    'pages',
-    pages.length,
-    'with props tables',
-    withApi.length,
-    'sections',
-    pages.reduce((n, p) => n + p.sections.length, 0),
-    'English pages',
-    pages.length - missing.pages.length,
-    'rows with descEn',
-    `${rows.filter((r) => r.descEn).length}/${rows.length}`,
-  )
+  return { dir, pages, missing, parsed: JSON.stringify(pages, null, 1) }
+}
+
+module.exports = { parseLibrary }
+
+if (require.main === module) {
+  const only = process.argv.slice(2)
+  for (const lib of only.length ? only : LIBS) {
+    const { dir, pages, missing, parsed } = parseLibrary(lib)
+    writeFileSync(join(dir, 'parsed.json'), parsed)
+    writeFileSync(
+      join(dir, 'missing-en.json'),
+      JSON.stringify(missing, null, 1),
+    )
+    const rows = pages.flatMap((p) => p.sections.flatMap((s) => s.rows))
+    const withApi = pages.filter((p) =>
+      p.sections.some((s) => s.kind === 'props'),
+    )
+    console.log(
+      lib,
+      'pages',
+      pages.length,
+      'with props tables',
+      withApi.length,
+      'sections',
+      pages.reduce((n, p) => n + p.sections.length, 0),
+      'English pages',
+      pages.length - missing.pages.length,
+      'rows with descEn',
+      `${rows.filter((r) => r.descEn).length}/${rows.length}`,
+    )
+  }
 }

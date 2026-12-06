@@ -26,7 +26,244 @@ const meta = {
   docUrl: 'https://1x.antdv.com/components/input-number-cn/',
   devMode: 'proCode',
   configure: {
-    props: [],
+    props: [
+      {
+        name: 'autoFocus',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自动获取焦点',
+            'en-US': 'autoFocus',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动获取焦点',
+            'en-US': 'get focus when component mounted',
+          },
+        },
+        setter: 'BoolSetter',
+        supportVariable: true,
+        defaultValue: false,
+      },
+      {
+        name: 'defaultValue',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '初始值',
+            'en-US': 'Initial value',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始值',
+            'en-US': 'initial value',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'disabled',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '禁用',
+            'en-US': 'Disable the input',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用',
+            'en-US': 'disable the input',
+          },
+        },
+        setter: 'BoolSetter',
+        supportVariable: true,
+        defaultValue: false,
+      },
+      {
+        name: 'formatter',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '指定输入框展示值的格式',
+            'en-US': 'formatter',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定输入框展示值的格式',
+            'en-US': 'Specifies the format of the value presented',
+          },
+        },
+        setter: [
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'NumberSetter',
+          },
+          {
+            componentName: 'FunctionSetter',
+          },
+        ],
+        supportVariable: true,
+      },
+      {
+        name: 'max',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '最大值',
+            'en-US': 'Max value',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大值',
+            'en-US': 'max value',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'min',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '最小值',
+            'en-US': 'Min value',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最小值',
+            'en-US': 'min value',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'parser',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'parser',
+            'en-US': 'parser',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '指定从 formatter 里转换回数字的方式，和 formatter 搭配使用',
+            'en-US': 'Specifies the value extracted from formatter',
+          },
+        },
+        setter: [
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'NumberSetter',
+          },
+          {
+            componentName: 'FunctionSetter',
+          },
+        ],
+        supportVariable: true,
+      },
+      {
+        name: 'precision',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '数值精度',
+            'en-US': 'Precision of input value',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值精度',
+            'en-US': 'precision of input value',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'decimalSeparator',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '小数点',
+            'en-US': 'Decimal separator',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '小数点',
+            'en-US': 'decimal separator',
+          },
+        },
+        setter: 'StringSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'size',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '输入框大小',
+            'en-US': 'Height of input box',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框大小',
+            'en-US': 'height of input box',
+          },
+        },
+        setter: 'StringSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'step',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '每次改变步数',
+            'en-US': 'step',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每次改变步数，可以为小数',
+            'en-US':
+              'The number to which the current value is increased or decreased. It can be an integer or decimal.',
+          },
+        },
+        setter: [
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'NumberSetter',
+          },
+        ],
+        supportVariable: true,
+        defaultValue: '1',
+      },
+      {
+        name: 'v-model',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '当前值',
+            'en-US': 'Current value',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前值',
+            'en-US': 'current value',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+    ],
     supports: {
       style: true,
       className: true,

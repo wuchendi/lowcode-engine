@@ -21,7 +21,7 @@ const meta = {
   category: {
     type: 'i18n',
     'zh-CN': '其他',
-    'en-US': 'Others',
+    'en-US': 'Other',
   },
   docUrl: 'https://1x.antdv.com/components/back-top-cn/',
   devMode: 'proCode',

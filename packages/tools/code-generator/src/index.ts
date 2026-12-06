@@ -1,6 +1,10 @@
 import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
 import type { ComponentsMapItem } from './components'
-import { ComponentResolver, libraryDependencies } from './components'
+import {
+  ComponentResolver,
+  identifiersOf,
+  libraryDependencies,
+} from './components'
 import { formatFiles } from './format'
 import type { FrameworkInput, Root } from './framework'
 import type { PageEntry } from './project'
@@ -103,7 +107,12 @@ function vueProject(input: FrameworkInput, vue: VueVersion) {
           `${isPage ? '../components/' : './'}${block}.vue`,
         ]),
     )
-    const resolver = new ComponentResolver(packages, componentsMap, local)
+    const resolver = new ComponentResolver(
+      packages,
+      componentsMap,
+      local,
+      identifiersOf(root),
+    )
     const template = new TemplateBuilder(resolver, vue, fileWarn).root(
       root as never,
     )

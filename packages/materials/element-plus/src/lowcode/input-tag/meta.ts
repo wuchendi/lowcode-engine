@@ -32,18 +32,21 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
+            'zh-CN': '绑定值',
             'en-US': 'Binding value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'binding value',
+            'zh-CN': '绑定值',
             'en-US': 'binding value',
           },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -56,12 +59,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'max',
+            'zh-CN': '可添加标签的最大数量',
             'en-US': 'max',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'max number tags that can be enter',
+            'zh-CN': '可添加标签的最大数量',
             'en-US': 'max number tags that can be enter',
           },
         },
@@ -73,12 +76,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tagType',
+            'zh-CN': '标签类型',
             'en-US': 'Tag type',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'tag type',
+            'zh-CN': '标签类型',
             'en-US': 'tag type',
           },
         },
@@ -113,12 +116,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tagEffect',
+            'zh-CN': '标签效果',
             'en-US': 'Tag effect',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'tag effect',
+            'zh-CN': '标签效果',
             'en-US': 'tag effect',
           },
         },
@@ -149,12 +152,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'effect',
+            'zh-CN': 'tooltip 主题',
             'en-US': 'Tooltip theme',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'tooltip theme, built-in theme: dark / light',
+            'zh-CN': 'tooltip 主题，内置了 dark / light 两种',
             'en-US': 'tooltip theme, built-in theme: dark / light',
           },
         },
@@ -181,12 +184,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'trigger',
+            'zh-CN': '触发输入标签的按键',
             'en-US': 'trigger',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the key to trigger input tag',
+            'zh-CN': '触发输入标签的按键',
             'en-US': 'the key to trigger input tag',
           },
         },
@@ -213,12 +216,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'draggable',
+            'zh-CN': '是否可以拖动标签',
             'en-US': 'draggable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether tags can be dragged',
+            'zh-CN': '是否可以拖动标签',
             'en-US': 'whether tags can be dragged',
           },
         },
@@ -231,12 +234,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'delimiter',
+            'zh-CN': '在匹配分隔符时添加标签',
             'en-US': 'delimiter',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'add a tag when a delimiter is matched',
+            'zh-CN': '在匹配分隔符时添加标签',
             'en-US': 'add a tag when a delimiter is matched',
           },
         },
@@ -248,12 +251,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
+            'zh-CN': '输入框尺寸',
             'en-US': 'Input box size',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'input box size',
+            'zh-CN': '输入框尺寸',
             'en-US': 'input box size',
           },
         },
@@ -288,8 +291,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether to collapse tags to a text when multiple selecting',
+            'zh-CN': '多选时是否将选中值按文字的形式展示',
             'en-US':
               'whether to collapse tags to a text when multiple selecting',
           },
@@ -303,13 +305,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'collapseTagsTooltip',
+            'zh-CN': '当鼠标悬停于折叠标签的文本时',
             'en-US': 'collapseTagsTooltip',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'whether show all selected tags when mouse hover text of collapse-tags. To use this, collapse-tags must be true',
+              '当鼠标悬停于折叠标签的文本时，是否显示所有选中的标签。要使用此功能，collapse-tags的值必须为true',
             'en-US':
               'whether show all selected tags when mouse hover text of collapse-tags. To use this, collapse-tags must be true',
           },
@@ -328,8 +330,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether to save the input value when the input loses focus',
+            'zh-CN': '当输入失去焦点时是否保存输入值',
             'en-US':
               'whether to save the input value when the input loses focus',
           },
@@ -343,12 +344,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'clearable',
+            'zh-CN': '是否显示清除按钮',
             'en-US': 'clearable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to show clear button',
+            'zh-CN': '是否显示清除按钮',
             'en-US': 'whether to show clear button',
           },
         },
@@ -361,12 +362,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'clearIcon',
+            'zh-CN': '自定义清除图标',
             'en-US': 'Custom clear icon component',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom clear icon component',
+            'zh-CN': '自定义清除图标',
             'en-US': 'custom clear icon component',
           },
         },
@@ -379,19 +380,18 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'CircleClose',
       },
       {
         name: 'disabled',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '是否禁用',
             'en-US': 'Whether to disable input-tag',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to disable input-tag',
+            'zh-CN': '是否禁用',
             'en-US': 'whether to disable input-tag',
           },
         },
@@ -404,12 +404,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validateEvent',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to trigger form validation',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'whether to trigger form validation',
           },
         },
@@ -427,7 +427,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as readonly in native input',
+            'zh-CN': '等价于原生 readonly 属性',
             'en-US': 'same as readonly in native input',
           },
         },
@@ -445,7 +445,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as autofocus in native input',
+            'zh-CN': '等价于原生  autofocus  属性',
             'en-US': 'same as autofocus in native input',
           },
         },
@@ -463,7 +463,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as id in native input',
+            'zh-CN': '等价于原生 input id 属性',
             'en-US': 'same as id in native input',
           },
         },
@@ -480,7 +480,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as tabindex in native input',
+            'zh-CN': '等价于原生  tabindex  属性',
             'en-US': 'same as tabindex in native input',
           },
         },
@@ -505,7 +505,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'the max tags number to be shown. To use this, collapse-tags must be true',
+              '需要显示的 Tag 的最大数量要使用此功能，collapse-tags的值必须为true',
             'en-US':
               'the max tags number to be shown. To use this, collapse-tags must be true',
           },
@@ -524,7 +524,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as maxlength in native input',
+            'zh-CN': '等价于原生  maxlength  属性',
             'en-US': 'same as maxlength in native input',
           },
         },
@@ -548,7 +548,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as minlength in native input',
+            'zh-CN': '等价于原生  minlength  属性',
             'en-US': 'same as minlength in native input',
           },
         },
@@ -567,12 +567,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'placeholder',
+            'zh-CN': '输入框占位文本',
             'en-US': 'Placeholder of input',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'placeholder of input',
+            'zh-CN': '输入框占位文本',
             'en-US': 'placeholder of input',
           },
         },
@@ -589,7 +589,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as autocomplete in native input',
+            'zh-CN': '等价于原生  autocomplete  属性',
             'en-US': 'same as autocomplete in native input',
           },
         },
@@ -607,7 +607,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'native aria-label attribute',
+            'zh-CN': '等价于原生  aria-label  属性',
             'en-US': 'native aria-label attribute',
           },
         },
@@ -699,7 +699,7 @@ const meta = {
           name: 'onChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the modelValue change',
+            'zh-CN': '绑定值变化时触发的事件',
             'en-US': 'triggers when the modelValue change',
           },
           template:
@@ -709,7 +709,7 @@ const meta = {
           name: 'onInput',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the input value change',
+            'zh-CN': '在 Input 值改变时触发',
             'en-US': 'triggers when the input value change',
           },
           template:
@@ -719,7 +719,7 @@ const meta = {
           name: 'onAddTag',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a tag is added',
+            'zh-CN': 'tag 被添加时触发',
             'en-US': 'triggers when a tag is added',
           },
           template:
@@ -729,7 +729,7 @@ const meta = {
           name: 'onRemoveTag',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a tag is removed',
+            'zh-CN': 'tag 被移除时触发',
             'en-US': 'triggers when a tag is removed',
           },
           template:
@@ -739,7 +739,7 @@ const meta = {
           name: 'onDragTag',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a tag is dragged',
+            'zh-CN': 'tag 被拖动时触发',
             'en-US': 'triggers when a tag is dragged',
           },
           template:
@@ -749,7 +749,7 @@ const meta = {
           name: 'onFocus',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when InputTag focuses',
+            'zh-CN': '在 Input 获得焦点时触发',
             'en-US': 'triggers when InputTag focuses',
           },
           template:
@@ -759,7 +759,7 @@ const meta = {
           name: 'onBlur',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when InputTag blurs',
+            'zh-CN': '在 Input 失去焦点时触发',
             'en-US': 'triggers when InputTag blurs',
           },
           template:
@@ -769,7 +769,7 @@ const meta = {
           name: 'onClear',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the clear icon is clicked',
+            'zh-CN': '点击清除图标时触发',
             'en-US': 'triggers when the clear icon is clicked',
           },
           template:

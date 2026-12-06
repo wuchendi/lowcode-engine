@@ -63,13 +63,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'labelPosition',
+            'zh-CN': '表单域标签的位置',
             'en-US': 'Position of item label',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              "Position of item label. If set to 'left' or 'right', label-width prop is also required. Default extend label-position of form.",
+              '表单域标签的位置，当设置为 left 或 right 时，则也需要设置 label-width 属性默认会继承 Form的label-position',
             'en-US':
               "Position of item label. If set to 'left' or 'right', label-width prop is also required. Default extend label-position of form.",
           },

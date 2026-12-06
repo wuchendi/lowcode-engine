@@ -43,7 +43,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'title',
@@ -146,13 +145,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'modalPenetrable',
+            'zh-CN': '是否允许穿透遮罩层',
             'en-US': 'modalPenetrable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether the mask is penetrable. The modal attribute must be false.',
+            'zh-CN': '是否允许穿透遮罩层。 modal 属性必须为 false。',
             'en-US':
               'whether the mask is penetrable. The modal attribute must be false.',
           },
@@ -188,7 +186,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom class names for header wrapper',
+            'zh-CN': 'header 部分的自定义 class 名',
             'en-US': 'custom class names for header wrapper',
           },
         },
@@ -205,7 +203,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom class names for body wrapper',
+            'zh-CN': 'body 部分的自定义 class 名',
             'en-US': 'custom class names for body wrapper',
           },
         },
@@ -222,7 +220,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom class names for footer wrapper',
+            'zh-CN': 'footer 部分的自定义 class 名',
             'en-US': 'custom class names for footer wrapper',
           },
         },
@@ -259,8 +257,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'which element the Dialog appends to. Will override append-to-body',
+            'zh-CN': 'Dialog 挂载到哪个 DOM 元素将覆盖 append-to-body',
             'en-US':
               'which element the Dialog appends to. Will override append-to-body',
           },
@@ -420,12 +417,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'overflow',
+            'zh-CN': '拖动范围可以超出可视区',
             'en-US': 'overflow',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'draggable Dialog can overflow the viewport',
+            'zh-CN': '拖动范围可以超出可视区',
             'en-US': 'draggable Dialog can overflow the viewport',
           },
         },
@@ -456,13 +453,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'alignCenter',
+            'zh-CN': '是否水平垂直对齐对话框',
             'en-US': 'alignCenter',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether to align the dialog both horizontally and vertically',
+            'zh-CN': '是否水平垂直对齐对话框',
             'en-US':
               'whether to align the dialog both horizontally and vertically',
           },
@@ -533,7 +529,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "header's aria-level attribute",
+            'zh-CN': 'header 的 aria-level 属性',
             'en-US': "header's aria-level attribute",
           },
         },
@@ -546,13 +542,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'transition',
+            'zh-CN': '对话框动画的自定义过渡配置',
             'en-US': 'transition',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'custom transition configuration for dialog animation. Can be a string (transition name) or an object with Vue transition props',
+              '对话框动画的自定义过渡配置。可以是一个字符串（过渡名称），也可以是一个包含 Vue 过渡属性的对象。',
             'en-US':
               'custom transition configuration for dialog animation. Can be a string (transition name) or an object with Vue transition props',
           },
@@ -622,7 +618,7 @@ const meta = {
           name: 'onOpen',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the Dialog opens',
+            'zh-CN': 'Dialog 打开的回调',
             'en-US': 'triggers when the Dialog opens',
           },
           template:
@@ -632,7 +628,7 @@ const meta = {
           name: 'onOpened',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the Dialog opening animation ends',
+            'zh-CN': 'Dialog 打开动画结束时的回调',
             'en-US': 'triggers when the Dialog opening animation ends',
           },
           template:
@@ -642,7 +638,7 @@ const meta = {
           name: 'onClose',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the Dialog closes',
+            'zh-CN': 'Dialog 关闭的回调',
             'en-US': 'triggers when the Dialog closes',
           },
           template:
@@ -652,7 +648,7 @@ const meta = {
           name: 'onClosed',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the Dialog closing animation ends',
+            'zh-CN': 'Dialog 关闭动画结束时的回调',
             'en-US': 'triggers when the Dialog closing animation ends',
           },
           template:
@@ -662,7 +658,7 @@ const meta = {
           name: 'onOpenAutoFocus',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers after Dialog opens and content focused',
+            'zh-CN': '输入焦点聚焦在 Dialog 内容时的回调',
             'en-US': 'triggers after Dialog opens and content focused',
           },
           template:
@@ -672,7 +668,7 @@ const meta = {
           name: 'onCloseAutoFocus',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers after Dialog closed and content focused',
+            'zh-CN': '输入焦点从 Dialog 内容失焦时的回调',
             'en-US': 'triggers after Dialog closed and content focused',
           },
           template:

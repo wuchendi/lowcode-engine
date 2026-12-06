@@ -7,7 +7,7 @@ for **Vue 2.7**, rendered by `@cdlab996/lowcode-vue2`.
 
 ## Components
 
-77 components: every component documented by `element-ui` 2.15.14 (the last Element UI release)
+83 components: every component documented by `element-ui` 2.15.14 (the last Element UI release)
 has a meta, with the props, events and slots of [its docs](https://element.eleme.cn/#/zh-CN/component/installation),
 a snippet and a `docUrl` to its page.
 

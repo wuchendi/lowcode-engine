@@ -32,13 +32,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
+            'zh-CN': '绑定值',
             'en-US': 'Binding value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'binding value, if it is an range picker, the length of the array should be 2',
+            'zh-CN': '绑定值，如果是 range 选择器，数组长度应为 2',
             'en-US':
               'binding value, if it is an range picker, the length of the array should be 2',
           },
@@ -61,12 +60,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'border',
+            'zh-CN': '日期选择器是否有边框',
             'en-US': 'border',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether the date picker is bordered',
+            'zh-CN': '日期选择器是否有边框',
             'en-US': 'whether the date picker is bordered',
           },
         },
@@ -79,12 +78,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '禁用',
             'en-US': 'Whether DatePicker is disabled',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether DatePicker is disabled',
+            'zh-CN': '禁用',
             'en-US': 'whether DatePicker is disabled',
           },
         },
@@ -97,12 +96,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'clearable',
+            'zh-CN': '是否显示清除按钮',
             'en-US': 'clearable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to show clear button',
+            'zh-CN': '是否显示清除按钮',
             'en-US': 'whether to show clear button',
           },
         },
@@ -115,12 +114,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'editable',
+            'zh-CN': '文本框可输入',
             'en-US': 'editable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether the input is editable',
+            'zh-CN': '文本框可输入',
             'en-US': 'whether the input is editable',
           },
         },
@@ -139,7 +138,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'type of the picker. quarter, quarters, and quarterrange are supported since ^(2.14.5)',
+              'type of the picker. quarter, quarters, and quarterrange are supported since 2.14.5',
             'en-US':
               'type of the picker. quarter, quarters, and quarterrange are supported since ^(2.14.5)',
           },
@@ -219,12 +218,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'defaultValue',
+            'zh-CN': '选择器打开时默认显示的时间',
             'en-US': 'defaultValue',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'optional, default date of the calendar',
+            'zh-CN': '可选，选择器打开时默认显示的时间',
             'en-US': 'optional, default date of the calendar',
           },
         },
@@ -248,8 +247,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'optional, the time value to use when selecting date range',
+            'zh-CN': '范围选择时选中日期所使用的当日内具体时刻',
             'en-US':
               'optional, the time value to use when selecting date range',
           },
@@ -269,13 +267,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'valueFormat',
+            'zh-CN': '绑定值的格式',
             'en-US': 'Format of binding value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'optional, format of binding value. If not specified, the binding value will be a Date object',
+            'zh-CN': '可选，绑定值的格式。不指定则绑定值为 Date 对象',
             'en-US':
               'optional, format of binding value. If not specified, the binding value will be a Date object',
           },
@@ -293,15 +290,13 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              "optional, format of the date displayed in input's inner panel",
+            'zh-CN': '可选，输入框内部面板中显示的日期格式',
             'en-US':
               "optional, format of the date displayed in input's inner panel",
           },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'YYYY-MM-DD',
       },
       {
         name: 'timeFormat',
@@ -313,8 +308,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              "optional, format of the time displayed in input's inner panel",
+            'zh-CN': '可选，输入框内部面板中显示的时间格式',
             'en-US':
               "optional, format of the time displayed in input's inner panel",
           },
@@ -332,7 +326,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'unlink two date-panels in range-picker',
+            'zh-CN': '在范围选择器里取消两个日期面板之间的联动',
             'en-US': 'unlink two date-panels in range-picker',
           },
         },
@@ -351,7 +345,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'a function determining if a date is disabled with that date as its parameter. Should return a Boolean',
+              '一个用来判断该日期是否被禁用的函数，接受一个 Date 对象作为参数。应该返回一个 Boolean 值。',
             'en-US':
               'a function determining if a date is disabled with that date as its parameter. Should return a Boolean',
           },
@@ -374,16 +368,56 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'shortcuts',
+            'zh-CN': '快捷选项',
             'en-US': 'shortcuts',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'an object array to set shortcut options',
+            'zh-CN': '设置快捷选项，需要传入数组对象',
             'en-US': 'an object array to set shortcut options',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  text: '今天',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'text',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Text',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '日期',
+                          'en-US': 'Value',
+                        },
+                        setter: 'FunctionSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -391,12 +425,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'cellClassName',
+            'zh-CN': '自定义类名',
             'en-US': 'Custom className',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'set custom className',
+            'zh-CN': '设置自定义类名',
             'en-US': 'set custom className',
           },
         },
@@ -420,8 +454,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              "whether to show footer where the date picker is one enum 'dates' | 'months' | 'years' | 'quarters' | 'datetime' | 'datetimerange'",
+            'zh-CN': 'whether to show footer where the date picker is one enum',
             'en-US':
               "whether to show footer where the date picker is one enum 'dates' | 'months' | 'years' | 'quarters' | 'datetime' | 'datetimerange'",
           },
@@ -435,12 +468,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showConfirm',
+            'zh-CN': '是否显示确定按钮',
             'en-US': 'showConfirm',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to show the confirm button',
+            'zh-CN': '是否显示确定按钮',
             'en-US': 'whether to show the confirm button',
           },
         },
@@ -453,12 +486,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showWeekNumber',
+            'zh-CN': '显示周数',
             'en-US': 'showWeekNumber',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'show the week number besides the week',
+            'zh-CN': '显示周数(除周外)',
             'en-US': 'show the week number besides the week',
           },
         },
@@ -471,12 +504,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'prev-month',
+            'zh-CN': '上个月的图标',
             'en-US': 'Prev month icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'prev month icon',
+            'zh-CN': '上个月的图标',
             'en-US': 'prev month icon',
           },
         },
@@ -493,12 +526,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'next-month',
+            'zh-CN': '下个月的图标',
             'en-US': 'Next month icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'next month icon',
+            'zh-CN': '下个月的图标',
             'en-US': 'next month icon',
           },
         },
@@ -515,12 +548,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'prev-year',
+            'zh-CN': '上一年图标',
             'en-US': 'Prev year icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'prev year icon',
+            'zh-CN': '上一年图标',
             'en-US': 'prev year icon',
           },
         },
@@ -537,12 +570,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'next-year',
+            'zh-CN': '下一年图标',
             'en-US': 'Next year icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'next year icon',
+            'zh-CN': '下一年图标',
             'en-US': 'next year icon',
           },
         },
@@ -584,7 +617,7 @@ const meta = {
           name: 'onClear',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when a clear button is clicked',
+            'zh-CN': '当点击清除按钮时触发',
             'en-US': 'triggers when a clear button is clicked',
           },
           template:
@@ -594,9 +627,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {

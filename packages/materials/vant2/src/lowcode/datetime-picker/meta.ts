@@ -231,30 +231,35 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'SelectSetter',
+            componentName: 'ArraySetter',
             props: {
-              options: [
-                {
-                  title: 'year',
-                  value: 'year',
+              itemSetter: {
+                componentName: 'SelectSetter',
+                props: {
+                  options: [
+                    {
+                      title: 'year',
+                      value: 'year',
+                    },
+                    {
+                      title: 'month',
+                      value: 'month',
+                    },
+                    {
+                      title: 'day',
+                      value: 'day',
+                    },
+                    {
+                      title: 'hour',
+                      value: 'hour',
+                    },
+                    {
+                      title: 'minute',
+                      value: 'minute',
+                    },
+                  ],
                 },
-                {
-                  title: 'month',
-                  value: 'month',
-                },
-                {
-                  title: 'day',
-                  value: 'day',
-                },
-                {
-                  title: 'hour',
-                  value: 'hour',
-                },
-                {
-                  title: 'minute',
-                  value: 'minute',
-                },
-              ],
+              },
             },
           },
           {
@@ -338,11 +343,286 @@ const meta = {
         supportVariable: true,
         defaultValue: '1000',
       },
+      {
+        name: 'minDate',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '可选的最小时间',
+            'en-US': 'Min date',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选的最小时间，精确到分钟',
+            'en-US': 'Min date',
+          },
+        },
+        setter: 'StringSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'maxDate',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '可选的最大时间',
+            'en-US': 'Max date',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选的最大时间，精确到分钟',
+            'en-US': 'Max date',
+          },
+        },
+        setter: 'StringSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'minHour',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '可选的最小小时',
+            'en-US': 'minHour',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选的最小小时',
+            'en-US': 'Min hour for time type',
+          },
+        },
+        setter: [
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'NumberSetter',
+          },
+        ],
+        supportVariable: true,
+        defaultValue: '0',
+      },
+      {
+        name: 'maxHour',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '可选的最大小时',
+            'en-US': 'maxHour',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选的最大小时',
+            'en-US': 'Max hour for time type',
+          },
+        },
+        setter: [
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'NumberSetter',
+          },
+        ],
+        supportVariable: true,
+        defaultValue: '23',
+      },
+      {
+        name: 'minMinute',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '可选的最小分钟',
+            'en-US': 'minMinute',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选的最小分钟',
+            'en-US': 'Max minute for time type',
+          },
+        },
+        setter: [
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'NumberSetter',
+          },
+        ],
+        supportVariable: true,
+        defaultValue: '0',
+      },
+      {
+        name: 'maxMinute',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '可选的最大分钟',
+            'en-US': 'maxMinute',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选的最大分钟',
+            'en-US': 'Max minute for time type',
+          },
+        },
+        setter: [
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'NumberSetter',
+          },
+        ],
+        supportVariable: true,
+        defaultValue: '59',
+      },
+      {
+        name: 'confirm',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义确认按钮内容',
+            'en-US': 'Custom confirm button text',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义确认按钮内容',
+            'en-US': 'Custom confirm button text',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'cancel',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义取消按钮内容',
+            'en-US': 'Custom cancel button text',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义取消按钮内容',
+            'en-US': 'Custom cancel button text',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'option',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义选项内容',
+            'en-US': 'Custom option content',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义选项内容',
+            'en-US': 'Custom option content',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'columns-top',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义选项上方内容',
+            'en-US': 'Custom content above columns',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义选项上方内容',
+            'en-US': 'Custom content above columns',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'columns-bottom',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义选项下方内容',
+            'en-US': 'Custom content below columns',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义选项下方内容',
+            'en-US': 'Custom content below columns',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
     ],
     supports: {
       style: true,
       className: true,
-      events: [],
+      events: [
+        {
+          name: 'onChange',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当值变化时触发的事件',
+            'en-US': 'Emitted when value changed',
+          },
+          template:
+            "onChange(extParams) {\n  // Emitted when value changed\n  console.log('onChange', extParams)\n}",
+        },
+        {
+          name: 'onConfirm',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击完成按钮时触发的事件',
+            'en-US': 'Emitted when the confirm button is clicked',
+          },
+          template:
+            "onConfirm(extParams) {\n  // Emitted when the confirm button is clicked\n  console.log('onConfirm', extParams)\n}",
+        },
+        {
+          name: 'onCancel',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击取消按钮时触发的事件',
+            'en-US': 'Emitted when the cancel button is clicked',
+          },
+          template:
+            "onCancel(extParams) {\n  // Emitted when the cancel button is clicked\n  console.log('onCancel', extParams)\n}",
+        },
+      ],
       loop: true,
       condition: true,
     },

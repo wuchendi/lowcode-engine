@@ -1,4 +1,8 @@
-import { ComponentResolver, libraryDependencies } from '../components'
+import {
+  ComponentResolver,
+  identifiersOf,
+  libraryDependencies,
+} from '../components'
 import type { FrameworkInput } from '../framework'
 import type { PageEntry } from '../project'
 import { projectContextSource } from '../project'
@@ -42,7 +46,12 @@ export function reactProject(input: FrameworkInput): Record<string, string> {
     const page = reactPage({
       root,
       component,
-      resolver: new ComponentResolver(packages, componentsMap, local),
+      resolver: new ComponentResolver(
+        packages,
+        componentsMap,
+        local,
+        identifiersOf(root),
+      ),
       contextImport: '../lowcode',
       css: css ? `./${name}.css` : undefined,
       warn: (message) => warn(`${path}: ${message}`),

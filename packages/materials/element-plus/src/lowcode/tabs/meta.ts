@@ -63,8 +63,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'The value of the tab that should be active when initially rendered. (avoid initial transition)',
+            'zh-CN': '在初始渲染时处于激活状态的标签的值。（避免初始化时变动）',
             'en-US':
               'The value of the tab that should be active when initially rendered. (avoid initial transition)',
           },
@@ -251,7 +250,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'tabs tabindex',
+            'zh-CN': 'tabs 的 tabindex',
             'en-US': 'tabs tabindex',
           },
         },
@@ -271,12 +270,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'add-icon',
+            'zh-CN': '自定义添加按钮图标',
             'en-US': 'Customize add button icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'customize add button icon',
+            'zh-CN': '自定义添加按钮图标',
             'en-US': 'customize add button icon',
           },
         },
@@ -361,6 +360,9 @@ const meta = {
       screenshot: './screenshots/tabs.webp',
       schema: {
         componentName: 'ElTabs',
+        props: {
+          modelValue: 'first',
+        },
         children: [
           {
             componentName: 'ElTabPane',

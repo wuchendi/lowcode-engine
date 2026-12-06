@@ -120,7 +120,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'Infinity',
       },
       {
         name: 'transition',

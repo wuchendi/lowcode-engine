@@ -62,12 +62,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'rowspan',
+            'zh-CN': '单元格应该跨越的行数',
             'en-US': 'rowspan',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the number of rows a cell should span',
+            'zh-CN': '单元格应该跨越的行数',
             'en-US': 'the number of rows a cell should span',
           },
         },
@@ -132,13 +132,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'labelWidth',
+            'zh-CN': '列标签宽',
             'en-US': 'Column label width',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'column label width, if not set, it will be the same as the width of the column. Higher priority than the label-width of Descriptions',
+              '列标签宽，如果未设置，它将与列宽度相同。比 Descriptions 的 label-width 优先级高',
             'en-US':
               'column label width, if not set, it will be the same as the width of the column. Higher priority than the label-width of Descriptions',
           },

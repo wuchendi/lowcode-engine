@@ -67,6 +67,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['ATabs'],
       },
@@ -82,7 +83,10 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ATabsTabPane',
-        props: {},
+        props: {
+          tab: '标签',
+        },
+        children: '内容',
       },
     },
   ],

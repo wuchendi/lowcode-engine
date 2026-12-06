@@ -27,13 +27,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': '对应列的类型',
             'en-US': 'Type of the column',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'type of the column. If set to selection, the column will display checkbox. If set to index, the column will display index of the row (staring from 1). If set to expand, the column will display expand icon',
+              '对应列的类型。如果设置了selection则显示多选框；如果设置了 index 则显示该行的索引（从 1 开始计算）；如果设置了 expand 则显示为一个可展开的按钮',
             'en-US':
               'type of the column. If set to selection, the column will display checkbox. If set to index, the column will display index of the row (staring from 1). If set to expand, the column will display expand icon',
           },
@@ -75,7 +75,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'customize indices for each row, works on columns with type=index',
+              '如果设置了 type=index，可以通过传递 index 属性来自定义索引',
             'en-US':
               'customize indices for each row, works on columns with type=index',
           },
@@ -95,12 +95,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'label',
+            'zh-CN': '显示的标题',
             'en-US': 'Column label',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'column label',
+            'zh-CN': '显示的标题',
             'en-US': 'column label',
           },
         },
@@ -112,13 +112,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'columnKey',
+            'zh-CN': 'column 的 key',
             'en-US': "Column's key",
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              "column's key. If you need to use the filter-change event, you need this attribute to identify which column is being filtered",
+              'column 的 key， column 的 key， 如果需要使用 filter-change 事件，则需要此属性标识是哪个 column 的筛选条件',
             'en-US':
               "column's key. If you need to use the filter-change event, you need this attribute to identify which column is being filtered",
           },
@@ -131,12 +131,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'prop',
+            'zh-CN': '字段名称对应列内容的字段名',
             'en-US': 'Field name',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'field name. You can also use its alias: property',
+            'zh-CN': '字段名称对应列内容的字段名， 也可以使用 property属性',
             'en-US': 'field name. You can also use its alias: property',
           },
         },
@@ -148,12 +148,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'width',
+            'zh-CN': '对应列的宽度',
             'en-US': 'Column width',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'column width',
+            'zh-CN': '对应列的宽度',
             'en-US': 'column width',
           },
         },
@@ -172,13 +172,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'minWidth',
+            'zh-CN': '对应列的最小宽度',
             'en-US': 'Column minimum width',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'column minimum width. Columns with width has a fixed width, while columns with min-width has a width that is distributed in proportion',
+              '对应列的最小宽度，对应列的最小宽度， 与 width 的区别是 width 是固定的，min-width 会把剩余宽度按比例分配给设置了 min-width 的列',
             'en-US':
               'column minimum width. Columns with width has a fixed width, while columns with min-width has a width that is distributed in proportion',
           },
@@ -198,13 +198,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'fixed',
+            'zh-CN': '列是否固定在左侧或者右侧',
             'en-US': 'fixed',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether column is fixed at left / right. Will be fixed at left if true',
+            'zh-CN': '列是否固定在左侧或者右侧。 true 表示固定在左侧',
             'en-US':
               'whether column is fixed at left / right. Will be fixed at left if true',
           },
@@ -241,7 +240,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'render function for table header of this column',
+            'zh-CN': '列标题 Label 区域渲染使用的 Function',
             'en-US': 'render function for table header of this column',
           },
         },
@@ -260,13 +259,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'sortable',
+            'zh-CN': '对应列是否可以排序',
             'en-US': 'sortable',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              "whether column can be sorted. Remote sorting can be done by setting this attribute to 'custom' and listening to the sort-change event of Table",
+              '对应列是否可以排序，如果设置为 &#39;custom&#39;，则代表用户希望远程排序，需要监听 Table 的 sort-change 事件',
             'en-US':
               "whether column can be sorted. Remote sorting can be done by setting this attribute to 'custom' and listening to the sort-change event of Table",
           },
@@ -286,13 +285,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'sortMethod',
+            'zh-CN': '指定数据按照哪个属性进行排序',
             'en-US': 'Sorting method',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'sorting method, works when sortable is true. Should return a number, just like Array.sort',
+              '指定数据按照哪个属性进行排序，仅当sortable设置为true的时候有效。应该如同 Array.sort 那样返回一个 Number',
             'en-US':
               'sorting method, works when sortable is true. Should return a number, just like Array.sort',
           },
@@ -312,13 +311,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'sortBy',
+            'zh-CN': '指定数据按照哪个属性进行排序',
             'en-US': 'sortBy',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'specify which property to sort by, works when sortable is true and sort-method is undefined. If set to an Array, the column will sequentially sort by the next property if the previous one is equal',
+              '指定数据按照哪个属性进行排序，仅当 sortable 设置为 true 且没有设置 sort-method 的时候有效。如果 sort-by 为数组，则先按照第 1 个属性排序，如果第 1 个相等，再按照第 2 个排序，以此类推',
             'en-US':
               'specify which property to sort by, works when sortable is true and sort-method is undefined. If set to an Array, the column will sequentially sort by the next property if the previous one is equal',
           },
@@ -350,7 +349,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'the order of the sorting strategies used when sorting the data, works when sortable is true. Accepts an array, as the user clicks on the header, the column is sorted in order of the elements in the array',
+              '数据在排序时所使用排序策略的轮转顺序，仅当 sortable 为 true 时有效。需传入一个数组，随着用户点击表头，该列依次按照数组中元素的顺序进行排序',
             'en-US':
               'the order of the sorting strategies used when sorting the data, works when sortable is true. Accepts an array, as the user clicks on the header, the column is sorted in order of the elements in the array',
           },
@@ -369,7 +368,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'whether column width can be resized, works when border of el-table is true',
+              '对应列是否可以通过拖动改变宽度（需要在 el-table 上设置 border 属性为真）',
             'en-US':
               'whether column width can be resized, works when border of el-table is true',
           },
@@ -383,12 +382,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'formatter',
+            'zh-CN': '用来格式化内容',
             'en-US': 'formatter',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'function that formats cell content',
+            'zh-CN': '用来格式化内容',
             'en-US': 'function that formats cell content',
           },
         },
@@ -415,8 +414,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'whether to hide extra content and show them in a tooltip when hovering on the cell',
+            'zh-CN': '当内容过长被隐藏时显示 tooltip',
             'en-US':
               'whether to hide extra content and show them in a tooltip when hovering on the cell',
           },
@@ -436,12 +434,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'align',
+            'zh-CN': '对齐方式',
             'en-US': 'Alignment',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'alignment',
+            'zh-CN': '对齐方式',
             'en-US': 'alignment',
           },
         },
@@ -472,13 +470,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'headerAlign',
+            'zh-CN': '表头对齐方式',
             'en-US': 'headerAlign',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'alignment of the table header. If omitted, the value of the above align attribute will be applied',
+            'zh-CN': '表头对齐方式，若不设置该项，则使用表格的对齐方式',
             'en-US':
               'alignment of the table header. If omitted, the value of the above align attribute will be applied',
           },
@@ -510,12 +507,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'className',
+            'zh-CN': '列的 className',
             'en-US': 'className',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'class name of cells in the column',
+            'zh-CN': '列的 className',
             'en-US': 'class name of cells in the column',
           },
         },
@@ -527,12 +524,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'labelClassName',
+            'zh-CN': '当前列标题的自定义类名',
             'en-US': 'labelClassName',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'class name of the label of this column',
+            'zh-CN': '当前列标题的自定义类名',
             'en-US': 'class name of the label of this column',
           },
         },
@@ -550,7 +547,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              "function that determines if a certain row can be selected, works when type is 'selection'",
+              '仅对 type=selection 的列有效，类型为 Function，Function 的返回值用来决定这一行的 CheckBox 是否可以勾选',
             'en-US':
               "function that determines if a certain row can be selected, works when type is 'selection'",
           },
@@ -573,13 +570,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'reserveSelection',
+            'zh-CN': '数据刷新后是否保留选项',
             'en-US': 'reserveSelection',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              "whether to reserve selection after data refreshing, works when type is 'selection'. Note that row-key is required for this to work",
+              '数据刷新后是否保留选项，仅对  type=selection 的列有效，请注意， 需指定 row-key 来让这个功能生效。',
             'en-US':
               "whether to reserve selection after data refreshing, works when type is 'selection'. Note that row-key is required for this to work",
           },
@@ -593,18 +590,68 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'filters',
+            'zh-CN': '数据过滤的选项',
             'en-US': 'filters',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'an array of data filtering options. For each element in this array, text and value are required',
+              '数据过滤的选项， 数组格式，数组中的元素需要有 text 和 value 属性。数组中的每个元素都需要有 text 和 value 属性。',
             'en-US':
               'an array of data filtering options. For each element in this array, text and value are required',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"text":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'text',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Text',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -612,12 +659,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'filterPlacement',
+            'zh-CN': '过滤弹出框的定位',
             'en-US': 'filterPlacement',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'placement for the filter dropdown',
+            'zh-CN': '过滤弹出框的定位',
             'en-US': 'placement for the filter dropdown',
           },
         },
@@ -688,7 +735,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'className for the filter dropdown',
+            'zh-CN': '过滤弹出框的 className',
             'en-US': 'className for the filter dropdown',
           },
         },
@@ -700,12 +747,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'filterMultiple',
+            'zh-CN': '数据过滤的选项是否多选',
             'en-US': 'filterMultiple',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether data filtering supports multiple options',
+            'zh-CN': '数据过滤的选项是否多选',
             'en-US': 'whether data filtering supports multiple options',
           },
         },
@@ -718,13 +765,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'filterMethod',
+            'zh-CN': '数据过滤使用的方法',
             'en-US': 'Data filtering method',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'data filtering method. If filter-multiple is on, this method will be called multiple times for each row, and a row will display if one of the calls returns true',
+              '数据过滤使用的方法，如果是多选的筛选项，对每一条数据会执行多次，任意一次返回 true 就会显示。',
             'en-US':
               'data filtering method. If filter-multiple is on, this method will be called multiple times for each row, and a row will display if one of the calls returns true',
           },
@@ -737,20 +784,23 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'filteredValue',
+            'zh-CN': '选中的数据过滤项',
             'en-US': 'filteredValue',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'filter value for selected data, might be useful when table header is rendered with render-header',
+              '选中的数据过滤项，如果需要自定义表头过滤的渲染方式，可能会需要此属性。',
             'en-US':
               'filter value for selected data, might be useful when table header is rendered with render-header',
           },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -768,8 +818,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'customize tooltip content when using show-overflow-tooltip',
+            'zh-CN': '使用 show-overflow-tooltip 时自定义 tooltip 内容',
             'en-US':
               'customize tooltip content when using show-overflow-tooltip',
           },
@@ -792,12 +841,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'header',
+            'zh-CN': '自定义表头的内容',
             'en-US': 'header',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Custom content for table header',
+            'zh-CN': '自定义表头的内容，',
             'en-US': 'Custom content for table header',
           },
         },
@@ -814,12 +863,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'filter-icon',
+            'zh-CN': '自定义 filter 图标',
             'en-US': 'filter-icon',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Custom content for filter icon',
+            'zh-CN': '自定义 filter 图标',
             'en-US': 'Custom content for filter icon',
           },
         },
@@ -841,8 +890,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'Custom content for expand columns. The expandable property is supported starting from v2.13.2.',
+            'zh-CN': '展开列的自定义内容从 v2.13.2 开始支持 expandable 属性。',
             'en-US':
               'Custom content for expand columns. The expandable property is supported starting from v2.13.2.',
           },

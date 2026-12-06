@@ -667,6 +667,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
       isModal: true,
     },
   },

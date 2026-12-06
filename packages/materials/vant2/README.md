@@ -7,7 +7,7 @@ for **Vue 2.7**, rendered by `@cdlab996/lowcode-vue2`.
 
 ## Components
 
-81 components: every component documented by `vant` 2.13.9 (the last Vant 2 release)
+84 components: every component documented by `vant` 2.13.9 (the last Vant 2 release)
 has a meta, with the props, events and slots of [its docs](https://vant-ui.github.io/vant/v2/#/zh-CN/),
 a snippet and a `docUrl` to its page.
 

@@ -40,7 +40,6 @@ const meta = {
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'slot',
       },
       {
         name: 'extra',
@@ -70,6 +69,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['AList'],
       },

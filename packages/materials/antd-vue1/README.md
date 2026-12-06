@@ -7,7 +7,7 @@ for **Vue 2.7**, rendered by `@cdlab996/lowcode-vue2`.
 
 ## Components
 
-94 components: every component documented by `ant-design-vue` 1.7.8 (the last 1.x release, the last one supporting Vue 2)
+107 components: every component documented by `ant-design-vue` 1.7.8 (the last 1.x release, the last one supporting Vue 2)
 has a meta, with the props, events and slots of [its docs](https://1x.antdv.com/docs/vue/introduce-cn/),
 a snippet and a `docUrl` to its page.
 

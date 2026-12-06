@@ -209,40 +209,6 @@ const meta = {
         supportVariable: true,
         defaultValue: true,
       },
-      {
-        name: 'max',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '最大长度',
-            'en-US': 'max',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '最大长度',
-            'en-US': 'validate a max length of a field',
-          },
-        },
-        setter: 'NumberSetter',
-        supportVariable: true,
-      },
-      {
-        name: 'min',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '最小长度',
-            'en-US': 'min',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '最小长度',
-            'en-US': 'validate a min length of a field',
-          },
-        },
-        setter: 'NumberSetter',
-        supportVariable: true,
-      },
     ],
     supports: {
       style: true,
@@ -263,7 +229,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

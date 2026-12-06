@@ -115,8 +115,14 @@ export interface VueAdapter {
   /** `v-model` without argument: prop and event of the component. */
   modelOf(component: unknown): { prop: string; event: string }
 
-  /** Props of a component vnode calling `callback` once it is unmounted. */
-  unmountedHook(callback: () => void): Record<string, unknown>
+  /**
+   * Props of a component vnode reporting its instance, again as it updates
+   * (it may replace its root element), and that it is unmounted.
+   */
+  instanceProps(
+    mounted: (instance: ComponentInstance) => void,
+    unmounted: () => void,
+  ): Record<string, unknown>
   /** Writable `$refs` of an instance. */
   refsOf(instance: ComponentInstance): Record<string, unknown>
   /** Runs `callback` where Vue runs `created`: after setup, before mount. */

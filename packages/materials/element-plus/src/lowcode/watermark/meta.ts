@@ -32,13 +32,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'width',
+            'zh-CN': '水印的宽度',
             'en-US': 'width',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'The width of the watermark, the default value of content is its own width',
+            'zh-CN': '水印的宽度， content 的默认值是它自己的宽度',
             'en-US':
               'The width of the watermark, the default value of content is its own width',
           },
@@ -52,13 +51,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'height',
+            'zh-CN': '水印的高度',
             'en-US': 'height',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'The height of the watermark, the default value of content is its own height',
+            'zh-CN': '水印的高度， content 的默认值是它自己的高度',
             'en-US':
               'The height of the watermark, the default value of content is its own height',
           },
@@ -72,12 +70,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'rotate',
+            'zh-CN': '水印的旋转角度',
             'en-US': 'rotate',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'When the watermark is drawn, the rotation Angle, unit °',
+            'zh-CN': '水印的旋转角度, 单位 °',
             'en-US': 'When the watermark is drawn, the rotation Angle, unit °',
           },
         },
@@ -90,12 +88,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'zIndex',
+            'zh-CN': '水印元素的z-index值',
             'en-US': 'zIndex',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'The z-index of the appended watermark element',
+            'zh-CN': '水印元素的z-index值',
             'en-US': 'The z-index of the appended watermark element',
           },
         },
@@ -108,13 +106,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'image',
+            'zh-CN': '水印图片',
             'en-US': 'Image source',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'Image source, it is recommended to export 2x or 3x image, high priority',
+            'zh-CN': '水印图片，建议使用 2x 或 3x 图像',
             'en-US':
               'Image source, it is recommended to export 2x or 3x image, high priority',
           },
@@ -127,12 +124,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'content',
+            'zh-CN': '水印文本内容',
             'en-US': 'Watermark text content',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Watermark text content',
+            'zh-CN': '水印文本内容',
             'en-US': 'Watermark text content',
           },
         },
@@ -145,37 +142,35 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'Element Plus',
       },
       {
         name: 'font',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'font',
+            'zh-CN': '文字样式',
             'en-US': 'Text style',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Text style',
+            'zh-CN': '文字样式',
             'en-US': 'Text style',
           },
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'Font',
       },
       {
         name: 'gap',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'gap',
+            'zh-CN': '水印之间的间距',
             'en-US': 'The spacing between watermarks',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'The spacing between watermarks',
+            'zh-CN': '水印之间的间距',
             'en-US': 'The spacing between watermarks',
           },
         },
@@ -199,8 +194,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'The offset of the watermark from the upper left corner of the container. The default is gap/2',
+            'zh-CN': '水印从容器左上角的偏移默认值为 gap/2',
             'en-US':
               'The offset of the watermark from the upper left corner of the container. The default is gap/2',
           },
@@ -223,7 +217,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
@@ -236,6 +232,7 @@ const meta = {
       schema: {
         componentName: 'ElWatermark',
         props: {},
+        children: '水印',
       },
     },
   ],

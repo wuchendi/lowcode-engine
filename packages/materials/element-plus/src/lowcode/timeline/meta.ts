@@ -26,7 +26,66 @@ const meta = {
   docUrl: 'https://element-plus.org/zh-CN/component/timeline.html',
   devMode: 'proCode',
   configure: {
-    props: [],
+    props: [
+      {
+        name: 'reverse',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '是否逆序排序',
+            'en-US': 'Whether reverse order',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否逆序排序',
+            'en-US': 'whether reverse order',
+          },
+        },
+        setter: 'BoolSetter',
+        supportVariable: true,
+        defaultValue: false,
+      },
+      {
+        name: 'mode',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '时间线与内容的相对位置',
+            'en-US': 'mode',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '时间线与内容的相对位置',
+            'en-US': 'relative position of timeline and content',
+          },
+        },
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'start',
+                value: 'start',
+              },
+              {
+                title: 'alternate',
+                value: 'alternate',
+              },
+              {
+                title: 'alternate-reverse',
+                value: 'alternate-reverse',
+              },
+              {
+                title: 'end',
+                value: 'end',
+              },
+            ],
+          },
+        },
+        supportVariable: true,
+        defaultValue: 'start',
+      },
+    ],
     supports: {
       style: true,
       className: true,
@@ -36,6 +95,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [

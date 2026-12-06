@@ -27,12 +27,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'index',
+            'zh-CN': '唯一标志',
             'en-US': 'Unique identification',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'unique identification',
+            'zh-CN': '唯一标志',
             'en-US': 'unique identification',
           },
         },
@@ -66,7 +66,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom style for the popup menu',
+            'zh-CN': '为 popper 添加自定义样式',
             'en-US': 'custom style for the popup menu',
           },
         },

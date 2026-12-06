@@ -41,7 +41,67 @@ const meta = {
             'en-US': 'tree data',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"id":Math.random().toString(36).slice(2, 8),"label":"节点"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'id',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -266,7 +326,17 @@ const meta = {
             'en-US': 'array of keys of initially expanded nodes',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -321,7 +391,17 @@ const meta = {
             'en-US': 'array of keys of initially checked nodes',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -419,7 +499,17 @@ const meta = {
             'en-US': 'custome tree node icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -493,31 +583,6 @@ const meta = {
           },
         },
         setter: 'FunctionSetter',
-        supportVariable: true,
-      },
-      {
-        name: 'disabled',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': 'disabled',
-            'en-US': 'disabled',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '指定节点选择框是否禁用为节点对象的某个属性值',
-            'en-US':
-              "specify which key of node object represents if node's checkbox is disabled",
-          },
-        },
-        setter: [
-          {
-            componentName: 'BoolSetter',
-          },
-          {
-            componentName: 'FunctionSetter',
-          },
-        ],
         supportVariable: true,
       },
     ],

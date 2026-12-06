@@ -481,17 +481,27 @@ const meta = {
             'en-US': 'Upload icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'photograph',
       },
       {
-        name: 'preview-coverv',
+        name: 'preview-cover',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'preview-coverv',
-            'en-US': 'preview-coverv',
+            'zh-CN': 'preview-cover',
+            'en-US': 'preview-cover',
           },
           tip: {
             type: 'i18n',
@@ -568,6 +578,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [

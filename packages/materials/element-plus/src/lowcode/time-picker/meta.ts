@@ -316,11 +316,21 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'list of possible positions for Tooltip popper.js',
+            'zh-CN': 'Tooltip 可用的 positions 请查看popper.js 文档',
             'en-US': 'list of possible positions for Tooltip popper.js',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -328,12 +338,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'placement',
+            'zh-CN': '下拉框出现的位置',
             'en-US': 'Position of dropdown',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'position of dropdown',
+            'zh-CN': '下拉框出现的位置',
             'en-US': 'position of dropdown',
           },
         },
@@ -468,7 +478,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as aria-label in native input',
+            'zh-CN': '等价于原生 input aria-label 属性',
             'en-US': 'same as aria-label in native input',
           },
         },
@@ -491,7 +501,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Clock',
       },
       {
         name: 'clearIcon',
@@ -509,7 +518,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'CircleClose',
       },
       {
         name: 'disabledHours',
@@ -631,12 +639,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'emptyValues',
+            'zh-CN': '组件的空值配置',
             'en-US': 'Empty values of component',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'empty values of component, see config-provider',
+            'zh-CN': '组件的空值配置， 参考config-provider',
             'en-US': 'empty values of component, see config-provider',
           },
         },
@@ -648,12 +656,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'valueOnClear',
+            'zh-CN': '清空选项的值',
             'en-US': 'Clear return value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'clear return value, see config-provider',
+            'zh-CN': '清空选项的值， 参考config-provider',
             'en-US': 'clear return value, see config-provider',
           },
         },
@@ -678,13 +686,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'saveOnBlur',
+            'zh-CN': '当未选择任何值时',
             'en-US': 'saveOnBlur',
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'Whether to auto-fill the input with the current time on focus when no value is selected',
+            'zh-CN': '当未选择任何值时，是否在获得焦点时自动填充为当前时间。',
             'en-US':
               'Whether to auto-fill the input with the current time on focus when no value is selected',
           },
@@ -702,7 +709,7 @@ const meta = {
           name: 'onChange',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when user confirms the value',
+            'zh-CN': '用户确认选定的值时触发',
             'en-US': 'triggers when user confirms the value',
           },
           template:
@@ -712,7 +719,7 @@ const meta = {
           name: 'onBlur',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when Input blurs',
+            'zh-CN': '在组件 Input 失去焦点时触发',
             'en-US': 'triggers when Input blurs',
           },
           template:
@@ -722,7 +729,7 @@ const meta = {
           name: 'onFocus',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when Input focuses',
+            'zh-CN': '在组件 Input 获得焦点时触发',
             'en-US': 'triggers when Input focuses',
           },
           template:
@@ -732,8 +739,7 @@ const meta = {
           name: 'onClear',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'triggers when the clear icon is clicked in a clearable TimePicker',
+            'zh-CN': '可清空的模式下用户点击清空按钮时触发',
             'en-US':
               'triggers when the clear icon is clicked in a clearable TimePicker',
           },
@@ -744,8 +750,7 @@ const meta = {
           name: 'onVisibleChange',
           description: {
             type: 'i18n',
-            'zh-CN':
-              "triggers when the TimePicker's dropdown appears/disappears",
+            'zh-CN': '当 TimePicker 的下拉列表出现/消失时触发',
             'en-US':
               "triggers when the TimePicker's dropdown appears/disappears",
           },

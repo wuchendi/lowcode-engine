@@ -399,7 +399,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'Infinity',
       },
       {
         name: 'maxCount',
@@ -424,7 +423,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'Infinity',
       },
       {
         name: 'resultType',
@@ -507,7 +505,17 @@ const meta = {
             'en-US': 'Upload icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'photograph',
       },
@@ -626,6 +634,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [

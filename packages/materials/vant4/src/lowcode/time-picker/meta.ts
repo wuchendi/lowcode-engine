@@ -43,7 +43,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -67,7 +70,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -241,7 +247,17 @@ const meta = {
               'Min time, format reference 07:40:00, min-hour min-minute min-second is invalid when used',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'TimePicker',
+            props: {
+              format: 'HH:mm:ss',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -260,7 +276,17 @@ const meta = {
               'Max time, format reference 10:20:00, min-hour min-minute max-second is invalid when used',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'TimePicker',
+            props: {
+              format: 'HH:mm:ss',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {

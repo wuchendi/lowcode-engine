@@ -43,6 +43,12 @@ const meta = {
         },
         setter: [
           {
+            componentName: 'DateSetter',
+            props: {
+              format: 'YYYY-MM-DD',
+            },
+          },
+          {
             componentName: 'StringSetter',
           },
           {

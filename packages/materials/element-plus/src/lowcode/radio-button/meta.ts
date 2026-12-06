@@ -27,12 +27,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'value',
+            'zh-CN': '单选框的值',
             'en-US': 'The value of Radio',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'the value of Radio',
+            'zh-CN': '单选框的值',
             'en-US': 'the value of Radio',
           },
         },
@@ -133,7 +133,7 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['ElRadio', 'ElRadioGroup'],
+        parentWhitelist: ['ElRadioGroup'],
       },
     },
   },

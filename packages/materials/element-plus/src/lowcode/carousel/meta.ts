@@ -219,12 +219,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'cardScale',
+            'zh-CN': '当 type 为 card时',
             'en-US': 'When type is card',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'when type is card, scaled size of secondary cards',
+            'zh-CN': '当 type 为 card时，二级卡的缩放大小',
             'en-US': 'when type is card, scaled size of secondary cards',
           },
         },
@@ -310,7 +310,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'infuse dynamism and smoothness into the carousel',
+            'zh-CN': '添加动态模糊以给走马灯注入活力和流畅性。',
             'en-US': 'infuse dynamism and smoothness into the carousel',
           },
         },

@@ -275,7 +275,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'native aria-label attribute',
+            'zh-CN': '原生 aria-label属性',
             'en-US': 'native aria-label attribute',
           },
         },
@@ -334,7 +334,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "custom style for autocomplete's dropdown",
+            'zh-CN': 'autocomplete 下拉列表的类名',
             'en-US': "custom style for autocomplete's dropdown",
           },
         },
@@ -411,7 +411,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'which select dropdown appends to',
+            'zh-CN': '下拉框挂载到哪个 DOM 元素',
             'en-US': 'which select dropdown appends to',
           },
         },
@@ -461,12 +461,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'loopNavigation',
+            'zh-CN': '键盘导航是否从末尾循环到开头',
             'en-US': 'loopNavigation',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether keyboard navigation loops from end to start',
+            'zh-CN': '键盘导航是否从末尾循环到开头',
             'en-US': 'whether keyboard navigation loops from end to start',
           },
         },
@@ -479,12 +479,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'header',
+            'zh-CN': '下拉列表顶部的内容',
             'en-US': 'header',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content at the top of the dropdown',
+            'zh-CN': '下拉列表顶部的内容',
             'en-US': 'content at the top of the dropdown',
           },
         },
@@ -501,12 +501,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footer',
+            'zh-CN': '下拉列表底部的内容',
             'en-US': 'footer',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'content at the bottom of the dropdown',
+            'zh-CN': '下拉列表底部的内容',
             'en-US': 'content at the bottom of the dropdown',
           },
         },
@@ -611,12 +611,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'loading',
+            'zh-CN': '修改加载区域内容',
             'en-US': 'Override loading content',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'override loading content',
+            'zh-CN': '修改加载区域内容',
             'en-US': 'override loading content',
           },
         },

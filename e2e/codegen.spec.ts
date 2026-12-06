@@ -3,6 +3,7 @@ import {
   collectErrors,
   dialogButton,
   expect,
+  insert,
   openDesigner,
   test,
   topButton,
@@ -36,6 +37,16 @@ test('generates the project of the page', async ({ page, runtime }) => {
     },
   )
   await openDesigner(page, runtime)
+  // What the app run by e2e/react-codegen-app.sh shows besides the sample
+  if (process.env.CODEGEN_ZIP) {
+    const icon = { componentName: 'Icon', props: { type: 'SearchOutlined' } }
+    await insert(page, icon)
+    await insert(page, {
+      componentName: 'Button',
+      props: { icon: { type: 'JSSlot', value: [icon] } },
+      children: 'Button with an icon',
+    })
+  }
   await topButton(page, '出码').click()
   await expect(page.locator('.ant-modal-title')).toHaveText(
     PROJECTS[runtime].title,

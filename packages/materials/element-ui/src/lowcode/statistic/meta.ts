@@ -212,11 +212,67 @@ const meta = {
         supportVariable: true,
         defaultValue: 1000,
       },
+      {
+        name: 'timeIndices',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '是否开启倒计时功能',
+            'en-US': 'timeIndices',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启倒计时功能',
+            'en-US': 'Whether to enable the countdown function',
+          },
+        },
+        setter: 'BoolSetter',
+        supportVariable: true,
+        defaultValue: false,
+      },
+      {
+        name: 'format',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '格式化倒计时展示',
+            'en-US': 'format',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '格式化倒计时展示',
+            'en-US': 'Formatting the countdown display',
+          },
+        },
+        setter: 'StringSetter',
+        supportVariable: true,
+      },
     ],
     supports: {
       style: true,
       className: true,
-      events: [],
+      events: [
+        {
+          name: 'onChange',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在倒计时的功能中开启',
+            'en-US': "Enable in the 'countdown' function",
+          },
+          template:
+            "onChange(extParams) {\n  // Enable in the 'countdown' function\n  console.log('onChange', extParams)\n}",
+        },
+        {
+          name: 'onFinish',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在倒计时 完成后启动',
+            'en-US': "Launched after the 'countdown' is complete",
+          },
+          template:
+            "onFinish(extParams) {\n  // Launched after the 'countdown' is complete\n  console.log('onFinish', extParams)\n}",
+        },
+      ],
       loop: true,
       condition: true,
     },

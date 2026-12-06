@@ -26,7 +26,171 @@ const meta = {
   docUrl: 'https://1x.antdv.com/components/anchor-cn/',
   devMode: 'proCode',
   configure: {
-    props: [],
+    props: [
+      {
+        name: 'affix',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '固定模式',
+            'en-US': 'Fixed mode of Anchor',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '固定模式',
+            'en-US': 'Fixed mode of Anchor',
+          },
+        },
+        setter: 'BoolSetter',
+        supportVariable: true,
+        defaultValue: true,
+      },
+      {
+        name: 'bounds',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '锚点区域边界',
+            'en-US': 'bounds',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '锚点区域边界',
+            'en-US': 'Bounding distance of anchor area',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'getContainer',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '指定滚动的容器',
+            'en-US': 'Scrolling container',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定滚动的容器',
+            'en-US': 'Scrolling container',
+          },
+        },
+        setter: 'FunctionSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'offsetTop',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'offsetTop',
+            'en-US': 'offsetTop',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '距离窗口顶部达到指定偏移量后触发',
+            'en-US':
+              'Pixels to offset from top when calculating position of scroll',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'showInkInFixed',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '固定模式是否显示小圆点',
+            'en-US': 'showInkInFixed',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '固定模式是否显示小圆点',
+            'en-US': 'Whether show ink-balls in Fixed mode',
+          },
+        },
+        setter: 'BoolSetter',
+        supportVariable: true,
+        defaultValue: false,
+      },
+      {
+        name: 'wrapperClass',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '容器的类名',
+            'en-US': 'wrapperClass',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '容器的类名',
+            'en-US': 'The class name of the container',
+          },
+        },
+        setter: 'StringSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'wrapperStyle',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '容器样式',
+            'en-US': 'wrapperStyle',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '容器样式',
+            'en-US': 'The style of the container',
+          },
+        },
+        setter: 'JsonSetter',
+        supportVariable: true,
+      },
+      {
+        name: 'getCurrentAnchor',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义高亮的锚点',
+            'en-US': 'Customize the anchor highlight',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义高亮的锚点',
+            'en-US': 'Customize the anchor highlight',
+          },
+        },
+        setter: [
+          {
+            componentName: 'StringSetter',
+          },
+          {
+            componentName: 'FunctionSetter',
+          },
+        ],
+        supportVariable: true,
+      },
+      {
+        name: 'targetOffset',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '锚点滚动偏移量',
+            'en-US': 'Anchor scroll offset',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '锚点滚动偏移量，默认与 offsetTop 相同，例子',
+            'en-US': 'Anchor scroll offset, default as offsetTop, example',
+          },
+        },
+        setter: 'NumberSetter',
+        supportVariable: true,
+      },
+    ],
     supports: {
       style: true,
       className: true,
@@ -55,7 +219,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

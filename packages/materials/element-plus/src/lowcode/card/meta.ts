@@ -51,13 +51,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footer',
+            'zh-CN': '卡片页脚',
             'en-US': 'Footer of the card',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'footer of the card. Also accepts a DOM passed by slot#footer',
+              '卡片页脚。你既可以通过设置 footer 来修改卡片底部内容，也可以通过 slot#footer 传入 DOM 节点',
             'en-US':
               'footer of the card. Also accepts a DOM passed by slot#footer',
           },
@@ -99,7 +99,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom class name of card header',
+            'zh-CN': 'card header 的自定义类名',
             'en-US': 'custom class name of card header',
           },
         },
@@ -111,12 +111,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'bodyClass',
+            'zh-CN': 'body 的自定义类名',
             'en-US': 'bodyClass',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom class name of card body',
+            'zh-CN': 'body 的自定义类名',
             'en-US': 'custom class name of card body',
           },
         },
@@ -128,12 +128,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footerClass',
+            'zh-CN': 'footer 的自定义类名',
             'en-US': 'footerClass',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'custom class name of card footer',
+            'zh-CN': 'footer 的自定义类名',
             'en-US': 'custom class name of card footer',
           },
         },

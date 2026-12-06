@@ -103,12 +103,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'includeEndTime',
+            'zh-CN': '是否在选项中包含end',
             'en-US': 'includeEndTime',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether end is included in options',
+            'zh-CN': '是否在选项中包含end',
             'en-US': 'whether end is included in options',
           },
         },
@@ -174,12 +174,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'name',
+            'zh-CN': '原生属性',
             'en-US': 'name',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as name in native input',
+            'zh-CN': '原生属性',
             'en-US': 'same as name in native input',
           },
         },
@@ -234,7 +234,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Clock',
       },
       {
         name: 'clearIcon',
@@ -252,7 +251,6 @@ const meta = {
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'CircleClose',
       },
       {
         name: 'start',
@@ -268,7 +266,17 @@ const meta = {
             'en-US': 'start time',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'TimePicker',
+            props: {
+              format: 'HH:mm',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -285,7 +293,17 @@ const meta = {
             'en-US': 'end time',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'TimePicker',
+            props: {
+              format: 'HH:mm',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -319,7 +337,17 @@ const meta = {
             'en-US': 'minimum time, any time before this time will be disabled',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'TimePicker',
+            props: {
+              format: 'HH:mm',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -336,7 +364,17 @@ const meta = {
             'en-US': 'maximum time, any time after this time will be disabled',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'TimePicker',
+            props: {
+              format: 'HH:mm',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -361,12 +399,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'emptyValues',
+            'zh-CN': '组件的空值配置',
             'en-US': 'Empty values of component',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'empty values of component, see config-provider',
+            'zh-CN': '组件的空值配置， 参考config-provider',
             'en-US': 'empty values of component, see config-provider',
           },
         },
@@ -378,12 +416,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'valueOnClear',
+            'zh-CN': '清空选项的值',
             'en-US': 'Clear return value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'clear return value, see config-provider',
+            'zh-CN': '清空选项的值， 参考config-provider',
             'en-US': 'clear return value, see config-provider',
           },
         },
@@ -413,7 +451,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "custom class name for TimeSelect's dropdown",
+            'zh-CN': '为 TimeSelect 下拉面板设置自定义类名',
             'en-US': "custom class name for TimeSelect's dropdown",
           },
         },
@@ -430,7 +468,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "custom style for TimeSelect's dropdown",
+            'zh-CN': '为 TimeSelect 下拉面板设置自定义样式',
             'en-US': "custom style for TimeSelect's dropdown",
           },
         },
@@ -483,8 +521,7 @@ const meta = {
           name: 'onClear',
           description: {
             type: 'i18n',
-            'zh-CN':
-              'triggers when the clear icon is clicked in a clearable TimeSelect',
+            'zh-CN': '可清空的单选模式下用户点击清空按钮时触发',
             'en-US':
               'triggers when the clear icon is clicked in a clearable TimeSelect',
           },

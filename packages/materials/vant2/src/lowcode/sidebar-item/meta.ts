@@ -158,28 +158,6 @@ const meta = {
         supportVariable: true,
         defaultValue: false,
       },
-      {
-        name: 'titlev',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '自定义标题',
-            'en-US': 'Custom item title',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '自定义标题',
-            'en-US': 'Custom item title',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
-      },
     ],
     supports: {
       style: true,

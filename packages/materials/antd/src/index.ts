@@ -67,3 +67,4 @@ export {
   Upload,
   Watermark,
 } from 'antd'
+export { Icon } from './icon'

@@ -53,13 +53,23 @@ const meta = {
             'en-US': 'Icon (appears on the right)',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -185,7 +195,17 @@ const meta = {
             'en-US': 'the trigger mode which executes the drop-down action',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -255,11 +275,7 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      nestingRule: {
-        parentWhitelist: ['ADropdown'],
-      },
-    },
+    component: {},
   },
   snippets: [
     {

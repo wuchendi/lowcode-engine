@@ -40,6 +40,7 @@ import {
   installLinkGuard,
   installNativeSelectionGuard,
   isComponentRecord,
+  isCompRootHTMLElement,
   setCompRootData,
   setNativeSelection,
 } from './utils'
@@ -125,6 +126,8 @@ export function createDocumentInstance(
 
     const origId = getCompRootData(el).nodeId
     if (origId && origId !== id) {
+      // A known instance updates, its root shared with another node's
+      if (instancesMap.get(id)?.includes(instance)) return
       // An instance of another node is reused here: unregister it there
       unmountInstance(origId, instance)
     }
@@ -134,6 +137,14 @@ export function createDocumentInstance(
       docId: docId,
       instance: instance,
     })
+    if (el.nodeType !== Node.ELEMENT_NODE) {
+      // A fragment root: its elements, except those of child nodes (marked first)
+      for (const node of adapter.domNodesOf(instance) ?? []) {
+        if (node instanceof HTMLElement && !isCompRootHTMLElement(node)) {
+          setCompRootData(node, { nodeId: id, docId, instance })
+        }
+      }
+    }
     let instances = instancesMap.get(id)
     if (instances) {
       const l = instances.length

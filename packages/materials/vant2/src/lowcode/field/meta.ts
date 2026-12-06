@@ -693,7 +693,17 @@ const meta = {
             'en-US': 'Left side icon name',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -710,7 +720,17 @@ const meta = {
             'en-US': 'Right side icon name',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -745,7 +765,94 @@ const meta = {
             'en-US': 'Form validation rules',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  required: true,
+                  message: '必填项',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'required',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否必填',
+                          'en-US': 'Required',
+                        },
+                        setter: 'BoolSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'message',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '错误信息',
+                          'en-US': 'Message',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'trigger',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '触发时机',
+                          'en-US': 'Trigger',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'onChange',
+                                value: 'onChange',
+                              },
+                              {
+                                title: 'onSubmit',
+                                value: 'onSubmit',
+                              },
+                              {
+                                title: 'onBlur',
+                                value: 'onBlur',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                      {
+                        name: 'validator',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '自定义校验',
+                          'en-US': 'Validator',
+                        },
+                        setter: 'FunctionSetter',
+                      },
+                      {
+                        name: 'formatter',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '格式化函数',
+                          'en-US': 'Formatter',
+                        },
+                        setter: 'FunctionSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -855,12 +962,12 @@ const meta = {
         },
       },
       {
-        name: 'extrav',
+        name: 'extra',
         title: {
           label: {
             type: 'i18n',
             'zh-CN': '自定义输入框最右侧的额外内容',
-            'en-US': 'extrav',
+            'en-US': 'extra',
           },
           tip: {
             type: 'i18n',

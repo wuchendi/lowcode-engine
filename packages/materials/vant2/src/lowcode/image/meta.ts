@@ -240,7 +240,17 @@ const meta = {
             'en-US': 'Error icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'photo-fail',
       },
@@ -258,7 +268,17 @@ const meta = {
             'en-US': 'Loading icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'photo',
       },
@@ -279,140 +299,6 @@ const meta = {
         setter: 'StringSetter',
         supportVariable: true,
         defaultValue: 'van-icon',
-      },
-      {
-        name: 'contain',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': 'contain',
-            'en-US': 'Keep aspect ratio',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': 'contain',
-            'en-US':
-              'Keep aspect ratio, fully display the long side of the image',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
-      },
-      {
-        name: 'cover',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': 'cover',
-            'en-US': 'Keep aspect ratio',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': 'cover',
-            'en-US':
-              'Keep aspect ratio, fully display the short side of the image, cutting the long side',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
-      },
-      {
-        name: 'fill',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': 'fill',
-            'en-US': 'fill',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': 'fill',
-            'en-US': 'Stretch and resize image to fill the content box',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
-      },
-      {
-        name: 'none',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': 'none',
-            'en-US': 'Not resize image',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': 'none',
-            'en-US': 'Not resize image',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
-      },
-      {
-        name: 'scale-down',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': 'scale-down',
-            'en-US': 'scale-down',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': 'scale-down',
-            'en-US': 'Take the smaller of none or contain',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
-      },
-      {
-        name: 'defaultv',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '自定义图片下方的内容',
-            'en-US': 'defaultv',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '自定义图片下方的内容',
-            'en-US': 'Custom the content below the image',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
       },
       {
         name: 'loading',
@@ -497,7 +383,9 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {

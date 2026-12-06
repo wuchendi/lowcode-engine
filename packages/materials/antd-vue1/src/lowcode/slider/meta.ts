@@ -239,7 +239,6 @@ const meta = {
         },
         setter: 'FunctionSetter',
         supportVariable: true,
-        defaultValue: 'IDENTITY',
       },
       {
         name: 'v-model',

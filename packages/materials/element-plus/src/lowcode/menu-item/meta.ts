@@ -27,12 +27,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'index',
+            'zh-CN': '唯一标志',
             'en-US': 'Unique identification',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'unique identification',
+            'zh-CN': '唯一标志',
             'en-US': 'unique identification',
           },
         },

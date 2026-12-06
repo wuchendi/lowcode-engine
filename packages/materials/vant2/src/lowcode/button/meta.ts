@@ -151,12 +151,17 @@ const meta = {
             'en-US': 'Left Icon',
           },
         },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
           },
-        },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -467,50 +472,6 @@ const meta = {
         setter: 'BoolSetter',
         supportVariable: true,
         defaultValue: false,
-      },
-      {
-        name: 'iconv',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '自定义图标',
-            'en-US': 'Custom icon',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '自定义图标',
-            'en-US': 'Custom icon',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
-      },
-      {
-        name: 'loadingv',
-        title: {
-          label: {
-            type: 'i18n',
-            'zh-CN': '自定义加载图标',
-            'en-US': 'Custom loading icon',
-          },
-          tip: {
-            type: 'i18n',
-            'zh-CN': '自定义加载图标',
-            'en-US': 'Custom loading icon',
-          },
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
-          },
-        },
       },
     ],
     supports: {

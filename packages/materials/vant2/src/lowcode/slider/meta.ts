@@ -50,7 +50,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'max',
@@ -290,7 +289,7 @@ const meta = {
         },
       },
       {
-        name: 'left-buttonv',
+        name: 'left-button',
         title: {
           label: {
             type: 'i18n',
@@ -312,7 +311,7 @@ const meta = {
         },
       },
       {
-        name: 'right-buttonv',
+        name: 'right-button',
         title: {
           label: {
             type: 'i18n',

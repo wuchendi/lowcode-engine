@@ -199,7 +199,17 @@ const meta = {
             'en-US': 'Icon',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -274,7 +284,7 @@ const meta = {
         defaultValue: true,
       },
       {
-        name: 'buttonv',
+        name: 'button',
         title: {
           label: {
             type: 'i18n',

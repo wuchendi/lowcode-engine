@@ -172,12 +172,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'readonly',
+            'zh-CN': '原生 readonly 属性',
             'en-US': 'readonly',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as readonly in native input',
+            'zh-CN': '原生 readonly 属性，是否只读',
             'en-US': 'same as readonly in native input',
           },
         },
@@ -265,7 +265,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as aria-label in native input',
+            'zh-CN': '等价于原生 input aria-label 属性',
             'en-US': 'same as aria-label in native input',
           },
         },
@@ -311,12 +311,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'valueOnClear',
+            'zh-CN': '当输入框被清空时显示的值',
             'en-US': 'valueOnClear',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'value should be set when input box is cleared',
+            'zh-CN': '当输入框被清空时显示的值',
             'en-US': 'value should be set when input box is cleared',
           },
         },
@@ -370,7 +370,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as inputmode in native input',
+            'zh-CN': '等价于原生 input inputmode 属性',
             'en-US': 'same as inputmode in native input',
           },
         },
@@ -382,12 +382,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'align',
+            'zh-CN': '内部输入文本对齐',
             'en-US': 'align',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'alignment for the inner input text',
+            'zh-CN': '内部输入文本对齐',
             'en-US': 'alignment for the inner input text',
           },
         },
@@ -418,12 +418,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabledScientific',
+            'zh-CN': '禁用科学计数法的输入',
             'en-US': 'disabledScientific',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "disables input of scientific notation (e.g. 'e')",
+            'zh-CN': '禁用科学计数法的输入（例如输入 &#39;e&#39;）',
             'en-US': "disables input of scientific notation (e.g. 'e')",
           },
         },
@@ -436,12 +436,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tabindex',
+            'zh-CN': '输入框的 tabindex',
             'en-US': 'tabindex',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'same as tabindex in native input',
+            'zh-CN': '输入框的 tabindex',
             'en-US': 'same as tabindex in native input',
           },
         },
@@ -461,12 +461,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'formatter',
+            'zh-CN': '指定输入值的格式',
             'en-US': 'formatter',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'specifies the format of the value presented in the input',
+            'zh-CN': '指定输入值的格式',
             'en-US': 'specifies the format of the value presented in the input',
           },
         },
@@ -485,12 +485,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'parser',
+            'zh-CN': '指定从格式化输入中提取的值',
             'en-US': 'parser',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'specifies the value extracted from the formatted input',
+            'zh-CN': '指定从格式化输入中提取的值',
             'en-US': 'specifies the value extracted from the formatted input',
           },
         },
@@ -503,6 +503,94 @@ const meta = {
           },
         ],
         supportVariable: true,
+      },
+      {
+        name: 'decrease-icon',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义输入框按钮减少图标',
+            'en-US': 'decrease-icon',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义输入框按钮减少图标',
+            'en-US': 'custom input box button decrease icon',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'increase-icon',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义输入框按钮增加图标',
+            'en-US': 'increase-icon',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义输入框按钮增加图标',
+            'en-US': 'custom input box button increase icon',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'prefix',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '输入框头部内容',
+            'en-US': 'Content as Input prefix',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框头部内容',
+            'en-US': 'content as Input prefix',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
+      },
+      {
+        name: 'suffix',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '输入框尾部内容',
+            'en-US': 'Content as Input suffix',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框尾部内容',
+            'en-US': 'content as Input suffix',
+          },
+        },
+        setter: {
+          componentName: 'SlotSetter',
+          initialValue: {
+            type: 'JSSlot',
+            value: [],
+          },
+        },
       },
     ],
     supports: {

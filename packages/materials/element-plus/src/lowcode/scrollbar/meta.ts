@@ -32,12 +32,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'height',
+            'zh-CN': '滚动条高度',
             'en-US': 'Height of scrollbar',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'height of scrollbar',
+            'zh-CN': '滚动条高度',
             'en-US': 'height of scrollbar',
           },
         },
@@ -56,12 +56,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'maxHeight',
+            'zh-CN': '滚动条最大高度',
             'en-US': 'Max height of scrollbar',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'max height of scrollbar',
+            'zh-CN': '滚动条最大高度',
             'en-US': 'max height of scrollbar',
           },
         },
@@ -80,12 +80,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'native',
+            'zh-CN': '是否使用原生滚动条样式',
             'en-US': 'native',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to use the native scrollbar style',
+            'zh-CN': '是否使用原生滚动条样式',
             'en-US': 'whether to use the native scrollbar style',
           },
         },
@@ -98,12 +98,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'wrapStyle',
+            'zh-CN': '包裹容器的自定义样式',
             'en-US': 'Style of wrap container',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'style of wrap container',
+            'zh-CN': '包裹容器的自定义样式',
             'en-US': 'style of wrap container',
           },
         },
@@ -122,12 +122,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'wrapClass',
+            'zh-CN': '包裹容器的自定义类名',
             'en-US': 'Class of wrap container',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'class of wrap container',
+            'zh-CN': '包裹容器的自定义类名',
             'en-US': 'class of wrap container',
           },
         },
@@ -139,12 +139,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'viewStyle',
+            'zh-CN': '视图的自定义样式',
             'en-US': 'Style of view',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'style of view',
+            'zh-CN': '视图的自定义样式',
             'en-US': 'style of view',
           },
         },
@@ -163,12 +163,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'viewClass',
+            'zh-CN': '视图的自定义类名',
             'en-US': 'Class of view',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'class of view',
+            'zh-CN': '视图的自定义类名',
             'en-US': 'class of view',
           },
         },
@@ -180,13 +180,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'noresize',
+            'zh-CN': '不响应容器尺寸变化',
             'en-US': 'noresize',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'do not respond to container size changes, if the container size does not change, it is better to set it to optimize performance',
+              '不响应容器尺寸变化，如果容器尺寸不会发生变化，最好设置它可以优化性能',
             'en-US':
               'do not respond to container size changes, if the container size does not change, it is better to set it to optimize performance',
           },
@@ -200,12 +200,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tag',
+            'zh-CN': '视图的元素标签',
             'en-US': 'tag',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'element tag of the view',
+            'zh-CN': '视图的元素标签',
             'en-US': 'element tag of the view',
           },
         },
@@ -218,12 +218,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'always',
+            'zh-CN': '滚动条总是显示',
             'en-US': 'Always show scrollbar',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'always show scrollbar',
+            'zh-CN': '滚动条总是显示',
             'en-US': 'always show scrollbar',
           },
         },
@@ -282,12 +282,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'minSize',
+            'zh-CN': '滚动条最小尺寸',
             'en-US': 'Minimum size of scrollbar',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'minimum size of scrollbar',
+            'zh-CN': '滚动条最小尺寸',
             'en-US': 'minimum size of scrollbar',
           },
         },
@@ -300,12 +300,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'id',
+            'zh-CN': '视图ID',
             'en-US': 'Id of view',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'id of view',
+            'zh-CN': '视图ID',
             'en-US': 'id of view',
           },
         },
@@ -317,12 +317,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'role',
+            'zh-CN': '视图的角色',
             'en-US': 'Role of view',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'role of view',
+            'zh-CN': '视图的角色',
             'en-US': 'role of view',
           },
         },
@@ -334,12 +334,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'ariaLabel',
+            'zh-CN': '视图的 aria-label',
             'en-US': 'Aria-label of view',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'aria-label of view',
+            'zh-CN': '视图的 aria-label',
             'en-US': 'aria-label of view',
           },
         },
@@ -356,7 +356,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'aria-orientation of view',
+            'zh-CN': '视图的 aria-orientation',
             'en-US': 'aria-orientation of view',
           },
         },
@@ -382,12 +382,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tabindex',
+            'zh-CN': '容器的tabindex',
             'en-US': 'Tabindex of wrap container',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'tabindex of wrap container',
+            'zh-CN': '容器的tabindex',
             'en-US': 'tabindex of wrap container',
           },
         },
@@ -406,12 +406,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'distance',
+            'zh-CN': '触发到达底部事件的距离',
             'en-US': 'distance',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'trigger end-reached event distance(px)',
+            'zh-CN': '触发到达底部事件的距离（像素）',
             'en-US': 'trigger end-reached event distance(px)',
           },
         },
@@ -438,7 +438,7 @@ const meta = {
           name: 'onEndReached',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the end of a scroll is triggered',
+            'zh-CN': '触发滚动结束时的触发器',
             'en-US': 'triggers when the end of a scroll is triggered',
           },
           template:

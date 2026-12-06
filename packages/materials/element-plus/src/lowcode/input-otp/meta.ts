@@ -32,13 +32,13 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
+            'zh-CN': 'OTP字段的值',
             'en-US': 'v-model',
           },
           tip: {
             type: 'i18n',
             'zh-CN':
-              'The value of the OTP fields. Since numbers must not have leading zeros, modelValue is allowed to be a number only during initialization.',
+              'OTP字段的值。由于数字不能有前导零，modelValue 仅在初始化期间允许为数字。',
             'en-US':
               'The value of the OTP fields. Since numbers must not have leading zeros, modelValue is allowed to be a number only during initialization.',
           },
@@ -58,12 +58,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'length',
+            'zh-CN': 'OTP字段长度',
             'en-US': 'The OTP fields length',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'The OTP fields length',
+            'zh-CN': 'OTP字段长度',
             'en-US': 'The OTP fields length',
           },
         },
@@ -76,12 +76,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validator',
+            'zh-CN': '自定义验证函数',
             'en-US': 'Custom validator function',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Custom validator function',
+            'zh-CN': '自定义验证函数',
             'en-US': 'Custom validator function',
           },
         },
@@ -111,7 +111,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Native inputmode attribute',
+            'zh-CN': '原生 inputmode 属性',
             'en-US': 'Native inputmode attribute',
           },
         },
@@ -123,12 +123,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': 'OTP字段类型',
             'en-US': 'type',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'The type of the OTP fields',
+            'zh-CN': 'OTP字段类型',
             'en-US': 'The type of the OTP fields',
           },
         },
@@ -159,12 +159,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
+            'zh-CN': 'OTP字段的尺寸',
             'en-US': 'size',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'The size of the OTP fields',
+            'zh-CN': 'OTP字段的尺寸',
             'en-US': 'The size of the OTP fields',
           },
         },
@@ -194,12 +194,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'mask',
+            'zh-CN': '是否启用密码模式',
             'en-US': 'mask',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Whether to enable password mode',
+            'zh-CN': '是否启用密码模式',
             'en-US': 'Whether to enable password mode',
           },
         },
@@ -211,12 +211,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '是否禁用OTP字段',
             'en-US': 'disabled',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Whether the OTP fields are disabled',
+            'zh-CN': '是否禁用OTP字段',
             'en-US': 'Whether the OTP fields are disabled',
           },
         },
@@ -228,12 +228,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'separator',
+            'zh-CN': 'OTP字段之间的分隔符',
             'en-US': 'separator',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'The separator between OTP fields',
+            'zh-CN': 'OTP字段之间的分隔符',
             'en-US': 'The separator between OTP fields',
           },
         },
@@ -252,12 +252,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validateEvent',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Whether to trigger form validation',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'Whether to trigger form validation',
           },
         },
@@ -275,7 +275,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Same as readonly in native input',
+            'zh-CN': '与原生输入中的 readonly 相同',
             'en-US': 'Same as readonly in native input',
           },
         },
@@ -288,12 +288,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'id',
+            'zh-CN': '原生 id 属性',
             'en-US': 'Native id attribute',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Native id attribute',
+            'zh-CN': '原生 id 属性',
             'en-US': 'Native id attribute',
           },
         },
@@ -310,7 +310,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'Native aria-label attribute',
+            'zh-CN': '原生 aria-label 属性',
             'en-US': 'Native aria-label attribute',
           },
         },

@@ -38,7 +38,6 @@ const meta = {
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'top',
       },
       {
         name: 'gutter',
@@ -86,7 +85,6 @@ const meta = {
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'start',
       },
       {
         name: 'wrap',

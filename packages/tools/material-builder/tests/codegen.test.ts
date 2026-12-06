@@ -82,6 +82,30 @@ export const version = packagesInfo.version
       },
     })
   })
+
+  it('reads the components whose library export a prop names', () => {
+    const entry = `export { Button } from 'ui'
+export { Icon } from './icon'
+`
+    const pkg = { dependencies: { ui: '1.0.0', '@scope/icons': '2.0.0' } }
+    const Icon = {
+      package: '@scope/icons',
+      exportProp: 'name',
+      exportNames: ['Star', 'Moon'],
+    }
+    expect(readCodegenManifest(entry, pkg, { Icon })).toEqual({
+      exports: { Button: { package: 'ui', exportName: 'Button' }, Icon },
+      styles: [],
+      dependencies: { ui: '1.0.0', '@scope/icons': '2.0.0' },
+    })
+  })
+
+  it('rejects a declared component the entry does not export', () => {
+    const Icon = { package: 'icons', exportProp: 'name', exportNames: ['Star'] }
+    expect(() =>
+      readCodegenManifest("export { Button } from 'ui'", {}, { Icon }),
+    ).toThrow('Icon')
+  })
 })
 
 it('writes the manifest into assets.json', async () => {
@@ -89,8 +113,11 @@ it('writes the manifest into assets.json', async () => {
   await buildMaterial({ root, clean: true })
   const assets = JSON.parse(await readFile(`${root}/dist/assets.json`, 'utf8'))
   expect(assets.packages.at(-1).codegen).toEqual({
-    exports: { XButton: { package: 'vue', exportName: 'Transition' } },
+    exports: {
+      XButton: { package: 'vue', exportName: 'Transition' },
+      XIcon: { package: 'icons', exportProp: 'type', exportNames: ['Star'] },
+    },
     styles: [],
-    dependencies: { vue: '^3.5.0' },
+    dependencies: { vue: '^3.5.0', icons: '1.0.0' },
   })
 }, 60_000)

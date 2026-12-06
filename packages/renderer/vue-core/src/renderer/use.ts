@@ -33,13 +33,7 @@ import type {
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Ref } from 'vue'
 import { computed, provide, reactive, toRaw } from 'vue'
-import type {
-  ComponentInstance,
-  Slot,
-  Slots,
-  VNode,
-  VueComponent,
-} from '../adapter'
+import type { Slot, Slots, VNode, VueComponent } from '../adapter'
 import { getAdapter, markScopedSlot } from '../adapter'
 import type { RendererContext } from '../context'
 import { getRendererContextKey, useRendererContext } from '../context'
@@ -116,8 +110,7 @@ export function useLeaf(
   /**
    * Props reporting a node's instances to the simulator, one per vnode key:
    * stable functions (a new one would count as a prop change and re-render
-   * the component). `ref` reports the instance, the unmounted hook its
-   * removal once it is gone.
+   * the component).
    */
   const instanceProps = new Map<
     string,
@@ -128,20 +121,13 @@ export function useLeaf(
     if (!entry) {
       const created = {
         schema,
-        props: {
-          ref: (inst: unknown) => {
-            if (inst) {
-              context.triggerCompGetCtx(
-                created.schema,
-                inst as ComponentInstance,
-              )
-            }
-          },
-          ...adapter.unmountedHook(() => {
+        props: adapter.instanceProps(
+          (inst) => context.triggerCompGetCtx(created.schema, inst),
+          () => {
             instanceProps.delete(key)
             context.triggerCompGetCtx(created.schema, null)
-          }),
-        },
+          },
+        ),
       }
       instanceProps.set(key, created)
       entry = created
@@ -236,16 +222,21 @@ export function useLeaf(
           ? instancePropsOf(key, nodeSchema)
           : undefined
       const isHtml = nodeSchema.componentName === HTML_CONTENT
-      const nodeProps = isHtml
+      const ownProps = isHtml
         ? {
             ...htmlContentProps(state.props),
             ...('html' in state.props && { html: state.props.html }),
           }
         : state.props
       const slots = isHtml ? {} : buildSlots(state.slots, ctx)
+      const nodeProps = buildProps(ownProps, ctx, extraProps)
+      // The canvas gives it a size to select it and drop into it
+      if (!slots.default && optsOutOfPlaceholder(target)) {
+        nodeProps.class = [nodeProps.class, 'lc-container-empty']
+      }
       return adapter.h(
         nodeComp!,
-        { ...buildProps(nodeProps, ctx, extraProps), key },
+        { ...nodeProps, key },
         // Passed slots make Vue update the component on every parent render
         Object.keys(slots).length ? slots : undefined,
       )
@@ -503,6 +494,15 @@ export function useLeaf(
     return parsedProps
   }
 
+  /** Whether a designer node is a container and takes the placeholder. */
+  const takesPlaceholder = (node: Node | null): node is Node =>
+    !!node?.isContainer() && !optsOutOfPlaceholder(node)
+
+  /** Whether the meta of a container says it takes no placeholder. */
+  const optsOutOfPlaceholder = (node: Node | null): boolean =>
+    !!node?.isContainer() &&
+    !!node.componentMeta?.getMetadata().configure.component?.noPlaceholder
+
   /**
    * Decorate the default slot: render a placeholder when it is empty to ease dragging
    *
@@ -556,10 +556,10 @@ export function useLeaf(
         // Skip slots whose data is null or undefined
         if (isNil(slotSchema)) return prev
 
-        // Skip an empty default slot when the node is not a container
+        // Skip an empty default slot when it shows no placeholder
         if (
           isDefaultSlot &&
-          !node?.isContainer() &&
+          !takesPlaceholder(node) &&
           Array.isArray(slotSchema) &&
           slotSchema.length === 0
         )
@@ -600,7 +600,7 @@ export function useLeaf(
         if (params?.length) markScopedSlot(renderSlot)
 
         prev[next] =
-          isDefaultSlot && isDesignMode && node?.isContainer()
+          isDefaultSlot && isDesignMode && takesPlaceholder(node)
             ? decorateDefaultSlot(renderSlot, node, scope) // Decorate the default slot for container nodes in design mode
             : renderSlot
 

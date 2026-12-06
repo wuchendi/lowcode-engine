@@ -156,7 +156,7 @@ const meta = {
         defaultValue: 'end',
       },
       {
-        name: 'actionv',
+        name: 'action',
         title: {
           label: {
             type: 'i18n',

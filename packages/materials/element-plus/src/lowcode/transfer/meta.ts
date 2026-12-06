@@ -36,7 +36,17 @@ const meta = {
             'en-US': 'binding value',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -53,7 +63,59 @@ const meta = {
             'en-US': 'data source',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"label":"选项"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -273,7 +335,17 @@ const meta = {
               'key array of initially checked data items of the left list',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -291,7 +363,17 @@ const meta = {
               'key array of initially checked data items of the right list',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -317,12 +399,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'virtualScroll',
+            'zh-CN': '是否为大数据启用虚拟滚动',
             'en-US': 'virtualScroll',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to enable virtual scrolling',
+            'zh-CN': '是否为大数据启用虚拟滚动',
             'en-US': 'whether to enable virtual scrolling',
           },
         },
@@ -335,12 +417,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'itemSize',
+            'zh-CN': '虚拟滚动的节点高度',
             'en-US': 'itemSize',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'item height for virtual scrolling',
+            'zh-CN': '虚拟滚动的节点高度 (px)',
             'en-US': 'item height for virtual scrolling',
           },
         },
@@ -402,8 +484,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'content when left panel is empty or when no data matches the filter',
+            'zh-CN': '左侧面板为空或没有数据符合筛选条件时的内容',
             'en-US':
               'content when left panel is empty or when no data matches the filter',
           },
@@ -426,8 +507,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN':
-              'content when right panel is empty or when no data matches the filter',
+            'zh-CN': '右侧面板为空或没有数据符合筛选条件时的内容',
             'en-US':
               'content when right panel is empty or when no data matches the filter',
           },

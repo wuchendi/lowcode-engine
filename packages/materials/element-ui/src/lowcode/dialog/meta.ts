@@ -43,7 +43,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'title',
@@ -391,6 +390,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       isModal: true,
     },
   },
@@ -405,6 +405,7 @@ const meta = {
       schema: {
         componentName: 'ElDialog',
         props: {},
+        children: '对话框',
       },
     },
   ],

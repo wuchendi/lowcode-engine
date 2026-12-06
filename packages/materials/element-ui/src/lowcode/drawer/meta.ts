@@ -278,7 +278,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'wrapperClosable',
@@ -369,6 +368,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       isModal: true,
     },
   },
@@ -383,6 +383,7 @@ const meta = {
       schema: {
         componentName: 'ElDrawer',
         props: {},
+        children: '抽屉',
       },
     },
   ],

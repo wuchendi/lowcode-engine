@@ -71,7 +71,131 @@ const meta = {
             'en-US': 'Coupon list',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"id":Math.random().toString(36).slice(2, 8),"name":"优惠券","condition":"无门槛","value":150,"valueDesc":"1.5","unitDesc":"元","startAt":1489104000,"endAt":1914592000})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '名称',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'condition',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '满减条件',
+                          'en-US': 'Condition',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '优惠金额（分）',
+                          'en-US': 'Value (cents)',
+                        },
+                        setter: 'NumberSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'valueDesc',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '优惠文案',
+                          'en-US': 'Value text',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'id',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'ID',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'unitDesc',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '单位文案',
+                          'en-US': 'Unit',
+                        },
+                        setter: 'StringSetter',
+                      },
+                      {
+                        name: 'startAt',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '开始时间戳（秒）',
+                          'en-US': 'Start (seconds)',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'endAt',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '结束时间戳（秒）',
+                          'en-US': 'End (seconds)',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'description',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '描述',
+                          'en-US': 'Description',
+                        },
+                        setter: 'StringSetter',
+                      },
+                      {
+                        name: 'reason',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '不可用原因',
+                          'en-US': 'Reason',
+                        },
+                        setter: 'StringSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -88,7 +212,131 @@ const meta = {
             'en-US': 'Disabled coupon list',
           },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"id":Math.random().toString(36).slice(2, 8),"name":"优惠券","condition":"无门槛","value":150,"valueDesc":"1.5","unitDesc":"元","startAt":1489104000,"endAt":1914592000})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '名称',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'condition',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '满减条件',
+                          'en-US': 'Condition',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '优惠金额（分）',
+                          'en-US': 'Value (cents)',
+                        },
+                        setter: 'NumberSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'valueDesc',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '优惠文案',
+                          'en-US': 'Value text',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'id',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'ID',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                      },
+                      {
+                        name: 'unitDesc',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '单位文案',
+                          'en-US': 'Unit',
+                        },
+                        setter: 'StringSetter',
+                      },
+                      {
+                        name: 'startAt',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '开始时间戳（秒）',
+                          'en-US': 'Start (seconds)',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'endAt',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '结束时间戳（秒）',
+                          'en-US': 'End (seconds)',
+                        },
+                        setter: 'NumberSetter',
+                      },
+                      {
+                        name: 'description',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '描述',
+                          'en-US': 'Description',
+                        },
+                        setter: 'StringSetter',
+                      },
+                      {
+                        name: 'reason',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '不可用原因',
+                          'en-US': 'Reason',
+                        },
+                        setter: 'StringSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -336,7 +584,7 @@ const meta = {
         defaultValue: true,
       },
       {
-        name: 'list-footerv',
+        name: 'list-footer',
         title: {
           label: {
             type: 'i18n',
@@ -358,12 +606,12 @@ const meta = {
         },
       },
       {
-        name: 'disabled-list-footerv',
+        name: 'disabled-list-footer',
         title: {
           label: {
             type: 'i18n',
             'zh-CN': '不可用优惠券列表底部',
-            'en-US': 'disabled-list-footerv',
+            'en-US': 'disabled-list-footer',
           },
           tip: {
             type: 'i18n',

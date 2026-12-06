@@ -84,7 +84,7 @@ const meta = {
             'en-US': 'Default value of color',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
       {
@@ -243,7 +243,6 @@ const meta = {
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'single',
       },
       {
         name: 'open',
@@ -276,7 +275,79 @@ const meta = {
             'en-US': 'Preset colors',
           },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  label: '预设',
+                  colors: ['#1677ff', '#52c41a'],
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'colors',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '颜色',
+                          'en-US': 'Colors',
+                        },
+                        setter: [
+                          {
+                            componentName: 'ArraySetter',
+                            props: {
+                              itemSetter: 'ColorSetter',
+                            },
+                          },
+                          {
+                            componentName: 'JsonSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'defaultOpen',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '默认展开',
+                          'en-US': 'Default open',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -441,7 +512,7 @@ const meta = {
             'en-US': 'Value of color',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
     ],

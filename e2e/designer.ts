@@ -104,6 +104,62 @@ export function showPanel(page: Page, name: string) {
   )
 }
 
+/** The nodes of a component in the page: parent and size on the canvas. */
+export function nodesOf(page: Page, name: string) {
+  return page.evaluate((name) => {
+    const nodes: any[] = []
+    window.LowCodeEngine.project.currentDocument.nodesMap.forEach(
+      (node: any) => {
+        if (node.componentName === name) nodes.push(node)
+      },
+    )
+    return nodes.map((node) => {
+      const rect = node.getRect()
+      return {
+        id: node.id as string,
+        parent: node.parent?.componentName as string,
+        rect: rect && {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height,
+        },
+      }
+    })
+  }, name)
+}
+
+/**
+ * Drags a component from the components pane onto the page, or onto `target`
+ * on its canvas.
+ */
+export async function drag(page: Page, name: string, target?: Locator) {
+  await showPanel(page, 'componentsPane')
+  const pane = page.locator('.lowcode-component-panel')
+  await pane.getByPlaceholder('搜索组件').fill(name)
+  // The results replace the tabs; debounced, they first keep the categories
+  // without a match, which push the snippet down
+  await expect(pane.locator('.lowcode-component-tabs')).toHaveCount(0)
+  await expect(
+    pane
+      .locator('.lowcode-component-category')
+      .filter({ hasNot: page.locator('.snippet') }),
+  ).toHaveCount(0)
+  await pane.locator(`.snippet[data-id="${name}_0"]`).hover()
+  await page.mouse.down()
+  const canvas = await page
+    .locator('iframe.lc-simulator-content-frame')
+    .boundingBox()
+  const rect = target && (await target.boundingBox())
+  if (!canvas || (target && !rect)) throw new Error('Nowhere to drop')
+  const x = rect ? rect.x + rect.width / 2 : canvas.x + canvas.width / 2
+  const y = rect ? rect.y + rect.height / 2 : canvas.y + 100
+  await page.mouse.move(x, y + 20, { steps: 10 })
+  await page.mouse.move(x, y, { steps: 5 })
+  await expect(page.locator('.lc-insertion')).toBeVisible()
+  await page.mouse.up()
+}
+
 /** Clicks a tab of the settings pane, by its text. */
 export function settingsTab(page: Page, name: string) {
   return page

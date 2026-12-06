@@ -56,7 +56,6 @@ const meta = {
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'disabled',
@@ -115,7 +114,7 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['ARadio', 'ARadioGroup'],
+        parentWhitelist: ['ARadioGroup'],
       },
     },
   },

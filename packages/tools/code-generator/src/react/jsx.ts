@@ -234,6 +234,13 @@ export class JsxBuilder {
       return { kind: 'expression', code: this.fragment(schema.children) }
     }
 
+    const named = this.resolver.named(schema)
+    if (!named.node) {
+      this.warn(named.warning)
+      return null
+    }
+    schema = named.node
+
     const hasCondition = conditional(schema)
     const fragment = this.fragmentChildren(schema)
     // The renderer evaluates the condition of a loop node for each item

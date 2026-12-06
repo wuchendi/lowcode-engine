@@ -42,7 +42,7 @@ const meta = {
             'en-US': 'binding value',
           },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
       {
@@ -68,12 +68,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'clearable',
+            'zh-CN': '文本框可输入',
             'en-US': 'clearable',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether to show clear button',
+            'zh-CN': '文本框可输入',
             'en-US': 'whether to show clear button',
           },
         },
@@ -231,7 +231,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': "custom style for ColorPicker's dropdown",
+            'zh-CN': 'ColorPicker 下拉面板的自定义样式',
             'en-US': "custom style for ColorPicker's dropdown",
           },
         },
@@ -261,7 +261,10 @@ const meta = {
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'ColorSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -322,7 +325,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'ColorPicker aria-label',
+            'zh-CN': 'ColorPicker 的 aria-label',
             'en-US': 'ColorPicker aria-label',
           },
         },
@@ -334,12 +337,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'emptyValues',
+            'zh-CN': '组件的空值配置',
             'en-US': 'Empty values of component',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'empty values of component, see config-provider',
+            'zh-CN': '组件的空值配置， 参考config-provider',
             'en-US': 'empty values of component, see config-provider',
           },
         },
@@ -351,12 +354,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'valueOnClear',
+            'zh-CN': '清空选项的值',
             'en-US': 'Clear return value',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'clear return value, see config-provider',
+            'zh-CN': '清空选项的值， 参考config-provider',
             'en-US': 'clear return value, see config-provider',
           },
         },
@@ -403,7 +406,7 @@ const meta = {
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'whether color-picker popper is teleported to the body',
+            'zh-CN': '是否将 popover 的下拉列表渲染至 body 下',
             'en-US': 'whether color-picker popper is teleported to the body',
           },
         },
@@ -422,7 +425,7 @@ const meta = {
           tip: {
             type: 'i18n',
             'zh-CN':
-              'when color-picker inactive and persistent is false, the color panel will be destroyed',
+              '当颜色选择器未激活且 persistent 为 false 时，颜色面板将被销毁。',
             'en-US':
               'when color-picker inactive and persistent is false, the color panel will be destroyed',
           },
@@ -436,12 +439,12 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'appendTo',
+            'zh-CN': '挂载到哪个 DOM 元素',
             'en-US': 'appendTo',
           },
           tip: {
             type: 'i18n',
-            'zh-CN': 'which element the color-picker panel appends to',
+            'zh-CN': '挂载到哪个 DOM 元素',
             'en-US': 'which element the color-picker panel appends to',
           },
         },
@@ -477,7 +480,7 @@ const meta = {
           name: 'onFocus',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when Component focuses',
+            'zh-CN': '当获得焦点时触发',
             'en-US': 'triggers when Component focuses',
           },
           template:
@@ -487,7 +490,7 @@ const meta = {
           name: 'onBlur',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when Component blurs',
+            'zh-CN': '当失去焦点时触发',
             'en-US': 'triggers when Component blurs',
           },
           template:
@@ -497,7 +500,7 @@ const meta = {
           name: 'onClear',
           description: {
             type: 'i18n',
-            'zh-CN': 'triggers when the clear button is clicked',
+            'zh-CN': '当点击清除按钮时触发',
             'en-US': 'triggers when the clear button is clicked',
           },
           template:

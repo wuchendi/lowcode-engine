@@ -94,6 +94,8 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
+      noPlaceholder: true,
       nestingRule: {
         parentWhitelist: ['AMenu', 'AMenuItemGroup'],
       },

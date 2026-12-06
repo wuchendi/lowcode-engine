@@ -210,7 +210,7 @@ const meta = {
         defaultValue: false,
       },
       {
-        name: 'pagev',
+        name: 'page',
         title: {
           label: {
             type: 'i18n',
@@ -232,7 +232,7 @@ const meta = {
         },
       },
       {
-        name: 'prev-textv',
+        name: 'prev-text',
         title: {
           label: {
             type: 'i18n',
@@ -254,7 +254,7 @@ const meta = {
         },
       },
       {
-        name: 'next-textv',
+        name: 'next-text',
         title: {
           label: {
             type: 'i18n',

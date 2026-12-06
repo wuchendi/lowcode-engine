@@ -5,7 +5,7 @@ import type { InlineConfig, PluginOption, Rolldown } from 'vite'
 import { build, loadConfigFromFile, preview } from 'vite'
 import { createAssets } from './assets'
 import type { CodegenManifest } from './codegen'
-import { readCodegenManifest } from './codegen'
+import { materialManifest } from './codegen'
 import { writeMetaEntry } from './entries'
 import { globals } from './globals'
 import type {
@@ -84,7 +84,7 @@ async function createContext(
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
 
   const entry = resolve(root, options.entry ?? 'src/index.ts')
-  const manifest = readCodegenManifest(await readFile(entry, 'utf8'), pkg)
+  const manifest = materialManifest(entry, pkg)
   return {
     root,
     mode: resolvedMode,
