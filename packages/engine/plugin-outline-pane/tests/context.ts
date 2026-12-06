@@ -29,11 +29,11 @@ const metas: IPublicTypeComponentMetadata[] = [
 ]
 
 /** A designer with a project and the plugin context the outline receives. */
-export function createContext() {
+export function createContext(extraMetas: IPublicTypeComponentMetadata[] = []) {
   const editor = new Editor()
   const designer = new Designer({ editor, shellModelFactory })
   editor.set('designer' as any, designer)
-  designer.buildComponentMetasMap(metas)
+  designer.buildComponentMetasMap([...metas, ...extraMetas])
   const project = new Project(designer.project)
   editor.set('project', project)
   const ctx = {
@@ -67,8 +67,11 @@ export function pageSchema(id = 'root'): IPublicTypeRootSchema {
 }
 
 /** A tree master on a document opened from `schema`, and lookups into it. */
-export function createTree(schema: IPublicTypeRootSchema = pageSchema()) {
-  const context = createContext()
+export function createTree(
+  schema: IPublicTypeRootSchema = pageSchema(),
+  extraMetas: IPublicTypeComponentMetadata[] = [],
+) {
+  const context = createContext(extraMetas)
   const doc = context.project.openDocument(schema)!
   const master = new TreeMaster(context.ctx, {})
   const tree = master.currentTree!

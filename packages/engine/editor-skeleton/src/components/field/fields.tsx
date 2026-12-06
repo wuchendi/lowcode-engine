@@ -1,4 +1,4 @@
-import { Title } from '@cdlab996/lowcode-editor-core'
+import { intl as intlData, Title } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelEditor,
   IPublicTypeTitleContent,
@@ -11,7 +11,7 @@ import type { PopupPipe } from '../popup'
 import { PopupContext } from '../popup'
 import './index.css'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons'
-import { Logger } from '@cdlab996/lowcode-utils'
+import { isI18nData, Logger } from '@cdlab996/lowcode-utils'
 import { Collapse } from 'antd'
 import { intl } from '../../locale'
 import InlineTip from './inlinetip'
@@ -126,43 +126,25 @@ export class Field extends Component<FieldProps> {
   }
 
   getTipContent(propName: string, tip?: any): any {
-    let tipContent = (
+    const description = isI18nData(tip)
+      ? intlData(tip)
+      : isObject(tip)
+        ? intlData((tip as any).content)
+        : tip
+    return (
       <div>
         <div>
           {intl('Attribute: ')}
           {propName}
         </div>
+        {description ? (
+          <div>
+            {intl('Description: ')}
+            {description}
+          </div>
+        ) : null}
       </div>
     )
-
-    if (isObject(tip)) {
-      tipContent = (
-        <div>
-          <div>
-            {intl('Attribute: ')}
-            {propName}
-          </div>
-          <div>
-            {intl('Description: ')}
-            {(tip as any).content}
-          </div>
-        </div>
-      )
-    } else if (tip) {
-      tipContent = (
-        <div>
-          <div>
-            {intl('Attribute: ')}
-            {propName}
-          </div>
-          <div>
-            {intl('Description: ')}
-            {tip}
-          </div>
-        </div>
-      )
-    }
-    return tipContent
   }
 
   clickHandler(event?: MouseEvent) {

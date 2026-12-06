@@ -14,14 +14,13 @@ import type {
   StandardComponentMeta,
   Text,
 } from '../utils/transform'
-import transform, { createI18n, getTextReader } from '../utils/transform'
+import transform, { i18n, t } from '../utils/transform'
 import '../index.css'
 
 const store = new ComponentManager()
 
 interface ComponentPaneProps {
   pluginContext: IPublicModelPluginContext
-  lang?: string
 }
 
 interface ComponentPaneState {
@@ -36,10 +35,6 @@ export default class ComponentPane extends React.Component<
 > {
   static displayName = 'LowcodeComponentPane'
 
-  static defaultProps = {
-    lang: 'zh_CN',
-  }
-
   state: ComponentPaneState = {
     groups: [],
     filter: [],
@@ -48,17 +43,37 @@ export default class ComponentPane extends React.Component<
 
   store = store
 
-  t: (input?: Text) => string
-
-  getStrKeywords: (keywords: Text[]) => string
-
   getKeyToSearch(c: StandardComponentMeta | SnippetMeta) {
-    const strTitle = this.t(c.title)
-    const strComponentName = this.t((c as SnippetMeta).schema?.componentName)
-    const strDescription = 'description' in c ? this.t(c.description) : ''
+    const strTitle = t(c.title)
+    const strComponentName = t(
+      (c as SnippetMeta).schema?.componentName ?? c.componentName,
+    )
+    const strDescription = 'description' in c ? t(c.description) : ''
     const strKeywords =
       'keywords' in c ? this.getStrKeywords(c.keywords || []) : ''
     return `${strTitle}#${strComponentName}#${strDescription}#${strKeywords}`.toLowerCase()
+  }
+
+  getStrKeywords(keywords: Text[]): string {
+    if (typeof keywords === 'string') {
+      return keywords
+    }
+    if (keywords && Array.isArray(keywords) && keywords.length) {
+      return keywords.map(t).join('-')
+    }
+    return ''
+  }
+
+  /** Whether `snippet` of `component` matches `keyword`. */
+  snippetMatches(
+    component: StandardComponentMeta,
+    snippet: SnippetMeta,
+    keyword: string,
+  ) {
+    return (
+      this.getKeyToSearch(component).includes(keyword) ||
+      this.getKeyToSearch(snippet).includes(keyword)
+    )
   }
 
   getFilteredComponents: () => void = debounce(() => {
@@ -75,15 +90,11 @@ export default class ComponentPane extends React.Component<
       categories: group.categories
         .map((category) => ({
           ...category,
-          components: category.components.filter((c) => {
-            let keyToSearch = this.getKeyToSearch(c)
-            if (c.snippets) {
-              c.snippets.map((item) => {
-                keyToSearch += `_${this.getKeyToSearch(item)}`
-              })
-            }
-            return keyToSearch.includes(keyword)
-          }),
+          components: category.components.filter((c) =>
+            (c.snippets || []).some((snippet) =>
+              this.snippetMatches(c, snippet, keyword),
+            ),
+          ),
         }))
         .filter((c) => c?.components?.length),
     }))
@@ -92,20 +103,6 @@ export default class ComponentPane extends React.Component<
       filter,
     })
   }, 200)
-
-  constructor(props) {
-    super(props)
-    this.t = getTextReader(props.lang)
-    this.getStrKeywords = (keywords: Text[]): string => {
-      if (typeof keywords === 'string') {
-        return keywords
-      }
-      if (keywords && Array.isArray(keywords) && keywords.length) {
-        return keywords.map((keyword) => this.t(keyword)).join('-')
-      }
-      return ''
-    }
-  }
 
   private disposeAssets?: () => void
 
@@ -126,7 +123,7 @@ export default class ComponentPane extends React.Component<
   initComponentList() {
     const rawData = this.props.pluginContext.material.getAssets()
 
-    const meta = transform(rawData, this.t)
+    const meta = transform(rawData)
 
     const { groups, snippets } = meta
 
@@ -195,8 +192,8 @@ export default class ComponentPane extends React.Component<
       <div className="tw:flex tw:flex-auto tw:flex-col tw:items-center tw:justify-center">
         <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={false} />
         <div className="tw:leading-loose">
-          {this.t(
-            createI18n(
+          {t(
+            i18n(
               '暂无组件，请在物料站点添加',
               'No components, please add materials',
             ),
@@ -227,19 +224,17 @@ export default class ComponentPane extends React.Component<
             {
               return categories.map((category) => {
                 const { components } = category
-                const cname = this.t(category.name)
+                const cname = t(category.name)
                 return (
                   <Category key={cname} name={cname}>
                     <List>
                       {components.map((component) => {
-                        const { componentName, snippets = [] } = component
+                        const { snippets = [] } = component
                         return snippets
                           .filter(
                             (snippet) =>
                               snippet.id &&
-                              this.getKeyToSearch(snippet)
-                                .toLowerCase()
-                                .includes(keyword),
+                              this.snippetMatches(component, snippet, keyword),
                           )
                           .map((snippet) => {
                             return (
@@ -251,8 +246,7 @@ export default class ComponentPane extends React.Component<
                                     snippets: [snippet],
                                   } as StandardComponentMeta
                                 }
-                                key={`${this.t(group.name)}_${this.t(componentName)}_${this.t(snippet.title)}`}
-                                t={this.t}
+                                key={snippet.id}
                               />
                             )
                           })
@@ -273,18 +267,18 @@ export default class ComponentPane extends React.Component<
         items={filter.map((group) => {
           const { categories } = group
           return {
-            key: this.t(group.name),
-            label: this.t(group.name),
+            key: t(group.name),
+            label: t(group.name),
             children: (
               <div ref={this.registerAdditive}>
                 {categories.map((category) => {
                   const { components } = category
-                  const cname = this.t(category.name)
+                  const cname = t(category.name)
                   return (
                     <Category key={cname} name={cname}>
                       <List>
                         {components.map((component) => {
-                          const { componentName, snippets = [] } = component
+                          const { snippets = [] } = component
                           return snippets
                             .filter((snippet) => snippet.id)
                             .map((snippet) => {
@@ -298,8 +292,7 @@ export default class ComponentPane extends React.Component<
                                       snippets: [snippet],
                                     } as StandardComponentMeta
                                   }
-                                  t={this.t}
-                                  key={`${this.t(group.name)}_${this.t(componentName)}_${this.t(snippet.title)}`}
+                                  key={snippet.id}
                                 />
                               )
                             })
@@ -321,7 +314,7 @@ export default class ComponentPane extends React.Component<
       <div className="lowcode-component-panel tw:flex tw:h-full tw:flex-col tw:border-t tw:border-transparent">
         <div className="tw:mx-4 tw:my-3 tw:shrink-0">
           <Input
-            placeholder={this.t(createI18n('搜索组件', 'Search components'))}
+            placeholder={t(i18n('搜索组件', 'Search components'))}
             prefix={<SearchOutlined />}
             allowClear
             autoFocus

@@ -62,7 +62,7 @@ const TEMPLATE = 'onClick(event,${extParams}){\n  console.log(event)\n}'
 let container: HTMLDivElement
 let root: Root
 
-function open(isEdit = false) {
+function open(isEdit = false, configEventData: object = {}) {
   act(() => {
     event.emit(
       'common:eventBindDialog.openDialog',
@@ -71,7 +71,7 @@ function open(isEdit = false) {
       '',
       isEdit,
       'onClick',
-      { template: TEMPLATE },
+      { template: TEMPLATE, ...configEventData },
     )
   })
 }
@@ -170,7 +170,11 @@ describe('EventBindDialog', () => {
 
   it('renders only en-US texts in English', () => {
     engine.locale = 'en-US'
-    open()
+    // the dialog shows no material text: the event description stays out
+    open(false, {
+      name: 'onClick',
+      description: { type: 'i18n', 'zh-CN': '点击时', 'en-US': 'On Click' },
+    })
     const modal = document
       .querySelector('.ant-modal')!
       .cloneNode(true) as Element
@@ -189,5 +193,6 @@ describe('EventBindDialog', () => {
       expect(text).toContain(label)
     }
     expect(text).not.toMatch(/[\u4e00-\u9fff]/)
+    expect(text).not.toContain('[object Object]')
   })
 })

@@ -1,15 +1,11 @@
 import { AppstoreOutlined } from '@ant-design/icons'
 import { Card, Typography } from 'antd'
 import React from 'react'
-import type {
-  SnippetMeta,
-  StandardComponentMeta,
-  Text,
-} from '../../utils/transform'
+import type { SnippetMeta, StandardComponentMeta } from '../../utils/transform'
+import { t } from '../../utils/transform'
 
 interface Props {
   data: StandardComponentMeta
-  t: (input: Text) => string
 }
 
 interface State {
@@ -32,13 +28,6 @@ export default class Component extends React.Component<Props, State> {
 
   state: State = {
     icon: '',
-  }
-
-  t: (s) => string
-
-  constructor(props) {
-    super(props)
-    this.t = props.t
   }
 
   renderIcon() {
@@ -70,14 +59,14 @@ export default class Component extends React.Component<Props, State> {
         className="snippet"
         style={{ width: '33.33%', height: 114, padding: 14 }}
         data-id={snippet?.id}
-        title={this.t(title)}
+        title={t(title)}
       >
         <div className="tw:flex tw:h-full tw:flex-col tw:items-center tw:justify-between">
           <div className="tw:flex tw:size-14 tw:items-center tw:justify-center">
             {this.renderIcon()}
           </div>
           <Typography.Text ellipsis className="tw:w-full tw:text-center">
-            {this.t(title)}
+            {t(title)}
           </Typography.Text>
         </div>
       </Card.Grid>

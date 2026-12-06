@@ -1,11 +1,15 @@
-import type { Locator, Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import type { Runtime } from './designer'
 import {
+  CJK,
   clearPage,
   DIALOG,
   expect,
+  expectNoChinese,
+  hoverTooltips,
   insert,
   openDesigner,
+  settingsTab,
   showPanel,
   test,
   textNode,
@@ -17,58 +21,6 @@ import {
  * material titles, component names, the sample page in the canvas and its
  * i18n data.
  */
-
-const CJK = /[一-鿿]/
-
-/** Visible texts, titles, placeholders and labels of the elements. */
-async function chineseTexts(locator: Locator) {
-  await expect(locator.first()).toBeVisible()
-  const texts = await locator.evaluateAll((elements) =>
-    elements.flatMap((element) => {
-      const labelled = [
-        element,
-        ...element.querySelectorAll('[title], [placeholder], [aria-label]'),
-      ]
-      return [
-        (element as HTMLElement).innerText,
-        ...labelled.flatMap((item) =>
-          ['title', 'placeholder', 'aria-label'].map(
-            (name) => item.getAttribute(name) ?? '',
-          ),
-        ),
-      ]
-    }),
-  )
-  return texts
-    .flatMap((text) => text.split('\n'))
-    .filter((text) => CJK.test(text))
-}
-
-async function expectNoChinese(locator: Locator) {
-  expect(await chineseTexts(locator)).toEqual([])
-}
-
-/** Tooltips of a designer: antd's and the engine's own. */
-const TOOLTIP = '.ant-tooltip:visible, .lc-tip:visible'
-
-/** Texts of the tooltips shown by hovering each of `targets`. */
-async function hoverTooltips(page: Page, targets: Locator) {
-  const tips: string[] = []
-  for (const target of await targets.all()) {
-    await page.mouse.move(0, 0)
-    await expect(page.locator(TOOLTIP)).toHaveCount(0)
-    await target.hover()
-    // Not every target has a tooltip
-    await page
-      .locator(TOOLTIP)
-      .first()
-      .waitFor({ timeout: 2000 })
-      .catch(() => {})
-    tips.push(...(await page.locator(TOOLTIP).allInnerTexts()))
-  }
-  await page.mouse.move(0, 0)
-  return tips
-}
 
 /** A panel of the skeleton showing `content`. */
 function panel(page: Page, content: string) {
@@ -139,13 +91,6 @@ async function selectNode(page: Page, runtime: Runtime) {
   await page.evaluate(() =>
     window.LowCodeEngine.project.currentDocument.root.children.get(0).select(),
   )
-}
-
-function settingsTab(page: Page, name: string) {
-  return page
-    .locator('.lc-settings-main .ant-tabs-tab', { hasText: name })
-    .first()
-    .click()
 }
 
 test.describe('the designer in English', () => {

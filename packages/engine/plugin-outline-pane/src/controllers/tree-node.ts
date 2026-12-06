@@ -144,9 +144,7 @@ export default class TreeNode {
       return title
     }
     if (isI18nData(title)) {
-      const currentLocale = this.pluginContext.getLocale()
-      const currentTitle = title[currentLocale]
-      return currentTitle
+      return this.pluginContext.common.utils.intl(title)
     }
     return this.node.componentName
   }

@@ -1,5 +1,5 @@
-import type { Frame, Page } from '@playwright/test'
-import { test as base } from '@playwright/test'
+import type { Frame, Locator, Page } from '@playwright/test'
+import { test as base, expect } from '@playwright/test'
 
 export { expect } from '@playwright/test'
 
@@ -102,6 +102,68 @@ export function showPanel(page: Page, name: string) {
     (name) => window.LowCodeEngine.skeleton.showPanel(name),
     name,
   )
+}
+
+/** Clicks a tab of the settings pane, by its text. */
+export function settingsTab(page: Page, name: string) {
+  return page
+    .locator('.lc-settings-main .ant-tabs-tab', { hasText: name })
+    .first()
+    .click()
+}
+
+/** Chinese characters. */
+export const CJK = /[一-鿿]/
+
+/** Visible texts, titles, placeholders and labels of the elements. */
+async function chineseTexts(locator: Locator) {
+  await expect(locator.first()).toBeVisible()
+  const texts = await locator.evaluateAll((elements) =>
+    elements.flatMap((element) => {
+      const labelled = [
+        element,
+        ...element.querySelectorAll('[title], [placeholder], [aria-label]'),
+      ]
+      return [
+        (element as HTMLElement).innerText,
+        ...labelled.flatMap((item) =>
+          ['title', 'placeholder', 'aria-label'].map(
+            (name) => item.getAttribute(name) ?? '',
+          ),
+        ),
+      ]
+    }),
+  )
+  return texts
+    .flatMap((text) => text.split('\n'))
+    .filter((text) => CJK.test(text))
+}
+
+/** Expects no Chinese in the texts of the elements. */
+export async function expectNoChinese(locator: Locator) {
+  expect(await chineseTexts(locator)).toEqual([])
+}
+
+/** Tooltips of a designer: antd's and the engine's own. */
+export const TOOLTIP = '.ant-tooltip:visible, .lc-tip:visible'
+
+/** Texts of the tooltips shown by hovering each of `targets`. */
+export async function hoverTooltips(page: Page, targets: Locator) {
+  const tips: string[] = []
+  for (const target of await targets.all()) {
+    await page.mouse.move(0, 0)
+    await expect(page.locator(TOOLTIP)).toHaveCount(0)
+    await target.hover()
+    // Not every target has a tooltip
+    await page
+      .locator(TOOLTIP)
+      .first()
+      .waitFor({ timeout: 2000 })
+      .catch(() => {})
+    tips.push(...(await page.locator(TOOLTIP).allInnerTexts()))
+  }
+  await page.mouse.move(0, 0)
+  return tips
 }
 
 /** A button of the top bar, by its text. */

@@ -1,4 +1,5 @@
 import { BlockOutlined, DeleteOutlined } from '@ant-design/icons'
+import { common } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelNode,
   IPublicModelPluginContext,
@@ -20,9 +21,15 @@ const changed = () => {
   for (const listener of listeners) listener()
 }
 
+/** The node title in the designer locale, or its component name. */
+export function defaultBlockName(node: IPublicModelNode) {
+  const title = common.utils.intl(node.title)
+  return typeof title === 'string' && title ? title : node.componentName
+}
+
 /** Asks for a name and saves the node as a block. */
 function saveAsBlock(store: BlockStore, node: IPublicModelNode) {
-  let name = node.title ? String(node.title) : node.componentName
+  let name = defaultBlockName(node)
   // OK is disabled while the name is empty
   const dialog = Modal.confirm({
     centered: true,

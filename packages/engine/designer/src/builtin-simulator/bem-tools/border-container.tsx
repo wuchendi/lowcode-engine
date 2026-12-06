@@ -1,6 +1,6 @@
 import {
   computed,
-  globalLocale,
+  intl as intlData,
   makeObservable,
   observer,
   Title,
@@ -47,11 +47,10 @@ export class BorderContainerInstance extends PureComponent<{
   }
 }
 
-function getTitle(title: string | IPublicTypeI18nData | ReactElement) {
+export function getTitle(title: string | IPublicTypeI18nData | ReactElement) {
   if (typeof title === 'string') return title
   if (isI18nData(title)) {
-    const locale = globalLocale.getLocale() || 'zh-CN'
-    return intl('Drop into {title}', { title: title[locale] })
+    return intl('Drop into {title}', { title: intlData(title) })
   }
   return ''
 }

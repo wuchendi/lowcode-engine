@@ -29,6 +29,7 @@ vi.mock('@cdlab996/lowcode-engine', () => {
         bus.on(name, listener),
       off: (name: string, listener: (...args: unknown[]) => void) =>
         bus.off(name, listener),
+      emit: (name: string, ...args: unknown[]) => bus.emit(name, ...args),
     },
     project: { exportSchema: () => ({ componentsTree: [{}] }) },
     skeleton: { showPanel() {} },
@@ -61,7 +62,12 @@ function renderEventMenu(description: unknown) {
     act(() => root.unmount())
     container.remove()
   }
-  return container.querySelector('.event-menu-helper')?.textContent
+  return container
+}
+
+function renderEventMenuHelper(description: unknown) {
+  return renderEventMenu(description).querySelector('.event-menu-helper')
+    ?.textContent
 }
 
 const clickDescription = {
@@ -73,16 +79,30 @@ const clickDescription = {
 describe('EventsSetter event descriptions', () => {
   it('renders an i18n description in English under en-US', () => {
     engineLocale.current = 'en-US'
-    expect(renderEventMenu(clickDescription)).toBe('On Click')
+    expect(renderEventMenuHelper(clickDescription)).toBe('On Click')
   })
 
   it('renders an i18n description in Chinese under zh-CN', () => {
     engineLocale.current = 'zh-CN'
-    expect(renderEventMenu(clickDescription)).toBe('点击时')
+    expect(renderEventMenuHelper(clickDescription)).toBe('点击时')
   })
 
   it('renders a plain-string description as is', () => {
     engineLocale.current = 'en-US'
-    expect(renderEventMenu('Fires on click')).toBe('Fires on click')
+    expect(renderEventMenuHelper('Fires on click')).toBe('Fires on click')
+  })
+})
+
+describe('EventsSetter bound events', () => {
+  it('lists a bound event by name without its i18n description', () => {
+    engineLocale.current = 'en-US'
+    const container = renderEventMenu(clickDescription)
+    const item = container.querySelector<HTMLElement>('.event-menu-item')!
+    act(() => item.click())
+    const row = container.querySelector('.event-table tbody .event-cell')
+    expect(row?.textContent).toContain('onClick')
+    const table = container.querySelector('.event-table')?.textContent ?? ''
+    expect(table).not.toContain('[object Object]')
+    expect(table).not.toMatch(/[\u4e00-\u9fff]/)
   })
 })

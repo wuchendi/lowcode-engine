@@ -3,6 +3,7 @@ import type {
   IPublicModelSettingField,
   IPublicTypeArrayOf,
   IPublicTypeFieldConfig,
+  IPublicTypeI18nData,
   IPublicTypeObjectOf,
   IPublicTypeOneOf,
   IPublicTypeOneOfType,
@@ -11,18 +12,36 @@ import type {
   IPublicTypeSetterType,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
+import { isI18nData } from '@cdlab996/lowcode-utils'
 
 function propConfigToFieldConfig(
   propConfig: IPublicTypePropConfig,
 ): IPublicTypeFieldConfig {
-  const { name, description } = propConfig
+  const { name } = propConfig
+  // Generated metas describe props in every locale
+  const description = propConfig.description as
+    | string
+    | IPublicTypeI18nData
+    | undefined
+  const zhDescription = isI18nData(description)
+    ? description['zh-CN']
+    : description
+  let tip: string | IPublicTypeI18nData | undefined
+  if (isI18nData(description)) {
+    tip = { type: 'i18n' }
+    for (const [locale, text] of Object.entries(description)) {
+      if (locale !== 'type') tip[locale] = `${name} | ${text}`
+    }
+  } else if (description) {
+    tip = `${name} | ${description}`
+  }
   const title = {
     label: {
       type: 'i18n' as const,
       'en-US': name,
-      'zh-CN': description?.slice(0, 10) || name,
+      'zh-CN': zhDescription?.slice(0, 10) || name,
     },
-    tip: description ? `${name} | ${description}` : undefined,
+    tip,
   }
   return {
     title,

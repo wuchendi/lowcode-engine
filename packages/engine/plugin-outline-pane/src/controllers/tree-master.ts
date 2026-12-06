@@ -23,7 +23,6 @@ export interface IOutlinePanelPluginContext extends IPublicModelPluginContext {
   extraTitle?: ComponentType<{ node?: IPublicModelNode }>
   intlNode(id: string, params?: object): ReactNode
   intl(id: string, params?: object): string
-  getLocale(): string
 }
 
 export class TreeMaster {
@@ -52,18 +51,15 @@ export class TreeMaster {
     if (!pluginContext) {
       return
     }
-    const { intl, intlNode, getLocale } = pluginContext.common.utils.createIntl(
-      {
-        'en-US': enUS,
-        'zh-CN': zhCN,
-      },
-    )
+    const { intl, intlNode } = pluginContext.common.utils.createIntl({
+      'en-US': enUS,
+      'zh-CN': zhCN,
+    })
     let _pluginContext: IOutlinePanelPluginContext = Object.assign(
       pluginContext,
       {
         intl,
         intlNode,
-        getLocale,
       },
     )
     _pluginContext.extraTitle = this.options && this.options['extraTitle']
