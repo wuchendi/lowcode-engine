@@ -67,7 +67,6 @@ exports[`Base Render > renderComp 1`] = `
         style="margin-top: 12px; background-color: rgb(255, 255, 255);"
       >
         <div
-          __events=""
           __id="node_dockcy8n9xep"
           __inner__="[object Object]"
           data-component="Form"
@@ -154,7 +153,6 @@ exports[`Base Render > renderComp 1`] = `
         style="background-color: rgb(255, 255, 255); padding-bottom: 24px; display: flex; flex-direction: row; justify-content: flex-end;"
       >
         <button
-          __events="[object Object]"
           __id="node_dockd5nrh9p4"
           __inner__="[object Object]"
           component="button"
@@ -207,7 +205,6 @@ exports[`Base Render > renderComp 1`] = `
       </div>
     </div>
     <div
-      __events="[object Object],[object Object],[object Object]"
       __id="node_dockcy8n9xe1h"
       __inner__="[object Object]"
       align="cc cc"

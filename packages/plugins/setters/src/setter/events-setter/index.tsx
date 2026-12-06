@@ -3,15 +3,21 @@ import {
   LinkOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
-import { common, event, project, skeleton } from '@cdlab996/lowcode-engine'
-import type { IPublicTypeI18nData } from '@cdlab996/lowcode-types'
+import { common, event, skeleton } from '@cdlab996/lowcode-engine'
+import type {
+  IPublicModelNode,
+  IPublicModelSettingField,
+  IPublicTypeDisposable,
+  IPublicTypeI18nData,
+} from '@cdlab996/lowcode-types'
+import { isJSFunction } from '@cdlab996/lowcode-utils'
 import { Menu, Radio, Table } from 'antd'
 import React, { Component } from 'react'
 import nativeEvents from './native-events'
+import { eventFunction, parseEventFunction } from './parse-event-function'
 
 import './index.css'
 import { intl } from '../../locale'
-import { currentRoot } from '../../utils'
 
 const RadioGroup = Radio.Group
 const EVENT_CONTENTS = {
@@ -31,27 +37,22 @@ const SETTER_NAME = 'event-setter'
 interface EventItem {
   name: string
   description?: string | IPublicTypeI18nData
-  disabled?: boolean
 }
 
 interface NativeEventGroup {
   category?: string
   name: string
   eventList: EventItem[]
-  disabled?: boolean
 }
 
-/** A bound event. */
+/** A bound event: an event prop holding a JSFunction, or a root lifecycle. */
 interface EventData {
-  type: string | null
+  type: string
   name: string
   relatedEventName?: string
   paramStr?: string
-}
-
-interface EventsValue {
-  eventDataList: EventData[]
-  eventList: EventItem[]
+  /** The function code, kept when no called method can be read from it. */
+  code?: string
 }
 
 /** `supports.events` entries of the component meta. */
@@ -60,9 +61,14 @@ type EventDefinition =
   | { type: 'events' | 'lifeCycleEvent'; list: EventItem[] }
 
 interface EventsSetterProps {
-  value?: EventsValue | EventData[]
   definition: EventDefinition[]
-  onChange: (value: EventsValue) => void
+  /**
+   * The selected node, the bound events are read from its props (on the root
+   * also from its `lifeCycles` extra prop).
+   */
+  selected?: IPublicModelNode | null
+  /** The setter's field, the event props are written through its `top`. */
+  field?: IPublicModelSettingField
 }
 
 interface EventsSetterState {
@@ -73,11 +79,6 @@ interface EventsSetterState {
   lifeCycleEventList: EventItem[]
   isRoot: boolean
   eventDataList: EventData[]
-}
-
-function eventDataListOf(value: EventsSetterProps['value']): EventData[] {
-  if (!value) return []
-  return Array.isArray(value) ? value : value.eventDataList || []
 }
 
 export default class EventsSetter extends Component<
@@ -91,39 +92,104 @@ export default class EventsSetter extends Component<
     nativeEventList: [],
     lifeCycleEventList: [],
     isRoot: false,
-    eventDataList: eventDataListOf(this.props.value),
+    eventDataList: [],
   }
+
+  private disposePropChange?: IPublicTypeDisposable
 
   componentDidMount() {
     this.initEventBtns()
 
     this.initEventList()
     event.on(`common:${SETTER_NAME}.bindEvent`, this.bindEvent)
+    this.watchSelected()
+  }
+
+  componentDidUpdate(prevProps: EventsSetterProps) {
+    if (prevProps.selected?.id !== this.props.selected?.id) {
+      this.watchSelected()
+      this.refreshEventDataList()
+    }
   }
 
   componentWillUnmount() {
     event.off(`common:${SETTER_NAME}.bindEvent`, this.bindEvent)
+    this.disposePropChange?.()
   }
 
-  initLifeCycleEventDataList = () => {
-    const { isRoot } = this.state
-    if (isRoot && !this.props.value) {
-      const lifeCycles = currentRoot(project as never)?.lifeCycles
-      const eventDataList: EventData[] = []
-      if (lifeCycles) {
-        for (const key in lifeCycles) {
-          eventDataList.push({
-            name: key,
-            relatedEventName: key,
-            type: EVENT_CONTENTS.LIFE_CYCLE_EVENT,
-          })
-        }
+  /** Re-read the bound events whenever a prop of the selected node changes. */
+  watchSelected() {
+    this.disposePropChange?.()
+    const { selected } = this.props
+    this.disposePropChange = selected?.document?.onChangeNodeProp((info) => {
+      if (info.node?.id === selected.id) this.refreshEventDataList()
+    })
+  }
 
-        this.setState({
-          eventDataList,
+  /** Component and native event names this setter knows. */
+  knownEvents(): { name: string; type: string }[] {
+    const { eventList, nativeEventList } = this.state
+    return [
+      ...eventList.map(({ name }) => ({
+        name,
+        type: EVENT_CONTENTS.COMPONENT_EVENT,
+      })),
+      ...nativeEventList.flatMap((group) =>
+        group.eventList.map(({ name }) => ({
+          name,
+          type: EVENT_CONTENTS.NATIVE_EVENT,
+        })),
+      ),
+    ]
+  }
+
+  /** The root's lifecycles (`lifeCycles` of the root schema). */
+  lifeCycles(): Record<string, unknown> {
+    return this.props.selected?.getExtraPropValue('lifeCycles') ?? {}
+  }
+
+  isLifeCycle(name: string) {
+    return this.state.lifeCycleEventList.some((item) => item.name === name)
+  }
+
+  /**
+   * The bound events: the root's lifecycles, then every known event whose
+   * prop on the selected node holds a JSFunction.
+   */
+  refreshEventDataList = () => {
+    const { isRoot } = this.state
+    const { selected } = this.props
+    const eventDataList: EventData[] = []
+    if (isRoot) {
+      const lifeCycles = this.lifeCycles()
+      for (const key in lifeCycles) {
+        const value = lifeCycles[key]
+        const code = isJSFunction(value) ? String(value.value ?? '') : ''
+        const parsed = parseEventFunction(code)
+        eventDataList.push({
+          name: key,
+          relatedEventName: key,
+          ...parsed,
+          type: EVENT_CONTENTS.LIFE_CYCLE_EVENT,
         })
       }
     }
+    const seen = new Set<string>()
+    for (const { name, type } of this.knownEvents()) {
+      if (seen.has(name)) continue
+      seen.add(name)
+      const value = selected?.getPropValue(name)
+      if (!isJSFunction(value)) continue
+      const code = String(value.value ?? '')
+      const parsed = parseEventFunction(code)
+      eventDataList.push({
+        type,
+        name,
+        ...parsed,
+        code: parsed.relatedEventName ? undefined : code,
+      })
+    }
+    this.setState({ eventDataList })
   }
 
   /**
@@ -174,7 +240,7 @@ export default class EventsSetter extends Component<
         eventBtns,
         isRoot,
       },
-      this.initLifeCycleEventDataList,
+      this.refreshEventDataList,
     )
   }
 
@@ -183,19 +249,16 @@ export default class EventsSetter extends Component<
     let nativeEventList: NativeEventGroup[] = []
     definition.map((item) => {
       if (item.type === DEFINITION_EVENT_TYPE.EVENTS) {
-        this.checkEventListStatus(item)
         this.setState({
           eventList: item.list,
         })
       }
 
       if (item.type === DEFINITION_EVENT_TYPE.NATIVE_EVENTS) {
-        this.checkEventListStatus(item)
         nativeEventList = item.list
       }
 
       if (item.type === DEFINITION_EVENT_TYPE.LIFE_CYCLE_EVENT) {
-        this.checkEventListStatus(item)
         this.setState({
           lifeCycleEventList: item.list,
         })
@@ -206,44 +269,10 @@ export default class EventsSetter extends Component<
 
     if (nativeEventList.length == 0) {
       nativeEventList = nativeEvents
-      this.setState({
-        nativeEventList,
-      })
     }
-  }
-
-  checkEventListStatus = (definition: EventDefinition) => {
-    const { eventDataList } = this.state
-    if (definition.type !== DEFINITION_EVENT_TYPE.NATIVE_EVENTS) {
-      definition.list.map((item) => {
-        item.disabled = false
-        eventDataList.map((eventDataItem) => {
-          if (item.name === eventDataItem.name) {
-            item.disabled = true
-          }
-
-          return eventDataItem
-        })
-
-        return item
-      })
-    } else {
-      eventDataList.map((eventDataItem) => {
-        definition.list.map((item) => {
-          item.eventList.map((eventItem) => {
-            if (eventItem.name === eventDataItem.name) {
-              item.disabled = true
-            } else {
-              item.disabled = false
-            }
-            return eventItem
-          })
-          return item
-        })
-
-        return eventDataItem
-      })
-    }
+    this.setState({
+      nativeEventList,
+    })
   }
 
   /**
@@ -266,14 +295,18 @@ export default class EventsSetter extends Component<
         </div>
         <div className="event-cell" style={{ marginTop: '8px' }}>
           <LinkOutlined className="related-icon" />
-          <span
-            className="related-event-name"
-            onClick={() =>
-              this.onRelatedEventNameClick(record.relatedEventName)
-            }
-          >
-            {record.relatedEventName || ''}
-          </span>
+          {record.relatedEventName ? (
+            <span
+              className="related-event-name"
+              onClick={() =>
+                this.onRelatedEventNameClick(record.relatedEventName)
+              }
+            >
+              {record.relatedEventName}
+            </span>
+          ) : (
+            <span title={record.code}>{intl('CustomCode')}</span>
+          )}
         </div>
       </div>
     )
@@ -289,43 +322,15 @@ export default class EventsSetter extends Component<
           className="event-operate-icon"
           style={{ marginLeft: '3px', marginRight: '4px' }}
           onClick={() =>
-            this.openDialog(record.relatedEventName, record.name, true)
+            this.openDialog(record.relatedEventName || '', record.name, true)
           }
         />
         <DeleteOutlined
           className="event-operate-icon"
-          onClick={() => this.openDeleteEventDialog(record.name)}
+          onClick={() => this.openDeleteEventDialog(record)}
         />
       </div>
     )
-  }
-
-  updateEventListStatus = (eventName: string, unDisabled = false) => {
-    const { eventList, nativeEventList, lifeCycleEventList } = this.state
-    eventList.map((item) => {
-      if (item.name === eventName) {
-        item.disabled = !unDisabled
-      }
-      return item
-    })
-
-    lifeCycleEventList.map((item) => {
-      if (item.name === eventName) {
-        item.disabled = !unDisabled
-      }
-      return item
-    })
-
-    nativeEventList.map((item) => {
-      item.eventList.map((itemData) => {
-        if (itemData.name === eventName) {
-          itemData.disabled = !unDisabled
-        }
-        return itemData
-      })
-
-      return item
-    })
   }
 
   onRadioChange = (value: string) => {
@@ -335,17 +340,6 @@ export default class EventsSetter extends Component<
   }
 
   onEventMenuClick = (eventName: string) => {
-    const { selectType, eventDataList } = this.state
-    eventDataList.push({
-      type: selectType,
-      name: eventName,
-    })
-
-    this.setState({
-      eventDataList,
-    })
-
-    this.updateEventListStatus(eventName)
     this.closeEventMenu()
     this.openDialog(eventName, eventName)
   }
@@ -371,25 +365,18 @@ export default class EventsSetter extends Component<
     }
   }
 
-  openDeleteEventDialog = (eventName: string) => {
-    this.deleteEvent(eventName)
+  openDeleteEventDialog = (record: EventData) => {
+    this.deleteEvent(record)
   }
 
-  deleteEvent = (eventName: string) => {
-    const { eventDataList, eventList } = this.state
-    eventDataList.map((item, index) => {
-      if (item.name === eventName) {
-        eventDataList.splice(index, 1)
-      }
-
-      return item
-    })
-
-    this.setState({
-      eventDataList,
-    })
-    this.props.onChange({ eventDataList, eventList })
-    this.updateEventListStatus(eventName, true)
+  deleteEvent = ({ name, type }: EventData) => {
+    if (type === EVENT_CONTENTS.LIFE_CYCLE_EVENT) {
+      const { [name]: _removed, ...lifeCycles } = this.lifeCycles()
+      this.props.selected?.setExtraPropValue('lifeCycles', lifeCycles as never)
+    } else {
+      this.props.field?.top.clearPropValue(name)
+    }
+    this.refreshEventDataList()
   }
 
   openDialog = (
@@ -427,24 +414,25 @@ export default class EventsSetter extends Component<
 
   bindEvent = (
     relatedEventName: string,
-    paramStr: string,
+    paramStr: string | undefined,
     bindEventName: string,
   ) => {
-    const { eventDataList, eventList } = this.state
-    eventDataList.map((item) => {
-      if (item.name === bindEventName) {
-        item.relatedEventName = relatedEventName
-        item.paramStr = paramStr
-      }
-
-      return item
-    })
-
-    this.setState({
-      eventDataList,
-    })
-
-    this.props.onChange({ eventDataList, eventList })
+    // Without a method there is nothing to call: keep the current function
+    if (!relatedEventName) return
+    const value = {
+      type: 'JSFunction' as const,
+      // Pass the arguments through
+      value: eventFunction(relatedEventName, paramStr),
+    }
+    if (this.state.isRoot && this.isLifeCycle(bindEventName)) {
+      this.props.selected?.setExtraPropValue('lifeCycles', {
+        ...this.lifeCycles(),
+        [bindEventName]: value,
+      } as never)
+    } else {
+      this.props.field?.top.setPropValue(bindEventName, value)
+    }
+    this.refreshEventDataList()
   }
 
   render() {
@@ -458,6 +446,7 @@ export default class EventsSetter extends Component<
     } = this.state
     const showEventList =
       lifeCycleEventList.length > 0 ? lifeCycleEventList : eventList
+    const bound = new Set(eventDataList.map((item) => item.name))
 
     return (
       <div className="lc-block-setter event-body" onClick={this.closeEventMenu}>
@@ -486,7 +475,7 @@ export default class EventsSetter extends Component<
             }}
             items={showEventList.map((item) => ({
               key: item.name,
-              disabled: item.disabled,
+              disabled: bound.has(item.name),
               label: (
                 <div className="event-menu-item">
                   <span>{item.name}</span>
@@ -512,7 +501,7 @@ export default class EventsSetter extends Component<
               label: item.name,
               children: item.eventList.map((groupItem) => ({
                 key: groupItem.name,
-                disabled: groupItem.disabled,
+                disabled: bound.has(groupItem.name),
                 label: groupItem.name,
               })),
             }))}

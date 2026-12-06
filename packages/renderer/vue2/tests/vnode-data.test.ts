@@ -76,6 +76,14 @@ describe('toVNodeData', () => {
     expect(data.attrs).toEqual({})
   })
 
+  it('skips an undefined onXxx value, writing neither a listener nor an attr', () => {
+    const a = () => {}
+    const data = toVNodeData('div', { onClick: undefined, onFocus: a })
+    expect(data.on).toEqual({ focus: a })
+    expect('click' in (data.on as object)).toBe(false)
+    expect(data.attrs).toEqual({})
+  })
+
   it('maps v-xxx keys to directives and not to attrs', () => {
     const data = toVNodeData('div', { 'v-focus': true })
     expect(data.directives).toHaveLength(1)

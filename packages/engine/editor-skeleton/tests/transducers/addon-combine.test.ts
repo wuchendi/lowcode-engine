@@ -30,6 +30,20 @@ describe('addon-combine under en-US', () => {
     ])
   })
 
+  it('binds events through a virtual field without value hooks', () => {
+    const { configure } = addonCombine({
+      componentName: 'Button',
+      configure: { supports: { events: ['onClick'] } },
+    } as any)
+    const events = configure.combined?.find((g) => g.name === '#events')
+    expect(events?.items).toHaveLength(1)
+    const item = events?.items?.[0] as any
+    expect(item.name).toBe('!events')
+    expect(item.setter.componentName).toBe('EventsSetter')
+    expect(item.getValue).toBeUndefined()
+    expect(item.setValue).toBeUndefined()
+  })
+
   it('resolves the slot title default to English', () => {
     const { configure } = addonCombine({
       componentName: 'Slot',

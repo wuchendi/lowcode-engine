@@ -1,7 +1,6 @@
 import { BlockOutlined } from '@ant-design/icons'
 import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelSettingField,
   IPublicTypeFieldConfig,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
@@ -163,38 +162,15 @@ export default function (
       title: { type: 'i18n', 'zh-CN': '事件', 'en-US': 'Events' },
       items: [
         {
-          name: '__events',
+          // A virtual prop (`!` prefix, never exported): the events setter
+          // reads and writes the event props of the node itself
+          name: '!events',
           title: { type: 'i18n', 'zh-CN': '事件设置', 'en-US': 'Events' },
           setter: {
             componentName: 'EventsSetter',
             props: {
               definition: eventsDefinition,
             },
-          },
-          getValue(field: IPublicModelSettingField, val?: any[]) {
-            return val
-          },
-
-          setValue(field: IPublicModelSettingField, eventData) {
-            const { eventDataList, eventList } = eventData
-            Array.isArray(eventList) &&
-              eventList.map((item) => {
-                field.parent.clearPropValue(item.name)
-                return item
-              })
-            Array.isArray(eventDataList) &&
-              eventDataList.map((item) => {
-                field.parent.setPropValue(item.name, {
-                  type: 'JSFunction',
-                  // Pass the arguments through
-                  value: `function(){return this.${
-                    item.relatedEventName
-                  }.apply(this,Array.prototype.slice.call(arguments).concat([${
-                    item.paramStr ? item.paramStr : ''
-                  }])) }`,
-                })
-                return item
-              })
           },
         },
       ],

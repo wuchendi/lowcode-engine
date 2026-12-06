@@ -68,5 +68,6 @@
   "SearchI18n": "搜索已定义的文案",
   "NewI18n": "创建新的多语言文案",
   "UnbindI18n": "解除文案关联",
-  "NoData": "没有数据"
+  "NoData": "没有数据",
+  "CustomCode": "自定义代码"
 }

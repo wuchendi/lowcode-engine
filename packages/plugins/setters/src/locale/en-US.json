@@ -68,5 +68,6 @@
   "SearchI18n": "Search texts",
   "NewI18n": "New text",
   "UnbindI18n": "Unlink the text",
-  "NoData": "No data"
+  "NoData": "No data",
+  "CustomCode": "Custom code"
 }

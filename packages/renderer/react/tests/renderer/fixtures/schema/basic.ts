@@ -129,7 +129,6 @@ export default {
                   marginRight: '12px',
                   marginLeft: '12px',
                 },
-                __events: [],
               },
               children: [
                 {
@@ -262,13 +261,6 @@ export default {
                 component: 'button',
                 children: '新建配置',
                 style: {},
-                __events: [
-                  {
-                    type: 'componentEvent',
-                    name: 'onClick',
-                    relatedEventName: 'onClick',
-                  },
-                ],
                 onClick: {
                   type: 'JSFunction',
                   value: 'function(){ this.onClick() }',
@@ -417,23 +409,6 @@ export default {
         },
         title: '标题',
         events: [],
-        __events: [
-          {
-            type: 'componentEvent',
-            name: 'onCancel',
-            relatedEventName: 'closeDialog',
-          },
-          {
-            type: 'componentEvent',
-            name: 'onClose',
-            relatedEventName: 'closeDialog',
-          },
-          {
-            type: 'componentEvent',
-            name: 'onOk',
-            relatedEventName: 'testFunc',
-          },
-        ],
         onCancel: {
           type: 'JSFunction',
           value: 'function(){ this.closeDialog() }',
