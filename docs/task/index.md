@@ -96,3 +96,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [d] [**20261205-0630-ui-locale User-facing texts in locale files, logs in English**](20261205-0630-ui-locale.md) `P2`
 - [ ] [**20261206-1000-material-meta-i18n Material metas in Chinese and English**](20261206-1000-material-meta-i18n.md) `P2`
 - [ ] [**20261206-1400-event-binding-source Event bindings read from the node's props**](20261206-1400-event-binding-source.md) `P1`
+- [ ] [**20261206-1430-workbench-layout Responsive top bar and resizable panes**](20261206-1430-workbench-layout.md) `P1`
