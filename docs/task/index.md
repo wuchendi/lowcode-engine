@@ -101,4 +101,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [d] [**20261206-2340-material-gaps Missing components and better setters in the materials**](20261206-2340-material-gaps.md) `P1`
 - [d] [**20261206-2340-base-elements The same basic and media elements on every runtime**](20261206-2340-base-elements.md) `P2`
 - [d] [**20261206-2340-preset-blocks Preset business blocks**](20261206-2340-preset-blocks.md) `P2`
-- [ ] [**20261207-0452-element-plus-icons Element Plus icons chosen from a list**](20261207-0452-element-plus-icons.md) `P2`
+- [d] [**20261207-0452-element-plus-icons Element Plus icons chosen from a list**](20261207-0452-element-plus-icons.md) `P2`
