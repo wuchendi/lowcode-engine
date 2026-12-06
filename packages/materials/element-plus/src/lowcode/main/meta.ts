@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (container); see https://element-plus.org/zh-CN/component/container.html
 const meta = {
   componentName: 'ElMain',
-  title: '布局容器 Main',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局容器 Main',
+    'en-US': 'Container Main',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/container.html',
   devMode: 'proCode',
   configure: {
@@ -23,7 +35,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '布局容器 Main',
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局容器 Main',
+        'en-US': 'Container Main',
+      },
       screenshot: './screenshots/main.webp',
       schema: {
         componentName: 'ElMain',

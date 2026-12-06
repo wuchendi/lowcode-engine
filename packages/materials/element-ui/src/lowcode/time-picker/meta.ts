@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (time-picker); see https://element.eleme.cn/#/zh-CN/component/time-picker
 const meta = {
   componentName: 'ElTimePicker',
-  title: '时间选择器',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '时间选择器',
+    'en-US': 'TimePicker',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于选择或输入时间',
+    'en-US': 'Use Time Picker for time input.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/time-picker',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': '完全只读',
             'en-US': 'readonly',
           },
-          tip: '完全只读',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '完全只读',
+            'en-US': 'whether TimePicker is read only',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether TimePicker is disabled',
           },
-          tip: '禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用',
+            'en-US': 'whether TimePicker is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -59,7 +88,11 @@ const meta = {
             'zh-CN': '文本框可输入',
             'en-US': 'editable',
           },
-          tip: '文本框可输入',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本框可输入',
+            'en-US': 'whether the input is editable',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,7 +106,11 @@ const meta = {
             'zh-CN': '是否显示清除按钮',
             'en-US': 'clearable',
           },
-          tip: '是否显示清除按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示清除按钮',
+            'en-US': 'whether to show clear button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -85,9 +122,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of Input',
           },
-          tip: '输入框尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框尺寸',
+            'en-US': 'size of Input',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -116,9 +157,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '非范围选择时的占位内容',
-            'en-US': 'placeholder',
+            'en-US': 'Placeholder in non-range mode',
           },
-          tip: '非范围选择时的占位内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '非范围选择时的占位内容',
+            'en-US': 'placeholder in non-range mode',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -131,7 +176,11 @@ const meta = {
             'zh-CN': '范围选择时开始日期的占位内容',
             'en-US': 'startPlaceholder',
           },
-          tip: '范围选择时开始日期的占位内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '范围选择时开始日期的占位内容',
+            'en-US': 'placeholder for the start time in range mode',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -144,7 +193,11 @@ const meta = {
             'zh-CN': '范围选择时开始日期的占位内容',
             'en-US': 'endPlaceholder',
           },
-          tip: '范围选择时开始日期的占位内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '范围选择时开始日期的占位内容',
+            'en-US': 'placeholder for the end time in range mode',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -157,7 +210,11 @@ const meta = {
             'zh-CN': '是否为时间范围选择',
             'en-US': 'isRange',
           },
-          tip: '是否为时间范围选择，仅对有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为时间范围选择，仅对有效',
+            'en-US': 'whether to pick a time range, only works with ',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -171,7 +228,12 @@ const meta = {
             'zh-CN': '是否使用箭头进行时间选择',
             'en-US': 'arrowControl',
           },
-          tip: '是否使用箭头进行时间选择，仅对有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否使用箭头进行时间选择，仅对有效',
+            'en-US':
+              'whether to pick time using arrow buttons, only works with ',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -183,9 +245,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '对齐方式',
-            'en-US': 'align',
+            'en-US': 'Alignment',
           },
-          tip: '对齐方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '对齐方式',
+            'en-US': 'alignment',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -217,7 +283,11 @@ const meta = {
             'zh-CN': 'popperClass',
             'en-US': 'popperClass',
           },
-          tip: 'TimePicker 下拉框的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'TimePicker 下拉框的类名',
+            'en-US': "custom class name for TimePicker's dropdown",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -228,9 +298,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'pickerOptions',
-            'en-US': 'pickerOptions',
+            'en-US': 'Additional options',
           },
-          tip: '当前时间日期选择器特有的选项参考下表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前时间日期选择器特有的选项参考下表',
+            'en-US': 'additional options, check the table below',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -241,9 +315,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选择范围时的分隔符',
-            'en-US': 'rangeSeparator',
+            'en-US': 'Range separator',
           },
-          tip: '选择范围时的分隔符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选择范围时的分隔符',
+            'en-US': 'range separator',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -253,10 +331,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '可选',
-            'en-US': 'valueFormat',
+            'zh-CN': '仅TimePicker时可用',
+            'en-US': 'Only for TimePicker',
           },
-          tip: '可选，仅TimePicker时可用，绑定值的格式。不指定则绑定值为 Date 对象',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '可选，仅TimePicker时可用，绑定值的格式。不指定则绑定值为 Date 对象',
+            'en-US':
+              'optional, only for TimePicker, format of binding value. If not specified, the binding value will be a Date object',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -266,10 +350,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '可选',
+            'zh-CN': '选择器打开时默认显示的时间',
             'en-US': 'defaultValue',
           },
-          tip: '可选，选择器打开时默认显示的时间',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选，选择器打开时默认显示的时间',
+            'en-US': 'optional, default date of the calendar',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -282,7 +370,11 @@ const meta = {
             'zh-CN': '原生属性',
             'en-US': 'name',
           },
-          tip: '原生属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生属性',
+            'en-US': 'same as name in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -293,9 +385,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义头部图标的类名',
-            'en-US': 'prefixIcon',
+            'en-US': 'Custom prefix icon class',
           },
-          tip: '自定义头部图标的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义头部图标的类名',
+            'en-US': 'Custom prefix icon class',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -307,9 +403,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义清空图标的类名',
-            'en-US': 'clearIcon',
+            'en-US': 'Custom clear icon class',
           },
-          tip: '自定义清空图标的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义清空图标的类名',
+            'en-US': 'Custom clear icon class',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -327,7 +427,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '时间选择器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '时间选择器',
+        'en-US': 'TimePicker',
+      },
       screenshot: './screenshots/time-picker.webp',
       schema: {
         componentName: 'ElTimePicker',

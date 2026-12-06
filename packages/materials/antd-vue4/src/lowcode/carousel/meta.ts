@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (carousel); see https://antdv.com/components/carousel-cn
 const meta = {
   componentName: 'ACarousel',
-  title: '走马灯',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '走马灯',
+    'en-US': 'Carousel',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '旋转木马，一组轮播的区域。',
+    'en-US': 'A carousel component. Scales with its container.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/carousel-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '是否自动切换',
             'en-US': 'autoplay',
           },
-          tip: '是否自动切换',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动切换',
+            'en-US': 'Whether to scroll automatically',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,12 @@ const meta = {
             'zh-CN': '面板指示点位置',
             'en-US': 'dotPosition',
           },
-          tip: '面板指示点位置，可选 top bottom left right',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板指示点位置，可选 top bottom left right',
+            'en-US':
+              'The position of the dots, which can be one of top bottom left right',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -46,7 +72,11 @@ const meta = {
             'zh-CN': '是否显示面板指示点',
             'en-US': 'dots',
           },
-          tip: '是否显示面板指示点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示面板指示点',
+            'en-US': 'Whether to show the dots at the bottom of the gallery',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -60,7 +90,11 @@ const meta = {
             'zh-CN': '面板指示点类名',
             'en-US': 'dotsClass',
           },
-          tip: '面板指示点类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板指示点类名',
+            'en-US': 'Class name of the dots',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -74,7 +108,11 @@ const meta = {
             'zh-CN': '动画效果',
             'en-US': 'easing',
           },
-          tip: '动画效果',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画效果',
+            'en-US': 'Transition interpolation function name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -86,11 +124,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画效果函数',
-            'en-US': 'effect',
+            'en-US': 'Transition effect',
           },
-          tip: '动画效果函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画效果函数',
+            'en-US': 'Transition effect',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'scrollx',
+                value: 'scrollx',
+              },
+              {
+                title: 'fade',
+                value: 'fade',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'scrollx',
       },
@@ -102,7 +158,11 @@ const meta = {
             'zh-CN': '切换面板的回调',
             'en-US': 'afterChange',
           },
-          tip: '切换面板的回调',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '切换面板的回调',
+            'en-US': 'Callback function called after the current index changes',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -115,7 +175,12 @@ const meta = {
             'zh-CN': '切换面板的回调',
             'en-US': 'beforeChange',
           },
-          tip: '切换面板的回调',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '切换面板的回调',
+            'en-US':
+              'Callback function called before the current index changes',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -132,7 +197,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '走马灯',
+      title: {
+        type: 'i18n',
+        'zh-CN': '走马灯',
+        'en-US': 'Carousel',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ACarousel',

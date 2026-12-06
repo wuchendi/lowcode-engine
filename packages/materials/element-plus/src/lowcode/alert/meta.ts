@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (alert); see https://element-plus.org/zh-CN/component/alert.html
 const meta = {
   componentName: 'ElAlert',
-  title: '提示',
-  group: 'Element 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '提示',
+    'en-US': 'Alert',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于页面中展示重要的提示信息。',
+    'en-US': 'Displays important alert messages.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/alert.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'title',
-            'en-US': 'title',
+            'en-US': 'Alert title',
           },
-          tip: 'alert title.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'alert title.',
+            'en-US': 'alert title.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'type',
-            'en-US': 'type',
+            'en-US': 'Alert type',
           },
-          tip: 'alert type.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'alert type.',
+            'en-US': 'alert type.',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -69,9 +94,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'description',
-            'en-US': 'description',
+            'en-US': 'Descriptive text',
           },
-          tip: 'descriptive text.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'descriptive text.',
+            'en-US': 'descriptive text.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -84,7 +113,11 @@ const meta = {
             'zh-CN': 'closable',
             'en-US': 'closable',
           },
-          tip: 'whether alert can be dismissed.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether alert can be dismissed.',
+            'en-US': 'whether alert can be dismissed.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -98,7 +131,11 @@ const meta = {
             'zh-CN': 'center',
             'en-US': 'center',
           },
-          tip: 'whether content is placed in the center.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether content is placed in the center.',
+            'en-US': 'whether content is placed in the center.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -110,9 +147,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'closeText',
-            'en-US': 'closeText',
+            'en-US': 'Customized close button text',
           },
-          tip: 'customized close button text.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'customized close button text.',
+            'en-US': 'customized close button text.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -125,7 +166,11 @@ const meta = {
             'zh-CN': 'showIcon',
             'en-US': 'showIcon',
           },
-          tip: 'whether a type icon is displayed.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether a type icon is displayed.',
+            'en-US': 'whether a type icon is displayed.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -137,9 +182,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'effect',
-            'en-US': 'effect',
+            'en-US': 'Theme style',
           },
-          tip: 'theme style.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'theme style.',
+            'en-US': 'theme style.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -167,7 +216,11 @@ const meta = {
             'zh-CN': 'icon',
             'en-US': 'icon',
           },
-          tip: 'content of the alert icon.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content of the alert icon.',
+            'en-US': 'content of the alert icon.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -184,9 +237,13 @@ const meta = {
       events: [
         {
           name: 'onClose',
-          description: '关闭 Alert 时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭 Alert 时触发的事件',
+            'en-US': 'trigger when alert is closed.',
+          },
           template:
-            "onClose(...args, extParams) {\n  // 关闭 Alert 时触发的事件\n  console.log('onClose', ...args)\n}",
+            "onClose(...args, extParams) {\n  // trigger when alert is closed.\n  console.log('onClose', ...args)\n}",
         },
       ],
       loop: true,
@@ -196,7 +253,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '提示',
+      title: {
+        type: 'i18n',
+        'zh-CN': '提示',
+        'en-US': 'Alert',
+      },
       screenshot: './screenshots/alert.webp',
       schema: {
         componentName: 'ElAlert',

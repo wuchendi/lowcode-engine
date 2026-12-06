@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (radio); see https://vant-ui.github.io/vant/v2/#/zh-CN/radio
 const meta = {
   componentName: 'VanRadio',
-  title: '单选框',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框',
+    'en-US': 'Radio',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于在多个选项中选择单个结果。',
+    'en-US': 'Radio',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/radio',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标识符',
-            'en-US': 'name',
+            'en-US': 'Radio name',
           },
-          tip: '标识符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标识符',
+            'en-US': 'Radio name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': '形状',
             'en-US': 'shape',
           },
-          tip: '形状，可选值为 square',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '形状，可选值为 square',
+            'en-US': 'Can be set to square',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为禁用状态',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable radio',
           },
-          tip: '是否为禁用状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为禁用状态',
+            'en-US': 'Whether to disable radio',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -59,7 +88,11 @@ const meta = {
             'zh-CN': '是否禁用文本内容点击',
             'en-US': 'labelDisabled',
           },
-          tip: '是否禁用文本内容点击',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用文本内容点击',
+            'en-US': 'Whether to disable label click',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,7 +106,11 @@ const meta = {
             'zh-CN': '文本位置',
             'en-US': 'labelPosition',
           },
-          tip: '文本位置，可选值为 left',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本位置，可选值为 left',
+            'en-US': 'Can be set to left',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -85,9 +122,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标大小',
-            'en-US': 'iconSize',
+            'en-US': 'Icon size',
           },
-          tip: '图标大小，默认单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标大小，默认单位为px',
+            'en-US': 'Icon size',
+          },
         },
         setter: [
           {
@@ -106,9 +147,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中状态颜色',
-            'en-US': 'checkedColor',
+            'en-US': 'Checked color',
           },
-          tip: '选中状态颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中状态颜色',
+            'en-US': 'Checked color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -120,9 +165,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义图标',
-            'en-US': 'icon',
+            'en-US': 'Custom icon',
           },
-          tip: '自定义图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义图标',
+            'en-US': 'Custom icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -139,9 +188,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击单选框时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击单选框时触发',
+            'en-US': 'Emitted when radio is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击单选框时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when radio is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -151,7 +204,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '单选框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框',
+        'en-US': 'Radio',
+      },
       screenshot: './screenshots/radio.webp',
       schema: {
         componentName: 'VanRadio',

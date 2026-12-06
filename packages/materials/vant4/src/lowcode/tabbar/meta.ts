@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (tabbar); see https://vant-ui.github.io/vant/#/zh-CN/tabbar
 const meta = {
   componentName: 'VanTabbar',
-  title: '标签栏',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签栏',
+    'en-US': 'Tabbar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '底部导航栏，用于在不同页面之间进行切换。',
+    'en-US': 'Used to switch between different pages.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/tabbar',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前选中标签的名称或索引值',
-            'en-US': 'v-model',
+            'en-US': 'Identifier of current tab',
           },
-          tip: '当前选中标签的名称或索引值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前选中标签的名称或索引值',
+            'en-US': 'Identifier of current tab',
+          },
         },
         setter: [
           {
@@ -37,9 +58,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否固定在底部',
-            'en-US': 'fixed',
+            'en-US': 'Whether to fixed bottom',
           },
-          tip: '是否固定在底部',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否固定在底部',
+            'en-US': 'Whether to fixed bottom',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -51,9 +76,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示外边框',
-            'en-US': 'border',
+            'en-US': 'Whether to show border',
           },
-          tip: '是否显示外边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示外边框',
+            'en-US': 'Whether to show border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -65,9 +94,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '元素 z-index',
-            'en-US': 'zIndex',
+            'en-US': 'Z-index',
           },
-          tip: '元素 z-index',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '元素 z-index',
+            'en-US': 'Z-index',
+          },
         },
         setter: [
           {
@@ -88,7 +121,11 @@ const meta = {
             'zh-CN': '选中标签的颜色',
             'en-US': 'activeColor',
           },
-          tip: '选中标签的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中标签的颜色',
+            'en-US': 'Color of active tab item',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -102,7 +139,11 @@ const meta = {
             'zh-CN': '未选中标签的颜色',
             'en-US': 'inactiveColor',
           },
-          tip: '未选中标签的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '未选中标签的颜色',
+            'en-US': 'Color of inactive tab item',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -116,7 +157,11 @@ const meta = {
             'zh-CN': '是否开启路由模式',
             'en-US': 'route',
           },
-          tip: '是否开启路由模式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启路由模式',
+            'en-US': 'Whether to enable route mode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -130,7 +175,11 @@ const meta = {
             'zh-CN': '固定在底部时',
             'en-US': 'placeholder',
           },
-          tip: '固定在底部时，是否在标签位置生成一个等高的占位元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '固定在底部时，是否在标签位置生成一个等高的占位元素',
+            'en-US': 'Whether to generate a placeholder element when fixed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -144,7 +193,11 @@ const meta = {
             'zh-CN': '是否开启底部安全区适配',
             'en-US': 'safeAreaInsetBottom',
           },
-          tip: '是否开启底部安全区适配，设置 fixed 时默认开启',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启底部安全区适配，设置 fixed 时默认开启',
+            'en-US': 'Whether to enable bottom safe area adaptation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -158,7 +211,13 @@ const meta = {
             'zh-CN': '切换标签前的回调函数',
             'en-US': 'beforeChange',
           },
-          tip: '切换标签前的回调函数，返回 false 可阻止切换，支持返回 Promise',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '切换标签前的回调函数，返回 false 可阻止切换，支持返回 Promise',
+            'en-US':
+              'Callback function before changing tab, return false to prevent change, support return Promise',
+          },
         },
         setter: [
           {
@@ -183,9 +242,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '切换标签时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换标签时触发',
+            'en-US': 'Emitted when changing active tab',
+          },
           template:
-            "onChange(extParams) {\n  // 切换标签时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when changing active tab\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -195,7 +258,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '标签栏',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签栏',
+        'en-US': 'Tabbar',
+      },
       screenshot: './screenshots/tabbar.webp',
       schema: {
         componentName: 'VanTabbar',

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (image); see https://element-plus.org/zh-CN/component/image.html
 const meta = {
   componentName: 'ElImageViewer',
-  title: '图片 ImageViewer',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '图片 ImageViewer',
+    'en-US': 'Image ImageViewer',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/image.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'urlList',
-            'en-US': 'urlList',
+            'en-US': 'Preview link list',
           },
-          tip: 'preview link list.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'preview link list.',
+            'en-US': 'preview link list.',
+          },
         },
         setter: [
           {
@@ -36,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'zIndex',
-            'en-US': 'zIndex',
+            'en-US': 'Preview backdrop z-index',
           },
-          tip: 'preview backdrop z-index.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'preview backdrop z-index.',
+            'en-US': 'preview backdrop z-index.',
+          },
         },
         setter: [
           {
@@ -58,7 +78,13 @@ const meta = {
             'zh-CN': 'initialIndex',
             'en-US': 'initialIndex',
           },
-          tip: 'the initial preview image index, less than or equal to the length of url-list.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'the initial preview image index, less than or equal to the length of url-list.',
+            'en-US':
+              'the initial preview image index, less than or equal to the length of url-list.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -70,9 +96,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'infinite',
-            'en-US': 'infinite',
+            'en-US': 'Whether preview is infinite',
           },
-          tip: 'whether preview is infinite.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether preview is infinite.',
+            'en-US': 'whether preview is infinite.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -86,7 +116,13 @@ const meta = {
             'zh-CN': 'hideOnClickModal',
             'en-US': 'hideOnClickModal',
           },
-          tip: 'whether user can emit close event when clicking backdrop.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether user can emit close event when clicking backdrop.',
+            'en-US':
+              'whether user can emit close event when clicking backdrop.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -100,7 +136,13 @@ const meta = {
             'zh-CN': 'teleported',
             'en-US': 'teleported',
           },
-          tip: 'whether to append image itself to body. A nested parent element attribute transform should have this attribute set to true.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether to append image itself to body. A nested parent element attribute transform should have this attribute set to true.',
+            'en-US':
+              'whether to append image itself to body. A nested parent element attribute transform should have this attribute set to true.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -114,7 +156,11 @@ const meta = {
             'zh-CN': 'zoomRate',
             'en-US': 'zoomRate',
           },
-          tip: 'the zoom rate of the image viewer zoom event.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'the zoom rate of the image viewer zoom event.',
+            'en-US': 'the zoom rate of the image viewer zoom event.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -126,9 +172,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'scale',
-            'en-US': 'scale',
+            'en-US': 'The preview image scale',
           },
-          tip: 'the preview image scale.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'the preview image scale.',
+            'en-US': 'the preview image scale.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -142,7 +192,11 @@ const meta = {
             'zh-CN': 'minScale',
             'en-US': 'minScale',
           },
-          tip: 'the min scale of the image viewer zoom event.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'the min scale of the image viewer zoom event.',
+            'en-US': 'the min scale of the image viewer zoom event.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -156,7 +210,11 @@ const meta = {
             'zh-CN': 'maxScale',
             'en-US': 'maxScale',
           },
-          tip: 'the max scale of the image viewer zoom event.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'the max scale of the image viewer zoom event.',
+            'en-US': 'the max scale of the image viewer zoom event.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -170,7 +228,11 @@ const meta = {
             'zh-CN': 'closeOnPressEscape',
             'en-US': 'closeOnPressEscape',
           },
-          tip: 'whether the image-viewer can be closed by pressing ESC.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether the image-viewer can be closed by pressing ESC.',
+            'en-US': 'whether the image-viewer can be closed by pressing ESC.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -184,7 +246,11 @@ const meta = {
             'zh-CN': 'showProgress',
             'en-US': 'showProgress',
           },
-          tip: 'whether to display the preview image progress content',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to display the preview image progress content',
+            'en-US': 'whether to display the preview image progress content',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -196,9 +262,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'progress',
-            'en-US': 'progress',
+            'en-US': 'Custom progress content',
           },
-          tip: 'custom progress content (Priority is higher than show-progress prop)',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'custom progress content (Priority is higher than show-progress prop)',
+            'en-US':
+              'custom progress content (Priority is higher than show-progress prop)',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -214,9 +286,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'toolbar',
-            'en-US': 'toolbar',
+            'en-US': 'Custom toolbar content',
           },
-          tip: 'custom toolbar content',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'custom toolbar content',
+            'en-US': 'custom toolbar content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -234,7 +310,13 @@ const meta = {
             'zh-CN': 'viewer-placeholder',
             'en-US': 'viewer-placeholder',
           },
-          tip: "custom placeholder content when the image hasn't loaded yet.",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "custom placeholder content when the image hasn't loaded yet.",
+            'en-US':
+              "custom placeholder content when the image hasn't loaded yet.",
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -252,7 +334,11 @@ const meta = {
             'zh-CN': 'viewer-error',
             'en-US': 'viewer-error',
           },
-          tip: 'custom image load failed content.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'custom image load failed content.',
+            'en-US': 'custom image load failed content.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -269,26 +355,43 @@ const meta = {
       events: [
         {
           name: 'onClose',
-          description:
-            'trigger when clicking on close button or when hide-on-click-modal enabled clicking on backdrop.',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              'trigger when clicking on close button or when hide-on-click-modal enabled clicking on backdrop.',
+            'en-US':
+              'trigger when clicking on close button or when hide-on-click-modal enabled clicking on backdrop.',
+          },
           template:
             "onClose(...args, extParams) {\n  // trigger when clicking on close button or when hide-on-click-modal enabled clicking on backdrop.\n  console.log('onClose', ...args)\n}",
         },
         {
           name: 'onError',
-          description: 'same as native error.',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'same as native error.',
+            'en-US': 'same as native error.',
+          },
           template:
             "onError(...args, extParams) {\n  // same as native error.\n  console.log('onError', ...args)\n}",
         },
         {
           name: 'onSwitch',
-          description: 'trigger when switching images.',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'trigger when switching images.',
+            'en-US': 'trigger when switching images.',
+          },
           template:
             "onSwitch(...args, extParams) {\n  // trigger when switching images.\n  console.log('onSwitch', ...args)\n}",
         },
         {
           name: 'onRotate',
-          description: 'trigger when rotating images.',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'trigger when rotating images.',
+            'en-US': 'trigger when rotating images.',
+          },
           template:
             "onRotate(...args, extParams) {\n  // trigger when rotating images.\n  console.log('onRotate', ...args)\n}",
         },
@@ -302,7 +405,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '图片 ImageViewer',
+      title: {
+        type: 'i18n',
+        'zh-CN': '图片 ImageViewer',
+        'en-US': 'Image ImageViewer',
+      },
       screenshot: './screenshots/image-viewer.webp',
       schema: {
         componentName: 'ElImageViewer',

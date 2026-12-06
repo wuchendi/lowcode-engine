@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (card); see https://1x.antdv.com/components/card-cn/
 const meta = {
   componentName: 'ACard',
-  title: '卡片',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '卡片',
+    'en-US': 'Card',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '通用卡片容器',
+    'en-US': 'Simple rectangular container.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/card-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '卡片操作组',
-            'en-US': 'actions',
+            'en-US': 'The action list',
           },
-          tip: '卡片操作组，位置在卡片底部',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片操作组，位置在卡片底部',
+            'en-US': 'The action list, shows at the bottom of the Card.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -35,9 +56,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前激活页签的 key',
-            'en-US': 'activeTabKey',
+            'en-US': "Current TabPane's key",
           },
-          tip: '当前激活页签的 key',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前激活页签的 key',
+            'en-US': "Current TabPane's key",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -50,7 +75,11 @@ const meta = {
             'zh-CN': '自定义标题区域样式',
             'en-US': 'headStyle',
           },
-          tip: '自定义标题区域样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标题区域样式',
+            'en-US': 'Inline style to apply to the card head',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -63,7 +92,11 @@ const meta = {
             'zh-CN': '内容区域自定义样式',
             'en-US': 'bodyStyle',
           },
-          tip: '内容区域自定义样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '内容区域自定义样式',
+            'en-US': 'Inline style to apply to the card content',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -76,7 +109,11 @@ const meta = {
             'zh-CN': '是否有边框',
             'en-US': 'bordered',
           },
-          tip: '是否有边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否有边框',
+            'en-US': 'Toggles rendering of the border around the card',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -88,9 +125,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '卡片封面',
-            'en-US': 'cover',
+            'en-US': 'Card cover',
           },
-          tip: '卡片封面',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片封面',
+            'en-US': 'Card cover',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -106,9 +147,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '初始化选中页签的 key',
-            'en-US': 'defaultActiveTabKey',
+            'en-US': "Initial active TabPane's key",
           },
-          tip: '初始化选中页签的 key，如果没有设置 activeTabKey',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始化选中页签的 key，如果没有设置 activeTabKey',
+            'en-US':
+              "Initial active TabPane's key, if activeTabKey is not set.",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -121,7 +167,11 @@ const meta = {
             'zh-CN': '卡片右上角的操作区域',
             'en-US': 'extra',
           },
-          tip: '卡片右上角的操作区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片右上角的操作区域',
+            'en-US': 'Content to render in the top-right corner of the card',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -134,7 +184,11 @@ const meta = {
             'zh-CN': '鼠标移过时可浮起',
             'en-US': 'hoverable',
           },
-          tip: '鼠标移过时可浮起',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '鼠标移过时可浮起',
+            'en-US': 'Lift up when hovering card',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -148,7 +202,12 @@ const meta = {
             'zh-CN': '当卡片内容还在加载中时',
             'en-US': 'loading',
           },
-          tip: '当卡片内容还在加载中时，可以用 loading 展示一个占位',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当卡片内容还在加载中时，可以用 loading 展示一个占位',
+            'en-US':
+              'Shows a loading indicator while the contents of the card are being fetched',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -160,9 +219,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '页签标题列表',
-            'en-US': 'tabList',
+            'en-US': "List of TabPane's head",
           },
-          tip: '页签标题列表, 可以通过 scopedSlots 属性自定义 tab',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '页签标题列表, 可以通过 scopedSlots 属性自定义 tab',
+            'en-US':
+              "List of TabPane's head, Custom tabs can be created with the scopedSlots property",
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -175,7 +239,11 @@ const meta = {
             'zh-CN': 'tab bar 上额外的元素',
             'en-US': 'tabBarExtraContent',
           },
-          tip: 'tab bar 上额外的元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tab bar 上额外的元素',
+            'en-US': 'Extra content in tab bar',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -192,9 +260,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'card 的尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of card',
           },
-          tip: 'card 的尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'card 的尺寸',
+            'en-US': 'Size of card',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -206,9 +278,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '卡片标题',
-            'en-US': 'title',
+            'en-US': 'Card title',
           },
-          tip: '卡片标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片标题',
+            'en-US': 'Card title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -219,9 +295,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '卡片类型',
-            'en-US': 'type',
+            'en-US': 'Card style type',
           },
-          tip: '卡片类型，可设置为 inner 或 不设置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片类型，可设置为 inner 或 不设置',
+            'en-US': 'Card style type, can be set to inner or not set',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -233,9 +313,13 @@ const meta = {
       events: [
         {
           name: 'onTabChange',
-          description: '页签切换的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '页签切换的回调',
+            'en-US': 'Callback when tab is switched',
+          },
           template:
-            "onTabChange(extParams) {\n  // 页签切换的回调\n  console.log('onTabChange', extParams)\n}",
+            "onTabChange(extParams) {\n  // Callback when tab is switched\n  console.log('onTabChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -245,7 +329,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '卡片',
+      title: {
+        type: 'i18n',
+        'zh-CN': '卡片',
+        'en-US': 'Card',
+      },
       screenshot: './screenshots/card.webp',
       schema: {
         componentName: 'ACard',

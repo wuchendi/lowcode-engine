@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (panel); see https://vant-ui.github.io/vant/v2/#/zh-CN/panel
 const meta = {
   componentName: 'VanPanel',
-  title: '面板',
-  group: 'Vant 组件',
-  category: '废弃',
+  title: {
+    type: 'i18n',
+    'zh-CN': '面板',
+    'en-US': 'Panel',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '废弃',
+    'en-US': 'Deprecated',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/panel',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'Title',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'Title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '描述',
-            'en-US': 'desc',
+            'en-US': 'Description',
           },
-          tip: '描述',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '描述',
+            'en-US': 'Description',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +62,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '状态',
-            'en-US': 'status',
+            'en-US': 'Status',
           },
-          tip: '状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '状态',
+            'en-US': 'Status',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -55,9 +79,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题左侧图标名称或图片链接',
-            'en-US': 'icon',
+            'en-US': 'Left Icon',
           },
-          tip: '标题左侧图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题左侧图标名称或图片链接',
+            'en-US': 'Left Icon',
+          },
         },
         setter: {
           componentName: 'CIconSetter',
@@ -73,9 +101,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 header',
-            'en-US': 'header',
+            'en-US': 'Custom header',
           },
-          tip: '自定义 header',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 header',
+            'en-US': 'Custom header',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -91,9 +123,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 footer',
-            'en-US': 'footer',
+            'en-US': 'Custom footer',
           },
-          tip: '自定义 footer',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 footer',
+            'en-US': 'Custom footer',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -117,7 +153,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '面板',
+      title: {
+        type: 'i18n',
+        'zh-CN': '面板',
+        'en-US': 'Panel',
+      },
       screenshot: './screenshots/panel.webp',
       schema: {
         componentName: 'VanPanel',

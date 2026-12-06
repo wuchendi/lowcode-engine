@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (pull-refresh); see https://vant-ui.github.io/vant/#/zh-CN/pull-refresh
 const meta = {
   componentName: 'VanPullRefresh',
-  title: '下拉刷新',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '下拉刷新',
+    'en-US': 'PullRefresh',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于提供下拉刷新的交互操作。',
+    'en-US': 'Used to provide interactive operations for pull-down refresh.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/pull-refresh',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否处于加载中状态',
-            'en-US': 'v-model',
+            'en-US': 'Loading status',
           },
-          tip: '是否处于加载中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否处于加载中状态',
+            'en-US': 'Loading status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': '下拉过程提示文案',
             'en-US': 'pullingText',
           },
-          tip: '下拉过程提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉过程提示文案',
+            'en-US': 'Text to show when pulling',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,7 +69,11 @@ const meta = {
             'zh-CN': '释放过程提示文案',
             'en-US': 'loosingText',
           },
-          tip: '释放过程提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '释放过程提示文案',
+            'en-US': 'Text to show when loosing',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +86,11 @@ const meta = {
             'zh-CN': '加载过程提示文案',
             'en-US': 'loadingText',
           },
-          tip: '加载过程提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载过程提示文案',
+            'en-US': 'Text to show when loading',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -70,7 +103,11 @@ const meta = {
             'zh-CN': '刷新成功提示文案',
             'en-US': 'successText',
           },
-          tip: '刷新成功提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '刷新成功提示文案',
+            'en-US': 'Text to show when loading success',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -81,9 +118,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '刷新成功提示展示时长',
-            'en-US': 'successDuration',
+            'en-US': 'Success text display duration',
           },
-          tip: '刷新成功提示展示时长(ms)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '刷新成功提示展示时长(ms)',
+            'en-US': 'Success text display duration(ms)',
+          },
         },
         setter: [
           {
@@ -102,9 +143,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画时长',
-            'en-US': 'animationDuration',
+            'en-US': 'Animation duration',
           },
-          tip: '动画时长',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画时长',
+            'en-US': 'Animation duration',
+          },
         },
         setter: [
           {
@@ -123,9 +168,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '顶部内容高度',
-            'en-US': 'headHeight',
+            'en-US': 'Height of head',
           },
-          tip: '顶部内容高度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '顶部内容高度',
+            'en-US': 'Height of head',
+          },
         },
         setter: [
           {
@@ -146,7 +195,11 @@ const meta = {
             'zh-CN': '触发下拉刷新的距离',
             'en-US': 'pullDistance',
           },
-          tip: '触发下拉刷新的距离',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发下拉刷新的距离',
+            'en-US': 'The distance to trigger the pull refresh',
+          },
         },
         setter: [
           {
@@ -166,7 +219,11 @@ const meta = {
             'zh-CN': '是否禁用下拉刷新',
             'en-US': 'disabled',
           },
-          tip: '是否禁用下拉刷新',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用下拉刷新',
+            'en-US': 'Whether to disable pull refresh',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -180,7 +237,11 @@ const meta = {
             'zh-CN': '非下拉状态时顶部内容',
             'en-US': 'normal',
           },
-          tip: '非下拉状态时顶部内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '非下拉状态时顶部内容',
+            'en-US': 'Content of head when at normal status',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -198,7 +259,11 @@ const meta = {
             'zh-CN': '下拉过程中顶部内容',
             'en-US': 'pulling',
           },
-          tip: '下拉过程中顶部内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉过程中顶部内容',
+            'en-US': 'Content of head when at pulling',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -216,7 +281,11 @@ const meta = {
             'zh-CN': '释放过程中顶部内容',
             'en-US': 'loosing',
           },
-          tip: '释放过程中顶部内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '释放过程中顶部内容',
+            'en-US': 'Content of head when at loosing',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -234,7 +303,11 @@ const meta = {
             'zh-CN': '加载过程中顶部内容',
             'en-US': 'loading',
           },
-          tip: '加载过程中顶部内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载过程中顶部内容',
+            'en-US': 'Content of head when at loading',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -252,7 +325,11 @@ const meta = {
             'zh-CN': '刷新成功提示内容',
             'en-US': 'success',
           },
-          tip: '刷新成功提示内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '刷新成功提示内容',
+            'en-US': 'Content of head when succeed',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -269,15 +346,23 @@ const meta = {
       events: [
         {
           name: 'onRefresh',
-          description: '下拉刷新时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '下拉刷新时触发',
+            'en-US': 'Emitted after pulling refresh',
+          },
           template:
-            "onRefresh(extParams) {\n  // 下拉刷新时触发\n  console.log('onRefresh', extParams)\n}",
+            "onRefresh(extParams) {\n  // Emitted after pulling refresh\n  console.log('onRefresh', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '拖动时或状态改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '拖动时或状态改变时触发',
+            'en-US': 'Emitted when draging or status changed',
+          },
           template:
-            "onChange(extParams) {\n  // 拖动时或状态改变时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when draging or status changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -289,7 +374,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '下拉刷新',
+      title: {
+        type: 'i18n',
+        'zh-CN': '下拉刷新',
+        'en-US': 'PullRefresh',
+      },
       screenshot: './screenshots/pull-refresh.webp',
       schema: {
         componentName: 'VanPullRefresh',

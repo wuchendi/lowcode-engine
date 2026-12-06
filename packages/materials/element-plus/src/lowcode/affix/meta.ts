@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (affix); see https://element-plus.org/zh-CN/component/affix.html
 const meta = {
   componentName: 'ElAffix',
-  title: '固钉',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '固钉',
+    'en-US': 'Affix',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '将页面元素固定在特定可视区域。',
+    'en-US': 'Fix the element to a specific visible area.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/affix.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'offset',
-            'en-US': 'offset',
+            'en-US': 'Offset distance',
           },
-          tip: 'offset distance',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'offset distance',
+            'en-US': 'offset distance',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'position',
-            'en-US': 'position',
+            'en-US': 'Position of affix',
           },
-          tip: 'position of affix',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'position of affix',
+            'en-US': 'position of affix',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -58,9 +83,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'target',
-            'en-US': 'target',
+            'en-US': 'Target container',
           },
-          tip: 'target container (CSS selector)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'target container (CSS selector)',
+            'en-US': 'target container (CSS selector)',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -71,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'zIndex',
-            'en-US': 'zIndex',
+            'en-US': 'Z-index of affix',
           },
-          tip: 'z-index of affix',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'z-index of affix',
+            'en-US': 'z-index of affix',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -87,7 +120,13 @@ const meta = {
             'zh-CN': 'teleported',
             'en-US': 'teleported',
           },
-          tip: 'whether affix element is teleported, if true it will be teleported to where append-to sets',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether affix element is teleported, if true it will be teleported to where append-to sets',
+            'en-US':
+              'whether affix element is teleported, if true it will be teleported to where append-to sets',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -101,7 +140,11 @@ const meta = {
             'zh-CN': 'appendTo',
             'en-US': 'appendTo',
           },
-          tip: 'which element the affix element appends to',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'which element the affix element appends to',
+            'en-US': 'which element the affix element appends to',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -114,13 +157,21 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: 'triggers when fixed state changed',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when fixed state changed',
+            'en-US': 'triggers when fixed state changed',
+          },
           template:
             "onChange(...args, extParams) {\n  // triggers when fixed state changed\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onScroll',
-          description: 'triggers when scrolling',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when scrolling',
+            'en-US': 'triggers when scrolling',
+          },
           template:
             "onScroll(...args, extParams) {\n  // triggers when scrolling\n  console.log('onScroll', ...args)\n}",
         },
@@ -134,7 +185,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '固钉',
+      title: {
+        type: 'i18n',
+        'zh-CN': '固钉',
+        'en-US': 'Affix',
+      },
       screenshot: './screenshots/affix.webp',
       schema: {
         componentName: 'ElAffix',

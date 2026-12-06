@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (table); see https://1x.antdv.com/components/table-cn/
 const meta = {
   componentName: 'ATableColumnGroup',
-  title: '表格 ColumnGroup',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '表格 ColumnGroup',
+    'en-US': 'Table ColumnGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/table-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列头显示文字',
-            'en-US': 'title',
+            'en-US': 'Title of this column',
           },
-          tip: '列头显示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列头显示文字',
+            'en-US': 'Title of this column',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列是否固定',
-            'en-US': 'fixed',
+            'en-US': 'Column to be fixed',
           },
-          tip: "列是否固定，可选 true(等效于 left) 'left' 'right'",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "列是否固定，可选 true(等效于 left) 'left' 'right'",
+            'en-US':
+              "Set column to be fixed: true(same as left) 'left' 'right'",
+          },
         },
         setter: [
           {
@@ -42,7 +63,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'false',
       },
     ],
     supports: {
@@ -60,7 +80,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '表格 ColumnGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '表格 ColumnGroup',
+        'en-US': 'Table ColumnGroup',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ATableColumnGroup',

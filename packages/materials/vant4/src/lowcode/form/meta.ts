@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (form); see https://vant-ui.github.io/vant/#/zh-CN/form
 const meta = {
   componentName: 'VanForm',
-  title: '表单',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '表单',
+    'en-US': 'Form',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '用于数据录入、校验，支持输入框、单选框、复选框、文件上传等类型，需要与 Field 输入框 组件搭配使用。',
+    'en-US':
+      'Used for data entry and verification, and supports input boxes, radio buttons, check boxes, file uploads and other types. Should be used with Field component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/form',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表单项 label 宽度',
-            'en-US': 'labelWidth',
+            'en-US': 'Field label width',
           },
-          tip: '表单项 label 宽度，默认单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表单项 label 宽度，默认单位为px',
+            'en-US': 'Field label width',
+          },
         },
         setter: [
           {
@@ -37,9 +60,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表单项 label 对齐方式',
-            'en-US': 'labelAlign',
+            'en-US': 'Field label align',
           },
-          tip: '表单项 label 对齐方式，可选值为 center right top',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表单项 label 对齐方式，可选值为 center right top',
+            'en-US': 'Field label align, can be set to center right top',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -69,9 +96,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框对齐方式',
-            'en-US': 'inputAlign',
+            'en-US': 'Field input align',
           },
-          tip: '输入框对齐方式，可选值为 center right',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框对齐方式，可选值为 center right',
+            'en-US': 'Field input align, can be set to center right',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -97,9 +128,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '错误提示文案对齐方式',
-            'en-US': 'errorMessageAlign',
+            'en-US': 'Error message align',
           },
-          tip: '错误提示文案对齐方式，可选值为 center right',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '错误提示文案对齐方式，可选值为 center right',
+            'en-US': 'Error message align, can be set to center right',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -127,7 +162,13 @@ const meta = {
             'zh-CN': '表单校验触发时机',
             'en-US': 'validateTrigger',
           },
-          tip: '表单校验触发时机，可选值为 onChange、onSubmit，支持通过数组同时设置多个值，具体用法见下方表格',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表单校验触发时机，可选值为 onChange、onSubmit，支持通过数组同时设置多个值，具体用法见下方表格',
+            'en-US':
+              'When to validate the form, can be set to onChange、onSubmit, supports using array to set multiple values',
+          },
         },
         setter: [
           {
@@ -160,7 +201,11 @@ const meta = {
             'zh-CN': 'colon',
             'en-US': 'colon',
           },
-          tip: '是否在 label 后面添加冒号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在 label 后面添加冒号',
+            'en-US': 'Whether to display colon after label',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -172,9 +217,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用表单中的所有输入框',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable form',
           },
-          tip: '是否禁用表单中的所有输入框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用表单中的所有输入框',
+            'en-US': 'Whether to disable form',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -186,9 +235,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'readonly',
-            'en-US': 'readonly',
+            'en-US': 'Whether to be readonly',
           },
-          tip: '是否将表单中的所有输入框设置为只读状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将表单中的所有输入框设置为只读状态',
+            'en-US': 'Whether to be readonly',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -202,7 +255,11 @@ const meta = {
             'zh-CN': '是否显示表单必填星号',
             'en-US': 'required',
           },
-          tip: '是否显示表单必填星号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示表单必填星号',
+            'en-US': 'Whether to show required mark',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -215,7 +272,11 @@ const meta = {
             'zh-CN': 'validateFirst',
             'en-US': 'validateFirst',
           },
-          tip: '是否在某一项校验不通过时停止校验',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在某一项校验不通过时停止校验',
+            'en-US': 'Whether to stop the validation when a rule fails',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -229,7 +290,12 @@ const meta = {
             'zh-CN': 'scrollToError',
             'en-US': 'scrollToError',
           },
-          tip: '是否在提交表单且校验不通过时滚动至错误的表单项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在提交表单且校验不通过时滚动至错误的表单项',
+            'en-US':
+              'Whether to scroll to the error field when validation failed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -243,7 +309,13 @@ const meta = {
             'zh-CN': '滚动至错误的表单项时的位置',
             'en-US': 'scrollToErrorPosition',
           },
-          tip: '滚动至错误的表单项时的位置，可选值为 center | end | nearest | start',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '滚动至错误的表单项时的位置，可选值为 center | end | nearest | start',
+            'en-US':
+              'The position when scrolling to the wrong form item, can be set to center | end | nearest | start',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -278,7 +350,11 @@ const meta = {
             'zh-CN': '是否在校验不通过时标红输入框',
             'en-US': 'showError',
           },
-          tip: '是否在校验不通过时标红输入框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在校验不通过时标红输入框',
+            'en-US': 'Whether to highlight input when validation failed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -292,7 +368,11 @@ const meta = {
             'zh-CN': 'showErrorMessage',
             'en-US': 'showErrorMessage',
           },
-          tip: '是否在校验不通过时在输入框下方展示错误提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在校验不通过时在输入框下方展示错误提示',
+            'en-US': 'Whether to show error message when validation failed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -306,7 +386,11 @@ const meta = {
             'zh-CN': '是否在按下回车键时提交表单',
             'en-US': 'submitOnEnter',
           },
-          tip: '是否在按下回车键时提交表单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在按下回车键时提交表单',
+            'en-US': 'Whether to submit form on enter',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -319,15 +403,23 @@ const meta = {
       events: [
         {
           name: 'onSubmit',
-          description: '提交表单且验证通过后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '提交表单且验证通过后触发',
+            'en-US': 'Emitted after submitting the form and validation passed',
+          },
           template:
-            "onSubmit(extParams) {\n  // 提交表单且验证通过后触发\n  console.log('onSubmit', extParams)\n}",
+            "onSubmit(extParams) {\n  // Emitted after submitting the form and validation passed\n  console.log('onSubmit', extParams)\n}",
         },
         {
           name: 'onFailed',
-          description: '提交表单且验证不通过后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '提交表单且验证不通过后触发',
+            'en-US': 'Emitted after submitting the form and validation failed',
+          },
           template:
-            "onFailed(extParams) {\n  // 提交表单且验证不通过后触发\n  console.log('onFailed', extParams)\n}",
+            "onFailed(extParams) {\n  // Emitted after submitting the form and validation failed\n  console.log('onFailed', extParams)\n}",
         },
       ],
       loop: true,
@@ -339,7 +431,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '表单',
+      title: {
+        type: 'i18n',
+        'zh-CN': '表单',
+        'en-US': 'Form',
+      },
       screenshot: './screenshots/form.webp',
       schema: {
         componentName: 'VanForm',

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (form); see https://element-plus.org/zh-CN/component/form.html
 const meta = {
   componentName: 'ElFormItem',
-  title: '表单 FormItem',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '表单 FormItem',
+    'en-US': 'Form FormItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/form.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'model 的键名',
-            'en-US': 'prop',
+            'en-US': 'A key of model',
           },
-          tip: 'model 的键名。它可以是属性的路径（如 a.b.0 或 [&#39;a&#39;, &#39;b&#39;, &#39;0&#39;]）。在使用了 validate、resetFields 的方法时，该属性是必填的。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'model 的键名。它可以是属性的路径（如 a.b.0 或 [&#39;a&#39;, &#39;b&#39;, &#39;0&#39;]）。在使用了 validate、resetFields 的方法时，该属性是必填的。',
+            'en-US':
+              "A key of model. It could be a path of the property (e.g a.b.0 or ['a', 'b', '0']). In the use of validate and resetFields method, the attribute is required.",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +47,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签文本',
-            'en-US': 'label',
+            'en-US': 'Label text',
           },
-          tip: '标签文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签文本',
+            'en-US': 'Label text.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +64,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'labelPosition',
-            'en-US': 'labelPosition',
+            'en-US': 'Position of item label',
           },
-          tip: "Position of item label. If set to 'left' or 'right', label-width prop is also required. Default extend label-position of form.",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "Position of item label. If set to 'left' or 'right', label-width prop is also required. Default extend label-position of form.",
+            'en-US':
+              "Position of item label. If set to 'left' or 'right', label-width prop is also required. Default extend label-position of form.",
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -73,9 +101,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签宽度',
-            'en-US': 'labelWidth',
+            'en-US': 'Width of label',
           },
-          tip: '标签宽度，例如 &#39;50px&#39;。可以使用 auto。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签宽度，例如 &#39;50px&#39;。可以使用 auto。',
+            'en-US': "Width of label, e.g. '50px'. 'auto' is supported.",
+          },
         },
         setter: [
           {
@@ -95,7 +127,12 @@ const meta = {
             'zh-CN': '是否为必填项',
             'en-US': 'required',
           },
-          tip: '是否为必填项，如不设置，则会根据校验规则确认',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为必填项，如不设置，则会根据校验规则确认',
+            'en-US':
+              'Whether the field is required or not, will be determined by validation rules if omitted.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -106,9 +143,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表单验证规则',
-            'en-US': 'rules',
+            'en-US': 'Validation rules of form',
           },
-          tip: '表单验证规则, 具体配置见下表, 更多内容可以参考async-validator',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表单验证规则, 具体配置见下表, 更多内容可以参考async-validator',
+            'en-US':
+              'Validation rules of form, see the following table, more advanced usage at async-validator.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -119,9 +162,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表单域验证错误时的提示信息',
-            'en-US': 'error',
+            'en-US': 'Field error message',
           },
-          tip: '表单域验证错误时的提示信息。设置该值会导致表单验证状态变为 error，并显示该错误信息。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表单域验证错误时的提示信息。设置该值会导致表单验证状态变为 error，并显示该错误信息。',
+            'en-US':
+              'Field error message, set its value and the field will validate error and show this message immediately.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -134,7 +183,11 @@ const meta = {
             'zh-CN': '是否显示校验错误信息',
             'en-US': 'showMessage',
           },
-          tip: '是否显示校验错误信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示校验错误信息',
+            'en-US': 'Whether to show the error message.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -146,9 +199,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否在行内显示校验信息',
-            'en-US': 'inlineMessage',
+            'en-US': 'Inline style validate message',
           },
-          tip: '是否在行内显示校验信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在行内显示校验信息',
+            'en-US': 'Inline style validate message.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -162,7 +219,11 @@ const meta = {
             'zh-CN': 'size',
             'en-US': 'size',
           },
-          tip: '用于控制该表单域下组件的默认尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于控制该表单域下组件的默认尺寸',
+            'en-US': 'Control the size of components in this form-item.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -193,7 +254,11 @@ const meta = {
             'zh-CN': '和原生标签相同能力',
             'en-US': 'for',
           },
-          tip: '和原生标签相同能力',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '和原生标签相同能力',
+            'en-US': 'Same as for in native label.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -204,9 +269,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'formitem 校验的状态',
-            'en-US': 'validateStatus',
+            'en-US': 'Validation state of formItem',
           },
-          tip: 'formitem 校验的状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'formitem 校验的状态',
+            'en-US': 'Validation state of formItem.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -246,7 +315,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '表单 FormItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '表单 FormItem',
+        'en-US': 'Form FormItem',
+      },
       screenshot: './screenshots/form-item.webp',
       schema: {
         componentName: 'ElFormItem',

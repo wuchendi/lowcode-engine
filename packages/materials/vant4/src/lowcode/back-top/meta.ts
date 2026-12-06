@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (back-top); see https://vant-ui.github.io/vant/#/zh-CN/back-top
 const meta = {
   componentName: 'VanBackTop',
-  title: '回到顶部',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '回到顶部',
+    'en-US': 'BackTop',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '返回页面顶部的操作按钮。',
+    'en-US': 'A button to back to top.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/back-top',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,13 @@ const meta = {
             'zh-CN': '触发滚动的目标对象',
             'en-US': 'target',
           },
-          tip: '触发滚动的目标对象，支持传入选择器或 DOM 元素，默认最近的父级滚动容器',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '触发滚动的目标对象，支持传入选择器或 DOM 元素，默认最近的父级滚动容器',
+            'en-US':
+              'Can be a selector or a DOM ELement, default closest parent scrolling container',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +54,11 @@ const meta = {
             'zh-CN': '距离页面右侧的距离',
             'en-US': 'right',
           },
-          tip: '距离页面右侧的距离，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '距离页面右侧的距离，默认单位为 px',
+            'en-US': 'Right distance of the page, the default unit is px',
+          },
         },
         setter: [
           {
@@ -52,7 +79,11 @@ const meta = {
             'zh-CN': '距离页面底部的距离',
             'en-US': 'bottom',
           },
-          tip: '距离页面底部的距离，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '距离页面底部的距离，默认单位为 px',
+            'en-US': 'Bottom distance of the page, the default unit is px',
+          },
         },
         setter: [
           {
@@ -73,7 +104,12 @@ const meta = {
             'zh-CN': 'offset',
             'en-US': 'offset',
           },
-          tip: '滚动高度达到此参数值时才显示组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动高度达到此参数值时才显示组件',
+            'en-US':
+              'The component will not display until the scroll offset reaches this value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -87,7 +123,11 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'teleport',
           },
-          tip: '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+            'en-US': 'Specifies a target element where BackTop will be mounted',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -101,7 +141,11 @@ const meta = {
             'zh-CN': '是否瞬间滚动到顶部',
             'en-US': 'immediate',
           },
-          tip: '是否瞬间滚动到顶部',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否瞬间滚动到顶部',
+            'en-US': 'Whether to scroll to top immediately',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -112,10 +156,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'zIndex',
+            'zh-CN': '组件的 z-index 层级',
             'en-US': 'zIndex',
           },
-          tip: '设置组件的 z-index 层级',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置组件的 z-index 层级',
+            'en-US': 'Set the z-index to a fixed value',
+          },
         },
         setter: [
           {
@@ -135,9 +183,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击组件时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击组件时触发',
+            'en-US': 'Emitted when Component is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击组件时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when Component is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -149,7 +201,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '回到顶部',
+      title: {
+        type: 'i18n',
+        'zh-CN': '回到顶部',
+        'en-US': 'BackTop',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanBackTop',

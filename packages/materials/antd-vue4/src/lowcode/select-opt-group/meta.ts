@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (select); see https://antdv.com/components/select-cn
 const meta = {
   componentName: 'ASelectOptGroup',
-  title: '选择器 SelectOptGroup',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '选择器 SelectOptGroup',
+    'en-US': 'Select SelectOptGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://antdv.com/components/select-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '组名',
-            'en-US': 'label',
+            'en-US': 'Group label',
           },
-          tip: '组名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '组名',
+            'en-US': 'Group label',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -44,7 +60,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '选择器 SelectOptGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '选择器 SelectOptGroup',
+        'en-US': 'Select SelectOptGroup',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ASelectOptGroup',

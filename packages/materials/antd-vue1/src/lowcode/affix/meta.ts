@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (affix); see https://1x.antdv.com/components/affix-cn/
 const meta = {
   componentName: 'AAffix',
-  title: '固钉',
-  group: 'Ant Design 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '固钉',
+    'en-US': 'Affix',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '将页面元素钉在可视范围。',
+    'en-US': 'Make an element stick to viewport.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Other',
+  },
   docUrl: 'https://1x.antdv.com/components/affix-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '固定状态改变时触发的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '固定状态改变时触发的回调函数',
+            'en-US': 'Callback for when Affix state is changed',
+          },
           template:
-            "onChange(extParams) {\n  // 固定状态改变时触发的回调函数\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Callback for when Affix state is changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -28,7 +49,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '固钉',
+      title: {
+        type: 'i18n',
+        'zh-CN': '固钉',
+        'en-US': 'Affix',
+      },
       screenshot: './screenshots/affix.webp',
       schema: {
         componentName: 'AAffix',

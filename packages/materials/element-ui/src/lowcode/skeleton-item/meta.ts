@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (skeleton); see https://element.eleme.cn/#/zh-CN/component/skeleton
 const meta = {
   componentName: 'ElSkeletonItem',
-  title: '骨架屏 SkeletonItem',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '骨架屏 SkeletonItem',
+    'en-US': 'Skeleton SkeletonItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/skeleton',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '当前显示的占位元素的样式',
             'en-US': 'variant',
           },
-          tip: '当前显示的占位元素的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前显示的占位元素的样式',
+            'en-US': 'The current rendering skeleton type',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -82,7 +98,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '骨架屏 SkeletonItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '骨架屏 SkeletonItem',
+        'en-US': 'Skeleton SkeletonItem',
+      },
       screenshot: './screenshots/skeleton-item.webp',
       schema: {
         componentName: 'ElSkeletonItem',

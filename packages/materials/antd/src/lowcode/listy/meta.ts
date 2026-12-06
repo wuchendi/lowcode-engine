@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (listy); see https://ant.design/components/listy-cn
 const meta = {
   componentName: 'Listy',
-  title: '虚拟列表',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '虚拟列表',
+    'en-US': 'Listy',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '高性能列表，支持分组，并可为长列表开启虚拟滚动。',
+    'en-US':
+      'A high-performance list that supports grouping and can virtualize long data sets.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/listy-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '分组配置',
-            'en-US': 'group',
+            'en-US': 'Grouping config',
           },
-          tip: '分组配置，见下方 Group',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分组配置，见下方 Group',
+            'en-US': 'Grouping config, see Group below',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +53,12 @@ const meta = {
             'zh-CN': '滚动容器高度',
             'en-US': 'height',
           },
-          tip: '滚动容器高度，内容超出后滚动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动容器高度，内容超出后滚动',
+            'en-US':
+              'Height of the scroll container; content scrolls when it overflows',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -42,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '渲染单行',
-            'en-US': 'itemRender',
+            'en-US': 'Render a single row',
           },
-          tip: '渲染单行',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '渲染单行',
+            'en-US': 'Render a single row',
+          },
         },
         setter: [
           {
@@ -71,7 +102,11 @@ const meta = {
             'zh-CN': '列表数据源',
             'en-US': 'items',
           },
-          tip: '列表数据源',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列表数据源',
+            'en-US': 'Data source of the list',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -82,9 +117,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'rowHoverable',
-            'en-US': 'rowHoverable',
+            'en-US': 'Whether rows are hoverable',
           },
-          tip: '列表行是否开启 hover 交互',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列表行是否开启 hover 交互',
+            'en-US': 'Whether rows are hoverable',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -98,7 +137,11 @@ const meta = {
             'zh-CN': '每一项的唯一键',
             'en-US': 'rowKey',
           },
-          tip: '每一项的唯一键，字段名或取值函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每一项的唯一键，字段名或取值函数',
+            'en-US': 'Unique key of an item, a field name or a getter',
+          },
         },
         setter: [
           {
@@ -118,7 +161,13 @@ const meta = {
             'zh-CN': '内容的横向滚动宽度',
             'en-US': 'scrollWidth',
           },
-          tip: '内容的横向滚动宽度，超出容器宽度时可横向滚动，仅在 virtual 下生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '内容的横向滚动宽度，超出容器宽度时可横向滚动，仅在 virtual 下生效',
+            'en-US':
+              'Horizontal scroll width of the content; scrolls horizontally when it exceeds the container, only works with virtual',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -131,7 +180,11 @@ const meta = {
             'zh-CN': '分组标题是否吸顶',
             'en-US': 'sticky',
           },
-          tip: '分组标题是否吸顶',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分组标题是否吸顶',
+            'en-US': 'Whether group headers stick to the top',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -145,7 +198,12 @@ const meta = {
             'zh-CN': '是否开启虚拟滚动',
             'en-US': 'virtual',
           },
-          tip: '是否开启虚拟滚动，仅渲染视口内的行，需配合 height 使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启虚拟滚动，仅渲染视口内的行，需配合 height 使用',
+            'en-US':
+              'Whether to enable virtual scrolling, rendering only rows in view, requires height',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -158,9 +216,13 @@ const meta = {
       events: [
         {
           name: 'onScroll',
-          description: '原生滚动事件回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '原生滚动事件回调',
+            'en-US': 'Native scroll event handler',
+          },
           template:
-            "onScroll(...args) {\n  // 原生滚动事件回调\n  console.log('onScroll', ...args)\n}",
+            "onScroll(...args) {\n  // Native scroll event handler\n  console.log('onScroll', ...args)\n}",
         },
       ],
       loop: true,
@@ -170,7 +232,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '虚拟列表',
+      title: {
+        type: 'i18n',
+        'zh-CN': '虚拟列表',
+        'en-US': 'Listy',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'Listy',

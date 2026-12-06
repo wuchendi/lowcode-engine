@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (popover); see https://ant.design/components/popover-cn
 const meta = {
   componentName: 'Popover',
-  title: '气泡卡片',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '气泡卡片',
+    'en-US': 'Popover',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '点击/鼠标移入元素，弹出气泡式的卡片浮层。',
+    'en-US':
+      'The floating card pops up when clicking/mouse hovering over an element.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/popover-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '卡片内容',
-            'en-US': 'content',
+            'en-US': 'Content of the card',
           },
-          tip: '卡片内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片内容',
+            'en-US': 'Content of the card',
+          },
         },
         setter: [
           {
@@ -40,9 +62,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '卡片标题',
-            'en-US': 'title',
+            'en-US': 'Title of the card',
           },
-          tip: '卡片标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片标题',
+            'en-US': 'Title of the card',
+          },
         },
         setter: [
           {
@@ -72,7 +98,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '气泡卡片',
+      title: {
+        type: 'i18n',
+        'zh-CN': '气泡卡片',
+        'en-US': 'Popover',
+      },
       screenshot: './screenshots/popover.webp',
       schema: {
         componentName: 'Popover',

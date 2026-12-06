@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (result); see https://antdv.com/components/result-cn
 const meta = {
   componentName: 'AResult',
-  title: '结果',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '结果',
+    'en-US': 'Result',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于反馈一系列操作任务的处理结果。',
+    'en-US': 'Used to feed back the results of a series of operational tasks.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://antdv.com/components/result-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '操作区',
-            'en-US': 'extra',
+            'en-US': 'Operating area',
           },
-          tip: '操作区',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '操作区',
+            'en-US': 'operating area',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -35,9 +56,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 icon',
-            'en-US': 'icon',
+            'en-US': 'Custom back icon',
           },
-          tip: '自定义 icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 icon',
+            'en-US': 'custom back icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -54,13 +79,49 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '结果的状态',
-            'en-US': 'status',
+            'en-US': 'Result status',
           },
-          tip: '结果的状态,决定图标和颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '结果的状态,决定图标和颜色',
+            'en-US': 'result status,decide icons and colors',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'SelectSetter',
+            props: {
+              options: [
+                {
+                  title: 'success',
+                  value: 'success',
+                },
+                {
+                  title: 'error',
+                  value: 'error',
+                },
+                {
+                  title: 'info',
+                  value: 'info',
+                },
+                {
+                  title: 'warning',
+                  value: 'warning',
+                },
+                {
+                  title: '404',
+                  value: '404',
+                },
+                {
+                  title: '403',
+                  value: '403',
+                },
+                {
+                  title: '500',
+                  value: '500',
+                },
+              ],
+            },
           },
           {
             componentName: 'NumberSetter',
@@ -75,9 +136,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'subTitle 文字',
-            'en-US': 'subTitle',
+            'en-US': 'SubTitle string',
           },
-          tip: 'subTitle 文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'subTitle 文字',
+            'en-US': 'subTitle string',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -88,9 +153,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'title 文字',
-            'en-US': 'title',
+            'en-US': 'Title string',
           },
-          tip: 'title 文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'title 文字',
+            'en-US': 'title string',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -107,7 +176,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '结果',
+      title: {
+        type: 'i18n',
+        'zh-CN': '结果',
+        'en-US': 'Result',
+      },
       screenshot: './screenshots/result.webp',
       schema: {
         componentName: 'AResult',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (switch); see https://1x.antdv.com/components/switch-cn/
 const meta = {
   componentName: 'ASwitch',
-  title: '开关',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '开关',
+    'en-US': 'Switch',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '开关选择器。',
+    'en-US': 'Switching Selector.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/switch-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '组件自动获取焦点',
             'en-US': 'autoFocus',
           },
-          tip: '组件自动获取焦点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '组件自动获取焦点',
+            'en-US': 'get focus when component mounted',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': '指定当前是否选中',
             'en-US': 'v-model',
           },
-          tip: '指定当前是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定当前是否选中',
+            'en-US': 'determine whether the Switch is checked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,7 +71,11 @@ const meta = {
             'zh-CN': '选中时的内容',
             'en-US': 'checkedChildren',
           },
-          tip: '选中时的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中时的内容',
+            'en-US': 'content to be shown when the state is checked',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -59,7 +88,11 @@ const meta = {
             'zh-CN': '初始是否选中',
             'en-US': 'defaultChecked',
           },
-          tip: '初始是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始是否选中',
+            'en-US': 'to set the initial state',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,9 +104,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disable switch',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Disable switch',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -85,9 +122,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载中的开关',
-            'en-US': 'loading',
+            'en-US': 'Loading state of switch',
           },
-          tip: '加载中的开关',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载中的开关',
+            'en-US': 'loading state of switch',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -101,7 +142,11 @@ const meta = {
             'zh-CN': '开关大小',
             'en-US': 'size',
           },
-          tip: '开关大小，可选值：default small',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '开关大小，可选值：default small',
+            'en-US': 'the size of the Switch, options: default small',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -129,7 +174,11 @@ const meta = {
             'zh-CN': '非选中时的内容',
             'en-US': 'unCheckedChildren',
           },
-          tip: '非选中时的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '非选中时的内容',
+            'en-US': 'content to be shown when the state is unchecked',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -141,15 +190,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '变化时回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '变化时回调函数',
+            'en-US': 'trigger when the checked state is changing',
+          },
           template:
-            "onChange(extParams) {\n  // 变化时回调函数\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // trigger when the checked state is changing\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onClick',
-          description: '点击时回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时回调函数',
+            'en-US': 'trigger when clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击时回调函数\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // trigger when clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -159,7 +216,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '开关',
+      title: {
+        type: 'i18n',
+        'zh-CN': '开关',
+        'en-US': 'Switch',
+      },
       screenshot: './screenshots/switch.webp',
       schema: {
         componentName: 'ASwitch',

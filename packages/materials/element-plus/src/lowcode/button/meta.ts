@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (button); see https://element-plus.org/zh-CN/component/button.html
 const meta = {
   componentName: 'ElButton',
-  title: '按钮',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '按钮',
+    'en-US': 'Button',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '常用的操作按钮。',
+    'en-US': 'Commonly used button.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/button.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '尺寸',
-            'en-US': 'size',
+            'en-US': 'Button size',
           },
-          tip: '尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '尺寸',
+            'en-US': 'button size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -47,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮类型',
-            'en-US': 'type',
+            'en-US': 'Button type',
           },
-          tip: '按钮类型，在设置color时，后者优先。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮类型，在设置color时，后者优先。',
+            'en-US': 'button type, when setting color, the latter prevails',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -96,7 +121,11 @@ const meta = {
             'zh-CN': '是否为朴素按钮',
             'en-US': 'plain',
           },
-          tip: '是否为朴素按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为朴素按钮',
+            'en-US': "determine whether it's a plain button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -110,7 +139,11 @@ const meta = {
             'zh-CN': 'text',
             'en-US': 'text',
           },
-          tip: "determine whether it's a text button",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "determine whether it's a text button",
+            'en-US': "determine whether it's a text button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -124,7 +157,13 @@ const meta = {
             'zh-CN': 'bg',
             'en-US': 'bg',
           },
-          tip: 'determine whether the text button background color is always on',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'determine whether the text button background color is always on',
+            'en-US':
+              'determine whether the text button background color is always on',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -138,7 +177,11 @@ const meta = {
             'zh-CN': 'link',
             'en-US': 'link',
           },
-          tip: "determine whether it's a link button",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "determine whether it's a link button",
+            'en-US': "determine whether it's a link button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -152,7 +195,11 @@ const meta = {
             'zh-CN': '是否为圆角按钮',
             'en-US': 'round',
           },
-          tip: '是否为圆角按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为圆角按钮',
+            'en-US': "determine whether it's a round button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -166,7 +213,11 @@ const meta = {
             'zh-CN': '是否为圆形按钮',
             'en-US': 'circle',
           },
-          tip: '是否为圆形按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为圆形按钮',
+            'en-US': "determine whether it's a circle button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -180,7 +231,11 @@ const meta = {
             'zh-CN': 'dashed',
             'en-US': 'dashed',
           },
-          tip: "determine whether it's a dashed button",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "determine whether it's a dashed button",
+            'en-US': "determine whether it's a dashed button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -192,9 +247,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为加载中状态',
-            'en-US': 'loading',
+            'en-US': "Determine whether it's loading",
           },
-          tip: '是否为加载中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为加载中状态',
+            'en-US': "determine whether it's loading",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -208,7 +267,11 @@ const meta = {
             'zh-CN': '自定义加载中状态图标组件',
             'en-US': 'loadingIcon',
           },
-          tip: '自定义加载中状态图标组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义加载中状态图标组件',
+            'en-US': 'customize loading icon component',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -220,9 +283,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮是否为禁用状态',
-            'en-US': 'disabled',
+            'en-US': 'Disable the button',
           },
-          tip: '按钮是否为禁用状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮是否为禁用状态',
+            'en-US': 'disable the button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -234,9 +301,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标组件',
-            'en-US': 'icon',
+            'en-US': 'Icon component',
           },
-          tip: '图标组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标组件',
+            'en-US': 'icon component',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -249,7 +320,11 @@ const meta = {
             'zh-CN': 'autofocus',
             'en-US': 'autofocus',
           },
-          tip: '原生 autofocus 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 autofocus 属性',
+            'en-US': "same as native button's autofocus",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -263,7 +338,11 @@ const meta = {
             'zh-CN': '原生 type 属性',
             'en-US': 'nativeType',
           },
-          tip: '原生 type 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 type 属性',
+            'en-US': "same as native button's type",
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -295,7 +374,13 @@ const meta = {
             'zh-CN': '两个中文字符之间自动插入空格',
             'en-US': 'autoInsertSpace',
           },
-          tip: '两个中文字符之间自动插入空格(仅当文本长度为 2 且所有字符均为中文时才生效)',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '两个中文字符之间自动插入空格(仅当文本长度为 2 且所有字符均为中文时才生效)',
+            'en-US':
+              'automatically insert a space between two chinese characters(this will only take effect when the text length is 2 and all characters are in Chinese.)',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -307,9 +392,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义按钮颜色',
-            'en-US': 'color',
+            'en-US': 'Custom button color',
           },
-          tip: '自定义按钮颜色, 并自动计算 hover 和 active 触发后的颜色自 2.13.7 起，支持 link/text 按钮。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自定义按钮颜色, 并自动计算 hover 和 active 触发后的颜色自 2.13.7 起，支持 link/text 按钮。',
+            'en-US':
+              'custom button color, automatically calculate hover and active color. Works with link/text buttons since ^(2.13.7)',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -320,9 +411,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'dark 模式',
-            'en-US': 'dark',
+            'en-US': 'Dark mode',
           },
-          tip: 'dark 模式, 意味着自动设置 color 为 dark 模式的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'dark 模式, 意味着自动设置 color 为 dark 模式的颜色',
+            'en-US':
+              'dark mode, which automatically converts color to dark mode colors',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -334,9 +430,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tag',
-            'en-US': 'tag',
+            'en-US': 'Custom element tag',
           },
-          tip: 'custom element tag',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'custom element tag',
+            'en-US': 'custom element tag',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -349,7 +449,11 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
@@ -361,7 +465,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '按钮',
+      title: {
+        type: 'i18n',
+        'zh-CN': '按钮',
+        'en-US': 'Button',
+      },
       screenshot: './screenshots/button.webp',
       schema: {
         componentName: 'ElButton',

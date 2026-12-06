@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (float-button); see https://antdv.com/components/float-button-cn
 const meta = {
   componentName: 'ABackTop',
-  title: '悬浮按钮 BackTop',
-  group: 'Ant Design 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '悬浮按钮 BackTop',
+    'en-US': 'FloatButton BackTop',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Other',
+  },
   docUrl: 'https://antdv.com/components/float-button-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '回到顶部所需时间',
             'en-US': 'duration',
           },
-          tip: '回到顶部所需时间（ms）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '回到顶部所需时间（ms）',
+            'en-US': 'Time to return to top（ms）',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -29,10 +45,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置需要监听其滚动事件的元素',
+            'zh-CN': '需要监听其滚动事件的元素',
             'en-US': 'target',
           },
-          tip: '设置需要监听其滚动事件的元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置需要监听其滚动事件的元素',
+            'en-US': 'Specifies the scrollable area dom node',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -45,7 +65,12 @@ const meta = {
             'zh-CN': 'visibilityHeight',
             'en-US': 'visibilityHeight',
           },
-          tip: '滚动高度达到此参数值才出现 BackTop',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动高度达到此参数值才出现 BackTop',
+            'en-US':
+              'The BackTop button will not show until the scroll height reaches this value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -59,7 +84,11 @@ const meta = {
             'zh-CN': '点击按钮的回调函数',
             'en-US': 'onClick',
           },
-          tip: '点击按钮的回调函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击按钮的回调函数',
+            'en-US': 'onClick',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -76,7 +105,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '悬浮按钮 BackTop',
+      title: {
+        type: 'i18n',
+        'zh-CN': '悬浮按钮 BackTop',
+        'en-US': 'FloatButton BackTop',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ABackTop',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (date-picker-panel); see https://element-plus.org/zh-CN/component/date-picker-panel.html
 const meta = {
   componentName: 'ElDatePickerPanel',
-  title: '日期选择器面板 beta',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '日期选择器面板 beta',
+    'en-US': 'DatePickerPanel',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': 'DatePickerPanel是DatePicker的核心组件。',
+    'en-US': 'DatePickerPanel is the core component of DatePicker.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/date-picker-panel.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'v-model',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: 'binding value, if it is an range picker, the length of the array should be 2',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'binding value, if it is an range picker, the length of the array should be 2',
+            'en-US':
+              'binding value, if it is an range picker, the length of the array should be 2',
+          },
         },
         setter: [
           {
@@ -41,7 +64,11 @@ const meta = {
             'zh-CN': 'border',
             'en-US': 'border',
           },
-          tip: 'whether the date picker is bordered',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether the date picker is bordered',
+            'en-US': 'whether the date picker is bordered',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -53,9 +80,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'en-US': 'Whether DatePicker is disabled',
           },
-          tip: 'whether DatePicker is disabled',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether DatePicker is disabled',
+            'en-US': 'whether DatePicker is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,7 +100,11 @@ const meta = {
             'zh-CN': 'clearable',
             'en-US': 'clearable',
           },
-          tip: 'whether to show clear button',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to show clear button',
+            'en-US': 'whether to show clear button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -83,7 +118,11 @@ const meta = {
             'zh-CN': 'editable',
             'en-US': 'editable',
           },
-          tip: 'whether the input is editable',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether the input is editable',
+            'en-US': 'whether the input is editable',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -95,9 +134,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'type',
-            'en-US': 'type',
+            'en-US': 'Type of the picker',
           },
-          tip: 'type of the picker. quarter, quarters, and quarterrange are supported since ^(2.14.5)',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'type of the picker. quarter, quarters, and quarterrange are supported since ^(2.14.5)',
+            'en-US':
+              'type of the picker. quarter, quarters, and quarterrange are supported since ^(2.14.5)',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -177,7 +222,11 @@ const meta = {
             'zh-CN': 'defaultValue',
             'en-US': 'defaultValue',
           },
-          tip: 'optional, default date of the calendar',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'optional, default date of the calendar',
+            'en-US': 'optional, default date of the calendar',
+          },
         },
         setter: [
           {
@@ -197,7 +246,13 @@ const meta = {
             'zh-CN': 'defaultTime',
             'en-US': 'defaultTime',
           },
-          tip: 'optional, the time value to use when selecting date range',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'optional, the time value to use when selecting date range',
+            'en-US':
+              'optional, the time value to use when selecting date range',
+          },
         },
         setter: [
           {
@@ -215,9 +270,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'valueFormat',
-            'en-US': 'valueFormat',
+            'en-US': 'Format of binding value',
           },
-          tip: 'optional, format of binding value. If not specified, the binding value will be a Date object',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'optional, format of binding value. If not specified, the binding value will be a Date object',
+            'en-US':
+              'optional, format of binding value. If not specified, the binding value will be a Date object',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -230,7 +291,13 @@ const meta = {
             'zh-CN': 'dateFormat',
             'en-US': 'dateFormat',
           },
-          tip: "optional, format of the date displayed in input's inner panel",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "optional, format of the date displayed in input's inner panel",
+            'en-US':
+              "optional, format of the date displayed in input's inner panel",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -244,7 +311,13 @@ const meta = {
             'zh-CN': 'timeFormat',
             'en-US': 'timeFormat',
           },
-          tip: "optional, format of the time displayed in input's inner panel",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "optional, format of the time displayed in input's inner panel",
+            'en-US':
+              "optional, format of the time displayed in input's inner panel",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -257,7 +330,11 @@ const meta = {
             'zh-CN': 'unlinkPanels',
             'en-US': 'unlinkPanels',
           },
-          tip: 'unlink two date-panels in range-picker',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'unlink two date-panels in range-picker',
+            'en-US': 'unlink two date-panels in range-picker',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -271,7 +348,13 @@ const meta = {
             'zh-CN': 'disabledDate',
             'en-US': 'disabledDate',
           },
-          tip: 'a function determining if a date is disabled with that date as its parameter. Should return a Boolean',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'a function determining if a date is disabled with that date as its parameter. Should return a Boolean',
+            'en-US':
+              'a function determining if a date is disabled with that date as its parameter. Should return a Boolean',
+          },
         },
         setter: [
           {
@@ -294,7 +377,11 @@ const meta = {
             'zh-CN': 'shortcuts',
             'en-US': 'shortcuts',
           },
-          tip: 'an object array to set shortcut options',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'an object array to set shortcut options',
+            'en-US': 'an object array to set shortcut options',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -305,9 +392,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'cellClassName',
-            'en-US': 'cellClassName',
+            'en-US': 'Custom className',
           },
-          tip: 'set custom className',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'set custom className',
+            'en-US': 'set custom className',
+          },
         },
         setter: [
           {
@@ -327,7 +418,13 @@ const meta = {
             'zh-CN': 'showFooter',
             'en-US': 'showFooter',
           },
-          tip: "whether to show footer where the date picker is one enum 'dates' | 'months' | 'years' | 'quarters' | 'datetime' | 'datetimerange'",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "whether to show footer where the date picker is one enum 'dates' | 'months' | 'years' | 'quarters' | 'datetime' | 'datetimerange'",
+            'en-US':
+              "whether to show footer where the date picker is one enum 'dates' | 'months' | 'years' | 'quarters' | 'datetime' | 'datetimerange'",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -341,7 +438,11 @@ const meta = {
             'zh-CN': 'showConfirm',
             'en-US': 'showConfirm',
           },
-          tip: 'whether to show the confirm button',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to show the confirm button',
+            'en-US': 'whether to show the confirm button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -355,7 +456,11 @@ const meta = {
             'zh-CN': 'showWeekNumber',
             'en-US': 'showWeekNumber',
           },
-          tip: 'show the week number besides the week',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'show the week number besides the week',
+            'en-US': 'show the week number besides the week',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -367,9 +472,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'prev-month',
-            'en-US': 'prev-month',
+            'en-US': 'Prev month icon',
           },
-          tip: 'prev month icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'prev month icon',
+            'en-US': 'prev month icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -385,9 +494,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'next-month',
-            'en-US': 'next-month',
+            'en-US': 'Next month icon',
           },
-          tip: 'next month icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'next month icon',
+            'en-US': 'next month icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -403,9 +516,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'prev-year',
-            'en-US': 'prev-year',
+            'en-US': 'Prev year icon',
           },
-          tip: 'prev year icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'prev year icon',
+            'en-US': 'prev year icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -421,9 +538,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'next-year',
-            'en-US': 'next-year',
+            'en-US': 'Next year icon',
           },
-          tip: 'next year icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'next year icon',
+            'en-US': 'next year icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -440,19 +561,32 @@ const meta = {
       events: [
         {
           name: 'onCalendarChange',
-          description: '在日历所选日期更改时触发仅限“range”类型。',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在日历所选日期更改时触发仅限“range”类型。',
+            'en-US':
+              'triggers when the calendar selected date is changed. Only for range',
+          },
           template:
-            "onCalendarChange(...args, extParams) {\n  // 在日历所选日期更改时触发仅限“range”类型。\n  console.log('onCalendarChange', ...args)\n}",
+            "onCalendarChange(...args, extParams) {\n  // triggers when the calendar selected date is changed. Only for range\n  console.log('onCalendarChange', ...args)\n}",
         },
         {
           name: 'onPanelChange',
-          description: '当日期面板改变时触发。',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当日期面板改变时触发。',
+            'en-US': 'triggers when the navigation button click.',
+          },
           template:
-            "onPanelChange(...args, extParams) {\n  // 当日期面板改变时触发。\n  console.log('onPanelChange', ...args)\n}",
+            "onPanelChange(...args, extParams) {\n  // triggers when the navigation button click.\n  console.log('onPanelChange', ...args)\n}",
         },
         {
           name: 'onClear',
-          description: 'triggers when a clear button is clicked',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when a clear button is clicked',
+            'en-US': 'triggers when a clear button is clicked',
+          },
           template:
             "onClear(...args, extParams) {\n  // triggers when a clear button is clicked\n  console.log('onClear', ...args)\n}",
         },
@@ -466,7 +600,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '日期选择器面板 beta',
+      title: {
+        type: 'i18n',
+        'zh-CN': '日期选择器面板 beta',
+        'en-US': 'DatePickerPanel',
+      },
       screenshot: './screenshots/date-picker-panel.webp',
       schema: {
         componentName: 'ElDatePickerPanel',

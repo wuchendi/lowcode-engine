@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (switch-cell); see https://vant-ui.github.io/vant/v2/#/zh-CN/switch-cell
 const meta = {
   componentName: 'VanSwitchCell',
-  title: '开关单元格',
-  group: 'Vant 组件',
-  category: '废弃',
+  title: {
+    type: 'i18n',
+    'zh-CN': '开关单元格',
+    'en-US': 'SwitchCell',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '废弃',
+    'en-US': 'Deprecated',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/switch-cell',
   devMode: 'proCode',
   configure: {
@@ -18,11 +30,14 @@ const meta = {
             'zh-CN': '开关状态',
             'en-US': 'v-model',
           },
-          tip: '开关状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '开关状态',
+            'en-US': 'on-off state of the switch',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'false',
       },
       {
         name: 'title',
@@ -30,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧标题',
-            'en-US': 'title',
+            'en-US': 'The left side title',
           },
-          tip: '左侧标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧标题',
+            'en-US': 'the left side title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -45,7 +64,11 @@ const meta = {
             'zh-CN': '是否展示单元格内边框',
             'en-US': 'border',
           },
-          tip: '是否展示单元格内边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示单元格内边框',
+            'en-US': 'whether to show cell border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -59,7 +82,11 @@ const meta = {
             'zh-CN': '单元格大小',
             'en-US': 'cellSize',
           },
-          tip: '单元格大小，可选值为 large',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '单元格大小，可选值为 large',
+            'en-US': 'Cell size，can be set to large',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -70,9 +97,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为加载状态',
-            'en-US': 'loading',
+            'en-US': 'Whether switch is loading',
           },
-          tip: '是否为加载状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为加载状态',
+            'en-US': 'whether switch is loading',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -84,9 +115,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为禁用状态',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable switch',
           },
-          tip: '是否为禁用状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为禁用状态',
+            'en-US': 'whether to disable switch',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -98,9 +133,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '开关尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of switch',
           },
-          tip: '开关尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '开关尺寸',
+            'en-US': 'Size of switch',
+          },
         },
         setter: [
           {
@@ -121,7 +160,11 @@ const meta = {
             'zh-CN': '开关时的背景色',
             'en-US': 'activeColor',
           },
-          tip: '开关时的背景色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '开关时的背景色',
+            'en-US': 'Background of switch color when active',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -135,7 +178,11 @@ const meta = {
             'zh-CN': '开关时的背景色',
             'en-US': 'inactiveColor',
           },
-          tip: '开关时的背景色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '开关时的背景色',
+            'en-US': 'Background of switch color when inactive',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -147,13 +194,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '打开时的值',
-            'en-US': 'activeValue',
+            'en-US': 'Value when active',
           },
-          tip: '打开时的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '打开时的值',
+            'en-US': 'Value when active',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'true',
       },
       {
         name: 'inactiveValue',
@@ -161,13 +211,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭时的值',
-            'en-US': 'inactiveValue',
+            'en-US': 'Value when inactive',
           },
-          tip: '关闭时的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭时的值',
+            'en-US': 'Value when inactive',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'false',
       },
     ],
     supports: {
@@ -176,9 +229,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '开关状态切换回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '开关状态切换回调',
+            'en-US': 'Emitted when the on-off state is changed',
+          },
           template:
-            "onChange(extParams) {\n  // 开关状态切换回调\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when the on-off state is changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -188,7 +245,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '开关单元格',
+      title: {
+        type: 'i18n',
+        'zh-CN': '开关单元格',
+        'en-US': 'SwitchCell',
+      },
       screenshot: './screenshots/switch-cell.webp',
       schema: {
         componentName: 'VanSwitchCell',

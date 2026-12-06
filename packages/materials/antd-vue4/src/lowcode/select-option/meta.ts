@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (select); see https://antdv.com/components/select-cn
 const meta = {
   componentName: 'ASelectOption',
-  title: '选择器 SelectOption',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '选择器 SelectOption',
+    'en-US': 'Select SelectOption',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://antdv.com/components/select-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disable this option',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Disable this option',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -40,7 +56,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '选择器 SelectOption',
+      title: {
+        type: 'i18n',
+        'zh-CN': '选择器 SelectOption',
+        'en-US': 'Select SelectOption',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ASelectOption',

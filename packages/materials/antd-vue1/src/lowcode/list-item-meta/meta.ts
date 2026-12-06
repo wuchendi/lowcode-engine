@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (list); see https://1x.antdv.com/components/list-cn/
 const meta = {
   componentName: 'AListItemMeta',
-  title: '列表 Meta',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '列表 Meta',
+    'en-US': 'List Meta',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/list-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '列表元素的图标',
             'en-US': 'avatar',
           },
-          tip: '列表元素的图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列表元素的图标',
+            'en-US': 'The avatar of list item',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -36,7 +52,11 @@ const meta = {
             'zh-CN': '列表元素的描述内容',
             'en-US': 'description',
           },
-          tip: '列表元素的描述内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列表元素的描述内容',
+            'en-US': 'The description of list item',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -54,7 +74,11 @@ const meta = {
             'zh-CN': '列表元素的标题',
             'en-US': 'title',
           },
-          tip: '列表元素的标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列表元素的标题',
+            'en-US': 'The title of list item',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -80,7 +104,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '列表 Meta',
+      title: {
+        type: 'i18n',
+        'zh-CN': '列表 Meta',
+        'en-US': 'List Meta',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AListItemMeta',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (radio); see https://element-plus.org/zh-CN/component/radio.html
 const meta = {
   componentName: 'ElRadio',
-  title: '单选框',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框',
+    'en-US': 'Radio',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '在一组备选项中进行单选',
+    'en-US': 'Single selection among multiple options.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/radio.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中项绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '选中项绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
@@ -39,9 +60,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'value',
-            'en-US': 'value',
+            'en-US': 'The value of Radio',
           },
-          tip: 'the value of Radio',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'the value of Radio',
+            'en-US': 'the value of Radio',
+          },
         },
         setter: [
           {
@@ -62,9 +87,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'label',
-            'en-US': 'label',
+            'en-US': 'The label of Radio',
           },
-          tip: '单选框的 label 如果value没有值， label则作为value使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '单选框的 label 如果value没有值， label则作为value使用',
+            'en-US':
+              "the label of Radio. If there's no value, label will act as value",
+          },
         },
         setter: [
           {
@@ -85,9 +115,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用单选框',
-            'en-US': 'disabled',
+            'en-US': 'Whether Radio is disabled',
           },
-          tip: '是否禁用单选框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用单选框',
+            'en-US': 'whether Radio is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -101,7 +135,11 @@ const meta = {
             'zh-CN': '是否显示边框',
             'en-US': 'border',
           },
-          tip: '是否显示边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示边框',
+            'en-US': 'whether to add a border around Radio',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -113,9 +151,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '单选框的尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of the Radio',
           },
-          tip: '单选框的尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '单选框的尺寸',
+            'en-US': 'size of the Radio',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -144,9 +186,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '原始 name 属性',
-            'en-US': 'name',
+            'en-US': 'Native name attribute',
           },
-          tip: '原始 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原始 name 属性',
+            'en-US': 'native name attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -158,9 +204,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '绑定值变化时触发的事件',
+            'en-US': 'triggers when the bound value changes',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 绑定值变化时触发的事件\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // triggers when the bound value changes\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -170,7 +220,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '单选框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框',
+        'en-US': 'Radio',
+      },
       screenshot: './screenshots/radio.webp',
       schema: {
         componentName: 'ElRadio',

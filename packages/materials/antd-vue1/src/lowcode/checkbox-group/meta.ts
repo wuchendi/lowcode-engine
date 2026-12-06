@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (checkbox); see https://1x.antdv.com/components/checkbox-cn/
 const meta = {
   componentName: 'ACheckboxGroup',
-  title: '多选框 Group',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '多选框 Group',
+    'en-US': 'Checkbox Group',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/checkbox-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认选中的选项',
-            'en-US': 'defaultValue',
+            'en-US': 'Default selected value',
           },
-          tip: '默认选中的选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认选中的选项',
+            'en-US': 'Default selected value',
+          },
         },
         setter: [
           {
@@ -36,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '整组失效',
-            'en-US': 'disabled',
+            'en-US': 'Disable all checkboxes',
           },
-          tip: '整组失效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '整组失效',
+            'en-US': 'Disable all checkboxes',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -52,7 +72,11 @@ const meta = {
             'zh-CN': 'name',
             'en-US': 'name',
           },
-          tip: 'CheckboxGroup 下所有 input[type="checkbox"] 的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'CheckboxGroup 下所有 input[type="checkbox"] 的 name 属性',
+            'en-US': 'The name property of all input[type="checkbox"] children',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -63,9 +87,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定可选项',
-            'en-US': 'options',
+            'en-US': 'Specifies options',
           },
-          tip: '指定可选项，可以通过 slot="label" slot-scope="option" 定制label',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '指定可选项，可以通过 slot="label" slot-scope="option" 定制label',
+            'en-US':
+              'Specifies options, you can customize label with slot = "label" slot-scope="option"',
+          },
         },
         setter: [
           {
@@ -85,7 +115,11 @@ const meta = {
             'zh-CN': '指定选中的选项',
             'en-US': 'value',
           },
-          tip: '指定选中的选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定选中的选项',
+            'en-US': 'Used for setting the currently selected value.',
+          },
         },
         setter: [
           {
@@ -104,9 +138,14 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '变化时回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '变化时回调函数',
+            'en-US':
+              'The callback function that is triggered when the state changes.',
+          },
           template:
-            "onChange(extParams) {\n  // 变化时回调函数\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // The callback function that is triggered when the state changes.\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -116,7 +155,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '多选框 Group',
+      title: {
+        type: 'i18n',
+        'zh-CN': '多选框 Group',
+        'en-US': 'Checkbox Group',
+      },
       screenshot: './screenshots/checkbox-group.webp',
       schema: {
         componentName: 'ACheckboxGroup',

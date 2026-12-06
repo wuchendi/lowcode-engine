@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (swipe); see https://vant-ui.github.io/vant/v2/#/zh-CN/swipe
 const meta = {
   componentName: 'VanSwipe',
-  title: '轮播',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '轮播',
+    'en-US': 'Swipe',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于循环播放一组图片或内容。',
+    'en-US': 'Swipe',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/swipe',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自动轮播间隔',
-            'en-US': 'autoplay',
+            'en-US': 'Autoplay interval',
           },
-          tip: '自动轮播间隔，单位为 ms',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动轮播间隔，单位为 ms',
+            'en-US': 'Autoplay interval (ms)',
+          },
         },
         setter: [
           {
@@ -36,9 +57,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画时长',
-            'en-US': 'duration',
+            'en-US': 'Animation duration',
           },
-          tip: '动画时长，单位为 ms',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画时长，单位为 ms',
+            'en-US': 'Animation duration (ms)',
+          },
         },
         setter: [
           {
@@ -57,9 +82,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '初始位置索引值',
-            'en-US': 'initialSwipe',
+            'en-US': 'Index of initial swipe',
           },
-          tip: '初始位置索引值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始位置索引值',
+            'en-US': 'Index of initial swipe, start from 0',
+          },
         },
         setter: [
           {
@@ -78,9 +107,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '滑块宽度',
-            'en-US': 'width',
+            'en-US': 'Swiper Item Width',
           },
-          tip: '滑块宽度，单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滑块宽度，单位为px',
+            'en-US': 'Set Swiper Item Width',
+          },
         },
         setter: [
           {
@@ -99,9 +132,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '滑块高度',
-            'en-US': 'height',
+            'en-US': 'Swiper Item Height',
           },
-          tip: '滑块高度，单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滑块高度，单位为px',
+            'en-US': 'Set Swiper Item Height',
+          },
         },
         setter: [
           {
@@ -120,9 +157,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否开启循环播放',
-            'en-US': 'loop',
+            'en-US': 'Whether to enable loop',
           },
-          tip: '是否开启循环播放',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启循环播放',
+            'en-US': 'Whether to enable loop',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -134,9 +175,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示指示器',
-            'en-US': 'showIndicators',
+            'en-US': 'Whether to show indicators',
           },
-          tip: '是否显示指示器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示指示器',
+            'en-US': 'Whether to show indicators',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -150,7 +195,11 @@ const meta = {
             'zh-CN': '是否为纵向滚动',
             'en-US': 'vertical',
           },
-          tip: '是否为纵向滚动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为纵向滚动',
+            'en-US': 'Whether to be vertical Scrolling',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -164,7 +213,11 @@ const meta = {
             'zh-CN': '是否可以通过手势滑动',
             'en-US': 'touchable',
           },
-          tip: '是否可以通过手势滑动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可以通过手势滑动',
+            'en-US': 'Whether to allow swipe by touch gesture',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -178,7 +231,11 @@ const meta = {
             'zh-CN': '是否阻止滑动事件冒泡',
             'en-US': 'stopPropagation',
           },
-          tip: '是否阻止滑动事件冒泡',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否阻止滑动事件冒泡',
+            'en-US': 'Whether to stop touchmove event propagation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -192,7 +249,11 @@ const meta = {
             'zh-CN': '是否延迟渲染未展示的轮播',
             'en-US': 'lazyRender',
           },
-          tip: '是否延迟渲染未展示的轮播',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否延迟渲染未展示的轮播',
+            'en-US': 'Whether to enable lazy render',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -204,9 +265,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指示器颜色',
-            'en-US': 'indicatorColor',
+            'en-US': 'Indicator color',
           },
-          tip: '指示器颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指示器颜色',
+            'en-US': 'Indicator color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -218,9 +283,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义指示器',
-            'en-US': 'indicator',
+            'en-US': 'Custom indicator',
           },
-          tip: '自定义指示器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义指示器',
+            'en-US': 'Custom indicator',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -237,9 +306,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '每一页轮播结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '每一页轮播结束后触发',
+            'en-US': 'Emitted when current swipe changed',
+          },
           template:
-            "onChange(extParams) {\n  // 每一页轮播结束后触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when current swipe changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -251,7 +324,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '轮播',
+      title: {
+        type: 'i18n',
+        'zh-CN': '轮播',
+        'en-US': 'Swipe',
+      },
       screenshot: './screenshots/swipe.webp',
       schema: {
         componentName: 'VanSwipe',

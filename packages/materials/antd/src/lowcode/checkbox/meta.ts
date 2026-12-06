@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (checkbox); see https://ant.design/components/checkbox-cn
 const meta = {
   componentName: 'Checkbox',
-  title: '多选框',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '多选框',
+    'en-US': 'Checkbox',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '收集用户的多项选择。',
+    'en-US': "Collect user's choices.",
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/checkbox-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '指定当前是否选中',
             'en-US': 'checked',
           },
-          tip: '指定当前是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定当前是否选中',
+            'en-US': 'Specifies whether the checkbox is selected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +51,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '初始是否选中',
-            'en-US': 'defaultChecked',
+            'en-US': 'Specifies the initial state',
           },
-          tip: '初始是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始是否选中',
+            'en-US':
+              'Specifies the initial state: whether or not the checkbox is selected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -44,9 +70,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '失效状态',
-            'en-US': 'disabled',
+            'en-US': 'If disable checkbox',
           },
-          tip: '失效状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '失效状态',
+            'en-US': 'If disable checkbox',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -60,7 +90,11 @@ const meta = {
             'zh-CN': 'indeterminate',
             'en-US': 'indeterminate',
           },
-          tip: '设置 indeterminate 状态，只负责样式控制',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 indeterminate 状态，只负责样式控制',
+            'en-US': 'The indeterminate checked state of checkbox',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,21 +107,34 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '变化时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '变化时的回调函数',
+            'en-US':
+              'The callback function that is triggered when the state changes',
+          },
           template:
-            "onChange(...args) {\n  // 变化时的回调函数\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // The callback function that is triggered when the state changes\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onBlur',
-          description: '失去焦点时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '失去焦点时的回调',
+            'en-US': 'Called when leaving the component',
+          },
           template:
-            "onBlur(...args) {\n  // 失去焦点时的回调\n  console.log('onBlur', ...args)\n}",
+            "onBlur(...args) {\n  // Called when leaving the component\n  console.log('onBlur', ...args)\n}",
         },
         {
           name: 'onFocus',
-          description: '获得焦点时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '获得焦点时的回调',
+            'en-US': 'Called when entering the component',
+          },
           template:
-            "onFocus(...args) {\n  // 获得焦点时的回调\n  console.log('onFocus', ...args)\n}",
+            "onFocus(...args) {\n  // Called when entering the component\n  console.log('onFocus', ...args)\n}",
         },
       ],
       loop: true,
@@ -97,7 +144,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '多选框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '多选框',
+        'en-US': 'Checkbox',
+      },
       screenshot: './screenshots/checkbox.webp',
       schema: {
         componentName: 'Checkbox',

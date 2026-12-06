@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (address-edit); see https://vant-ui.github.io/vant/#/zh-CN/address-edit
 const meta = {
   componentName: 'VanAddressEdit',
-  title: '地址编辑',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '地址编辑',
+    'en-US': 'AddressEdit',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '地址编辑组件，用于新建、更新、删除地址信息。',
+    'en-US': 'Used to create, update, and delete receiving addresses.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/address-edit',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '地区列表',
-            'en-US': 'areaList',
+            'en-US': 'Area List',
           },
-          tip: '地区列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '地区列表',
+            'en-US': 'Area List',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '地区选择列占位提示文字',
-            'en-US': 'areaColumnsPlaceholder',
+            'en-US': 'Placeholder of area columns',
           },
-          tip: '地区选择列占位提示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '地区选择列占位提示文字',
+            'en-US': 'placeholder of area columns',
+          },
         },
         setter: [
           {
@@ -51,7 +76,11 @@ const meta = {
             'zh-CN': '地区输入框占位提示文字',
             'en-US': 'areaPlaceholder',
           },
-          tip: '地区输入框占位提示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '地区输入框占位提示文字',
+            'en-US': 'placeholder of area input field',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -62,9 +91,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '地址信息初始值',
-            'en-US': 'addressInfo',
+            'en-US': 'Address Info',
           },
-          tip: '地址信息初始值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '地址信息初始值',
+            'en-US': 'Address Info',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -75,9 +108,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '详细地址搜索结果',
-            'en-US': 'searchResult',
+            'en-US': 'Address search result',
           },
-          tip: '详细地址搜索结果',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '详细地址搜索结果',
+            'en-US': 'Address search result',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -90,7 +127,11 @@ const meta = {
             'zh-CN': '是否显示删除按钮',
             'en-US': 'showDelete',
           },
-          tip: '是否显示删除按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示删除按钮',
+            'en-US': 'Whether to show delete button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -104,7 +145,11 @@ const meta = {
             'zh-CN': '是否显示默认地址栏',
             'en-US': 'showSetDefault',
           },
-          tip: '是否显示默认地址栏',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示默认地址栏',
+            'en-US': 'Whether to show default address switch',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -118,7 +163,11 @@ const meta = {
             'zh-CN': '是否显示搜索结果',
             'en-US': 'showSearchResult',
           },
-          tip: '是否显示搜索结果',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示搜索结果',
+            'en-US': 'Whether to show address search result',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -132,7 +181,11 @@ const meta = {
             'zh-CN': '是否显示地区',
             'en-US': 'showArea',
           },
-          tip: '是否显示地区',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示地区',
+            'en-US': 'Whether to show area cell',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -146,7 +199,11 @@ const meta = {
             'zh-CN': '是否显示详细地址',
             'en-US': 'showDetail',
           },
-          tip: '是否显示详细地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示详细地址',
+            'en-US': 'Whether to show detail field',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -160,7 +217,11 @@ const meta = {
             'zh-CN': '是否禁用地区选择',
             'en-US': 'disableArea',
           },
-          tip: '是否禁用地区选择',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用地区选择',
+            'en-US': 'Whether to disable area select',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -172,9 +233,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '保存按钮文字',
-            'en-US': 'saveButtonText',
+            'en-US': 'Save button text',
           },
-          tip: '保存按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '保存按钮文字',
+            'en-US': 'Save button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -185,9 +250,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '删除按钮文字',
-            'en-US': 'deleteButtonText',
+            'en-US': 'Delete button text',
           },
-          tip: '删除按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '删除按钮文字',
+            'en-US': 'Delete button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -198,9 +267,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '详细地址输入框行数',
-            'en-US': 'detailRows',
+            'en-US': 'Detail input rows',
           },
-          tip: '详细地址输入框行数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '详细地址输入框行数',
+            'en-US': 'Detail input rows',
+          },
         },
         setter: [
           {
@@ -219,9 +292,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '详细地址最大长度',
-            'en-US': 'detailMaxlength',
+            'en-US': 'Detail maxlength',
           },
-          tip: '详细地址最大长度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '详细地址最大长度',
+            'en-US': 'Detail maxlength',
+          },
         },
         setter: [
           {
@@ -242,7 +319,11 @@ const meta = {
             'zh-CN': '是否显示保存按钮加载动画',
             'en-US': 'isSaving',
           },
-          tip: '是否显示保存按钮加载动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示保存按钮加载动画',
+            'en-US': 'Whether to show save button loading status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -256,7 +337,11 @@ const meta = {
             'zh-CN': '是否显示删除按钮加载动画',
             'en-US': 'isDeleting',
           },
-          tip: '是否显示删除按钮加载动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示删除按钮加载动画',
+            'en-US': 'Whether to show delete button loading status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -270,7 +355,11 @@ const meta = {
             'zh-CN': '手机号格式校验函数',
             'en-US': 'telValidator',
           },
-          tip: '手机号格式校验函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '手机号格式校验函数',
+            'en-US': 'The method to validate tel',
+          },
         },
         setter: [
           {
@@ -291,9 +380,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '手机号最大长度',
-            'en-US': 'telMaxlength',
+            'en-US': 'Tel maxlength',
           },
-          tip: '手机号最大长度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '手机号最大长度',
+            'en-US': 'Tel maxlength',
+          },
         },
         setter: [
           {
@@ -311,9 +404,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义校验函数',
-            'en-US': 'validator',
+            'en-US': 'Custom validator',
           },
-          tip: '自定义校验函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义校验函数',
+            'en-US': 'Custom validator',
+          },
         },
         setter: [
           {
@@ -332,57 +429,93 @@ const meta = {
       events: [
         {
           name: 'onSave',
-          description: '点击保存按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击保存按钮时触发',
+            'en-US': 'Emitted when the save button is clicked',
+          },
           template:
-            "onSave(extParams) {\n  // 点击保存按钮时触发\n  console.log('onSave', extParams)\n}",
+            "onSave(extParams) {\n  // Emitted when the save button is clicked\n  console.log('onSave', extParams)\n}",
         },
         {
           name: 'onFocus',
-          description: '输入框聚焦时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框聚焦时触发',
+            'en-US': 'Emitted when field is focused',
+          },
           template:
-            "onFocus(extParams) {\n  // 输入框聚焦时触发\n  console.log('onFocus', extParams)\n}",
+            "onFocus(extParams) {\n  // Emitted when field is focused\n  console.log('onFocus', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '仅 name 和 tel 输入框值改变触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '仅 name 和 tel 输入框值改变触发',
+            'en-US': 'Emitted when only the name and tel field are changed',
+          },
           template:
-            "onChange(extParams) {\n  // 仅 name 和 tel 输入框值改变触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when only the name and tel field are changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onDelete',
-          description: '确认删除地址时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '确认删除地址时触发',
+            'en-US': 'Emitted when confirming delete',
+          },
           template:
-            "onDelete(extParams) {\n  // 确认删除地址时触发\n  console.log('onDelete', extParams)\n}",
+            "onDelete(extParams) {\n  // Emitted when confirming delete\n  console.log('onDelete', extParams)\n}",
         },
         {
           name: 'onSelectSearch',
-          description: '选中搜索结果时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选中搜索结果时触发',
+            'en-US': 'Emitted when a search result is selected',
+          },
           template:
-            "onSelectSearch(extParams) {\n  // 选中搜索结果时触发\n  console.log('onSelectSearch', extParams)\n}",
+            "onSelectSearch(extParams) {\n  // Emitted when a search result is selected\n  console.log('onSelectSearch', extParams)\n}",
         },
         {
           name: 'onClickArea',
-          description: '点击收件地区时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击收件地区时触发',
+            'en-US': 'Emitted when the area field is clicked',
+          },
           template:
-            "onClickArea(extParams) {\n  // 点击收件地区时触发\n  console.log('onClickArea', extParams)\n}",
+            "onClickArea(extParams) {\n  // Emitted when the area field is clicked\n  console.log('onClickArea', extParams)\n}",
         },
         {
           name: 'onChangeArea',
-          description: '修改收件地区时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '修改收件地区时触发',
+            'en-US': 'Emitted when area changed',
+          },
           template:
-            "onChangeArea(extParams) {\n  // 修改收件地区时触发\n  console.log('onChangeArea', extParams)\n}",
+            "onChangeArea(extParams) {\n  // Emitted when area changed\n  console.log('onChangeArea', extParams)\n}",
         },
         {
           name: 'onChangeDetail',
-          description: '修改详细地址时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '修改详细地址时触发',
+            'en-US': 'Emitted when address detail changed',
+          },
           template:
-            "onChangeDetail(extParams) {\n  // 修改详细地址时触发\n  console.log('onChangeDetail', extParams)\n}",
+            "onChangeDetail(extParams) {\n  // Emitted when address detail changed\n  console.log('onChangeDetail', extParams)\n}",
         },
         {
           name: 'onChangeDefault',
-          description: '切换是否使用默认地址时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换是否使用默认地址时触发',
+            'en-US': 'Emitted when switching default address',
+          },
           template:
-            "onChangeDefault(extParams) {\n  // 切换是否使用默认地址时触发\n  console.log('onChangeDefault', extParams)\n}",
+            "onChangeDefault(extParams) {\n  // Emitted when switching default address\n  console.log('onChangeDefault', extParams)\n}",
         },
       ],
       loop: true,
@@ -394,7 +527,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '地址编辑',
+      title: {
+        type: 'i18n',
+        'zh-CN': '地址编辑',
+        'en-US': 'AddressEdit',
+      },
       screenshot: './screenshots/address-edit.webp',
       schema: {
         componentName: 'VanAddressEdit',

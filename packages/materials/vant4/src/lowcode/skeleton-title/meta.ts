@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (skeleton); see https://vant-ui.github.io/vant/#/zh-CN/skeleton
 const meta = {
   componentName: 'VanSkeletonTitle',
-  title: '骨架屏 SkeletonTitle',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '骨架屏 SkeletonTitle',
+    'en-US': 'Skeleton SkeletonTitle',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/skeleton',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '是否将标题显示为圆角风格',
             'en-US': 'round',
           },
-          tip: '是否将标题显示为圆角风格',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将标题显示为圆角风格',
+            'en-US': 'Whether to show round title and paragraph',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +46,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题占位图宽度',
-            'en-US': 'titleWidth',
+            'en-US': 'Title width',
           },
-          tip: '标题占位图宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题占位图宽度',
+            'en-US': 'Title width',
+          },
         },
         setter: [
           {
@@ -57,7 +77,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '骨架屏 SkeletonTitle',
+      title: {
+        type: 'i18n',
+        'zh-CN': '骨架屏 SkeletonTitle',
+        'en-US': 'Skeleton SkeletonTitle',
+      },
       screenshot: './screenshots/skeleton-title.webp',
       schema: {
         componentName: 'VanSkeletonTitle',

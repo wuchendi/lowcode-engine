@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (badge); see https://ant.design/components/badge-cn
 const meta = {
   componentName: 'Badge.Ribbon',
-  title: '徽标数 Ribbon',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '徽标数 Ribbon',
+    'en-US': 'Badge Ribbon',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/badge-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义缎带的颜色',
-            'en-US': 'color',
+            'en-US': 'Customize Ribbon color',
           },
-          tip: '自定义缎带的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义缎带的颜色',
+            'en-US': 'Customize Ribbon color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -31,7 +47,12 @@ const meta = {
             'zh-CN': '缎带的位置',
             'en-US': 'placement',
           },
-          tip: '缎带的位置，start 和 end 随文字方向（RTL 或 LTR）变动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '缎带的位置，start 和 end 随文字方向（RTL 或 LTR）变动',
+            'en-US':
+              'The placement of the Ribbon, start and end follow text direction (RTL or LTR)',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -57,9 +78,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '缎带中填入的内容',
-            'en-US': 'text',
+            'en-US': 'Content inside the Ribbon',
           },
-          tip: '缎带中填入的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '缎带中填入的内容',
+            'en-US': 'Content inside the Ribbon',
+          },
         },
         setter: [
           {
@@ -89,7 +114,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '徽标数 Ribbon',
+      title: {
+        type: 'i18n',
+        'zh-CN': '徽标数 Ribbon',
+        'en-US': 'Badge Ribbon',
+      },
       screenshot: './screenshots/badge-ribbon.webp',
       schema: {
         componentName: 'Badge.Ribbon',

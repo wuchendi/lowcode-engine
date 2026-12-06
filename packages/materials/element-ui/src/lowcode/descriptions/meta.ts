@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (descriptions); see https://element.eleme.cn/#/zh-CN/component/descriptions
 const meta = {
   componentName: 'ElDescriptions',
-  title: '描述列表',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '描述列表',
+    'en-US': 'Descriptions',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '列表形式展示多个字段。',
+    'en-US': 'Display multiple fields in list form.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/descriptions',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否带有边框',
-            'en-US': 'border',
+            'en-US': 'With or without border',
           },
-          tip: '是否带有边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否带有边框',
+            'en-US': 'with or without border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': 'column',
             'en-US': 'column',
           },
-          tip: '一行 Descriptions Item 的数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '一行 Descriptions Item 的数量',
+            'en-US': 'numbers of Descriptions Item in one line',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -44,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '排列的方向',
-            'en-US': 'direction',
+            'en-US': 'Direction of list',
           },
-          tip: '排列的方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '排列的方向',
+            'en-US': 'direction of list',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -72,9 +101,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列表的尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of list',
           },
-          tip: '列表的尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列表的尺寸',
+            'en-US': 'size of list',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -103,9 +136,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题文本',
-            'en-US': 'title',
+            'en-US': 'Title text',
           },
-          tip: '标题文本，显示在左上方',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题文本，显示在左上方',
+            'en-US': 'title text, display on the top left',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -116,9 +153,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '操作区文本',
-            'en-US': 'extra',
+            'en-US': 'Extra text',
           },
-          tip: '操作区文本，显示在右上方',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '操作区文本，显示在右上方',
+            'en-US': 'extra text, display on the top right',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -131,7 +172,11 @@ const meta = {
             'zh-CN': '是否显示冒号',
             'en-US': 'colon',
           },
-          tip: '是否显示冒号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示冒号',
+            'en-US': 'change default props colon value of Descriptions Item',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -143,9 +188,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标签类名',
-            'en-US': 'labelClassName',
+            'en-US': 'Custom label class name',
           },
-          tip: '自定义标签类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标签类名',
+            'en-US': 'custom label class name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -156,9 +205,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义内容类名',
-            'en-US': 'contentClassName',
+            'en-US': 'Custom content class name',
           },
-          tip: '自定义内容类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义内容类名',
+            'en-US': 'custom content class name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -169,9 +222,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标签样式',
-            'en-US': 'labelStyle',
+            'en-US': 'Custom label style',
           },
-          tip: '自定义标签样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标签样式',
+            'en-US': 'custom label style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -182,9 +239,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义内容样式',
-            'en-US': 'contentStyle',
+            'en-US': 'Custom content style',
           },
-          tip: '自定义内容样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义内容样式',
+            'en-US': 'custom content style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -201,7 +262,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '描述列表',
+      title: {
+        type: 'i18n',
+        'zh-CN': '描述列表',
+        'en-US': 'Descriptions',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElDescriptions',

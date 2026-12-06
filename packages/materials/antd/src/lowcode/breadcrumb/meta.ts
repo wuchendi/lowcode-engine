@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (breadcrumb); see https://ant.design/components/breadcrumb-cn
 const meta = {
   componentName: 'Breadcrumb',
-  title: '面包屑',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '面包屑',
+    'en-US': 'Breadcrumb',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '显示当前页面在系统层级结构中的位置，并能向上返回。',
+    'en-US':
+      'Display the current location within a hierarchy. And allow going back to states higher up in the hierarchy.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://ant.design/components/breadcrumb-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义下拉图标',
-            'en-US': 'dropdownIcon',
+            'en-US': 'Custom dropdown icon',
           },
-          tip: '自定义下拉图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义下拉图标',
+            'en-US': 'Custom dropdown icon',
+          },
         },
         setter: [
           {
@@ -42,7 +64,13 @@ const meta = {
             'zh-CN': '路由栈信息',
             'en-US': 'items',
           },
-          tip: '路由栈信息（>=5.3.0 推荐使用，旧版请使用 Breadcrumb.Item 子组件方式）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '路由栈信息（>=5.3.0 推荐使用，旧版请使用 Breadcrumb.Item 子组件方式）',
+            'en-US':
+              'The routing stack information of router (>=5.3.0 recommended, use Breadcrumb.Item children for older versions)',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -53,9 +81,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义链接函数',
-            'en-US': 'itemRender',
+            'en-US': 'Custom item renderer',
           },
-          tip: '自定义链接函数，和 react-router 配合使用，详见示例',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义链接函数，和 react-router 配合使用，详见示例',
+            'en-US':
+              'Custom item renderer, work with react-router, see example',
+          },
         },
         setter: [
           {
@@ -77,9 +110,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '路由的参数',
-            'en-US': 'params',
+            'en-US': 'Routing parameters',
           },
-          tip: '路由的参数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '路由的参数',
+            'en-US': 'Routing parameters',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -90,9 +127,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '分隔符自定义',
-            'en-US': 'separator',
+            'en-US': 'Custom separator',
           },
-          tip: '分隔符自定义',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分隔符自定义',
+            'en-US': 'Custom separator',
+          },
         },
         setter: [
           {
@@ -120,7 +161,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '面包屑',
+      title: {
+        type: 'i18n',
+        'zh-CN': '面包屑',
+        'en-US': 'Breadcrumb',
+      },
       screenshot: './screenshots/breadcrumb.webp',
       schema: {
         componentName: 'Breadcrumb',

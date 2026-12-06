@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (result); see https://ant.design/components/result-cn
 const meta = {
   componentName: 'Result',
-  title: '结果',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '结果',
+    'en-US': 'Result',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于反馈一系列操作任务的处理结果。',
+    'en-US':
+      'Used to feedback the processing results of a series of operations.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://ant.design/components/result-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '操作区',
-            'en-US': 'extra',
+            'en-US': 'Operating area',
           },
-          tip: '操作区',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '操作区',
+            'en-US': 'Operating area',
+          },
         },
         setter: [
           {
@@ -40,9 +62,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 icon',
-            'en-US': 'icon',
+            'en-US': 'Custom back icon',
           },
-          tip: '自定义 icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 icon',
+            'en-US': 'Custom back icon',
+          },
         },
         setter: [
           {
@@ -64,9 +90,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '结果的状态',
-            'en-US': 'status',
+            'en-US': 'Result status',
           },
-          tip: '结果的状态，决定图标和颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '结果的状态，决定图标和颜色',
+            'en-US': 'Result status, decide icons and colors',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -112,9 +142,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'subTitle 文字',
-            'en-US': 'subTitle',
+            'en-US': 'The subTitle',
           },
-          tip: 'subTitle 文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'subTitle 文字',
+            'en-US': 'The subTitle',
+          },
         },
         setter: [
           {
@@ -136,9 +170,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'title 文字',
-            'en-US': 'title',
+            'en-US': 'The title',
           },
-          tip: 'title 文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'title 文字',
+            'en-US': 'The title',
+          },
         },
         setter: [
           {
@@ -166,7 +204,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '结果',
+      title: {
+        type: 'i18n',
+        'zh-CN': '结果',
+        'en-US': 'Result',
+      },
       screenshot: './screenshots/result.webp',
       schema: {
         componentName: 'Result',

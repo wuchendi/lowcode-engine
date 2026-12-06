@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (progress); see https://1x.antdv.com/components/progress-cn/
 const meta = {
   componentName: 'AProgress',
-  title: '进度条',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '进度条',
+    'en-US': 'Progress',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '展示操作的当前进度。',
+    'en-US': 'Display the current progress of an operation flow.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://1x.antdv.com/components/progress-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '类型',
-            'en-US': 'type',
+            'en-US': 'To set the type',
           },
-          tip: '类型，可选 line circle dashboard',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型，可选 line circle dashboard',
+            'en-US': 'to set the type, options: line circle dashboard',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': '内容的模板函数',
             'en-US': 'format',
           },
-          tip: '内容的模板函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '内容的模板函数',
+            'en-US': 'template function of the content',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -45,7 +70,11 @@ const meta = {
             'zh-CN': '百分比',
             'en-US': 'percent',
           },
-          tip: '百分比',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '百分比',
+            'en-US': 'to set the completion percentage',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -59,7 +88,12 @@ const meta = {
             'zh-CN': '是否显示进度数值或状态图标',
             'en-US': 'showInfo',
           },
-          tip: '是否显示进度数值或状态图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示进度数值或状态图标',
+            'en-US':
+              'whether to display the progress value and the status icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,7 +107,12 @@ const meta = {
             'zh-CN': '状态',
             'en-US': 'status',
           },
-          tip: '状态，可选：success exception normal active(仅限 line)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '状态，可选：success exception normal active(仅限 line)',
+            'en-US':
+              'to set the status of the Progress, options: success exception normal active(line only)',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -85,6 +124,11 @@ const meta = {
             type: 'i18n',
             'zh-CN': 'strokeLinecap',
             'en-US': 'strokeLinecap',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'strokeLinecap',
+            'en-US': 'to set the style of the progress linecap',
           },
         },
         setter: [
@@ -116,9 +160,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度条的色彩',
-            'en-US': 'strokeColor',
+            'en-US': 'Color of progress bar',
           },
-          tip: '进度条的色彩',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条的色彩',
+            'en-US': 'color of progress bar',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -129,9 +177,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '已完成的分段百分比',
-            'en-US': 'successPercent',
+            'en-US': 'Segmented success percent',
           },
-          tip: '已完成的分段百分比',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '已完成的分段百分比',
+            'en-US': 'segmented success percent',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -149,7 +201,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '进度条',
+      title: {
+        type: 'i18n',
+        'zh-CN': '进度条',
+        'en-US': 'Progress',
+      },
       screenshot: './screenshots/progress.webp',
       schema: {
         componentName: 'AProgress',

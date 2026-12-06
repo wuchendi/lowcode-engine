@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (col); see https://vant-ui.github.io/vant/#/zh-CN/col
 const meta = {
   componentName: 'VanRow',
-  title: '布局 Row',
-  group: 'Vant 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局 Row',
+    'en-US': 'Layout Row',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/col',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列元素之间的间距',
-            'en-US': 'gutter',
+            'en-US': 'Grid spacing（px）',
           },
-          tip: '列元素之间的间距（单位为 px）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列元素之间的间距（单位为 px）',
+            'en-US': 'Grid spacing（px）',
+          },
         },
         setter: [
           {
@@ -39,9 +55,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义元素标签',
-            'en-US': 'tag',
+            'en-US': 'Custom element tag',
           },
-          tip: '自定义元素标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义元素标签',
+            'en-US': 'Custom element tag',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -53,9 +73,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '主轴对齐方式',
-            'en-US': 'justify',
+            'en-US': 'Flex main axis',
           },
-          tip: '主轴对齐方式，可选值为 end center  space-around space-between',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '主轴对齐方式，可选值为 end center  space-around space-between',
+            'en-US':
+              'Flex main axis, can be set to end/center/space-around/space-between',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -89,9 +115,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '交叉轴对齐方式',
-            'en-US': 'align',
+            'en-US': 'Flex cross axis',
           },
-          tip: '交叉轴对齐方式，可选值为 center bottom',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '交叉轴对齐方式，可选值为 center bottom',
+            'en-US': 'Flex cross axis, be set to center/bottom',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -117,9 +147,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否自动换行',
-            'en-US': 'wrap',
+            'en-US': 'Whether to wrap',
           },
-          tip: '是否自动换行',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动换行',
+            'en-US': 'Whether to wrap',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -132,9 +166,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Emitted when the row is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when the row is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -144,7 +182,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '布局 Row',
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局 Row',
+        'en-US': 'Layout Row',
+      },
       screenshot: './screenshots/row.webp',
       schema: {
         componentName: 'VanRow',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (date-picker); see https://1x.antdv.com/components/date-picker-cn/
 const meta = {
   componentName: 'ADatePicker',
-  title: '日期选择框',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '日期选择框',
+    'en-US': 'DatePicker',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '输入或选择日期的控件。',
+    'en-US': 'To select or input a date.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/date-picker-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '是否显示清除按钮',
             'en-US': 'allowClear',
           },
-          tip: '是否显示清除按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示清除按钮',
+            'en-US': 'Whether to show clear button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': '自动获取焦点',
             'en-US': 'autoFocus',
           },
-          tip: '自动获取焦点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动获取焦点',
+            'en-US': 'get focus when component mounted',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,7 +71,12 @@ const meta = {
             'zh-CN': '作用域插槽',
             'en-US': 'dateRender',
           },
-          tip: '作用域插槽，自定义日期单元格的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '作用域插槽，自定义日期单元格的内容',
+            'en-US':
+              'custom rendering function for date cells by setting a scoped slot',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -59,7 +89,11 @@ const meta = {
             'zh-CN': '禁用',
             'en-US': 'disabled',
           },
-          tip: '禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用',
+            'en-US': 'determine whether the DatePicker is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,7 +107,11 @@ const meta = {
             'zh-CN': '不可选择的日期',
             'en-US': 'disabledDate',
           },
-          tip: '不可选择的日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '不可选择的日期',
+            'en-US': 'specify the date that cannot be selected',
+          },
         },
         setter: [
           {
@@ -96,7 +134,12 @@ const meta = {
             'zh-CN': '定义浮层的容器',
             'en-US': 'getCalendarContainer',
           },
-          tip: '定义浮层的容器，默认为 body 上新建 div',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '定义浮层的容器，默认为 body 上新建 div',
+            'en-US':
+              'to set the container of the floating layer, while the default is to create a div element in body',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -107,9 +150,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '国际化配置',
-            'en-US': 'locale',
+            'en-US': 'Localization configuration',
           },
-          tip: '国际化配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '国际化配置',
+            'en-US': 'localization configuration',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -122,7 +169,11 @@ const meta = {
             'zh-CN': '日期面板的状态',
             'en-US': 'mode',
           },
-          tip: '日期面板的状态（设置后无法选择年份/月份？）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '日期面板的状态（设置后无法选择年份/月份？）',
+            'en-US': 'picker panel mode（Cannot select year or month anymore?',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -134,9 +185,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '控制弹层是否展开',
-            'en-US': 'open',
+            'en-US': 'Open state of picker',
           },
-          tip: '控制弹层是否展开',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制弹层是否展开',
+            'en-US': 'open state of picker',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -147,9 +202,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框提示文字',
-            'en-US': 'placeholder',
+            'en-US': 'Placeholder of date input',
           },
-          tip: '输入框提示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框提示文字',
+            'en-US': 'placeholder of date input',
+          },
         },
         setter: [
           {
@@ -169,7 +228,11 @@ const meta = {
             'zh-CN': '额外的弹出日历样式',
             'en-US': 'popupStyle',
           },
-          tip: '额外的弹出日历样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '额外的弹出日历样式',
+            'en-US': 'to customize the style of the popup calendar',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -182,7 +245,11 @@ const meta = {
             'zh-CN': 'dropdownClassName',
             'en-US': 'dropdownClassName',
           },
-          tip: '额外的弹出日历 className',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '额外的弹出日历 className',
+            'en-US': 'to customize the className of the popup calendar',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -195,7 +262,13 @@ const meta = {
             'zh-CN': '输入框大小',
             'en-US': 'size',
           },
-          tip: '输入框大小，large 高度为 40px，small 为 24px，默认是 32px',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '输入框大小，large 高度为 40px，small 为 24px，默认是 32px',
+            'en-US':
+              'determine the size of the input box, the height of large and small, are 40px and 24px respectively, while default size is 32px',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -206,9 +279,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义的选择框后缀图标',
-            'en-US': 'suffixIcon',
+            'en-US': 'The custom suffix icon',
           },
-          tip: '自定义的选择框后缀图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义的选择框后缀图标',
+            'en-US': 'The custom suffix icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -224,10 +301,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置输入框为只读',
+            'zh-CN': '输入框为只读',
             'en-US': 'inputReadOnly',
           },
-          tip: '设置输入框为只读（避免在移动设备上打开虚拟键盘）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置输入框为只读（避免在移动设备上打开虚拟键盘）',
+            'en-US':
+              'Set the readonly attribute of the input tag (avoids virtual keyboard on touch devices)',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -240,7 +322,12 @@ const meta = {
             'zh-CN': 'align',
             'en-US': 'align',
           },
-          tip: '该值将合并到 placement 的配置中，设置参考 dom-align',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '该值将合并到 placement 的配置中，设置参考 dom-align',
+            'en-US':
+              "this value will be merged into placement's config, please refer to the settings dom-align",
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -250,10 +337,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '可选',
-            'en-US': 'valueFormat',
+            'zh-CN': '绑定值的格式',
+            'en-US': 'Format of binding value',
           },
-          tip: '可选，绑定值的格式，对 value、defaultValue、defaultPickerValue 起作用。不指定则绑定值为 moment 对象',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '可选，绑定值的格式，对 value、defaultValue、defaultPickerValue 起作用。不指定则绑定值为 moment 对象',
+            'en-US':
+              'optional, format of binding value. If not specified, the binding value will be a Date object',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -264,9 +357,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认日期',
-            'en-US': 'defaultValue',
+            'en-US': 'To set default date',
           },
-          tip: '默认日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认日期',
+            'en-US': 'to set default date',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -279,7 +376,11 @@ const meta = {
             'zh-CN': '默认面板日期',
             'en-US': 'defaultPickerValue',
           },
-          tip: '默认面板日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认面板日期',
+            'en-US': 'to set default picker date',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -292,7 +393,11 @@ const meta = {
             'zh-CN': '不可选择的时间',
             'en-US': 'disabledTime',
           },
-          tip: '不可选择的时间',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '不可选择的时间',
+            'en-US': 'to specify the time that cannot be selected',
+          },
         },
         setter: [
           {
@@ -309,10 +414,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置日期格式',
+            'zh-CN': '日期格式',
             'en-US': 'format',
           },
-          tip: '设置日期格式，为数组时支持多格式匹配，展示以第一个为准。配置参考 moment.js',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '设置日期格式，为数组时支持多格式匹配，展示以第一个为准。配置参考 moment.js',
+            'en-US': 'to set the date format, refer to moment.js',
+          },
         },
         setter: [
           {
@@ -333,7 +443,11 @@ const meta = {
             'zh-CN': '在面板中添加额外的页脚',
             'en-US': 'renderExtraFooter',
           },
-          tip: '在面板中添加额外的页脚',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在面板中添加额外的页脚',
+            'en-US': 'render extra footer in panel by setting a scoped slot',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -352,7 +466,11 @@ const meta = {
             'zh-CN': '增加时间选择功能',
             'en-US': 'showTime',
           },
-          tip: '增加时间选择功能',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '增加时间选择功能',
+            'en-US': 'to provide an additional time selection',
+          },
         },
         setter: [
           {
@@ -372,7 +490,11 @@ const meta = {
             'zh-CN': '是否展示“今天”按钮',
             'en-US': 'showToday',
           },
-          tip: '是否展示“今天”按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示“今天”按钮',
+            'en-US': 'whether to show "Today" button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -384,9 +506,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '日期',
-            'en-US': 'v-model',
+            'en-US': 'To set date',
           },
-          tip: '日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '日期',
+            'en-US': 'to set date',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -398,27 +524,45 @@ const meta = {
       events: [
         {
           name: 'onOpenChange',
-          description: '弹出日历和关闭日历的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '弹出日历和关闭日历的回调',
+            'en-US':
+              'a callback function, can be executed whether the popup calendar is popped up or closed',
+          },
           template:
-            "onOpenChange(extParams) {\n  // 弹出日历和关闭日历的回调\n  console.log('onOpenChange', extParams)\n}",
+            "onOpenChange(extParams) {\n  // a callback function, can be executed whether the popup calendar is popped up or closed\n  console.log('onOpenChange', extParams)\n}",
         },
         {
           name: 'onPanelChange',
-          description: '日期面板变化时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '日期面板变化时的回调',
+            'en-US': 'callback when picker panel mode is changed',
+          },
           template:
-            "onPanelChange(extParams) {\n  // 日期面板变化时的回调\n  console.log('onPanelChange', extParams)\n}",
+            "onPanelChange(extParams) {\n  // callback when picker panel mode is changed\n  console.log('onPanelChange', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '时间发生变化的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '时间发生变化的回调',
+            'en-US':
+              'a callback function, can be executed when the selected time is changing',
+          },
           template:
-            "onChange(extParams) {\n  // 时间发生变化的回调\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // a callback function, can be executed when the selected time is changing\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onOk',
-          description: '点击确定按钮的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击确定按钮的回调',
+            'en-US': 'callback when click ok button',
+          },
           template:
-            "onOk(extParams) {\n  // 点击确定按钮的回调\n  console.log('onOk', extParams)\n}",
+            "onOk(extParams) {\n  // callback when click ok button\n  console.log('onOk', extParams)\n}",
         },
       ],
       loop: true,
@@ -428,7 +572,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '日期选择框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '日期选择框',
+        'en-US': 'DatePicker',
+      },
       screenshot: './screenshots/date-picker.webp',
       schema: {
         componentName: 'ADatePicker',

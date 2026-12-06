@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (container); see https://element.eleme.cn/#/zh-CN/component/container
 const meta = {
   componentName: 'ElContainer',
-  title: '布局容器',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局容器',
+    'en-US': 'Container',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于布局的容器组件，方便快速搭建页面的基本结构：',
+    'en-US':
+      'Container components for scaffolding basic structure of the page:',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/container',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,11 @@ const meta = {
             'zh-CN': '子元素的排列方向',
             'en-US': 'direction',
           },
-          tip: '子元素的排列方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子元素的排列方向',
+            'en-US': 'layout direction for child elements',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -49,7 +71,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '布局容器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局容器',
+        'en-US': 'Container',
+      },
       screenshot: './screenshots/container.webp',
       schema: {
         componentName: 'ElContainer',

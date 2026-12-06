@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (empty); see https://element.eleme.cn/#/zh-CN/component/empty
 const meta = {
   componentName: 'ElEmpty',
-  title: '空状态',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '空状态',
+    'en-US': 'Empty',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '空状态时的占位提示。',
+    'en-US': 'Placeholder hints for empty states.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/empty',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片地址',
-            'en-US': 'image',
+            'en-US': 'Image URL',
           },
-          tip: '图片地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片地址',
+            'en-US': 'image URL',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片大小',
-            'en-US': 'imageSize',
+            'en-US': 'Image size',
           },
-          tip: '图片大小（宽度）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片大小（宽度）',
+            'en-US': 'image size (width)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -42,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文本描述',
+            'en-US': 'Description',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本描述',
             'en-US': 'description',
           },
-          tip: '文本描述',
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -63,7 +92,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '空状态',
+      title: {
+        type: 'i18n',
+        'zh-CN': '空状态',
+        'en-US': 'Empty',
+      },
       screenshot: './screenshots/empty.webp',
       schema: {
         componentName: 'ElEmpty',

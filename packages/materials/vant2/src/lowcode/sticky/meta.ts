@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (sticky); see https://vant-ui.github.io/vant/v2/#/zh-CN/sticky
 const meta = {
   componentName: 'VanSticky',
-  title: '粘性布局',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '粘性布局',
+    'en-US': 'Sticky',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      'Sticky 组件与 CSS 中position: sticky属性实现的效果一致，当组件在屏幕范围内时，会按照正常的布局排列，当组件滚出屏幕范围时，始终会固定在屏幕顶部。',
+    'en-US': 'Sticky',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/sticky',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '吸顶时与顶部的距离',
-            'en-US': 'offsetTop',
+            'en-US': 'Offset top',
           },
-          tip: '吸顶时与顶部的距离，支持 px vw vh rem 单位，默认 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '吸顶时与顶部的距离，支持 px vw vh rem 单位，默认 px',
+            'en-US': 'Offset top, supports px vw vh rem unit, default px',
+          },
         },
         setter: [
           {
@@ -37,9 +59,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '吸顶时的 z-index',
-            'en-US': 'zIndex',
+            'en-US': 'Z-index when sticky',
           },
-          tip: '吸顶时的 z-index',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '吸顶时的 z-index',
+            'en-US': 'z-index when sticky',
+          },
         },
         setter: [
           {
@@ -58,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '容器对应的 HTML 节点',
-            'en-US': 'container',
+            'en-US': 'Container DOM',
           },
-          tip: '容器对应的 HTML 节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '容器对应的 HTML 节点',
+            'en-US': 'Container DOM',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -72,15 +102,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当吸顶状态改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当吸顶状态改变时触发',
+            'en-US': 'Emitted when sticky status changed',
+          },
           template:
-            "onChange(extParams) {\n  // 当吸顶状态改变时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when sticky status changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onScroll',
-          description: '滚动时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '滚动时触发',
+            'en-US': 'Emitted when scrolling',
+          },
           template:
-            "onScroll(extParams) {\n  // 滚动时触发\n  console.log('onScroll', extParams)\n}",
+            "onScroll(extParams) {\n  // Emitted when scrolling\n  console.log('onScroll', extParams)\n}",
         },
       ],
       loop: true,
@@ -90,7 +128,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '粘性布局',
+      title: {
+        type: 'i18n',
+        'zh-CN': '粘性布局',
+        'en-US': 'Sticky',
+      },
       screenshot: './screenshots/sticky.webp',
       schema: {
         componentName: 'VanSticky',

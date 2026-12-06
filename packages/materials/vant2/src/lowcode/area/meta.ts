@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (area); see https://vant-ui.github.io/vant/v2/#/zh-CN/area
 const meta = {
   componentName: 'VanArea',
-  title: '省市区选择',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '省市区选择',
+    'en-US': 'Area',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '省市区三级联动选择，通常与弹出层组件配合使用。',
+    'en-US': 'The Picker component is usually used with Popup Component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/area',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '当前选中的省市区code',
             'en-US': 'value',
           },
-          tip: '当前选中的省市区code',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前选中的省市区code',
+            'en-US': 'the code of selected area',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '顶部栏标题',
-            'en-US': 'title',
+            'en-US': 'Toolbar title',
           },
-          tip: '顶部栏标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '顶部栏标题',
+            'en-US': 'Toolbar title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '确认按钮文字',
-            'en-US': 'confirmButtonText',
+            'en-US': 'Text of confirm button',
           },
-          tip: '确认按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮文字',
+            'en-US': 'Text of confirm button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -55,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '取消按钮文字',
-            'en-US': 'cancelButtonText',
+            'en-US': 'Text of cancel button',
           },
-          tip: '取消按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮文字',
+            'en-US': 'Text of cancel button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -68,9 +101,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '省市区数据',
-            'en-US': 'areaList',
+            'en-US': 'Area list data',
           },
-          tip: '省市区数据，格式见下方',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '省市区数据，格式见下方',
+            'en-US': 'Area list data',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -81,9 +118,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列占位提示文字',
-            'en-US': 'columnsPlaceholder',
+            'en-US': 'Placeholder of columns',
           },
-          tip: '列占位提示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列占位提示文字',
+            'en-US': 'Placeholder of columns',
+          },
         },
         setter: [
           {
@@ -103,7 +144,11 @@ const meta = {
             'zh-CN': '是否显示加载状态',
             'en-US': 'loading',
           },
-          tip: '是否显示加载状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示加载状态',
+            'en-US': 'Whether to show loading prompt',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -115,9 +160,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为只读状态',
-            'en-US': 'readonly',
+            'en-US': 'Whether to be readonly',
           },
-          tip: '是否为只读状态，只读状态下无法切换选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为只读状态，只读状态下无法切换选项',
+            'en-US': 'Whether to be readonly',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -129,9 +178,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项高度',
-            'en-US': 'itemHeight',
+            'en-US': 'Option height',
           },
-          tip: '选项高度，支持 px vw vh rem 单位，默认 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项高度，支持 px vw vh rem 单位，默认 px',
+            'en-US': 'Option height, supports px vw vh rem unit, default px',
+          },
         },
         setter: [
           {
@@ -150,9 +203,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示列数',
-            'en-US': 'columnsNum',
+            'en-US': 'Level of picker',
           },
-          tip: '显示列数，3-省市区，2-省市，1-省',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示列数，3-省市区，2-省市，1-省',
+            'en-US': 'Level of picker',
+          },
         },
         setter: [
           {
@@ -171,9 +228,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '可见的选项个数',
-            'en-US': 'visibleItemCount',
+            'en-US': 'Count of visible columns',
           },
-          tip: '可见的选项个数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可见的选项个数',
+            'en-US': 'Count of visible columns',
+          },
         },
         setter: [
           {
@@ -194,7 +255,11 @@ const meta = {
             'zh-CN': '快速滑动时惯性滚动的时长',
             'en-US': 'swipeDuration',
           },
-          tip: '快速滑动时惯性滚动的时长，单位ms',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '快速滑动时惯性滚动的时长，单位ms',
+            'en-US': 'Duration of the momentum animation，unit ms',
+          },
         },
         setter: [
           {
@@ -215,7 +280,11 @@ const meta = {
             'zh-CN': '根据code校验海外地址',
             'en-US': 'isOverseaCode',
           },
-          tip: '根据code校验海外地址，海外地址会划分至单独的分类',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '根据code校验海外地址，海外地址会划分至单独的分类',
+            'en-US': 'The method to validate oversea code',
+          },
         },
         setter: [
           {
@@ -233,9 +302,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标题内容',
-            'en-US': 'titlev',
+            'en-US': 'Custom title',
           },
-          tip: '自定义标题内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标题内容',
+            'en-US': 'Custom title',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -251,9 +324,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义选项上方内容',
-            'en-US': 'columns-topv',
+            'en-US': 'Custom content above columns',
           },
-          tip: '自定义选项上方内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义选项上方内容',
+            'en-US': 'Custom content above columns',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -269,9 +346,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义选项下方内容',
-            'en-US': 'columns-bottomv',
+            'en-US': 'Custom content below columns',
           },
-          tip: '自定义选项下方内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义选项下方内容',
+            'en-US': 'Custom content below columns',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -288,21 +369,33 @@ const meta = {
       events: [
         {
           name: 'onConfirm',
-          description: '点击右上方完成按钮',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击右上方完成按钮',
+            'en-US': 'Emitted when the confirm button is clicked',
+          },
           template:
-            "onConfirm(extParams) {\n  // 点击右上方完成按钮\n  console.log('onConfirm', extParams)\n}",
+            "onConfirm(extParams) {\n  // Emitted when the confirm button is clicked\n  console.log('onConfirm', extParams)\n}",
         },
         {
           name: 'onCancel',
-          description: '点击取消按钮时',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击取消按钮时',
+            'en-US': 'Emitted when the cancel button is clicked',
+          },
           template:
-            "onCancel(extParams) {\n  // 点击取消按钮时\n  console.log('onCancel', extParams)\n}",
+            "onCancel(extParams) {\n  // Emitted when the cancel button is clicked\n  console.log('onCancel', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '选项改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选项改变时触发',
+            'en-US': 'Emitted when current option changed',
+          },
           template:
-            "onChange(extParams) {\n  // 选项改变时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when current option changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -312,7 +405,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '省市区选择',
+      title: {
+        type: 'i18n',
+        'zh-CN': '省市区选择',
+        'en-US': 'Area',
+      },
       screenshot: './screenshots/area.webp',
       schema: {
         componentName: 'VanArea',

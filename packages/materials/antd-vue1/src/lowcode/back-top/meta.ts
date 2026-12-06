@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (back-top); see https://1x.antdv.com/components/back-top-cn/
 const meta = {
   componentName: 'ABackTop',
-  title: '回到顶部',
-  group: 'Ant Design 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '回到顶部',
+    'en-US': 'BackTop',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '返回页面顶部的操作按钮。',
+    'en-US': 'BackTop makes it easy to go back to the top of the page.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://1x.antdv.com/components/back-top-cn/',
   devMode: 'proCode',
   configure: {
@@ -15,10 +32,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置需要监听其滚动事件的元素',
+            'zh-CN': '需要监听其滚动事件的元素',
             'en-US': 'target',
           },
-          tip: '设置需要监听其滚动事件的元素，值为一个返回对应 DOM 元素的函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '设置需要监听其滚动事件的元素，值为一个返回对应 DOM 元素的函数',
+            'en-US': 'specifies the scrollable area dom node',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -31,7 +53,12 @@ const meta = {
             'zh-CN': 'visibilityHeight',
             'en-US': 'visibilityHeight',
           },
-          tip: '滚动高度达到此参数值才出现 BackTop',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动高度达到此参数值才出现 BackTop',
+            'en-US':
+              'the BackTop button will not show until the scroll height reaches this value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -44,9 +71,14 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击按钮的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击按钮的回调函数',
+            'en-US':
+              'a callback function, which can be executed when you click the button',
+          },
           template:
-            "onClick(extParams) {\n  // 点击按钮的回调函数\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // a callback function, which can be executed when you click the button\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -56,7 +88,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '回到顶部',
+      title: {
+        type: 'i18n',
+        'zh-CN': '回到顶部',
+        'en-US': 'BackTop',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ABackTop',

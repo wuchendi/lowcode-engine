@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (tag); see https://element.eleme.cn/#/zh-CN/component/tag
 const meta = {
   componentName: 'ElTag',
-  title: '标签',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签',
+    'en-US': 'Tag',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于标记和选择。',
+    'en-US': 'Used for marking and selection.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/tag',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '类型',
-            'en-US': 'type',
+            'en-US': 'Component type',
           },
-          tip: '类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型',
+            'en-US': 'component type',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -53,7 +74,11 @@ const meta = {
             'zh-CN': '是否可关闭',
             'en-US': 'closable',
           },
-          tip: '是否可关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可关闭',
+            'en-US': 'whether Tag can be removed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -65,9 +90,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用渐变动画',
-            'en-US': 'disableTransitions',
+            'en-US': 'Whether to disable animations',
           },
-          tip: '是否禁用渐变动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用渐变动画',
+            'en-US': 'whether to disable animations',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -81,7 +110,11 @@ const meta = {
             'zh-CN': '是否有边框描边',
             'en-US': 'hit',
           },
-          tip: '是否有边框描边',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否有边框描边',
+            'en-US': 'whether Tag has a highlighted border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -95,7 +128,11 @@ const meta = {
             'zh-CN': '背景色',
             'en-US': 'color',
           },
-          tip: '背景色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '背景色',
+            'en-US': 'background color of the Tag',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -106,9 +143,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '尺寸',
-            'en-US': 'size',
+            'en-US': 'Tag size',
           },
-          tip: '尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '尺寸',
+            'en-US': 'tag size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -137,9 +178,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '主题',
-            'en-US': 'effect',
+            'en-US': 'Component theme',
           },
-          tip: '主题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '主题',
+            'en-US': 'component theme',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -170,15 +215,23 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击 Tag 时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击 Tag 时触发的事件',
+            'en-US': 'triggers when Tag is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击 Tag 时触发的事件\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // triggers when Tag is clicked\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭 Tag 时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭 Tag 时触发的事件',
+            'en-US': 'triggers when Tag is removed',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭 Tag 时触发的事件\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // triggers when Tag is removed\n  console.log('onClose', extParams)\n}",
         },
       ],
       loop: true,
@@ -188,7 +241,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '标签',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签',
+        'en-US': 'Tag',
+      },
       screenshot: './screenshots/tag.webp',
       schema: {
         componentName: 'ElTag',

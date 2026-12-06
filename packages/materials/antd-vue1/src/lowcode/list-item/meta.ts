@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (list); see https://1x.antdv.com/components/list-cn/
 const meta = {
   componentName: 'AListItem',
-  title: '列表 Item',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '列表 Item',
+    'en-US': 'List Item',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/list-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,13 @@ const meta = {
             'zh-CN': '列表操作组',
             'en-US': 'actions',
           },
-          tip: '列表操作组，根据 itemLayout 的不同, 位置在卡片底部或者最右侧',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '列表操作组，根据 itemLayout 的不同, 位置在卡片底部或者最右侧',
+            'en-US':
+              'The actions content of list item. If itemLayout is vertical, shows the content on bottom, otherwise shows content on the far right.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -32,7 +50,13 @@ const meta = {
             'zh-CN': '额外内容',
             'en-US': 'extra',
           },
-          tip: '额外内容, 通常用在 itemLayout 为 vertical 的情况下, 展示右侧内容; horizontal 展示在列表元素最右侧',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '额外内容, 通常用在 itemLayout 为 vertical 的情况下, 展示右侧内容; horizontal 展示在列表元素最右侧',
+            'en-US':
+              'The extra content of list item. If itemLayout is vertical, shows the content on right, otherwise shows content on the far right.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -53,7 +77,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '列表 Item',
+      title: {
+        type: 'i18n',
+        'zh-CN': '列表 Item',
+        'en-US': 'List Item',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AListItem',

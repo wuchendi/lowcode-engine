@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (mention); see https://element-plus.org/zh-CN/component/mention.html
 const meta = {
   componentName: 'ElMention',
-  title: '提及',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '提及',
+    'en-US': 'Mention',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于在输入中提及某人或某事。',
+    'en-US': 'Used to mention someone or something in an input.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/mention.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'options',
-            'en-US': 'options',
+            'en-US': 'Mention options list',
           },
-          tip: 'mention options list',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'mention options list',
+            'en-US': 'mention options list',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'props',
-            'en-US': 'props',
+            'en-US': 'Configuration options',
           },
-          tip: 'configuration options',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'configuration options',
+            'en-US': 'configuration options',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -44,7 +69,13 @@ const meta = {
             'zh-CN': 'prefix',
             'en-US': 'prefix',
           },
-          tip: 'prefix character to trigger mentions. The string length must be exactly 1',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'prefix character to trigger mentions. The string length must be exactly 1',
+            'en-US':
+              'prefix character to trigger mentions. The string length must be exactly 1',
+          },
         },
         setter: [
           {
@@ -62,9 +93,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'split',
-            'en-US': 'split',
+            'en-US': 'Character to split mentions',
           },
-          tip: 'character to split mentions. The string length must be exactly 1',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'character to split mentions. The string length must be exactly 1',
+            'en-US':
+              'character to split mentions. The string length must be exactly 1',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -76,9 +113,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'filterOption',
-            'en-US': 'filterOption',
+            'en-US': 'Customize filter option logic',
           },
-          tip: 'customize filter option logic',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'customize filter option logic',
+            'en-US': 'customize filter option logic',
+          },
         },
         setter: [
           {
@@ -99,9 +140,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'placement',
-            'en-US': 'placement',
+            'en-US': 'Popup placement',
           },
-          tip: 'set popup placement',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'set popup placement',
+            'en-US': 'set popup placement',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -129,7 +174,11 @@ const meta = {
             'zh-CN': 'showArrow',
             'en-US': 'showArrow',
           },
-          tip: 'whether the dropdown panel has an arrow',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether the dropdown panel has an arrow',
+            'en-US': 'whether the dropdown panel has an arrow',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -143,7 +192,11 @@ const meta = {
             'zh-CN': 'offset',
             'en-US': 'offset',
           },
-          tip: 'offset of the dropdown panel',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'offset of the dropdown panel',
+            'en-US': 'offset of the dropdown panel',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -157,7 +210,13 @@ const meta = {
             'zh-CN': 'whole',
             'en-US': 'whole',
           },
-          tip: 'when backspace is pressed to delete, whether the mention content is deleted as a whole',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'when backspace is pressed to delete, whether the mention content is deleted as a whole',
+            'en-US':
+              'when backspace is pressed to delete, whether the mention content is deleted as a whole',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -171,7 +230,13 @@ const meta = {
             'zh-CN': 'checkIsWhole',
             'en-US': 'checkIsWhole',
           },
-          tip: 'when backspace is pressed to delete, check if the mention is a whole',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'when backspace is pressed to delete, check if the mention is a whole',
+            'en-US':
+              'when backspace is pressed to delete, check if the mention is a whole',
+          },
         },
         setter: [
           {
@@ -194,7 +259,13 @@ const meta = {
             'zh-CN': 'loading',
             'en-US': 'loading',
           },
-          tip: 'whether the dropdown panel of mentions is in a loading state',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether the dropdown panel of mentions is in a loading state',
+            'en-US':
+              'whether the dropdown panel of mentions is in a loading state',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -206,9 +277,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'v-model',
-            'en-US': 'v-model',
+            'en-US': 'Input value',
           },
-          tip: 'input value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'input value',
+            'en-US': 'input value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -221,7 +296,11 @@ const meta = {
             'zh-CN': 'popperClass',
             'en-US': 'popperClass',
           },
-          tip: 'custom class name for dropdown panel',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'custom class name for dropdown panel',
+            'en-US': 'custom class name for dropdown panel',
+          },
         },
         setter: [
           {
@@ -241,7 +320,11 @@ const meta = {
             'zh-CN': 'popperStyle',
             'en-US': 'popperStyle',
           },
-          tip: 'custom style for dropdown panel',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'custom style for dropdown panel',
+            'en-US': 'custom style for dropdown panel',
+          },
         },
         setter: [
           {
@@ -259,9 +342,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'popperOptions',
-            'en-US': 'popperOptions',
+            'en-US': 'Popper',
           },
-          tip: 'popper.js parameters',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'popper.js parameters',
+            'en-US': 'popper.js parameters',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -272,9 +359,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标签内容',
-            'en-US': 'label',
+            'en-US': 'Content as option label',
           },
-          tip: '自定义标签内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标签内容',
+            'en-US': 'content as option label',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -292,7 +383,11 @@ const meta = {
             'zh-CN': '下拉列表顶部的内容',
             'en-US': 'header',
           },
-          tip: '下拉列表顶部的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉列表顶部的内容',
+            'en-US': 'content at the top of the dropdown',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -310,7 +405,11 @@ const meta = {
             'zh-CN': '下拉列表底部的内容',
             'en-US': 'footer',
           },
-          tip: '下拉列表底部的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉列表底部的内容',
+            'en-US': 'content at the bottom of the dropdown',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -328,7 +427,11 @@ const meta = {
             'zh-CN': 'inputslots',
             'en-US': 'inputslots',
           },
-          tip: '—',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '—',
+            'en-US': '—',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -345,26 +448,43 @@ const meta = {
       events: [
         {
           name: 'onSearch',
-          description: 'trigger when prefix hit',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'trigger when prefix hit',
+            'en-US': 'trigger when prefix hit',
+          },
           template:
             "onSearch(...args, extParams) {\n  // trigger when prefix hit\n  console.log('onSearch', ...args)\n}",
         },
         {
           name: 'onSelect',
-          description: 'trigger when user select the option',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'trigger when user select the option',
+            'en-US': 'trigger when user select the option',
+          },
           template:
             "onSelect(...args, extParams) {\n  // trigger when user select the option\n  console.log('onSelect', ...args)\n}",
         },
         {
           name: 'onWholeRemove',
-          description:
-            'trigger when a whole mention is removed and whole is true or check-is-whole is true',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              'trigger when a whole mention is removed and whole is true or check-is-whole is true',
+            'en-US':
+              'trigger when a whole mention is removed and whole is true or check-is-whole is true',
+          },
           template:
             "onWholeRemove(...args, extParams) {\n  // trigger when a whole mention is removed and whole is true or check-is-whole is true\n  console.log('onWholeRemove', ...args)\n}",
         },
         {
           name: 'onInput',
-          description: '—',
+          description: {
+            type: 'i18n',
+            'zh-CN': '—',
+            'en-US': '—',
+          },
           template:
             "onInput(extParams) {\n  // —\n  console.log('onInput', extParams)\n}",
         },
@@ -376,7 +496,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '提及',
+      title: {
+        type: 'i18n',
+        'zh-CN': '提及',
+        'en-US': 'Mention',
+      },
       screenshot: './screenshots/mention.webp',
       schema: {
         componentName: 'ElMention',

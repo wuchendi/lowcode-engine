@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (password-input); see https://vant-ui.github.io/vant/#/zh-CN/password-input
 const meta = {
   componentName: 'VanPasswordInput',
-  title: '密码输入框',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '密码输入框',
+    'en-US': 'PasswordInput',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '带网格的输入框组件，可以用于输入密码、短信验证码等场景，通常与数字键盘组件配合使用。',
+    'en-US':
+      'The PasswordInput component is usually used with NumberKeyboard Component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/password-input',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '密码值',
-            'en-US': 'value',
+            'en-US': 'Password value',
           },
-          tip: '密码值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '密码值',
+            'en-US': 'Password value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框下方文字提示',
-            'en-US': 'info',
+            'en-US': 'Bottom info',
           },
-          tip: '输入框下方文字提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框下方文字提示',
+            'en-US': 'Bottom info',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框下方错误提示',
-            'en-US': 'errorInfo',
+            'en-US': 'Bottom error info',
           },
-          tip: '输入框下方错误提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框下方错误提示',
+            'en-US': 'Bottom error info',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -55,9 +86,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '密码最大长度',
-            'en-US': 'length',
+            'en-US': 'Maxlength of password',
           },
-          tip: '密码最大长度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '密码最大长度',
+            'en-US': 'Maxlength of password',
+          },
         },
         setter: [
           {
@@ -76,9 +111,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框格子之间的间距',
-            'en-US': 'gutter',
+            'en-US': 'Gutter of input',
           },
-          tip: '输入框格子之间的间距，如 20px 2em，默认单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框格子之间的间距，如 20px 2em，默认单位为px',
+            'en-US': 'Gutter of input',
+          },
         },
         setter: [
           {
@@ -97,9 +136,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否隐藏密码内容',
-            'en-US': 'mask',
+            'en-US': 'Whether to mask value',
           },
-          tip: '是否隐藏密码内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否隐藏密码内容',
+            'en-US': 'Whether to mask value',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -113,7 +156,11 @@ const meta = {
             'zh-CN': '是否已聚焦',
             'en-US': 'focused',
           },
-          tip: '是否已聚焦，聚焦时会显示光标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否已聚焦，聚焦时会显示光标',
+            'en-US': 'Whether to show focused cursor',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -126,9 +173,13 @@ const meta = {
       events: [
         {
           name: 'onFocus',
-          description: '输入框聚焦时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框聚焦时触发',
+            'en-US': 'Emitted when input is focused',
+          },
           template:
-            "onFocus(extParams) {\n  // 输入框聚焦时触发\n  console.log('onFocus', extParams)\n}",
+            "onFocus(extParams) {\n  // Emitted when input is focused\n  console.log('onFocus', extParams)\n}",
         },
       ],
       loop: true,
@@ -138,7 +189,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '密码输入框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '密码输入框',
+        'en-US': 'PasswordInput',
+      },
       screenshot: './screenshots/password-input.webp',
       schema: {
         componentName: 'VanPasswordInput',

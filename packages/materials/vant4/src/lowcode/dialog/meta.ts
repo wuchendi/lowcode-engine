@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (dialog); see https://vant-ui.github.io/vant/#/zh-CN/dialog
 const meta = {
   componentName: 'VanDialog',
-  title: '弹出框',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '弹出框',
+    'en-US': 'Dialog',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '弹出模态框，常用于消息提示、消息确认，或在当前页面内完成特定的交互操作。支持组件调用和函数调用两种方式。',
+    'en-US':
+      'A modal box pops up on the page, which is often used for message prompts, message confirmation, or to complete specific interactive operations in the current page. It supports two methods: component call and function call.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/dialog',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示弹窗',
-            'en-US': 'v-model:show',
+            'en-US': 'Whether to show dialog',
           },
-          tip: '是否显示弹窗',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示弹窗',
+            'en-US': 'Whether to show dialog',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -29,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'Title',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'Title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹窗宽度',
-            'en-US': 'width',
+            'en-US': 'Width',
           },
-          tip: '弹窗宽度，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹窗宽度，默认单位为 px',
+            'en-US': 'Width',
+          },
         },
         setter: [
           {
@@ -63,9 +94,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文本内容',
-            'en-US': 'message',
+            'en-US': 'Message',
           },
-          tip: '文本内容，支持通过 \\n 换行',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本内容，支持通过 \\n 换行',
+            'en-US': 'Message',
+          },
         },
         setter: [
           {
@@ -83,9 +118,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '内容水平对齐方式',
-            'en-US': 'messageAlign',
+            'en-US': 'Message align',
           },
-          tip: '内容水平对齐方式，可选值为 left right justify',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '内容水平对齐方式，可选值为 left right justify',
+            'en-US': 'Message align, can be set to left right justify',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -115,9 +154,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '样式风格',
-            'en-US': 'theme',
+            'en-US': 'Theme style',
           },
-          tip: '样式风格，可选值为 round-button',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '样式风格，可选值为 round-button',
+            'en-US': 'Theme style, can be set to round-button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -131,7 +174,11 @@ const meta = {
             'zh-CN': '是否展示确认按钮',
             'en-US': 'showConfirmButton',
           },
-          tip: '是否展示确认按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示确认按钮',
+            'en-US': 'Whether to show confirm button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -145,7 +192,11 @@ const meta = {
             'zh-CN': '是否展示取消按钮',
             'en-US': 'showCancelButton',
           },
-          tip: '是否展示取消按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示取消按钮',
+            'en-US': 'Whether to show cancel button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -157,9 +208,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '确认按钮文案',
-            'en-US': 'confirmButtonText',
+            'en-US': 'Confirm button text',
           },
-          tip: '确认按钮文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮文案',
+            'en-US': 'Confirm button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -170,9 +225,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '确认按钮颜色',
-            'en-US': 'confirmButtonColor',
+            'en-US': 'Confirm button color',
           },
-          tip: '确认按钮颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮颜色',
+            'en-US': 'Confirm button color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -186,7 +245,11 @@ const meta = {
             'zh-CN': '是否禁用确认按钮',
             'en-US': 'confirmButtonDisabled',
           },
-          tip: '是否禁用确认按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用确认按钮',
+            'en-US': 'Whether to disable confirm button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -198,9 +261,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '取消按钮文案',
-            'en-US': 'cancelButtonText',
+            'en-US': 'Cancel button text',
           },
-          tip: '取消按钮文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮文案',
+            'en-US': 'Cancel button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -211,9 +278,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '取消按钮颜色',
-            'en-US': 'cancelButtonColor',
+            'en-US': 'Cancel button color',
           },
-          tip: '取消按钮颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮颜色',
+            'en-US': 'Cancel button color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -227,7 +298,11 @@ const meta = {
             'zh-CN': '是否禁用取消按钮',
             'en-US': 'cancelButtonDisabled',
           },
-          tip: '是否禁用取消按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用取消按钮',
+            'en-US': 'Whether to disable cancel button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -241,7 +316,11 @@ const meta = {
             'zh-CN': '是否在关闭时销毁内容',
             'en-US': 'destroyOnClose',
           },
-          tip: '是否在关闭时销毁内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在关闭时销毁内容',
+            'en-US': 'Whether to destroy content when closed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -255,7 +334,11 @@ const meta = {
             'zh-CN': 'zIndex',
             'en-US': 'zIndex',
           },
-          tip: '将弹窗的 z-index 层级设置为一个固定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将弹窗的 z-index 层级设置为一个固定值',
+            'en-US': 'Set the z-index to a fixed value',
+          },
         },
         setter: [
           {
@@ -273,9 +356,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示遮罩层',
-            'en-US': 'overlay',
+            'en-US': 'Whether to show overlay',
           },
-          tip: '是否展示遮罩层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示遮罩层',
+            'en-US': 'Whether to show overlay',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -287,9 +374,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义遮罩层类名',
-            'en-US': 'overlayClass',
+            'en-US': 'Custom overlay class',
           },
-          tip: '自定义遮罩层类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义遮罩层类名',
+            'en-US': 'Custom overlay class',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -300,9 +391,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义遮罩层样式',
-            'en-US': 'overlayStyle',
+            'en-US': 'Custom overlay style',
           },
-          tip: '自定义遮罩层样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义遮罩层样式',
+            'en-US': 'Custom overlay style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -315,7 +410,11 @@ const meta = {
             'zh-CN': '是否在页面回退时自动关闭',
             'en-US': 'closeOnPopstate',
           },
-          tip: '是否在页面回退时自动关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在页面回退时自动关闭',
+            'en-US': 'Whether to close when popstate',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -329,7 +428,11 @@ const meta = {
             'zh-CN': '是否在点击遮罩层后关闭弹窗',
             'en-US': 'closeOnClickOverlay',
           },
-          tip: '是否在点击遮罩层后关闭弹窗',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击遮罩层后关闭弹窗',
+            'en-US': 'Whether to close when overlay is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -343,7 +446,11 @@ const meta = {
             'zh-CN': '是否在显示弹层时才渲染节点',
             'en-US': 'lazyRender',
           },
-          tip: '是否在显示弹层时才渲染节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在显示弹层时才渲染节点',
+            'en-US': 'Whether to lazy render util appeared',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -357,7 +464,11 @@ const meta = {
             'zh-CN': '是否锁定背景滚动',
             'en-US': 'lockScroll',
           },
-          tip: '是否锁定背景滚动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否锁定背景滚动',
+            'en-US': 'Whether to lock background scroll',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -371,7 +482,11 @@ const meta = {
             'zh-CN': 'allowHtml',
             'en-US': 'allowHtml',
           },
-          tip: '是否允许 message 内容中渲染 HTML',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许 message 内容中渲染 HTML',
+            'en-US': 'Whether to allow HTML rendering in message',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -383,9 +498,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭前的回调函数',
-            'en-US': 'beforeClose',
+            'en-US': 'Callback function before close',
           },
-          tip: '关闭前的回调函数，返回 false 可阻止关闭，支持返回 Promise',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '关闭前的回调函数，返回 false 可阻止关闭，支持返回 Promise',
+            'en-US': 'Callback function before close',
+          },
         },
         setter: [
           {
@@ -406,9 +526,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画类名',
-            'en-US': 'transition',
+            'en-US': 'Transition',
           },
-          tip: '动画类名，等价于 transition 的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画类名，等价于 transition 的 name 属性',
+            'en-US': 'Transition, equivalent to name prop of transition',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -421,7 +545,11 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'teleport',
           },
-          tip: '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+            'en-US': 'Specifies a target element where Dialog will be mounted',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -434,7 +562,13 @@ const meta = {
             'zh-CN': '是否启用键盘能力',
             'en-US': 'keyboardEnabled',
           },
-          tip: '是否启用键盘能力，在展示确认和取消按钮的时候，默认情况下键盘的 Enter 和 Esc 会执行 confirm 和 cancel 函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否启用键盘能力，在展示确认和取消按钮的时候，默认情况下键盘的 Enter 和 Esc 会执行 confirm 和 cancel 函数',
+            'en-US':
+              "Whether to enable keyboard capabilities. When displaying the confirm and cancel buttons, the keyboard's Enter and Esc will call the confirm and cancel functions by default",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -446,9 +580,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义底部按钮区域',
-            'en-US': 'footer',
+            'en-US': 'Custom footer',
           },
-          tip: '自定义底部按钮区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义底部按钮区域',
+            'en-US': 'Custom footer',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -465,39 +603,63 @@ const meta = {
       events: [
         {
           name: 'onConfirm',
-          description: '点击确认按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击确认按钮时触发',
+            'en-US': 'Emitted when the confirm button is clicked',
+          },
           template:
-            "onConfirm(extParams) {\n  // 点击确认按钮时触发\n  console.log('onConfirm', extParams)\n}",
+            "onConfirm(extParams) {\n  // Emitted when the confirm button is clicked\n  console.log('onConfirm', extParams)\n}",
         },
         {
           name: 'onCancel',
-          description: '点击取消按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击取消按钮时触发',
+            'en-US': 'Emitted when the cancel button is clicked',
+          },
           template:
-            "onCancel(extParams) {\n  // 点击取消按钮时触发\n  console.log('onCancel', extParams)\n}",
+            "onCancel(extParams) {\n  // Emitted when the cancel button is clicked\n  console.log('onCancel', extParams)\n}",
         },
         {
           name: 'onOpen',
-          description: '打开弹窗时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开弹窗时触发',
+            'en-US': 'Emitted when opening Dialog',
+          },
           template:
-            "onOpen(extParams) {\n  // 打开弹窗时触发\n  console.log('onOpen', extParams)\n}",
+            "onOpen(extParams) {\n  // Emitted when opening Dialog\n  console.log('onOpen', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭弹窗时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭弹窗时触发',
+            'en-US': 'Emitted when closing Dialog',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭弹窗时触发\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Emitted when closing Dialog\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onOpened',
-          description: '打开弹窗且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开弹窗且动画结束后触发',
+            'en-US': 'Emitted when Dialog is opened',
+          },
           template:
-            "onOpened(extParams) {\n  // 打开弹窗且动画结束后触发\n  console.log('onOpened', extParams)\n}",
+            "onOpened(extParams) {\n  // Emitted when Dialog is opened\n  console.log('onOpened', extParams)\n}",
         },
         {
           name: 'onClosed',
-          description: '关闭弹窗且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭弹窗且动画结束后触发',
+            'en-US': 'Emitted when Dialog is closed',
+          },
           template:
-            "onClosed(extParams) {\n  // 关闭弹窗且动画结束后触发\n  console.log('onClosed', extParams)\n}",
+            "onClosed(extParams) {\n  // Emitted when Dialog is closed\n  console.log('onClosed', extParams)\n}",
         },
       ],
       loop: true,
@@ -510,7 +672,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '弹出框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '弹出框',
+        'en-US': 'Dialog',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanDialog',

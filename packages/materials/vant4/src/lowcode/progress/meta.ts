@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (progress); see https://vant-ui.github.io/vant/#/zh-CN/progress
 const meta = {
   componentName: 'VanProgress',
-  title: '进度条',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '进度条',
+    'en-US': 'Progress',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于展示操作的当前进度。',
+    'en-US': 'Used to show the current progress of the operation.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/progress',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度百分比',
-            'en-US': 'percentage',
+            'en-US': 'Percentage',
           },
-          tip: '进度百分比',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度百分比',
+            'en-US': 'Percentage',
+          },
         },
         setter: [
           {
@@ -37,9 +58,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度条粗细',
-            'en-US': 'strokeWidth',
+            'en-US': 'Stroke width',
           },
-          tip: '进度条粗细，默认单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条粗细，默认单位为px',
+            'en-US': 'Stroke width',
+          },
         },
         setter: [
           {
@@ -58,9 +83,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度条颜色',
-            'en-US': 'color',
+            'en-US': 'Color',
           },
-          tip: '进度条颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条颜色',
+            'en-US': 'Color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -72,9 +101,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '轨道颜色',
-            'en-US': 'trackColor',
+            'en-US': 'Track color',
           },
-          tip: '轨道颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '轨道颜色',
+            'en-US': 'Track color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -86,9 +119,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度文字内容',
-            'en-US': 'pivotText',
+            'en-US': 'Pivot text',
           },
-          tip: '进度文字内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度文字内容',
+            'en-US': 'Pivot text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -99,9 +136,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度文字背景色',
-            'en-US': 'pivotColor',
+            'en-US': 'Pivot text background color',
           },
-          tip: '进度文字背景色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度文字背景色',
+            'en-US': 'Pivot text background color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -112,9 +153,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度文字颜色',
-            'en-US': 'textColor',
+            'en-US': 'Pivot text color',
           },
-          tip: '进度文字颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度文字颜色',
+            'en-US': 'Pivot text color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -126,9 +171,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否置灰',
-            'en-US': 'inactive',
+            'en-US': 'Whether to be gray',
           },
-          tip: '是否置灰',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否置灰',
+            'en-US': 'Whether to be gray',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -140,9 +189,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示进度文字',
-            'en-US': 'showPivot',
+            'en-US': 'Whether to show text',
           },
-          tip: '是否显示进度文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示进度文字',
+            'en-US': 'Whether to show text',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -154,9 +207,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义进度文字',
-            'en-US': 'pivot',
+            'en-US': 'Custom pivot content',
           },
-          tip: '自定义进度文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义进度文字',
+            'en-US': 'Custom pivot content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -178,7 +235,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '进度条',
+      title: {
+        type: 'i18n',
+        'zh-CN': '进度条',
+        'en-US': 'Progress',
+      },
       screenshot: './screenshots/progress.webp',
       schema: {
         componentName: 'VanProgress',

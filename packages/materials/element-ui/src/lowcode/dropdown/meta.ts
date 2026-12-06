@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (dropdown); see https://element.eleme.cn/#/zh-CN/component/dropdown
 const meta = {
   componentName: 'ElDropdown',
-  title: '下拉菜单',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '下拉菜单',
+    'en-US': 'Dropdown',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '将动作或菜单折叠到下拉菜单中。',
+    'en-US': 'Toggleable menu for displaying lists of links and actions.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/dropdown',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单按钮类型',
-            'en-US': 'type',
+            'en-US': 'Menu button type',
           },
-          tip: '菜单按钮类型，同 Button 组件(只在split-button为 true 的情况下有效)',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '菜单按钮类型，同 Button 组件(只在split-button为 true 的情况下有效)',
+            'en-US':
+              'menu button type, refer to Button Component, only works when split-button is true',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单尺寸',
-            'en-US': 'size',
+            'en-US': 'Menu size',
           },
-          tip: '菜单尺寸，在split-button为 true 的情况下也对触发按钮生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单尺寸，在split-button为 true 的情况下也对触发按钮生效',
+            'en-US': 'menu size, also works on the split button',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -62,7 +89,11 @@ const meta = {
             'zh-CN': '下拉触发元素呈现为按钮组',
             'en-US': 'splitButton',
           },
-          tip: '下拉触发元素呈现为按钮组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉触发元素呈现为按钮组',
+            'en-US': 'whether a button group is displayed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -74,9 +105,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单弹出位置',
-            'en-US': 'placement',
+            'en-US': 'Placement of pop menu',
           },
-          tip: '菜单弹出位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单弹出位置',
+            'en-US': 'placement of pop menu',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -118,9 +153,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '触发下拉的行为',
-            'en-US': 'trigger',
+            'en-US': 'How to trigger',
           },
-          tip: '触发下拉的行为',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发下拉的行为',
+            'en-US': 'how to trigger',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -148,7 +187,11 @@ const meta = {
             'zh-CN': '是否在点击菜单项后隐藏菜单',
             'en-US': 'hideOnClick',
           },
-          tip: '是否在点击菜单项后隐藏菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击菜单项后隐藏菜单',
+            'en-US': 'whether to hide menu after clicking menu-item',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -162,7 +205,12 @@ const meta = {
             'zh-CN': '展开下拉菜单的延时',
             'en-US': 'showTimeout',
           },
-          tip: '展开下拉菜单的延时（仅在 trigger 为 hover 时有效）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展开下拉菜单的延时（仅在 trigger 为 hover 时有效）',
+            'en-US':
+              'Delay time before show a dropdown (only works when trigger is hover)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -176,7 +224,12 @@ const meta = {
             'zh-CN': '收起下拉菜单的延时',
             'en-US': 'hideTimeout',
           },
-          tip: '收起下拉菜单的延时（仅在 trigger 为 hover 时有效）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '收起下拉菜单的延时（仅在 trigger 为 hover 时有效）',
+            'en-US':
+              'Delay time before hide a dropdown (only works when trigger is hover)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -188,9 +241,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tabindex',
-            'en-US': 'tabindex',
+            'en-US': 'Tabindex of Dropdown',
           },
-          tip: 'Dropdown 组件的 tabindex',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Dropdown 组件的 tabindex',
+            'en-US': 'tabindex of Dropdown',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -204,7 +261,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the Dropdown is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -218,7 +279,11 @@ const meta = {
             'zh-CN': '下拉列表',
             'en-US': 'dropdown',
           },
-          tip: '下拉列表，通常是  组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉列表，通常是  组件',
+            'en-US': 'content of the Dropdown Menu, usually a  element',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -235,21 +300,34 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: 'split-button 为 true 时，点击左侧按钮的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'split-button 为 true 时，点击左侧按钮的回调',
+            'en-US':
+              'if split-button is true, triggers when left button is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // split-button 为 true 时，点击左侧按钮的回调\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // if split-button is true, triggers when left button is clicked\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onCommand',
-          description: '点击菜单项触发的事件回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击菜单项触发的事件回调',
+            'en-US': 'triggers when a dropdown item is clicked',
+          },
           template:
-            "onCommand(extParams) {\n  // 点击菜单项触发的事件回调\n  console.log('onCommand', extParams)\n}",
+            "onCommand(extParams) {\n  // triggers when a dropdown item is clicked\n  console.log('onCommand', extParams)\n}",
         },
         {
           name: 'onVisible-change',
-          description: '下拉框出现/隐藏时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '下拉框出现/隐藏时触发',
+            'en-US': 'triggers when the dropdown appears/disappears',
+          },
           template:
-            "onVisibleChange(extParams) {\n  // 下拉框出现/隐藏时触发\n  console.log('onVisibleChange', extParams)\n}",
+            "onVisibleChange(extParams) {\n  // triggers when the dropdown appears/disappears\n  console.log('onVisibleChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -259,7 +337,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '下拉菜单',
+      title: {
+        type: 'i18n',
+        'zh-CN': '下拉菜单',
+        'en-US': 'Dropdown',
+      },
       screenshot: './screenshots/dropdown.webp',
       schema: {
         componentName: 'ElDropdown',

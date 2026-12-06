@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (color-picker); see https://element.eleme.cn/#/zh-CN/component/color-picker
 const meta = {
   componentName: 'ElColorPicker',
-  title: '颜色选择器',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '颜色选择器',
+    'en-US': 'ColorPicker',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于颜色选择，支持多种格式。',
+    'en-US':
+      'ColorPicker is a color selector supporting multiple color formats.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/color-picker',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +53,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether to disable the ColorPicker',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of ColorPicker',
           },
-          tip: '尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '尺寸',
+            'en-US': 'size of ColorPicker',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -76,7 +106,11 @@ const meta = {
             'zh-CN': '是否支持透明度选择',
             'en-US': 'showAlpha',
           },
-          tip: '是否支持透明度选择',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否支持透明度选择',
+            'en-US': 'whether to display the alpha slider',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -88,9 +122,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'colorFormat',
-            'en-US': 'colorFormat',
+            'en-US': 'Color format of v-model',
           },
-          tip: '写入 v-model 的颜色的格式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '写入 v-model 的颜色的格式',
+            'en-US': 'color format of v-model',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -125,7 +163,11 @@ const meta = {
             'zh-CN': 'popperClass',
             'en-US': 'popperClass',
           },
-          tip: 'ColorPicker 下拉框的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'ColorPicker 下拉框的类名',
+            'en-US': "custom class name for ColorPicker's dropdown",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -136,9 +178,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '预定义颜色',
-            'en-US': 'predefine',
+            'en-US': 'Predefined color options',
           },
-          tip: '预定义颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预定义颜色',
+            'en-US': 'predefined color options',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -150,15 +196,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当绑定值变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当绑定值变化时触发',
+            'en-US': 'triggers when input value changes',
+          },
           template:
-            "onChange(extParams) {\n  // 当绑定值变化时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // triggers when input value changes\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onActive-change',
-          description: '面板中当前显示的颜色发生改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '面板中当前显示的颜色发生改变时触发',
+            'en-US': 'triggers when the current active color changes',
+          },
           template:
-            "onActiveChange(extParams) {\n  // 面板中当前显示的颜色发生改变时触发\n  console.log('onActiveChange', extParams)\n}",
+            "onActiveChange(extParams) {\n  // triggers when the current active color changes\n  console.log('onActiveChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -168,7 +222,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '颜色选择器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '颜色选择器',
+        'en-US': 'ColorPicker',
+      },
       screenshot: './screenshots/color-picker.webp',
       schema: {
         componentName: 'ElColorPicker',

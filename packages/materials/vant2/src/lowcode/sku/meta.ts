@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (sku); see https://vant-ui.github.io/vant/v2/#/zh-CN/sku
 const meta = {
   componentName: 'VanSku',
-  title: '商品规格',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '商品规格',
+    'en-US': 'Sku',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/sku',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示商品规格弹窗',
-            'en-US': 'v-model',
+            'en-US': 'Whether to show sku',
           },
-          tip: '是否显示商品规格弹窗',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示商品规格弹窗',
+            'en-US': 'Whether to show sku',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +46,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品 sku 数据',
-            'en-US': 'sku',
+            'en-US': 'Sku data',
           },
-          tip: '商品 sku 数据',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品 sku 数据',
+            'en-US': 'Sku data',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -43,9 +63,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品信息',
-            'en-US': 'goods',
+            'en-US': 'Goods info',
           },
-          tip: '商品信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品信息',
+            'en-US': 'Goods info',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -56,9 +80,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品 id',
-            'en-US': 'goodsId',
+            'en-US': 'Goods id',
           },
-          tip: '商品 id',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品 id',
+            'en-US': 'Goods id',
+          },
         },
         setter: [
           {
@@ -76,9 +104,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示在价格后面的标签',
-            'en-US': 'priceTag',
+            'en-US': 'Tag behind the price',
           },
-          tip: '显示在价格后面的标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示在价格后面的标签',
+            'en-US': 'Tag behind the price',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -89,9 +121,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示商品剩余库存',
-            'en-US': 'hideStock',
+            'en-US': 'Whether to hide stock',
           },
-          tip: '是否显示商品剩余库存',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示商品剩余库存',
+            'en-US': 'Whether to hide stock',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -105,7 +141,11 @@ const meta = {
             'zh-CN': '是否显示限购提示',
             'en-US': 'hideQuotaText',
           },
-          tip: '是否显示限购提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示限购提示',
+            'en-US': 'Whether to hide quota text',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -119,7 +159,11 @@ const meta = {
             'zh-CN': '是否隐藏已选提示',
             'en-US': 'hideSelectedText',
           },
-          tip: '是否隐藏已选提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否隐藏已选提示',
+            'en-US': 'Whether to hide selected text',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -131,9 +175,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '库存阈值',
-            'en-US': 'stockThreshold',
+            'en-US': 'Stock threshold',
           },
-          tip: '库存阈值。低于这个值会把库存数高亮显示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '库存阈值。低于这个值会把库存数高亮显示',
+            'en-US': 'stock threshold',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -146,7 +194,11 @@ const meta = {
             'zh-CN': '是否显示加入购物车按钮',
             'en-US': 'showAddCartBtn',
           },
-          tip: '是否显示加入购物车按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示加入购物车按钮',
+            'en-US': 'Whether to show cart button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -158,9 +210,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '购买按钮文字',
-            'en-US': 'buyText',
+            'en-US': 'Buy button text',
           },
-          tip: '购买按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '购买按钮文字',
+            'en-US': 'Buy button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -171,9 +227,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加入购物车按钮文字',
-            'en-US': 'addCartText',
+            'en-US': 'Add cart button text',
           },
-          tip: '加入购物车按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加入购物车按钮文字',
+            'en-US': 'Add cart button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -184,9 +244,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '限购数',
-            'en-US': 'quota',
+            'en-US': 'Quota',
           },
-          tip: '限购数，0 表示不限购',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '限购数，0 表示不限购',
+            'en-US': 'Quota (0 as no limit)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -198,9 +262,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '已经购买过的数量',
-            'en-US': 'quotaUsed',
+            'en-US': 'Used quota',
           },
-          tip: '已经购买过的数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '已经购买过的数量',
+            'en-US': 'Used quota',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -214,7 +282,11 @@ const meta = {
             'zh-CN': '隐藏时重置选择的商品数量',
             'en-US': 'resetStepperOnHide',
           },
-          tip: '隐藏时重置选择的商品数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '隐藏时重置选择的商品数量',
+            'en-US': 'Whether to reset stepper when hide',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -228,7 +300,11 @@ const meta = {
             'zh-CN': '隐藏时重置已选择的 sku',
             'en-US': 'resetSelectedSkuOnHide',
           },
-          tip: '隐藏时重置已选择的 sku',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '隐藏时重置已选择的 sku',
+            'en-US': 'Whether to reset selected sku when hide',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -242,7 +318,11 @@ const meta = {
             'zh-CN': '是否禁用步进器输入',
             'en-US': 'disableStepperInput',
           },
-          tip: '是否禁用步进器输入',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用步进器输入',
+            'en-US': 'Whether to disable stepper input',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -256,7 +336,11 @@ const meta = {
             'zh-CN': '是否在点击遮罩层后关闭',
             'en-US': 'closeOnClickOverlay',
           },
-          tip: '是否在点击遮罩层后关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击遮罩层后关闭',
+            'en-US': 'Whether to close sku popup when overlay is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -268,9 +352,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数量选择组件左侧文案',
-            'en-US': 'stepperTitle',
+            'en-US': 'Quantity title',
           },
-          tip: '数量选择组件左侧文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数量选择组件左侧文案',
+            'en-US': 'Quantity title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -281,9 +369,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '步进器相关自定义配置',
-            'en-US': 'customStepperConfig',
+            'en-US': 'Custom stepper related config',
           },
-          tip: '步进器相关自定义配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '步进器相关自定义配置',
+            'en-US': 'Custom stepper related config',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -294,9 +386,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '留言相关配置',
-            'en-US': 'messageConfig',
+            'en-US': 'Message related config',
           },
-          tip: '留言相关配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '留言相关配置',
+            'en-US': 'Message related config',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -309,7 +405,11 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'getContainer',
           },
-          tip: '指定挂载的节点，用法示例',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，用法示例',
+            'en-US': 'Return the mount node for sku',
+          },
         },
         setter: [
           {
@@ -329,7 +429,11 @@ const meta = {
             'zh-CN': '默认选中的 sku',
             'en-US': 'initialSku',
           },
-          tip: '默认选中的 sku，具体参考高级用法',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认选中的 sku，具体参考高级用法',
+            'en-US': 'initialSku',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -342,7 +446,11 @@ const meta = {
             'zh-CN': '是否展示售罄的 sku',
             'en-US': 'showSoldoutSku',
           },
-          tip: '是否展示售罄的 sku，默认展示并置灰',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示售罄的 sku，默认展示并置灰',
+            'en-US': 'showSoldoutSku',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -356,7 +464,11 @@ const meta = {
             'zh-CN': '是否禁用售罄的 sku',
             'en-US': 'disableSoldoutSku',
           },
-          tip: '是否禁用售罄的 sku',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用售罄的 sku',
+            'en-US': 'Whether to disable soldout sku',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -370,7 +482,11 @@ const meta = {
             'zh-CN': '是否开启底部安全区适配',
             'en-US': 'safeAreaInsetBottom',
           },
-          tip: '是否开启底部安全区适配',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启底部安全区适配',
+            'en-US': 'Whether to enable bottom safe area adaptation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -382,9 +498,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '起售数量',
-            'en-US': 'startSaleNum',
+            'en-US': 'Minimum quantity',
           },
-          tip: '起售数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '起售数量',
+            'en-US': 'Minimum quantity',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -396,9 +516,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品属性',
-            'en-US': 'properties',
+            'en-US': 'Goods properties',
           },
-          tip: '商品属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品属性',
+            'en-US': 'Goods properties',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -409,9 +533,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '规格属性 v2.13.7',
-            'en-US': 'skuProperties',
+            'en-US': 'Sku properties v2',
           },
-          tip: '规格属性 v2.13.7',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '规格属性 v2.13.7',
+            'en-US': 'Sku properties v2.13.7',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -424,7 +552,11 @@ const meta = {
             'zh-CN': '是否在点击商品图片时自动预览',
             'en-US': 'previewOnClickImage',
           },
-          tip: '是否在点击商品图片时自动预览',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击商品图片时自动预览',
+            'en-US': 'Whether to preview image when click goods image',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -438,7 +570,11 @@ const meta = {
             'zh-CN': '是否展示头部图片',
             'en-US': 'showHeaderImage',
           },
-          tip: '是否展示头部图片',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示头部图片',
+            'en-US': 'Whether to display header image',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -452,7 +588,12 @@ const meta = {
             'zh-CN': '是否开启图片懒加载',
             'en-US': 'lazyLoad',
           },
-          tip: '是否开启图片懒加载，须配合 Lazyload 组件使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启图片懒加载，须配合 Lazyload 组件使用',
+            'en-US':
+              'Whether to enable lazy load，should register Lazyload component',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -464,9 +605,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品信息展示区',
-            'en-US': 'sku-header',
+            'en-US': 'Custom header',
           },
-          tip: '商品信息展示区，包含商品图片、名称、价格等信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品信息展示区，包含商品图片、名称、价格等信息',
+            'en-US': 'Custom header',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -482,9 +627,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 sku 头部价格展示',
-            'en-US': 'sku-header-price',
+            'en-US': 'Custom header price area',
           },
-          tip: '自定义 sku 头部价格展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 sku 头部价格展示',
+            'en-US': 'Custom header price area',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -502,7 +651,11 @@ const meta = {
             'zh-CN': '自定义 sku 头部原价展示',
             'en-US': 'sku-header-origin-price',
           },
-          tip: '自定义 sku 头部原价展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 sku 头部原价展示',
+            'en-US': 'Custom header origin price area',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -518,9 +671,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '额外 sku 头部区域',
-            'en-US': 'sku-header-extra',
+            'en-US': 'Extra header area',
           },
-          tip: '额外 sku 头部区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '额外 sku 头部区域',
+            'en-US': 'Extra header area',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -538,7 +695,11 @@ const meta = {
             'zh-CN': 'sku-header-image-extrav',
             'en-US': 'sku-header-image-extrav',
           },
-          tip: '自定义 sku 头部图片额外的展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 sku 头部图片额外的展示',
+            'en-US': 'Custom header image extra area',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -556,7 +717,11 @@ const meta = {
             'zh-CN': 'sku 展示区上方的内容',
             'en-US': 'sku-body-top',
           },
-          tip: 'sku 展示区上方的内容，无默认展示内容，按需使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'sku 展示区上方的内容，无默认展示内容，按需使用',
+            'en-US': 'Custom content before sku-group',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -572,9 +737,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品 sku 展示区',
-            'en-US': 'sku-group',
+            'en-US': 'Custom sku',
           },
-          tip: '商品 sku 展示区',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品 sku 展示区',
+            'en-US': 'Custom sku',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -590,9 +759,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '额外商品 sku 展示区',
-            'en-US': 'extra-sku-group',
+            'en-US': 'Extra custom content',
           },
-          tip: '额外商品 sku 展示区，一般用不到',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '额外商品 sku 展示区，一般用不到',
+            'en-US': 'Extra custom content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -608,9 +781,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品数量选择区',
-            'en-US': 'sku-stepper',
+            'en-US': 'Custom stepper',
           },
-          tip: '商品数量选择区',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品数量选择区',
+            'en-US': 'Custom stepper',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -626,9 +803,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品留言区',
-            'en-US': 'sku-messages',
+            'en-US': 'Custom messages',
           },
-          tip: '商品留言区',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品留言区',
+            'en-US': 'Custom messages',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -644,9 +825,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品留言之前的区域',
-            'en-US': 'before-sku-messagesv',
+            'en-US': 'Area before custom messages',
           },
-          tip: '商品留言之前的区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品留言之前的区域',
+            'en-US': 'Area before custom messages',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -662,9 +847,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品留言之后的区域',
-            'en-US': 'after-sku-messagesv',
+            'en-US': 'Area after custom messages',
           },
-          tip: '商品留言之后的区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品留言之后的区域',
+            'en-US': 'Area after custom messages',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -682,7 +871,11 @@ const meta = {
             'zh-CN': '操作按钮区顶部内容',
             'en-US': 'sku-actions-top',
           },
-          tip: '操作按钮区顶部内容，无默认展示内容，按需使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '操作按钮区顶部内容，无默认展示内容，按需使用',
+            'en-US': 'Custom content before sku-actions',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -698,9 +891,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '操作按钮区',
-            'en-US': 'sku-actions',
+            'en-US': 'Custom button actions',
           },
-          tip: '操作按钮区',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '操作按钮区',
+            'en-US': 'Custom button actions',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -717,51 +914,83 @@ const meta = {
       events: [
         {
           name: 'onAdd-cart',
-          description: '点击添加购物车回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击添加购物车回调',
+            'en-US': 'Emitted when click cart button',
+          },
           template:
-            "onAddCart(extParams) {\n  // 点击添加购物车回调\n  console.log('onAddCart', extParams)\n}",
+            "onAddCart(extParams) {\n  // Emitted when click cart button\n  console.log('onAddCart', extParams)\n}",
         },
         {
           name: 'onBuy-clicked',
-          description: '点击购买回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击购买回调',
+            'en-US': 'Emitted when click buy button',
+          },
           template:
-            "onBuyClicked(extParams) {\n  // 点击购买回调\n  console.log('onBuyClicked', extParams)\n}",
+            "onBuyClicked(extParams) {\n  // Emitted when click buy button\n  console.log('onBuyClicked', extParams)\n}",
         },
         {
           name: 'onStepper-change',
-          description: '购买数量变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '购买数量变化时触发',
+            'en-US': 'Emitted when stepper value changed',
+          },
           template:
-            "onStepperChange(extParams) {\n  // 购买数量变化时触发\n  console.log('onStepperChange', extParams)\n}",
+            "onStepperChange(extParams) {\n  // Emitted when stepper value changed\n  console.log('onStepperChange', extParams)\n}",
         },
         {
           name: 'onSku-selected',
-          description: '切换规格类目时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换规格类目时触发',
+            'en-US': 'Emitted when select sku',
+          },
           template:
-            "onSkuSelected(extParams) {\n  // 切换规格类目时触发\n  console.log('onSkuSelected', extParams)\n}",
+            "onSkuSelected(extParams) {\n  // Emitted when select sku\n  console.log('onSkuSelected', extParams)\n}",
         },
         {
           name: 'onSku-prop-selected',
-          description: '切换商品属性时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换商品属性时触发',
+            'en-US': 'Emitted when select property',
+          },
           template:
-            "onSkuPropSelected(extParams) {\n  // 切换商品属性时触发\n  console.log('onSkuPropSelected', extParams)\n}",
+            "onSkuPropSelected(extParams) {\n  // Emitted when select property\n  console.log('onSkuPropSelected', extParams)\n}",
         },
         {
           name: 'onOpen-preview',
-          description: '打开商品图片预览时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开商品图片预览时触发',
+            'en-US': 'Emitted when open image preview',
+          },
           template:
-            "onOpenPreview(extParams) {\n  // 打开商品图片预览时触发\n  console.log('onOpenPreview', extParams)\n}",
+            "onOpenPreview(extParams) {\n  // Emitted when open image preview\n  console.log('onOpenPreview', extParams)\n}",
         },
         {
           name: 'onClose-preview',
-          description: '关闭商品图片预览时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭商品图片预览时触发',
+            'en-US': 'Emitted when close image preview',
+          },
           template:
-            "onClosePreview(extParams) {\n  // 关闭商品图片预览时触发\n  console.log('onClosePreview', extParams)\n}",
+            "onClosePreview(extParams) {\n  // Emitted when close image preview\n  console.log('onClosePreview', extParams)\n}",
         },
         {
           name: 'onSku-reset',
-          description: '规格和属性被重置时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '规格和属性被重置时触发',
+            'en-US': 'Emitted when reset sku and property',
+          },
           template:
-            "onSkuReset(extParams) {\n  // 规格和属性被重置时触发\n  console.log('onSkuReset', extParams)\n}",
+            "onSkuReset(extParams) {\n  // Emitted when reset sku and property\n  console.log('onSkuReset', extParams)\n}",
         },
       ],
       loop: true,
@@ -773,7 +1002,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '商品规格',
+      title: {
+        type: 'i18n',
+        'zh-CN': '商品规格',
+        'en-US': 'Sku',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanSku',

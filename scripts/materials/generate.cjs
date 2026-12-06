@@ -29,14 +29,14 @@ const LIBS = {
   'element-ui': {
     entry: 'element-ui/lib/element-ui.common.js',
     prefix: 'El',
-    group: 'Element 组件',
+    group: { 'zh-CN': 'Element 组件', 'en-US': 'Element Components' },
     css: "import 'element-ui/lib/theme-chalk/index.css'",
     doc: (p) => `https://element.eleme.cn/#/zh-CN/component/${p}`,
   },
   'element-plus': {
     prefix: 'El',
     exportPrefix: 'El',
-    group: 'Element 组件',
+    group: { 'zh-CN': 'Element 组件', 'en-US': 'Element Components' },
     css: "import 'element-plus/dist/index.css'",
     // Vue 3 has no global registration: the renderer registers these
     directives: { loading: 'vLoading' },
@@ -45,27 +45,27 @@ const LIBS = {
   vant2: {
     entry: 'vant/lib/index.js',
     prefix: 'Van',
-    group: 'Vant 组件',
+    group: { 'zh-CN': 'Vant 组件', 'en-US': 'Vant Components' },
     css: "import 'vant/lib/index.css'",
     doc: (p) => `https://vant-ui.github.io/vant/v2/#/zh-CN/${p}`,
   },
   vant4: {
     entry: 'vant/lib/index.js',
     prefix: 'Van',
-    group: 'Vant 组件',
+    group: { 'zh-CN': 'Vant 组件', 'en-US': 'Vant Components' },
     css: "import 'vant/lib/index.css'",
     doc: (p) => `https://vant-ui.github.io/vant/#/zh-CN/${p}`,
   },
   antd1: {
     prefix: 'A',
-    group: 'Ant Design 组件',
+    group: { 'zh-CN': 'Ant Design 组件', 'en-US': 'Ant Design Components' },
     css: "import 'ant-design-vue/dist/antd.css'",
     doc: (p) => `https://1x.antdv.com/components/${p}-cn/`,
     subs: true,
   },
   antd4: {
     prefix: 'A',
-    group: 'Ant Design 组件',
+    group: { 'zh-CN': 'Ant Design 组件', 'en-US': 'Ant Design Components' },
     css: "import 'ant-design-vue/dist/reset.css'",
     doc: (p) => `https://antdv.com/components/${p}-cn`,
   },
@@ -73,7 +73,7 @@ const LIBS = {
   // styles are CSS-in-JS
   antd6: {
     prefix: '',
-    group: 'Ant Design 组件',
+    group: { 'zh-CN': 'Ant Design 组件', 'en-US': 'Ant Design Components' },
     doc: (p) => `https://ant.design/components/${p}-cn`,
     subs: true,
     // not composed in a page: render-prop and context components, and the
@@ -186,8 +186,25 @@ for (const [name, value] of Object.entries(library)) {
 }
 
 // ---------- nav: titles and categories ----------
+/** A designer text in both locales. */
+const i18n = (zh, en) => ({ type: 'i18n', 'zh-CN': zh, 'en-US': en })
+const OTHERS = { 'zh-CN': '其他', 'en-US': 'Others' }
+
+/** Front matter field of an English doc page (`group: X` or `group: { title }` of antd 5+). */
+function enFront(docsLib, page, field) {
+  const file = join(DOCS, docsLib, 'en', `${page}.md`)
+  if (!existsSync(file)) return undefined
+  const fm = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1]
+  if (!fm) return undefined
+  const m =
+    (field === 'group' && fm.match(/^group:\s*\n\s+title:\s*(.+)$/m)) ||
+    fm.match(new RegExp(`^${field}:[ \\t]*(\\S.*)$`, 'm'))
+  return m?.[1].trim()
+}
+
 function navOf() {
   const nav = {}
+  // category: { 'zh-CN', 'en-US' }
   const put = (page, title, category) => {
     nav[page.replace(/^\//, '').replace(/\/.*$/, '')] = { title, category }
   }
@@ -206,7 +223,13 @@ function navOf() {
     for (const g of zh)
       for (const gr of g.groups || [])
         for (const it of gr.list)
-          put(it.path, it.title, cat[gr.groupName] || '其他')
+          put(
+            it.path,
+            it.title,
+            cat[gr.groupName]
+              ? { 'zh-CN': cat[gr.groupName], 'en-US': gr.groupName }
+              : OTHERS,
+          )
   } else if (lib === 'element-plus') {
     const cat = {
       basic: '基础组件',
@@ -221,32 +244,55 @@ function navOf() {
       readFileSync(join(DOCS, lib, 'component.json'), 'utf8'),
     )
     for (const [k, g] of Object.entries(groups))
-      for (const it of g.children || []) put(it.link, null, cat[k] || '其他')
+      for (const it of g.children || [])
+        put(
+          it.link,
+          null,
+          cat[k] ? { 'zh-CN': cat[k], 'en-US': g.text || k } : OTHERS,
+        )
   } else if (lib.startsWith('vant')) {
     const src = readFileSync(
       join(DOCS, lib, lib === 'vant2' ? 'vant.config.js' : 'vant.config.mjs'),
       'utf8',
     )
-    const start = src.indexOf("'zh-CN'")
-    const end = src.indexOf("'en-US'", start)
-    const zh = src.slice(start, end > start ? end : undefined)
-    for (const m of zh.matchAll(
-      /title:\s*'([^']+)',\s*items:\s*\[([\s\S]*?)\]\s*,?\s*\}/g,
-    )) {
-      for (const it of m[2].matchAll(
-        /path:\s*'([^']+)',\s*title:\s*'([^']+)'/g,
+    // the groups of a locale: path -> [title, group title]
+    const groupsOf = (locale) => {
+      // the locale blocks (`'zh-CN': {`), not `defaultLang: 'en-US'`
+      const at = (l) => src.search(new RegExp(`'${l}':\\s*\\{`))
+      const start = at(locale)
+      const next = at(locale === 'zh-CN' ? 'en-US' : 'zh-CN')
+      const part = src.slice(start, next > start ? next : undefined)
+      const out = {}
+      for (const m of part.matchAll(
+        /title:\s*'([^']+)',\s*items:\s*\[([\s\S]*?)\]\s*,?\s*\}/g,
       ))
-        put(it[1], it[2], m[1])
+        for (const it of m[2].matchAll(
+          /path:\s*'([^']+)',\s*title:\s*'([^']+)'/g,
+        ))
+          out[it[1]] = [it[2], m[1]]
+      return out
     }
+    const en = groupsOf('en-US')
+    for (const [path, [title, group]] of Object.entries(groupsOf('zh-CN')))
+      put(path, title, {
+        'zh-CN': group,
+        'en-US': en[path]?.[1] || OTHERS['en-US'],
+      })
   }
   return nav
 }
 const nav = navOf()
 const antd4Types = /^antd[14]$/.test(lib)
   ? Object.fromEntries(
-      JSON.parse(readFileSync(join(DOCS, 'antd4', 'parsed.json'), 'utf8')).map(
-        (p) => [p.page, p.front?.type],
-      ),
+      JSON.parse(readFileSync(join(DOCS, 'antd4', 'parsed.json'), 'utf8'))
+        .filter((p) => p.front?.type)
+        .map((p) => [
+          p.page,
+          {
+            'zh-CN': p.front.type,
+            'en-US': enFront('antd4', p.page, 'type') || OTHERS['en-US'],
+          },
+        ]),
     )
   : {}
 
@@ -309,7 +355,11 @@ function parseDefault(raw, kind, types) {
     return d === 'true' ? true : d === 'false' ? false : undefined
   if (kind === 'number')
     return /^-?\d+(\.\d+)?$/.test(d) ? Number(d) : undefined
-  if (kind === 'string') return /^[\w#.%\-\s]{1,30}$/.test(d) ? d : undefined
+  // `true` / `false` of a prop without a boolean setter: not a string
+  if (kind === 'string')
+    return /^[\w#.%\-\s]{1,30}$/.test(d) && !/^(true|false)$/.test(d)
+      ? d
+      : undefined
   return undefined
 }
 
@@ -347,9 +397,24 @@ function setterOf(name, row, runtimeProp) {
     }
   }
   if (!types.size) types.add('string')
-  const options = (row.options || []).filter(
-    (o) => (o && !/\s/.test(o.trim())) || /^[\w-]+$/.test(o),
+  // `'a' | 'b'` literals of the type (its backticks already stripped):
+  // parsed.json misreads them inside backticks (`` `'a'` \| `'b'` ``)
+  const literals = [...(row.type || '').matchAll(/'([^']*)'|"([^"]*)"/g)]
+    .map((m) => (m[1] ?? m[2]).replace(/^[A-Z]\w*\.([A-Z][A-Z_]*)$/, '$1'))
+    .filter((x) => x)
+  const options = (
+    literals.length > 1 ? [...new Set(literals)] : row.options || []
+  ).filter((o) => (o && !/\s/.test(o.trim())) || /^[\w-]+$/.test(o))
+  // type names (`string[]`, `Record`, `HTMLElement`) and prose are not values
+  if (
+    options.some(
+      (o) =>
+        /\[\]$|^(Record|Window|Object|Array|Function|Date|Promise|HTML\w*)$/.test(
+          o,
+        ) || /[一-鿿]/.test(o),
+    )
   )
+    options.length = 0
   const setters = []
   if (
     options.length > 1 &&
@@ -414,12 +479,44 @@ function setterOf(name, row, runtimeProp) {
 
 function label(desc, name) {
   const first = (desc || '')
+    // a leading note: `（受控）展开指定的树节点`
+    .replace(/^\s*[（(][^)）]*[)）]\s*/, '')
     .split(/[，。,；;（(：:\n]/)
     .map((x) => x.trim())
     // generic openings of antd descriptions
     .filter((x) => x && !/^(语法糖|可选|可选参数|必填)$/.test(x))[0]
-    ?.replace(/^设置/, '')
+    ?.replace(/^设置(?![后为])/, '')
+    .trim()
   return first && first.length <= 14 && /[一-鿿]/.test(first) ? first : name
+}
+
+/** The English label: label()'s rule on the English description, at most four words. */
+function labelEn(descEn, name) {
+  const first = (descEn || '')
+    .replace(/^\s*\([^)]*\)\s*/, '')
+    .split(/[,.;(:\n]|\s-\s/)
+    .map((x) => x.trim())
+    .filter((x) => x && !/^(optional|required)$/i.test(x))[0]
+    ?.replace(/^(set|sets|setting)\s+/i, '')
+    .trim()
+  return first &&
+    first.length <= 30 &&
+    first.split(/\s+/).length <= 4 &&
+    /[a-z]/i.test(first) &&
+    !/[一-鿿]/.test(first)
+    ? first[0].toUpperCase() + first.slice(1)
+    : name
+}
+
+/** `title` of a prop: a short label and the description as the tip. */
+function propTitle(row, name) {
+  return {
+    label: i18n(label(row.desc, name), labelEn(row.descEn, name)),
+    tip:
+      row.desc || row.descEn
+        ? i18n(row.desc || name, row.descEn || name)
+        : undefined,
+  }
 }
 
 const ALIASES = {
@@ -453,8 +550,8 @@ function reactRow(spec, row) {
     if (spec.events.some((e) => e.name === row.name)) return
     spec.events.push({
       name: row.name,
-      description: row.desc,
-      template: `${row.name}(...args) {\n  // ${row.desc || row.name}\n  console.log('${row.name}', ...args)\n}`,
+      description: i18n(row.desc || row.name, row.descEn || row.name),
+      template: `${row.name}(...args) {\n  // ${row.descEn || row.name}\n  console.log('${row.name}', ...args)\n}`,
     })
     return
   }
@@ -462,14 +559,7 @@ function reactRow(spec, row) {
   const { setter, kind, types } = setterOf(row.name, row)
   const prop = {
     name: row.name,
-    title: {
-      label: {
-        type: 'i18n',
-        'zh-CN': label(row.desc, row.name),
-        'en-US': row.name,
-      },
-      tip: row.desc || undefined,
-    },
+    title: propTitle(row, row.name),
     setter,
     supportVariable: true,
   }
@@ -594,21 +684,41 @@ for (const page of docs) {
       const navEntry = nav[page.page] || {}
       const pageZh =
         zhOf(navEntry.title || page.titleZh || page.title) || mainKey
+      const docTitleEn = (page.titleEn || '')
+        .replace(/\s*\([^)]*\)/g, '')
+        .trim()
+      const pageEn = docTitleEn || mainKey
+      const subTitle = found.subName
+        ? found.subName.split('.').pop()
+        : found.exportName.replace(/^El/, '')
       spec = {
         componentName,
         page: page.page,
         ...found,
         isMain,
-        title: isMain
-          ? pageZh
-          : `${pageZh} ${found.subName ? found.subName.split('.').pop() : found.exportName.replace(/^El/, '')}`,
+        title: isMain ? pageZh : `${pageZh} ${subTitle}`,
+        titleEn: isMain ? pageEn : `${pageEn} ${subTitle}`,
+        // the page intro describes its main component; without an English
+        // one the English text is the title, never the Chinese intro
+        intro:
+          isMain && (page.introZh || page.introEn)
+            ? {
+                zh: page.introZh || page.introEn,
+                en: page.introEn || docTitleEn || componentName,
+              }
+            : undefined,
         category:
           navEntry.category ||
           (L.react
-            ? page.front?.group || '其他'
+            ? page.front?.group
+              ? {
+                  'zh-CN': page.front.group,
+                  'en-US': enFront(lib, page.page, 'group') || OTHERS['en-US'],
+                }
+              : OTHERS
             : lib.startsWith('antd')
-              ? antd4Types[page.page] || '其他'
-              : '其他'),
+              ? antd4Types[page.page] || OTHERS
+              : OTHERS),
         props: [],
         events: [],
         slots: [],
@@ -673,14 +783,7 @@ for (const page of docs) {
             spec.slots.push(propName)
             spec.props.push({
               name: propName,
-              title: {
-                label: {
-                  type: 'i18n',
-                  'zh-CN': label(row.desc, propName),
-                  'en-US': propName,
-                },
-                tip: row.desc || undefined,
-              },
+              title: propTitle(row, propName),
               setter: {
                 componentName: 'SlotSetter',
                 initialValue: { type: 'JSSlot', value: [] },
@@ -703,14 +806,7 @@ for (const page of docs) {
         const { setter, kind } = setterOf(target, row, rp)
         const prop = {
           name: model || target,
-          title: {
-            label: {
-              type: 'i18n',
-              'zh-CN': label(row.desc, model || target),
-              'en-US': model || target,
-            },
-            tip: row.desc || undefined,
-          },
+          title: propTitle(row, model || target),
           setter,
           supportVariable: true,
         }
@@ -729,8 +825,8 @@ for (const page of docs) {
         const fn = camel('on-' + name.replace(/[^\w-]/g, '-'))
         spec.events.push({
           name: key,
-          description: row.desc,
-          template: `${fn}(${params ? '...args, ' : ''}extParams) {\n  // ${row.desc || name}\n  console.log('${fn}', ${params ? '...args' : 'extParams'})\n}`,
+          description: i18n(row.desc || name, row.descEn || name),
+          template: `${fn}(${params ? '...args, ' : ''}extParams) {\n  // ${row.descEn || name}\n  console.log('${fn}', ${params ? '...args' : 'extParams'})\n}`,
         })
       } else if (s.kind === 'slots') {
         const name = row.name.replace(/[`\s]|\(.*$/g, '').split(/[/|]/)[0]
@@ -749,14 +845,7 @@ for (const page of docs) {
         spec.slots.push(name)
         spec.props.push({
           name,
-          title: {
-            label: {
-              type: 'i18n',
-              'zh-CN': label(row.desc, name),
-              'en-US': name,
-            },
-            tip: row.desc || undefined,
-          },
+          title: propTitle(row, name),
           setter: {
             componentName: 'SlotSetter',
             initialValue: { type: 'JSSlot', value: [] },
@@ -817,7 +906,7 @@ function metaOf(spec) {
   ) {
     spec.events.unshift({
       name: 'onClick',
-      description: '点击时触发',
+      description: i18n('点击时触发', 'Triggered on click'),
       template:
         "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
     })
@@ -866,11 +955,13 @@ function metaOf(spec) {
   if (spec.isModal) component.isModal = true
   if (spec.parents?.length)
     component.nestingRule = { parentWhitelist: spec.parents }
+  const title = i18n(spec.title, spec.titleEn)
   const meta = {
     componentName: spec.componentName,
-    title: spec.title,
-    group: L.group,
-    category: spec.category,
+    title,
+    ...(spec.intro ? { description: i18n(spec.intro.zh, spec.intro.en) } : {}),
+    group: i18n(L.group['zh-CN'], L.group['en-US']),
+    category: i18n(spec.category['zh-CN'], spec.category['en-US']),
     docUrl: L.doc(spec.page),
     devMode: 'proCode',
     configure: {
@@ -886,7 +977,7 @@ function metaOf(spec) {
     },
     snippets: [
       {
-        title: spec.title,
+        title,
         screenshot: spec.screenshot,
         schema: { componentName: spec.componentName, ...recipe },
       },
@@ -974,6 +1065,8 @@ for (const [page, names] of Object.entries(L.extra ?? {})) {
       comp,
       isMain: false,
       title: `${main.title} ${subName}`,
+      titleEn: `${main.titleEn} ${subName}`,
+      intro: undefined,
       props: [],
       events: [],
       slots: [],

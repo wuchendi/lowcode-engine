@@ -1,4 +1,4 @@
-import type { IPublicTypeNodeSchema } from './'
+import type { IPublicTypeI18nData, IPublicTypeNodeSchema } from './'
 
 /**
  * Available snippets
@@ -9,7 +9,7 @@ export interface IPublicTypeSnippet {
   /**
    * Component category title
    */
-  title?: string
+  title?: string | IPublicTypeI18nData
   /**
    * Snippet screenshot
    */

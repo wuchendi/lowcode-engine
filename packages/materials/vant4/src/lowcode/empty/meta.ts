@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (empty); see https://vant-ui.github.io/vant/#/zh-CN/empty
 const meta = {
   componentName: 'VanEmpty',
-  title: '空状态',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '空状态',
+    'en-US': 'Empty',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '空状态时的占位提示。',
+    'en-US': 'Occupation reminder when empty.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/empty',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片类型',
-            'en-US': 'image',
+            'en-US': 'Image type',
           },
-          tip: '图片类型，可选值为 error network search，支持传入图片 URL',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '图片类型，可选值为 error network search，支持传入图片 URL',
+            'en-US':
+              'Image type, can be set to error network search or image URL',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -48,9 +71,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片大小',
-            'en-US': 'imageSize',
+            'en-US': 'Image size',
           },
-          tip: '图片大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片大小，默认单位为 px',
+            'en-US': 'Image size',
+          },
         },
         setter: [
           {
@@ -71,9 +98,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片下方的描述文字',
-            'en-US': 'description',
+            'en-US': 'Description',
           },
-          tip: '图片下方的描述文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片下方的描述文字',
+            'en-US': 'Description',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -92,7 +123,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '空状态',
+      title: {
+        type: 'i18n',
+        'zh-CN': '空状态',
+        'en-US': 'Empty',
+      },
       screenshot: './screenshots/empty.webp',
       schema: {
         componentName: 'VanEmpty',

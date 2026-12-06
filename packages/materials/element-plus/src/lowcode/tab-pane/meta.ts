@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (tabs); see https://element-plus.org/zh-CN/component/tabs.html
 const meta = {
   componentName: 'ElTabPane',
-  title: '标签页 TabPane',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签页 TabPane',
+    'en-US': 'Tabs TabPane',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/tabs.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项卡标题',
-            'en-US': 'label',
+            'en-US': 'Title of the tab',
           },
-          tip: '选项卡标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项卡标题',
+            'en-US': 'title of the tab',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether Tab is disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether Tab is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -45,7 +65,13 @@ const meta = {
             'zh-CN': 'name',
             'en-US': 'name',
           },
-          tip: '与选项卡绑定值 value 对应的标识符，表示选项卡别名。默认值是tab面板的序列号，如第一个 tab 是 0',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '与选项卡绑定值 value 对应的标识符，表示选项卡别名。默认值是tab面板的序列号，如第一个 tab 是 0',
+            'en-US':
+              "identifier corresponding to the name of Tabs, representing the alias of the tab-pane, the default is ordinal number of the tab-pane in the sequence, e.g. the first tab-pane is '0'",
+          },
         },
         setter: [
           {
@@ -63,9 +89,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签是否可关闭',
-            'en-US': 'closable',
+            'en-US': 'Whether Tab is closable',
           },
-          tip: '标签是否可关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签是否可关闭',
+            'en-US': 'whether Tab is closable',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -79,7 +109,11 @@ const meta = {
             'zh-CN': '标签是否延迟渲染',
             'en-US': 'lazy',
           },
-          tip: '标签是否延迟渲染',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签是否延迟渲染',
+            'en-US': 'whether Tab is lazily rendered',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -102,7 +136,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '标签页 TabPane',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签页 TabPane',
+        'en-US': 'Tabs TabPane',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElTabPane',

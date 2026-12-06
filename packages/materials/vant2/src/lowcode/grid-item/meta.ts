@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (grid); see https://vant-ui.github.io/vant/v2/#/zh-CN/grid
 const meta = {
   componentName: 'VanGridItem',
-  title: '宫格 GridItem',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '宫格 GridItem',
+    'en-US': 'Grid GridItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/grid',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文字',
-            'en-US': 'text',
+            'en-US': 'Text',
           },
-          tip: '文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文字',
+            'en-US': 'Text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标名称或图片链接',
-            'en-US': 'icon',
+            'en-US': 'Icon name or URL',
           },
-          tip: '图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标名称或图片链接',
+            'en-US': 'Icon name or URL',
+          },
         },
         setter: {
           componentName: 'CIconSetter',
@@ -47,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类名前缀',
-            'en-US': 'iconPrefix',
+            'en-US': 'Icon className prefix',
           },
-          tip: '图标类名前缀，同 Icon 组件的 class-prefix 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类名前缀，同 Icon 组件的 class-prefix 属性',
+            'en-US': 'Icon className prefix',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -63,7 +87,11 @@ const meta = {
             'zh-CN': '是否显示图标右上角小红点',
             'en-US': 'dot',
           },
-          tip: '是否显示图标右上角小红点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示图标右上角小红点',
+            'en-US': 'Whether to show red dot',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -75,9 +103,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标右上角徽标的内容',
-            'en-US': 'badge',
+            'en-US': 'Content of the badge',
           },
-          tip: '图标右上角徽标的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标右上角徽标的内容',
+            'en-US': 'Content of the badge',
+          },
         },
         setter: [
           {
@@ -95,9 +127,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击后跳转的链接地址',
-            'en-US': 'url',
+            'en-US': 'Link URL',
           },
-          tip: '点击后跳转的链接地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的链接地址',
+            'en-US': 'Link URL',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -110,7 +146,11 @@ const meta = {
             'zh-CN': '点击后跳转的目标路由对象',
             'en-US': 'to',
           },
-          tip: '点击后跳转的目标路由对象，同 vue-router 的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的目标路由对象，同 vue-router 的 to 属性',
+            'en-US': 'Target route of the link, same as to of vue-router',
+          },
         },
         setter: [
           {
@@ -128,9 +168,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否在跳转时替换当前页面历史',
-            'en-US': 'replace',
+            'en-US': 'If true',
           },
-          tip: '是否在跳转时替换当前页面历史',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在跳转时替换当前页面历史',
+            'en-US': 'If true, the navigation will not leave a history record',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -143,9 +187,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击格子时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击格子时触发',
+            'en-US': 'Emitted when component is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击格子时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when component is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -159,7 +207,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '宫格 GridItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '宫格 GridItem',
+        'en-US': 'Grid GridItem',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanGridItem',

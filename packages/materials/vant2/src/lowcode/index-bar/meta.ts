@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (index-bar); see https://vant-ui.github.io/vant/v2/#/zh-CN/index-bar
 const meta = {
   componentName: 'VanIndexBar',
-  title: '索引栏',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '索引栏',
+    'en-US': 'IndexBar',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/index-bar',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '索引字符列表',
-            'en-US': 'indexList',
+            'en-US': 'Index List',
           },
-          tip: '索引字符列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '索引字符列表',
+            'en-US': 'Index List',
+          },
         },
         setter: [
           {
@@ -40,9 +56,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'z-index 层级',
-            'en-US': 'zIndex',
+            'en-US': 'Z-index',
           },
-          tip: 'z-index 层级',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'z-index 层级',
+            'en-US': 'z-index',
+          },
         },
         setter: [
           {
@@ -63,7 +83,11 @@ const meta = {
             'zh-CN': '是否开启锚点自动吸顶',
             'en-US': 'sticky',
           },
-          tip: '是否开启锚点自动吸顶',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启锚点自动吸顶',
+            'en-US': 'Whether to enable anchor sticky top',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -77,7 +101,11 @@ const meta = {
             'zh-CN': '锚点自动吸顶时与顶部的距离',
             'en-US': 'stickyOffsetTop',
           },
-          tip: '锚点自动吸顶时与顶部的距离',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '锚点自动吸顶时与顶部的距离',
+            'en-US': 'Anchor offset top when sticky',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -91,7 +119,11 @@ const meta = {
             'zh-CN': '索引字符高亮颜色',
             'en-US': 'highlightColor',
           },
-          tip: '索引字符高亮颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '索引字符高亮颜色',
+            'en-US': 'Index character highlight color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -104,15 +136,23 @@ const meta = {
       events: [
         {
           name: 'onSelect',
-          description: '点击索引栏的字符时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击索引栏的字符时触发',
+            'en-US': 'Emitted when an index is selected',
+          },
           template:
-            "onSelect(extParams) {\n  // 点击索引栏的字符时触发\n  console.log('onSelect', extParams)\n}",
+            "onSelect(extParams) {\n  // Emitted when an index is selected\n  console.log('onSelect', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '当前高亮的索引字符变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当前高亮的索引字符变化时触发',
+            'en-US': 'Emitted when active index changed',
+          },
           template:
-            "onChange(extParams) {\n  // 当前高亮的索引字符变化时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when active index changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -122,7 +162,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '索引栏',
+      title: {
+        type: 'i18n',
+        'zh-CN': '索引栏',
+        'en-US': 'IndexBar',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanIndexBar',

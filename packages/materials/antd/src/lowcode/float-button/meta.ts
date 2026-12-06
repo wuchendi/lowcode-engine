@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (float-button); see https://ant.design/components/float-button-cn
 const meta = {
   componentName: 'FloatButton',
-  title: '悬浮按钮',
-  group: 'Ant Design 组件',
-  category: '通用',
+  title: {
+    type: 'i18n',
+    'zh-CN': '悬浮按钮',
+    'en-US': 'FloatButton',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '悬浮于页面上方的按钮。',
+    'en-US': 'A button that floats at the top of the page.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '通用',
+    'en-US': 'General',
+  },
   docUrl: 'https://ant.design/components/float-button-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '自定义图标',
             'en-US': 'icon',
           },
-          tip: '自定义图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义图标',
+            'en-US': 'Set the icon component of button',
+          },
         },
         setter: [
           {
@@ -40,9 +61,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文字及其它内容',
-            'en-US': 'content',
+            'en-US': 'Text and other',
           },
-          tip: '文字及其它内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文字及其它内容',
+            'en-US': 'Text and other',
+          },
         },
         setter: [
           {
@@ -66,7 +91,11 @@ const meta = {
             'zh-CN': '气泡卡片的内容',
             'en-US': 'tooltip',
           },
-          tip: '气泡卡片的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '气泡卡片的内容',
+            'en-US': 'The text shown in the tooltip',
+          },
         },
         setter: [
           {
@@ -88,9 +117,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮类型',
-            'en-US': 'type',
+            'en-US': 'Button type',
           },
-          tip: '设置按钮类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮类型',
+            'en-US': 'Setting button type',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -116,9 +149,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮形状',
-            'en-US': 'shape',
+            'en-US': 'Button shape',
           },
-          tip: '设置按钮形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮形状',
+            'en-US': 'Setting button shape',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -144,9 +181,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击跳转的地址',
-            'en-US': 'href',
+            'en-US': 'The target of hyperlink',
           },
-          tip: '点击跳转的地址，指定此属性 button 的行为和 a 链接一致',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击跳转的地址，指定此属性 button 的行为和 a 链接一致',
+            'en-US': 'The target of hyperlink',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -159,7 +200,11 @@ const meta = {
             'zh-CN': 'target',
             'en-US': 'target',
           },
-          tip: '相当于 a 标签的 target 属性，href 存在时生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '相当于 a 标签的 target 属性，href 存在时生效',
+            'en-US': 'Specifies where to display the linked URL',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -172,7 +217,11 @@ const meta = {
             'zh-CN': 'htmlType',
             'en-US': 'htmlType',
           },
-          tip: '设置 button 原生的 type 值，可选值请参考 HTML 标准',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 button 原生的 type 值，可选值请参考 HTML 标准',
+            'en-US': 'Set the original html type of button, see: MDN',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -202,9 +251,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '带徽标数字的悬浮按钮',
-            'en-US': 'badge',
+            'en-US': 'Attach Badge to FloatButton',
           },
-          tip: '带徽标数字的悬浮按钮（不支持 status 以及相关属性）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带徽标数字的悬浮按钮（不支持 status 以及相关属性）',
+            'en-US':
+              'Attach Badge to FloatButton. status and other props related are not supported.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -217,7 +271,11 @@ const meta = {
             'zh-CN': '按钮是否禁用',
             'en-US': 'disabled',
           },
-          tip: '按钮是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮是否禁用',
+            'en-US': 'Whether the button is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -229,9 +287,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击按钮时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击按钮时的回调',
+            'en-US': 'Set the handler to handle click event',
+          },
           template:
-            "onClick(...args) {\n  // 点击按钮时的回调\n  console.log('onClick', ...args)\n}",
+            "onClick(...args) {\n  // Set the handler to handle click event\n  console.log('onClick', ...args)\n}",
         },
       ],
       loop: true,
@@ -241,7 +303,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '悬浮按钮',
+      title: {
+        type: 'i18n',
+        'zh-CN': '悬浮按钮',
+        'en-US': 'FloatButton',
+      },
       screenshot: './screenshots/float-button.webp',
       schema: {
         componentName: 'FloatButton',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (upload); see https://ant.design/components/upload-cn
 const meta = {
   componentName: 'Upload',
-  title: '上传',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '上传',
+    'en-US': 'Upload',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '文件选择上传和拖拽上传控件。',
+    'en-US': 'Used to select and upload files or drag and drop files.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/upload-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,12 @@ const meta = {
             'zh-CN': '接受上传的文件类型',
             'en-US': 'accept',
           },
-          tip: '接受上传的文件类型，详见 input accept Attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '接受上传的文件类型，详见 input accept Attribute',
+            'en-US':
+              'File types that can be accepted. See input accept Attribute',
+          },
         },
         setter: [
           {
@@ -36,9 +58,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '上传的地址',
-            'en-US': 'action',
+            'en-US': 'Uploading URL',
           },
-          tip: '上传的地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '上传的地址',
+            'en-US': 'Uploading URL',
+          },
         },
         setter: [
           {
@@ -58,7 +84,13 @@ const meta = {
             'zh-CN': '上传文件之前的钩子',
             'en-US': 'beforeUpload',
           },
-          tip: '上传文件之前的钩子，参数为上传的文件，若返回 false 则停止上传。支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传（ resolve 传入 File 或 Blob 对象则上传 resolve 传入对象）；也可以返回 Upload.LIST_IGNORE，此时列表中将不展示此文件。 **注意：IE9 不支持该方法**',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '上传文件之前的钩子，参数为上传的文件，若返回 false 则停止上传。支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传（ resolve 传入 File 或 Blob 对象则上传 resolve 传入对象）；也可以返回 Upload.LIST_IGNORE，此时列表中将不展示此文件。 **注意：IE9 不支持该方法**',
+            'en-US':
+              'Hook function which will be executed before uploading. Uploading will be stopped with false or a rejected Promise returned. When returned value is Upload.LIST_IGNORE, the list of files that have been uploaded will ignore it. **Warning：this function is not supported in IE9**',
+          },
         },
         setter: [
           {
@@ -81,7 +113,12 @@ const meta = {
             'zh-CN': '通过覆盖默认的上传行为',
             'en-US': 'customRequest',
           },
-          tip: '通过覆盖默认的上传行为，可以自定义自己的上传实现',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '通过覆盖默认的上传行为，可以自定义自己的上传实现',
+            'en-US':
+              'Override for the default xhr behavior allowing for additional customization and the ability to implement your own XMLHttpRequest',
+          },
         },
         setter: [
           {
@@ -101,7 +138,12 @@ const meta = {
             'zh-CN': 'data',
             'en-US': 'data',
           },
-          tip: '上传所需额外参数或返回上传额外参数的方法',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '上传所需额外参数或返回上传额外参数的方法',
+            'en-US':
+              'Uploading extra params or function which can return uploading extra params',
+          },
         },
         setter: [
           {
@@ -121,7 +163,11 @@ const meta = {
             'zh-CN': '默认已经上传的文件列表',
             'en-US': 'defaultFileList',
           },
-          tip: '默认已经上传的文件列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认已经上传的文件列表',
+            'en-US': 'Default list of files that have been uploaded',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -132,9 +178,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '支持上传文件夹',
-            'en-US': 'directory',
+            'en-US': 'Support upload whole directory',
           },
-          tip: '支持上传文件夹（caniuse）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持上传文件夹（caniuse）',
+            'en-US': 'Support upload whole directory (caniuse)',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -146,9 +196,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disable upload button',
           },
-          tip: '是否禁用。对于自定义 Upload children 时，请同时将 disabled 属性传给 child node，以确保禁用状态的渲染效果保持一致',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否禁用。对于自定义 Upload children 时，请同时将 disabled 属性传给 child node，以确保禁用状态的渲染效果保持一致',
+            'en-US':
+              'Disable upload button. When customizing Upload children, please pass the disabled attribute to the child node at the same time to ensure the disabled rendering effect is consistent.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -162,7 +218,13 @@ const meta = {
             'zh-CN': '已经上传的文件列表',
             'en-US': 'fileList',
           },
-          tip: '已经上传的文件列表（受控），使用此参数时，如果遇到 onChange 只调用一次的问题，请参考 #2423',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '已经上传的文件列表（受控），使用此参数时，如果遇到 onChange 只调用一次的问题，请参考 #2423',
+            'en-US':
+              'List of files that have been uploaded (controlled). Here is a common issue #2423 when using it',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -173,9 +235,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '上传的请求头部',
-            'en-US': 'headers',
+            'en-US': 'Request headers',
           },
-          tip: '设置上传的请求头部，IE10 以上有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置上传的请求头部，IE10 以上有效',
+            'en-US': 'Set request headers, valid above IE10',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -186,9 +252,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义显示 icon',
-            'en-US': 'iconRender',
+            'en-US': 'Custom show icon',
           },
-          tip: '自定义显示 icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义显示 icon',
+            'en-US': 'Custom show icon',
+          },
         },
         setter: [
           {
@@ -210,9 +280,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义缩略图是否使用 &lt',
-            'en-US': 'isImageUrl',
+            'en-US': 'Customize if render &lt',
           },
-          tip: '自定义缩略图是否使用 &lt;img /> 标签进行显示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义缩略图是否使用 &lt;img /> 标签进行显示',
+            'en-US': 'Customize if render &lt;img /> in thumbnail',
+          },
         },
         setter: [
           {
@@ -230,9 +304,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义上传列表项',
-            'en-US': 'itemRender',
+            'en-US': 'Custom item of uploadList',
           },
-          tip: '自定义上传列表项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义上传列表项',
+            'en-US': 'Custom item of uploadList',
+          },
         },
         setter: [
           {
@@ -257,9 +335,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '上传列表的内建样式',
-            'en-US': 'listType',
+            'en-US': 'Built-in stylesheets',
           },
-          tip: '上传列表的内建样式，支持四种基本样式 text, picture, picture-card 和 picture-circle',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '上传列表的内建样式，支持四种基本样式 text, picture, picture-card 和 picture-circle',
+            'en-US':
+              'Built-in stylesheets, support for four types: text, picture, picture-card or picture-circle',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -273,7 +357,13 @@ const meta = {
             'zh-CN': '限制上传数量',
             'en-US': 'maxCount',
           },
-          tip: '限制上传数量。当为 1 时，始终用最新上传的文件代替当前文件',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '限制上传数量。当为 1 时，始终用最新上传的文件代替当前文件',
+            'en-US':
+              'Limit the number of uploaded files. Will replace current one when maxCount is 1',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -286,7 +376,11 @@ const meta = {
             'zh-CN': 'method',
             'en-US': 'method',
           },
-          tip: '上传请求的 http method',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '上传请求的 http method',
+            'en-US': 'The http method of upload request',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -300,7 +394,13 @@ const meta = {
             'zh-CN': '是否支持多选文件',
             'en-US': 'multiple',
           },
-          tip: '是否支持多选文件，ie10+ 支持。开启后按住 ctrl 可选择多个文件',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否支持多选文件，ie10+ 支持。开启后按住 ctrl 可选择多个文件',
+            'en-US':
+              'Whether to support selected multiple files. IE10+ supported. You can select multiple files with CTRL holding down while multiple is set to be true',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -314,7 +414,11 @@ const meta = {
             'zh-CN': '发到后台的文件参数名',
             'en-US': 'name',
           },
-          tip: '发到后台的文件参数名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '发到后台的文件参数名',
+            'en-US': 'The name of uploading file',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -326,9 +430,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击打开文件对话框',
-            'en-US': 'openFileDialogOnClick',
+            'en-US': 'Click open file dialog',
           },
-          tip: '点击打开文件对话框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击打开文件对话框',
+            'en-US': 'Click open file dialog',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -340,9 +448,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否支持粘贴文件',
-            'en-US': 'pastable',
+            'en-US': 'Support paste file',
           },
-          tip: '是否支持粘贴文件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否支持粘贴文件',
+            'en-US': 'Support paste file',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -354,9 +466,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义文件预览逻辑',
-            'en-US': 'previewFile',
+            'en-US': 'Customize preview file logic',
           },
-          tip: '自定义文件预览逻辑',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义文件预览逻辑',
+            'en-US': 'Customize preview file logic',
+          },
         },
         setter: [
           {
@@ -374,9 +490,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义进度条样式',
-            'en-US': 'progress',
+            'en-US': 'Custom progress bar',
           },
-          tip: '自定义进度条样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义进度条样式',
+            'en-US': 'Custom progress bar',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -389,7 +509,13 @@ const meta = {
             'zh-CN': '是否展示文件列表',
             'en-US': 'showUploadList',
           },
-          tip: '是否展示文件列表, 可设为一个对象，用于单独设定 extra(5.20.0+), showPreviewIcon, showRemoveIcon, showDownloadIcon, removeIcon 和 downloadIcon',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否展示文件列表, 可设为一个对象，用于单独设定 extra(5.20.0+), showPreviewIcon, showRemoveIcon, showDownloadIcon, removeIcon 和 downloadIcon',
+            'en-US':
+              'Whether to show default upload list, could be an object to specify extra, showPreviewIcon, showRemoveIcon, showDownloadIcon, removeIcon and downloadIcon individually',
+          },
         },
         setter: [
           {
@@ -410,7 +536,11 @@ const meta = {
             'zh-CN': 'withCredentials',
             'en-US': 'withCredentials',
           },
-          tip: '上传请求时是否携带 cookie',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '上传请求时是否携带 cookie',
+            'en-US': 'The ajax upload with cookie sent',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -423,42 +553,71 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description:
-            '上传文件改变时的回调，上传每个阶段都会触发该事件。详见 onChange',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              '上传文件改变时的回调，上传每个阶段都会触发该事件。详见 onChange',
+            'en-US':
+              'A callback function, can be executed when uploading state is changing. It will trigger by every uploading phase. see onChange',
+          },
           template:
-            "onChange(...args) {\n  // 上传文件改变时的回调，上传每个阶段都会触发该事件。详见 onChange\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // A callback function, can be executed when uploading state is changing. It will trigger by every uploading phase. see onChange\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onDrop',
-          description: '当文件被拖入上传区域时执行的回调功能',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当文件被拖入上传区域时执行的回调功能',
+            'en-US':
+              'A callback function executed when files are dragged and dropped into the upload area',
+          },
           template:
-            "onDrop(...args) {\n  // 当文件被拖入上传区域时执行的回调功能\n  console.log('onDrop', ...args)\n}",
+            "onDrop(...args) {\n  // A callback function executed when files are dragged and dropped into the upload area\n  console.log('onDrop', ...args)\n}",
         },
         {
           name: 'onDownload',
-          description:
-            '点击下载文件时的回调，如果没有指定，则默认跳转到文件 url 对应的标签页',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              '点击下载文件时的回调，如果没有指定，则默认跳转到文件 url 对应的标签页',
+            'en-US':
+              'Click the method to download the file, pass the method to perform the method logic, and do not pass the default jump to the new TAB',
+          },
           template:
-            "onDownload(...args) {\n  // 点击下载文件时的回调，如果没有指定，则默认跳转到文件 url 对应的标签页\n  console.log('onDownload', ...args)\n}",
+            "onDownload(...args) {\n  // Click the method to download the file, pass the method to perform the method logic, and do not pass the default jump to the new TAB\n  console.log('onDownload', ...args)\n}",
         },
         {
           name: 'onFocus',
-          description: '焦点进入 Upload 组件时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '焦点进入 Upload 组件时的回调',
+            'en-US': 'Called when focus enters the Upload component',
+          },
           template:
-            "onFocus(...args) {\n  // 焦点进入 Upload 组件时的回调\n  console.log('onFocus', ...args)\n}",
+            "onFocus(...args) {\n  // Called when focus enters the Upload component\n  console.log('onFocus', ...args)\n}",
         },
         {
           name: 'onPreview',
-          description: '点击文件链接或预览图标时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击文件链接或预览图标时的回调',
+            'en-US':
+              'A callback function, will be executed when the file link or preview icon is clicked',
+          },
           template:
-            "onPreview(...args) {\n  // 点击文件链接或预览图标时的回调\n  console.log('onPreview', ...args)\n}",
+            "onPreview(...args) {\n  // A callback function, will be executed when the file link or preview icon is clicked\n  console.log('onPreview', ...args)\n}",
         },
         {
           name: 'onRemove',
-          description:
-            '点击移除文件时的回调，返回值为 false 时不移除。支持返回一个 Promise 对象，Promise 对象 resolve(false) 或 reject 时不移除',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              '点击移除文件时的回调，返回值为 false 时不移除。支持返回一个 Promise 对象，Promise 对象 resolve(false) 或 reject 时不移除',
+            'en-US':
+              'A callback function, will be executed when removing file button is clicked, remove event will be prevented when the return value is false or a Promise which resolve(false) or reject',
+          },
           template:
-            "onRemove(...args) {\n  // 点击移除文件时的回调，返回值为 false 时不移除。支持返回一个 Promise 对象，Promise 对象 resolve(false) 或 reject 时不移除\n  console.log('onRemove', ...args)\n}",
+            "onRemove(...args) {\n  // A callback function, will be executed when removing file button is clicked, remove event will be prevented when the return value is false or a Promise which resolve(false) or reject\n  console.log('onRemove', ...args)\n}",
         },
       ],
       loop: true,
@@ -468,7 +627,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '上传',
+      title: {
+        type: 'i18n',
+        'zh-CN': '上传',
+        'en-US': 'Upload',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'Upload',

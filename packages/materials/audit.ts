@@ -55,6 +55,54 @@ function propsOf(
   return out
 }
 
+const CJK = /[\u4e00-\u9fff]/
+
+/**
+ * Designer-visible texts of a meta are i18n objects with both locales: Chinese
+ * appears only inside `{ type: 'i18n', ... }` objects, and every i18n object
+ * has a non-empty `zh-CN` and an `en-US` without Chinese. `snippets[].schema` is
+ * page data copied into the user's page, not designer text, so its plain strings
+ * may be Chinese; its i18n objects follow the same rule.
+ */
+function auditTexts(
+  value: unknown,
+  path: string,
+  report: (issue: string) => void,
+  pageData = false,
+) {
+  if (typeof value === 'string') {
+    if (!pageData && CJK.test(value))
+      report(
+        `${path}: Chinese text outside an i18n object (only snippets[].schema may hold plain Chinese)`,
+      )
+    return
+  }
+  if (!value || typeof value !== 'object') return
+  if (Array.isArray(value)) {
+    value.forEach((item, i) => {
+      auditTexts(item, `${path}[${i}]`, report, pageData)
+    })
+    return
+  }
+  const record = value as Record<string, unknown>
+  if (record.type === 'i18n') {
+    for (const locale of ['zh-CN', 'en-US'])
+      if (typeof record[locale] !== 'string' || !record[locale])
+        report(`${path}: i18n object without ${locale}`)
+    if (typeof record['en-US'] === 'string' && CJK.test(record['en-US']))
+      report(`${path}: Chinese text in en-US: ${record['en-US']}`)
+    return
+  }
+  for (const [key, item] of Object.entries(record))
+    auditTexts(
+      item,
+      path ? `${path}.${key}` : key,
+      report,
+      // page data the snippet drops into the user's page: not a designer text
+      pageData || (key === 'schema' && /^snippets\[\d+\]$/.test(path)),
+    )
+}
+
 /** The fields of a component meta the audit reads. */
 interface Meta {
   componentName: string
@@ -101,6 +149,7 @@ export function auditMetas({
   for (const { default: meta } of Object.values(metas)) {
     const component = meta.componentName
     const report = (issue: string) => issues.push({ component, issue })
+    auditTexts(meta, '', report)
     // React: `Typography.Text` is the `Text` static of the `Typography` export
     const [top, ...statics] = component.split('.')
     const source =

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (submit-bar); see https://vant-ui.github.io/vant/v2/#/zh-CN/submit-bar
 const meta = {
   componentName: 'VanSubmitBar',
-  title: '提交订单栏',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '提交订单栏',
+    'en-US': 'SubmitBar',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/submit-bar',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '价格',
-            'en-US': 'price',
+            'en-US': 'Price',
           },
-          tip: '价格（单位分）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '价格（单位分）',
+            'en-US': 'Price',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '价格小数点位数',
-            'en-US': 'decimalLength',
+            'en-US': 'Price dicemal length',
           },
-          tip: '价格小数点位数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '价格小数点位数',
+            'en-US': 'Price dicemal length',
+          },
         },
         setter: [
           {
@@ -50,9 +70,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '价格左侧文案',
-            'en-US': 'label',
+            'en-US': 'Price left label',
           },
-          tip: '价格左侧文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '价格左侧文案',
+            'en-US': 'Price left label',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -63,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '价格右侧文案',
-            'en-US': 'suffixLabel',
+            'en-US': 'Price right label',
           },
-          tip: '价格右侧文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '价格右侧文案',
+            'en-US': 'Price right label',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -78,7 +106,11 @@ const meta = {
             'zh-CN': '价格文案对齐方向',
             'en-US': 'textAlign',
           },
-          tip: '价格文案对齐方向，可选值为 left',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '价格文案对齐方向，可选值为 left',
+            'en-US': 'Price label text align can be set to left',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -90,9 +122,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮文字',
-            'en-US': 'buttonText',
+            'en-US': 'Button text',
           },
-          tip: '按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮文字',
+            'en-US': 'Button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -103,9 +139,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮类型',
-            'en-US': 'buttonType',
+            'en-US': 'Button type',
           },
-          tip: '按钮类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮类型',
+            'en-US': 'Button type',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -117,9 +157,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义按钮颜色',
-            'en-US': 'buttonColor',
+            'en-US': 'Button color',
           },
-          tip: '自定义按钮颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义按钮颜色',
+            'en-US': 'Button color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -130,9 +174,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '在订单栏上方的提示文案',
-            'en-US': 'tip',
+            'en-US': 'Tip',
           },
-          tip: '在订单栏上方的提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在订单栏上方的提示文案',
+            'en-US': 'Tip',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -143,9 +191,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tipIcon',
-            'en-US': 'tipIcon',
+            'en-US': 'Icon',
           },
-          tip: '提示文案左侧的图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '提示文案左侧的图标名称或图片链接',
+            'en-US': 'Icon',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -156,9 +208,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '货币符号',
-            'en-US': 'currency',
+            'en-US': 'Currency symbol',
           },
-          tip: '货币符号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '货币符号',
+            'en-US': 'Currency symbol',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -169,9 +225,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用按钮',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable button',
           },
-          tip: '是否禁用按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用按钮',
+            'en-US': 'Whether to disable button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -185,7 +245,11 @@ const meta = {
             'zh-CN': 'loading',
             'en-US': 'loading',
           },
-          tip: '是否显示将按钮显示为加载中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示将按钮显示为加载中状态',
+            'en-US': 'Whether to show loading icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -199,7 +263,11 @@ const meta = {
             'zh-CN': '是否开启底部安全区适配',
             'en-US': 'safeAreaInsetBottom',
           },
-          tip: '是否开启底部安全区适配',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启底部安全区适配',
+            'en-US': 'Whether to enable bottom safe area adaptation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -211,9 +279,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义按钮',
-            'en-US': 'buttonv',
+            'en-US': 'Custom button',
           },
-          tip: '自定义按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义按钮',
+            'en-US': 'Custom button',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -229,9 +301,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义订单栏上方内容',
-            'en-US': 'top',
+            'en-US': 'Custom top content',
           },
-          tip: '自定义订单栏上方内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义订单栏上方内容',
+            'en-US': 'Custom top content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -248,9 +324,13 @@ const meta = {
       events: [
         {
           name: 'onSubmit',
-          description: '按钮点击事件回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '按钮点击事件回调',
+            'en-US': 'Triggerd when click submit button',
+          },
           template:
-            "onSubmit(extParams) {\n  // 按钮点击事件回调\n  console.log('onSubmit', extParams)\n}",
+            "onSubmit(extParams) {\n  // Triggerd when click submit button\n  console.log('onSubmit', extParams)\n}",
         },
       ],
       loop: true,
@@ -262,7 +342,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '提交订单栏',
+      title: {
+        type: 'i18n',
+        'zh-CN': '提交订单栏',
+        'en-US': 'SubmitBar',
+      },
       screenshot: './screenshots/submit-bar.webp',
       schema: {
         componentName: 'VanSubmitBar',

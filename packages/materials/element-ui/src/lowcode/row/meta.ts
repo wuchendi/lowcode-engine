@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (layout); see https://element.eleme.cn/#/zh-CN/component/layout
 const meta = {
   componentName: 'ElRow',
-  title: '布局 Row',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局 Row',
+    'en-US': 'Layout Row',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/layout',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '栅格间隔',
-            'en-US': 'gutter',
+            'en-US': 'Grid spacing',
           },
-          tip: '栅格间隔',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '栅格间隔',
+            'en-US': 'grid spacing',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -30,9 +46,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '布局模式',
-            'en-US': 'type',
+            'en-US': 'Layout mode',
           },
-          tip: '布局模式，可选 flex，现代浏览器下有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '布局模式，可选 flex，现代浏览器下有效',
+            'en-US': 'layout mode, you can use flex, works in modern browsers',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -45,7 +65,11 @@ const meta = {
             'zh-CN': 'justify',
             'en-US': 'justify',
           },
-          tip: 'flex 布局下的水平排列方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'flex 布局下的水平排列方式',
+            'en-US': 'horizontal alignment of flex layout',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -85,7 +109,11 @@ const meta = {
             'zh-CN': 'align',
             'en-US': 'align',
           },
-          tip: 'flex 布局下的垂直排列方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'flex 布局下的垂直排列方式',
+            'en-US': 'vertical alignment of flex layout',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -114,9 +142,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义元素标签',
-            'en-US': 'tag',
+            'en-US': 'Custom element tag',
           },
-          tip: '自定义元素标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义元素标签',
+            'en-US': 'custom element tag',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -134,7 +166,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '布局 Row',
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局 Row',
+        'en-US': 'Layout Row',
+      },
       screenshot: './screenshots/row.webp',
       schema: {
         componentName: 'ElRow',

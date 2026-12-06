@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (input-number); see https://ant.design/components/input-number-cn
 const meta = {
   componentName: 'InputNumber',
-  title: '数字输入框',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '数字输入框',
+    'en-US': 'InputNumber',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '通过鼠标或键盘，输入范围内的数值。',
+    'en-US': 'Enter a number within certain range with the mouse or keyboard.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/input-number-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '是否显示清除按钮',
             'en-US': 'allowClear',
           },
-          tip: '是否显示清除按钮，清空后的值为 null',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示清除按钮，清空后的值为 null',
+            'en-US': 'Whether to show a clear button (cleared value: null)',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +51,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否在失去焦点时',
-            'en-US': 'changeOnBlur',
+            'en-US': 'Trigger onChange when blur',
           },
-          tip: '是否在失去焦点时，触发 onChange 事件（例如值超出范围时，重新限制回范围并触发事件）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否在失去焦点时，触发 onChange 事件（例如值超出范围时，重新限制回范围并触发事件）',
+            'en-US':
+              'Trigger onChange when blur. e.g. reset value in range by blur',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,7 +73,11 @@ const meta = {
             'zh-CN': '允许鼠标滚轮改变数值',
             'en-US': 'changeOnWheel',
           },
-          tip: '允许鼠标滚轮改变数值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '允许鼠标滚轮改变数值',
+            'en-US': 'Allows control with mouse wheel',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -59,7 +90,11 @@ const meta = {
             'zh-CN': '是否显示增减按钮',
             'en-US': 'controls',
           },
-          tip: '是否显示增减按钮，也可设置自定义箭头图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示增减按钮，也可设置自定义箭头图标',
+            'en-US': 'Whether to show +- controls, or set custom arrow icons',
+          },
         },
         setter: [
           {
@@ -77,9 +112,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '小数点',
-            'en-US': 'decimalSeparator',
+            'en-US': 'Decimal separator',
           },
-          tip: '小数点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '小数点',
+            'en-US': 'Decimal separator',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -90,9 +129,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '占位符',
-            'en-US': 'placeholder',
+            'en-US': 'Placeholder',
           },
-          tip: '占位符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '占位符',
+            'en-US': 'Placeholder',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -103,9 +146,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '初始值',
-            'en-US': 'defaultValue',
+            'en-US': 'The initial value',
           },
-          tip: '初始值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始值',
+            'en-US': 'The initial value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -118,7 +165,11 @@ const meta = {
             'zh-CN': '禁用',
             'en-US': 'disabled',
           },
-          tip: '禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用',
+            'en-US': 'If the input is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -132,7 +183,11 @@ const meta = {
             'zh-CN': '指定输入框展示值的格式',
             'en-US': 'formatter',
           },
-          tip: '指定输入框展示值的格式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定输入框展示值的格式',
+            'en-US': 'Specifies the format of the value presented',
+          },
         },
         setter: [
           {
@@ -158,7 +213,11 @@ const meta = {
             'zh-CN': '是否启用键盘快捷行为',
             'en-US': 'keyboard',
           },
-          tip: '是否启用键盘快捷行为',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否启用键盘快捷行为',
+            'en-US': 'If keyboard behavior is enabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -170,9 +229,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最大值',
-            'en-US': 'max',
+            'en-US': 'The max value',
           },
-          tip: '最大值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大值',
+            'en-US': 'The max value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -183,9 +246,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最小值',
-            'en-US': 'min',
+            'en-US': 'The min value',
           },
-          tip: '最小值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最小值',
+            'en-US': 'The min value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -198,7 +265,12 @@ const meta = {
             'zh-CN': 'parser',
             'en-US': 'parser',
           },
-          tip: '指定从 formatter 里转换回数字的方式，和 formatter 搭配使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '指定从 formatter 里转换回数字的方式，和 formatter 搭配使用',
+            'en-US': 'Specifies the value extracted from formatter',
+          },
         },
         setter: [
           {
@@ -221,7 +293,12 @@ const meta = {
             'zh-CN': '数值精度',
             'en-US': 'precision',
           },
-          tip: '数值精度，配置 formatter 时会以 formatter 为准',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值精度，配置 formatter 时会以 formatter 为准',
+            'en-US':
+              'The precision of input value. Will use formatter when config of formatter',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -234,7 +311,11 @@ const meta = {
             'zh-CN': '只读',
             'en-US': 'readOnly',
           },
-          tip: '只读',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '只读',
+            'en-US': 'If the input is readonly',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -246,9 +327,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '校验状态',
-            'en-US': 'status',
+            'en-US': 'Validation status',
           },
-          tip: '设置校验状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置校验状态',
+            'en-US': 'Set validation status',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -275,7 +360,11 @@ const meta = {
             'zh-CN': '带有前缀图标的 input',
             'en-US': 'prefix',
           },
-          tip: '带有前缀图标的 input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带有前缀图标的 input',
+            'en-US': 'The prefix icon for the Input',
+          },
         },
         setter: [
           {
@@ -299,7 +388,11 @@ const meta = {
             'zh-CN': '带有后缀图标的 input',
             'en-US': 'suffix',
           },
-          tip: '带有后缀图标的 input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带有后缀图标的 input',
+            'en-US': 'The suffix icon for the Input',
+          },
         },
         setter: [
           {
@@ -323,7 +416,11 @@ const meta = {
             'zh-CN': '输入框大小',
             'en-US': 'size',
           },
-          tip: '输入框大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框大小',
+            'en-US': 'The height of input box',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -354,7 +451,12 @@ const meta = {
             'zh-CN': '每次改变步数',
             'en-US': 'step',
           },
-          tip: '每次改变步数，可以为小数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每次改变步数，可以为小数',
+            'en-US':
+              'The number to which the current value is increased or decreased. It can be an integer or decimal',
+          },
         },
         setter: [
           {
@@ -375,7 +477,13 @@ const meta = {
             'zh-CN': '字符值模式',
             'en-US': 'stringMode',
           },
-          tip: '字符值模式，开启后支持高精度小数。同时 onChange 将返回 string 类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '字符值模式，开启后支持高精度小数。同时 onChange 将返回 string 类型',
+            'en-US':
+              'Set value as string to support high precision decimals. Will return string value by onChange',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -387,11 +495,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '展示输入框或拨轮',
-            'en-US': 'mode',
+            'en-US': 'Show input or spinner',
           },
-          tip: '展示输入框或拨轮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示输入框或拨轮',
+            'en-US': 'Show input or spinner',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'input',
+                value: 'input',
+              },
+              {
+                title: 'spinner',
+                value: 'spinner',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'input',
       },
@@ -403,7 +529,11 @@ const meta = {
             'zh-CN': '当前值',
             'en-US': 'value',
           },
-          tip: '当前值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前值',
+            'en-US': 'The current value of the component',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -414,9 +544,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '形态变体',
-            'en-US': 'variant',
+            'en-US': 'Variants of Input',
           },
-          tip: '形态变体',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '形态变体',
+            'en-US': 'Variants of Input',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -451,27 +585,45 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '变化回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '变化回调',
+            'en-US': 'The callback triggered when the value is changed',
+          },
           template:
-            "onChange(...args) {\n  // 变化回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // The callback triggered when the value is changed\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onClear',
-          description: '点击清除按钮时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击清除按钮时的回调',
+            'en-US': 'Called when the clear button is activated',
+          },
           template:
-            "onClear(...args) {\n  // 点击清除按钮时的回调\n  console.log('onClear', ...args)\n}",
+            "onClear(...args) {\n  // Called when the clear button is activated\n  console.log('onClear', ...args)\n}",
         },
         {
           name: 'onPressEnter',
-          description: '按下回车的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '按下回车的回调',
+            'en-US':
+              'The callback function that is triggered when Enter key is pressed',
+          },
           template:
-            "onPressEnter(...args) {\n  // 按下回车的回调\n  console.log('onPressEnter', ...args)\n}",
+            "onPressEnter(...args) {\n  // The callback function that is triggered when Enter key is pressed\n  console.log('onPressEnter', ...args)\n}",
         },
         {
           name: 'onStep',
-          description: '点击上下箭头、键盘、滚轮的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击上下箭头、键盘、滚轮的回调',
+            'en-US':
+              'The callback function that is triggered when click up or down buttons / Keyboard / Wheel',
+          },
           template:
-            "onStep(...args) {\n  // 点击上下箭头、键盘、滚轮的回调\n  console.log('onStep', ...args)\n}",
+            "onStep(...args) {\n  // The callback function that is triggered when click up or down buttons / Keyboard / Wheel\n  console.log('onStep', ...args)\n}",
         },
       ],
       loop: true,
@@ -481,7 +633,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '数字输入框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '数字输入框',
+        'en-US': 'InputNumber',
+      },
       screenshot: './screenshots/input-number.webp',
       schema: {
         componentName: 'InputNumber',

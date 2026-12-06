@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (avatar); see https://antdv.com/components/avatar-cn
 const meta = {
   componentName: 'AAvatar',
-  title: '头像',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '头像',
+    'en-US': 'Avatar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用来代表用户或事物，支持图片、图标或字符展示。',
+    'en-US':
+      'Avatars can be used to represent people or objects. It supports images, Icons, or letters.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/avatar-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,12 @@ const meta = {
             'zh-CN': '图像无法显示时的替代文本',
             'en-US': 'alt',
           },
-          tip: '图像无法显示时的替代文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图像无法显示时的替代文本',
+            'en-US':
+              'This attribute defines the alternative text describing the image',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'cors 属性设置',
-            'en-US': 'crossOrigin',
+            'en-US': 'Cors settings attributes',
           },
-          tip: 'cors 属性设置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'cors 属性设置',
+            'en-US': 'cors settings attributes',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -58,7 +85,11 @@ const meta = {
             'zh-CN': '图片是否允许拖动',
             'en-US': 'draggable',
           },
-          tip: '图片是否允许拖动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片是否允许拖动',
+            'en-US': 'Whether the picture is allowed to be dragged',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,7 +102,11 @@ const meta = {
             'zh-CN': 'gap',
             'en-US': 'gap',
           },
-          tip: '字符类型距离左右两侧边界单位像素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '字符类型距离左右两侧边界单位像素',
+            'en-US': 'Letter type unit distance between left and right sides',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -82,10 +117,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置头像的图标类型',
+            'zh-CN': '头像的图标类型',
             'en-US': 'icon',
           },
-          tip: '设置头像的图标类型，可设为 Icon 的 type 或 VNode',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置头像的图标类型，可设为 Icon 的 type 或 VNode',
+            'en-US': 'the Icon type for an icon avatar, see Icon Component',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -104,7 +143,13 @@ const meta = {
             'zh-CN': '图片加载失败的事件',
             'en-US': 'loadError',
           },
-          tip: '图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为',
+            'en-US':
+              'handler when img load error, return false to prevent default fallback behavior',
+          },
         },
         setter: [
           {
@@ -122,11 +167,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定头像的形状',
-            'en-US': 'shape',
+            'en-US': 'The shape of avatar',
           },
-          tip: '指定头像的形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定头像的形状',
+            'en-US': 'the shape of avatar',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'circle',
+                value: 'circle',
+              },
+              {
+                title: 'square',
+                value: 'square',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'circle',
       },
@@ -135,12 +198,35 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置头像的大小',
+            'zh-CN': '头像的大小',
             'en-US': 'size',
           },
-          tip: '设置头像的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置头像的大小',
+            'en-US': 'The size of the avatar',
+          },
         },
         setter: [
+          {
+            componentName: 'RadioGroupSetter',
+            props: {
+              options: [
+                {
+                  title: 'large',
+                  value: 'large',
+                },
+                {
+                  title: 'small',
+                  value: 'small',
+                },
+                {
+                  title: 'default',
+                  value: 'default',
+                },
+              ],
+            },
+          },
           {
             componentName: 'NumberSetter',
           },
@@ -149,6 +235,7 @@ const meta = {
           },
         ],
         supportVariable: true,
+        defaultValue: 'default',
       },
       {
         name: 'src',
@@ -158,7 +245,11 @@ const meta = {
             'zh-CN': '图片类头像的资源地址',
             'en-US': 'src',
           },
-          tip: '图片类头像的资源地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片类头像的资源地址',
+            'en-US': 'the address of the image for an image avatar',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -168,10 +259,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置图片类头像响应式资源地址',
+            'zh-CN': '图片类头像响应式资源地址',
             'en-US': 'srcset',
           },
-          tip: '设置图片类头像响应式资源地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置图片类头像响应式资源地址',
+            'en-US':
+              'a list of sources to use for different screen resolutions',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -188,7 +284,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '头像',
+      title: {
+        type: 'i18n',
+        'zh-CN': '头像',
+        'en-US': 'Avatar',
+      },
       screenshot: './screenshots/avatar.webp',
       schema: {
         componentName: 'AAvatar',

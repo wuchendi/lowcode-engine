@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (splitter); see https://ant.design/components/splitter-cn
 const meta = {
   componentName: 'Splitter',
-  title: '分隔面板',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分隔面板',
+    'en-US': 'Splitter',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '自由切分指定区域',
+    'en-US': 'Resizable split panel layout',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://ant.design/components/splitter-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,13 @@ const meta = {
             'zh-CN': 'collapsible',
             'en-US': 'collapsible',
           },
-          tip: 'motion 是否开启折叠动画，icon 自定义折叠图标。可在自定义图标上设置 aria-label 覆盖本地化的控件名称',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'motion 是否开启折叠动画，icon 自定义折叠图标。可在自定义图标上设置 aria-label 覆盖本地化的控件名称',
+            'en-US':
+              'motion to enable collapse animation, icon to customize collapse icons. Set aria-label on a custom icon to override the localized control name',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -31,7 +54,13 @@ const meta = {
             'zh-CN': '折叠时',
             'en-US': 'destroyOnHidden',
           },
-          tip: '折叠时（size 为 0）销毁面板内容，应用于所有面板，可在单个面板上覆盖',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '折叠时（size 为 0）销毁面板内容，应用于所有面板，可在单个面板上覆盖',
+            'en-US':
+              'Destroy panel content when collapsed (size is 0). Applies to all panels, can be overridden per panel',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,9 +72,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '拖拽图标',
-            'en-US': 'draggerIcon',
+            'en-US': 'Custom dragger icon',
           },
-          tip: '拖拽图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '拖拽图标',
+            'en-US': 'custom dragger icon',
+          },
         },
         setter: [
           {
@@ -67,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '延迟渲染模式',
-            'en-US': 'lazy',
+            'en-US': 'Lazy mode',
           },
-          tip: '延迟渲染模式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '延迟渲染模式',
+            'en-US': 'Lazy mode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -81,9 +118,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '布局方向',
-            'en-US': 'orientation',
+            'en-US': 'Orientation direction',
           },
-          tip: '布局方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '布局方向',
+            'en-US': 'Orientation direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -109,9 +150,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '排列方向',
-            'en-US': 'vertical',
+            'en-US': 'Orientation',
           },
-          tip: '排列方向，与 orientation 同时存在，以 orientation 优先',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '排列方向，与 orientation 同时存在，以 orientation 优先',
+            'en-US':
+              'Orientation. Simultaneously existing with orientation, orientation takes priority',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -124,33 +170,53 @@ const meta = {
       events: [
         {
           name: 'onCollapse',
-          description: '展开-收起时回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '展开-收起时回调',
+            'en-US': 'Callback when expanding or collapsing',
+          },
           template:
-            "onCollapse(...args) {\n  // 展开-收起时回调\n  console.log('onCollapse', ...args)\n}",
+            "onCollapse(...args) {\n  // Callback when expanding or collapsing\n  console.log('onCollapse', ...args)\n}",
         },
         {
           name: 'onDraggerDoubleClick',
-          description: '双击拖拽条回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '双击拖拽条回调',
+            'en-US': 'Callback triggered when the dragger is double-clicked',
+          },
           template:
-            "onDraggerDoubleClick(...args) {\n  // 双击拖拽条回调\n  console.log('onDraggerDoubleClick', ...args)\n}",
+            "onDraggerDoubleClick(...args) {\n  // Callback triggered when the dragger is double-clicked\n  console.log('onDraggerDoubleClick', ...args)\n}",
         },
         {
           name: 'onResize',
-          description: '面板大小变化回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '面板大小变化回调',
+            'en-US': 'Panel size change callback',
+          },
           template:
-            "onResize(...args) {\n  // 面板大小变化回调\n  console.log('onResize', ...args)\n}",
+            "onResize(...args) {\n  // Panel size change callback\n  console.log('onResize', ...args)\n}",
         },
         {
           name: 'onResizeEnd',
-          description: '拖拽结束回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '拖拽结束回调',
+            'en-US': 'Drag end callback',
+          },
           template:
-            "onResizeEnd(...args) {\n  // 拖拽结束回调\n  console.log('onResizeEnd', ...args)\n}",
+            "onResizeEnd(...args) {\n  // Drag end callback\n  console.log('onResizeEnd', ...args)\n}",
         },
         {
           name: 'onResizeStart',
-          description: '开始拖拽之前回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '开始拖拽之前回调',
+            'en-US': 'Callback before dragging starts',
+          },
           template:
-            "onResizeStart(...args) {\n  // 开始拖拽之前回调\n  console.log('onResizeStart', ...args)\n}",
+            "onResizeStart(...args) {\n  // Callback before dragging starts\n  console.log('onResizeStart', ...args)\n}",
         },
       ],
       loop: true,
@@ -160,7 +226,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '分隔面板',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分隔面板',
+        'en-US': 'Splitter',
+      },
       screenshot: './screenshots/splitter.webp',
       schema: {
         componentName: 'Splitter',

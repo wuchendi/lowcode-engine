@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (space); see https://antdv.com/components/space-cn
 const meta = {
   componentName: 'ASpace',
-  title: '间距',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '间距',
+    'en-US': 'Space',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '设置组件之间的间距。',
+    'en-US': 'Set components spacing.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://antdv.com/components/space-cn',
   devMode: 'proCode',
   configure: {
@@ -16,11 +33,37 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '对齐方式',
-            'en-US': 'align',
+            'en-US': 'Align items',
           },
-          tip: '对齐方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '对齐方式',
+            'en-US': 'Align items',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'start',
+                value: 'start',
+              },
+              {
+                title: 'end',
+                value: 'end',
+              },
+              {
+                title: 'center',
+                value: 'center',
+              },
+              {
+                title: 'baseline',
+                value: 'baseline',
+              },
+            ],
+          },
+        },
         supportVariable: true,
       },
       {
@@ -29,11 +72,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距方向',
-            'en-US': 'direction',
+            'en-US': 'The space direction',
           },
-          tip: '间距方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间距方向',
+            'en-US': 'The space direction',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'vertical',
+                value: 'vertical',
+              },
+              {
+                title: 'horizontal',
+                value: 'horizontal',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'horizontal',
       },
@@ -43,22 +104,54 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距大小',
-            'en-US': 'size',
+            'en-US': 'The space size',
           },
-          tip: '间距大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间距大小',
+            'en-US': 'The space size',
+          },
         },
-        setter: 'NumberSetter',
+        setter: [
+          {
+            componentName: 'RadioGroupSetter',
+            props: {
+              options: [
+                {
+                  title: 'small',
+                  value: 'small',
+                },
+                {
+                  title: 'middle',
+                  value: 'middle',
+                },
+                {
+                  title: 'large',
+                  value: 'large',
+                },
+              ],
+            },
+          },
+          {
+            componentName: 'NumberSetter',
+          },
+        ],
         supportVariable: true,
+        defaultValue: 'small',
       },
       {
         name: 'split',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置拆分',
-            'en-US': 'split',
+            'zh-CN': '拆分',
+            'en-US': 'Split',
           },
-          tip: '设置拆分',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置拆分',
+            'en-US': 'Set split',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -74,9 +167,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否自动换行',
-            'en-US': 'wrap',
+            'en-US': 'Auto wrap line',
           },
-          tip: '是否自动换行，仅在 horizontal 时有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动换行，仅在 horizontal 时有效',
+            'en-US': 'Auto wrap line, when horizontal effective',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -94,7 +191,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '间距',
+      title: {
+        type: 'i18n',
+        'zh-CN': '间距',
+        'en-US': 'Space',
+      },
       screenshot: './screenshots/space.webp',
       schema: {
         componentName: 'ASpace',

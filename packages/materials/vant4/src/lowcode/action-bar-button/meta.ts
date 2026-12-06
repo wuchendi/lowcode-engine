@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (action-bar); see https://vant-ui.github.io/vant/#/zh-CN/action-bar
 const meta = {
   componentName: 'VanActionBarButton',
-  title: '动作栏 ActionBarButton',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '动作栏 ActionBarButton',
+    'en-US': 'ActionBar ActionBarButton',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/action-bar',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮文字',
-            'en-US': 'text',
+            'en-US': 'Button text',
           },
-          tip: '按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮文字',
+            'en-US': 'Button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮类型',
-            'en-US': 'type',
+            'en-US': 'Button type',
           },
-          tip: '按钮类型，可选值为 default primary success warning danger',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '按钮类型，可选值为 default primary success warning danger',
+            'en-US':
+              'Button type, Can be set to default primary success warning danger',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -69,9 +91,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮颜色',
-            'en-US': 'color',
+            'en-US': 'Button color',
           },
-          tip: '按钮颜色，支持传入 linear-gradient 渐变色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮颜色，支持传入 linear-gradient 渐变色',
+            'en-US': 'Button color, support linear-gradient',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -82,9 +108,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧图标名称或图片链接',
-            'en-US': 'icon',
+            'en-US': 'Left Icon',
           },
-          tip: '左侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Left Icon',
+          },
         },
         setter: {
           componentName: 'CIconSetter',
@@ -100,9 +130,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用按钮',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable button',
           },
-          tip: '是否禁用按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用按钮',
+            'en-US': 'Whether to disable button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -116,7 +150,11 @@ const meta = {
             'zh-CN': '是否显示为加载状态',
             'en-US': 'loading',
           },
-          tip: '是否显示为加载状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示为加载状态',
+            'en-US': 'Whether to show loading status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -128,9 +166,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击后跳转的链接地址',
-            'en-US': 'url',
+            'en-US': 'Link',
           },
-          tip: '点击后跳转的链接地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的链接地址',
+            'en-US': 'Link',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -143,7 +185,12 @@ const meta = {
             'zh-CN': '点击后跳转的目标路由对象',
             'en-US': 'to',
           },
-          tip: '点击后跳转的目标路由对象，等同于 Vue Router 的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的目标路由对象，等同于 Vue Router 的 to 属性',
+            'en-US':
+              'The target route should navigate to when clicked on, same as the to prop of Vue Router',
+          },
         },
         setter: [
           {
@@ -161,9 +208,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否在跳转时替换当前页面历史',
-            'en-US': 'replace',
+            'en-US': 'If true',
           },
-          tip: '是否在跳转时替换当前页面历史',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在跳转时替换当前页面历史',
+            'en-US': 'If true, the navigation will not leave a history record',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -176,7 +227,11 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
@@ -192,7 +247,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '动作栏 ActionBarButton',
+      title: {
+        type: 'i18n',
+        'zh-CN': '动作栏 ActionBarButton',
+        'en-US': 'ActionBar ActionBarButton',
+      },
       screenshot: './screenshots/action-bar-button.webp',
       schema: {
         componentName: 'VanActionBarButton',

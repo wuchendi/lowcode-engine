@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (cell); see https://vant-ui.github.io/vant/v2/#/zh-CN/cell
 const meta = {
   componentName: 'VanCellGroup',
-  title: '单元格 CellGroup',
-  group: 'Vant 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单元格 CellGroup',
+    'en-US': 'Cell CellGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/cell',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '分组标题',
-            'en-US': 'title',
+            'en-US': 'Group title',
           },
-          tip: '分组标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分组标题',
+            'en-US': 'Group title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +47,11 @@ const meta = {
             'zh-CN': '是否显示外边框',
             'en-US': 'border',
           },
-          tip: '是否显示外边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示外边框',
+            'en-US': 'Whether to show outer border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -51,7 +71,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '单元格 CellGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单元格 CellGroup',
+        'en-US': 'Cell CellGroup',
+      },
       screenshot: './screenshots/cell-group.webp',
       schema: {
         componentName: 'VanCellGroup',

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (radio); see https://element.eleme.cn/#/zh-CN/component/radio
 const meta = {
   componentName: 'ElRadioButton',
-  title: '单选框 RadioButton',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框 RadioButton',
+    'en-US': 'Radio RadioButton',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/radio',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Radio 的 value',
-            'en-US': 'label',
+            'en-US': 'The value of Radio',
           },
-          tip: 'Radio 的 value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Radio 的 value',
+            'en-US': 'the value of Radio',
+          },
         },
         setter: [
           {
@@ -36,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether Radio is disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether Radio is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -50,9 +70,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '原生 name 属性',
-            'en-US': 'name',
+            'en-US': "Native 'name' attribute",
           },
-          tip: '原生 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 name 属性',
+            'en-US': "native 'name' attribute",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -64,7 +88,11 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
@@ -80,7 +108,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '单选框 RadioButton',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框 RadioButton',
+        'en-US': 'Radio RadioButton',
+      },
       screenshot: './screenshots/radio-button.webp',
       schema: {
         componentName: 'ElRadioButton',

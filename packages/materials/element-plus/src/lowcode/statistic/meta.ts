@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (statistic); see https://element-plus.org/zh-CN/component/statistic.html
 const meta = {
   componentName: 'ElStatistic',
-  title: '统计组件',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '统计组件',
+    'en-US': 'Statistic',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '显示统计数据。',
+    'en-US': 'Display statistics.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/statistic.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数字内容',
-            'en-US': 'value',
+            'en-US': 'Numerical content',
           },
-          tip: '数字内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数字内容',
+            'en-US': 'Numerical content',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -29,10 +50,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置小数点符号',
-            'en-US': 'decimalSeparator',
+            'zh-CN': '小数点符号',
+            'en-US': 'The decimal point',
           },
-          tip: '设置小数点符号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置小数点符号',
+            'en-US': 'Setting the decimal point',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义数字格式化',
-            'en-US': 'formatter',
+            'en-US': 'Custom numerical presentation',
           },
-          tip: '自定义数字格式化',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义数字格式化',
+            'en-US': 'Custom numerical presentation',
+          },
         },
         setter: [
           {
@@ -66,10 +95,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置千分位标识符',
-            'en-US': 'groupSeparator',
+            'zh-CN': '千分位标识符',
+            'en-US': 'The thousandth identifier',
           },
-          tip: '设置千分位标识符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置千分位标识符',
+            'en-US': 'Sets the thousandth identifier',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -80,9 +113,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数字精度',
-            'en-US': 'precision',
+            'en-US': 'Numerical precision',
           },
-          tip: '数字精度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数字精度',
+            'en-US': 'numerical precision',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -93,10 +130,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置数字的前缀',
+            'zh-CN': '数字的前缀',
             'en-US': 'prefix',
           },
-          tip: '设置数字的前缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置数字的前缀',
+            'en-US': 'Sets the prefix of a number',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -106,10 +147,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置数字的后缀',
+            'zh-CN': '数字的后缀',
             'en-US': 'suffix',
           },
-          tip: '设置数字的后缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置数字的后缀',
+            'en-US': 'Sets the suffix of a number',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -120,9 +165,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数字标题',
-            'en-US': 'title',
+            'en-US': 'Numeric titles',
           },
-          tip: '数字标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数字标题',
+            'en-US': 'Numeric titles',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -133,9 +182,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数字样式',
-            'en-US': 'valueStyle',
+            'en-US': 'Styles numeric values',
           },
-          tip: '数字样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数字样式',
+            'en-US': 'Styles numeric values',
+          },
         },
         setter: [
           {
@@ -159,7 +212,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '统计组件',
+      title: {
+        type: 'i18n',
+        'zh-CN': '统计组件',
+        'en-US': 'Statistic',
+      },
       screenshot: './screenshots/statistic.webp',
       schema: {
         componentName: 'ElStatistic',

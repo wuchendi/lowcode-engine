@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (cascader); see https://ant.design/components/cascader-cn
 const meta = {
   componentName: 'Cascader',
-  title: '级联选择',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '级联选择',
+    'en-US': 'Cascader',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '级联选择框。',
+    'en-US': 'Cascade selection box.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/cascader-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '是否显示清除按钮',
             'en-US': 'allowClear',
           },
-          tip: '是否显示清除按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示清除按钮',
+            'en-US': 'Whether to show a clear button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,13 @@ const meta = {
             'zh-CN': '单选时生效',
             'en-US': 'changeOnSelect',
           },
-          tip: '单选时生效（multiple 下始终都可以选择），点选每级菜单选项值都会发生变化。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '单选时生效（multiple 下始终都可以选择），点选每级菜单选项值都会发生变化。',
+            'en-US':
+              'Change value on each selection if set to true, see above demo for details',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,7 +73,11 @@ const meta = {
             'zh-CN': '是否默认展示浮层',
             'en-US': 'defaultOpen',
           },
-          tip: '是否默认展示浮层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否默认展示浮层',
+            'en-US': 'Initial visible of cascader popup',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -57,9 +88,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认的选中项',
-            'en-US': 'defaultValue',
+            'en-US': 'Initial selected value',
           },
-          tip: '默认的选中项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认的选中项',
+            'en-US': 'Initial selected value',
+          },
         },
         setter: [
           {
@@ -80,9 +115,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether disabled select',
           },
-          tip: '禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用',
+            'en-US': 'Whether disabled select',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -96,7 +135,11 @@ const meta = {
             'zh-CN': '选择后展示的渲染函数',
             'en-US': 'displayRender',
           },
-          tip: '选择后展示的渲染函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选择后展示的渲染函数',
+            'en-US': 'The render function of displaying selected options',
+          },
         },
         setter: [
           {
@@ -120,7 +163,11 @@ const meta = {
             'zh-CN': 'tagRender',
             'en-US': 'tagRender',
           },
-          tip: '自定义 tag 内容 render，仅在多选时生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 tag 内容 render，仅在多选时生效',
+            'en-US': 'Custom render function for tags in multiple mode',
+          },
         },
         setter: [
           {
@@ -145,9 +192,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义下拉框内容',
-            'en-US': 'popupRender',
+            'en-US': 'Customize dropdown content',
           },
-          tip: '自定义下拉框内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义下拉框内容',
+            'en-US': 'Customize dropdown content',
+          },
         },
         setter: [
           {
@@ -171,7 +222,11 @@ const meta = {
             'zh-CN': '自定义次级菜单展开图标',
             'en-US': 'expandIcon',
           },
-          tip: '自定义次级菜单展开图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义次级菜单展开图标',
+            'en-US': 'Customize the current item expand icon',
+          },
         },
         setter: [
           {
@@ -195,7 +250,12 @@ const meta = {
             'zh-CN': '次级菜单的展开方式',
             'en-US': 'expandTrigger',
           },
-          tip: "次级菜单的展开方式，可选 'click' 和 'hover'",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "次级菜单的展开方式，可选 'click' 和 'hover'",
+            'en-US':
+              'expand current item when click or hover, one of click hover',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -209,7 +269,11 @@ const meta = {
             'zh-CN': 'fieldNames',
             'en-US': 'fieldNames',
           },
-          tip: '自定义 options 中 label value children 的字段',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 options 中 label value children 的字段',
+            'en-US': 'Custom field name for label and value and children',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -222,7 +286,13 @@ const meta = {
             'zh-CN': '菜单渲染父节点',
             'en-US': 'getPopupContainer',
           },
-          tip: '菜单渲染父节点。默认渲染到 body 上，如果你遇到菜单滚动定位问题，试试修改为滚动的区域，并相对其定位。示例',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '菜单渲染父节点。默认渲染到 body 上，如果你遇到菜单滚动定位问题，试试修改为滚动的区域，并相对其定位。示例',
+            'en-US':
+              'Parent Node which the selector should be rendered to. Default to body. When position issues happen, try to modify it into scrollable content and position it relative. example',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -233,9 +303,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '用于动态加载选项',
-            'en-US': 'loadData',
+            'en-US': 'To load option lazily',
           },
-          tip: '用于动态加载选项，无法与 showSearch 一起使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于动态加载选项，无法与 showSearch 一起使用',
+            'en-US':
+              'To load option lazily, and it cannot work with showSearch',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -246,9 +321,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义的加载图标',
-            'en-US': 'loadingIcon',
+            'en-US': 'Customize the loading icon',
           },
-          tip: '自定义的加载图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义的加载图标',
+            'en-US': 'Customize the loading icon',
+          },
         },
         setter: [
           {
@@ -272,7 +351,12 @@ const meta = {
             'zh-CN': '最多显示多少个 tag',
             'en-US': 'maxTagCount',
           },
-          tip: '最多显示多少个 tag，响应式模式会对性能产生损耗',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最多显示多少个 tag，响应式模式会对性能产生损耗',
+            'en-US':
+              'Max tag count to show. responsive will cost render performance',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -285,7 +369,11 @@ const meta = {
             'zh-CN': '隐藏 tag 时显示的内容',
             'en-US': 'maxTagPlaceholder',
           },
-          tip: '隐藏 tag 时显示的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '隐藏 tag 时显示的内容',
+            'en-US': 'Placeholder for not showing tags',
+          },
         },
         setter: [
           {
@@ -312,7 +400,11 @@ const meta = {
             'zh-CN': '最大显示的 tag 文本长度',
             'en-US': 'maxTagTextLength',
           },
-          tip: '最大显示的 tag 文本长度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大显示的 tag 文本长度',
+            'en-US': 'Max tag text length to show',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -325,7 +417,11 @@ const meta = {
             'zh-CN': '当下拉列表为空时显示的内容',
             'en-US': 'notFoundContent',
           },
-          tip: '当下拉列表为空时显示的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当下拉列表为空时显示的内容',
+            'en-US': 'Specify content to show when no result matches',
+          },
         },
         setter: [
           {
@@ -347,9 +443,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '控制浮层显隐',
-            'en-US': 'open',
+            'en-US': 'Visible of cascader popup',
           },
-          tip: '控制浮层显隐',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制浮层显隐',
+            'en-US': 'Set visible of cascader popup',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -362,7 +462,11 @@ const meta = {
             'zh-CN': '可选项数据源',
             'en-US': 'options',
           },
-          tip: '可选项数据源',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选项数据源',
+            'en-US': 'The data options of cascade',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -373,9 +477,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框占位文本',
-            'en-US': 'placeholder',
+            'en-US': 'The input placeholder',
           },
-          tip: '输入框占位文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框占位文本',
+            'en-US': 'The input placeholder',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -388,7 +496,11 @@ const meta = {
             'zh-CN': '浮层预设位置',
             'en-US': 'placement',
           },
-          tip: '浮层预设位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '浮层预设位置',
+            'en-US': 'Use preset popup align config from builtinPlacements',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -422,9 +534,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义前缀',
-            'en-US': 'prefix',
+            'en-US': 'The custom prefix',
           },
-          tip: '自定义前缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义前缀',
+            'en-US': 'The custom prefix',
+          },
         },
         setter: [
           {
@@ -446,9 +562,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '在选择框中显示搜索框',
-            'en-US': 'showSearch',
+            'en-US': 'Whether show search input',
           },
-          tip: '在选择框中显示搜索框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在选择框中显示搜索框',
+            'en-US': 'Whether show search input',
+          },
         },
         setter: [
           {
@@ -467,9 +587,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框大小',
-            'en-US': 'size',
+            'en-US': 'The input size',
           },
-          tip: '输入框大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框大小',
+            'en-US': 'The input size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -499,9 +623,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '校验状态',
-            'en-US': 'status',
+            'en-US': 'Validation status',
           },
-          tip: '设置校验状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置校验状态',
+            'en-US': 'Set validation status',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -526,9 +654,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义的选择框后缀',
-            'en-US': 'suffix',
+            'en-US': 'The custom suffix',
           },
-          tip: '自定义的选择框后缀。以防止后缀被用于其他交互，替换的后缀默认不会响应展开、收缩事件，可以通过添加 pointer-events: none 样式透传。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自定义的选择框后缀。以防止后缀被用于其他交互，替换的后缀默认不会响应展开、收缩事件，可以通过添加 pointer-events: none 样式透传。',
+            'en-US':
+              'The custom suffix. Custom suffixes will not respond to clicks to open, because the replaced suffix may be designed for other interactions. You can use pointer-events: none style to bypass',
+          },
         },
         setter: [
           {
@@ -550,9 +684,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定选中项',
-            'en-US': 'value',
+            'en-US': 'The selected value',
           },
-          tip: '指定选中项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定选中项',
+            'en-US': 'The selected value',
+          },
         },
         setter: [
           {
@@ -573,9 +711,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '形态变体',
-            'en-US': 'variant',
+            'en-US': 'Variants of selector',
           },
-          tip: '形态变体',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '形态变体',
+            'en-US': 'Variants of selector',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -609,9 +751,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '支持多选节点',
-            'en-US': 'multiple',
+            'en-US': 'Support multiple or not',
           },
-          tip: '支持多选节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持多选节点',
+            'en-US': 'Support multiple or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -622,9 +768,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义的多选框清除图标',
-            'en-US': 'removeIcon',
+            'en-US': 'The custom remove icon',
           },
-          tip: '自定义的多选框清除图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义的多选框清除图标',
+            'en-US': 'The custom remove icon',
+          },
         },
         setter: [
           {
@@ -648,7 +798,13 @@ const meta = {
             'zh-CN': '定义选中项回填的方式',
             'en-US': 'showCheckedStrategy',
           },
-          tip: '定义选中项回填的方式（仅在 multiple 为 true 时生效）。Cascader.SHOW_CHILD: 只显示选中的子节点。Cascader.SHOW_PARENT: 只显示父节点（当父节点下所有子节点都选中时）。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '定义选中项回填的方式（仅在 multiple 为 true 时生效）。Cascader.SHOW_CHILD: 只显示选中的子节点。Cascader.SHOW_PARENT: 只显示父节点（当父节点下所有子节点都选中时）。',
+            'en-US':
+              'The way to show selected items in the box (only effective when multiple is true). Cascader.SHOW_CHILD: just show child treeNode. Cascader.SHOW_PARENT: just show parent treeNode (when all child treeNode under the parent treeNode are checked)',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -676,7 +832,11 @@ const meta = {
             'zh-CN': '自定义渲染下拉选项',
             'en-US': 'optionRender',
           },
-          tip: '自定义渲染下拉选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义渲染下拉选项',
+            'en-US': 'Customize the rendering dropdown options',
+          },
         },
         setter: [
           {
@@ -699,21 +859,33 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '选择完成后的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选择完成后的回调',
+            'en-US': 'Callback when finishing cascader select',
+          },
           template:
-            "onChange(...args) {\n  // 选择完成后的回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback when finishing cascader select\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onClear',
-          description: '清除内容时回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '清除内容时回调',
+            'en-US': 'Called when clear',
+          },
           template:
-            "onClear(...args) {\n  // 清除内容时回调\n  console.log('onClear', ...args)\n}",
+            "onClear(...args) {\n  // Called when clear\n  console.log('onClear', ...args)\n}",
         },
         {
           name: 'onOpenChange',
-          description: '显示/隐藏浮层的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '显示/隐藏浮层的回调',
+            'en-US': 'Callback when popup shown or hidden',
+          },
           template:
-            "onOpenChange(...args) {\n  // 显示/隐藏浮层的回调\n  console.log('onOpenChange', ...args)\n}",
+            "onOpenChange(...args) {\n  // Callback when popup shown or hidden\n  console.log('onOpenChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -723,7 +895,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '级联选择',
+      title: {
+        type: 'i18n',
+        'zh-CN': '级联选择',
+        'en-US': 'Cascader',
+      },
       screenshot: './screenshots/cascader.webp',
       schema: {
         componentName: 'Cascader',

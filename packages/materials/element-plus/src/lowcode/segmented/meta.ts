@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (segmented); see https://element-plus.org/zh-CN/component/segmented.html
 const meta = {
   componentName: 'ElSegmented',
-  title: '分段控制器',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分段控制器',
+    'en-US': 'Segmented',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于展示多个选项并允许用户选择其中单个选项。',
+    'en-US':
+      'Display multiple options and allow users to select a single option.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/segmented.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'v-model',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: 'binding value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'binding value',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
@@ -39,9 +61,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'options',
-            'en-US': 'options',
+            'en-US': 'Data of the options',
           },
-          tip: 'data of the options',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'data of the options',
+            'en-US': 'data of the options',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -52,9 +78,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'props',
-            'en-US': 'props',
+            'en-US': 'Configuration options',
           },
-          tip: 'configuration options, see the following table',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'configuration options, see the following table',
+            'en-US': 'configuration options, see the following table',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -65,9 +95,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'size',
-            'en-US': 'size',
+            'en-US': 'Size of component',
           },
-          tip: 'size of component',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'size of component',
+            'en-US': 'size of component',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -98,7 +132,11 @@ const meta = {
             'zh-CN': 'block',
             'en-US': 'block',
           },
-          tip: 'fit width of parent content',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'fit width of parent content',
+            'en-US': 'fit width of parent content',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -110,9 +148,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'en-US': 'Whether segmented is disabled',
           },
-          tip: 'whether segmented is disabled',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether segmented is disabled',
+            'en-US': 'whether segmented is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -126,7 +168,11 @@ const meta = {
             'zh-CN': 'validateEvent',
             'en-US': 'validateEvent',
           },
-          tip: 'whether to trigger form validation',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to trigger form validation',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -138,9 +184,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'name',
-            'en-US': 'name',
+            'en-US': 'Native name attribute',
           },
-          tip: 'native name attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'native name attribute',
+            'en-US': 'native name attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -151,9 +201,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'id',
-            'en-US': 'id',
+            'en-US': 'Native id attribute',
           },
-          tip: 'native id attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'native id attribute',
+            'en-US': 'native id attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -164,9 +218,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaLabel',
-            'en-US': 'ariaLabel',
+            'en-US': 'Native aria-label attribute',
           },
-          tip: 'native aria-label attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'native aria-label attribute',
+            'en-US': 'native aria-label attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -177,9 +235,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'direction',
-            'en-US': 'direction',
+            'en-US': 'Display direction',
           },
-          tip: 'display direction',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'display direction',
+            'en-US': 'display direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -206,8 +268,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description:
-            'triggers when the selected value changes, the param is current selected value',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              'triggers when the selected value changes, the param is current selected value',
+            'en-US':
+              'triggers when the selected value changes, the param is current selected value',
+          },
           template:
             "onChange(...args, extParams) {\n  // triggers when the selected value changes, the param is current selected value\n  console.log('onChange', ...args)\n}",
         },
@@ -219,7 +286,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '分段控制器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分段控制器',
+        'en-US': 'Segmented',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElSegmented',

@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (pagination); see https://element-plus.org/zh-CN/component/pagination.html
 const meta = {
   componentName: 'ElPagination',
-  title: '分页',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分页',
+    'en-US': 'Pagination',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '当数据量过多时，使用分页分解数据。',
+    'en-US':
+      'If you have too much data to display in one page, use pagination.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/pagination.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'size',
-            'en-US': 'size',
+            'en-US': 'Pagination size',
           },
-          tip: 'pagination size',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'pagination size',
+            'en-US': 'pagination size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -50,7 +72,11 @@ const meta = {
             'zh-CN': 'background',
             'en-US': 'background',
           },
-          tip: 'whether the buttons have a background color',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether the buttons have a background color',
+            'en-US': 'whether the buttons have a background color',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -64,7 +90,11 @@ const meta = {
             'zh-CN': 'v-model:page-size',
             'en-US': 'v-model:page-size',
           },
-          tip: 'item count of each page',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'item count of each page',
+            'en-US': 'item count of each page',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -77,7 +107,13 @@ const meta = {
             'zh-CN': 'defaultPageSize',
             'en-US': 'defaultPageSize',
           },
-          tip: 'default initial value of page size, not setting is the same as setting 10',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'default initial value of page size, not setting is the same as setting 10',
+            'en-US':
+              'default initial value of page size, not setting is the same as setting 10',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -88,9 +124,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'total',
-            'en-US': 'total',
+            'en-US': 'Total item count',
           },
-          tip: 'total item count',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'total item count',
+            'en-US': 'total item count',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -101,9 +141,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'pageCount',
-            'en-US': 'pageCount',
+            'en-US': 'Total page count',
           },
-          tip: 'total page count. Set either total or page-count and pages will be displayed; if you need page-sizes, total is required',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'total page count. Set either total or page-count and pages will be displayed; if you need page-sizes, total is required',
+            'en-US':
+              'total page count. Set either total or page-count and pages will be displayed; if you need page-sizes, total is required',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -114,9 +160,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'pagerCount',
-            'en-US': 'pagerCount',
+            'en-US': 'Number of pagers',
           },
-          tip: 'number of pagers. Pagination collapses when the total page count exceeds this value',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'number of pagers. Pagination collapses when the total page count exceeds this value',
+            'en-US':
+              'number of pagers. Pagination collapses when the total page count exceeds this value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -128,9 +180,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'v-model:current-page',
-            'en-US': 'v-model:current-page',
+            'en-US': 'Current page number',
           },
-          tip: 'current page number',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'current page number',
+            'en-US': 'current page number',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -143,7 +199,13 @@ const meta = {
             'zh-CN': 'defaultCurrentPage',
             'en-US': 'defaultCurrentPage',
           },
-          tip: 'default initial value of current-page, not setting is the same as setting 1',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'default initial value of current-page, not setting is the same as setting 1',
+            'en-US':
+              'default initial value of current-page, not setting is the same as setting 1',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -154,9 +216,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'layout',
-            'en-US': 'layout',
+            'en-US': 'Layout of Pagination',
           },
-          tip: 'layout of Pagination, elements separated with a comma',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'layout of Pagination, elements separated with a comma',
+            'en-US': 'layout of Pagination, elements separated with a comma',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -169,7 +235,11 @@ const meta = {
             'zh-CN': 'pageSizes',
             'en-US': 'pageSizes',
           },
-          tip: 'options of item count per page',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'options of item count per page',
+            'en-US': 'options of item count per page',
+          },
         },
         setter: [
           {
@@ -189,7 +259,11 @@ const meta = {
             'zh-CN': 'appendSizeTo',
             'en-US': 'appendSizeTo',
           },
-          tip: 'which element the size dropdown appends to',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'which element the size dropdown appends to',
+            'en-US': 'which element the size dropdown appends to',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -202,7 +276,11 @@ const meta = {
             'zh-CN': 'popperClass',
             'en-US': 'popperClass',
           },
-          tip: "custom class name for the page size Select's dropdown",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "custom class name for the page size Select's dropdown",
+            'en-US': "custom class name for the page size Select's dropdown",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -215,7 +293,11 @@ const meta = {
             'zh-CN': 'popperStyle',
             'en-US': 'popperStyle',
           },
-          tip: "custom style for the page size Select's dropdown",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "custom style for the page size Select's dropdown",
+            'en-US': "custom style for the page size Select's dropdown",
+          },
         },
         setter: [
           {
@@ -235,7 +317,11 @@ const meta = {
             'zh-CN': 'prevText',
             'en-US': 'prevText',
           },
-          tip: 'text for the prev button',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'text for the prev button',
+            'en-US': 'text for the prev button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -248,7 +334,13 @@ const meta = {
             'zh-CN': 'prevIcon',
             'en-US': 'prevIcon',
           },
-          tip: 'icon for the prev button, has a lower priority than prev-text',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'icon for the prev button, has a lower priority than prev-text',
+            'en-US':
+              'icon for the prev button, has a lower priority than prev-text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -262,7 +354,11 @@ const meta = {
             'zh-CN': 'nextText',
             'en-US': 'nextText',
           },
-          tip: 'text for the next button',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'text for the next button',
+            'en-US': 'text for the next button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -275,7 +371,13 @@ const meta = {
             'zh-CN': 'nextIcon',
             'en-US': 'nextIcon',
           },
-          tip: 'icon for the next button, has a lower priority than next-text',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'icon for the next button, has a lower priority than next-text',
+            'en-US':
+              'icon for the next button, has a lower priority than next-text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -287,9 +389,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'en-US': 'Whether Pagination is disabled',
           },
-          tip: 'whether Pagination is disabled',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether Pagination is disabled',
+            'en-US': 'whether Pagination is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -303,7 +409,13 @@ const meta = {
             'zh-CN': 'teleported',
             'en-US': 'teleported',
           },
-          tip: 'whether Pagination select dropdown is teleported to the body',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether Pagination select dropdown is teleported to the body',
+            'en-US':
+              'whether Pagination select dropdown is teleported to the body',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -317,7 +429,11 @@ const meta = {
             'zh-CN': 'hideOnSinglePage',
             'en-US': 'hideOnSinglePage',
           },
-          tip: "whether to hide when there's only one page",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "whether to hide when there's only one page",
+            'en-US': "whether to hide when there's only one page",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -330,33 +446,55 @@ const meta = {
       events: [
         {
           name: 'onSizeChange',
-          description: 'triggers when page-size changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when page-size changes',
+            'en-US': 'triggers when page-size changes',
+          },
           template:
             "onSizeChange(...args, extParams) {\n  // triggers when page-size changes\n  console.log('onSizeChange', ...args)\n}",
         },
         {
           name: 'onCurrentChange',
-          description: 'triggers when current-page changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when current-page changes',
+            'en-US': 'triggers when current-page changes',
+          },
           template:
             "onCurrentChange(...args, extParams) {\n  // triggers when current-page changes\n  console.log('onCurrentChange', ...args)\n}",
         },
         {
           name: 'onChange',
-          description: 'triggers when current-page or page-size changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when current-page or page-size changes',
+            'en-US': 'triggers when current-page or page-size changes',
+          },
           template:
             "onChange(...args, extParams) {\n  // triggers when current-page or page-size changes\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onPrevClick',
-          description:
-            'triggers when the prev button is clicked and current page changes',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              'triggers when the prev button is clicked and current page changes',
+            'en-US':
+              'triggers when the prev button is clicked and current page changes',
+          },
           template:
             "onPrevClick(...args, extParams) {\n  // triggers when the prev button is clicked and current page changes\n  console.log('onPrevClick', ...args)\n}",
         },
         {
           name: 'onNextClick',
-          description:
-            'triggers when the next button is clicked and current page changes',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              'triggers when the next button is clicked and current page changes',
+            'en-US':
+              'triggers when the next button is clicked and current page changes',
+          },
           template:
             "onNextClick(...args, extParams) {\n  // triggers when the next button is clicked and current page changes\n  console.log('onNextClick', ...args)\n}",
         },
@@ -370,7 +508,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '分页',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分页',
+        'en-US': 'Pagination',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElPagination',

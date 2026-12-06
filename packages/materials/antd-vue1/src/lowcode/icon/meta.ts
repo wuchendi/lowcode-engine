@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (icon); see https://1x.antdv.com/components/icon-cn/
 const meta = {
   componentName: 'AIcon',
-  title: '图标 Icon',
-  group: 'Ant Design 组件',
-  category: '通用',
+  title: {
+    type: 'i18n',
+    'zh-CN': '图标 Icon',
+    'en-US': 'Icon',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '语义化的矢量图形。',
+    'en-US': 'Semantic vector graphics.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '通用',
+    'en-US': 'General',
+  },
   docUrl: 'https://1x.antdv.com/components/icon-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '图标类型',
             'en-US': 'type',
           },
-          tip: '图标类型。遵循图标的命名规范',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类型。遵循图标的命名规范',
+            'en-US': 'Type of the ant design icon',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,12 @@ const meta = {
             'zh-CN': '图标主题风格',
             'en-US': 'theme',
           },
-          tip: '图标主题风格。可选实心、描线、双色等主题风格，适用于官方图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '图标主题风格。可选实心、描线、双色等主题风格，适用于官方图标',
+            'en-US': 'Theme variant of the icon',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -61,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否有旋转动画',
-            'en-US': 'spin',
+            'en-US': 'Rotate icon with animation',
           },
-          tip: '是否有旋转动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否有旋转动画',
+            'en-US': 'Rotate icon with animation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -75,9 +105,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标旋转角度',
-            'en-US': 'rotate',
+            'en-US': 'Rotate degrees',
           },
-          tip: '图标旋转角度（1.4.0 后新增，IE9 无效）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标旋转角度（1.4.0 后新增，IE9 无效）',
+            'en-US': 'Rotate degrees (added in 1.4.0, not working in IE9)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -90,7 +124,13 @@ const meta = {
             'zh-CN': '控制如何渲染图标',
             'en-US': 'component',
           },
-          tip: '控制如何渲染图标，通常是一个渲染根标签为  的 Vue 组件，会使 type 属性失效',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '控制如何渲染图标，通常是一个渲染根标签为  的 Vue 组件，会使 type 属性失效',
+            'en-US':
+              'The component used for the root node. This will override the type property.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -109,7 +149,12 @@ const meta = {
             'zh-CN': '仅适用双色图标',
             'en-US': 'twoToneColor',
           },
-          tip: '仅适用双色图标。设置双色图标的主要颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '仅适用双色图标。设置双色图标的主要颜色',
+            'en-US':
+              'Only support the two-tone icon. Specific the primary color.',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -126,7 +171,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '图标 Icon',
+      title: {
+        type: 'i18n',
+        'zh-CN': '图标 Icon',
+        'en-US': 'Icon',
+      },
       screenshot: './screenshots/icon.webp',
       schema: {
         componentName: 'AIcon',

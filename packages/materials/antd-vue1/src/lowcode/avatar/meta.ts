@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (avatar); see https://1x.antdv.com/components/avatar-cn/
 const meta = {
   componentName: 'AAvatar',
-  title: '头像',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '头像',
+    'en-US': 'Avatar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用来代表用户或事物，支持图片、图标或字符展示。',
+    'en-US':
+      'Avatars can be used to represent people or objects. It supports images, ‘Icon’s, or letters.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/avatar-cn/',
   devMode: 'proCode',
   configure: {
@@ -15,10 +33,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置头像的图标类型',
+            'zh-CN': '头像的图标类型',
             'en-US': 'icon',
           },
-          tip: '设置头像的图标类型，可设为 Icon 的 type 或 VNode',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置头像的图标类型，可设为 Icon 的 type 或 VNode',
+            'en-US': 'the Icon type for an icon avatar, see Icon Component',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定头像的形状',
-            'en-US': 'shape',
+            'en-US': 'The shape of avatar',
           },
-          tip: '指定头像的形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定头像的形状',
+            'en-US': 'the shape of avatar',
+          },
         },
         setter: [
           {
@@ -61,10 +87,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置头像的大小',
+            'zh-CN': '头像的大小',
             'en-US': 'size',
           },
-          tip: '设置头像的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置头像的大小',
+            'en-US': 'the size of the avatar',
+          },
         },
         setter: [
           {
@@ -104,7 +134,11 @@ const meta = {
             'zh-CN': '图片类头像的资源地址',
             'en-US': 'src',
           },
-          tip: '图片类头像的资源地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片类头像的资源地址',
+            'en-US': 'the address of the image for an image avatar',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -114,10 +148,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置图片类头像响应式资源地址',
+            'zh-CN': '图片类头像响应式资源地址',
             'en-US': 'srcSet',
           },
-          tip: '设置图片类头像响应式资源地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置图片类头像响应式资源地址',
+            'en-US':
+              'a list of sources to use for different screen resolutions',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -130,7 +169,12 @@ const meta = {
             'zh-CN': '图像无法显示时的替代文本',
             'en-US': 'alt',
           },
-          tip: '图像无法显示时的替代文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图像无法显示时的替代文本',
+            'en-US':
+              'This attribute defines the alternative text describing the image',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -143,7 +187,13 @@ const meta = {
             'zh-CN': '图片加载失败的事件',
             'en-US': 'loadError',
           },
-          tip: '图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为',
+            'en-US':
+              'handler when img load error, return false to prevent default fallback behavior',
+          },
         },
         setter: [
           {
@@ -167,7 +217,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '头像',
+      title: {
+        type: 'i18n',
+        'zh-CN': '头像',
+        'en-US': 'Avatar',
+      },
       screenshot: './screenshots/avatar.webp',
       schema: {
         componentName: 'AAvatar',

@@ -259,12 +259,11 @@ test.describe('material texts in English', () => {
       )
     }, groups)
     expect(samples).toHaveLength(groups.length * 2)
-    // The generated metas carry plain Chinese strings until the meta
-    // generator writes i18n texts; this part runs once they are regenerated
-    test.skip(
-      samples.some((sample) => typeof sample.title === 'string'),
-      'material metas carry no i18n texts yet',
-    )
+    // The generated metas carry i18n texts
+    for (const sample of samples) {
+      expect(sample.title).toMatchObject({ type: 'i18n' })
+      expect(sample.group).toMatchObject({ type: 'i18n' })
+    }
 
     await showPanel(page, 'componentsPane')
     const pane = page.locator(COMPONENTS)
@@ -275,6 +274,8 @@ test.describe('material texts in English', () => {
       await expectNoChinese(pane.getByRole('tab', { name: group }))
     }
     for (const sample of samples) {
+      // Selecting a node closes the components pane
+      await showPanel(page, 'componentsPane')
       // The components pane entries of the component, found by its title
       const title = english(sample.title)
       await pane.getByPlaceholder('Search components').fill(title)

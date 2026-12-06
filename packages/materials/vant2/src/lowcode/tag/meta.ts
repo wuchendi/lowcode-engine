@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (tag); see https://vant-ui.github.io/vant/v2/#/zh-CN/tag
 const meta = {
   componentName: 'VanTag',
-  title: '标签',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签',
+    'en-US': 'Tag',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/tag',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '类型',
-            'en-US': 'type',
+            'en-US': 'Type',
           },
-          tip: '类型，可选值为primary success danger warning',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型，可选值为primary success danger warning',
+            'en-US': 'Type, can be set to primary success danger warning',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -52,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '大小',
-            'en-US': 'size',
+            'en-US': 'Size',
           },
-          tip: '大小, 可选值为large medium',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '大小, 可选值为large medium',
+            'en-US': 'Size, can be set to large medium',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -79,9 +99,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签颜色',
-            'en-US': 'color',
+            'en-US': 'Custom color',
           },
-          tip: '标签颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签颜色',
+            'en-US': 'Custom color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -94,7 +118,11 @@ const meta = {
             'zh-CN': '是否为空心样式',
             'en-US': 'plain',
           },
-          tip: '是否为空心样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为空心样式',
+            'en-US': 'Whether to be plain style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -108,7 +136,11 @@ const meta = {
             'zh-CN': '是否为圆角样式',
             'en-US': 'round',
           },
-          tip: '是否为圆角样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为圆角样式',
+            'en-US': 'Whether to be round style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -122,7 +154,11 @@ const meta = {
             'zh-CN': '是否为标记样式',
             'en-US': 'mark',
           },
-          tip: '是否为标记样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为标记样式',
+            'en-US': 'Whether to be mark style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -134,9 +170,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文本颜色',
-            'en-US': 'textColor',
+            'en-US': 'Text color',
           },
-          tip: '文本颜色，优先级高于color属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本颜色，优先级高于color属性',
+            'en-US': 'Text color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -148,9 +188,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为可关闭标签',
-            'en-US': 'closeable',
+            'en-US': 'Whether to be closeable',
           },
-          tip: '是否为可关闭标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为可关闭标签',
+            'en-US': 'Whether to be closeable',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -163,15 +207,23 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Emitted when component is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when component is clicked\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭标签时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭标签时触发',
+            'en-US': 'Emitted when close icon is clicked',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭标签时触发\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Emitted when close icon is clicked\n  console.log('onClose', extParams)\n}",
         },
       ],
       loop: true,
@@ -181,7 +233,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '标签',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签',
+        'en-US': 'Tag',
+      },
       screenshot: './screenshots/tag.webp',
       schema: {
         componentName: 'VanTag',

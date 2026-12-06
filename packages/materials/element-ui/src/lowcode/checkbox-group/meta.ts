@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (checkbox); see https://element.eleme.cn/#/zh-CN/component/checkbox
 const meta = {
   componentName: 'ElCheckboxGroup',
-  title: '多选框 CheckboxGroup',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '多选框 CheckboxGroup',
+    'en-US': 'Checkbox CheckboxGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/checkbox',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -31,7 +47,12 @@ const meta = {
             'zh-CN': '多选框组尺寸',
             'en-US': 'size',
           },
-          tip: '多选框组尺寸，仅对按钮形式的 Checkbox 或带有边框的 Checkbox 有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '多选框组尺寸，仅对按钮形式的 Checkbox 或带有边框的 Checkbox 有效',
+            'en-US': 'size of checkbox buttons or bordered checkboxes',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -62,7 +83,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the nesting checkboxes are disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -76,7 +101,11 @@ const meta = {
             'zh-CN': 'min',
             'en-US': 'min',
           },
-          tip: '可被勾选的 checkbox 的最小数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可被勾选的 checkbox 的最小数量',
+            'en-US': 'minimum number of checkbox checked',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -89,7 +118,11 @@ const meta = {
             'zh-CN': 'max',
             'en-US': 'max',
           },
-          tip: '可被勾选的 checkbox 的最大数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可被勾选的 checkbox 的最大数量',
+            'en-US': 'maximum number of checkbox checked',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -102,7 +135,11 @@ const meta = {
             'zh-CN': 'textColor',
             'en-US': 'textColor',
           },
-          tip: '按钮形式的 Checkbox 激活时的文本颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮形式的 Checkbox 激活时的文本颜色',
+            'en-US': 'font color when button is active',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -116,7 +153,11 @@ const meta = {
             'zh-CN': 'fill',
             'en-US': 'fill',
           },
-          tip: '按钮形式的 Checkbox 激活时的填充色和边框色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮形式的 Checkbox 激活时的填充色和边框色',
+            'en-US': 'border and background color when button is active',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -129,9 +170,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当绑定值变化时触发的事件',
+            'en-US': 'triggers when the binding value changes',
+          },
           template:
-            "onChange(extParams) {\n  // 当绑定值变化时触发的事件\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // triggers when the binding value changes\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -141,7 +186,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '多选框 CheckboxGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '多选框 CheckboxGroup',
+        'en-US': 'Checkbox CheckboxGroup',
+      },
       screenshot: './screenshots/checkbox-group.webp',
       schema: {
         componentName: 'ElCheckboxGroup',

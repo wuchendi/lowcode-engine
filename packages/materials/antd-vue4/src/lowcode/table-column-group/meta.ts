@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (table); see https://antdv.com/components/table-cn
 const meta = {
   componentName: 'ATableColumnGroup',
-  title: '表格 TableColumnGroup',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '表格 TableColumnGroup',
+    'en-US': 'Table TableColumnGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/table-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列头显示文字',
-            'en-US': 'title',
+            'en-US': 'Table title renderer',
           },
-          tip: '列头显示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列头显示文字',
+            'en-US': 'Table title renderer',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -44,7 +60,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '表格 TableColumnGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '表格 TableColumnGroup',
+        'en-US': 'Table TableColumnGroup',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ATableColumnGroup',

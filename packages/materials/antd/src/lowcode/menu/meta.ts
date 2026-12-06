@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (menu); see https://ant.design/components/menu-cn
 const meta = {
   componentName: 'Menu',
-  title: '导航菜单',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '导航菜单',
+    'en-US': 'Menu',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '为页面和功能提供导航的菜单列表。',
+    'en-US': 'A versatile menu for navigation.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://ant.design/components/menu-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': 'defaultOpenKeys',
             'en-US': 'defaultOpenKeys',
           },
-          tip: '初始展开的 SubMenu 菜单项 key 数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始展开的 SubMenu 菜单项 key 数组',
+            'en-US': 'Array with the keys of default opened sub menus',
+          },
         },
         setter: [
           {
@@ -38,7 +59,11 @@ const meta = {
             'zh-CN': 'defaultSelectedKeys',
             'en-US': 'defaultSelectedKeys',
           },
-          tip: '初始选中的菜单项 key 数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始选中的菜单项 key 数组',
+            'en-US': 'Array with the keys of default selected menu items',
+          },
         },
         setter: [
           {
@@ -58,7 +83,11 @@ const meta = {
             'zh-CN': '自定义展开图标',
             'en-US': 'expandIcon',
           },
-          tip: '自定义展开图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义展开图标',
+            'en-US': 'custom expand icon of submenu',
+          },
         },
         setter: [
           {
@@ -85,7 +114,11 @@ const meta = {
             'zh-CN': 'forceSubMenuRender',
             'en-US': 'forceSubMenuRender',
           },
-          tip: '在子菜单展示之前就渲染进 DOM',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在子菜单展示之前就渲染进 DOM',
+            'en-US': 'Render submenu into DOM before it becomes visible',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -99,7 +132,11 @@ const meta = {
             'zh-CN': 'inlineCollapsed',
             'en-US': 'inlineCollapsed',
           },
-          tip: 'inline 时菜单是否收起状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'inline 时菜单是否收起状态',
+            'en-US': 'Specifies the collapsed status when menu is inline mode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -110,9 +147,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'inlineIndent',
-            'en-US': 'inlineIndent',
+            'en-US': 'Indent',
           },
-          tip: 'inline 模式的菜单缩进宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'inline 模式的菜单缩进宽度',
+            'en-US': 'Indent (in pixels) of inline menu items on each level',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -124,9 +165,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单内容',
-            'en-US': 'items',
+            'en-US': 'Menu item content',
           },
-          tip: '菜单内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单内容',
+            'en-US': 'Menu item content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -137,9 +182,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单类型',
-            'en-US': 'mode',
+            'en-US': 'Type of menu',
           },
-          tip: '菜单类型，现在支持垂直、水平、和内嵌模式三种',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单类型，现在支持垂直、水平、和内嵌模式三种',
+            'en-US': 'Type of menu',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -171,7 +220,11 @@ const meta = {
             'zh-CN': '是否允许多选',
             'en-US': 'multiple',
           },
-          tip: '是否允许多选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许多选',
+            'en-US': 'Allows selection of multiple items',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -185,7 +238,11 @@ const meta = {
             'zh-CN': 'openKeys',
             'en-US': 'openKeys',
           },
-          tip: '当前展开的 SubMenu 菜单项 key 数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前展开的 SubMenu 菜单项 key 数组',
+            'en-US': 'Array with the keys of currently opened sub-menus',
+          },
         },
         setter: [
           {
@@ -205,7 +262,12 @@ const meta = {
             'zh-CN': 'overflowedIndicator',
             'en-US': 'overflowedIndicator',
           },
-          tip: '用于自定义 Menu 水平空间不足时的省略收缩的图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于自定义 Menu 水平空间不足时的省略收缩的图标',
+            'en-US':
+              'Customized the ellipsis icon when menu is collapsed horizontally',
+          },
         },
         setter: [
           {
@@ -227,9 +289,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否允许选中',
-            'en-US': 'selectable',
+            'en-US': 'Allows selecting menu items',
           },
-          tip: '是否允许选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许选中',
+            'en-US': 'Allows selecting menu items',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -243,7 +309,11 @@ const meta = {
             'zh-CN': 'selectedKeys',
             'en-US': 'selectedKeys',
           },
-          tip: '当前选中的菜单项 key 数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前选中的菜单项 key 数组',
+            'en-US': 'Array with the keys of currently selected menu items',
+          },
         },
         setter: [
           {
@@ -263,7 +333,12 @@ const meta = {
             'zh-CN': '用户鼠标离开子菜单后关闭延时',
             'en-US': 'subMenuCloseDelay',
           },
-          tip: '用户鼠标离开子菜单后关闭延时，单位：秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用户鼠标离开子菜单后关闭延时，单位：秒',
+            'en-US':
+              'Delay time to hide submenu when mouse leaves (in seconds)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -277,7 +352,12 @@ const meta = {
             'zh-CN': '用户鼠标进入子菜单后开启延时',
             'en-US': 'subMenuOpenDelay',
           },
-          tip: '用户鼠标进入子菜单后开启延时，单位：秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用户鼠标进入子菜单后开启延时，单位：秒',
+            'en-US':
+              'Delay time to show submenu when mouse enters, (in seconds)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -291,7 +371,13 @@ const meta = {
             'zh-CN': 'tooltip',
             'en-US': 'tooltip',
           },
-          tip: '配置 inline 折叠时的 MenuItem 悬浮提示，设为 false 可关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '配置 inline 折叠时的 MenuItem 悬浮提示，设为 false 可关闭',
+            'en-US':
+              'Config tooltip props for menu items in inline collapsed mode. Set to false to disable.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -304,7 +390,11 @@ const meta = {
             'zh-CN': '主题颜色',
             'en-US': 'theme',
           },
-          tip: '主题颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '主题颜色',
+            'en-US': 'Color theme of the menu',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -332,7 +422,11 @@ const meta = {
             'zh-CN': 'triggerSubMenuAction',
             'en-US': 'triggerSubMenuAction',
           },
-          tip: 'SubMenu 展开/关闭的触发行为',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'SubMenu 展开/关闭的触发行为',
+            'en-US': 'Which action can trigger submenu open/close',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -360,7 +454,11 @@ const meta = {
             'zh-CN': '自定义子菜单的弹出框',
             'en-US': 'popupRender',
           },
-          tip: '自定义子菜单的弹出框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义子菜单的弹出框',
+            'en-US': 'Custom popup renderer for submenu',
+          },
         },
         setter: [
           {
@@ -386,27 +484,44 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击 MenuItem 调用此函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击 MenuItem 调用此函数',
+            'en-US': 'Called when a menu item is clicked',
+          },
           template:
-            "onClick(...args) {\n  // 点击 MenuItem 调用此函数\n  console.log('onClick', ...args)\n}",
+            "onClick(...args) {\n  // Called when a menu item is clicked\n  console.log('onClick', ...args)\n}",
         },
         {
           name: 'onDeselect',
-          description: '取消选中时调用，仅在 multiple 生效',
+          description: {
+            type: 'i18n',
+            'zh-CN': '取消选中时调用，仅在 multiple 生效',
+            'en-US':
+              'Called when a menu item is deselected (multiple mode only)',
+          },
           template:
-            "onDeselect(...args) {\n  // 取消选中时调用，仅在 multiple 生效\n  console.log('onDeselect', ...args)\n}",
+            "onDeselect(...args) {\n  // Called when a menu item is deselected (multiple mode only)\n  console.log('onDeselect', ...args)\n}",
         },
         {
           name: 'onOpenChange',
-          description: 'SubMenu 展开/关闭的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'SubMenu 展开/关闭的回调',
+            'en-US': 'Called when sub-menus are opened or closed',
+          },
           template:
-            "onOpenChange(...args) {\n  // SubMenu 展开/关闭的回调\n  console.log('onOpenChange', ...args)\n}",
+            "onOpenChange(...args) {\n  // Called when sub-menus are opened or closed\n  console.log('onOpenChange', ...args)\n}",
         },
         {
           name: 'onSelect',
-          description: '被选中时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': '被选中时调用',
+            'en-US': 'Called when a menu item is selected',
+          },
           template:
-            "onSelect(...args) {\n  // 被选中时调用\n  console.log('onSelect', ...args)\n}",
+            "onSelect(...args) {\n  // Called when a menu item is selected\n  console.log('onSelect', ...args)\n}",
         },
       ],
       loop: true,
@@ -416,7 +531,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '导航菜单',
+      title: {
+        type: 'i18n',
+        'zh-CN': '导航菜单',
+        'en-US': 'Menu',
+      },
       screenshot: './screenshots/menu.webp',
       schema: {
         componentName: 'Menu',

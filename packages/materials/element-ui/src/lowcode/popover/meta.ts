@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (popover); see https://element.eleme.cn/#/zh-CN/component/popover
 const meta = {
   componentName: 'ElPopover',
-  title: '弹出框',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '弹出框',
+    'en-US': 'Popover',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/popover',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '触发方式',
             'en-US': 'trigger',
           },
-          tip: '触发方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发方式',
+            'en-US': 'how the popover is triggered',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -52,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'Popover title',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'popover title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -65,9 +85,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示的内容',
-            'en-US': 'content',
+            'en-US': 'Popover content',
           },
-          tip: '显示的内容，也可以通过 slot 传入 DOM',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示的内容，也可以通过 slot 传入 DOM',
+            'en-US': 'popover content, can be replaced with a default slot',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -78,9 +102,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '宽度',
-            'en-US': 'width',
+            'en-US': 'Popover width',
           },
-          tip: '宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '宽度',
+            'en-US': 'popover width',
+          },
         },
         setter: [
           {
@@ -98,9 +126,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '出现位置',
-            'en-US': 'placement',
+            'en-US': 'Popover placement',
           },
-          tip: '出现位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '出现位置',
+            'en-US': 'popover placement',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -166,9 +198,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Popover 是否可用',
-            'en-US': 'disabled',
+            'en-US': 'Whether Popover is disabled',
           },
-          tip: 'Popover 是否可用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Popover 是否可用',
+            'en-US': 'whether Popover is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -180,9 +216,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '状态是否可见',
-            'en-US': 'v-model',
+            'en-US': 'Whether popover is visible',
           },
-          tip: '状态是否可见',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '状态是否可见',
+            'en-US': 'whether popover is visible',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -194,9 +234,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '出现位置的偏移量',
-            'en-US': 'offset',
+            'en-US': 'Popover offset',
           },
-          tip: '出现位置的偏移量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '出现位置的偏移量',
+            'en-US': 'popover offset',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -208,9 +252,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '定义渐变动画',
-            'en-US': 'transition',
+            'en-US': 'Popover transition animation',
           },
-          tip: '定义渐变动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '定义渐变动画',
+            'en-US': 'popover transition animation',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -224,7 +272,12 @@ const meta = {
             'zh-CN': 'visibleArrow',
             'en-US': 'visibleArrow',
           },
-          tip: '是否显示 Tooltip 箭头，更多参数可见Vue-popper',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示 Tooltip 箭头，更多参数可见Vue-popper',
+            'en-US':
+              'whether a tooltip arrow is displayed or not. For more info, please refer to Vue-popper',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -236,9 +289,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'popper.js 的参数',
-            'en-US': 'popperOptions',
+            'en-US': 'Parameters for popper',
           },
-          tip: 'popper.js 的参数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'popper.js 的参数',
+            'en-US': 'parameters for popper.js',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -251,7 +308,11 @@ const meta = {
             'zh-CN': '为 popper 添加类名',
             'en-US': 'popperClass',
           },
-          tip: '为 popper 添加类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '为 popper 添加类名',
+            'en-US': 'custom class name for popover',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -264,7 +325,12 @@ const meta = {
             'zh-CN': 'openDelay',
             'en-US': 'openDelay',
           },
-          tip: '触发方式为 hover 时的显示延迟，单位为毫秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发方式为 hover 时的显示延迟，单位为毫秒',
+            'en-US':
+              'delay before appearing when trigger is hover, in milliseconds',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -277,7 +343,12 @@ const meta = {
             'zh-CN': 'closeDelay',
             'en-US': 'closeDelay',
           },
-          tip: '触发方式为 hover 时的隐藏延迟，单位为毫秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发方式为 hover 时的隐藏延迟，单位为毫秒',
+            'en-US':
+              'delay before disappearing when trigger is hover, in milliseconds',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -289,9 +360,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tabindex',
-            'en-US': 'tabindex',
+            'en-US': 'Tabindex of Popover',
           },
-          tip: 'Popover 组件的 tabindex',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Popover 组件的 tabindex',
+            'en-US': 'tabindex of Popover',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -305,7 +380,11 @@ const meta = {
             'zh-CN': 'reference',
             'en-US': 'reference',
           },
-          tip: '触发 Popover 显示的 HTML 元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发 Popover 显示的 HTML 元素',
+            'en-US': 'HTML element that triggers popover',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -322,27 +401,43 @@ const meta = {
       events: [
         {
           name: 'onShow',
-          description: '显示时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '显示时触发',
+            'en-US': 'triggers when popover shows',
+          },
           template:
-            "onShow(extParams) {\n  // 显示时触发\n  console.log('onShow', extParams)\n}",
+            "onShow(extParams) {\n  // triggers when popover shows\n  console.log('onShow', extParams)\n}",
         },
         {
           name: 'onAfter-enter',
-          description: '显示动画播放完毕后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '显示动画播放完毕后触发',
+            'en-US': 'triggers when the entering transition ends',
+          },
           template:
-            "onAfterEnter(extParams) {\n  // 显示动画播放完毕后触发\n  console.log('onAfterEnter', extParams)\n}",
+            "onAfterEnter(extParams) {\n  // triggers when the entering transition ends\n  console.log('onAfterEnter', extParams)\n}",
         },
         {
           name: 'onHide',
-          description: '隐藏时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '隐藏时触发',
+            'en-US': 'triggers when popover hides',
+          },
           template:
-            "onHide(extParams) {\n  // 隐藏时触发\n  console.log('onHide', extParams)\n}",
+            "onHide(extParams) {\n  // triggers when popover hides\n  console.log('onHide', extParams)\n}",
         },
         {
           name: 'onAfter-leave',
-          description: '隐藏动画播放完毕后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '隐藏动画播放完毕后触发',
+            'en-US': 'triggers when the leaving transition ends',
+          },
           template:
-            "onAfterLeave(extParams) {\n  // 隐藏动画播放完毕后触发\n  console.log('onAfterLeave', extParams)\n}",
+            "onAfterLeave(extParams) {\n  // triggers when the leaving transition ends\n  console.log('onAfterLeave', extParams)\n}",
         },
       ],
       loop: true,
@@ -352,7 +447,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '弹出框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '弹出框',
+        'en-US': 'Popover',
+      },
       screenshot: './screenshots/popover.webp',
       schema: {
         componentName: 'ElPopover',

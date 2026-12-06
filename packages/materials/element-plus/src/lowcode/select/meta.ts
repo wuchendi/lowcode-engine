@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (select); see https://element-plus.org/zh-CN/component/select.html
 const meta = {
   componentName: 'ElSelect',
-  title: '选择器',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '选择器',
+    'en-US': 'Select',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '当选项过多时，使用下拉菜单展示并选择内容。',
+    'en-US':
+      'When there are plenty of options, use a drop-down menu to display and select desired ones.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/select.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中项绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '选中项绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
@@ -44,7 +66,11 @@ const meta = {
             'zh-CN': '是否多选',
             'en-US': 'multiple',
           },
-          tip: '是否多选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否多选',
+            'en-US': 'whether multiple-select is activated',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -56,9 +82,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'options',
-            'en-US': 'options',
+            'en-US': 'Data of the options',
           },
-          tip: 'data of the options, the key of value and label and disabled can be customize by props',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'data of the options, the key of value and label and disabled can be customize by props',
+            'en-US':
+              'data of the options, the key of value and label and disabled can be customize by props',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -69,9 +101,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'props',
-            'en-US': 'props',
+            'en-US': 'Configuration options',
           },
-          tip: 'configuration options',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'configuration options',
+            'en-US': 'configuration options',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -82,9 +118,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether Select is disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether Select is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -98,7 +138,12 @@ const meta = {
             'zh-CN': 'valueKey',
             'en-US': 'valueKey',
           },
-          tip: '作为 value 唯一标识的键名，绑定值为对象类型时必填',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '作为 value 唯一标识的键名，绑定值为对象类型时必填',
+            'en-US':
+              'unique identity key name for value, required when value is an object',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -110,9 +155,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of Input',
           },
-          tip: '输入框尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框尺寸',
+            'en-US': 'size of Input',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -143,7 +192,11 @@ const meta = {
             'zh-CN': '是否可以清空选项',
             'en-US': 'clearable',
           },
-          tip: '是否可以清空选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可以清空选项',
+            'en-US': 'whether select can be cleared',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -157,7 +210,12 @@ const meta = {
             'zh-CN': 'collapseTags',
             'en-US': 'collapseTags',
           },
-          tip: '多选时是否将选中值按文字的形式展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '多选时是否将选中值按文字的形式展示',
+            'en-US':
+              'whether to collapse tags to a text when multiple selecting',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -171,7 +229,13 @@ const meta = {
             'zh-CN': 'collapseTagsTooltip',
             'en-US': 'collapseTagsTooltip',
           },
-          tip: 'whether show all selected tags when mouse hover text of collapse-tags. To use this, collapse-tags must be true',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether show all selected tags when mouse hover text of collapse-tags. To use this, collapse-tags must be true',
+            'en-US':
+              'whether show all selected tags when mouse hover text of collapse-tags. To use this, collapse-tags must be true',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -185,7 +249,13 @@ const meta = {
             'zh-CN': 'tagTooltip',
             'en-US': 'tagTooltip',
           },
-          tip: 'configuration object for the collapse-tags tooltip. To use this, collapse-tags and collapse-tags-tooltip must be true',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'configuration object for the collapse-tags tooltip. To use this, collapse-tags and collapse-tags-tooltip must be true',
+            'en-US':
+              'configuration object for the collapse-tags tooltip. To use this, collapse-tags and collapse-tags-tooltip must be true',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -198,7 +268,13 @@ const meta = {
             'zh-CN': 'multipleLimit',
             'en-US': 'multipleLimit',
           },
-          tip: 'multiple 属性设置为 true 时，代表多选场景下用户最多可以选择的项目数，为 0 则不限制',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'multiple 属性设置为 true 时，代表多选场景下用户最多可以选择的项目数，为 0 则不限制',
+            'en-US':
+              'maximum number of options user can select when multiple is true. No limit when set to 0',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -210,9 +286,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '原生 input 的 id',
-            'en-US': 'id',
+            'en-US': 'Native input id input',
           },
-          tip: '原生 input 的 id',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 input 的 id',
+            'en-US': 'native input id input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -225,7 +305,11 @@ const meta = {
             'zh-CN': 'name',
             'en-US': 'name',
           },
-          tip: 'Select 输入框的原生 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Select 输入框的原生 name 属性',
+            'en-US': 'the name attribute of select input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -236,9 +320,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tooltip 主题',
-            'en-US': 'effect',
+            'en-US': 'Tooltip theme',
           },
-          tip: 'tooltip 主题，内置了 dark / light 两种',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tooltip 主题，内置了 dark / light 两种',
+            'en-US': 'tooltip theme, built-in theme: dark / light',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -266,7 +354,11 @@ const meta = {
             'zh-CN': 'autocomplete',
             'en-US': 'autocomplete',
           },
-          tip: 'Select 输入框的原生 autocomplete 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Select 输入框的原生 autocomplete 属性',
+            'en-US': 'the autocomplete attribute of select input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -278,9 +370,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '占位符',
-            'en-US': 'placeholder',
+            'en-US': 'Placeholder',
           },
-          tip: '占位符，默认为“Select”',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '占位符，默认为“Select”',
+            'en-US': "placeholder, default is 'Select'",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -291,9 +387,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Select 组件是否可筛选',
-            'en-US': 'filterable',
+            'en-US': 'Whether Select is filterable',
           },
-          tip: 'Select 组件是否可筛选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Select 组件是否可筛选',
+            'en-US': 'whether Select is filterable',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -307,7 +407,13 @@ const meta = {
             'zh-CN': '是否允许用户创建新条目',
             'en-US': 'allowCreate',
           },
-          tip: '是否允许用户创建新条目，当filterable设置为 true 时才会生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否允许用户创建新条目，当filterable设置为 true 时才会生效',
+            'en-US':
+              'whether creating new items is allowed. To use this, filterable must be true',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -319,9 +425,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'filterMethod',
-            'en-US': 'filterMethod',
+            'en-US': 'Custom filter method',
           },
-          tip: '自定义筛选方法的第一个参数是当前输入的值。只有当 filterable 设置为 true 时才会生效。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自定义筛选方法的第一个参数是当前输入的值。只有当 filterable 设置为 true 时才会生效。',
+            'en-US':
+              'custom filter method, the first parameter is the current input value. To use this, filterable must be true',
+          },
         },
         setter: [
           {
@@ -341,7 +453,11 @@ const meta = {
             'zh-CN': 'remote',
             'en-US': 'remote',
           },
-          tip: '其中的选项是否从服务器远程加载',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '其中的选项是否从服务器远程加载',
+            'en-US': 'whether options are loaded from server',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -355,7 +471,11 @@ const meta = {
             'zh-CN': 'debounce',
             'en-US': 'debounce',
           },
-          tip: 'debounce delay during remote search, in milliseconds',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'debounce delay during remote search, in milliseconds',
+            'en-US': 'debounce delay during remote search, in milliseconds',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -369,7 +489,13 @@ const meta = {
             'zh-CN': '当输入值发生变化时触发的函数',
             'en-US': 'remoteMethod',
           },
-          tip: '当输入值发生变化时触发的函数。它的参数就是当前的输入值。当filterable设置为 true 时才会生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '当输入值发生变化时触发的函数。它的参数就是当前的输入值。当filterable设置为 true 时才会生效',
+            'en-US':
+              'function that gets called when the input value changes. Its parameter is the current input value. To use this, filterable must be true',
+          },
         },
         setter: [
           {
@@ -389,7 +515,11 @@ const meta = {
             'zh-CN': '远程搜索方法显示后缀图标',
             'en-US': 'remoteShowSuffix',
           },
-          tip: '远程搜索方法显示后缀图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '远程搜索方法显示后缀图标',
+            'en-US': 'in remote search method show suffix icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -403,7 +533,11 @@ const meta = {
             'zh-CN': '是否正在从远程获取数据',
             'en-US': 'loading',
           },
-          tip: '是否正在从远程获取数据',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否正在从远程获取数据',
+            'en-US': 'whether Select is loading data from server',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -417,7 +551,12 @@ const meta = {
             'zh-CN': '从服务器加载数据时显示的文本',
             'en-US': 'loadingText',
           },
-          tip: '从服务器加载数据时显示的文本，默认为“Loading”',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '从服务器加载数据时显示的文本，默认为“Loading”',
+            'en-US':
+              "displayed text while loading data from server, default is 'Loading'",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -430,7 +569,13 @@ const meta = {
             'zh-CN': '搜索条件无匹配时显示的文字',
             'en-US': 'noMatchText',
           },
-          tip: '搜索条件无匹配时显示的文字，也可以使用 empty 插槽设置，默认是 “No matching data&#39;”',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '搜索条件无匹配时显示的文字，也可以使用 empty 插槽设置，默认是 “No matching data&#39;”',
+            'en-US':
+              "displayed text when no data matches the filtering query, you can also use slot empty, default is 'No matching data'",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -443,7 +588,13 @@ const meta = {
             'zh-CN': '无选项时显示的文字',
             'en-US': 'noDataText',
           },
-          tip: '无选项时显示的文字，也可以使用 empty 插槽设置自定义内容，默认是 “No data”',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '无选项时显示的文字，也可以使用 empty 插槽设置自定义内容，默认是 “No data”',
+            'en-US':
+              "displayed text when there is no options, you can also use slot empty, default is 'No data'",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -456,7 +607,12 @@ const meta = {
             'zh-CN': 'popperClass',
             'en-US': 'popperClass',
           },
-          tip: '为 Select 下拉菜单和标签提示设置自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '为 Select 下拉菜单和标签提示设置自定义类名',
+            'en-US':
+              "custom class name for Select's dropdown and tags' tooltip",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -469,7 +625,11 @@ const meta = {
             'zh-CN': 'popperStyle',
             'en-US': 'popperStyle',
           },
-          tip: "custom style for Select's dropdown and tags' tooltip",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "custom style for Select's dropdown and tags' tooltip",
+            'en-US': "custom style for Select's dropdown and tags' tooltip",
+          },
         },
         setter: [
           {
@@ -489,7 +649,13 @@ const meta = {
             'zh-CN': 'reserveKeyword',
             'en-US': 'reserveKeyword',
           },
-          tip: '当 multiple 和 filterable被设置为 true 时，是否在选中一个选项后保留当前的搜索关键词',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '当 multiple 和 filterable被设置为 true 时，是否在选中一个选项后保留当前的搜索关键词',
+            'en-US':
+              'when multiple and filterable is true, whether to reserve current keyword after selecting an option',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -503,7 +669,13 @@ const meta = {
             'zh-CN': '是否在输入框按下回车时',
             'en-US': 'defaultFirstOption',
           },
-          tip: '是否在输入框按下回车时，选择第一个匹配项。需配合 filterable 或 remote 使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否在输入框按下回车时，选择第一个匹配项。需配合 filterable 或 remote 使用',
+            'en-US':
+              'select first matching option on enter key. Use with filterable or remote',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -517,7 +689,13 @@ const meta = {
             'zh-CN': '是否使用 teleport',
             'en-US': 'teleported',
           },
-          tip: '是否使用 teleport。设置成 true则会被追加到 append-to 的位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否使用 teleport。设置成 true则会被追加到 append-to 的位置',
+            'en-US':
+              'whether select dropdown is teleported, if true it will be teleported to where append-to sets',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -531,7 +709,11 @@ const meta = {
             'zh-CN': 'appendTo',
             'en-US': 'appendTo',
           },
-          tip: 'which element the select dropdown appends to',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'which element the select dropdown appends to',
+            'en-US': 'which element the select dropdown appends to',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -544,7 +726,13 @@ const meta = {
             'zh-CN': 'persistent',
             'en-US': 'persistent',
           },
-          tip: '当下拉选择器未被激活并且persistent设置为false，选择器会被删除。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '当下拉选择器未被激活并且persistent设置为false，选择器会被删除。',
+            'en-US':
+              'when select dropdown is inactive and persistent is false, select dropdown will be destroyed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -556,9 +744,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '对于不可搜索的 Select',
-            'en-US': 'automaticDropdown',
+            'en-US': 'For non-filterable Select',
           },
-          tip: '对于不可搜索的 Select，是否在输入框获得焦点后自动弹出选项菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '对于不可搜索的 Select，是否在输入框获得焦点后自动弹出选项菜单',
+            'en-US':
+              'for non-filterable Select, this prop decides if the option menu pops up when the input is focused',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -570,9 +764,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义清除图标',
-            'en-US': 'clearIcon',
+            'en-US': 'Custom clear icon component',
           },
-          tip: '自定义清除图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义清除图标',
+            'en-US': 'custom clear icon component',
+          },
         },
         setter: [
           {
@@ -593,7 +791,12 @@ const meta = {
             'zh-CN': '下拉框的宽度是否与输入框相同',
             'en-US': 'fitInputWidth',
           },
-          tip: '下拉框的宽度是否与输入框相同',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉框的宽度是否与输入框相同',
+            'en-US':
+              'whether the width of the dropdown is the same as the input',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -605,9 +808,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义后缀图标组件',
-            'en-US': 'suffixIcon',
+            'en-US': 'Custom suffix icon component',
           },
-          tip: '自定义后缀图标组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义后缀图标组件',
+            'en-US': 'custom suffix icon component',
+          },
         },
         setter: [
           {
@@ -626,9 +833,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签类型',
-            'en-US': 'tagType',
+            'en-US': 'Tag type',
           },
-          tip: '标签类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签类型',
+            'en-US': 'tag type',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -662,9 +873,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tagEffect',
-            'en-US': 'tagEffect',
+            'en-US': 'Tag effect',
           },
-          tip: 'tag effect',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tag effect',
+            'en-US': 'tag effect',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -696,7 +911,11 @@ const meta = {
             'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
-          tip: '是否触发表单验证',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否触发表单验证',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -708,9 +927,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'offset',
-            'en-US': 'offset',
+            'en-US': 'Offset of the dropdown',
           },
-          tip: 'offset of the dropdown',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'offset of the dropdown',
+            'en-US': 'offset of the dropdown',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -724,7 +947,11 @@ const meta = {
             'zh-CN': 'showArrow',
             'en-US': 'showArrow',
           },
-          tip: 'whether the dropdown has an arrow',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether the dropdown has an arrow',
+            'en-US': 'whether the dropdown has an arrow',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -736,9 +963,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'placement',
-            'en-US': 'placement',
+            'en-US': 'Position of dropdown',
           },
-          tip: 'position of dropdown',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'position of dropdown',
+            'en-US': 'position of dropdown',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -806,7 +1037,11 @@ const meta = {
             'zh-CN': 'fallbackPlacements',
             'en-US': 'fallbackPlacements',
           },
-          tip: 'list of possible positions for dropdown popper.js',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'list of possible positions for dropdown popper.js',
+            'en-US': 'list of possible positions for dropdown popper.js',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -819,7 +1054,13 @@ const meta = {
             'zh-CN': 'maxCollapseTags',
             'en-US': 'maxCollapseTags',
           },
-          tip: 'the max tags number to be shown. To use this, collapse-tags must be true',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'the max tags number to be shown. To use this, collapse-tags must be true',
+            'en-US':
+              'the max tags number to be shown. To use this, collapse-tags must be true',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -831,9 +1072,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'popper.js 参数',
-            'en-US': 'popperOptions',
+            'en-US': 'Popper',
           },
-          tip: 'popper.js 参数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'popper.js 参数',
+            'en-US': 'popper.js parameters',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -846,7 +1091,11 @@ const meta = {
             'zh-CN': 'ariaLabel',
             'en-US': 'ariaLabel',
           },
-          tip: 'same as aria-label in native input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'same as aria-label in native input',
+            'en-US': 'same as aria-label in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -857,9 +1106,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'emptyValues',
-            'en-US': 'emptyValues',
+            'en-US': 'Empty values of component',
           },
-          tip: 'empty values of component, see config-provider',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'empty values of component, see config-provider',
+            'en-US': 'empty values of component, see config-provider',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -870,9 +1123,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'valueOnClear',
-            'en-US': 'valueOnClear',
+            'en-US': 'Clear return value',
           },
-          tip: 'clear return value, see config-provider',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'clear return value, see config-provider',
+            'en-US': 'clear return value, see config-provider',
+          },
         },
         setter: [
           {
@@ -896,9 +1153,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tabindex',
-            'en-US': 'tabindex',
+            'en-US': 'Tabindex for input',
           },
-          tip: 'tabindex for input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tabindex for input',
+            'en-US': 'tabindex for input',
+          },
         },
         setter: [
           {
@@ -918,7 +1179,11 @@ const meta = {
             'zh-CN': 'header',
             'en-US': 'header',
           },
-          tip: 'content at the top of the dropdown',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content at the top of the dropdown',
+            'en-US': 'content at the top of the dropdown',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -936,7 +1201,11 @@ const meta = {
             'zh-CN': 'footer',
             'en-US': 'footer',
           },
-          tip: 'content at the bottom of the dropdown',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content at the bottom of the dropdown',
+            'en-US': 'content at the bottom of the dropdown',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -952,9 +1221,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Select 组件头部内容',
-            'en-US': 'prefix',
+            'en-US': 'Content as Select prefix',
           },
-          tip: 'Select 组件头部内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Select 组件头部内容',
+            'en-US': 'content as Select prefix',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -972,7 +1245,11 @@ const meta = {
             'zh-CN': '无选项时的列表',
             'en-US': 'empty',
           },
-          tip: '无选项时的列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '无选项时的列表',
+            'en-US': 'content when there is no options',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -988,9 +1265,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tag',
-            'en-US': 'tag',
+            'en-US': 'Content as Select tag',
           },
-          tip: 'content as Select tag, subTags data, selectDisabled and deleteTag introduced in ^(2.10.3)',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'content as Select tag, subTags data, selectDisabled and deleteTag introduced in ^(2.10.3)',
+            'en-US':
+              'content as Select tag, subTags data, selectDisabled and deleteTag introduced in ^(2.10.3)',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -1006,9 +1289,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'label',
-            'en-US': 'label',
+            'en-US': 'Content as Select label',
           },
-          tip: 'content as Select label. index introduced in ^(2.11.2)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content as Select label. index introduced in ^(2.11.2)',
+            'en-US': 'content as Select label. index introduced in ^(2.11.2)',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -1025,50 +1312,83 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: 'triggers when the selected value changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when the selected value changes',
+            'en-US': 'triggers when the selected value changes',
+          },
           template:
             "onChange(...args, extParams) {\n  // triggers when the selected value changes\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onVisibleChange',
-          description: 'triggers when the dropdown appears/disappears',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when the dropdown appears/disappears',
+            'en-US': 'triggers when the dropdown appears/disappears',
+          },
           template:
             "onVisibleChange(...args, extParams) {\n  // triggers when the dropdown appears/disappears\n  console.log('onVisibleChange', ...args)\n}",
         },
         {
           name: 'onRemoveTag',
-          description: 'triggers when a tag is removed in multiple mode',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when a tag is removed in multiple mode',
+            'en-US': 'triggers when a tag is removed in multiple mode',
+          },
           template:
             "onRemoveTag(...args, extParams) {\n  // triggers when a tag is removed in multiple mode\n  console.log('onRemoveTag', ...args)\n}",
         },
         {
           name: 'onClear',
-          description:
-            'triggers when the clear icon is clicked in a clearable Select',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              'triggers when the clear icon is clicked in a clearable Select',
+            'en-US':
+              'triggers when the clear icon is clicked in a clearable Select',
+          },
           template:
             "onClear(...args, extParams) {\n  // triggers when the clear icon is clicked in a clearable Select\n  console.log('onClear', ...args)\n}",
         },
         {
           name: 'onBlur',
-          description: 'triggers when Input blurs',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when Input blurs',
+            'en-US': 'triggers when Input blurs',
+          },
           template:
             "onBlur(...args, extParams) {\n  // triggers when Input blurs\n  console.log('onBlur', ...args)\n}",
         },
         {
           name: 'onFocus',
-          description: 'triggers when Input focuses',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when Input focuses',
+            'en-US': 'triggers when Input focuses',
+          },
           template:
             "onFocus(...args, extParams) {\n  // triggers when Input focuses\n  console.log('onFocus', ...args)\n}",
         },
         {
           name: 'onPopupScroll',
-          description: 'triggers when dropdown scrolls',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when dropdown scrolls',
+            'en-US': 'triggers when dropdown scrolls',
+          },
           template:
             "onPopupScroll(...args, extParams) {\n  // triggers when dropdown scrolls\n  console.log('onPopupScroll', ...args)\n}",
         },
         {
           name: 'onEndReached',
-          description: 'triggers when dropdown scroll reaches an end',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when dropdown scroll reaches an end',
+            'en-US': 'triggers when dropdown scroll reaches an end',
+          },
           template:
             "onEndReached(...args, extParams) {\n  // triggers when dropdown scroll reaches an end\n  console.log('onEndReached', ...args)\n}",
         },
@@ -1082,7 +1402,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '选择器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '选择器',
+        'en-US': 'Select',
+      },
       screenshot: './screenshots/select.webp',
       schema: {
         componentName: 'ElSelect',

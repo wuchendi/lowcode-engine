@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (signature); see https://vant-ui.github.io/vant/#/zh-CN/signature
 const meta = {
   componentName: 'VanSignature',
-  title: '签名',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '签名',
+    'en-US': 'Signature',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '用于签名场景的组件，基于 Canvas 实现。请升级 vant 到 >= 4.3.0 版本来使用该组件。',
+    'en-US':
+      'Component for signature scene, based on Canvas. Please upgrade vant to >= v4.3.0 before using this component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/signature',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '导出图片类型',
-            'en-US': 'type',
+            'en-US': 'Export image type',
           },
-          tip: '导出图片类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '导出图片类型',
+            'en-US': 'Export image type',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -32,7 +55,11 @@ const meta = {
             'zh-CN': '笔触颜色',
             'en-US': 'penColor',
           },
-          tip: '笔触颜色，默认黑色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '笔触颜色，默认黑色',
+            'en-US': 'Color of the brush stroke, default is black',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -44,9 +71,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '线条宽度',
-            'en-US': 'lineWidth',
+            'en-US': 'Width of the line',
           },
-          tip: '线条宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '线条宽度',
+            'en-US': 'Width of the line',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -58,9 +89,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '撤销历史记录最大数量',
-            'en-US': 'historySize',
+            'en-US': 'Maximum undo history size',
           },
-          tip: '撤销历史记录最大数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '撤销历史记录最大数量',
+            'en-US': 'Maximum undo history size',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -72,9 +107,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '背景颜色',
-            'en-US': 'backgroundColor',
+            'en-US': 'Background color',
           },
-          tip: '背景颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '背景颜色',
+            'en-US': 'Background color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -87,7 +126,11 @@ const meta = {
             'zh-CN': 'tips',
             'en-US': 'tips',
           },
-          tip: '当不支持 Canvas 的时候出现的提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当不支持 Canvas 的时候出现的提示文案',
+            'en-US': 'Text that appears when Canvas is not supported',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -98,9 +141,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '清除按钮文案',
-            'en-US': 'clearButtonText',
+            'en-US': 'Clear button text',
           },
-          tip: '清除按钮文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '清除按钮文案',
+            'en-US': 'Clear button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -111,9 +158,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '撤销按钮文案',
-            'en-US': 'undoButtonText',
+            'en-US': 'Undo button text',
           },
-          tip: '撤销按钮文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '撤销按钮文案',
+            'en-US': 'Undo button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -124,9 +175,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '确认按钮文案',
-            'en-US': 'confirmButtonText',
+            'en-US': 'Confirm button text',
           },
-          tip: '确认按钮文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮文案',
+            'en-US': 'Confirm button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -138,33 +193,53 @@ const meta = {
       events: [
         {
           name: 'onStart',
-          description: '开始签名时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '开始签名时触发',
+            'en-US': 'Emitted when signing starts',
+          },
           template:
-            "onStart(extParams) {\n  // 开始签名时触发\n  console.log('onStart', extParams)\n}",
+            "onStart(extParams) {\n  // Emitted when signing starts\n  console.log('onStart', extParams)\n}",
         },
         {
           name: 'onEnd',
-          description: '结束签名时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '结束签名时触发',
+            'en-US': 'Emitted when signing ends',
+          },
           template:
-            "onEnd(extParams) {\n  // 结束签名时触发\n  console.log('onEnd', extParams)\n}",
+            "onEnd(extParams) {\n  // Emitted when signing ends\n  console.log('onEnd', extParams)\n}",
         },
         {
           name: 'onSigning',
-          description: '签名过程中触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '签名过程中触发',
+            'en-US': 'Emitted when signing',
+          },
           template:
-            "onSigning(extParams) {\n  // 签名过程中触发\n  console.log('onSigning', extParams)\n}",
+            "onSigning(extParams) {\n  // Emitted when signing\n  console.log('onSigning', extParams)\n}",
         },
         {
           name: 'onSubmit',
-          description: '点击确定按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击确定按钮时触发',
+            'en-US': 'Emitted when clicking the confirm button',
+          },
           template:
-            "onSubmit(extParams) {\n  // 点击确定按钮时触发\n  console.log('onSubmit', extParams)\n}",
+            "onSubmit(extParams) {\n  // Emitted when clicking the confirm button\n  console.log('onSubmit', extParams)\n}",
         },
         {
           name: 'onClear',
-          description: '点击取消按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击取消按钮时触发',
+            'en-US': 'Emitted when clicking the cancel button',
+          },
           template:
-            "onClear(extParams) {\n  // 点击取消按钮时触发\n  console.log('onClear', extParams)\n}",
+            "onClear(extParams) {\n  // Emitted when clicking the cancel button\n  console.log('onClear', extParams)\n}",
         },
       ],
       loop: true,
@@ -174,7 +249,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '签名',
+      title: {
+        type: 'i18n',
+        'zh-CN': '签名',
+        'en-US': 'Signature',
+      },
       screenshot: './screenshots/signature.webp',
       schema: {
         componentName: 'VanSignature',

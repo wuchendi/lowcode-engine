@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (icon); see https://element-plus.org/zh-CN/component/icon.html
 const meta = {
   componentName: 'ElIcon',
-  title: '图标',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '图标',
+    'en-US': 'Icon',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': 'Element Plus 提供了一套常用的图标集合。',
+    'en-US': 'Element Plus provides a set of common icons.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/icon.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'color',
-            'en-US': 'color',
+            'en-US': "SVG tag's fill attribute",
           },
-          tip: "SVG tag's fill attribute",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "SVG tag's fill attribute",
+            'en-US': "SVG tag's fill attribute",
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'size',
-            'en-US': 'size',
+            'en-US': 'SVG icon size',
           },
-          tip: 'SVG icon size, size x size',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'SVG icon size, size x size',
+            'en-US': 'SVG icon size, size x size',
+          },
         },
         setter: [
           {
@@ -59,7 +84,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '图标',
+      title: {
+        type: 'i18n',
+        'zh-CN': '图标',
+        'en-US': 'Icon',
+      },
       screenshot: './screenshots/icon.webp',
       schema: {
         componentName: 'ElIcon',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (modal); see https://1x.antdv.com/components/modal-cn/
 const meta = {
   componentName: 'AModal',
-  title: '对话框',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '对话框',
+    'en-US': 'Modal',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '模态对话框。',
+    'en-US': 'Modal dialogs.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://1x.antdv.com/components/modal-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,12 @@ const meta = {
             'zh-CN': 'Modal 完全关闭后的回调',
             'en-US': 'afterClose',
           },
-          tip: 'Modal 完全关闭后的回调',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Modal 完全关闭后的回调',
+            'en-US':
+              'Specify a function that will be called when modal is closed completely.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -31,7 +53,12 @@ const meta = {
             'zh-CN': 'Modal body 样式',
             'en-US': 'bodyStyle',
           },
-          tip: 'Modal body 样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Modal body 样式',
+            'en-US':
+              'Body style for modal body element. Such as height, padding etc.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -44,7 +71,11 @@ const meta = {
             'zh-CN': '取消按钮文字',
             'en-US': 'cancelText',
           },
-          tip: '取消按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮文字',
+            'en-US': 'Text of the Cancel button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -55,9 +86,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '垂直居中展示 Modal',
-            'en-US': 'centered',
+            'en-US': 'Centered Modal',
           },
-          tip: '垂直居中展示 Modal',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '垂直居中展示 Modal',
+            'en-US': 'Centered Modal',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,9 +104,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示右上角的关闭按钮',
-            'en-US': 'closable',
+            'en-US': 'Whether a close',
           },
-          tip: '是否显示右上角的关闭按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示右上角的关闭按钮',
+            'en-US':
+              'Whether a close (x) button is visible on top right of the modal dialog or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -83,9 +123,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义关闭图标',
-            'en-US': 'closeIcon',
+            'en-US': 'Custom close icon',
           },
-          tip: '自定义关闭图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义关闭图标',
+            'en-US': 'custom close icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -104,7 +148,12 @@ const meta = {
             'zh-CN': '确定按钮 loading',
             'en-US': 'confirmLoading',
           },
-          tip: '确定按钮 loading',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确定按钮 loading',
+            'en-US':
+              'Whether to apply loading visual effect for OK button or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -117,7 +166,11 @@ const meta = {
             'zh-CN': 'destroyOnClose',
             'en-US': 'destroyOnClose',
           },
-          tip: '关闭时销毁 Modal 里的子元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭时销毁 Modal 里的子元素',
+            'en-US': 'Whether to unmount child components on onClose',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -129,9 +182,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '底部内容',
-            'en-US': 'footer',
+            'en-US': 'Footer content',
           },
-          tip: '底部内容，当不需要默认底部按钮时，可以设为 :footer="null"',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '底部内容，当不需要默认底部按钮时，可以设为 :footer="null"',
+            'en-US':
+              'Footer content, set as :footer="null" when you don\'t need default buttons',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -142,9 +201,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '强制渲染 Modal',
-            'en-US': 'forceRender',
+            'en-US': 'Force render Modal',
           },
-          tip: '强制渲染 Modal',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '强制渲染 Modal',
+            'en-US': 'Force render Modal',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -158,7 +221,11 @@ const meta = {
             'zh-CN': 'getContainer',
             'en-US': 'getContainer',
           },
-          tip: '指定 Modal 挂载的 HTML 节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定 Modal 挂载的 HTML 节点',
+            'en-US': 'Return the mount node for Modal',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -171,7 +238,11 @@ const meta = {
             'zh-CN': '是否支持键盘 esc 关闭',
             'en-US': 'keyboard',
           },
-          tip: '是否支持键盘 esc 关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否支持键盘 esc 关闭',
+            'en-US': 'keyboard',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -185,7 +256,11 @@ const meta = {
             'zh-CN': '是否展示遮罩',
             'en-US': 'mask',
           },
-          tip: '是否展示遮罩',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示遮罩',
+            'en-US': 'Whether show mask or not.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -199,7 +274,12 @@ const meta = {
             'zh-CN': '点击蒙层是否允许关闭',
             'en-US': 'maskClosable',
           },
-          tip: '点击蒙层是否允许关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击蒙层是否允许关闭',
+            'en-US':
+              'Whether to close the modal dialog when the mask (area outside the modal) is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -213,7 +293,11 @@ const meta = {
             'zh-CN': '遮罩样式',
             'en-US': 'maskStyle',
           },
-          tip: '遮罩样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '遮罩样式',
+            'en-US': "Style for modal's mask element.",
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -226,7 +310,11 @@ const meta = {
             'zh-CN': '确认按钮文字',
             'en-US': 'okText',
           },
-          tip: '确认按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮文字',
+            'en-US': 'Text of the OK button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -239,7 +327,11 @@ const meta = {
             'zh-CN': '确认按钮类型',
             'en-US': 'okType',
           },
-          tip: '确认按钮类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮类型',
+            'en-US': 'Button type of the OK button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -251,9 +343,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ok 按钮 props',
-            'en-US': 'okButtonProps',
+            'en-US': 'The ok button props',
           },
-          tip: 'ok 按钮 props, 遵循 jsx规范',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'ok 按钮 props, 遵循 jsx规范',
+            'en-US': 'The ok button props, follow jsx rules',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -264,9 +360,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'cancelButtonProps',
-            'en-US': 'cancelButtonProps',
+            'en-US': 'The cancel button props',
           },
-          tip: 'cancel 按钮 props, 遵循 jsx规范',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'cancel 按钮 props, 遵循 jsx规范',
+            'en-US': 'The cancel button props, follow jsx rules',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -277,9 +377,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': "The modal dialog's title",
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': "The modal dialog's title",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -292,7 +396,11 @@ const meta = {
             'zh-CN': '对话框是否可见',
             'en-US': 'v-model',
           },
-          tip: '对话框是否可见',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '对话框是否可见',
+            'en-US': 'v-model',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -305,7 +413,11 @@ const meta = {
             'zh-CN': '宽度',
             'en-US': 'width',
           },
-          tip: '宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '宽度',
+            'en-US': 'Width of the modal dialog',
+          },
         },
         setter: [
           {
@@ -326,7 +438,11 @@ const meta = {
             'zh-CN': '对话框外层容器的类名',
             'en-US': 'wrapClassName',
           },
-          tip: '对话框外层容器的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '对话框外层容器的类名',
+            'en-US': 'The class name of the container of the modal dialog',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -339,7 +455,11 @@ const meta = {
             'zh-CN': 'zIndex',
             'en-US': 'zIndex',
           },
-          tip: '设置 Modal 的 z-index',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 Modal 的 z-index',
+            'en-US': 'The z-index of the Modal',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -351,9 +471,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '可用于设置浮层的样式',
-            'en-US': 'dialogStyle',
+            'en-US': 'Style of floating layer',
           },
-          tip: '可用于设置浮层的样式，调整浮层位置等',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可用于设置浮层的样式，调整浮层位置等',
+            'en-US':
+              'Style of floating layer, typically used at least for adjusting the position.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -365,15 +490,25 @@ const meta = {
       events: [
         {
           name: 'onCancel',
-          description: '点击遮罩层或右上角叉或取消按钮的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击遮罩层或右上角叉或取消按钮的回调',
+            'en-US':
+              'Specify a function that will be called when a user clicks mask, close button on top right or Cancel button',
+          },
           template:
-            "onCancel(extParams) {\n  // 点击遮罩层或右上角叉或取消按钮的回调\n  console.log('onCancel', extParams)\n}",
+            "onCancel(extParams) {\n  // Specify a function that will be called when a user clicks mask, close button on top right or Cancel button\n  console.log('onCancel', extParams)\n}",
         },
         {
           name: 'onOk',
-          description: '点击确定回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击确定回调',
+            'en-US':
+              'Specify a function that will be called when a user clicks the OK button',
+          },
           template:
-            "onOk(extParams) {\n  // 点击确定回调\n  console.log('onOk', extParams)\n}",
+            "onOk(extParams) {\n  // Specify a function that will be called when a user clicks the OK button\n  console.log('onOk', extParams)\n}",
         },
       ],
       loop: true,
@@ -385,7 +520,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '对话框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '对话框',
+        'en-US': 'Modal',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AModal',

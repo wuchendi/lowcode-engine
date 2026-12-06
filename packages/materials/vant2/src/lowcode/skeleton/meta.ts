@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (skeleton); see https://vant-ui.github.io/vant/v2/#/zh-CN/skeleton
 const meta = {
   componentName: 'VanSkeleton',
-  title: '骨架屏',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '骨架屏',
+    'en-US': 'Skeleton',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于在内容加载过程中展示一组占位图形。',
+    'en-US': 'Skeleton',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/skeleton',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '段落占位图行数',
-            'en-US': 'row',
+            'en-US': 'Row count',
           },
-          tip: '段落占位图行数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '段落占位图行数',
+            'en-US': 'Row count',
+          },
         },
         setter: [
           {
@@ -37,9 +58,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '段落占位图宽度',
-            'en-US': 'rowWidth',
+            'en-US': 'Row width',
           },
-          tip: '段落占位图宽度，可传数组来设置每一行的宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '段落占位图宽度，可传数组来设置每一行的宽度',
+            'en-US': 'Row width, can be array',
+          },
         },
         setter: [
           {
@@ -63,7 +88,11 @@ const meta = {
             'zh-CN': '是否显示标题占位图',
             'en-US': 'title',
           },
-          tip: '是否显示标题占位图',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示标题占位图',
+            'en-US': 'Whether to show title placeholder',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -77,7 +106,11 @@ const meta = {
             'zh-CN': '是否显示头像占位图',
             'en-US': 'avatar',
           },
-          tip: '是否显示头像占位图',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示头像占位图',
+            'en-US': 'Whether to show avatar placeholder',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -91,7 +124,12 @@ const meta = {
             'zh-CN': '是否显示骨架屏',
             'en-US': 'loading',
           },
-          tip: '是否显示骨架屏，传 false 时会展示子组件内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示骨架屏，传 false 时会展示子组件内容',
+            'en-US':
+              'Whether to show skeleton，pass false to show child component',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -103,9 +141,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否开启动画',
-            'en-US': 'animate',
+            'en-US': 'Whether to enable animation',
           },
-          tip: '是否开启动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启动画',
+            'en-US': 'Whether to enable animation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -119,7 +161,11 @@ const meta = {
             'zh-CN': 'round',
             'en-US': 'round',
           },
-          tip: '是否将标题和段落显示为圆角风格',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将标题和段落显示为圆角风格',
+            'en-US': 'Whether to show round title and row',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -131,9 +177,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题占位图宽度',
-            'en-US': 'titleWidth',
+            'en-US': 'Title width',
           },
-          tip: '标题占位图宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题占位图宽度',
+            'en-US': 'Title width',
+          },
         },
         setter: [
           {
@@ -152,9 +202,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '头像占位图大小',
-            'en-US': 'avatarSize',
+            'en-US': 'Size of avatar placeholder',
           },
-          tip: '头像占位图大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '头像占位图大小',
+            'en-US': 'Size of avatar placeholder',
+          },
         },
         setter: [
           {
@@ -175,7 +229,11 @@ const meta = {
             'zh-CN': '头像占位图形状',
             'en-US': 'avatarShape',
           },
-          tip: '头像占位图形状，可选值为square',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '头像占位图形状，可选值为square',
+            'en-US': 'Shape of avatar placeholder，can be set to square',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -193,7 +251,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '骨架屏',
+      title: {
+        type: 'i18n',
+        'zh-CN': '骨架屏',
+        'en-US': 'Skeleton',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanSkeleton',

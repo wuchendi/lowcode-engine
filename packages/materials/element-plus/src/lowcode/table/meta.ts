@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (table); see https://element-plus.org/zh-CN/component/table.html
 const meta = {
   componentName: 'ElTable',
-  title: '表格',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '表格',
+    'en-US': 'Table',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '用于展示多条结构类似的数据，可对数据进行排序、筛选、对比或其他自定义操作。',
+    'en-US':
+      'Display multiple data with similar format. You can sort, filter, compare your data in a table.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/table.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'data',
-            'en-US': 'data',
+            'en-US': 'Table data',
           },
-          tip: 'table data',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'table data',
+            'en-US': 'table data',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -29,9 +52,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'height',
-            'en-US': 'height',
+            'en-US': "Table's height",
           },
-          tip: "table's height. By default it has an auto height. If its value is a number, the height is measured in pixels; if its value is a string, the value will be assigned to element's style.height, the height is affected by external styles",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "table's height. By default it has an auto height. If its value is a number, the height is measured in pixels; if its value is a string, the value will be assigned to element's style.height, the height is affected by external styles",
+            'en-US':
+              "table's height. By default it has an auto height. If its value is a number, the height is measured in pixels; if its value is a string, the value will be assigned to element's style.height, the height is affected by external styles",
+          },
         },
         setter: [
           {
@@ -49,9 +78,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'maxHeight',
-            'en-US': 'maxHeight',
+            'en-US': "Table's max-height",
           },
-          tip: "table's max-height. The legal value is a number or the height in px",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "table's max-height. The legal value is a number or the height in px",
+            'en-US':
+              "table's max-height. The legal value is a number or the height in px",
+          },
         },
         setter: [
           {
@@ -69,9 +104,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'stripe',
-            'en-US': 'stripe',
+            'en-US': 'Whether Table is striped',
           },
-          tip: 'whether Table is striped',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether Table is striped',
+            'en-US': 'whether Table is striped',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -85,7 +124,11 @@ const meta = {
             'zh-CN': 'border',
             'en-US': 'border',
           },
-          tip: 'whether Table has vertical border',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether Table has vertical border',
+            'en-US': 'whether Table has vertical border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -97,9 +140,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'size',
-            'en-US': 'size',
+            'en-US': 'Size of Table',
           },
-          tip: 'size of Table',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'size of Table',
+            'en-US': 'size of Table',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -130,7 +177,11 @@ const meta = {
             'zh-CN': 'fit',
             'en-US': 'fit',
           },
-          tip: 'whether width of column automatically fits its container',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether width of column automatically fits its container',
+            'en-US': 'whether width of column automatically fits its container',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -144,7 +195,11 @@ const meta = {
             'zh-CN': 'showHeader',
             'en-US': 'showHeader',
           },
-          tip: 'whether Table header is visible',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether Table header is visible',
+            'en-US': 'whether Table header is visible',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -158,7 +213,11 @@ const meta = {
             'zh-CN': 'highlightCurrentRow',
             'en-US': 'highlightCurrentRow',
           },
-          tip: 'whether current row is highlighted',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether current row is highlighted',
+            'en-US': 'whether current row is highlighted',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -170,9 +229,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'currentRowKey',
-            'en-US': 'currentRowKey',
+            'en-US': 'Key of current row',
           },
-          tip: 'key of current row, a set only prop',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'key of current row, a set only prop',
+            'en-US': 'key of current row, a set only prop',
+          },
         },
         setter: [
           {
@@ -192,14 +255,17 @@ const meta = {
             'zh-CN': 'rowClassName',
             'en-US': 'rowClassName',
           },
-          tip: 'function that returns custom class names for a row, or a string assigning class names for every row',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'function that returns custom class names for a row, or a string assigning class names for every row',
+            'en-US':
+              'function that returns custom class names for a row, or a string assigning class names for every row',
+          },
         },
         setter: [
           {
             componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -218,14 +284,17 @@ const meta = {
             'zh-CN': 'rowStyle',
             'en-US': 'rowStyle',
           },
-          tip: 'function that returns custom style for a row, or an object assigning custom style for every row',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'function that returns custom style for a row, or an object assigning custom style for every row',
+            'en-US':
+              'function that returns custom style for a row, or an object assigning custom style for every row',
+          },
         },
         setter: [
           {
             componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -244,14 +313,17 @@ const meta = {
             'zh-CN': 'cellClassName',
             'en-US': 'cellClassName',
           },
-          tip: 'function that returns custom class names for a cell, or a string assigning class names for every cell',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'function that returns custom class names for a cell, or a string assigning class names for every cell',
+            'en-US':
+              'function that returns custom class names for a cell, or a string assigning class names for every cell',
+          },
         },
         setter: [
           {
             componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -270,14 +342,17 @@ const meta = {
             'zh-CN': 'cellStyle',
             'en-US': 'cellStyle',
           },
-          tip: 'function that returns custom style for a cell, or an object assigning custom style for every cell',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'function that returns custom style for a cell, or an object assigning custom style for every cell',
+            'en-US':
+              'function that returns custom style for a cell, or an object assigning custom style for every cell',
+          },
         },
         setter: [
           {
             componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -296,14 +371,17 @@ const meta = {
             'zh-CN': 'headerRowClassName',
             'en-US': 'headerRowClassName',
           },
-          tip: 'function that returns custom class names for a row in table header, or a string assigning class names for every row in table header',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'function that returns custom class names for a row in table header, or a string assigning class names for every row in table header',
+            'en-US':
+              'function that returns custom class names for a row in table header, or a string assigning class names for every row in table header',
+          },
         },
         setter: [
           {
             componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -322,14 +400,17 @@ const meta = {
             'zh-CN': 'headerRowStyle',
             'en-US': 'headerRowStyle',
           },
-          tip: 'function that returns custom style for a row in table header, or an object assigning custom style for every row in table header',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'function that returns custom style for a row in table header, or an object assigning custom style for every row in table header',
+            'en-US':
+              'function that returns custom style for a row in table header, or an object assigning custom style for every row in table header',
+          },
         },
         setter: [
           {
             componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -348,14 +429,17 @@ const meta = {
             'zh-CN': 'headerCellClassName',
             'en-US': 'headerCellClassName',
           },
-          tip: 'function that returns custom class names for a cell in table header, or a string assigning class names for every cell in table header',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'function that returns custom class names for a cell in table header, or a string assigning class names for every cell in table header',
+            'en-US':
+              'function that returns custom class names for a cell in table header, or a string assigning class names for every cell in table header',
+          },
         },
         setter: [
           {
             componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -374,14 +458,17 @@ const meta = {
             'zh-CN': 'headerCellStyle',
             'en-US': 'headerCellStyle',
           },
-          tip: 'function that returns custom style for a cell in table header, or an object assigning custom style for every cell in table header',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'function that returns custom style for a cell in table header, or an object assigning custom style for every cell in table header',
+            'en-US':
+              'function that returns custom style for a cell in table header, or an object assigning custom style for every cell in table header',
+          },
         },
         setter: [
           {
             componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
           },
           {
             componentName: 'JsonSetter',
@@ -398,9 +485,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'rowKey',
-            'en-US': 'rowKey',
+            'en-US': 'Key of row data',
           },
-          tip: 'key of row data, used for optimizing rendering. Required if reserve-selection is on or display tree data. When its type is String, multi-level access is supported, e.g. user.info.id, but user.info[0].id is not supported, in which case Function should be used',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'key of row data, used for optimizing rendering. Required if reserve-selection is on or display tree data. When its type is String, multi-level access is supported, e.g. user.info.id, but user.info[0].id is not supported, in which case Function should be used',
+            'en-US':
+              'key of row data, used for optimizing rendering. Required if reserve-selection is on or display tree data. When its type is String, multi-level access is supported, e.g. user.info.id, but user.info[0].id is not supported, in which case Function should be used',
+          },
         },
         setter: [
           {
@@ -420,7 +513,13 @@ const meta = {
             'zh-CN': 'emptyText',
             'en-US': 'emptyText',
           },
-          tip: 'displayed text when data is empty. You can customize this area with #empty',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'displayed text when data is empty. You can customize this area with #empty',
+            'en-US':
+              'displayed text when data is empty. You can customize this area with #empty',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -434,7 +533,13 @@ const meta = {
             'zh-CN': 'defaultExpandAll',
             'en-US': 'defaultExpandAll',
           },
-          tip: 'whether expand all rows by default, works when the table has a column type="expand" or contains tree structure data',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether expand all rows by default, works when the table has a column type="expand" or contains tree structure data',
+            'en-US':
+              'whether expand all rows by default, works when the table has a column type="expand" or contains tree structure data',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -448,7 +553,13 @@ const meta = {
             'zh-CN': 'expandRowKeys',
             'en-US': 'expandRowKeys',
           },
-          tip: "set expanded rows by this prop, prop's value is the keys of expand rows, you should set row-key before using this prop.",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "set expanded rows by this prop, prop's value is the keys of expand rows, you should set row-key before using this prop.",
+            'en-US':
+              "set expanded rows by this prop, prop's value is the keys of expand rows, you should set row-key before using this prop.",
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -461,7 +572,13 @@ const meta = {
             'zh-CN': 'defaultSort',
             'en-US': 'defaultSort',
           },
-          tip: 'set the default sort column and order. property prop is used to set default sort column, property order is used to set default sort order',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'set the default sort column and order. property prop is used to set default sort column, property order is used to set default sort order',
+            'en-US':
+              'set the default sort column and order. property prop is used to set default sort column, property order is used to set default sort order',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -474,7 +591,11 @@ const meta = {
             'zh-CN': 'tooltipEffect',
             'en-US': 'tooltipEffect',
           },
-          tip: 'the effect of the overflow tooltip',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'the effect of the overflow tooltip',
+            'en-US': 'the effect of the overflow tooltip',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -502,7 +623,13 @@ const meta = {
             'zh-CN': 'tooltipOptions',
             'en-US': 'tooltipOptions',
           },
-          tip: 'the options for the overflow tooltip, see the following tooltip component',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'the options for the overflow tooltip, see the following tooltip component',
+            'en-US':
+              'the options for the overflow tooltip, see the following tooltip component',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -515,7 +642,11 @@ const meta = {
             'zh-CN': 'appendFilterPanelTo',
             'en-US': 'appendFilterPanelTo',
           },
-          tip: 'which element the filter panels appends to',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'which element the filter panels appends to',
+            'en-US': 'which element the filter panels appends to',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -528,7 +659,11 @@ const meta = {
             'zh-CN': 'showSummary',
             'en-US': 'showSummary',
           },
-          tip: 'whether to display a summary row',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to display a summary row',
+            'en-US': 'whether to display a summary row',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -542,7 +677,11 @@ const meta = {
             'zh-CN': 'sumText',
             'en-US': 'sumText',
           },
-          tip: 'displayed text for the first column of summary row',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'displayed text for the first column of summary row',
+            'en-US': 'displayed text for the first column of summary row',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -554,9 +693,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'summaryMethod',
-            'en-US': 'summaryMethod',
+            'en-US': 'Custom summary method',
           },
-          tip: 'custom summary method',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'custom summary method',
+            'en-US': 'custom summary method',
+          },
         },
         setter: [
           {
@@ -579,7 +722,11 @@ const meta = {
             'zh-CN': 'spanMethod',
             'en-US': 'spanMethod',
           },
-          tip: 'method that returns rowspan and colspan',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'method that returns rowspan and colspan',
+            'en-US': 'method that returns rowspan and colspan',
+          },
         },
         setter: [
           {
@@ -602,7 +749,13 @@ const meta = {
             'zh-CN': 'selectOnIndeterminate',
             'en-US': 'selectOnIndeterminate',
           },
-          tip: 'controls the behavior of master checkbox in multi-select tables when only some rows are selected (but not all). If true, all rows will be selected, else deselected',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'controls the behavior of master checkbox in multi-select tables when only some rows are selected (but not all). If true, all rows will be selected, else deselected',
+            'en-US':
+              'controls the behavior of master checkbox in multi-select tables when only some rows are selected (but not all). If true, all rows will be selected, else deselected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -616,7 +769,11 @@ const meta = {
             'zh-CN': 'indent',
             'en-US': 'indent',
           },
-          tip: 'horizontal indentation of tree data',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'horizontal indentation of tree data',
+            'en-US': 'horizontal indentation of tree data',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -630,7 +787,11 @@ const meta = {
             'zh-CN': 'lazy',
             'en-US': 'lazy',
           },
-          tip: 'whether to lazy loading data',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to lazy loading data',
+            'en-US': 'whether to lazy loading data',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -644,7 +805,13 @@ const meta = {
             'zh-CN': 'load',
             'en-US': 'load',
           },
-          tip: 'method for loading child row data, only works when lazy is true',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'method for loading child row data, only works when lazy is true',
+            'en-US':
+              'method for loading child row data, only works when lazy is true',
+          },
         },
         setter: [
           {
@@ -664,19 +831,13 @@ const meta = {
             'zh-CN': 'treeProps',
             'en-US': 'treeProps',
           },
-          tip: 'configuration for rendering nested data',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'configuration for rendering nested data',
+            'en-US': 'configuration for rendering nested data',
+          },
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'BoolSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {
@@ -687,7 +848,13 @@ const meta = {
             'zh-CN': 'tableLayout',
             'en-US': 'tableLayout',
           },
-          tip: 'sets the algorithm used to lay out table cells, rows, and columns',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'sets the algorithm used to lay out table cells, rows, and columns',
+            'en-US':
+              'sets the algorithm used to lay out table cells, rows, and columns',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -713,9 +880,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'scrollbarAlwaysOn',
-            'en-US': 'scrollbarAlwaysOn',
+            'en-US': 'Always show scrollbar',
           },
-          tip: 'always show scrollbar',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'always show scrollbar',
+            'en-US': 'always show scrollbar',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -729,7 +900,13 @@ const meta = {
             'zh-CN': 'showOverflowTooltip',
             'en-US': 'showOverflowTooltip',
           },
-          tip: 'whether to hide extra content and show them in a tooltip when hovering on the cell.It will affect all the table columns, refer to table tooltip-options',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether to hide extra content and show them in a tooltip when hovering on the cell.It will affect all the table columns, refer to table tooltip-options',
+            'en-US':
+              'whether to hide extra content and show them in a tooltip when hovering on the cell.It will affect all the table columns, refer to table tooltip-options',
+          },
         },
         setter: [
           {
@@ -749,7 +926,11 @@ const meta = {
             'zh-CN': 'flexible',
             'en-US': 'flexible',
           },
-          tip: "ensure main axis minimum-size doesn't follow the content",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "ensure main axis minimum-size doesn't follow the content",
+            'en-US': "ensure main axis minimum-size doesn't follow the content",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -763,7 +944,11 @@ const meta = {
             'zh-CN': 'scrollbarTabindex',
             'en-US': 'scrollbarTabindex',
           },
-          tip: "body scrollbar's wrap container tabindex",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "body scrollbar's wrap container tabindex",
+            'en-US': "body scrollbar's wrap container tabindex",
+          },
         },
         setter: [
           {
@@ -783,7 +968,11 @@ const meta = {
             'zh-CN': 'allowDragLastColumn',
             'en-US': 'allowDragLastColumn',
           },
-          tip: 'whether to allow drag the last column',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to allow drag the last column',
+            'en-US': 'whether to allow drag the last column',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -797,7 +986,13 @@ const meta = {
             'zh-CN': 'tooltipFormatter',
             'en-US': 'tooltipFormatter',
           },
-          tip: 'customize tooltip content when using show-overflow-tooltip',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'customize tooltip content when using show-overflow-tooltip',
+            'en-US':
+              'customize tooltip content when using show-overflow-tooltip',
+          },
         },
         setter: [
           {
@@ -820,7 +1015,13 @@ const meta = {
             'zh-CN': 'preserveExpandedContent',
             'en-US': 'preserveExpandedContent',
           },
-          tip: 'whether to preserve expanded row content in DOM when collapsed',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether to preserve expanded row content in DOM when collapsed',
+            'en-US':
+              'whether to preserve expanded row content in DOM when collapsed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -834,7 +1035,11 @@ const meta = {
             'zh-CN': 'nativeScrollbar',
             'en-US': 'nativeScrollbar',
           },
-          tip: 'whether to use native scrollbars',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to use native scrollbars',
+            'en-US': 'whether to use native scrollbars',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -846,9 +1051,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'rowExpandable',
-            'en-US': 'rowExpandable',
+            'en-US': 'Enable expandable rows',
           },
-          tip: 'enable expandable rows, works when the table has a column type="expand"',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'enable expandable rows, works when the table has a column type="expand"',
+            'en-US':
+              'enable expandable rows, works when the table has a column type="expand"',
+          },
         },
         setter: [
           {
@@ -871,7 +1082,13 @@ const meta = {
             'zh-CN': 'append',
             'en-US': 'append',
           },
-          tip: 'Contents to be inserted after the last row. You may need this slot if you want to implement infinite scroll for the table. This slot will be displayed above the summary row if there is one.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'Contents to be inserted after the last row. You may need this slot if you want to implement infinite scroll for the table. This slot will be displayed above the summary row if there is one.',
+            'en-US':
+              'Contents to be inserted after the last row. You may need this slot if you want to implement infinite scroll for the table. This slot will be displayed above the summary row if there is one.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -889,7 +1106,11 @@ const meta = {
             'zh-CN': 'empty',
             'en-US': 'empty',
           },
-          tip: 'you can customize content when data is empty.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'you can customize content when data is empty.',
+            'en-US': 'you can customize content when data is empty.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -906,117 +1127,195 @@ const meta = {
       events: [
         {
           name: 'onSelect',
-          description: 'triggers when user clicks the checkbox in a row',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when user clicks the checkbox in a row',
+            'en-US': 'triggers when user clicks the checkbox in a row',
+          },
           template:
             "onSelect(...args, extParams) {\n  // triggers when user clicks the checkbox in a row\n  console.log('onSelect', ...args)\n}",
         },
         {
           name: 'onSelectAll',
-          description: 'triggers when user clicks the checkbox in table header',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when user clicks the checkbox in table header',
+            'en-US': 'triggers when user clicks the checkbox in table header',
+          },
           template:
             "onSelectAll(...args, extParams) {\n  // triggers when user clicks the checkbox in table header\n  console.log('onSelectAll', ...args)\n}",
         },
         {
           name: 'onSelectionChange',
-          description: 'triggers when selection changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when selection changes',
+            'en-US': 'triggers when selection changes',
+          },
           template:
             "onSelectionChange(...args, extParams) {\n  // triggers when selection changes\n  console.log('onSelectionChange', ...args)\n}",
         },
         {
           name: 'onCellMouseEnter',
-          description: 'triggers when hovering into a cell',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when hovering into a cell',
+            'en-US': 'triggers when hovering into a cell',
+          },
           template:
             "onCellMouseEnter(...args, extParams) {\n  // triggers when hovering into a cell\n  console.log('onCellMouseEnter', ...args)\n}",
         },
         {
           name: 'onCellMouseLeave',
-          description: 'triggers when hovering out of a cell',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when hovering out of a cell',
+            'en-US': 'triggers when hovering out of a cell',
+          },
           template:
             "onCellMouseLeave(...args, extParams) {\n  // triggers when hovering out of a cell\n  console.log('onCellMouseLeave', ...args)\n}",
         },
         {
           name: 'onCellClick',
-          description: 'triggers when clicking a cell',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when clicking a cell',
+            'en-US': 'triggers when clicking a cell',
+          },
           template:
             "onCellClick(...args, extParams) {\n  // triggers when clicking a cell\n  console.log('onCellClick', ...args)\n}",
         },
         {
           name: 'onCellDblclick',
-          description: 'triggers when double clicking a cell',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when double clicking a cell',
+            'en-US': 'triggers when double clicking a cell',
+          },
           template:
             "onCellDblclick(...args, extParams) {\n  // triggers when double clicking a cell\n  console.log('onCellDblclick', ...args)\n}",
         },
         {
           name: 'onCellContextmenu',
-          description: 'triggers when user right clicks on a cell',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when user right clicks on a cell',
+            'en-US': 'triggers when user right clicks on a cell',
+          },
           template:
             "onCellContextmenu(...args, extParams) {\n  // triggers when user right clicks on a cell\n  console.log('onCellContextmenu', ...args)\n}",
         },
         {
           name: 'onRowClick',
-          description: 'triggers when clicking a row',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when clicking a row',
+            'en-US': 'triggers when clicking a row',
+          },
           template:
             "onRowClick(...args, extParams) {\n  // triggers when clicking a row\n  console.log('onRowClick', ...args)\n}",
         },
         {
           name: 'onRowContextmenu',
-          description: 'triggers when user right clicks on a row',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when user right clicks on a row',
+            'en-US': 'triggers when user right clicks on a row',
+          },
           template:
             "onRowContextmenu(...args, extParams) {\n  // triggers when user right clicks on a row\n  console.log('onRowContextmenu', ...args)\n}",
         },
         {
           name: 'onRowDblclick',
-          description: 'triggers when double clicking a row',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when double clicking a row',
+            'en-US': 'triggers when double clicking a row',
+          },
           template:
             "onRowDblclick(...args, extParams) {\n  // triggers when double clicking a row\n  console.log('onRowDblclick', ...args)\n}",
         },
         {
           name: 'onHeaderClick',
-          description: 'triggers when clicking a column header',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when clicking a column header',
+            'en-US': 'triggers when clicking a column header',
+          },
           template:
             "onHeaderClick(...args, extParams) {\n  // triggers when clicking a column header\n  console.log('onHeaderClick', ...args)\n}",
         },
         {
           name: 'onHeaderContextmenu',
-          description: 'triggers when user right clicks on a column header',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when user right clicks on a column header',
+            'en-US': 'triggers when user right clicks on a column header',
+          },
           template:
             "onHeaderContextmenu(...args, extParams) {\n  // triggers when user right clicks on a column header\n  console.log('onHeaderContextmenu', ...args)\n}",
         },
         {
           name: 'onSortChange',
-          description: "triggers when Table's sorting changes",
+          description: {
+            type: 'i18n',
+            'zh-CN': "triggers when Table's sorting changes",
+            'en-US': "triggers when Table's sorting changes",
+          },
           template:
             "onSortChange(...args, extParams) {\n  // triggers when Table's sorting changes\n  console.log('onSortChange', ...args)\n}",
         },
         {
           name: 'onFilterChange',
-          description: "triggers when the table's filter changes",
+          description: {
+            type: 'i18n',
+            'zh-CN': "triggers when the table's filter changes",
+            'en-US': "triggers when the table's filter changes",
+          },
           template:
             "onFilterChange(...args, extParams) {\n  // triggers when the table's filter changes\n  console.log('onFilterChange', ...args)\n}",
         },
         {
           name: 'onCurrentChange',
-          description: 'triggers when current row changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when current row changes',
+            'en-US': 'triggers when current row changes',
+          },
           template:
             "onCurrentChange(...args, extParams) {\n  // triggers when current row changes\n  console.log('onCurrentChange', ...args)\n}",
         },
         {
           name: 'onHeaderDragend',
-          description:
-            "triggers after changing a column's width by dragging the column header's border",
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              "triggers after changing a column's width by dragging the column header's border",
+            'en-US':
+              "triggers after changing a column's width by dragging the column header's border",
+          },
           template:
             "onHeaderDragend(...args, extParams) {\n  // triggers after changing a column's width by dragging the column header's border\n  console.log('onHeaderDragend', ...args)\n}",
         },
         {
           name: 'onExpandChange',
-          description:
-            'triggers when user expands or collapses a row (for expandable table, second param is expandedRows; for tree Table, second param is expanded)',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              'triggers when user expands or collapses a row (for expandable table, second param is expandedRows; for tree Table, second param is expanded)',
+            'en-US':
+              'triggers when user expands or collapses a row (for expandable table, second param is expandedRows; for tree Table, second param is expanded)',
+          },
           template:
             "onExpandChange(...args, extParams) {\n  // triggers when user expands or collapses a row (for expandable table, second param is expandedRows; for tree Table, second param is expanded)\n  console.log('onExpandChange', ...args)\n}",
         },
         {
           name: 'onScroll',
-          description: 'Invoked after scrolled',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'Invoked after scrolled',
+            'en-US': 'Invoked after scrolled',
+          },
           template:
             "onScroll(...args, extParams) {\n  // Invoked after scrolled\n  console.log('onScroll', ...args)\n}",
         },
@@ -1030,7 +1329,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '表格',
+      title: {
+        type: 'i18n',
+        'zh-CN': '表格',
+        'en-US': 'Table',
+      },
       screenshot: './screenshots/table.webp',
       schema: {
         componentName: 'ElTable',

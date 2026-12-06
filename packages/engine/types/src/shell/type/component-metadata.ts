@@ -47,7 +47,7 @@ export interface IPublicTypeComponentMetadata {
   /**
    * Component description
    */
-  description?: string
+  description?: string | IPublicTypeI18nData
 
   /**
    * Component docs URL

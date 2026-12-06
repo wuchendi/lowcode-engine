@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (image); see https://vant-ui.github.io/vant/#/zh-CN/image
 const meta = {
   componentName: 'VanImage',
-  title: '图片',
-  group: 'Vant 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '图片',
+    'en-US': 'Image',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '增强版的 img 标签，提供多种图片填充模式，支持图片懒加载、加载中提示、加载失败提示。',
+    'en-US':
+      'Enhanced img tag with multiple image fill modes, support for image lazy loading, loading hint, loading failure hint.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/image',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片链接',
-            'en-US': 'src',
+            'en-US': 'Src',
           },
-          tip: '图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片链接',
+            'en-US': 'Src',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片填充模式',
-            'en-US': 'fit',
+            'en-US': 'Fit mode',
           },
-          tip: '图片填充模式，等同于原生的 object-fit 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片填充模式，等同于原生的 object-fit 属性',
+            'en-US': 'Fit mode, same as object-fit',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +70,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片位置',
-            'en-US': 'position',
+            'en-US': 'Position',
           },
-          tip: '图片位置，等同于原生的 object-position 属性，可选值为 top right bottom left 或 string',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '图片位置，等同于原生的 object-position 属性，可选值为 top right bottom left 或 string',
+            'en-US':
+              'Position, same as object-position, can be set to top right bottom left or string',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -83,9 +116,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '替代文本',
-            'en-US': 'alt',
+            'en-US': 'Alt',
           },
-          tip: '替代文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '替代文本',
+            'en-US': 'Alt',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -96,9 +133,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '宽度',
-            'en-US': 'width',
+            'en-US': 'Width',
           },
-          tip: '宽度，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '宽度，默认单位为 px',
+            'en-US': 'Width',
+          },
         },
         setter: [
           {
@@ -116,9 +157,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '高度',
-            'en-US': 'height',
+            'en-US': 'Height',
           },
-          tip: '高度，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '高度，默认单位为 px',
+            'en-US': 'Height',
+          },
         },
         setter: [
           {
@@ -136,9 +181,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '圆角大小',
-            'en-US': 'radius',
+            'en-US': 'Border Radius',
           },
-          tip: '圆角大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '圆角大小，默认单位为 px',
+            'en-US': 'Border Radius',
+          },
         },
         setter: [
           {
@@ -157,9 +206,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示为圆形',
-            'en-US': 'round',
+            'en-US': 'Whether to be round',
           },
-          tip: '是否显示为圆形',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示为圆形',
+            'en-US': 'Whether to be round',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -173,7 +226,12 @@ const meta = {
             'zh-CN': '是否将根节点设置为块级元素',
             'en-US': 'block',
           },
-          tip: '是否将根节点设置为块级元素，默认情况下为 inline-block 元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否将根节点设置为块级元素，默认情况下为 inline-block 元素',
+            'en-US': 'Whether the root node is a block element',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -187,7 +245,12 @@ const meta = {
             'zh-CN': '是否开启图片懒加载',
             'en-US': 'lazyLoad',
           },
-          tip: '是否开启图片懒加载，须配合 Lazyload 组件使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启图片懒加载，须配合 Lazyload 组件使用',
+            'en-US':
+              'Whether to enable lazy load, should register Lazyload component',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -201,7 +264,11 @@ const meta = {
             'zh-CN': '是否展示图片加载失败提示',
             'en-US': 'showError',
           },
-          tip: '是否展示图片加载失败提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示图片加载失败提示',
+            'en-US': 'Whether to show error placeholder',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -215,7 +282,11 @@ const meta = {
             'zh-CN': '是否展示图片加载中提示',
             'en-US': 'showLoading',
           },
-          tip: '是否展示图片加载中提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示图片加载中提示',
+            'en-US': 'Whether to show loading placeholder',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -227,9 +298,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'errorIcon',
-            'en-US': 'errorIcon',
+            'en-US': 'Error icon',
           },
-          tip: '失败时提示的图标名称或图片链接，等同于 Icon 组件的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '失败时提示的图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Error icon',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -241,9 +317,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'loadingIcon',
-            'en-US': 'loadingIcon',
+            'en-US': 'Loading icon',
           },
-          tip: '加载时提示的图标名称或图片链接，等同于 Icon 组件的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '加载时提示的图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Loading icon',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -255,9 +336,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载图标和失败图标的大小',
-            'en-US': 'iconSize',
+            'en-US': 'Icon size',
           },
-          tip: '加载图标和失败图标的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载图标和失败图标的大小',
+            'en-US': 'Icon size',
+          },
         },
         setter: [
           {
@@ -276,9 +361,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类名前缀',
-            'en-US': 'iconPrefix',
+            'en-US': 'Icon className prefix',
           },
-          tip: '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+            'en-US': 'Icon className prefix',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -290,9 +379,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'crossorigin',
-            'en-US': 'crossorigin',
+            'en-US': 'Same as crossorigin',
           },
-          tip: '等同于原生的 crossorigin 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '等同于原生的 crossorigin 属性',
+            'en-US': 'same as crossorigin',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -303,9 +396,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'referrerpolicy',
-            'en-US': 'referrerpolicy',
+            'en-US': 'Same as referrerpolicy',
           },
-          tip: '等同于原生的 referrerpolicy 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '等同于原生的 referrerpolicy 属性',
+            'en-US': 'same as referrerpolicy',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -316,9 +413,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'decoding',
-            'en-US': 'decoding',
+            'en-US': 'Same as decoding',
           },
-          tip: '等同于原生的 decoding 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '等同于原生的 decoding 属性',
+            'en-US': 'same as decoding',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -329,7 +430,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'contain',
-            'en-US': 'contain',
+            'en-US': 'Keep aspect ratio',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'contain',
+            'en-US':
+              'Keep aspect ratio, fully display the long side of the image',
           },
         },
         setter: {
@@ -346,7 +453,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'cover',
-            'en-US': 'cover',
+            'en-US': 'Keep aspect ratio',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'cover',
+            'en-US':
+              'Keep aspect ratio, fully display the short side of the image, cutting the long side',
           },
         },
         setter: {
@@ -365,6 +478,11 @@ const meta = {
             'zh-CN': 'fill',
             'en-US': 'fill',
           },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'fill',
+            'en-US': 'Stretch and resize image to fill the content box',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -380,7 +498,12 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'none',
-            'en-US': 'none',
+            'en-US': 'Not resize image',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'none',
+            'en-US': 'Not resize image',
           },
         },
         setter: {
@@ -399,6 +522,11 @@ const meta = {
             'zh-CN': 'scale-down',
             'en-US': 'scale-down',
           },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'scale-down',
+            'en-US': 'Take the smaller of none or contain',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -414,9 +542,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义加载中的提示内容',
-            'en-US': 'loading',
+            'en-US': 'Custom loading placeholder',
           },
-          tip: '自定义加载中的提示内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义加载中的提示内容',
+            'en-US': 'Custom loading placeholder',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -432,9 +564,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义加载失败时的提示内容',
-            'en-US': 'error',
+            'en-US': 'Custom error placeholder',
           },
-          tip: '自定义加载失败时的提示内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义加载失败时的提示内容',
+            'en-US': 'Custom error placeholder',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -451,21 +587,33 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击图片时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击图片时触发',
+            'en-US': 'Emitted when image is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击图片时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when image is clicked\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onLoad',
-          description: '图片加载完毕时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '图片加载完毕时触发',
+            'en-US': 'Emitted when image loaded',
+          },
           template:
-            "onLoad(extParams) {\n  // 图片加载完毕时触发\n  console.log('onLoad', extParams)\n}",
+            "onLoad(extParams) {\n  // Emitted when image loaded\n  console.log('onLoad', extParams)\n}",
         },
         {
           name: 'onError',
-          description: '图片加载失败时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '图片加载失败时触发',
+            'en-US': 'Emitted when image load failed',
+          },
           template:
-            "onError(extParams) {\n  // 图片加载失败时触发\n  console.log('onError', extParams)\n}",
+            "onError(extParams) {\n  // Emitted when image load failed\n  console.log('onError', extParams)\n}",
         },
       ],
       loop: true,
@@ -477,7 +625,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '图片',
+      title: {
+        type: 'i18n',
+        'zh-CN': '图片',
+        'en-US': 'Image',
+      },
       screenshot: './screenshots/image.webp',
       schema: {
         componentName: 'VanImage',

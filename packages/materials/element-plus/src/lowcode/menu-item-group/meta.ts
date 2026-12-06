@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (menu); see https://element-plus.org/zh-CN/component/menu.html
 const meta = {
   componentName: 'ElMenuItemGroup',
-  title: '菜单 MenuItemGroup',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '菜单 MenuItemGroup',
+    'en-US': 'Menu MenuItemGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/menu.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '组标题',
-            'en-US': 'title',
+            'en-US': 'Group title',
           },
-          tip: '组标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '组标题',
+            'en-US': 'group title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -40,7 +56,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '菜单 MenuItemGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '菜单 MenuItemGroup',
+        'en-US': 'Menu MenuItemGroup',
+      },
       screenshot: './screenshots/menu-item-group.webp',
       schema: {
         componentName: 'ElMenuItemGroup',

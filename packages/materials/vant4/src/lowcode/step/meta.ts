@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (steps); see https://vant-ui.github.io/vant/#/zh-CN/steps
 const meta = {
   componentName: 'VanStep',
-  title: '步骤条 Step',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '步骤条 Step',
+    'en-US': 'Steps Step',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/steps',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义激活状态图标',
-            'en-US': 'active-icon',
+            'en-US': 'Custom active icon',
           },
-          tip: '自定义激活状态图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义激活状态图标',
+            'en-US': 'Custom active icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -34,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义未激活状态图标',
-            'en-US': 'inactive-icon',
+            'en-US': 'Custom inactive icon',
           },
-          tip: '自定义未激活状态图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义未激活状态图标',
+            'en-US': 'Custom inactive icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -52,9 +72,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'finish-icon',
-            'en-US': 'finish-icon',
+            'en-US': 'Custom finish icon',
           },
-          tip: '自定义已完成步骤对应的底部图标，优先级高于 inactive-icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义已完成步骤对应的底部图标，优先级高于 inactive-icon',
+            'en-US': 'Custom finish icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -81,7 +105,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '步骤条 Step',
+      title: {
+        type: 'i18n',
+        'zh-CN': '步骤条 Step',
+        'en-US': 'Steps Step',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanStep',

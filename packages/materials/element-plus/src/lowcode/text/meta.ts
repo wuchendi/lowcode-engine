@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (text); see https://element-plus.org/zh-CN/component/text.html
 const meta = {
   componentName: 'ElText',
-  title: 'Text',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': 'Text',
+    'en-US': 'Text',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '文本的常见操作',
+    'en-US': 'Used for text.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/text.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '类型',
-            'en-US': 'type',
+            'en-US': 'Text type',
           },
-          tip: '类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型',
+            'en-US': 'text type',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -55,9 +76,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '大小',
-            'en-US': 'size',
+            'en-US': 'Text size',
           },
-          tip: '大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '大小',
+            'en-US': 'text size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -87,9 +112,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示省略号',
-            'en-US': 'truncated',
+            'en-US': 'Render ellipsis',
           },
-          tip: '显示省略号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示省略号',
+            'en-US': 'render ellipsis',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -101,9 +130,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'lineClamp',
-            'en-US': 'lineClamp',
+            'en-US': 'Maximum lines',
           },
-          tip: 'maximum lines',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'maximum lines',
+            'en-US': 'maximum lines',
+          },
         },
         setter: [
           {
@@ -121,9 +154,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义元素标签',
-            'en-US': 'tag',
+            'en-US': 'Custom element tag',
           },
-          tip: '自定义元素标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义元素标签',
+            'en-US': 'custom element tag',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -141,7 +178,11 @@ const meta = {
   },
   snippets: [
     {
-      title: 'Text',
+      title: {
+        type: 'i18n',
+        'zh-CN': 'Text',
+        'en-US': 'Text',
+      },
       screenshot: './screenshots/text.webp',
       schema: {
         componentName: 'ElText',

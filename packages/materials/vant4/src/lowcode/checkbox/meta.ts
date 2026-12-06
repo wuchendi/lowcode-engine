@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (checkbox); see https://vant-ui.github.io/vant/#/zh-CN/checkbox
 const meta = {
   componentName: 'VanCheckbox',
-  title: '复选框',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '复选框',
+    'en-US': 'Checkbox',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '在一组备选项中进行多选。',
+    'en-US': 'A group of options for multiple choices.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/checkbox',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为选中状态',
-            'en-US': 'v-model',
+            'en-US': 'Check status',
           },
-          tip: '是否为选中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为选中状态',
+            'en-US': 'Check status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标识符',
-            'en-US': 'name',
+            'en-US': 'Checkbox name',
           },
-          tip: '标识符，通常为一个唯一的字符串或数字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标识符，通常为一个唯一的字符串或数字',
+            'en-US': 'Checkbox name, usually a unique string or number',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -45,7 +70,11 @@ const meta = {
             'zh-CN': '形状',
             'en-US': 'shape',
           },
-          tip: '形状，可选值为 square',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '形状，可选值为 square',
+            'en-US': 'Can be set to square',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,9 +86,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用复选框',
-            'en-US': 'disabled',
+            'en-US': 'Disable checkbox',
           },
-          tip: '是否禁用复选框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用复选框',
+            'en-US': 'Disable checkbox',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,7 +106,11 @@ const meta = {
             'zh-CN': '是否禁用复选框文本点击',
             'en-US': 'labelDisabled',
           },
-          tip: '是否禁用复选框文本点击',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用复选框文本点击',
+            'en-US': 'Whether to disable label click',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -87,7 +124,11 @@ const meta = {
             'zh-CN': '文本位置',
             'en-US': 'labelPosition',
           },
-          tip: '文本位置，可选值为 left',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本位置，可选值为 left',
+            'en-US': 'Can be set to left',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -99,9 +140,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标大小',
-            'en-US': 'iconSize',
+            'en-US': 'Icon size',
           },
-          tip: '图标大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标大小，默认单位为 px',
+            'en-US': 'Icon size',
+          },
         },
         setter: [
           {
@@ -120,9 +165,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中状态颜色',
-            'en-US': 'checkedColor',
+            'en-US': 'Checked color',
           },
-          tip: '选中状态颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中状态颜色',
+            'en-US': 'Checked color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -136,7 +185,11 @@ const meta = {
             'zh-CN': '是否与复选框组绑定',
             'en-US': 'bindGroup',
           },
-          tip: '是否与复选框组绑定',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否与复选框组绑定',
+            'en-US': 'Whether to bind with CheckboxGroup',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -148,9 +201,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为不确定状态',
-            'en-US': 'indeterminate',
+            'en-US': 'Whether indeterminate status',
           },
-          tip: '是否为不确定状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为不确定状态',
+            'en-US': 'Whether indeterminate status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -162,9 +219,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义图标',
-            'en-US': 'icon',
+            'en-US': 'Custom icon',
           },
-          tip: '自定义图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义图标',
+            'en-US': 'Custom icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -181,15 +242,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当绑定值变化时触发的事件',
+            'en-US': 'Emitted when value changed',
+          },
           template:
-            "onChange(extParams) {\n  // 当绑定值变化时触发的事件\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when value changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onClick',
-          description: '点击复选框时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击复选框时触发',
+            'en-US': 'Emitted when the checkbox is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击复选框时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when the checkbox is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -199,7 +268,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '复选框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '复选框',
+        'en-US': 'Checkbox',
+      },
       screenshot: './screenshots/checkbox.webp',
       schema: {
         componentName: 'VanCheckbox',

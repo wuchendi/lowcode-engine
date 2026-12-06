@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (datetime-picker); see https://vant-ui.github.io/vant/v2/#/zh-CN/datetime-picker
 const meta = {
   componentName: 'VanDatetimePicker',
-  title: '时间选择',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '时间选择',
+    'en-US': 'DatetimePicker',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '时间选择器，支持日期、年月、时分等维度，通常与弹出层组件配合使用。',
+    'en-US':
+      'Used to select time, support date and time dimensions, usually used with the Popup component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/datetime-picker',
   devMode: 'proCode',
   configure: {
@@ -18,7 +37,12 @@ const meta = {
             'zh-CN': '时间类型',
             'en-US': 'type',
           },
-          tip: '时间类型，可选值为 date time  year-month month-day datehour',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '时间类型，可选值为 date time  year-month month-day datehour',
+            'en-US': 'Can be set to date time year-month month-day datehour',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -56,9 +80,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '顶部栏标题',
-            'en-US': 'title',
+            'en-US': 'Toolbar title',
           },
-          tip: '顶部栏标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '顶部栏标题',
+            'en-US': 'Toolbar title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -69,9 +97,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '确认按钮文字',
-            'en-US': 'confirmButtonText',
+            'en-US': 'Text of confirm button',
           },
-          tip: '确认按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮文字',
+            'en-US': 'Text of confirm button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -82,9 +114,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '取消按钮文字',
-            'en-US': 'cancelButtonText',
+            'en-US': 'Text of cancel button',
           },
-          tip: '取消按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮文字',
+            'en-US': 'Text of cancel button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -95,9 +131,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示顶部栏',
-            'en-US': 'showToolbar',
+            'en-US': 'Whether to show toolbar',
           },
-          tip: '是否显示顶部栏',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示顶部栏',
+            'en-US': 'Whether to show toolbar',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -111,7 +151,11 @@ const meta = {
             'zh-CN': '是否显示加载状态',
             'en-US': 'loading',
           },
-          tip: '是否显示加载状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示加载状态',
+            'en-US': 'Whether to show loading prompt',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -123,9 +167,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为只读状态',
-            'en-US': 'readonly',
+            'en-US': 'Whether to be readonly',
           },
-          tip: '是否为只读状态，只读状态下无法切换选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为只读状态，只读状态下无法切换选项',
+            'en-US': 'Whether to be readonly',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -137,9 +185,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项过滤函数',
-            'en-US': 'filter',
+            'en-US': 'Option filter',
           },
-          tip: '选项过滤函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项过滤函数',
+            'en-US': 'Option filter',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -150,9 +202,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项格式化函数',
-            'en-US': 'formatter',
+            'en-US': 'Option text formatter',
           },
-          tip: '选项格式化函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项格式化函数',
+            'en-US': 'Option text formatter',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -163,9 +219,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义列排序数组',
-            'en-US': 'columnsOrder',
+            'en-US': 'Array for ordering columns',
           },
-          tip: '自定义列排序数组, 子项可选值为 year、month、day、hour、minute',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自定义列排序数组, 子项可选值为 year、month、day、hour、minute',
+            'en-US':
+              'Array for ordering columns, where item can be set to year, month, day, hour and minute',
+          },
         },
         setter: [
           {
@@ -207,9 +269,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项高度',
-            'en-US': 'itemHeight',
+            'en-US': 'Option height',
           },
-          tip: '选项高度，支持 px vw vh rem 单位，默认 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项高度，支持 px vw vh rem 单位，默认 px',
+            'en-US': 'Option height, supports px vw vh rem unit, default px',
+          },
         },
         setter: [
           {
@@ -228,9 +294,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '可见的选项个数',
-            'en-US': 'visibleItemCount',
+            'en-US': 'Count of visible columns',
           },
-          tip: '可见的选项个数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可见的选项个数',
+            'en-US': 'Count of visible columns',
+          },
         },
         setter: [
           {
@@ -251,7 +321,11 @@ const meta = {
             'zh-CN': '快速滑动时惯性滚动的时长',
             'en-US': 'swipeDuration',
           },
-          tip: '快速滑动时惯性滚动的时长，单位ms',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '快速滑动时惯性滚动的时长，单位ms',
+            'en-US': 'Duration of the momentum animation，unit ms',
+          },
         },
         setter: [
           {
@@ -276,7 +350,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '时间选择',
+      title: {
+        type: 'i18n',
+        'zh-CN': '时间选择',
+        'en-US': 'DatetimePicker',
+      },
       screenshot: './screenshots/datetime-picker.webp',
       schema: {
         componentName: 'VanDatetimePicker',

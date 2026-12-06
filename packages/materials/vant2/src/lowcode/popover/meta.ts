@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (popover); see https://vant-ui.github.io/vant/v2/#/zh-CN/popover
 const meta = {
   componentName: 'VanPopover',
-  title: '气泡弹出框',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '气泡弹出框',
+    'en-US': 'Popover',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '弹出式的气泡菜单，2.11 版本开始支持此组件。',
+    'en-US': 'Popover',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/popover',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示气泡弹出层',
-            'en-US': 'v-model',
+            'en-US': 'Whether to show Popover',
           },
-          tip: '是否展示气泡弹出层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示气泡弹出层',
+            'en-US': 'Whether to show Popover',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项列表',
-            'en-US': 'actions',
+            'en-US': 'Actions',
           },
-          tip: '选项列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项列表',
+            'en-US': 'Actions',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹出位置',
-            'en-US': 'placement',
+            'en-US': 'Placement',
           },
-          tip: '弹出位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹出位置',
+            'en-US': 'Placement',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -59,7 +88,11 @@ const meta = {
             'zh-CN': '主题风格',
             'en-US': 'theme',
           },
-          tip: '主题风格，可选值为 dark',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '主题风格，可选值为 dark',
+            'en-US': 'Theme，can be set to dark',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -73,7 +106,11 @@ const meta = {
             'zh-CN': '触发方式',
             'en-US': 'trigger',
           },
-          tip: '触发方式，可选值为 click',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发方式，可选值为 click',
+            'en-US': 'Trigger mode，can be set to click',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -84,9 +121,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '出现位置的偏移量',
-            'en-US': 'offset',
+            'en-US': 'Distance to reference',
           },
-          tip: '出现位置的偏移量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '出现位置的偏移量',
+            'en-US': 'Distance to reference',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -97,9 +138,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示遮罩层',
-            'en-US': 'overlay',
+            'en-US': 'Whether to show overlay',
           },
-          tip: '是否显示遮罩层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示遮罩层',
+            'en-US': 'Whether to show overlay',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -113,7 +158,11 @@ const meta = {
             'zh-CN': '是否在点击选项后关闭',
             'en-US': 'closeOnClickAction',
           },
-          tip: '是否在点击选项后关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击选项后关闭',
+            'en-US': 'Whether to close when clicking action',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -127,7 +176,11 @@ const meta = {
             'zh-CN': '是否在点击外部元素后关闭菜单',
             'en-US': 'closeOnClickOutside',
           },
-          tip: '是否在点击外部元素后关闭菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击外部元素后关闭菜单',
+            'en-US': 'Whether to close when clicking outside',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -141,7 +194,11 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'getContainer',
           },
-          tip: '指定挂载的节点，用法示例',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，用法示例',
+            'en-US': 'Return the mount node for Popover',
+          },
         },
         setter: [
           {
@@ -160,9 +217,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'reference',
-            'en-US': 'reference',
+            'en-US': 'Reference Element',
           },
-          tip: '触发 Popover 显示的元素内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发 Popover 显示的元素内容',
+            'en-US': 'Reference Element',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -179,33 +240,53 @@ const meta = {
       events: [
         {
           name: 'onSelect',
-          description: '点击选项时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击选项时触发',
+            'en-US': 'Emitted when an action is clicked',
+          },
           template:
-            "onSelect(extParams) {\n  // 点击选项时触发\n  console.log('onSelect', extParams)\n}",
+            "onSelect(extParams) {\n  // Emitted when an action is clicked\n  console.log('onSelect', extParams)\n}",
         },
         {
           name: 'onOpen',
-          description: '打开菜单时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开菜单时触发',
+            'en-US': 'Emitted when opening Popover',
+          },
           template:
-            "onOpen(extParams) {\n  // 打开菜单时触发\n  console.log('onOpen', extParams)\n}",
+            "onOpen(extParams) {\n  // Emitted when opening Popover\n  console.log('onOpen', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭菜单时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭菜单时触发',
+            'en-US': 'Emitted when closing Popover',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭菜单时触发\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Emitted when closing Popover\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onOpened',
-          description: '打开菜单且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开菜单且动画结束后触发',
+            'en-US': 'Emitted when Popover is opened',
+          },
           template:
-            "onOpened(extParams) {\n  // 打开菜单且动画结束后触发\n  console.log('onOpened', extParams)\n}",
+            "onOpened(extParams) {\n  // Emitted when Popover is opened\n  console.log('onOpened', extParams)\n}",
         },
         {
           name: 'onClosed',
-          description: '关闭菜单且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭菜单且动画结束后触发',
+            'en-US': 'Emitted when Popover is closed',
+          },
           template:
-            "onClosed(extParams) {\n  // 关闭菜单且动画结束后触发\n  console.log('onClosed', extParams)\n}",
+            "onClosed(extParams) {\n  // Emitted when Popover is closed\n  console.log('onClosed', extParams)\n}",
         },
       ],
       loop: true,
@@ -217,7 +298,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '气泡弹出框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '气泡弹出框',
+        'en-US': 'Popover',
+      },
       screenshot: './screenshots/popover.webp',
       schema: {
         componentName: 'VanPopover',

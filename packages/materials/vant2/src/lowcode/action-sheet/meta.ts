@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (action-sheet); see https://vant-ui.github.io/vant/v2/#/zh-CN/action-sheet
 const meta = {
   componentName: 'VanActionSheet',
-  title: '动作面板',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '动作面板',
+    'en-US': 'ActionSheet',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '底部弹起的模态面板，包含与当前情境相关的多个选项。',
+    'en-US': 'ActionSheet',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/action-sheet',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示动作面板',
-            'en-US': 'v-model',
+            'en-US': 'Whether to show ActionSheet',
           },
-          tip: '是否显示动作面板',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示动作面板',
+            'en-US': 'Whether to show ActionSheet',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '面板选项列表',
-            'en-US': 'actions',
+            'en-US': 'Options',
           },
-          tip: '面板选项列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板选项列表',
+            'en-US': 'Options',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '顶部标题',
-            'en-US': 'title',
+            'en-US': 'Title',
           },
-          tip: '顶部标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '顶部标题',
+            'en-US': 'Title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -56,9 +85,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '取消按钮文字',
-            'en-US': 'cancelText',
+            'en-US': 'Text of cancel button',
           },
-          tip: '取消按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮文字',
+            'en-US': 'Text of cancel button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -69,9 +102,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项上方的描述信息',
-            'en-US': 'description',
+            'en-US': 'Description above the options',
           },
-          tip: '选项上方的描述信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项上方的描述信息',
+            'en-US': 'Description above the options',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -84,7 +121,11 @@ const meta = {
             'zh-CN': '是否显示关闭图标',
             'en-US': 'closeable',
           },
-          tip: '是否显示关闭图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示关闭图标',
+            'en-US': 'Whether to show close icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -96,9 +137,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭图标名称或图片链接',
-            'en-US': 'closeIcon',
+            'en-US': 'Close icon name',
           },
-          tip: '关闭图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭图标名称或图片链接',
+            'en-US': 'Close icon name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -110,9 +155,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画时长',
-            'en-US': 'duration',
+            'en-US': 'Transition duration',
           },
-          tip: '动画时长，单位秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画时长，单位秒',
+            'en-US': 'Transition duration, unit second',
+          },
         },
         setter: [
           {
@@ -133,7 +182,11 @@ const meta = {
             'zh-CN': '是否显示圆角',
             'en-US': 'round',
           },
-          tip: '是否显示圆角',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示圆角',
+            'en-US': 'Whether to show round corner',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -145,9 +198,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示遮罩层',
-            'en-US': 'overlay',
+            'en-US': 'Whether to show overlay',
           },
-          tip: '是否显示遮罩层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示遮罩层',
+            'en-US': 'Whether to show overlay',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -161,7 +218,11 @@ const meta = {
             'zh-CN': '是否锁定背景滚动',
             'en-US': 'lockScroll',
           },
-          tip: '是否锁定背景滚动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否锁定背景滚动',
+            'en-US': 'Whether to lock background scroll',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -175,7 +236,11 @@ const meta = {
             'zh-CN': '是否在显示弹层时才渲染节点',
             'en-US': 'lazyRender',
           },
-          tip: '是否在显示弹层时才渲染节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在显示弹层时才渲染节点',
+            'en-US': 'Whether to lazy render util appeared',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -189,7 +254,11 @@ const meta = {
             'zh-CN': '是否在页面回退时自动关闭',
             'en-US': 'closeOnPopstate',
           },
-          tip: '是否在页面回退时自动关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在页面回退时自动关闭',
+            'en-US': 'Whether to close when popstate',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -203,7 +272,11 @@ const meta = {
             'zh-CN': '是否在点击选项后关闭',
             'en-US': 'closeOnClickAction',
           },
-          tip: '是否在点击选项后关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击选项后关闭',
+            'en-US': 'Whether to close when an action is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -217,7 +290,11 @@ const meta = {
             'zh-CN': '是否在点击遮罩层后关闭',
             'en-US': 'closeOnClickOverlay',
           },
-          tip: '是否在点击遮罩层后关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击遮罩层后关闭',
+            'en-US': 'Whether to close when overlay is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -231,7 +308,11 @@ const meta = {
             'zh-CN': '是否开启底部安全区适配',
             'en-US': 'safeAreaInsetBottom',
           },
-          tip: '是否开启底部安全区适配',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启底部安全区适配',
+            'en-US': 'Whether to enable bottom safe area adaptation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -245,7 +326,11 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'getContainer',
           },
-          tip: '指定挂载的节点，用法示例',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，用法示例',
+            'en-US': 'Return the mount node for ActionSheet',
+          },
         },
         setter: [
           {
@@ -263,9 +348,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义描述文案',
-            'en-US': 'descriptionv',
+            'en-US': 'Custom description',
           },
-          tip: '自定义描述文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义描述文案',
+            'en-US': 'Custom description',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -282,45 +371,73 @@ const meta = {
       events: [
         {
           name: 'onSelect',
-          description: '点击选项时触发，禁用或加载状态下不会触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击选项时触发，禁用或加载状态下不会触发',
+            'en-US': 'Emitted when an option is clicked',
+          },
           template:
-            "onSelect(extParams) {\n  // 点击选项时触发，禁用或加载状态下不会触发\n  console.log('onSelect', extParams)\n}",
+            "onSelect(extParams) {\n  // Emitted when an option is clicked\n  console.log('onSelect', extParams)\n}",
         },
         {
           name: 'onCancel',
-          description: '点击取消按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击取消按钮时触发',
+            'en-US': 'Emitted when the cancel button is clicked',
+          },
           template:
-            "onCancel(extParams) {\n  // 点击取消按钮时触发\n  console.log('onCancel', extParams)\n}",
+            "onCancel(extParams) {\n  // Emitted when the cancel button is clicked\n  console.log('onCancel', extParams)\n}",
         },
         {
           name: 'onOpen',
-          description: '打开面板时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开面板时触发',
+            'en-US': 'Emitted when opening ActionSheet',
+          },
           template:
-            "onOpen(extParams) {\n  // 打开面板时触发\n  console.log('onOpen', extParams)\n}",
+            "onOpen(extParams) {\n  // Emitted when opening ActionSheet\n  console.log('onOpen', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭面板时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭面板时触发',
+            'en-US': 'Emitted when closing ActionSheet',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭面板时触发\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Emitted when closing ActionSheet\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onOpened',
-          description: '打开面板且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开面板且动画结束后触发',
+            'en-US': 'Emitted when ActionSheet is opened',
+          },
           template:
-            "onOpened(extParams) {\n  // 打开面板且动画结束后触发\n  console.log('onOpened', extParams)\n}",
+            "onOpened(extParams) {\n  // Emitted when ActionSheet is opened\n  console.log('onOpened', extParams)\n}",
         },
         {
           name: 'onClosed',
-          description: '关闭面板且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭面板且动画结束后触发',
+            'en-US': 'Emitted when ActionSheet is closed',
+          },
           template:
-            "onClosed(extParams) {\n  // 关闭面板且动画结束后触发\n  console.log('onClosed', extParams)\n}",
+            "onClosed(extParams) {\n  // Emitted when ActionSheet is closed\n  console.log('onClosed', extParams)\n}",
         },
         {
           name: 'onClick-overlay',
-          description: '点击遮罩层时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击遮罩层时触发',
+            'en-US': 'Emitted when overlay is clicked',
+          },
           template:
-            "onClickOverlay(extParams) {\n  // 点击遮罩层时触发\n  console.log('onClickOverlay', extParams)\n}",
+            "onClickOverlay(extParams) {\n  // Emitted when overlay is clicked\n  console.log('onClickOverlay', extParams)\n}",
         },
       ],
       loop: true,
@@ -333,7 +450,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '动作面板',
+      title: {
+        type: 'i18n',
+        'zh-CN': '动作面板',
+        'en-US': 'ActionSheet',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanActionSheet',

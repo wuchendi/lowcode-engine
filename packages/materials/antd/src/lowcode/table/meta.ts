@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (table); see https://ant.design/components/table-cn
 const meta = {
   componentName: 'Table',
-  title: '表格',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '表格',
+    'en-US': 'Table',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '展示行列数据。',
+    'en-US': 'A table displays rows of data.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/table-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '是否展示外边框和列边框',
             'en-US': 'bordered',
           },
-          tip: '是否展示外边框和列边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示外边框和列边框',
+            'en-US': 'Whether to show all table borders',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,12 @@ const meta = {
             'zh-CN': '统一列配置',
             'en-US': 'column',
           },
-          tip: '统一列配置，仅在单列未声明同名属性时生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '统一列配置，仅在单列未声明同名属性时生效',
+            'en-US':
+              'Shared props applied to columns when the same property is not defined on the column itself',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表格列的配置描述',
-            'en-US': 'columns',
+            'en-US': 'Columns of table',
           },
-          tip: '表格列的配置描述，具体项见下表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格列的配置描述，具体项见下表',
+            'en-US': 'Columns of table',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -58,7 +88,13 @@ const meta = {
             'zh-CN': '覆盖默认的 table 元素',
             'en-US': 'components',
           },
-          tip: '覆盖默认的 table 元素，包括通过 ExpandIcon 自定义行展开和全部展开图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '覆盖默认的 table 元素，包括通过 ExpandIcon 自定义行展开和全部展开图标',
+            'en-US':
+              'Override default table elements, including row and expand-all icons through ExpandIcon',
+          },
         },
         setter: [
           {
@@ -82,7 +118,11 @@ const meta = {
             'zh-CN': '数据数组',
             'en-US': 'dataSource',
           },
-          tip: '数据数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数据数组',
+            'en-US': 'Data record array to be displayed',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -93,9 +133,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '配置展开属性',
-            'en-US': 'expandable',
+            'en-US': 'Config expandable content',
           },
-          tip: '配置展开属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '配置展开属性',
+            'en-US': 'Config expandable content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -106,9 +150,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表格尾部',
-            'en-US': 'footer',
+            'en-US': 'Table footer renderer',
           },
-          tip: '表格尾部',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格尾部',
+            'en-US': 'Table footer renderer',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -121,7 +169,11 @@ const meta = {
             'zh-CN': '表格内各类浮层的渲染节点',
             'en-US': 'getPopupContainer',
           },
-          tip: '设置表格内各类浮层的渲染节点，如筛选菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置表格内各类浮层的渲染节点，如筛选菜单',
+            'en-US': 'The render container of dropdowns in table',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -132,9 +184,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '页面是否加载中',
-            'en-US': 'loading',
+            'en-US': 'Loading status of table',
           },
-          tip: '页面是否加载中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '页面是否加载中',
+            'en-US': 'Loading status of table',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -148,7 +204,11 @@ const meta = {
             'zh-CN': '默认文案设置',
             'en-US': 'locale',
           },
-          tip: '默认文案设置，目前包括排序、过滤、空数据文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认文案设置，目前包括排序、过滤、空数据文案',
+            'en-US': 'The i18n text including filter, sort, empty text, etc',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -159,9 +219,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '分页器',
-            'en-US': 'pagination',
+            'en-US': 'Config of pagination',
           },
-          tip: '分页器，参考配置项或 pagination 文档，设为 false 时不展示和进行分页',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '分页器，参考配置项或 pagination 文档，设为 false 时不展示和进行分页',
+            'en-US':
+              'Config of pagination. You can ref table pagination config or full pagination document, hide it by setting it to false',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -172,9 +238,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表格行的类名',
-            'en-US': 'rowClassName',
+            'en-US': "Row's className",
           },
-          tip: '表格行的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格行的类名',
+            'en-US': "Row's className",
+          },
         },
         setter: [
           {
@@ -195,9 +265,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表格行 key 的取值',
-            'en-US': 'rowKey',
+            'en-US': "Row's unique key",
           },
-          tip: '表格行 key 的取值，可以是字符串或一个函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格行 key 的取值，可以是字符串或一个函数',
+            'en-US':
+              "Row's unique key, could be a string or function that returns a string",
+          },
         },
         setter: [
           {
@@ -219,9 +294,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表格行是否可选择',
-            'en-US': 'rowSelection',
+            'en-US': 'Row selection config',
           },
-          tip: '表格行是否可选择，配置项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格行是否可选择，配置项',
+            'en-US': 'Row selection config',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -232,9 +311,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'rowHoverable',
-            'en-US': 'rowHoverable',
+            'en-US': 'Row hover',
           },
-          tip: '表格行是否开启 hover 交互',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格行是否开启 hover 交互',
+            'en-US': 'Row hover',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -248,7 +331,11 @@ const meta = {
             'zh-CN': '表格是否可滚动',
             'en-US': 'scroll',
           },
-          tip: '表格是否可滚动，也可以指定滚动区域的宽、高，配置项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格是否可滚动，也可以指定滚动区域的宽、高，配置项',
+            'en-US': 'Whether the table can be scrollable, config',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -261,7 +348,11 @@ const meta = {
             'zh-CN': '是否显示表头',
             'en-US': 'showHeader',
           },
-          tip: '是否显示表头',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示表头',
+            'en-US': 'Whether to show table header',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -275,7 +366,13 @@ const meta = {
             'zh-CN': 'showSorterTooltip',
             'en-US': 'showSorterTooltip',
           },
-          tip: '表头是否显示下一次排序的 tooltip 提示。当参数类型为对象时，将被设置为 Tooltip 的属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表头是否显示下一次排序的 tooltip 提示。当参数类型为对象时，将被设置为 Tooltip 的属性',
+            'en-US':
+              'The header show next sorter direction tooltip. It will be set as the property of Tooltip if its type is object',
+          },
         },
         setter: [
           {
@@ -293,9 +390,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表格大小',
-            'en-US': 'size',
+            'en-US': 'Size of table',
           },
-          tip: '表格大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格大小',
+            'en-US': 'Size of table',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -325,9 +426,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '支持的排序方式',
-            'en-US': 'sortDirections',
+            'en-US': 'Supported sort way',
           },
-          tip: '支持的排序方式，取值为 ascend descend',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持的排序方式，取值为 ascend descend',
+            'en-US': 'Supported sort way, could be ascend, descend',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -340,7 +445,11 @@ const meta = {
             'zh-CN': '粘性头部和滚动条',
             'en-US': 'sticky',
           },
-          tip: '设置粘性头部和滚动条',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置粘性头部和滚动条',
+            'en-US': 'Set sticky header and scroll bar',
+          },
         },
         setter: [
           {
@@ -358,9 +467,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '总结栏',
-            'en-US': 'summary',
+            'en-US': 'Summary content',
           },
-          tip: '总结栏',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '总结栏',
+            'en-US': 'Summary content',
+          },
         },
         setter: [
           {
@@ -384,7 +497,12 @@ const meta = {
             'zh-CN': 'tableLayout',
             'en-US': 'tableLayout',
           },
-          tip: '表格元素的 table-layout 属性，设为 fixed 表示内容不会影响列的布局',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表格元素的 table-layout 属性，设为 fixed 表示内容不会影响列的布局',
+            'en-US': 'The table-layout attribute of table element',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -409,9 +527,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表格标题',
-            'en-US': 'title',
+            'en-US': 'Table title renderer',
           },
-          tip: '表格标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表格标题',
+            'en-US': 'Table title renderer',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -422,9 +544,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '支持虚拟列表',
-            'en-US': 'virtual',
+            'en-US': 'Support virtual list',
           },
-          tip: '支持虚拟列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持虚拟列表',
+            'en-US': 'Support virtual list',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -436,27 +562,45 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '分页、排序、筛选变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '分页、排序、筛选变化时触发',
+            'en-US':
+              'Callback executed when pagination, filters or sorter is changed',
+          },
           template:
-            "onChange(...args) {\n  // 分页、排序、筛选变化时触发\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback executed when pagination, filters or sorter is changed\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onHeaderRow',
-          description: '设置头部行属性',
+          description: {
+            type: 'i18n',
+            'zh-CN': '设置头部行属性',
+            'en-US': 'Set props on per header row',
+          },
           template:
-            "onHeaderRow(...args) {\n  // 设置头部行属性\n  console.log('onHeaderRow', ...args)\n}",
+            "onHeaderRow(...args) {\n  // Set props on per header row\n  console.log('onHeaderRow', ...args)\n}",
         },
         {
           name: 'onRow',
-          description: '设置行属性',
+          description: {
+            type: 'i18n',
+            'zh-CN': '设置行属性',
+            'en-US': 'Set props on per row',
+          },
           template:
-            "onRow(...args) {\n  // 设置行属性\n  console.log('onRow', ...args)\n}",
+            "onRow(...args) {\n  // Set props on per row\n  console.log('onRow', ...args)\n}",
         },
         {
           name: 'onScroll',
-          description: '表单内容滚动时触发（虚拟滚动下只有垂直滚动会触发事件）',
+          description: {
+            type: 'i18n',
+            'zh-CN': '表单内容滚动时触发（虚拟滚动下只有垂直滚动会触发事件）',
+            'en-US':
+              'Triggered when the table body is scrolled. Note that only vertical scrolling will trigger the event when virtual',
+          },
           template:
-            "onScroll(...args) {\n  // 表单内容滚动时触发（虚拟滚动下只有垂直滚动会触发事件）\n  console.log('onScroll', ...args)\n}",
+            "onScroll(...args) {\n  // Triggered when the table body is scrolled. Note that only vertical scrolling will trigger the event when virtual\n  console.log('onScroll', ...args)\n}",
         },
       ],
       loop: true,
@@ -466,7 +610,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '表格',
+      title: {
+        type: 'i18n',
+        'zh-CN': '表格',
+        'en-US': 'Table',
+      },
       screenshot: './screenshots/table.webp',
       schema: {
         componentName: 'Table',

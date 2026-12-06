@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (badge); see https://element-plus.org/zh-CN/component/badge.html
 const meta = {
   componentName: 'ElBadge',
-  title: '徽章',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '徽章',
+    'en-US': 'Badge',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '按钮和图标上的数字或状态标记。',
+    'en-US': 'A number or status mark on buttons and icons.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/badge.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示值',
-            'en-US': 'value',
+            'en-US': 'Display value',
           },
-          tip: '显示值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示值',
+            'en-US': 'display value.',
+          },
         },
         setter: [
           {
@@ -36,9 +57,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最大值',
-            'en-US': 'max',
+            'en-US': 'Maximum value',
           },
-          tip: '最大值，超过最大值会显示 {max}+。只有当 value 是数字类型时起作用。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '最大值，超过最大值会显示 {max}+。只有当 value 是数字类型时起作用。',
+            'en-US':
+              'maximum value, shows {max}+ when exceeded. Only works if value is a number.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -52,7 +79,11 @@ const meta = {
             'zh-CN': '是否显示小圆点',
             'en-US': 'isDot',
           },
-          tip: '是否显示小圆点。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示小圆点。',
+            'en-US': 'if a little dot is displayed.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -64,9 +95,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否隐藏 Badge',
-            'en-US': 'hidden',
+            'en-US': 'Hidden badge',
           },
-          tip: '是否隐藏 Badge。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否隐藏 Badge。',
+            'en-US': 'hidden badge.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -78,9 +113,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'badge 类型',
-            'en-US': 'type',
+            'en-US': 'Badge type',
           },
-          tip: 'badge 类型。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'badge 类型。',
+            'en-US': 'badge type.',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -120,7 +159,11 @@ const meta = {
             'zh-CN': 'showZero',
             'en-US': 'showZero',
           },
-          tip: 'Whether to show badge when value is zero.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Whether to show badge when value is zero.',
+            'en-US': 'Whether to show badge when value is zero.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -134,7 +177,11 @@ const meta = {
             'zh-CN': 'color',
             'en-US': 'color',
           },
-          tip: 'background color of the dot',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'background color of the dot',
+            'en-US': 'background color of the dot',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -145,9 +192,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'offset',
-            'en-US': 'offset',
+            'en-US': 'Offset of badge',
           },
-          tip: 'offset of badge',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'offset of badge',
+            'en-US': 'offset of badge',
+          },
         },
         setter: [
           {
@@ -165,9 +216,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'badgeStyle',
-            'en-US': 'badgeStyle',
+            'en-US': 'Custom style of badge',
           },
-          tip: 'custom style of badge',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'custom style of badge',
+            'en-US': 'custom style of badge',
+          },
         },
         setter: [
           {
@@ -185,9 +240,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'badgeClass',
-            'en-US': 'badgeClass',
+            'en-US': 'Custom class of badge',
           },
-          tip: 'custom class of badge',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'custom class of badge',
+            'en-US': 'custom class of badge',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -198,9 +257,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'content',
-            'en-US': 'content',
+            'en-US': 'Customize badge content',
           },
-          tip: 'customize badge content',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'customize badge content',
+            'en-US': 'customize badge content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -222,7 +285,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '徽章',
+      title: {
+        type: 'i18n',
+        'zh-CN': '徽章',
+        'en-US': 'Badge',
+      },
       screenshot: './screenshots/badge.webp',
       schema: {
         componentName: 'ElBadge',

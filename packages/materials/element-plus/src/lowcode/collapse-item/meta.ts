@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (collapse); see https://element-plus.org/zh-CN/component/collapse.html
 const meta = {
   componentName: 'ElCollapseItem',
-  title: '折叠面板 CollapseItem',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '折叠面板 CollapseItem',
+    'en-US': 'Collapse CollapseItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/collapse.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '唯一标志符',
             'en-US': 'name',
           },
-          tip: '唯一标志符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '唯一标志符',
+            'en-US': 'unique identification of the panel',
+          },
         },
         setter: [
           {
@@ -36,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '面板标题',
-            'en-US': 'title',
+            'en-US': 'Title of the panel',
           },
-          tip: '面板标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板标题',
+            'en-US': 'title of the panel',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -51,7 +71,11 @@ const meta = {
             'zh-CN': 'icon',
             'en-US': 'icon',
           },
-          tip: 'icon of the collapse item',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'icon of the collapse item',
+            'en-US': 'icon of the collapse item',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -63,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disable the collapse item',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'disable the collapse item',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -88,7 +116,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '折叠面板 CollapseItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '折叠面板 CollapseItem',
+        'en-US': 'Collapse CollapseItem',
+      },
       screenshot: './screenshots/collapse-item.webp',
       schema: {
         componentName: 'ElCollapseItem',

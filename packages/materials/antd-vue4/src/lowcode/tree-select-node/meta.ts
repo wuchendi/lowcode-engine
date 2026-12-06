@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (tree-select); see https://antdv.com/components/tree-select-cn
 const meta = {
   componentName: 'ATreeSelectNode',
-  title: '树选择 TreeSelectNode',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '树选择 TreeSelectNode',
+    'en-US': 'TreeSelect TreeSelectNode',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://antdv.com/components/tree-select-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disabled or not',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Disabled or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +48,11 @@ const meta = {
             'zh-CN': '树节点显示的内容',
             'en-US': 'title',
           },
-          tip: '树节点显示的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '树节点显示的内容',
+            'en-US': 'Content showed on the treeNodes',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -58,7 +78,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '树选择 TreeSelectNode',
+      title: {
+        type: 'i18n',
+        'zh-CN': '树选择 TreeSelectNode',
+        'en-US': 'TreeSelect TreeSelectNode',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ATreeSelectNode',

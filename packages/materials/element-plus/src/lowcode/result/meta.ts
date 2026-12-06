@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (result); see https://element-plus.org/zh-CN/component/result.html
 const meta = {
   componentName: 'ElResult',
-  title: '结果',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '结果',
+    'en-US': 'Result',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于对用户的操作结果或者异常状态做反馈。',
+    'en-US':
+      "Used to give feedback on the result of user's operation or access exception.",
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/result.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'result 组件的标题',
-            'en-US': 'title',
+            'en-US': 'Title of result',
           },
-          tip: 'result 组件的标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'result 组件的标题',
+            'en-US': 'title of result',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'result 组件的副标题',
-            'en-US': 'subTitle',
+            'en-US': 'Sub title of result',
           },
-          tip: 'result 组件的副标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'result 组件的副标题',
+            'en-US': 'sub title of result',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'result 组件的图标类型',
-            'en-US': 'icon',
+            'en-US': 'Icon type of result',
           },
-          tip: 'result 组件的图标类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'result 组件的图标类型',
+            'en-US': 'icon type of result',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -84,7 +114,11 @@ const meta = {
             'zh-CN': 'sub-title',
             'en-US': 'sub-title',
           },
-          tip: 'content as result sub title',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content as result sub title',
+            'en-US': 'content as result sub title',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -102,7 +136,11 @@ const meta = {
             'zh-CN': 'extra',
             'en-US': 'extra',
           },
-          tip: 'content as result extra area',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content as result extra area',
+            'en-US': 'content as result extra area',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -124,7 +162,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '结果',
+      title: {
+        type: 'i18n',
+        'zh-CN': '结果',
+        'en-US': 'Result',
+      },
       screenshot: './screenshots/result.webp',
       schema: {
         componentName: 'ElResult',

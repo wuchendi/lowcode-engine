@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (dropdown-menu); see https://vant-ui.github.io/vant/#/zh-CN/dropdown-menu
 const meta = {
   componentName: 'VanDropdownItem',
-  title: '下拉菜单 DropdownItem',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '下拉菜单 DropdownItem',
+    'en-US': 'DropdownMenu DropdownItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/dropdown-menu',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前选中项对应的 value',
-            'en-US': 'v-model',
+            'en-US': 'Value of current option',
           },
-          tip: '当前选中项对应的 value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前选中项对应的 value',
+            'en-US': 'Value of current option',
+          },
         },
         setter: [
           {
@@ -36,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单项标题',
-            'en-US': 'title',
+            'en-US': 'Item title',
           },
-          tip: '菜单项标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单项标题',
+            'en-US': 'Item title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -49,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项数组',
-            'en-US': 'options',
+            'en-US': 'Options',
           },
-          tip: '选项数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项数组',
+            'en-US': 'Options',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -64,7 +88,11 @@ const meta = {
             'zh-CN': '是否禁用菜单',
             'en-US': 'disabled',
           },
-          tip: '是否禁用菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用菜单',
+            'en-US': 'Whether to disable dropdown item',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -78,7 +106,11 @@ const meta = {
             'zh-CN': 'lazyRender',
             'en-US': 'lazyRender',
           },
-          tip: '是否在首次展开时才渲染菜单内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在首次展开时才渲染菜单内容',
+            'en-US': 'Whether to lazy render util opened',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -90,9 +122,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题额外类名',
-            'en-US': 'titleClass',
+            'en-US': 'Title class',
           },
-          tip: '标题额外类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题额外类名',
+            'en-US': 'Title class',
+          },
         },
         setter: [
           {
@@ -112,7 +148,12 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'teleport',
           },
-          tip: '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+            'en-US':
+              'Specifies a target element where DropdownItem will be mounted',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -124,33 +165,53 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '点击选项导致 value 变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击选项导致 value 变化时触发',
+            'en-US': 'Emitted select option and value changed',
+          },
           template:
-            "onChange(extParams) {\n  // 点击选项导致 value 变化时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted select option and value changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onOpen',
-          description: '打开菜单栏时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开菜单栏时触发',
+            'en-US': 'Emitted when opening menu',
+          },
           template:
-            "onOpen(extParams) {\n  // 打开菜单栏时触发\n  console.log('onOpen', extParams)\n}",
+            "onOpen(extParams) {\n  // Emitted when opening menu\n  console.log('onOpen', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭菜单栏时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭菜单栏时触发',
+            'en-US': 'Emitted when closing menu',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭菜单栏时触发\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Emitted when closing menu\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onOpened',
-          description: '打开菜单栏且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '打开菜单栏且动画结束后触发',
+            'en-US': 'Emitted when menu is opened',
+          },
           template:
-            "onOpened(extParams) {\n  // 打开菜单栏且动画结束后触发\n  console.log('onOpened', extParams)\n}",
+            "onOpened(extParams) {\n  // Emitted when menu is opened\n  console.log('onOpened', extParams)\n}",
         },
         {
           name: 'onClosed',
-          description: '关闭菜单栏且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭菜单栏且动画结束后触发',
+            'en-US': 'Emitted when menu is closed',
+          },
           template:
-            "onClosed(extParams) {\n  // 关闭菜单栏且动画结束后触发\n  console.log('onClosed', extParams)\n}",
+            "onClosed(extParams) {\n  // Emitted when menu is closed\n  console.log('onClosed', extParams)\n}",
         },
       ],
       loop: true,
@@ -164,7 +225,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '下拉菜单 DropdownItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '下拉菜单 DropdownItem',
+        'en-US': 'DropdownMenu DropdownItem',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanDropdownItem',

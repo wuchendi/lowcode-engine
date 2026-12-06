@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (card); see https://vant-ui.github.io/vant/v2/#/zh-CN/card
 const meta = {
   componentName: 'VanCard',
-  title: '商品卡片',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '商品卡片',
+    'en-US': 'Card',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '商品卡片，用于展示商品的图片、价格等信息。',
+    'en-US': 'Card',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/card',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧图片 URL',
-            'en-US': 'thumb',
+            'en-US': 'Left thumb image URL',
           },
-          tip: '左侧图片 URL',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧图片 URL',
+            'en-US': 'Left thumb image URL',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'Title',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'Title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '描述',
-            'en-US': 'desc',
+            'en-US': 'Description',
           },
-          tip: '描述',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '描述',
+            'en-US': 'Description',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -55,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片角标',
-            'en-US': 'tag',
+            'en-US': 'Tag',
           },
-          tip: '图片角标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片角标',
+            'en-US': 'Tag',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -68,9 +101,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品数量',
-            'en-US': 'num',
+            'en-US': 'Number',
           },
-          tip: '商品数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品数量',
+            'en-US': 'number',
+          },
         },
         setter: [
           {
@@ -88,9 +125,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品价格',
-            'en-US': 'price',
+            'en-US': 'Price',
           },
-          tip: '商品价格',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品价格',
+            'en-US': 'Price',
+          },
         },
         setter: [
           {
@@ -108,9 +149,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '商品划线原价',
-            'en-US': 'originPrice',
+            'en-US': 'Origin price',
           },
-          tip: '商品划线原价',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '商品划线原价',
+            'en-US': 'Origin price',
+          },
         },
         setter: [
           {
@@ -130,7 +175,11 @@ const meta = {
             'zh-CN': '内容是否垂直居中',
             'en-US': 'centered',
           },
-          tip: '内容是否垂直居中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '内容是否垂直居中',
+            'en-US': 'Whether content vertical centered',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -142,9 +191,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '货币符号',
-            'en-US': 'currency',
+            'en-US': 'Currency symbol',
           },
-          tip: '货币符号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '货币符号',
+            'en-US': 'Currency symbol',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -155,9 +208,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击左侧图片后跳转的链接地址',
-            'en-US': 'thumbLink',
+            'en-US': 'Thumb link URL',
           },
-          tip: '点击左侧图片后跳转的链接地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击左侧图片后跳转的链接地址',
+            'en-US': 'Thumb link URL',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -170,7 +227,12 @@ const meta = {
             'zh-CN': '是否开启图片懒加载',
             'en-US': 'lazyLoad',
           },
-          tip: '是否开启图片懒加载，须配合 Lazyload 组件使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启图片懒加载，须配合 Lazyload 组件使用',
+            'en-US':
+              'Whether to enable thumb lazy load，should register Lazyload component',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -182,9 +244,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义商品原价',
-            'en-US': 'origin-price',
+            'en-US': 'Custom origin price',
           },
-          tip: '自定义商品原价',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义商品原价',
+            'en-US': 'Custom origin price',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -200,9 +266,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义价格上方区域',
-            'en-US': 'price-top',
+            'en-US': 'Custom price top',
           },
-          tip: '自定义价格上方区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义价格上方区域',
+            'en-US': 'Custom price top',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -218,9 +288,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义价格下方区域',
-            'en-US': 'bottom',
+            'en-US': 'Custom price bottom',
           },
-          tip: '自定义价格下方区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义价格下方区域',
+            'en-US': 'Custom price bottom',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -236,9 +310,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义描述下方标签区域',
-            'en-US': 'tags',
+            'en-US': 'Custom tags',
           },
-          tip: '自定义描述下方标签区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义描述下方标签区域',
+            'en-US': 'Custom tags',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -254,9 +332,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义右下角内容',
-            'en-US': 'footer',
+            'en-US': 'Custom footer',
           },
-          tip: '自定义右下角内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义右下角内容',
+            'en-US': 'Custom footer',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -273,15 +355,23 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Emitted when component is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when component is clicked\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onClick-thumb',
-          description: '点击自定义图片时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击自定义图片时触发',
+            'en-US': 'Emitted when thumb is clicked',
+          },
           template:
-            "onClickThumb(extParams) {\n  // 点击自定义图片时触发\n  console.log('onClickThumb', extParams)\n}",
+            "onClickThumb(extParams) {\n  // Emitted when thumb is clicked\n  console.log('onClickThumb', extParams)\n}",
         },
       ],
       loop: true,
@@ -291,7 +381,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '商品卡片',
+      title: {
+        type: 'i18n',
+        'zh-CN': '商品卡片',
+        'en-US': 'Card',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanCard',

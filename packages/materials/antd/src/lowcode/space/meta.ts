@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (space); see https://ant.design/components/space-cn
 const meta = {
   componentName: 'Space',
-  title: '间距',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '间距',
+    'en-US': 'Space',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '设置组件之间的间距。',
+    'en-US': 'Set components spacing.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://ant.design/components/space-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '对齐方式',
-            'en-US': 'align',
+            'en-US': 'Align items',
           },
-          tip: '对齐方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '对齐方式',
+            'en-US': 'Align items',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -55,9 +76,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距方向',
-            'en-US': 'orientation',
+            'en-US': 'The space direction',
           },
-          tip: '间距方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间距方向',
+            'en-US': 'The space direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -83,9 +108,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距大小',
-            'en-US': 'size',
+            'en-US': 'The space size',
           },
-          tip: '间距大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间距大小',
+            'en-US': 'The space size',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -97,9 +126,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '分隔符',
-            'en-US': 'separator',
+            'en-US': 'Separator',
           },
-          tip: '设置分隔符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置分隔符',
+            'en-US': 'Set separator',
+          },
         },
         setter: [
           {
@@ -121,9 +154,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否垂直',
-            'en-US': 'vertical',
+            'en-US': 'Orientation',
           },
-          tip: '是否垂直，和 orientation 同时配置以 orientation 优先',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否垂直，和 orientation 同时配置以 orientation 优先',
+            'en-US':
+              'Orientation, Simultaneously configure with orientation and prioritize orientation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -135,9 +173,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否自动换行',
-            'en-US': 'wrap',
+            'en-US': 'Auto wrap line',
           },
-          tip: '是否自动换行，仅在 horizontal 时有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动换行，仅在 horizontal 时有效',
+            'en-US': 'Auto wrap line, when horizontal effective',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -157,7 +199,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '间距',
+      title: {
+        type: 'i18n',
+        'zh-CN': '间距',
+        'en-US': 'Space',
+      },
       screenshot: './screenshots/space.webp',
       schema: {
         componentName: 'Space',

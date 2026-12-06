@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (page-header); see https://element-plus.org/zh-CN/component/page-header.html
 const meta = {
   componentName: 'ElPageHeader',
-  title: '页头',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '页头',
+    'en-US': 'Page',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '如果页面的路径比较简单，推荐使用页头组件而非面包屑组件。',
+    'en-US':
+      'If path of the page is simple, it is recommended to use PageHeader instead of the Breadcrumb.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/page-header.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,11 @@ const meta = {
             'zh-CN': 'icon',
             'en-US': 'icon',
           },
-          tip: 'Page Header 的图标 Icon 组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Page Header 的图标 Icon 组件',
+            'en-US': 'icon component of page header',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -32,7 +54,12 @@ const meta = {
             'zh-CN': 'title',
             'en-US': 'title',
           },
-          tip: 'Page Header 的主标题，默认是 Back (内置 a11y)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Page Header 的主标题，默认是 Back (内置 a11y)',
+            'en-US':
+              'main title of page header, default is Back that built-in a11y',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +70,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'content',
-            'en-US': 'content',
+            'en-US': 'Content of page header',
           },
-          tip: 'Page Header 的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Page Header 的内容',
+            'en-US': 'content of page header',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -56,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'extra',
+            'en-US': 'Extra',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'extra',
             'en-US': 'extra',
           },
-          tip: 'extra',
         },
         setter: {
           componentName: 'SlotSetter',
@@ -74,9 +109,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'breadcrumb',
-            'en-US': 'breadcrumb',
+            'en-US': 'Content as breadcrumb',
           },
-          tip: 'content as breadcrumb',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content as breadcrumb',
+            'en-US': 'content as breadcrumb',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -93,7 +132,11 @@ const meta = {
       events: [
         {
           name: 'onBack',
-          description: 'triggers when right side is clicked',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'triggers when right side is clicked',
+            'en-US': 'triggers when right side is clicked',
+          },
           template:
             "onBack(...args, extParams) {\n  // triggers when right side is clicked\n  console.log('onBack', ...args)\n}",
         },
@@ -107,7 +150,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '页头',
+      title: {
+        type: 'i18n',
+        'zh-CN': '页头',
+        'en-US': 'Page',
+      },
       screenshot: './screenshots/page-header.webp',
       schema: {
         componentName: 'ElPageHeader',

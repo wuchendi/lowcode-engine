@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (nav-bar); see https://vant-ui.github.io/vant/v2/#/zh-CN/nav-bar
 const meta = {
   componentName: 'VanNavBar',
-  title: '导航栏',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '导航栏',
+    'en-US': 'NavBar',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/nav-bar',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'Title',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'Title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧文案',
-            'en-US': 'leftText',
+            'en-US': 'Left Text',
           },
-          tip: '左侧文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧文案',
+            'en-US': 'Left Text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +62,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '右侧文案',
-            'en-US': 'rightText',
+            'en-US': 'Right Text',
           },
-          tip: '右侧文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '右侧文案',
+            'en-US': 'Right Text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +81,11 @@ const meta = {
             'zh-CN': '是否显示左侧箭头',
             'en-US': 'leftArrow',
           },
-          tip: '是否显示左侧箭头',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示左侧箭头',
+            'en-US': 'Whether to show left arrow',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,7 +99,11 @@ const meta = {
             'zh-CN': '是否显示下边框',
             'en-US': 'border',
           },
-          tip: '是否显示下边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示下边框',
+            'en-US': 'Whether to show bottom border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -83,9 +115,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否固定在顶部',
-            'en-US': 'fixed',
+            'en-US': 'Whether to fixed top',
           },
-          tip: '是否固定在顶部',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否固定在顶部',
+            'en-US': 'Whether to fixed top',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -99,7 +135,11 @@ const meta = {
             'zh-CN': '固定在顶部时',
             'en-US': 'placeholder',
           },
-          tip: '固定在顶部时，是否在标签位置生成一个等高的占位元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '固定在顶部时，是否在标签位置生成一个等高的占位元素',
+            'en-US': 'Whether to generate a placeholder element when fixed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -111,9 +151,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '导航栏 z-index',
-            'en-US': 'zIndex',
+            'en-US': 'Z-index',
           },
-          tip: '导航栏 z-index',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '导航栏 z-index',
+            'en-US': 'Z-index',
+          },
         },
         setter: [
           {
@@ -134,7 +178,11 @@ const meta = {
             'zh-CN': '是否开启顶部安全区适配',
             'en-US': 'safeAreaInsetTop',
           },
-          tip: '是否开启顶部安全区适配',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启顶部安全区适配',
+            'en-US': 'Whether to enable top safe area adaptation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -146,9 +194,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义左侧区域内容',
-            'en-US': 'left',
+            'en-US': 'Custom left side content',
           },
-          tip: '自定义左侧区域内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义左侧区域内容',
+            'en-US': 'Custom left side content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -164,9 +216,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义右侧区域内容',
-            'en-US': 'right',
+            'en-US': 'Custom right side content',
           },
-          tip: '自定义右侧区域内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义右侧区域内容',
+            'en-US': 'Custom right side content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -183,15 +239,23 @@ const meta = {
       events: [
         {
           name: 'onClick-left',
-          description: '点击左侧按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击左侧按钮时触发',
+            'en-US': 'Emitted when the left button is clicked',
+          },
           template:
-            "onClickLeft(extParams) {\n  // 点击左侧按钮时触发\n  console.log('onClickLeft', extParams)\n}",
+            "onClickLeft(extParams) {\n  // Emitted when the left button is clicked\n  console.log('onClickLeft', extParams)\n}",
         },
         {
           name: 'onClick-right',
-          description: '点击右侧按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击右侧按钮时触发',
+            'en-US': 'Emitted when the right button is clicked',
+          },
           template:
-            "onClickRight(extParams) {\n  // 点击右侧按钮时触发\n  console.log('onClickRight', extParams)\n}",
+            "onClickRight(extParams) {\n  // Emitted when the right button is clicked\n  console.log('onClickRight', extParams)\n}",
         },
       ],
       loop: true,
@@ -201,7 +265,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '导航栏',
+      title: {
+        type: 'i18n',
+        'zh-CN': '导航栏',
+        'en-US': 'NavBar',
+      },
       screenshot: './screenshots/nav-bar.webp',
       schema: {
         componentName: 'VanNavBar',

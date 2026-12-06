@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (steps); see https://element-plus.org/zh-CN/component/steps.html
 const meta = {
   componentName: 'ElStep',
-  title: '步骤条 Step',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '步骤条 Step',
+    'en-US': 'Steps Step',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/steps.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'Step title',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'step title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '描述文案',
-            'en-US': 'description',
+            'en-US': 'Step description',
           },
-          tip: '描述文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '描述文案',
+            'en-US': 'step description',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +62,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Step 组件的自定义图标',
-            'en-US': 'icon',
+            'en-US': 'Step custom icon',
           },
-          tip: 'Step 组件的自定义图标。也支持 slot 方式写入',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Step 组件的自定义图标。也支持 slot 方式写入',
+            'en-US':
+              'step custom icon. Icons can be passed via named slot as well',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -54,10 +79,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置当前步骤的状态',
-            'en-US': 'status',
+            'zh-CN': '当前步骤的状态',
+            'en-US': 'Current status',
           },
-          tip: '设置当前步骤的状态，不设置则根据 steps 确定状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置当前步骤的状态，不设置则根据 steps 确定状态',
+            'en-US':
+              'current status. It will be automatically set by Steps if not configured.',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -104,7 +134,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '步骤条 Step',
+      title: {
+        type: 'i18n',
+        'zh-CN': '步骤条 Step',
+        'en-US': 'Steps Step',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElStep',

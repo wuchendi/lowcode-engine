@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (skeleton); see https://ant.design/components/skeleton-cn
 const meta = {
   componentName: 'Skeleton.Input',
-  title: '骨架屏 Input',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '骨架屏 Input',
+    'en-US': 'Skeleton Input',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://ant.design/components/skeleton-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示动画效果',
-            'en-US': 'active',
+            'en-US': 'Show animation effect',
           },
-          tip: '是否展示动画效果',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示动画效果',
+            'en-US':
+              'Show animation effect, only valid when used avatar independently',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +47,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框的大小',
-            'en-US': 'size',
+            'en-US': 'The size of avatar',
           },
-          tip: '设置输入框的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置输入框的大小',
+            'en-US': 'Set the size of avatar',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -68,7 +89,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '骨架屏 Input',
+      title: {
+        type: 'i18n',
+        'zh-CN': '骨架屏 Input',
+        'en-US': 'Skeleton Input',
+      },
       screenshot: './screenshots/skeleton-input.webp',
       schema: {
         componentName: 'Skeleton.Input',

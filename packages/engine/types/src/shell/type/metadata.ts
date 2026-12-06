@@ -1,5 +1,9 @@
 import type { IPublicModelNode } from '../model'
-import type { IPublicTypeComponentAction, IPublicTypePropType } from './'
+import type {
+  IPublicTypeComponentAction,
+  IPublicTypeI18nData,
+  IPublicTypePropType,
+} from './'
 
 /**
  * Nesting rule function
@@ -124,7 +128,7 @@ export type ConfigureSupportEvent = string | ConfigureSupportEventConfig
 export interface ConfigureSupportEventConfig {
   name: string
   propType?: IPublicTypePropType
-  description?: string
+  description?: string | IPublicTypeI18nData
   template?: string
 }
 

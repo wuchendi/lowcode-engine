@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (statistic); see https://1x.antdv.com/components/statistic-cn/
 const meta = {
   componentName: 'AStatisticCountdown',
-  title: '统计数值 Countdown',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '统计数值 Countdown',
+    'en-US': 'Statistic Countdown',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/statistic-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '格式化倒计时展示',
-            'en-US': 'format',
+            'en-US': 'Format as moment',
           },
-          tip: '格式化倒计时展示，参考 moment',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '格式化倒计时展示，参考 moment',
+            'en-US': 'Format as moment',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -28,10 +44,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置数值的前缀',
-            'en-US': 'prefix',
+            'zh-CN': '数值的前缀',
+            'en-US': 'Prefix node of value',
           },
-          tip: '设置数值的前缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置数值的前缀',
+            'en-US': 'prefix node of value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -41,10 +61,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置数值的后缀',
-            'en-US': 'suffix',
+            'zh-CN': '数值的后缀',
+            'en-US': 'Suffix node of value',
           },
-          tip: '设置数值的后缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置数值的后缀',
+            'en-US': 'suffix node of value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -55,9 +79,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数值的标题',
-            'en-US': 'title',
+            'en-US': 'Display title',
           },
-          tip: '数值的标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值的标题',
+            'en-US': 'Display title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -68,9 +96,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数值内容',
-            'en-US': 'value',
+            'en-US': 'Target countdown time',
           },
-          tip: '数值内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值内容',
+            'en-US': 'Set target countdown time',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -80,10 +112,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置数值的样式',
-            'en-US': 'valueStyle',
+            'zh-CN': '数值的样式',
+            'en-US': 'Value css style',
           },
-          tip: '设置数值的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置数值的样式',
+            'en-US': 'Set value css style',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -95,9 +131,13 @@ const meta = {
       events: [
         {
           name: 'onFinish',
-          description: '倒计时完成时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '倒计时完成时触发',
+            'en-US': "Trigger when time's up",
+          },
           template:
-            "onFinish(extParams) {\n  // 倒计时完成时触发\n  console.log('onFinish', extParams)\n}",
+            "onFinish(extParams) {\n  // Trigger when time's up\n  console.log('onFinish', extParams)\n}",
         },
       ],
       loop: true,
@@ -107,7 +147,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '统计数值 Countdown',
+      title: {
+        type: 'i18n',
+        'zh-CN': '统计数值 Countdown',
+        'en-US': 'Statistic Countdown',
+      },
       screenshot: './screenshots/statistic-countdown.webp',
       schema: {
         componentName: 'AStatisticCountdown',

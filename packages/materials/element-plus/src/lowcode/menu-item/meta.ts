@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (menu); see https://element-plus.org/zh-CN/component/menu.html
 const meta = {
   componentName: 'ElMenuItem',
-  title: '菜单 MenuItem',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '菜单 MenuItem',
+    'en-US': 'Menu MenuItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/menu.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'index',
-            'en-US': 'index',
+            'en-US': 'Unique identification',
           },
-          tip: 'unique identification',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'unique identification',
+            'en-US': 'unique identification',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +47,11 @@ const meta = {
             'zh-CN': 'route',
             'en-US': 'route',
           },
-          tip: 'Vue Route 路由位置参数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Vue Route 路由位置参数',
+            'en-US': 'Vue Router Route Location Parameters',
+          },
         },
         setter: [
           {
@@ -49,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -63,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标题内容',
-            'en-US': 'title',
+            'en-US': 'Customize title content',
           },
-          tip: '自定义标题内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标题内容',
+            'en-US': 'customize title content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -82,9 +110,14 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击菜单项时回调函数, 参数为菜单项实例',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击菜单项时回调函数, 参数为菜单项实例',
+            'en-US':
+              'callback function when menu-item is clicked, the param is menu-item instance',
+          },
           template:
-            "onClick(...args, extParams) {\n  // 点击菜单项时回调函数, 参数为菜单项实例\n  console.log('onClick', ...args)\n}",
+            "onClick(...args, extParams) {\n  // callback function when menu-item is clicked, the param is menu-item instance\n  console.log('onClick', ...args)\n}",
         },
       ],
       loop: true,
@@ -98,7 +131,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '菜单 MenuItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '菜单 MenuItem',
+        'en-US': 'Menu MenuItem',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElMenuItem',

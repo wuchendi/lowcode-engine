@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (grid); see https://vant-ui.github.io/vant/#/zh-CN/grid
 const meta = {
   componentName: 'VanGrid',
-  title: '宫格',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '宫格',
+    'en-US': 'Grid',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '宫格可以在水平方向上把页面分隔成等宽度的区块，用于展示内容或进行页面导航。',
+    'en-US':
+      'Used to divide the page into blocks of equal width in the horizontal direction for displaying content or page navigation.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/grid',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列数',
-            'en-US': 'columnNum',
+            'en-US': 'Column Num',
           },
-          tip: '列数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列数',
+            'en-US': 'Column Num',
+          },
         },
         setter: [
           {
@@ -37,9 +60,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标大小',
-            'en-US': 'iconSize',
+            'en-US': 'Icon size',
           },
-          tip: '图标大小，默认单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标大小，默认单位为px',
+            'en-US': 'Icon size',
+          },
         },
         setter: [
           {
@@ -58,9 +85,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '格子之间的间距',
-            'en-US': 'gutter',
+            'en-US': 'Gutter',
           },
-          tip: '格子之间的间距，默认单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '格子之间的间距，默认单位为px',
+            'en-US': 'Gutter',
+          },
         },
         setter: [
           {
@@ -79,9 +110,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示边框',
-            'en-US': 'border',
+            'en-US': 'Whether to show border',
           },
-          tip: '是否显示边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示边框',
+            'en-US': 'Whether to show border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -93,9 +128,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否将格子内容居中显示',
-            'en-US': 'center',
+            'en-US': 'Whether to center content',
           },
-          tip: '是否将格子内容居中显示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将格子内容居中显示',
+            'en-US': 'Whether to center content',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -109,7 +148,11 @@ const meta = {
             'zh-CN': '是否将格子固定为正方形',
             'en-US': 'square',
           },
-          tip: '是否将格子固定为正方形',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将格子固定为正方形',
+            'en-US': 'Whether to be square shape',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -123,7 +166,11 @@ const meta = {
             'zh-CN': '是否开启格子点击反馈',
             'en-US': 'clickable',
           },
-          tip: '是否开启格子点击反馈',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启格子点击反馈',
+            'en-US': 'Whether to show click feedback when clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -135,9 +182,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '格子内容排列的方向',
-            'en-US': 'direction',
+            'en-US': 'Content arrangement direction',
           },
-          tip: '格子内容排列的方向，可选值为 horizontal',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '格子内容排列的方向，可选值为 horizontal',
+            'en-US': 'Content arrangement direction, can be set to horizontal',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -151,7 +202,11 @@ const meta = {
             'zh-CN': '是否调换图标和文本的位置',
             'en-US': 'reverse',
           },
-          tip: '是否调换图标和文本的位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否调换图标和文本的位置',
+            'en-US': 'Whether to reverse the position of icon and text',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -169,7 +224,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '宫格',
+      title: {
+        type: 'i18n',
+        'zh-CN': '宫格',
+        'en-US': 'Grid',
+      },
       screenshot: './screenshots/grid.webp',
       schema: {
         componentName: 'VanGrid',

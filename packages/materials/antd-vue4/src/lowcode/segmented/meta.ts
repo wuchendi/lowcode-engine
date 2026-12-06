@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (segmented); see https://antdv.com/components/segmented-cn
 const meta = {
   componentName: 'ASegmented',
-  title: '分段控制器',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分段控制器',
+    'en-US': 'Segmented',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '分段控制器。',
+    'en-US': 'Segmented Controls.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/segmented-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '将宽度调整为父元素宽度的选项',
             'en-US': 'block',
           },
-          tip: '将宽度调整为父元素宽度的选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将宽度调整为父元素宽度的选项',
+            'en-US': "Option to fit width to its parent\\'s width",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disable all segments',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Disable all segments',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数据化配置选项内容',
-            'en-US': 'options',
+            'en-US': 'Children optional',
           },
-          tip: '数据化配置选项内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数据化配置选项内容',
+            'en-US': 'Set children optional',
+          },
         },
         setter: [
           {
@@ -68,9 +97,31 @@ const meta = {
             'zh-CN': '控件尺寸',
             'en-US': 'size',
           },
-          tip: '控件尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控件尺寸',
+            'en-US': 'The size of the Segmented.',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'large',
+                value: 'large',
+              },
+              {
+                title: 'middle',
+                value: 'middle',
+              },
+              {
+                title: 'small',
+                value: 'small',
+              },
+            ],
+          },
+        },
         supportVariable: true,
       },
       {
@@ -79,9 +130,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前选中的值',
-            'en-US': 'value',
+            'en-US': 'Currently selected value',
           },
-          tip: '当前选中的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前选中的值',
+            'en-US': 'Currently selected value',
+          },
         },
         setter: [
           {
@@ -99,9 +154,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '使用插槽自定义 label',
-            'en-US': 'label',
+            'en-US': 'Custom label by slot',
           },
-          tip: '使用插槽自定义 label',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '使用插槽自定义 label',
+            'en-US': 'custom label by slot',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -118,9 +177,14 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '选项变化时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选项变化时的回调函数',
+            'en-US':
+              'The callback function that is triggered when the state changes',
+          },
           template:
-            "onChange(extParams) {\n  // 选项变化时的回调函数\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // The callback function that is triggered when the state changes\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -130,7 +194,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '分段控制器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分段控制器',
+        'en-US': 'Segmented',
+      },
       screenshot: './screenshots/segmented.webp',
       schema: {
         componentName: 'ASegmented',

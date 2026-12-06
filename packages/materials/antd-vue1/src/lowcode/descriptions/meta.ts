@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (descriptions); see https://1x.antdv.com/components/descriptions-cn/
 const meta = {
   componentName: 'ADescriptions',
-  title: '描述列表',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '描述列表',
+    'en-US': 'Descriptions',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '成组展示多个只读字段。',
+    'en-US': 'Display multiple read-only fields in groups.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/descriptions-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '描述列表的标题',
             'en-US': 'title',
           },
-          tip: '描述列表的标题，显示在最顶部',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '描述列表的标题，显示在最顶部',
+            'en-US': 'The title of the description list, placed at the top',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': '是否展示边框',
             'en-US': 'bordered',
           },
-          tip: '是否展示边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示边框',
+            'en-US': 'whether to display the border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -45,7 +70,13 @@ const meta = {
             'zh-CN': 'column',
             'en-US': 'column',
           },
-          tip: '一行的 DescriptionItems 数量，可以写成像素值或支持响应式的对象写法 { xs: 8, sm: 16, md: 24}',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '一行的 DescriptionItems 数量，可以写成像素值或支持响应式的对象写法 { xs: 8, sm: 16, md: 24}',
+            'en-US':
+              'the number of DescriptionItems in a row,could be a number or a object like { xs: 8, sm: 16, md: 24},(Only set bordered={true} to take effect)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -56,10 +87,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置列表的大小',
+            'zh-CN': '列表的大小',
             'en-US': 'size',
           },
-          tip: '设置列表的大小。可以设置为 middle 、small, 或不填（只有设置 bordered={true} 生效）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '设置列表的大小。可以设置为 middle 、small, 或不填（只有设置 bordered={true} 生效）',
+            'en-US':
+              'set the size of the list. Can be set to middle,small, or not filled',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -71,9 +108,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '描述布局',
-            'en-US': 'layout',
+            'en-US': 'Define description layout',
           },
-          tip: '描述布局',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '描述布局',
+            'en-US': 'Define description layout',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -87,7 +128,11 @@ const meta = {
             'zh-CN': 'colon',
             'en-US': 'colon',
           },
-          tip: '配置 Descriptions.Item 的 colon 的默认值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '配置 Descriptions.Item 的 colon 的默认值',
+            'en-US': 'change default props colon value of Descriptions.Item',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -105,7 +150,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '描述列表',
+      title: {
+        type: 'i18n',
+        'zh-CN': '描述列表',
+        'en-US': 'Descriptions',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ADescriptions',

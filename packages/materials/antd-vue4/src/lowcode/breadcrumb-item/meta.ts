@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (breadcrumb); see https://antdv.com/components/breadcrumb-cn
 const meta = {
   componentName: 'ABreadcrumbItem',
-  title: '面包屑 BreadcrumbItem',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '面包屑 BreadcrumbItem',
+    'en-US': 'Breadcrumb BreadcrumbItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://antdv.com/components/breadcrumb-cn',
   devMode: 'proCode',
   configure: {
@@ -16,7 +28,12 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'href',
-            'en-US': 'href',
+            'en-US': 'Target of hyperlink',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'href',
+            'en-US': 'Target of hyperlink',
           },
         },
         setter: 'StringSetter',
@@ -28,7 +45,12 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'overlay',
-            'en-US': 'overlay',
+            'en-US': 'The dropdown menu',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'overlay',
+            'en-US': 'The dropdown menu',
           },
         },
         setter: 'FunctionSetter',
@@ -41,9 +63,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '单击事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '单击事件',
+            'en-US': 'handler to handle click event',
+          },
           template:
-            "onClick(extParams) {\n  // 单击事件\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // handler to handle click event\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -57,7 +83,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '面包屑 BreadcrumbItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '面包屑 BreadcrumbItem',
+        'en-US': 'Breadcrumb BreadcrumbItem',
+      },
       screenshot: './screenshots/breadcrumb-item.webp',
       schema: {
         componentName: 'ABreadcrumbItem',

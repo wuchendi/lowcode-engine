@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (container); see https://element.eleme.cn/#/zh-CN/component/container
 const meta = {
   componentName: 'ElHeader',
-  title: '布局容器 Header',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局容器 Header',
+    'en-US': 'Container Header',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/container',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '顶栏高度',
-            'en-US': 'height',
+            'en-US': 'Height of the header',
           },
-          tip: '顶栏高度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '顶栏高度',
+            'en-US': 'height of the header',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -36,7 +52,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '布局容器 Header',
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局容器 Header',
+        'en-US': 'Container Header',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElHeader',

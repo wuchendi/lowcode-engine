@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (input); see https://antdv.com/components/input-cn
 const meta = {
   componentName: 'AInput',
-  title: '输入框',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '输入框',
+    'en-US': 'Input',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '通过鼠标或键盘输入内容，是最基础的表单域的包装。',
+    'en-US':
+      'A basic widget for getting the user input is a text field. Keyboard and mouse can be used for providing or changing data.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://antdv.com/components/input-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,12 @@ const meta = {
             'zh-CN': '带标签的 input',
             'en-US': 'addonAfter',
           },
-          tip: '带标签的 input，设置后置标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带标签的 input，设置后置标签',
+            'en-US':
+              'The label text displayed after (on the right side of) the input field.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +54,12 @@ const meta = {
             'zh-CN': '带标签的 input',
             'en-US': 'addonBefore',
           },
-          tip: '带标签的 input，设置前置标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带标签的 input，设置前置标签',
+            'en-US':
+              'The label text displayed before (on the left side of) the input field.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,7 +72,11 @@ const meta = {
             'zh-CN': '可以点击清除图标删除内容',
             'en-US': 'allowClear',
           },
-          tip: '可以点击清除图标删除内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可以点击清除图标删除内容',
+            'en-US': 'allow to remove input content with clear icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -55,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否有边框',
-            'en-US': 'bordered',
+            'en-US': 'Whether has border style',
           },
-          tip: '是否有边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否有边框',
+            'en-US': 'Whether has border style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,7 +107,11 @@ const meta = {
             'zh-CN': '自定义清除图标',
             'en-US': 'clearIcon',
           },
-          tip: '自定义清除图标 （allowClear 为 true 时生效）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义清除图标 （allowClear 为 true 时生效）',
+            'en-US': 'custom clear icon when allowClear',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -88,9 +128,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框默认内容',
-            'en-US': 'defaultValue',
+            'en-US': 'The initial input content',
           },
-          tip: '输入框默认内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框默认内容',
+            'en-US': 'The initial input content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -103,7 +147,11 @@ const meta = {
             'zh-CN': '是否禁用状态',
             'en-US': 'disabled',
           },
-          tip: '是否禁用状态，默认为 false',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用状态，默认为 false',
+            'en-US': 'Whether the input is disabled.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -115,9 +163,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框的 id',
-            'en-US': 'id',
+            'en-US': 'The ID for input',
           },
-          tip: '输入框的 id',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框的 id',
+            'en-US': 'The ID for input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -128,9 +180,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最大长度',
-            'en-US': 'maxlength',
+            'en-US': 'Max length',
           },
-          tip: '最大长度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大长度',
+            'en-US': 'max length',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -143,7 +199,11 @@ const meta = {
             'zh-CN': '带有前缀图标的 input',
             'en-US': 'prefix',
           },
-          tip: '带有前缀图标的 input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带有前缀图标的 input',
+            'en-US': 'The prefix icon for the Input.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -154,9 +214,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示字数',
-            'en-US': 'showCount',
+            'en-US': 'Whether show text count',
           },
-          tip: '是否展示字数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示字数',
+            'en-US': 'Whether show text count',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -167,10 +231,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置校验状态',
-            'en-US': 'status',
+            'zh-CN': '校验状态',
+            'en-US': 'Validation status',
           },
-          tip: '设置校验状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置校验状态',
+            'en-US': 'Set validation status',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -197,7 +265,13 @@ const meta = {
             'zh-CN': '控件大小',
             'en-US': 'size',
           },
-          tip: '控件大小。注：标准表单内的输入框大小限制为 middle。可选 large middle small',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '控件大小。注：标准表单内的输入框大小限制为 middle。可选 large middle small',
+            'en-US':
+              'The size of the input box. Note: in the context of a form, the middle size is used. Available: large middle small',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -210,7 +284,11 @@ const meta = {
             'zh-CN': '带有后缀图标的 input',
             'en-US': 'suffix',
           },
-          tip: '带有后缀图标的 input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带有后缀图标的 input',
+            'en-US': 'The suffix icon for the Input.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -221,9 +299,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '声明 input 类型',
-            'en-US': 'type',
+            'en-US': 'The type of input',
           },
-          tip: '声明 input 类型，同原生 input 标签的 type 属性，见：MDN(请直接使用  代替 type="textarea")。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '声明 input 类型，同原生 input 标签的 type 属性，见：MDN(请直接使用  代替 type="textarea")。',
+            'en-US':
+              'The type of input, see: MDN(use  instead of type="textarea")',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -235,9 +319,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框内容',
-            'en-US': 'v-model:value',
+            'en-US': 'The input content value',
           },
-          tip: '输入框内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框内容',
+            'en-US': 'The input content value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -249,15 +337,24 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '输入框内容变化时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框内容变化时的回调',
+            'en-US': 'callback when user input',
+          },
           template:
-            "onChange(extParams) {\n  // 输入框内容变化时的回调\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // callback when user input\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onPressEnter',
-          description: '按下回车的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '按下回车的回调',
+            'en-US':
+              'The callback function that is triggered when Enter key is pressed.',
+          },
           template:
-            "onPressEnter(extParams) {\n  // 按下回车的回调\n  console.log('onPressEnter', extParams)\n}",
+            "onPressEnter(extParams) {\n  // The callback function that is triggered when Enter key is pressed.\n  console.log('onPressEnter', extParams)\n}",
         },
       ],
       loop: true,
@@ -267,7 +364,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '输入框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '输入框',
+        'en-US': 'Input',
+      },
       screenshot: './screenshots/input.webp',
       schema: {
         componentName: 'AInput',

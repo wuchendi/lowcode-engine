@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (splitter); see https://element-plus.org/zh-CN/component/splitter.html
 const meta = {
   componentName: 'ElSplitter',
-  title: '分隔面板 beta',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分隔面板 beta',
+    'en-US': 'Splitter',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '可将区域水平或垂直分隔，并可自由拖动以调整各个区域的大小。',
+    'en-US':
+      'Divide the area horizontally or vertically, and freely drag to adjust the size of each area.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/splitter.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,11 @@ const meta = {
             'zh-CN': '分隔面板的布局方向',
             'en-US': 'layout',
           },
-          tip: '分隔面板的布局方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分隔面板的布局方向',
+            'en-US': 'Layout direction of the splitter',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -46,7 +68,11 @@ const meta = {
             'zh-CN': 'lazy',
             'en-US': 'lazy',
           },
-          tip: 'Whether to enable lazy mode',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Whether to enable lazy mode',
+            'en-US': 'Whether to enable lazy mode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -59,26 +85,46 @@ const meta = {
       events: [
         {
           name: 'onResizeStart',
-          description: '开始调整面板大小时触发，index 是拖拽条的索引。',
+          description: {
+            type: 'i18n',
+            'zh-CN': '开始调整面板大小时触发，index 是拖拽条的索引。',
+            'en-US':
+              'Triggered when starting to resize a panel, index is the drag bar index',
+          },
           template:
-            "onResizeStart(...args, extParams) {\n  // 开始调整面板大小时触发，index 是拖拽条的索引。\n  console.log('onResizeStart', ...args)\n}",
+            "onResizeStart(...args, extParams) {\n  // Triggered when starting to resize a panel, index is the drag bar index\n  console.log('onResizeStart', ...args)\n}",
         },
         {
           name: 'onResize',
-          description: '调整面板大小时触发，index 是拖拽条的索引。',
+          description: {
+            type: 'i18n',
+            'zh-CN': '调整面板大小时触发，index 是拖拽条的索引。',
+            'en-US':
+              'Triggered while resizing a panel, index is the drag bar index',
+          },
           template:
-            "onResize(...args, extParams) {\n  // 调整面板大小时触发，index 是拖拽条的索引。\n  console.log('onResize', ...args)\n}",
+            "onResize(...args, extParams) {\n  // Triggered while resizing a panel, index is the drag bar index\n  console.log('onResize', ...args)\n}",
         },
         {
           name: 'onResizeEnd',
-          description: '面板调整大小结束时触发，index 是拖拽条的索引。',
+          description: {
+            type: 'i18n',
+            'zh-CN': '面板调整大小结束时触发，index 是拖拽条的索引。',
+            'en-US':
+              'Triggered when panel resizing ends, index is the drag bar index',
+          },
           template:
-            "onResizeEnd(...args, extParams) {\n  // 面板调整大小结束时触发，index 是拖拽条的索引。\n  console.log('onResizeEnd', ...args)\n}",
+            "onResizeEnd(...args, extParams) {\n  // Triggered when panel resizing ends, index is the drag bar index\n  console.log('onResizeEnd', ...args)\n}",
         },
         {
           name: 'onCollapse',
-          description:
-            'Triggered when a panel is collapsed, index is the drag bar index',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              'Triggered when a panel is collapsed, index is the drag bar index',
+            'en-US':
+              'Triggered when a panel is collapsed, index is the drag bar index',
+          },
           template:
             "onCollapse(...args, extParams) {\n  // Triggered when a panel is collapsed, index is the drag bar index\n  console.log('onCollapse', ...args)\n}",
         },
@@ -90,7 +136,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '分隔面板 beta',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分隔面板 beta',
+        'en-US': 'Splitter',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElSplitter',

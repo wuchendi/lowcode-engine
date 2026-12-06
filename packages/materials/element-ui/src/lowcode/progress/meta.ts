@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (progress); see https://element.eleme.cn/#/zh-CN/component/progress
 const meta = {
   componentName: 'ElProgress',
-  title: '进度条',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '进度条',
+    'en-US': 'Progress',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于展示操作进度，告知用户当前状态和预期。',
+    'en-US':
+      'Progress is used to show the progress of current operation, and inform the user the current status.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/progress',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '**百分比',
-            'en-US': 'percentage',
+            'en-US': 'Percentage',
           },
-          tip: '**百分比（必填）**',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '**百分比（必填）**',
+            'en-US': 'percentage, **required**',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -32,7 +54,11 @@ const meta = {
             'zh-CN': '进度条类型',
             'en-US': 'type',
           },
-          tip: '进度条类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条类型',
+            'en-US': 'the type of progress bar',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -64,7 +90,11 @@ const meta = {
             'zh-CN': '进度条的宽度',
             'en-US': 'strokeWidth',
           },
-          tip: '进度条的宽度，单位 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条的宽度，单位 px',
+            'en-US': 'the width of progress bar',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -78,7 +108,12 @@ const meta = {
             'zh-CN': '进度条显示文字内置在进度条内',
             'en-US': 'textInside',
           },
-          tip: '进度条显示文字内置在进度条内（只在 type=line 时可用）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条显示文字内置在进度条内（只在 type=line 时可用）',
+            'en-US':
+              "whether to place the percentage inside progress bar, only works when type is 'line'",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -92,7 +127,11 @@ const meta = {
             'zh-CN': '进度条当前状态',
             'en-US': 'status',
           },
-          tip: '进度条当前状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条当前状态',
+            'en-US': 'the current status of progress bar',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -123,7 +162,11 @@ const meta = {
             'zh-CN': '进度条背景色',
             'en-US': 'color',
           },
-          tip: '进度条背景色（会覆盖 status 状态颜色）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条背景色（会覆盖 status 状态颜色）',
+            'en-US': 'background color of progress bar. Overrides status prop',
+          },
         },
         setter: [
           {
@@ -146,7 +189,12 @@ const meta = {
             'zh-CN': '环形进度条画布宽度',
             'en-US': 'width',
           },
-          tip: '环形进度条画布宽度（只在 type 为 circle 或 dashboard 时可用）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '环形进度条画布宽度（只在 type 为 circle 或 dashboard 时可用）',
+            'en-US': 'the canvas width of circle progress bar',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -158,9 +206,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示进度条文字内容',
-            'en-US': 'showText',
+            'en-US': 'Whether to show percentage',
           },
-          tip: '是否显示进度条文字内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示进度条文字内容',
+            'en-US': 'whether to show percentage',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -174,7 +226,11 @@ const meta = {
             'zh-CN': 'strokeLinecap',
             'en-US': 'strokeLinecap',
           },
-          tip: 'circle/dashboard 类型路径两端的形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'circle/dashboard 类型路径两端的形状',
+            'en-US': 'circle/dashboard type shape at the end path',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -204,9 +260,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定进度条文字内容',
-            'en-US': 'format',
+            'en-US': 'Custom text format',
           },
-          tip: '指定进度条文字内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定进度条文字内容',
+            'en-US': 'custom text format',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -219,7 +279,11 @@ const meta = {
             'zh-CN': '指定进度条底色',
             'en-US': 'defineBackColor',
           },
-          tip: '指定进度条底色（支持 hex 格式）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定进度条底色（支持 hex 格式）',
+            'en-US': 'background color of progress bar (hex format)',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -232,7 +296,11 @@ const meta = {
             'zh-CN': '指定进度条字体颜色',
             'en-US': 'textColor',
           },
-          tip: '指定进度条字体颜色（支持 hex 格式）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定进度条字体颜色（支持 hex 格式）',
+            'en-US': 'text color of progress bar (hex format)',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -249,7 +317,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '进度条',
+      title: {
+        type: 'i18n',
+        'zh-CN': '进度条',
+        'en-US': 'Progress',
+      },
       screenshot: './screenshots/progress.webp',
       schema: {
         componentName: 'ElProgress',

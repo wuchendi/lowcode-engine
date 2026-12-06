@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (cascader); see https://element.eleme.cn/#/zh-CN/component/cascader
 const meta = {
   componentName: 'ElCascaderPanel',
-  title: '级联选择器 CascaderPanel',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '级联选择器 CascaderPanel',
+    'en-US': 'Cascader CascaderPanel',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/cascader',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中项绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '选中项绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +47,12 @@ const meta = {
             'zh-CN': '可选项数据源',
             'en-US': 'options',
           },
-          tip: '可选项数据源，键名可通过 Props 属性配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可选项数据源，键名可通过 Props 属性配置',
+            'en-US':
+              'data of the options，the key of value and label can be customize by Props.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -42,9 +63,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '配置选项',
-            'en-US': 'props',
+            'en-US': 'Configuration options',
           },
-          tip: '配置选项，具体见下表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '配置选项，具体见下表',
+            'en-US': 'configuration options, see the following table.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -56,15 +81,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当选中节点变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当选中节点变化时触发',
+            'en-US': 'triggers when the binding value changes',
+          },
           template:
-            "onChange(extParams) {\n  // 当选中节点变化时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // triggers when the binding value changes\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onExpand-change',
-          description: '当展开节点发生变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当展开节点发生变化时触发',
+            'en-US': 'triggers when expand option changes',
+          },
           template:
-            "onExpandChange(extParams) {\n  // 当展开节点发生变化时触发\n  console.log('onExpandChange', extParams)\n}",
+            "onExpandChange(extParams) {\n  // triggers when expand option changes\n  console.log('onExpandChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -78,7 +111,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '级联选择器 CascaderPanel',
+      title: {
+        type: 'i18n',
+        'zh-CN': '级联选择器 CascaderPanel',
+        'en-US': 'Cascader CascaderPanel',
+      },
       screenshot: './screenshots/cascader-panel.webp',
       schema: {
         componentName: 'ElCascaderPanel',

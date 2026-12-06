@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (button); see https://ant.design/components/button-cn
 const meta = {
   componentName: 'Button',
-  title: '按钮',
-  group: 'Ant Design 组件',
-  category: '通用',
+  title: {
+    type: 'i18n',
+    'zh-CN': '按钮',
+    'en-US': 'Button',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '按钮用于开始一个即时操作。',
+    'en-US': 'To trigger an operation.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '通用',
+    'en-US': 'General',
+  },
   docUrl: 'https://ant.design/components/button-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,13 @@ const meta = {
             'zh-CN': 'autoInsertSpace',
             'en-US': 'autoInsertSpace',
           },
-          tip: '我们默认提供两个汉字之间的空格，可以设置 autoInsertSpace 为 false 关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '我们默认提供两个汉字之间的空格，可以设置 autoInsertSpace 为 false 关闭',
+            'en-US':
+              'We add a space between two Chinese characters by default, which removed by setting autoInsertSpace to false.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +55,11 @@ const meta = {
             'zh-CN': 'block',
             'en-US': 'block',
           },
-          tip: '将按钮宽度调整为其父宽度的选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将按钮宽度调整为其父宽度的选项',
+            'en-US': 'Option to fit button width to its parent width',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -44,9 +71,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮的颜色',
-            'en-US': 'color',
+            'en-US': 'Button color',
           },
-          tip: '设置按钮的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮的颜色',
+            'en-US': 'Set button color',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -75,9 +106,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '危险按钮',
-            'en-US': 'danger',
+            'en-US': 'Syntactic sugar',
           },
-          tip: '语法糖，设置危险按钮。当设置 color 时会以后者为准',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '语法糖，设置危险按钮。当设置 color 时会以后者为准',
+            'en-US':
+              'Syntactic sugar. Set the danger status of button. will follow color if provided',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -89,9 +125,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮失效状态',
-            'en-US': 'disabled',
+            'en-US': 'Disabled state of button',
           },
-          tip: '设置按钮失效状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮失效状态',
+            'en-US': 'Disabled state of button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -105,7 +145,12 @@ const meta = {
             'zh-CN': '幽灵属性',
             'en-US': 'ghost',
           },
-          tip: '幽灵属性，使按钮背景透明',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '幽灵属性，使按钮背景透明',
+            'en-US':
+              'Make background transparent and invert text and border colors',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -119,7 +164,11 @@ const meta = {
             'zh-CN': '点击跳转的地址',
             'en-US': 'href',
           },
-          tip: '点击跳转的地址，指定此属性 button 的行为和 a 链接一致',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击跳转的地址，指定此属性 button 的行为和 a 链接一致',
+            'en-US': 'Redirect url of link button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -132,7 +181,11 @@ const meta = {
             'zh-CN': 'htmlType',
             'en-US': 'htmlType',
           },
-          tip: '设置 button 原生的 type 值，可选值请参考 HTML 标准',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 button 原生的 type 值，可选值请参考 HTML 标准',
+            'en-US': 'Set the original html type of button, see: MDN',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -164,7 +217,11 @@ const meta = {
             'zh-CN': '按钮的图标组件',
             'en-US': 'icon',
           },
-          tip: '设置按钮的图标组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮的图标组件',
+            'en-US': 'Set the icon component of button',
+          },
         },
         setter: [
           {
@@ -188,7 +245,11 @@ const meta = {
             'zh-CN': '按钮图标组件的位置',
             'en-US': 'iconPlacement',
           },
-          tip: '设置按钮图标组件的位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮图标组件的位置',
+            'en-US': 'Set the icon position of button',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -216,7 +277,11 @@ const meta = {
             'zh-CN': '按钮载入状态',
             'en-US': 'loading',
           },
-          tip: '设置按钮载入状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮载入状态',
+            'en-US': 'Set the loading status of button',
+          },
         },
         setter: [
           {
@@ -237,7 +302,11 @@ const meta = {
             'zh-CN': '按钮形状',
             'en-US': 'shape',
           },
-          tip: '设置按钮形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮形状',
+            'en-US': 'Can be used to set button shape',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -267,9 +336,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮大小',
-            'en-US': 'size',
+            'en-US': 'The size of button',
           },
-          tip: '设置按钮大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮大小',
+            'en-US': 'Set the size of button',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -301,7 +374,12 @@ const meta = {
             'zh-CN': 'target',
             'en-US': 'target',
           },
-          tip: '相当于 a 链接的 target 属性，href 存在时生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '相当于 a 链接的 target 属性，href 存在时生效',
+            'en-US':
+              'Same as target attribute of a, works when href is specified',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -312,9 +390,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮类型',
-            'en-US': 'type',
+            'en-US': 'Syntactic sugar',
           },
-          tip: '语法糖，设置按钮类型。当设置 variant 与 color 时以后者为准',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '语法糖，设置按钮类型。当设置 variant 与 color 时以后者为准',
+            'en-US':
+              'Syntactic sugar. Set button type. Will follow variant & color if provided',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -352,9 +436,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮的变体',
-            'en-US': 'variant',
+            'en-US': 'Button variant',
           },
-          tip: '设置按钮的变体',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮的变体',
+            'en-US': 'Set button variant',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -396,9 +484,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击按钮时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击按钮时的回调',
+            'en-US': 'Set the handler to handle click event',
+          },
           template:
-            "onClick(...args) {\n  // 点击按钮时的回调\n  console.log('onClick', ...args)\n}",
+            "onClick(...args) {\n  // Set the handler to handle click event\n  console.log('onClick', ...args)\n}",
         },
       ],
       loop: true,
@@ -408,7 +500,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '按钮',
+      title: {
+        type: 'i18n',
+        'zh-CN': '按钮',
+        'en-US': 'Button',
+      },
       screenshot: './screenshots/button.webp',
       schema: {
         componentName: 'Button',

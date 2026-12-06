@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (timeline); see https://1x.antdv.com/components/timeline-cn/
 const meta = {
   componentName: 'ATimelineItem',
-  title: '时间轴 Item',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '时间轴 Item',
+    'en-US': 'Timeline Item',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/timeline-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,12 @@ const meta = {
             'zh-CN': '指定圆圈颜色 blue',
             'en-US': 'color',
           },
-          tip: '指定圆圈颜色 blue, red, green，或自定义的色值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定圆圈颜色 blue, red, green，或自定义的色值',
+            'en-US':
+              "Set the circle's color to blue, red, green or other custom colors",
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -30,9 +47,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义时间轴点',
-            'en-US': 'dot',
+            'en-US': 'Customize timeline dot',
           },
-          tip: '自定义时间轴点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义时间轴点',
+            'en-US': 'Customize timeline dot',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +64,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义节点位置',
-            'en-US': 'position',
+            'en-US': 'Customize node position',
           },
-          tip: '自定义节点位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义节点位置',
+            'en-US': 'Customize node position',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -66,7 +91,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '时间轴 Item',
+      title: {
+        type: 'i18n',
+        'zh-CN': '时间轴 Item',
+        'en-US': 'Timeline Item',
+      },
       screenshot: './screenshots/timeline-item.webp',
       schema: {
         componentName: 'ATimelineItem',

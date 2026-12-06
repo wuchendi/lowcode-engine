@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (carousel); see https://element.eleme.cn/#/zh-CN/component/carousel
 const meta = {
   componentName: 'ElCarousel',
-  title: '走马灯',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '走马灯',
+    'en-US': 'Carousel',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '在有限空间内，循环播放同一类型的图片、文字等内容',
+    'en-US': 'Loop a series of images or texts in a limited space',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/carousel',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '走马灯的高度',
-            'en-US': 'height',
+            'en-US': 'Height of the carousel',
           },
-          tip: '走马灯的高度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '走马灯的高度',
+            'en-US': 'height of the carousel',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': '初始状态激活的幻灯片的索引',
             'en-US': 'initialIndex',
           },
-          tip: '初始状态激活的幻灯片的索引，从 0 开始',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始状态激活的幻灯片的索引，从 0 开始',
+            'en-US': 'index of the initially active slide (starting from 0)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指示器的触发方式',
-            'en-US': 'trigger',
+            'en-US': 'How indicators are triggered',
           },
-          tip: '指示器的触发方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指示器的触发方式',
+            'en-US': 'how indicators are triggered',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -58,7 +87,11 @@ const meta = {
             'zh-CN': '是否自动切换',
             'en-US': 'autoplay',
           },
-          tip: '是否自动切换',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动切换',
+            'en-US': 'whether automatically loop the slides',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -72,7 +105,11 @@ const meta = {
             'zh-CN': '自动切换的时间间隔',
             'en-US': 'interval',
           },
-          tip: '自动切换的时间间隔，单位为毫秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动切换的时间间隔，单位为毫秒',
+            'en-US': 'interval of the auto loop, in milliseconds',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -84,9 +121,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指示器的位置',
-            'en-US': 'indicatorPosition',
+            'en-US': 'Position of the indicators',
           },
-          tip: '指示器的位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指示器的位置',
+            'en-US': 'position of the indicators',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -111,9 +152,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '切换箭头的显示时机',
-            'en-US': 'arrow',
+            'en-US': 'When arrows are shown',
           },
-          tip: '切换箭头的显示时机',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '切换箭头的显示时机',
+            'en-US': 'when arrows are shown',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -143,9 +188,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '走马灯的类型',
-            'en-US': 'type',
+            'en-US': 'Type of the Carousel',
           },
-          tip: '走马灯的类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '走马灯的类型',
+            'en-US': 'type of the Carousel',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -158,7 +207,11 @@ const meta = {
             'zh-CN': '是否循环显示',
             'en-US': 'loop',
           },
-          tip: '是否循环显示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否循环显示',
+            'en-US': 'display the items in loop',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -170,9 +223,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '走马灯展示的方向',
-            'en-US': 'direction',
+            'en-US': 'Display direction',
           },
-          tip: '走马灯展示的方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '走马灯展示的方向',
+            'en-US': 'display direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -199,9 +256,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '幻灯片切换时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '幻灯片切换时触发',
+            'en-US': 'triggers when the active slide switches',
+          },
           template:
-            "onChange(extParams) {\n  // 幻灯片切换时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // triggers when the active slide switches\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -211,7 +272,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '走马灯',
+      title: {
+        type: 'i18n',
+        'zh-CN': '走马灯',
+        'en-US': 'Carousel',
+      },
       screenshot: './screenshots/carousel.webp',
       schema: {
         componentName: 'ElCarousel',

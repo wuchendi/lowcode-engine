@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (tag); see https://ant.design/components/tag-cn
 const meta = {
   componentName: 'Tag.CheckableTag',
-  title: '标签 CheckableTag',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签 CheckableTag',
+    'en-US': 'Tag CheckableTag',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/tag-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签的选中状态',
-            'en-US': 'checked',
+            'en-US': 'Checked status of Tag',
           },
-          tip: '设置标签的选中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置标签的选中状态',
+            'en-US': 'Checked status of Tag',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +46,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标',
-            'en-US': 'icon',
+            'en-US': 'The icon of tag',
           },
-          tip: '设置图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置图标',
+            'en-US': 'Set the icon of tag',
+          },
         },
         setter: [
           {
@@ -55,9 +75,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '点击标签时触发的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击标签时触发的回调',
+            'en-US': 'Callback executed when Tag is checked/unchecked',
+          },
           template:
-            "onChange(...args) {\n  // 点击标签时触发的回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback executed when Tag is checked/unchecked\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -67,7 +91,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '标签 CheckableTag',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签 CheckableTag',
+        'en-US': 'Tag CheckableTag',
+      },
       screenshot: './screenshots/tag-checkable-tag.webp',
       schema: {
         componentName: 'Tag.CheckableTag',

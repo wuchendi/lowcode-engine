@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (tree-select); see https://1x.antdv.com/components/tree-select-cn/
 const meta = {
   componentName: 'ATreeSelectTreeNode',
-  title: '树型选择控件 TreeNode',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '树型选择控件 TreeNode',
+    'en-US': 'TreeSelect TreeNode',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/tree-select-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否可选',
-            'en-US': 'selectable',
+            'en-US': 'Can be selected',
           },
-          tip: '是否可选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可选',
+            'en-US': 'can be selected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +46,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'checkable',
-            'en-US': 'checkable',
+            'en-US': 'When Tree is checkable',
           },
-          tip: '当树为 checkable 时，设置独立节点是否展示 Checkbox',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当树为 checkable 时，设置独立节点是否展示 Checkbox',
+            'en-US':
+              'When Tree is checkable, set TreeNode display Checkbox or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -45,7 +66,11 @@ const meta = {
             'zh-CN': '禁掉 checkbox',
             'en-US': 'disableCheckbox',
           },
-          tip: '禁掉 checkbox',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁掉 checkbox',
+            'en-US': 'Disables the checkbox of the treeNode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -57,9 +82,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disabled or not',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Disabled or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否是叶子节点',
-            'en-US': 'isLeaf',
+            'en-US': 'Leaf node or not',
           },
-          tip: '是否是叶子节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否是叶子节点',
+            'en-US': 'Leaf node or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -87,7 +120,11 @@ const meta = {
             'zh-CN': '树节点显示的内容',
             'en-US': 'title',
           },
-          tip: '树节点显示的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '树节点显示的内容',
+            'en-US': 'Content showed on the treeNodes',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -100,7 +137,12 @@ const meta = {
             'zh-CN': '默认根据此属性值进行筛选',
             'en-US': 'value',
           },
-          tip: '默认根据此属性值进行筛选（其值在整个树范围内唯一）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认根据此属性值进行筛选（其值在整个树范围内唯一）',
+            'en-US':
+              'Will be treated as treeNodeFilterProp by default, should be unique in the tree',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -121,7 +163,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '树型选择控件 TreeNode',
+      title: {
+        type: 'i18n',
+        'zh-CN': '树型选择控件 TreeNode',
+        'en-US': 'TreeSelect TreeNode',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ATreeSelectTreeNode',

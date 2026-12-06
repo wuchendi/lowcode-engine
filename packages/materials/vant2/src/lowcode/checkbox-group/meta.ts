@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (checkbox); see https://vant-ui.github.io/vant/v2/#/zh-CN/checkbox
 const meta = {
   componentName: 'VanCheckboxGroup',
-  title: '复选框 CheckboxGroup',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '复选框 CheckboxGroup',
+    'en-US': 'Checkbox CheckboxGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/checkbox',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '所有选中项的标识符',
             'en-US': 'v-model',
           },
-          tip: '所有选中项的标识符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '所有选中项的标识符',
+            'en-US': 'Names of all checked checkboxes',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -31,7 +47,11 @@ const meta = {
             'zh-CN': '是否禁用所有复选框',
             'en-US': 'disabled',
           },
-          tip: '是否禁用所有复选框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用所有复选框',
+            'en-US': 'Whether to disable all checkboxes',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -45,7 +65,11 @@ const meta = {
             'zh-CN': '最大可选数',
             'en-US': 'max',
           },
-          tip: '最大可选数，0为无限制',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大可选数，0为无限制',
+            'en-US': 'Maximum amount of checked options',
+          },
         },
         setter: [
           {
@@ -64,9 +88,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '排列方向',
-            'en-US': 'direction',
+            'en-US': 'Direction',
           },
-          tip: '排列方向，可选值为 horizontal',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '排列方向，可选值为 horizontal',
+            'en-US': 'Direction, can be set to horizontal',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -80,7 +108,11 @@ const meta = {
             'zh-CN': '所有复选框的图标大小',
             'en-US': 'iconSize',
           },
-          tip: '所有复选框的图标大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '所有复选框的图标大小，默认单位为 px',
+            'en-US': 'Icon size of all checkboxes',
+          },
         },
         setter: [
           {
@@ -101,7 +133,11 @@ const meta = {
             'zh-CN': '所有复选框的选中状态颜色',
             'en-US': 'checkedColor',
           },
-          tip: '所有复选框的选中状态颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '所有复选框的选中状态颜色',
+            'en-US': 'Checked color of all checkboxes',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -114,9 +150,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当绑定值变化时触发的事件',
+            'en-US': 'Emitted when value changed',
+          },
           template:
-            "onChange(extParams) {\n  // 当绑定值变化时触发的事件\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when value changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -126,7 +166,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '复选框 CheckboxGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '复选框 CheckboxGroup',
+        'en-US': 'Checkbox CheckboxGroup',
+      },
       screenshot: './screenshots/checkbox-group.webp',
       schema: {
         componentName: 'VanCheckboxGroup',

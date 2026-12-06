@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (radio); see https://element.eleme.cn/#/zh-CN/component/radio
 const meta = {
   componentName: 'ElRadioGroup',
-  title: '单选框 RadioGroup',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框 RadioGroup',
+    'en-US': 'Radio RadioGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/radio',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
@@ -41,7 +57,12 @@ const meta = {
             'zh-CN': '单选框组尺寸',
             'en-US': 'size',
           },
-          tip: '单选框组尺寸，仅对按钮形式的 Radio 或带有边框的 Radio 有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '单选框组尺寸，仅对按钮形式的 Radio 或带有边框的 Radio 有效',
+            'en-US': 'the size of radio buttons or bordered radios',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -72,7 +93,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the nesting radios are disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -86,7 +111,11 @@ const meta = {
             'zh-CN': 'textColor',
             'en-US': 'textColor',
           },
-          tip: '按钮形式的 Radio 激活时的文本颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮形式的 Radio 激活时的文本颜色',
+            'en-US': 'font color when button is active',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -100,7 +129,11 @@ const meta = {
             'zh-CN': 'fill',
             'en-US': 'fill',
           },
-          tip: '按钮形式的 Radio 激活时的填充色和边框色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮形式的 Radio 激活时的填充色和边框色',
+            'en-US': 'border and background color when button is active',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -113,9 +146,13 @@ const meta = {
       events: [
         {
           name: 'onInput',
-          description: '绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '绑定值变化时触发的事件',
+            'en-US': 'input',
+          },
           template:
-            "onInput(extParams) {\n  // 绑定值变化时触发的事件\n  console.log('onInput', extParams)\n}",
+            "onInput(extParams) {\n  // input\n  console.log('onInput', extParams)\n}",
         },
       ],
       loop: true,
@@ -125,7 +162,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '单选框 RadioGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框 RadioGroup',
+        'en-US': 'Radio RadioGroup',
+      },
       screenshot: './screenshots/radio-group.webp',
       schema: {
         componentName: 'ElRadioGroup',

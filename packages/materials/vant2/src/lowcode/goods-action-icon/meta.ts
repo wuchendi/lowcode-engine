@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (goods-action); see https://vant-ui.github.io/vant/v2/#/zh-CN/goods-action
 const meta = {
   componentName: 'VanGoodsActionIcon',
-  title: '商品导航 GoodsActionIcon',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '商品导航 GoodsActionIcon',
+    'en-US': 'GoodsAction GoodsActionIcon',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/goods-action',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮文字',
-            'en-US': 'text',
+            'en-US': 'Button text',
           },
-          tip: '按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮文字',
+            'en-US': 'Button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标',
-            'en-US': 'icon',
+            'en-US': 'Icon',
           },
-          tip: '图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标',
+            'en-US': 'Icon',
+          },
         },
         setter: {
           componentName: 'CIconSetter',
@@ -47,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标颜色',
-            'en-US': 'color',
+            'en-US': 'Icon color',
           },
-          tip: '图标颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标颜色',
+            'en-US': 'Icon color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -61,9 +85,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标额外类名',
-            'en-US': 'iconClass',
+            'en-US': 'Icon class name',
           },
-          tip: '图标额外类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标额外类名',
+            'en-US': 'Icon class name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -76,7 +104,11 @@ const meta = {
             'zh-CN': '是否显示图标右上角小红点',
             'en-US': 'dot',
           },
-          tip: '是否显示图标右上角小红点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示图标右上角小红点',
+            'en-US': 'Whether to show red dot',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -88,9 +120,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标右上角徽标的内容',
-            'en-US': 'badge',
+            'en-US': 'Content of the badge',
           },
-          tip: '图标右上角徽标的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标右上角徽标的内容',
+            'en-US': 'Content of the badge',
+          },
         },
         setter: [
           {
@@ -108,9 +144,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击后跳转的链接地址',
-            'en-US': 'url',
+            'en-US': 'Link',
           },
-          tip: '点击后跳转的链接地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的链接地址',
+            'en-US': 'Link',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -123,7 +163,11 @@ const meta = {
             'zh-CN': '点击后跳转的目标路由对象',
             'en-US': 'to',
           },
-          tip: '点击后跳转的目标路由对象，同 vue-router 的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的目标路由对象，同 vue-router 的 to 属性',
+            'en-US': 'Target route of the link, same as to of vue-router',
+          },
         },
         setter: [
           {
@@ -141,9 +185,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否在跳转时替换当前页面历史',
-            'en-US': 'replace',
+            'en-US': 'If true',
           },
-          tip: '是否在跳转时替换当前页面历史',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在跳转时替换当前页面历史',
+            'en-US': 'If true, the navigation will not leave a history record',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -161,7 +209,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '商品导航 GoodsActionIcon',
+      title: {
+        type: 'i18n',
+        'zh-CN': '商品导航 GoodsActionIcon',
+        'en-US': 'GoodsAction GoodsActionIcon',
+      },
       screenshot: './screenshots/goods-action-icon.webp',
       schema: {
         componentName: 'VanGoodsActionIcon',

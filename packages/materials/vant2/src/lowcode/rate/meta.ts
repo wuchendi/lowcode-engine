@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (rate); see https://vant-ui.github.io/vant/v2/#/zh-CN/rate
 const meta = {
   componentName: 'VanRate',
-  title: '评分',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '评分',
+    'en-US': 'Rate',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于对事物进行评级操作。',
+    'en-US': 'Rate',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/rate',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前分值',
-            'en-US': 'v-model',
+            'en-US': 'Current rate',
           },
-          tip: '当前分值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前分值',
+            'en-US': 'Current rate',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标总数',
-            'en-US': 'count',
+            'en-US': 'Count',
           },
-          tip: '图标总数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标总数',
+            'en-US': 'Count',
+          },
         },
         setter: [
           {
@@ -50,9 +75,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标大小',
-            'en-US': 'size',
+            'en-US': 'Icon size',
           },
-          tip: '图标大小，默认单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标大小，默认单位为px',
+            'en-US': 'Icon size',
+          },
         },
         setter: [
           {
@@ -71,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标间距',
-            'en-US': 'gutter',
+            'en-US': 'Icon gutter',
           },
-          tip: '图标间距，默认单位为px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标间距，默认单位为px',
+            'en-US': 'Icon gutter',
+          },
         },
         setter: [
           {
@@ -92,9 +125,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中时的颜色',
-            'en-US': 'color',
+            'en-US': 'Selected color',
           },
-          tip: '选中时的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中时的颜色',
+            'en-US': 'Selected color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -106,9 +143,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '未选中时的颜色',
-            'en-US': 'voidColor',
+            'en-US': 'Void color',
           },
-          tip: '未选中时的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '未选中时的颜色',
+            'en-US': 'Void color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -120,9 +161,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用时的颜色',
-            'en-US': 'disabledColor',
+            'en-US': 'Disabled color',
           },
-          tip: '禁用时的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用时的颜色',
+            'en-US': 'Disabled color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -134,9 +179,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中时的图标名称或图片链接',
-            'en-US': 'icon',
+            'en-US': 'Selected icon',
           },
-          tip: '选中时的图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中时的图标名称或图片链接',
+            'en-US': 'Selected icon',
+          },
         },
         setter: {
           componentName: 'CIconSetter',
@@ -153,9 +202,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '未选中时的图标名称或图片链接',
-            'en-US': 'voidIcon',
+            'en-US': 'Void icon',
           },
-          tip: '未选中时的图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '未选中时的图标名称或图片链接',
+            'en-US': 'Void icon',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -167,9 +220,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类名前缀',
-            'en-US': 'iconPrefix',
+            'en-US': 'Icon className prefix',
           },
-          tip: '图标类名前缀，同 Icon 组件的 class-prefix 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类名前缀，同 Icon 组件的 class-prefix 属性',
+            'en-US': 'Icon className prefix',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -183,7 +240,11 @@ const meta = {
             'zh-CN': '是否允许半选',
             'en-US': 'allowHalf',
           },
-          tip: '是否允许半选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许半选',
+            'en-US': 'Whether to allow half star',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -195,9 +256,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为只读状态',
-            'en-US': 'readonly',
+            'en-US': 'Whether to be readonly',
           },
-          tip: '是否为只读状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为只读状态',
+            'en-US': 'Whether to be readonly',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -209,9 +274,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用评分',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable rate',
           },
-          tip: '是否禁用评分',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用评分',
+            'en-US': 'Whether to disable rate',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -225,7 +294,11 @@ const meta = {
             'zh-CN': '是否可以通过滑动手势选择评分',
             'en-US': 'touchable',
           },
-          tip: '是否可以通过滑动手势选择评分',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可以通过滑动手势选择评分',
+            'en-US': 'Whether to allow select rate by touch gesture',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -238,9 +311,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当前分值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当前分值变化时触发的事件',
+            'en-US': 'Emitted when rate changed',
+          },
           template:
-            "onChange(extParams) {\n  // 当前分值变化时触发的事件\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when rate changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -250,7 +327,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '评分',
+      title: {
+        type: 'i18n',
+        'zh-CN': '评分',
+        'en-US': 'Rate',
+      },
       screenshot: './screenshots/rate.webp',
       schema: {
         componentName: 'VanRate',

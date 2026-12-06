@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (address-list); see https://vant-ui.github.io/vant/v2/#/zh-CN/address-list
 const meta = {
   componentName: 'VanAddressList',
-  title: '地址列表',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '地址列表',
+    'en-US': 'AddressList',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '展示收货地址列表。',
+    'en-US': 'AddressList',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/address-list',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前选中地址的 id',
-            'en-US': 'v-model',
+            'en-US': 'Id of chosen address',
           },
-          tip: '当前选中地址的 id',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前选中地址的 id',
+            'en-US': 'Id of chosen address',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '地址列表',
-            'en-US': 'list',
+            'en-US': 'Address list',
           },
-          tip: '地址列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '地址列表',
+            'en-US': 'Address list',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -42,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '不可配送地址列表',
-            'en-US': 'disabledList',
+            'en-US': 'Disabled address list',
           },
-          tip: '不可配送地址列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '不可配送地址列表',
+            'en-US': 'Disabled address list',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -55,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '不可配送提示文案',
-            'en-US': 'disabledText',
+            'en-US': 'Disabled text',
           },
-          tip: '不可配送提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '不可配送提示文案',
+            'en-US': 'Disabled text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -70,7 +103,11 @@ const meta = {
             'zh-CN': '是否允许切换地址',
             'en-US': 'switchable',
           },
-          tip: '是否允许切换地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许切换地址',
+            'en-US': 'Whether to allow switch address',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -82,9 +119,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '底部按钮文字',
-            'en-US': 'addButtonText',
+            'en-US': 'Add button text',
           },
-          tip: '底部按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '底部按钮文字',
+            'en-US': 'Add button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -95,9 +136,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认地址标签文字',
-            'en-US': 'defaultTagText',
+            'en-US': 'Default tag text',
           },
-          tip: '默认地址标签文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认地址标签文字',
+            'en-US': 'Default tag text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -108,9 +153,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '在顶部插入内容',
-            'en-US': 'top',
+            'en-US': 'Custom content before list',
           },
-          tip: '在顶部插入内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在顶部插入内容',
+            'en-US': 'Custom content before list',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -128,7 +177,11 @@ const meta = {
             'zh-CN': '在列表项底部插入内容',
             'en-US': 'item-bottomv',
           },
-          tip: '在列表项底部插入内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在列表项底部插入内容',
+            'en-US': 'Custom content after list item',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -146,7 +199,11 @@ const meta = {
             'zh-CN': '列表项标签内容自定义',
             'en-US': 'tagv',
           },
-          tip: '列表项标签内容自定义',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列表项标签内容自定义',
+            'en-US': 'Custom tag content for list item',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -163,39 +220,64 @@ const meta = {
       events: [
         {
           name: 'onAdd',
-          description: '点击新增按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击新增按钮时触发',
+            'en-US': 'Emitted when the add button is clicked',
+          },
           template:
-            "onAdd(extParams) {\n  // 点击新增按钮时触发\n  console.log('onAdd', extParams)\n}",
+            "onAdd(extParams) {\n  // Emitted when the add button is clicked\n  console.log('onAdd', extParams)\n}",
         },
         {
           name: 'onEdit',
-          description: '点击编辑按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击编辑按钮时触发',
+            'en-US': 'Emitted when the edit icon of address is clicked',
+          },
           template:
-            "onEdit(extParams) {\n  // 点击编辑按钮时触发\n  console.log('onEdit', extParams)\n}",
+            "onEdit(extParams) {\n  // Emitted when the edit icon of address is clicked\n  console.log('onEdit', extParams)\n}",
         },
         {
           name: 'onSelect',
-          description: '切换选中的地址时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换选中的地址时触发',
+            'en-US': 'Emitted when an address is selected',
+          },
           template:
-            "onSelect(extParams) {\n  // 切换选中的地址时触发\n  console.log('onSelect', extParams)\n}",
+            "onSelect(extParams) {\n  // Emitted when an address is selected\n  console.log('onSelect', extParams)\n}",
         },
         {
           name: 'onEdit-disabled',
-          description: '编辑不可配送的地址时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '编辑不可配送的地址时触发',
+            'en-US':
+              'Emitted when the edit icon of disabled address is clicked',
+          },
           template:
-            "onEditDisabled(extParams) {\n  // 编辑不可配送的地址时触发\n  console.log('onEditDisabled', extParams)\n}",
+            "onEditDisabled(extParams) {\n  // Emitted when the edit icon of disabled address is clicked\n  console.log('onEditDisabled', extParams)\n}",
         },
         {
           name: 'onSelect-disabled',
-          description: '选中不可配送的地址时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选中不可配送的地址时触发',
+            'en-US': 'Emitted when a disabled address is selected',
+          },
           template:
-            "onSelectDisabled(extParams) {\n  // 选中不可配送的地址时触发\n  console.log('onSelectDisabled', extParams)\n}",
+            "onSelectDisabled(extParams) {\n  // Emitted when a disabled address is selected\n  console.log('onSelectDisabled', extParams)\n}",
         },
         {
           name: 'onClick-item',
-          description: '点击任意地址时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击任意地址时触发',
+            'en-US': 'Emitted when an address item is clicked',
+          },
           template:
-            "onClickItem(extParams) {\n  // 点击任意地址时触发\n  console.log('onClickItem', extParams)\n}",
+            "onClickItem(extParams) {\n  // Emitted when an address item is clicked\n  console.log('onClickItem', extParams)\n}",
         },
       ],
       loop: true,
@@ -207,7 +289,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '地址列表',
+      title: {
+        type: 'i18n',
+        'zh-CN': '地址列表',
+        'en-US': 'AddressList',
+      },
       screenshot: './screenshots/address-list.webp',
       schema: {
         componentName: 'VanAddressList',

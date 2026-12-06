@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (contact-list); see https://vant-ui.github.io/vant/v2/#/zh-CN/contact-list
 const meta = {
   componentName: 'VanContactList',
-  title: '联系人列表',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '联系人列表',
+    'en-US': 'ContactList',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '展示联系人列表。',
+    'en-US': 'ContactList',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/contact-list',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前选中联系人的 id',
-            'en-US': 'v-model',
+            'en-US': 'Id of chosen contact',
           },
-          tip: '当前选中联系人的 id',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前选中联系人的 id',
+            'en-US': 'Id of chosen contact',
+          },
         },
         setter: [
           {
@@ -36,9 +57,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '联系人列表',
-            'en-US': 'list',
+            'en-US': 'Contact list',
           },
-          tip: '联系人列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '联系人列表',
+            'en-US': 'Contact list',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -49,9 +74,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '新建按钮文案',
-            'en-US': 'addText',
+            'en-US': 'Add button text',
           },
-          tip: '新建按钮文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '新建按钮文案',
+            'en-US': 'Add button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -62,9 +91,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认联系人标签文案',
-            'en-US': 'defaultTagText',
+            'en-US': 'Default tag text',
           },
-          tip: '默认联系人标签文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认联系人标签文案',
+            'en-US': 'Default tag text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -76,21 +109,33 @@ const meta = {
       events: [
         {
           name: 'onAdd',
-          description: '点击新增按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击新增按钮时触发',
+            'en-US': 'Emitted when the add button is clicked',
+          },
           template:
-            "onAdd(extParams) {\n  // 点击新增按钮时触发\n  console.log('onAdd', extParams)\n}",
+            "onAdd(extParams) {\n  // Emitted when the add button is clicked\n  console.log('onAdd', extParams)\n}",
         },
         {
           name: 'onEdit',
-          description: '点击编辑按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击编辑按钮时触发',
+            'en-US': 'Emitted when the edit button is clicked',
+          },
           template:
-            "onEdit(extParams) {\n  // 点击编辑按钮时触发\n  console.log('onEdit', extParams)\n}",
+            "onEdit(extParams) {\n  // Emitted when the edit button is clicked\n  console.log('onEdit', extParams)\n}",
         },
         {
           name: 'onSelect',
-          description: '切换选中的联系人时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换选中的联系人时触发',
+            'en-US': 'Emitted when a contact is selected',
+          },
           template:
-            "onSelect(extParams) {\n  // 切换选中的联系人时触发\n  console.log('onSelect', extParams)\n}",
+            "onSelect(extParams) {\n  // Emitted when a contact is selected\n  console.log('onSelect', extParams)\n}",
         },
       ],
       loop: true,
@@ -100,7 +145,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '联系人列表',
+      title: {
+        type: 'i18n',
+        'zh-CN': '联系人列表',
+        'en-US': 'ContactList',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanContactList',

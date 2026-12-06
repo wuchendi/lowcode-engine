@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (dropdown); see https://antdv.com/components/dropdown-cn
 const meta = {
   componentName: 'ADropdownButton',
-  title: '下拉菜单 DropdownButton',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '下拉菜单 DropdownButton',
+    'en-US': 'Dropdown DropdownButton',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://antdv.com/components/dropdown-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '菜单是否禁用',
             'en-US': 'disabled',
           },
-          tip: '菜单是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单是否禁用',
+            'en-US': 'whether the dropdown menu is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '右侧的 icon',
-            'en-US': 'icon',
+            'en-US': 'Icon',
           },
-          tip: '右侧的 icon',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '右侧的 icon',
+            'en-US': 'Icon (appears on the right)',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -47,15 +67,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置按钮载入状态',
+            'zh-CN': '按钮载入状态',
             'en-US': 'loading',
           },
-          tip: '设置按钮载入状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮载入状态',
+            'en-US': 'Set the loading status of button',
+          },
         },
         setter: [
-          {
-            componentName: 'NumberSetter',
-          },
           {
             componentName: 'BoolSetter',
           },
@@ -64,6 +85,7 @@ const meta = {
           },
         ],
         supportVariable: true,
+        defaultValue: false,
       },
       {
         name: 'overlay',
@@ -71,9 +93,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单',
-            'en-US': 'overlay',
+            'en-US': 'The dropdown menu',
           },
-          tip: '菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单',
+            'en-US': 'the dropdown menu',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -84,11 +110,46 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单弹出位置',
-            'en-US': 'placement',
+            'en-US': 'Placement of pop menu',
           },
-          tip: '菜单弹出位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单弹出位置',
+            'en-US':
+              'placement of pop menu: bottomLeft bottom bottomRight topLeft top topRight',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'SelectSetter',
+          props: {
+            options: [
+              {
+                title: 'bottomLeft',
+                value: 'bottomLeft',
+              },
+              {
+                title: 'bottom',
+                value: 'bottom',
+              },
+              {
+                title: 'bottomRight',
+                value: 'bottomRight',
+              },
+              {
+                title: 'topLeft',
+                value: 'topLeft',
+              },
+              {
+                title: 'top',
+                value: 'top',
+              },
+              {
+                title: 'topRight',
+                value: 'topRight',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'bottomLeft',
       },
@@ -98,9 +159,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮大小',
-            'en-US': 'size',
+            'en-US': 'Size of the button',
           },
-          tip: '按钮大小，和 Button 一致',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮大小，和 Button 一致',
+            'en-US': 'size of the button, the same as Button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -114,7 +179,11 @@ const meta = {
             'zh-CN': '触发下拉的行为',
             'en-US': 'trigger',
           },
-          tip: '触发下拉的行为',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发下拉的行为',
+            'en-US': 'the trigger mode which executes the drop-down action',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -125,9 +194,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮类型',
-            'en-US': 'type',
+            'en-US': 'Type of the button',
           },
-          tip: '按钮类型，和 Button 一致',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮类型，和 Button 一致',
+            'en-US': 'type of the button, the same as Button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -141,7 +214,11 @@ const meta = {
             'zh-CN': '菜单是否显示',
             'en-US': 'v-model:open',
           },
-          tip: '菜单是否显示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单是否显示',
+            'en-US': 'whether the dropdown menu is open',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -153,16 +230,26 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击左侧按钮的回调，和 Button 一致',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击左侧按钮的回调，和 Button 一致',
+            'en-US':
+              'a callback function, the same as Button, which will be executed when you click the button on the left',
+          },
           template:
-            "onClick(extParams) {\n  // 点击左侧按钮的回调，和 Button 一致\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // a callback function, the same as Button, which will be executed when you click the button on the left\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onOpenChange',
-          description:
-            '菜单显示状态改变时调用，参数为 visible。点击菜单按钮导致的消失不会触发',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              '菜单显示状态改变时调用，参数为 visible。点击菜单按钮导致的消失不会触发',
+            'en-US':
+              'a callback function takes an argument: open, is executed when the open state is changed. Not trigger when hidden by click item',
+          },
           template:
-            "onOpenChange(extParams) {\n  // 菜单显示状态改变时调用，参数为 visible。点击菜单按钮导致的消失不会触发\n  console.log('onOpenChange', extParams)\n}",
+            "onOpenChange(extParams) {\n  // a callback function takes an argument: open, is executed when the open state is changed. Not trigger when hidden by click item\n  console.log('onOpenChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -176,7 +263,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '下拉菜单 DropdownButton',
+      title: {
+        type: 'i18n',
+        'zh-CN': '下拉菜单 DropdownButton',
+        'en-US': 'Dropdown DropdownButton',
+      },
       screenshot: './screenshots/dropdown-button.webp',
       schema: {
         componentName: 'ADropdownButton',

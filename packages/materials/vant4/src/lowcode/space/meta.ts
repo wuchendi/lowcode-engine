@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (space); see https://vant-ui.github.io/vant/#/zh-CN/space
 const meta = {
   componentName: 'VanSpace',
-  title: '间距',
-  group: 'Vant 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '间距',
+    'en-US': 'Space',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '设置元素之间的间距。',
+    'en-US': 'Set the spacing between elements.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/space',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距方向',
-            'en-US': 'direction',
+            'en-US': 'Spacing direction',
           },
-          tip: '间距方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间距方向',
+            'en-US': 'Spacing direction',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -30,9 +51,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距大小',
-            'en-US': 'size',
+            'en-US': 'Spacing size',
           },
-          tip: '间距大小，如 20px 2em，默认单位为 px，支持数组形式来分别设置横向和纵向间距',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '间距大小，如 20px 2em，默认单位为 px，支持数组形式来分别设置横向和纵向间距',
+            'en-US':
+              'Spacing size, such as 20px 2em. The default unit is px, supports using array to set horizontal and vertical spacing',
+          },
         },
         setter: [
           {
@@ -53,10 +80,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置子元素的对齐方式',
-            'en-US': 'align',
+            'zh-CN': '子元素的对齐方式',
+            'en-US': 'Spacing alignment',
           },
-          tip: '设置子元素的对齐方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置子元素的对齐方式',
+            'en-US': 'Spacing alignment',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -67,9 +98,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否自动换行',
-            'en-US': 'wrap',
+            'en-US': 'Whether to wrap automatically',
           },
-          tip: '是否自动换行，仅适用于水平方向排列',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动换行，仅适用于水平方向排列',
+            'en-US':
+              'Whether to wrap automatically, only for horizontal alignment',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -83,7 +119,12 @@ const meta = {
             'zh-CN': 'fill',
             'en-US': 'fill',
           },
-          tip: '是否让 Space 变为一个块级元素，填充整个父元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否让 Space 变为一个块级元素，填充整个父元素',
+            'en-US':
+              'Whether to render Space as a block element and fill the parent element',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -103,7 +144,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '间距',
+      title: {
+        type: 'i18n',
+        'zh-CN': '间距',
+        'en-US': 'Space',
+      },
       screenshot: './screenshots/space.webp',
       schema: {
         componentName: 'VanSpace',

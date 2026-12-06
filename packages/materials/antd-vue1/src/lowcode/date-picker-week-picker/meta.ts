@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (date-picker); see https://1x.antdv.com/components/date-picker-cn/
 const meta = {
   componentName: 'ADatePickerWeekPicker',
-  title: '日期选择框 WeekPicker',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '日期选择框 WeekPicker',
+    'en-US': 'DatePicker WeekPicker',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/date-picker-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认日期',
-            'en-US': 'defaultValue',
+            'en-US': 'To set default date',
           },
-          tip: '默认日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认日期',
+            'en-US': 'to set default date',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +47,11 @@ const meta = {
             'zh-CN': '默认面板日期',
             'en-US': 'defaultPickerValue',
           },
-          tip: '默认面板日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认面板日期',
+            'en-US': 'to set default picker date',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,7 +64,11 @@ const meta = {
             'zh-CN': '展示的日期格式',
             'en-US': 'format',
           },
-          tip: '展示的日期格式，配置参考 moment.js',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示的日期格式，配置参考 moment.js',
+            'en-US': 'to set the date format, refer to moment.js',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -56,9 +80,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '日期',
-            'en-US': 'v-model',
+            'en-US': 'To set date',
           },
-          tip: '日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '日期',
+            'en-US': 'to set date',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -71,7 +99,11 @@ const meta = {
             'zh-CN': '在面板中添加额外的页脚',
             'en-US': 'renderExtraFooter',
           },
-          tip: '在面板中添加额外的页脚',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在面板中添加额外的页脚',
+            'en-US': 'render extra footer in panel by setting a scoped slot',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -89,9 +121,14 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '时间发生变化的回调，发生在用户选择时间时',
+          description: {
+            type: 'i18n',
+            'zh-CN': '时间发生变化的回调，发生在用户选择时间时',
+            'en-US':
+              'a callback function, can be executed when the selected time is changing',
+          },
           template:
-            "onChange(extParams) {\n  // 时间发生变化的回调，发生在用户选择时间时\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // a callback function, can be executed when the selected time is changing\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -101,7 +138,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '日期选择框 WeekPicker',
+      title: {
+        type: 'i18n',
+        'zh-CN': '日期选择框 WeekPicker',
+        'en-US': 'DatePicker WeekPicker',
+      },
       screenshot: './screenshots/date-picker-week-picker.webp',
       schema: {
         componentName: 'ADatePickerWeekPicker',

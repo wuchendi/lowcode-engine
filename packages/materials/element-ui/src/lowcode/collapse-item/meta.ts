@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (collapse); see https://element.eleme.cn/#/zh-CN/component/collapse
 const meta = {
   componentName: 'ElCollapseItem',
-  title: '折叠面板 CollapseItem',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '折叠面板 CollapseItem',
+    'en-US': 'Collapse CollapseItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/collapse',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '唯一标志符',
             'en-US': 'name',
           },
-          tip: '唯一标志符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '唯一标志符',
+            'en-US': 'unique identification of the panel',
+          },
         },
         setter: [
           {
@@ -36,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '面板标题',
-            'en-US': 'title',
+            'en-US': 'Title of the panel',
           },
-          tip: '面板标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板标题',
+            'en-US': 'title of the panel',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -49,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disable the collapse item',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'disable the collapse item',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -72,7 +96,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '折叠面板 CollapseItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '折叠面板 CollapseItem',
+        'en-US': 'Collapse CollapseItem',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElCollapseItem',

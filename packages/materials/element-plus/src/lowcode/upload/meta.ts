@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (upload); see https://element-plus.org/zh-CN/component/upload.html
 const meta = {
   componentName: 'ElUpload',
-  title: '上传',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '上传',
+    'en-US': 'Upload',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '通过点击或者拖拽上传文件。',
+    'en-US': 'Upload files by clicking or drag-and-drop.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/upload.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'action',
-            'en-US': 'action',
+            'en-US': 'Request URL',
           },
-          tip: 'request URL.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'request URL.',
+            'en-US': 'request URL.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'headers',
-            'en-US': 'headers',
+            'en-US': 'Request headers',
           },
-          tip: 'request headers.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'request headers.',
+            'en-US': 'request headers.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'method',
-            'en-US': 'method',
+            'en-US': 'Upload request method',
           },
-          tip: 'set upload request method.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'set upload request method.',
+            'en-US': 'set upload request method.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -59,7 +88,11 @@ const meta = {
             'zh-CN': 'multiple',
             'en-US': 'multiple',
           },
-          tip: 'whether uploading multiple files is permitted.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether uploading multiple files is permitted.',
+            'en-US': 'whether uploading multiple files is permitted.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,9 +104,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'data',
-            'en-US': 'data',
+            'en-US': 'Additions options of request',
           },
-          tip: 'additions options of request. support Awaitable data and Function since v2.3.13.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'additions options of request. support Awaitable data and Function since v2.3.13.',
+            'en-US':
+              'additions options of request. support Awaitable data and Function since v2.3.13.',
+          },
         },
         setter: [
           {
@@ -93,7 +132,11 @@ const meta = {
             'zh-CN': 'name',
             'en-US': 'name',
           },
-          tip: 'key name for uploaded file.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'key name for uploaded file.',
+            'en-US': 'key name for uploaded file.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -105,9 +148,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'withCredentials',
-            'en-US': 'withCredentials',
+            'en-US': 'Whether cookies are sent',
           },
-          tip: 'whether cookies are sent.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether cookies are sent.',
+            'en-US': 'whether cookies are sent.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -121,7 +168,11 @@ const meta = {
             'zh-CN': 'showFileList',
             'en-US': 'showFileList',
           },
-          tip: 'whether to show the uploaded file list.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to show the uploaded file list.',
+            'en-US': 'whether to show the uploaded file list.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -135,7 +186,11 @@ const meta = {
             'zh-CN': 'drag',
             'en-US': 'drag',
           },
-          tip: 'whether to activate drag and drop mode.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to activate drag and drop mode.',
+            'en-US': 'whether to activate drag and drop mode.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -147,9 +202,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'accept',
-            'en-US': 'accept',
+            'en-US': 'Accepted file types',
           },
-          tip: 'accepted file types, will not work when thumbnail-mode === true.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'accepted file types, will not work when thumbnail-mode === true.',
+            'en-US':
+              'accepted file types, will not work when thumbnail-mode === true.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -160,9 +221,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'crossorigin',
-            'en-US': 'crossorigin',
+            'en-US': 'Native attribute crossorigin',
           },
-          tip: 'native attribute crossorigin.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'native attribute crossorigin.',
+            'en-US': 'native attribute crossorigin.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -189,7 +254,11 @@ const meta = {
             'zh-CN': 'onPreview',
             'en-US': 'onPreview',
           },
-          tip: 'hook function when clicking the uploaded files.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'hook function when clicking the uploaded files.',
+            'en-US': 'hook function when clicking the uploaded files.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -202,7 +271,11 @@ const meta = {
             'zh-CN': 'onRemove',
             'en-US': 'onRemove',
           },
-          tip: 'hook function when files are removed.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'hook function when files are removed.',
+            'en-US': 'hook function when files are removed.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -215,7 +288,11 @@ const meta = {
             'zh-CN': 'onSuccess',
             'en-US': 'onSuccess',
           },
-          tip: 'hook function when uploaded successfully.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'hook function when uploaded successfully.',
+            'en-US': 'hook function when uploaded successfully.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -228,7 +305,11 @@ const meta = {
             'zh-CN': 'onError',
             'en-US': 'onError',
           },
-          tip: 'hook function when some errors occurs.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'hook function when some errors occurs.',
+            'en-US': 'hook function when some errors occurs.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -241,7 +322,11 @@ const meta = {
             'zh-CN': 'onProgress',
             'en-US': 'onProgress',
           },
-          tip: 'hook function when some progress occurs.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'hook function when some progress occurs.',
+            'en-US': 'hook function when some progress occurs.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -254,7 +339,13 @@ const meta = {
             'zh-CN': 'onChange',
             'en-US': 'onChange',
           },
-          tip: 'hook function when select file or upload file success or upload file fail.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'hook function when select file or upload file success or upload file fail.',
+            'en-US':
+              'hook function when select file or upload file success or upload file fail.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -267,7 +358,11 @@ const meta = {
             'zh-CN': 'onExceed',
             'en-US': 'onExceed',
           },
-          tip: 'hook function when limit is exceeded.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'hook function when limit is exceeded.',
+            'en-US': 'hook function when limit is exceeded.',
+          },
         },
         setter: [
           {
@@ -287,7 +382,13 @@ const meta = {
             'zh-CN': 'beforeUpload',
             'en-US': 'beforeUpload',
           },
-          tip: 'hook function before uploading with the file to be uploaded as its parameter. If false is returned or a Promise is returned and then is rejected, uploading will be aborted.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'hook function before uploading with the file to be uploaded as its parameter. If false is returned or a Promise is returned and then is rejected, uploading will be aborted.',
+            'en-US':
+              'hook function before uploading with the file to be uploaded as its parameter. If false is returned or a Promise is returned and then is rejected, uploading will be aborted.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -300,7 +401,13 @@ const meta = {
             'zh-CN': 'beforeRemove',
             'en-US': 'beforeRemove',
           },
-          tip: 'hook function before removing a file with the file and file list as its parameters. If false is returned or a Promise is returned and then is rejected, removing will be aborted.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'hook function before removing a file with the file and file list as its parameters. If false is returned or a Promise is returned and then is rejected, removing will be aborted.',
+            'en-US':
+              'hook function before removing a file with the file and file list as its parameters. If false is returned or a Promise is returned and then is rejected, removing will be aborted.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -311,9 +418,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'v-model:file-list',
-            'en-US': 'v-model:file-list',
+            'en-US': 'Default uploaded files',
           },
-          tip: 'default uploaded files.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'default uploaded files.',
+            'en-US': 'default uploaded files.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -324,9 +435,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'listType',
-            'en-US': 'listType',
+            'en-US': 'Type of file list',
           },
-          tip: 'type of file list.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'type of file list.',
+            'en-US': 'type of file list.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -358,7 +473,11 @@ const meta = {
             'zh-CN': 'autoUpload',
             'en-US': 'autoUpload',
           },
-          tip: 'whether to auto upload file.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to auto upload file.',
+            'en-US': 'whether to auto upload file.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -370,9 +489,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'httpRequest',
-            'en-US': 'httpRequest',
+            'en-US': 'Override default xhr behavior',
           },
-          tip: "override default xhr behavior, allowing you to implement your own upload-file's request.",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "override default xhr behavior, allowing you to implement your own upload-file's request.",
+            'en-US':
+              "override default xhr behavior, allowing you to implement your own upload-file's request.",
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -384,9 +509,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable upload',
           },
-          tip: 'whether to disable upload.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether to disable upload.',
+            'en-US': 'whether to disable upload.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -400,7 +529,11 @@ const meta = {
             'zh-CN': 'limit',
             'en-US': 'limit',
           },
-          tip: 'maximum number of uploads allowed.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'maximum number of uploads allowed.',
+            'en-US': 'maximum number of uploads allowed.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -413,7 +546,13 @@ const meta = {
             'zh-CN': 'directory',
             'en-US': 'directory',
           },
-          tip: 'whether to support uploading directory. After enabling it, only folders can be selected, and after selecting a folder, the files within the folder will be flattened.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'whether to support uploading directory. After enabling it, only folders can be selected, and after selecting a folder, the files within the folder will be flattened.',
+            'en-US':
+              'whether to support uploading directory. After enabling it, only folders can be selected, and after selecting a folder, the files within the folder will be flattened.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -427,7 +566,11 @@ const meta = {
             'zh-CN': 'trigger',
             'en-US': 'trigger',
           },
-          tip: 'content which triggers file dialog.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content which triggers file dialog.',
+            'en-US': 'content which triggers file dialog.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -443,9 +586,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tip',
-            'en-US': 'tip',
+            'en-US': 'Content of tips',
           },
-          tip: 'content of tips.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content of tips.',
+            'en-US': 'content of tips.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -461,9 +608,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'file',
-            'en-US': 'file',
+            'en-US': 'Content of thumbnail template',
           },
-          tip: 'content of thumbnail template.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'content of thumbnail template.',
+            'en-US': 'content of thumbnail template.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -487,7 +638,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '上传',
+      title: {
+        type: 'i18n',
+        'zh-CN': '上传',
+        'en-US': 'Upload',
+      },
       screenshot: './screenshots/upload.webp',
       schema: {
         componentName: 'ElUpload',

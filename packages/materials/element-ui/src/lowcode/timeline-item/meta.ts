@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (timeline); see https://element.eleme.cn/#/zh-CN/component/timeline
 const meta = {
   componentName: 'ElTimelineItem',
-  title: '时间线 TimelineItem',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '时间线 TimelineItem',
+    'en-US': 'Timeline TimelineItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/timeline',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '时间戳',
-            'en-US': 'timestamp',
+            'en-US': 'Timestamp content',
           },
-          tip: '时间戳',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '时间戳',
+            'en-US': 'timestamp content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否隐藏时间戳',
-            'en-US': 'hideTimestamp',
+            'en-US': 'Whether to show timestamp',
           },
-          tip: '是否隐藏时间戳',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否隐藏时间戳',
+            'en-US': 'whether to show timestamp',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,9 +63,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '时间戳位置',
-            'en-US': 'placement',
+            'en-US': 'Position of timestamp',
           },
-          tip: '时间戳位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '时间戳位置',
+            'en-US': 'position of timestamp',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -71,9 +95,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '节点类型',
-            'en-US': 'type',
+            'en-US': 'Node type',
           },
-          tip: '节点类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '节点类型',
+            'en-US': 'node type',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -110,9 +138,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '节点颜色',
-            'en-US': 'color',
+            'en-US': 'Background color of node',
           },
-          tip: '节点颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '节点颜色',
+            'en-US': 'background color of node',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -145,9 +177,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '节点尺寸',
-            'en-US': 'size',
+            'en-US': 'Node size',
           },
-          tip: '节点尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '节点尺寸',
+            'en-US': 'node size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -173,9 +209,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '节点图标',
-            'en-US': 'icon',
+            'en-US': 'Icon class name',
           },
-          tip: '节点图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '节点图标',
+            'en-US': 'icon class name',
+          },
         },
         setter: {
           componentName: 'CIconSetter',
@@ -191,9 +231,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义节点',
-            'en-US': 'dot',
+            'en-US': 'Custom defined node',
           },
-          tip: '自定义节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义节点',
+            'en-US': 'Custom defined node',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -219,7 +263,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '时间线 TimelineItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '时间线 TimelineItem',
+        'en-US': 'Timeline TimelineItem',
+      },
       screenshot: './screenshots/timeline-item.webp',
       schema: {
         componentName: 'ElTimelineItem',

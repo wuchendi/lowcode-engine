@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (timeline); see https://element.eleme.cn/#/zh-CN/component/timeline
 const meta = {
   componentName: 'ElTimeline',
-  title: '时间线',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '时间线',
+    'en-US': 'Timeline',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '可视化地呈现时间流信息。',
+    'en-US': 'Visually display timeline.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/timeline',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,12 @@ const meta = {
             'zh-CN': '指定节点排序方向',
             'en-US': 'reverse',
           },
-          tip: '指定节点排序方向，默认为正序',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定节点排序方向，默认为正序',
+            'en-US':
+              'whether the node is ascending or descending, default is ascending',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -36,7 +58,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '时间线',
+      title: {
+        type: 'i18n',
+        'zh-CN': '时间线',
+        'en-US': 'Timeline',
+      },
       screenshot: './screenshots/timeline.webp',
       schema: {
         componentName: 'ElTimeline',

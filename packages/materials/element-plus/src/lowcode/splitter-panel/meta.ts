@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (splitter); see https://element-plus.org/zh-CN/component/splitter.html
 const meta = {
   componentName: 'ElSplitterPanel',
-  title: '分隔面板 beta SplitterPanel',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分隔面板 beta SplitterPanel',
+    'en-US': 'Splitter SplitterPanel',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/splitter.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '面板大小',
-            'en-US': 'v-model:size',
+            'en-US': 'Size of the panel',
           },
-          tip: '面板大小(像素或百分比)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板大小(像素或百分比)',
+            'en-US': 'Size of the panel (in pixels or percentage)',
+          },
         },
         setter: [
           {
@@ -38,7 +54,11 @@ const meta = {
             'zh-CN': '面板最小尺寸',
             'en-US': 'min',
           },
-          tip: '面板最小尺寸(像素或百分比)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板最小尺寸(像素或百分比)',
+            'en-US': 'Minimum size of the panel (in pixels or percentage)',
+          },
         },
         setter: [
           {
@@ -58,7 +78,11 @@ const meta = {
             'zh-CN': '面板的最大尺寸',
             'en-US': 'max',
           },
-          tip: '面板的最大尺寸(像素或百分比)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板的最大尺寸(像素或百分比)',
+            'en-US': 'Maximum size of the panel (in pixels or percentage)',
+          },
         },
         setter: [
           {
@@ -78,7 +102,11 @@ const meta = {
             'zh-CN': '是否可以调整面板大小',
             'en-US': 'resizable',
           },
-          tip: '是否可以调整面板大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可以调整面板大小',
+            'en-US': 'Whether the panel can be resized',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -92,7 +120,11 @@ const meta = {
             'zh-CN': '面板是否可折叠',
             'en-US': 'collapsible',
           },
-          tip: '面板是否可折叠。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板是否可折叠。',
+            'en-US': 'Whether the panel can be collapsed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -106,7 +138,11 @@ const meta = {
             'zh-CN': '自定义起始折叠按钮的内容',
             'en-US': 'start-collapsible',
           },
-          tip: '自定义起始折叠按钮的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义起始折叠按钮的内容',
+            'en-US': 'Custom content for the start collapsible button',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -124,7 +160,11 @@ const meta = {
             'zh-CN': '结束可折叠按钮的自定义内容',
             'en-US': 'end-collapsible',
           },
-          tip: '结束可折叠按钮的自定义内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '结束可折叠按钮的自定义内容',
+            'en-US': 'Custom content for the end collapsible button',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -151,7 +191,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '分隔面板 beta SplitterPanel',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分隔面板 beta SplitterPanel',
+        'en-US': 'Splitter SplitterPanel',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElSplitterPanel',

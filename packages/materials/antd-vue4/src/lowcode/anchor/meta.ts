@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (anchor); see https://antdv.com/components/anchor-cn
 const meta = {
   componentName: 'AAnchor',
-  title: '锚点',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '锚点',
+    'en-US': 'Anchor',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于跳转到页面指定位置。',
+    'en-US': 'Hyperlinks to scroll on one page.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://antdv.com/components/anchor-cn',
   devMode: 'proCode',
   configure: {
@@ -16,15 +33,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '监听锚点链接改变',
+          description: {
+            type: 'i18n',
+            'zh-CN': '监听锚点链接改变',
+            'en-US': 'Listening for anchor link change',
+          },
           template:
-            "onChange(extParams) {\n  // 监听锚点链接改变\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Listening for anchor link change\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onClick',
-          description: 'click 事件的 handler',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'click 事件的 handler',
+            'en-US': 'set the handler to handle click event',
+          },
           template:
-            "onClick(extParams) {\n  // click 事件的 handler\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // set the handler to handle click event\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -34,7 +59,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '锚点',
+      title: {
+        type: 'i18n',
+        'zh-CN': '锚点',
+        'en-US': 'Anchor',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AAnchor',

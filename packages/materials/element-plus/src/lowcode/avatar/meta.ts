@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (avatar); see https://element-plus.org/zh-CN/component/avatar.html
 const meta = {
   componentName: 'ElAvatar',
-  title: '头像',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '头像',
+    'en-US': 'Avatar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      'Avatar 组件可以用来代表人物或对象，支持使用图片、图标或者文字作为 Avatar。',
+    'en-US':
+      'Avatars can be used to represent people or objects. It supports images, Icons, or characters.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/avatar.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'icon',
-            'en-US': 'icon',
+            'en-US': 'Representation type to icon',
           },
-          tip: 'representation type to icon, more info on icon component.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'representation type to icon, more info on icon component.',
+            'en-US':
+              'representation type to icon, more info on icon component.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +54,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'size',
-            'en-US': 'size',
+            'en-US': 'Avatar size',
           },
-          tip: 'avatar size.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'avatar size.',
+            'en-US': 'avatar size.',
+          },
         },
         setter: [
           {
@@ -65,9 +94,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'shape',
-            'en-US': 'shape',
+            'en-US': 'Avatar shape',
           },
-          tip: 'avatar shape.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'avatar shape.',
+            'en-US': 'avatar shape.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -94,7 +127,11 @@ const meta = {
             'zh-CN': 'src',
             'en-US': 'src',
           },
-          tip: 'the source of the image for an image avatar.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'the source of the image for an image avatar.',
+            'en-US': 'the source of the image for an image avatar.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -107,7 +144,11 @@ const meta = {
             'zh-CN': 'srcSet',
             'en-US': 'srcSet',
           },
-          tip: 'native attribute srcset of image avatar.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'native attribute srcset of image avatar.',
+            'en-US': 'native attribute srcset of image avatar.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -120,7 +161,11 @@ const meta = {
             'zh-CN': 'alt',
             'en-US': 'alt',
           },
-          tip: 'native attribute alt of image avatar.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'native attribute alt of image avatar.',
+            'en-US': 'native attribute alt of image avatar.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -133,7 +178,11 @@ const meta = {
             'zh-CN': 'fit',
             'en-US': 'fit',
           },
-          tip: 'set how the image fit its container for an image avatar.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'set how the image fit its container for an image avatar.',
+            'en-US': 'set how the image fit its container for an image avatar.',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -172,7 +221,11 @@ const meta = {
       events: [
         {
           name: 'onError',
-          description: 'trigger when image load error.',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'trigger when image load error.',
+            'en-US': 'trigger when image load error.',
+          },
           template:
             "onError(...args, extParams) {\n  // trigger when image load error.\n  console.log('onError', ...args)\n}",
         },
@@ -184,7 +237,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '头像',
+      title: {
+        type: 'i18n',
+        'zh-CN': '头像',
+        'en-US': 'Avatar',
+      },
       screenshot: './screenshots/avatar.webp',
       schema: {
         componentName: 'ElAvatar',

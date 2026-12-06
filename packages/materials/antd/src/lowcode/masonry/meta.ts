@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (masonry); see https://ant.design/components/masonry-cn
 const meta = {
   componentName: 'Masonry',
-  title: '瀑布流',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '瀑布流',
+    'en-US': 'Masonry',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '瀑布流布局组件，用于展示不同高度的内容。',
+    'en-US':
+      'A masonry layout component for displaying content with different heights.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://ant.design/components/masonry-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列数',
-            'en-US': 'columns',
+            'en-US': 'Number of columns',
           },
-          tip: '列数，可以是固定值或响应式配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列数，可以是固定值或响应式配置',
+            'en-US':
+              'Number of columns, can be a fixed value or a responsive configuration',
+          },
         },
         setter: [
           {
@@ -39,7 +62,12 @@ const meta = {
             'zh-CN': '是否持续监听子项尺寸变化',
             'en-US': 'fresh',
           },
-          tip: '是否持续监听子项尺寸变化',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否持续监听子项尺寸变化',
+            'en-US':
+              'Whether to continuously monitor the size changes of child items',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -51,9 +79,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距',
-            'en-US': 'gutter',
+            'en-US': 'Spacing',
           },
-          tip: '间距，可以是固定值、响应式配置或水平垂直间距配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间距，可以是固定值、响应式配置或水平垂直间距配置',
+            'en-US':
+              'Spacing, can be a fixed value, responsive configuration, or a configuration for horizontal and vertical spacing',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -65,9 +98,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '瀑布流项',
-            'en-US': 'items',
+            'en-US': 'Masonry items',
           },
-          tip: '瀑布流项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '瀑布流项',
+            'en-US': 'Masonry items',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -78,9 +115,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义项渲染',
-            'en-US': 'itemRender',
+            'en-US': 'Custom item rendering function',
           },
-          tip: '自定义项渲染',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义项渲染',
+            'en-US': 'Custom item rendering function',
+          },
         },
         setter: [
           {
@@ -103,9 +144,13 @@ const meta = {
       events: [
         {
           name: 'onLayoutChange',
-          description: '列排序回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '列排序回调',
+            'en-US': 'Callback for column sorting changes',
+          },
           template:
-            "onLayoutChange(...args) {\n  // 列排序回调\n  console.log('onLayoutChange', ...args)\n}",
+            "onLayoutChange(...args) {\n  // Callback for column sorting changes\n  console.log('onLayoutChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -117,7 +162,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '瀑布流',
+      title: {
+        type: 'i18n',
+        'zh-CN': '瀑布流',
+        'en-US': 'Masonry',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'Masonry',

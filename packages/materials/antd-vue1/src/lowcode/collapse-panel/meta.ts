@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (collapse); see https://1x.antdv.com/components/collapse-cn/
 const meta = {
   componentName: 'ACollapsePanel',
-  title: '折叠面板 Panel',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '折叠面板 Panel',
+    'en-US': 'Collapse Panel',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/collapse-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'en-US': 'If true',
           },
-          tip: '禁用后的面板展开与否将无法通过用户交互改变',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用后的面板展开与否将无法通过用户交互改变',
+            'en-US': 'If true, panel cannot be opened or closed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +48,12 @@ const meta = {
             'zh-CN': 'forceRender',
             'en-US': 'forceRender',
           },
-          tip: '被隐藏时是否渲染 DOM 结构',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '被隐藏时是否渲染 DOM 结构',
+            'en-US':
+              'Forced render of content on panel, instead of lazy rending after clicking on header',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -44,9 +65,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '面板头内容',
-            'en-US': 'header',
+            'en-US': 'Title of the panel',
           },
-          tip: '面板头内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '面板头内容',
+            'en-US': 'Title of the panel',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,9 +82,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示当前面板上的箭头',
-            'en-US': 'showArrow',
+            'en-US': 'If false',
           },
-          tip: '是否展示当前面板上的箭头',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示当前面板上的箭头',
+            'en-US': 'If false, panel will not show arrow icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,7 +102,11 @@ const meta = {
             'zh-CN': 'extra',
             'en-US': 'extra',
           },
-          tip: '自定义渲染每个面板右上角的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义渲染每个面板右上角的内容',
+            'en-US': 'extra element in the corner',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -100,7 +133,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '折叠面板 Panel',
+      title: {
+        type: 'i18n',
+        'zh-CN': '折叠面板 Panel',
+        'en-US': 'Collapse Panel',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ACollapsePanel',

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (table); see https://ant.design/components/table-cn
 const meta = {
   componentName: 'Table.Column',
-  title: '表格 Column',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '表格 Column',
+    'en-US': 'Table Column',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/table-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '列的对齐方式',
             'en-US': 'align',
           },
-          tip: '设置列的对齐方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置列的对齐方式',
+            'en-US': 'The specify which way that column is aligned',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -50,7 +66,11 @@ const meta = {
             'zh-CN': '表头列合并',
             'en-US': 'colSpan',
           },
-          tip: '表头列合并，设置为 0 时，不渲染',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表头列合并，设置为 0 时，不渲染',
+            'en-US': "Span of this column's title",
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -63,7 +83,12 @@ const meta = {
             'zh-CN': '列数据在数据项中对应的路径',
             'en-US': 'dataIndex',
           },
-          tip: '列数据在数据项中对应的路径，支持通过数组查询嵌套路径',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列数据在数据项中对应的路径，支持通过数组查询嵌套路径',
+            'en-US':
+              'Display field of the data record, support nest path by string array',
+          },
         },
         setter: [
           {
@@ -81,9 +106,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认筛选值',
-            'en-US': 'defaultFilteredValue',
+            'en-US': 'Default filtered values',
           },
-          tip: '默认筛选值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认筛选值',
+            'en-US': 'Default filtered values',
+          },
         },
         setter: [
           {
@@ -101,9 +130,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击重置按钮的时候',
-            'en-US': 'filterResetToDefaultFilteredValue',
+            'en-US': 'Click the reset button',
           },
-          tip: '点击重置按钮的时候，是否恢复默认筛选值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击重置按钮的时候，是否恢复默认筛选值',
+            'en-US':
+              'click the reset button, whether to restore the default filter',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -117,7 +151,11 @@ const meta = {
             'zh-CN': '默认排序顺序',
             'en-US': 'defaultSortOrder',
           },
-          tip: '默认排序顺序',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认排序顺序',
+            'en-US': 'Default order of sorted values',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -142,9 +180,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '超过宽度将自动省略',
-            'en-US': 'ellipsis',
+            'en-US': 'The ellipsis cell content',
           },
-          tip: '超过宽度将自动省略，暂不支持和排序筛选一起使用。设置为 true 或 { showTitle?: boolean } 时，表格布局将变成 tableLayout="fixed"。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '超过宽度将自动省略，暂不支持和排序筛选一起使用。设置为 true 或 { showTitle?: boolean } 时，表格布局将变成 tableLayout="fixed"。',
+            'en-US':
+              'The ellipsis cell content, not working with sorter and filters for now.tableLayout would be fixed when ellipsis is true or { showTitle?: boolean }',
+          },
         },
         setter: [
           {
@@ -163,9 +207,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '可以自定义筛选菜单',
-            'en-US': 'filterDropdown',
+            'en-US': 'Customized filter overlay',
           },
-          tip: '可以自定义筛选菜单，此函数只负责渲染图层，需要自行编写各种交互',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '可以自定义筛选菜单，此函数只负责渲染图层，需要自行编写各种交互',
+            'en-US': 'Customized filter overlay',
+          },
         },
         setter: [
           {
@@ -189,7 +238,11 @@ const meta = {
             'zh-CN': '标识数据是否经过过滤',
             'en-US': 'filtered',
           },
-          tip: '标识数据是否经过过滤，筛选图标会高亮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标识数据是否经过过滤，筛选图标会高亮',
+            'en-US': 'Whether the dataSource is filtered',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -201,9 +254,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '筛选的受控属性',
-            'en-US': 'filteredValue',
+            'en-US': 'Controlled filtered value',
           },
-          tip: '筛选的受控属性，外界可用此控制列的筛选状态，值为已筛选的 value 数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '筛选的受控属性，外界可用此控制列的筛选状态，值为已筛选的 value 数组',
+            'en-US': 'Controlled filtered value, filter icon will highlight',
+          },
         },
         setter: [
           {
@@ -221,9 +279,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 filter 图标',
-            'en-US': 'filterIcon',
+            'en-US': 'Customized filter icon',
           },
-          tip: '自定义 filter 图标。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 filter 图标。',
+            'en-US': 'Customized filter icon',
+          },
         },
         setter: [
           {
@@ -250,7 +312,11 @@ const meta = {
             'zh-CN': '是否在筛选菜单关闭时触发筛选',
             'en-US': 'filterOnClose',
           },
-          tip: '是否在筛选菜单关闭时触发筛选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在筛选菜单关闭时触发筛选',
+            'en-US': 'Whether to trigger filter when the filter menu closes',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -264,7 +330,11 @@ const meta = {
             'zh-CN': '是否多选',
             'en-US': 'filterMultiple',
           },
-          tip: '是否多选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否多选',
+            'en-US': 'Whether multiple filters can be selected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -278,7 +348,11 @@ const meta = {
             'zh-CN': '指定筛选菜单的用户界面',
             'en-US': 'filterMode',
           },
-          tip: '指定筛选菜单的用户界面',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定筛选菜单的用户界面',
+            'en-US': 'To specify the filter interface',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -306,7 +380,11 @@ const meta = {
             'zh-CN': '筛选菜单项是否可搜索',
             'en-US': 'filterSearch',
           },
-          tip: '筛选菜单项是否可搜索',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '筛选菜单项是否可搜索',
+            'en-US': 'Whether to be searchable for filter menu',
+          },
         },
         setter: [
           {
@@ -328,9 +406,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表头的筛选菜单项',
-            'en-US': 'filters',
+            'en-US': 'Filter menu config',
           },
-          tip: '表头的筛选菜单项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表头的筛选菜单项',
+            'en-US': 'Filter menu config',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -341,9 +423,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义下拉属性',
-            'en-US': 'filterDropdownProps',
+            'en-US': 'Customized dropdown props',
           },
-          tip: '自定义下拉属性，在 <5.22.0 之前可用 filterDropdownOpen 和 onFilterDropdownOpenChange',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自定义下拉属性，在 <5.22.0 之前可用 filterDropdownOpen 和 onFilterDropdownOpenChange',
+            'en-US':
+              'Customized dropdown props, filterDropdownOpen and onFilterDropdownOpenChange were available before <5.22.0',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -353,10 +441,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'IE 下无效）列是否固定',
-            'en-US': 'fixed',
+            'zh-CN': '列是否固定',
+            'en-US': 'Column to be fixed',
           },
-          tip: "（IE 下无效）列是否固定，可选 true (等效于 'start') 'start' 'end'",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              "（IE 下无效）列是否固定，可选 true (等效于 'start') 'start' 'end'",
+            'en-US':
+              "(IE not support) Set column to be fixed: true(same as 'start') 'start' 'end'",
+          },
         },
         setter: [
           {
@@ -377,7 +471,13 @@ const meta = {
             'zh-CN': '生成复杂数据的渲染函数',
             'en-US': 'render',
           },
-          tip: '生成复杂数据的渲染函数，参数分别为当前单元格的值，当前行数据，行索引',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '生成复杂数据的渲染函数，参数分别为当前单元格的值，当前行数据，行索引',
+            'en-US':
+              'Renderer of the table cell. value is the value of current cell; record is the value object of current row; index is the row number. The return value should be a ReactNode',
+          },
         },
         setter: [
           {
@@ -407,7 +507,12 @@ const meta = {
             'zh-CN': 'responsive',
             'en-US': 'responsive',
           },
-          tip: '响应式 breakpoint 配置列表。未设置则始终可见。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '响应式 breakpoint 配置列表。未设置则始终可见。',
+            'en-US':
+              'The list of breakpoints at which to display this column. Always visible if not set',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -420,7 +525,11 @@ const meta = {
             'zh-CN': '列范围',
             'en-US': 'rowScope',
           },
-          tip: '设置列范围',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置列范围',
+            'en-US': 'Set scope attribute for all cells in this column',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -445,9 +554,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义单元格渲染时机',
-            'en-US': 'shouldCellUpdate',
+            'en-US': 'Control cell render logic',
           },
-          tip: '自定义单元格渲染时机',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义单元格渲染时机',
+            'en-US': 'Control cell render logic',
+          },
         },
         setter: [
           {
@@ -470,7 +583,13 @@ const meta = {
             'zh-CN': 'showSorterTooltip',
             'en-US': 'showSorterTooltip',
           },
-          tip: '表头显示下一次排序的 tooltip 提示, 覆盖 table 中 showSorterTooltip',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表头显示下一次排序的 tooltip 提示, 覆盖 table 中 showSorterTooltip',
+            'en-US':
+              'If header show next sorter direction tooltip, override showSorterTooltip in table',
+          },
         },
         setter: [
           {
@@ -488,9 +607,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '支持的排序方式',
-            'en-US': 'sortDirections',
+            'en-US': 'Supported sort way',
           },
-          tip: '支持的排序方式，覆盖 Table 中 sortDirections， 取值为 ascend descend',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '支持的排序方式，覆盖 Table 中 sortDirections， 取值为 ascend descend',
+            'en-US':
+              'Supported sort way, override sortDirections in Table, could be ascend, descend',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -503,7 +628,13 @@ const meta = {
             'zh-CN': '排序函数',
             'en-US': 'sorter',
           },
-          tip: '排序函数，本地排序使用一个函数(参考 Array.sort 的 compareFunction)。需要服务端排序可设为 true（单列排序） 或 { multiple: number }（多列排序）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '排序函数，本地排序使用一个函数(参考 Array.sort 的 compareFunction)。需要服务端排序可设为 true（单列排序） 或 { multiple: number }（多列排序）',
+            'en-US':
+              "Sort function for local sort, see Array.sort's compareFunction. If it is server-side sorting, set to true, but if you want to support multi-column sorting, you can set it to { multiple: number }",
+          },
         },
         setter: [
           {
@@ -524,9 +655,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '排序的受控属性',
-            'en-US': 'sortOrder',
+            'en-US': 'Order of sorted values',
           },
-          tip: '排序的受控属性，外界可用此控制列的排序，可设置为 ascend descend null',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '排序的受控属性，外界可用此控制列的排序，可设置为 ascend descend null',
+            'en-US': 'Order of sorted values: ascend descend null',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -551,9 +687,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 sort 图标',
-            'en-US': 'sortIcon',
+            'en-US': 'Customized sort icon',
           },
-          tip: '自定义 sort 图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 sort 图标',
+            'en-US': 'Customized sort icon',
+          },
         },
         setter: [
           {
@@ -578,9 +718,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列头显示文字',
-            'en-US': 'title',
+            'en-US': 'Title of this column',
           },
-          tip: '列头显示文字（函数用法 3.10.0 后支持）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列头显示文字（函数用法 3.10.0 后支持）',
+            'en-US': 'Title of this column',
+          },
         },
         setter: [
           {
@@ -605,9 +749,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列宽度',
-            'en-US': 'width',
+            'en-US': 'Width of this column',
           },
-          tip: '列宽度（指定了也不生效？）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列宽度（指定了也不生效？）',
+            'en-US': 'Width of this column (width not working?)',
+          },
         },
         setter: [
           {
@@ -627,7 +775,12 @@ const meta = {
             'zh-CN': '最小列宽度',
             'en-US': 'minWidth',
           },
-          tip: '最小列宽度，只在 tableLayout="auto" 时有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最小列宽度，只在 tableLayout="auto" 时有效',
+            'en-US':
+              'Min width of this column, only works when tableLayout="auto"',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -638,9 +791,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '隐藏列',
-            'en-US': 'hidden',
+            'en-US': 'Hidden this column',
           },
-          tip: '隐藏列',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '隐藏列',
+            'en-US': 'Hidden this column',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -653,21 +810,34 @@ const meta = {
       events: [
         {
           name: 'onCell',
-          description: '设置单元格属性',
+          description: {
+            type: 'i18n',
+            'zh-CN': '设置单元格属性',
+            'en-US': 'Set props on per cell',
+          },
           template:
-            "onCell(...args) {\n  // 设置单元格属性\n  console.log('onCell', ...args)\n}",
+            "onCell(...args) {\n  // Set props on per cell\n  console.log('onCell', ...args)\n}",
         },
         {
           name: 'onFilter',
-          description: '本地模式下，确定筛选的运行函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '本地模式下，确定筛选的运行函数',
+            'en-US':
+              'Function that determines if the row is displayed when filtered',
+          },
           template:
-            "onFilter(...args) {\n  // 本地模式下，确定筛选的运行函数\n  console.log('onFilter', ...args)\n}",
+            "onFilter(...args) {\n  // Function that determines if the row is displayed when filtered\n  console.log('onFilter', ...args)\n}",
         },
         {
           name: 'onHeaderCell',
-          description: '设置头部单元格属性',
+          description: {
+            type: 'i18n',
+            'zh-CN': '设置头部单元格属性',
+            'en-US': 'Set props on per header cell',
+          },
           template:
-            "onHeaderCell(...args) {\n  // 设置头部单元格属性\n  console.log('onHeaderCell', ...args)\n}",
+            "onHeaderCell(...args) {\n  // Set props on per header cell\n  console.log('onHeaderCell', ...args)\n}",
         },
       ],
       loop: true,
@@ -681,7 +851,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '表格 Column',
+      title: {
+        type: 'i18n',
+        'zh-CN': '表格 Column',
+        'en-US': 'Table Column',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'Table.Column',

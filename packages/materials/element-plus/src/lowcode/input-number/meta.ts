@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (input-number); see https://element-plus.org/zh-CN/component/input-number.html
 const meta = {
   componentName: 'ElInputNumber',
-  title: '数字输入框',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '数字输入框',
+    'en-US': 'Input',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '仅允许输入标准的数字值，可定义范围',
+    'en-US': 'Input numerical values with a customizable range.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/input-number.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中项绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '选中项绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -28,10 +49,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置计数器允许的最小值',
-            'en-US': 'min',
+            'zh-CN': '计数器允许的最小值',
+            'en-US': 'The minimum allowed value',
           },
-          tip: '设置计数器允许的最小值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置计数器允许的最小值',
+            'en-US': 'the minimum allowed value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -41,10 +66,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置计数器允许的最大值',
-            'en-US': 'max',
+            'zh-CN': '计数器允许的最大值',
+            'en-US': 'The maximum allowed value',
           },
-          tip: '设置计数器允许的最大值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置计数器允许的最大值',
+            'en-US': 'the maximum allowed value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -55,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '计数器步长',
-            'en-US': 'step',
+            'en-US': 'Incremental step',
           },
-          tip: '计数器步长',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '计数器步长',
+            'en-US': 'incremental step',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -71,7 +104,11 @@ const meta = {
             'zh-CN': 'stepStrictly',
             'en-US': 'stepStrictly',
           },
-          tip: '是否只能输入 step 的倍数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否只能输入 step 的倍数',
+            'en-US': 'whether input value can only be multiple of step',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -83,9 +120,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数值精度',
-            'en-US': 'precision',
+            'en-US': 'Precision of input value',
           },
-          tip: '数值精度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值精度',
+            'en-US': 'precision of input value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -96,9 +137,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '计数器尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of the component',
           },
-          tip: '计数器尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '计数器尺寸',
+            'en-US': 'size of the component',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -130,7 +175,11 @@ const meta = {
             'zh-CN': 'readonly',
             'en-US': 'readonly',
           },
-          tip: 'same as readonly in native input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'same as readonly in native input',
+            'en-US': 'same as readonly in native input',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -144,7 +193,11 @@ const meta = {
             'zh-CN': '是否禁用状态',
             'en-US': 'disabled',
           },
-          tip: '是否禁用状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用状态',
+            'en-US': 'whether the component is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -158,7 +211,11 @@ const meta = {
             'zh-CN': '是否使用控制按钮',
             'en-US': 'controls',
           },
-          tip: '是否使用控制按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否使用控制按钮',
+            'en-US': 'whether to enable the control buttons',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -172,7 +229,11 @@ const meta = {
             'zh-CN': '控制按钮位置',
             'en-US': 'controlsPosition',
           },
-          tip: '控制按钮位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制按钮位置',
+            'en-US': 'position of the control buttons',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -185,7 +246,11 @@ const meta = {
             'zh-CN': 'name',
             'en-US': 'name',
           },
-          tip: '等价于原生 input name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '等价于原生 input name 属性',
+            'en-US': 'same as name in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -198,7 +263,11 @@ const meta = {
             'zh-CN': 'ariaLabel',
             'en-US': 'ariaLabel',
           },
-          tip: 'same as aria-label in native input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'same as aria-label in native input',
+            'en-US': 'same as aria-label in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -211,7 +280,11 @@ const meta = {
             'zh-CN': 'placeholder',
             'en-US': 'placeholder',
           },
-          tip: '等价于原生 input placeholder 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '等价于原生 input placeholder 属性',
+            'en-US': 'same as placeholder in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -224,7 +297,11 @@ const meta = {
             'zh-CN': 'id',
             'en-US': 'id',
           },
-          tip: '等价于原生 input id 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '等价于原生 input id 属性',
+            'en-US': 'same as id in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -237,7 +314,11 @@ const meta = {
             'zh-CN': 'valueOnClear',
             'en-US': 'valueOnClear',
           },
-          tip: 'value should be set when input box is cleared',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'value should be set when input box is cleared',
+            'en-US': 'value should be set when input box is cleared',
+          },
         },
         setter: [
           {
@@ -269,7 +350,11 @@ const meta = {
             'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
-          tip: '是否触发表单验证',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否触发表单验证',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -283,7 +368,11 @@ const meta = {
             'zh-CN': 'inputmode',
             'en-US': 'inputmode',
           },
-          tip: 'same as inputmode in native input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'same as inputmode in native input',
+            'en-US': 'same as inputmode in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -296,7 +385,11 @@ const meta = {
             'zh-CN': 'align',
             'en-US': 'align',
           },
-          tip: 'alignment for the inner input text',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'alignment for the inner input text',
+            'en-US': 'alignment for the inner input text',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -328,7 +421,11 @@ const meta = {
             'zh-CN': 'disabledScientific',
             'en-US': 'disabledScientific',
           },
-          tip: "disables input of scientific notation (e.g. 'e')",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "disables input of scientific notation (e.g. 'e')",
+            'en-US': "disables input of scientific notation (e.g. 'e')",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -342,7 +439,11 @@ const meta = {
             'zh-CN': 'tabindex',
             'en-US': 'tabindex',
           },
-          tip: 'same as tabindex in native input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'same as tabindex in native input',
+            'en-US': 'same as tabindex in native input',
+          },
         },
         setter: [
           {
@@ -363,7 +464,11 @@ const meta = {
             'zh-CN': 'formatter',
             'en-US': 'formatter',
           },
-          tip: 'specifies the format of the value presented in the input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'specifies the format of the value presented in the input',
+            'en-US': 'specifies the format of the value presented in the input',
+          },
         },
         setter: [
           {
@@ -383,7 +488,11 @@ const meta = {
             'zh-CN': 'parser',
             'en-US': 'parser',
           },
-          tip: 'specifies the value extracted from the formatted input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'specifies the value extracted from the formatted input',
+            'en-US': 'specifies the value extracted from the formatted input',
+          },
         },
         setter: [
           {
@@ -402,21 +511,33 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '绑定值被改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '绑定值被改变时触发',
+            'en-US': 'triggers when the value changes',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 绑定值被改变时触发\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // triggers when the value changes\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onBlur',
-          description: '在组件 Input 失去焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在组件 Input 失去焦点时触发',
+            'en-US': 'triggers when Input blurs',
+          },
           template:
-            "onBlur(...args, extParams) {\n  // 在组件 Input 失去焦点时触发\n  console.log('onBlur', ...args)\n}",
+            "onBlur(...args, extParams) {\n  // triggers when Input blurs\n  console.log('onBlur', ...args)\n}",
         },
         {
           name: 'onFocus',
-          description: '在组件 Input 获得焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在组件 Input 获得焦点时触发',
+            'en-US': 'triggers when Input focuses',
+          },
           template:
-            "onFocus(...args, extParams) {\n  // 在组件 Input 获得焦点时触发\n  console.log('onFocus', ...args)\n}",
+            "onFocus(...args, extParams) {\n  // triggers when Input focuses\n  console.log('onFocus', ...args)\n}",
         },
       ],
       loop: true,
@@ -426,7 +547,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '数字输入框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '数字输入框',
+        'en-US': 'Input',
+      },
       screenshot: './screenshots/input-number.webp',
       schema: {
         componentName: 'ElInputNumber',

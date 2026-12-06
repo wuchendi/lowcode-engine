@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (icon); see https://vant-ui.github.io/vant/#/zh-CN/icon
 const meta = {
   componentName: 'VanIcon',
-  title: '图标',
-  group: 'Vant 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '图标',
+    'en-US': 'Icon',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '基于字体的图标集，可以通过 Icon 组件使用，也可以在其他组件中通过 icon 属性引用。',
+    'en-US':
+      'The font-based icon set that can be used via the Icon component or referenced in other components via the icon attribute.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/icon',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标名称或图片链接',
-            'en-US': 'name',
+            'en-US': 'Icon name or URL',
           },
-          tip: '图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标名称或图片链接',
+            'en-US': 'Icon name or URL',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +54,11 @@ const meta = {
             'zh-CN': '是否显示图标右上角小红点',
             'en-US': 'dot',
           },
-          tip: '是否显示图标右上角小红点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示图标右上角小红点',
+            'en-US': 'Whether to show red dot',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,9 +70,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标右上角徽标的内容',
-            'en-US': 'badge',
+            'en-US': 'Content of the badge',
           },
-          tip: '图标右上角徽标的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标右上角徽标的内容',
+            'en-US': 'Content of the badge',
+          },
         },
         setter: [
           {
@@ -63,9 +94,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义徽标的属性',
-            'en-US': 'badgeProps',
+            'en-US': 'Props of Badge',
           },
-          tip: '自定义徽标的属性，传入的对象会被透传给 Badge 组件的 props',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自定义徽标的属性，传入的对象会被透传给 Badge 组件的 props',
+            'en-US': 'Props of Badge, see Badge - props',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -76,9 +112,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标颜色',
-            'en-US': 'color',
+            'en-US': 'Icon color',
           },
-          tip: '图标颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标颜色',
+            'en-US': 'Icon color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -90,9 +130,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标大小',
-            'en-US': 'size',
+            'en-US': 'Icon size',
           },
-          tip: '图标大小，如 20px 2em，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标大小，如 20px 2em，默认单位为 px',
+            'en-US': 'Icon size',
+          },
         },
         setter: [
           {
@@ -111,9 +155,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '类名前缀',
-            'en-US': 'classPrefix',
+            'en-US': 'ClassName prefix',
           },
-          tip: '类名前缀，用于使用自定义图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类名前缀，用于使用自定义图标',
+            'en-US': 'ClassName prefix',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -127,7 +175,11 @@ const meta = {
             'zh-CN': 'tag',
             'en-US': 'tag',
           },
-          tip: '根节点对应的 HTML 标签名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '根节点对应的 HTML 标签名',
+            'en-US': 'HTML Tag of root element',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -140,9 +192,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击图标时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击图标时触发',
+            'en-US': 'Emitted when icon is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击图标时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when icon is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -152,7 +208,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '图标',
+      title: {
+        type: 'i18n',
+        'zh-CN': '图标',
+        'en-US': 'Icon',
+      },
       screenshot: './screenshots/icon.webp',
       schema: {
         componentName: 'VanIcon',

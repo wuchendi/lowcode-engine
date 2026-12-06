@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (button); see https://element-plus.org/zh-CN/component/button.html
 const meta = {
   componentName: 'ElButtonGroup',
-  title: '按钮 ButtonGroup',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '按钮 ButtonGroup',
+    'en-US': 'Button ButtonGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/button.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '用于控制该按钮组内按钮的大小',
             'en-US': 'size',
           },
-          tip: '用于控制该按钮组内按钮的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于控制该按钮组内按钮的大小',
+            'en-US': 'control the size of buttons in this button-group',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -49,7 +65,11 @@ const meta = {
             'zh-CN': '用于控制该按钮组内按钮的类型',
             'en-US': 'type',
           },
-          tip: '用于控制该按钮组内按钮的类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于控制该按钮组内按钮的类型',
+            'en-US': 'control the type of buttons in this button-group',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -86,9 +106,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'direction',
-            'en-US': 'direction',
+            'en-US': 'Display direction',
           },
-          tip: 'display direction',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'display direction',
+            'en-US': 'display direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -122,7 +146,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '按钮 ButtonGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '按钮 ButtonGroup',
+        'en-US': 'Button ButtonGroup',
+      },
       screenshot: './screenshots/button-group.webp',
       schema: {
         componentName: 'ElButtonGroup',

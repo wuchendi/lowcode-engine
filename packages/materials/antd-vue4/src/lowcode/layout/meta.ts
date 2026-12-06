@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (layout); see https://antdv.com/components/layout-cn
 const meta = {
   componentName: 'ALayout',
-  title: '布局',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '协助进行页面级整体布局。',
+    'en-US': 'Handling the overall layout of a page.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://antdv.com/components/layout-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,13 @@ const meta = {
             'zh-CN': '表示子元素里有 Sider',
             'en-US': 'hasSider',
           },
-          tip: '表示子元素里有 Sider，一般不用指定。可用于服务端渲染时避免样式闪动',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表示子元素里有 Sider，一般不用指定。可用于服务端渲染时避免样式闪动',
+            'en-US':
+              "whether contain Sider in children, don't have to assign it normally. Useful in ssr avoid style flickering",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -35,7 +58,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '布局',
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局',
+        'en-US': 'Layout',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ALayout',

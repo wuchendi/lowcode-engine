@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (tree); see https://ant.design/components/tree-cn
 const meta = {
   componentName: 'Tree',
-  title: '树形控件',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '树形控件',
+    'en-US': 'Tree',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '多层次的结构列表。',
+    'en-US': 'Multiple-level structure list.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/tree-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '是否允许拖拽时放置在该节点',
             'en-US': 'allowDrop',
           },
-          tip: '是否允许拖拽时放置在该节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许拖拽时放置在该节点',
+            'en-US': 'Whether to allow dropping on the node',
+          },
         },
         setter: [
           {
@@ -41,7 +62,11 @@ const meta = {
             'zh-CN': '是否自动展开父节点',
             'en-US': 'autoExpandParent',
           },
-          tip: '是否自动展开父节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动展开父节点',
+            'en-US': 'Whether to automatically expand a parent treeNode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -55,7 +80,11 @@ const meta = {
             'zh-CN': '是否节点占据一行',
             'en-US': 'blockNode',
           },
-          tip: '是否节点占据一行',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否节点占据一行',
+            'en-US': 'Whether treeNode fill remaining horizontal space',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,7 +98,11 @@ const meta = {
             'zh-CN': 'checkable',
             'en-US': 'checkable',
           },
-          tip: '节点前添加 Checkbox 复选框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '节点前添加 Checkbox 复选框',
+            'en-US': 'Add a Checkbox before the treeNodes',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -80,10 +113,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '受控）选中复选框的树节点',
+            'zh-CN': '选中复选框的树节点',
             'en-US': 'checkedKeys',
           },
-          tip: '（受控）选中复选框的树节点（注意：父子节点有关联，如果传入父节点 key，则子节点自动选中；相应当子节点 key 都传入，父节点也自动选中。当设置 checkable 和 checkStrictly，它是一个有checked和halfChecked属性的对象，并且父子节点的选中与否不再关联',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '（受控）选中复选框的树节点（注意：父子节点有关联，如果传入父节点 key，则子节点自动选中；相应当子节点 key 都传入，父节点也自动选中。当设置 checkable 和 checkStrictly，它是一个有checked和halfChecked属性的对象，并且父子节点的选中与否不再关联',
+            'en-US':
+              "(Controlled) Specifies the keys of the checked treeNodes (PS: When this specifies the key of a treeNode which is also a parent treeNode, all the children treeNodes of will be checked; and vice versa, when it specifies the key of a treeNode which is a child treeNode, its parent treeNode will also be checked. When checkable and checkStrictly is true, its object has checked and halfChecked property. Regardless of whether the child or parent treeNode is checked, they won't impact each other",
+          },
         },
         setter: [
           {
@@ -101,9 +140,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'checkStrictly',
-            'en-US': 'checkStrictly',
+            'en-US': 'Check treeNode precisely',
           },
-          tip: 'checkable 状态下节点选择完全受控（父子节点选中状态不再关联）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'checkable 状态下节点选择完全受控（父子节点选中状态不再关联）',
+            'en-US':
+              'Check treeNode precisely; parent treeNode and children treeNodes are not associated',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -117,7 +162,11 @@ const meta = {
             'zh-CN': '默认选中复选框的树节点',
             'en-US': 'defaultCheckedKeys',
           },
-          tip: '默认选中复选框的树节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认选中复选框的树节点',
+            'en-US': 'Specifies the keys of the default checked treeNodes',
+          },
         },
         setter: [
           {
@@ -137,7 +186,11 @@ const meta = {
             'zh-CN': '默认展开所有树节点',
             'en-US': 'defaultExpandAll',
           },
-          tip: '默认展开所有树节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认展开所有树节点',
+            'en-US': 'Whether to expand all treeNodes by default',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -151,7 +204,11 @@ const meta = {
             'zh-CN': '默认展开指定的树节点',
             'en-US': 'defaultExpandedKeys',
           },
-          tip: '默认展开指定的树节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认展开指定的树节点',
+            'en-US': 'Specify the keys of the default expanded treeNodes',
+          },
         },
         setter: [
           {
@@ -171,7 +228,11 @@ const meta = {
             'zh-CN': '默认展开父节点',
             'en-US': 'defaultExpandParent',
           },
-          tip: '默认展开父节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认展开父节点',
+            'en-US': 'If auto expand parent treeNodes when init',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -185,7 +246,11 @@ const meta = {
             'zh-CN': '默认选中的树节点',
             'en-US': 'defaultSelectedKeys',
           },
-          tip: '默认选中的树节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认选中的树节点',
+            'en-US': 'Specifies the keys of the default selected treeNodes',
+          },
         },
         setter: [
           {
@@ -205,7 +270,11 @@ const meta = {
             'zh-CN': '将树禁用',
             'en-US': 'disabled',
           },
-          tip: '将树禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将树禁用',
+            'en-US': 'Whether the tree is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -219,7 +288,12 @@ const meta = {
             'zh-CN': '节点可拖拽',
             'en-US': 'draggable',
           },
-          tip: '设置节点可拖拽，可以通过 icon: false 关闭拖拽提示图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置节点可拖拽，可以通过 icon: false 关闭拖拽提示图标',
+            'en-US':
+              'Specifies whether this Tree or the node is draggable. Use icon: false to disable drag handler icon',
+          },
         },
         setter: [
           {
@@ -240,10 +314,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '受控）展开指定的树节点',
+            'zh-CN': '展开指定的树节点',
             'en-US': 'expandedKeys',
           },
-          tip: '（受控）展开指定的树节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '（受控）展开指定的树节点',
+            'en-US':
+              '(Controlled) Specifies the keys of the expanded treeNodes',
+          },
         },
         setter: [
           {
@@ -261,9 +340,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'fieldNames',
-            'en-US': 'fieldNames',
+            'en-US': 'Customize node title',
           },
-          tip: '自定义节点 title、key、children 的字段',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义节点 title、key、children 的字段',
+            'en-US': 'Customize node title, key, children field name',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -276,7 +359,12 @@ const meta = {
             'zh-CN': '按需筛选树节点',
             'en-US': 'filterTreeNode',
           },
-          tip: '按需筛选树节点（高亮），返回 true',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按需筛选树节点（高亮），返回 true',
+            'en-US':
+              'Defines a function to filter (highlight) treeNodes. When the function returns true, the corresponding treeNode will be highlighted',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -289,7 +377,13 @@ const meta = {
             'zh-CN': 'height 为正数时',
             'en-US': 'height',
           },
-          tip: 'height 为正数时，无论 virtual 如何设置，均限制树的纵向滚动区域的最大高度。省略 height 或将其设为 0 时，树的高度随内容增长。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'height 为正数时，无论 virtual 如何设置，均限制树的纵向滚动区域的最大高度。省略 height 或将其设为 0 时，树的高度随内容增长。',
+            'en-US':
+              "A positive value sets the maximum height of the Tree's vertical scroll area with either virtual setting. The Tree grows with its content when height is omitted or 0.",
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -302,7 +396,12 @@ const meta = {
             'zh-CN': '在标题之前插入自定义图标',
             'en-US': 'icon',
           },
-          tip: '在标题之前插入自定义图标。需要设置 showIcon 为 true',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在标题之前插入自定义图标。需要设置 showIcon 为 true',
+            'en-US':
+              'Insert a custom icon before the title. Need to set showIcon to true',
+          },
         },
         setter: [
           {
@@ -324,9 +423,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '异步加载数据',
-            'en-US': 'loadData',
+            'en-US': 'Load data asynchronously',
           },
-          tip: '异步加载数据',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '异步加载数据',
+            'en-US': 'Load data asynchronously',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -336,10 +439,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '受控）已经加载的节点',
-            'en-US': 'loadedKeys',
+            'zh-CN': '已经加载的节点',
+            'en-US': 'Loaded tree nodes',
           },
-          tip: '（受控）已经加载的节点，需要配合 loadData 使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '（受控）已经加载的节点，需要配合 loadData 使用',
+            'en-US':
+              '(Controlled) Set loaded tree nodes. Need to work with loadData',
+          },
         },
         setter: [
           {
@@ -359,7 +467,11 @@ const meta = {
             'zh-CN': '自定义树的动画配置',
             'en-US': 'motion',
           },
-          tip: '自定义树的动画配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义树的动画配置',
+            'en-US': 'Custom motion config for the tree',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -372,7 +484,11 @@ const meta = {
             'zh-CN': '支持点选多个节点',
             'en-US': 'multiple',
           },
-          tip: '支持点选多个节点（节点本身）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持点选多个节点（节点本身）',
+            'en-US': 'Allows selecting multiple treeNodes',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -386,7 +502,11 @@ const meta = {
             'zh-CN': '是否可选中',
             'en-US': 'selectable',
           },
-          tip: '是否可选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可选中',
+            'en-US': 'Whether it can be selected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -397,10 +517,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '受控）设置选中的树节点',
+            'zh-CN': '选中的树节点',
             'en-US': 'selectedKeys',
           },
-          tip: '（受控）设置选中的树节点，多选需设置 multiple 为 true',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '（受控）设置选中的树节点，多选需设置 multiple 为 true',
+            'en-US':
+              '(Controlled) Specifies the keys of the selected treeNodes, multiple selection needs to set multiple to true',
+          },
         },
         setter: [
           {
@@ -420,7 +545,12 @@ const meta = {
             'zh-CN': '控制是否展示 icon 节点',
             'en-US': 'showIcon',
           },
-          tip: '控制是否展示 icon 节点，没有默认样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制是否展示 icon 节点，没有默认样式',
+            'en-US':
+              'Controls whether to display the icon node (no default style)',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -432,9 +562,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示连接线',
-            'en-US': 'showLine',
+            'en-US': 'Shows a connecting line',
           },
-          tip: '是否展示连接线',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示连接线',
+            'en-US': 'Shows a connecting line',
+          },
         },
         setter: [
           {
@@ -455,7 +589,13 @@ const meta = {
             'zh-CN': '自定义树节点的展开/折叠图标',
             'en-US': 'switcherIcon',
           },
-          tip: '自定义树节点的展开/折叠图标（showLine 下不会自动 rotate）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自定义树节点的展开/折叠图标（showLine 下不会自动 rotate）',
+            'en-US':
+              'Customize expand/collapse icons for tree nodes (Will not rotate automatically in showLine mode)',
+          },
         },
         setter: [
           {
@@ -479,7 +619,11 @@ const meta = {
             'zh-CN': '自定义树节点的加载图标',
             'en-US': 'switcherLoadingIcon',
           },
-          tip: '自定义树节点的加载图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义树节点的加载图标',
+            'en-US': 'Customize loading icons for tree nodes',
+          },
         },
         setter: [
           {
@@ -503,7 +647,11 @@ const meta = {
             'zh-CN': '自定义渲染节点',
             'en-US': 'titleRender',
           },
-          tip: '自定义渲染节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义渲染节点',
+            'en-US': 'Customize tree node title render',
+          },
         },
         setter: [
           {
@@ -525,9 +673,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'treeNodes 数据',
-            'en-US': 'treeData',
+            'en-US': 'The treeNodes data Array',
           },
-          tip: 'treeNodes 数据，如果设置则不需要手动构造 TreeNode 节点（key 在整个树范围内唯一）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'treeNodes 数据，如果设置则不需要手动构造 TreeNode 节点（key 在整个树范围内唯一）',
+            'en-US':
+              'The treeNodes data Array, if set it then you need not to construct children TreeNode. (key should be unique across the whole array)',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -540,7 +694,12 @@ const meta = {
             'zh-CN': 'virtual',
             'en-US': 'virtual',
           },
-          tip: 'height 为正数时是否启用节点的虚拟渲染',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'height 为正数时是否启用节点的虚拟渲染',
+            'en-US':
+              'Whether to virtualize node rendering when height is positive',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -553,75 +712,126 @@ const meta = {
       events: [
         {
           name: 'onCheck',
-          description: '点击复选框触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击复选框触发',
+            'en-US': 'Callback function for when the onCheck event occurs',
+          },
           template:
-            "onCheck(...args) {\n  // 点击复选框触发\n  console.log('onCheck', ...args)\n}",
+            "onCheck(...args) {\n  // Callback function for when the onCheck event occurs\n  console.log('onCheck', ...args)\n}",
         },
         {
           name: 'onDoubleClick',
-          description: '双击树节点触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '双击树节点触发',
+            'en-US':
+              'Callback function for when the user double clicks a treeNode',
+          },
           template:
-            "onDoubleClick(...args) {\n  // 双击树节点触发\n  console.log('onDoubleClick', ...args)\n}",
+            "onDoubleClick(...args) {\n  // Callback function for when the user double clicks a treeNode\n  console.log('onDoubleClick', ...args)\n}",
         },
         {
           name: 'onDragEnd',
-          description: 'dragend 触发时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'dragend 触发时调用',
+            'en-US': 'Callback function for when the onDragEnd event occurs',
+          },
           template:
-            "onDragEnd(...args) {\n  // dragend 触发时调用\n  console.log('onDragEnd', ...args)\n}",
+            "onDragEnd(...args) {\n  // Callback function for when the onDragEnd event occurs\n  console.log('onDragEnd', ...args)\n}",
         },
         {
           name: 'onDragEnter',
-          description: 'dragenter 触发时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'dragenter 触发时调用',
+            'en-US': 'Callback function for when the onDragEnter event occurs',
+          },
           template:
-            "onDragEnter(...args) {\n  // dragenter 触发时调用\n  console.log('onDragEnter', ...args)\n}",
+            "onDragEnter(...args) {\n  // Callback function for when the onDragEnter event occurs\n  console.log('onDragEnter', ...args)\n}",
         },
         {
           name: 'onDragLeave',
-          description: 'dragleave 触发时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'dragleave 触发时调用',
+            'en-US': 'Callback function for when the onDragLeave event occurs',
+          },
           template:
-            "onDragLeave(...args) {\n  // dragleave 触发时调用\n  console.log('onDragLeave', ...args)\n}",
+            "onDragLeave(...args) {\n  // Callback function for when the onDragLeave event occurs\n  console.log('onDragLeave', ...args)\n}",
         },
         {
           name: 'onDragOver',
-          description: 'dragover 触发时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'dragover 触发时调用',
+            'en-US': 'Callback function for when the onDragOver event occurs',
+          },
           template:
-            "onDragOver(...args) {\n  // dragover 触发时调用\n  console.log('onDragOver', ...args)\n}",
+            "onDragOver(...args) {\n  // Callback function for when the onDragOver event occurs\n  console.log('onDragOver', ...args)\n}",
         },
         {
           name: 'onDragStart',
-          description: '开始拖拽时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': '开始拖拽时调用',
+            'en-US': 'Callback function for when the onDragStart event occurs',
+          },
           template:
-            "onDragStart(...args) {\n  // 开始拖拽时调用\n  console.log('onDragStart', ...args)\n}",
+            "onDragStart(...args) {\n  // Callback function for when the onDragStart event occurs\n  console.log('onDragStart', ...args)\n}",
         },
         {
           name: 'onDrop',
-          description: 'drop 触发时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'drop 触发时调用',
+            'en-US': 'Callback function for when the onDrop event occurs',
+          },
           template:
-            "onDrop(...args) {\n  // drop 触发时调用\n  console.log('onDrop', ...args)\n}",
+            "onDrop(...args) {\n  // Callback function for when the onDrop event occurs\n  console.log('onDrop', ...args)\n}",
         },
         {
           name: 'onExpand',
-          description: '展开/收起节点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '展开/收起节点时触发',
+            'en-US':
+              'Callback function for when a treeNode is expanded or collapsed',
+          },
           template:
-            "onExpand(...args) {\n  // 展开/收起节点时触发\n  console.log('onExpand', ...args)\n}",
+            "onExpand(...args) {\n  // Callback function for when a treeNode is expanded or collapsed\n  console.log('onExpand', ...args)\n}",
         },
         {
           name: 'onLoad',
-          description: '节点加载完毕时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '节点加载完毕时触发',
+            'en-US': 'Callback function for when a treeNode is loaded',
+          },
           template:
-            "onLoad(...args) {\n  // 节点加载完毕时触发\n  console.log('onLoad', ...args)\n}",
+            "onLoad(...args) {\n  // Callback function for when a treeNode is loaded\n  console.log('onLoad', ...args)\n}",
         },
         {
           name: 'onRightClick',
-          description: '响应右键点击',
+          description: {
+            type: 'i18n',
+            'zh-CN': '响应右键点击',
+            'en-US':
+              'Callback function for when the user right clicks a treeNode',
+          },
           template:
-            "onRightClick(...args) {\n  // 响应右键点击\n  console.log('onRightClick', ...args)\n}",
+            "onRightClick(...args) {\n  // Callback function for when the user right clicks a treeNode\n  console.log('onRightClick', ...args)\n}",
         },
         {
           name: 'onSelect',
-          description: '点击树节点触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击树节点触发',
+            'en-US': 'Callback function for when the user clicks a treeNode',
+          },
           template:
-            "onSelect(...args) {\n  // 点击树节点触发\n  console.log('onSelect', ...args)\n}",
+            "onSelect(...args) {\n  // Callback function for when the user clicks a treeNode\n  console.log('onSelect', ...args)\n}",
         },
       ],
       loop: true,
@@ -631,7 +841,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '树形控件',
+      title: {
+        type: 'i18n',
+        'zh-CN': '树形控件',
+        'en-US': 'Tree',
+      },
       screenshot: './screenshots/tree.webp',
       schema: {
         componentName: 'Tree',

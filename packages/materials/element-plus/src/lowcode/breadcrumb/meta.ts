@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (breadcrumb); see https://element-plus.org/zh-CN/component/breadcrumb.html
 const meta = {
   componentName: 'ElBreadcrumb',
-  title: '面包屑',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '面包屑',
+    'en-US': 'Breadcrumb',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '显示当前页面的路径，快速返回之前的任意页面。',
+    'en-US':
+      'Displays the location of the current page, making it easier to browser back.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/breadcrumb.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '分隔符',
-            'en-US': 'separator',
+            'en-US': 'Separator character',
           },
-          tip: '分隔符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分隔符',
+            'en-US': 'separator character',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +53,11 @@ const meta = {
             'zh-CN': '图标分隔符的组件或组件名',
             'en-US': 'separatorIcon',
           },
-          tip: '图标分隔符的组件或组件名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标分隔符的组件或组件名',
+            'en-US': 'icon component of icon separator',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -50,7 +76,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '面包屑',
+      title: {
+        type: 'i18n',
+        'zh-CN': '面包屑',
+        'en-US': 'Breadcrumb',
+      },
       screenshot: './screenshots/breadcrumb.webp',
       schema: {
         componentName: 'ElBreadcrumb',
