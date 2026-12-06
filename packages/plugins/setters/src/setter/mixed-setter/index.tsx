@@ -38,7 +38,8 @@ export interface SetterItem {
   title: IPublicTypeTitleContent
   setter: SetterType
   props?: object | IPublicTypeDynamicProps
-  condition?: (field: IPublicModelSettingField) => boolean
+  /** Called with the field and the props the setter gets. */
+  condition?: (field: IPublicModelSettingField, props?: object) => boolean
   initialValue?: unknown
   list: boolean
   /** Value types the setter produces (`valueType` of its registration). */
@@ -248,7 +249,9 @@ export default class MixedSetter extends Component<
     const chosen = this.setters.find((setter) => setter.name === used)
     if (chosen && (this.isHeld || takes(chosen, value))) return chosen
     return (
-      this.setters.find((setter) => setter.condition?.(field)) ||
+      this.setters.find(({ condition, props }) =>
+        condition?.(field, typeof props === 'function' ? props(field) : props),
+      ) ||
       chosen ||
       this.setters.find((setter) => !setter.condition) ||
       this.setters[0]

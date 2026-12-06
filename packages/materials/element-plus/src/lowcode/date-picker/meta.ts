@@ -923,13 +923,24 @@ const meta = {
             'en-US': 'prev month icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'next-month',
@@ -945,13 +956,24 @@ const meta = {
             'en-US': 'next month icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'prev-year',
@@ -967,13 +989,24 @@ const meta = {
             'en-US': 'prev year icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'next-year',
@@ -989,13 +1022,24 @@ const meta = {
             'en-US': 'next year icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
     ],
     supports: {

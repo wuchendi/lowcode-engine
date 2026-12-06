@@ -9,8 +9,34 @@ const fields = (path: string) => fieldsOf(metas, path)
 const first = (path: string): any => [propOf(metas, path)?.setter].flat()[0]
 
 describe('element-plus setters', () => {
-  it('keeps the setters of icons', () => {
-    expect(setters('ElButton.icon')).not.toContain('CIconSetter')
+  it('picks icons, and keeps the setters of before', () => {
+    for (const path of ['ElButton.icon', 'ElLink.icon', 'ElStep.icon'])
+      expect(setters(path)).toEqual([
+        'CIconSetter',
+        'SlotSetter',
+        'StringSetter',
+      ])
+    for (const path of ['ElInput.prefix', 'ElSwitch.active', 'ElAlert.icon'])
+      expect(setters(path)).toEqual(['CIconSetter', 'SlotSetter'])
+    expect(setters('ElSvgIcon.name')).toEqual(['CIconSetter', 'StringSetter'])
+  })
+
+  it('has no icon setter where no slot takes the icon', () => {
+    for (const path of [
+      'ElAvatar.icon',
+      'ElButton.loadingIcon',
+      'ElButton.loading',
+      'ElInput.prefixIcon',
+      'ElPopconfirm.icon',
+      'ElResult.icon',
+      'ElStatistic.prefix',
+      'ElSubMenu.expandOpenIcon',
+      'ElTimelineItem.icon',
+      'ElTree.icon',
+    ]) {
+      expect(propOf(metas, path), path).toBeDefined()
+      expect(setters(path), path).not.toContain('CIconSetter')
+    }
   })
 
   it('edits lists', () => {

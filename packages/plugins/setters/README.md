@@ -92,12 +92,16 @@ global, as the designer app does (`scripts/vite/designer.ts`).
 - `CIconSetter` picks an icon of a component library:
   `{ componentName: 'CIconSetter', props: { library: 'vant' } }`. `library`
   is `element` (Element UI class names, the default), `vant`, `antd` (the
-  components of `@ant-design/icons`, `SearchOutlined`) or `antd3` (the type
-  names of ant-design-vue 1, `search`). The value is the name. With
+  components of `@ant-design/icons`, `SearchOutlined`), `antd3` (the type
+  names of ant-design-vue 1, `search`) or `element-plus` (the components of
+  `@element-plus/icons-vue`, `Search`). The value is the name. With
   `component` (and `nameProp`, `type` by default) it is a JSSlot holding that
-  component: `props: { library: 'antd', component: 'Icon' }`. Any other value
+  component: `props: { library: 'antd', component: 'Icon' }`. With `wrapper` too, that
+  component is inside a `wrapper`: `props: { library: 'element-plus',
+  component: 'ElSvgIcon', nameProp: 'name', wrapper: 'ElIcon' }`. Any other value
   shows as custom content until the user replaces it; list a `SlotSetter`
-  after it to edit other slot content.
+  after it to edit other slot content and, with `wrapper`, a `StringSetter` to
+  edit a text.
 - The date setters and `TimePicker` keep strings in the schema
   (`DateRangeSetter` an array of two): ISO strings, `HH:mm:ss` for
   `TimePicker`, or the dayjs `format` of their props. They also take

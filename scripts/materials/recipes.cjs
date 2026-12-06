@@ -457,7 +457,10 @@ exports.snippet = (lib, spec, specs) => {
           : { props: { type: 'smile' } }
         : vant
           ? { props: { name: 'chat-o', size: '24px' } }
-          : { props: { size: 24 }, children: '★' }
+          : {
+              props: { size: 24 },
+              children: list(node('SvgIcon', { name: 'StarFilled' })),
+            }
     case 'Badge':
       return antd
         ? { props: { count: 5 }, children: list(node('Button', {}, '消息')) }

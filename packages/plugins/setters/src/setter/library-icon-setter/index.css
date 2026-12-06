@@ -14,7 +14,9 @@
   max-width: 520px !important;
 }
 .lowcode-icon-setter-popup .lowcode-icon-list {
-  margin-top: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
   max-height: 400px;
   overflow: auto;
 }
@@ -29,4 +31,8 @@
 }
 .lowcode-icon-setter-popup .lowcode-icon-list li:hover {
   color: #000;
+}
+.lowcode-icon-svg {
+  display: inline-block;
+  vertical-align: -0.125em;
 }

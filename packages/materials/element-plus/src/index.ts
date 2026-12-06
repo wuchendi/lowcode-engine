@@ -110,5 +110,6 @@ export {
   ElWatermark,
   TableV2 as ElTableV2,
 } from 'element-plus'
+export { ElSvgIcon } from './icon'
 
 export const directives = { loading: vLoading }

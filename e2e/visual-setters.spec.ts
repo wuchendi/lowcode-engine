@@ -790,6 +790,28 @@ test.describe('Icons', () => {
     await expectClean(page, errors)
   })
 
+  for (const library of ['element', 'element-plus', 'vant', 'antd', 'antd3'])
+    test(`draws nothing over the icons of ${library}`, async ({
+      page,
+      runtime,
+    }) => {
+      const { errors, field } = await edit(
+        page,
+        runtime,
+        button(runtime),
+        // Any text
+        'title',
+        { componentName: 'CIconSetter', props: { library } },
+      )
+      const icons = await searchIcons(field, '')
+      for (const icon of [icons.first(), icons.nth(50)])
+        await expect(icon).toHaveCSS('list-style-type', 'none')
+      await expect(
+        page.locator('.lowcode-icon-setter-popup .lowcode-icon-list'),
+      ).toHaveCSS('padding-left', '0px')
+      await expectClean(page, errors)
+    })
+
   test('lists the Ant Design icons', async ({ page, runtime }) => {
     const { errors, field, value } = await edit(
       page,

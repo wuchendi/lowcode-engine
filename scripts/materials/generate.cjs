@@ -29,6 +29,45 @@ const dir = MATERIALS[lib]
 const req = createRequire(join(dir, 'package.json'))
 const docs = JSON.parse(readFileSync(join(DOCS, lib, 'parsed.json'), 'utf8'))
 
+/**
+ * The icon library of Ant Design: `AIcon` (`Icon`) names one of its icons, the
+ * other props are those of the library's icons (`base`).
+ */
+const antdIcons = (pkg, base) => ({
+  pkg,
+  component: 'Icon',
+  prop: 'type',
+  example: 'SearchOutlined',
+  names: /(Outlined|Filled|TwoTone)$/,
+  base,
+  document(page, name) {
+    // the rest of the page is how to install the library and make icons
+    const intro = (text) => text?.match(/^[^。.]*[。.]/)?.[0]
+    page.introZh = intro(page.introZh)
+    page.introEn = intro(page.introEn)
+    page.sections = page.sections
+      .filter((s) => /^通用图标/.test(s.heading))
+      .map((s) => ({
+        ...s,
+        heading: 'API',
+        rows: [
+          name,
+          // "Only supports the two-tone icon" comes first: no label
+          ...s.rows.map((row) =>
+            row.name === 'twoToneColor'
+              ? {
+                  ...row,
+                  desc: '双色图标的主要颜色，仅适用双色图标',
+                  descEn: 'Two-tone color, only for two-tone icons',
+                }
+              : row,
+          ),
+        ],
+      }))
+    if (!page.sections.length) throw new Error('No props of the icons')
+  },
+})
+
 const LIBS = {
   'element-ui': {
     entry: 'element-ui/lib/element-ui.common.js',
@@ -46,6 +85,26 @@ const LIBS = {
     css: "import 'element-plus/dist/index.css'",
     // Vue 3 has no global registration: the renderer registers these
     directives: { loading: 'vLoading' },
+    // an svg without a size, for the ElIcon of the library to hold
+    icons: {
+      pkg: '@element-plus/icons-vue',
+      component: 'SvgIcon',
+      prop: 'name',
+      example: 'Search',
+      names: /^[A-Z]/,
+      document(page, name) {
+        page.sections.push({
+          heading: 'SvgIcon Attributes',
+          kind: 'props',
+          title: ['SVG 图标', 'SVG Icon'],
+          intro: {
+            zh: 'Element Plus 图标集中的一个图标，放在图标组件中使用。',
+            en: 'One of the Element Plus icons, placed in an Icon.',
+          },
+          rows: [name],
+        })
+      },
+    },
     doc: (p) => `https://element-plus.org/zh-CN/component/${p}.html`,
   },
   vant2: {
@@ -76,7 +135,10 @@ const LIBS = {
     group: { 'zh-CN': 'Ant Design 组件', 'en-US': 'Ant Design Components' },
     css: "import 'ant-design-vue/dist/reset.css'",
     doc: (p) => `https://antdv.com/components/${p}-cn`,
-    icons: '@ant-design/icons-vue',
+    icons: antdIcons(
+      '@ant-design/icons-vue',
+      '@ant-design/icons-vue/lib/components/AntdIcon',
+    ),
   },
   // React: antd's own component names (`Button`, `Typography.Text`); its
   // styles are CSS-in-JS
@@ -84,7 +146,7 @@ const LIBS = {
     prefix: '',
     group: { 'zh-CN': 'Ant Design 组件', 'en-US': 'Ant Design Components' },
     doc: (p) => `https://ant.design/components/${p}-cn`,
-    icons: '@ant-design/icons',
+    icons: antdIcons('@ant-design/icons'),
     subs: true,
     // not composed in a page: render-prop and context components, and the
     // deprecated ones (List, the children forms of items / options / treeData)
@@ -616,49 +678,20 @@ const SUPPLEMENTS = {
 SUPPLEMENTS[lib]?.()
 
 // ---------- icons: one component of the material for an icon library ----------
-/** The icons among the exports of an icon library; the rest are helpers. */
-const ICON = /(Outlined|Filled|TwoTone)$/
 if (L.icons) {
-  // `src/icon.ts` renders the icon its `type` names; its other props are
-  // those of the library's icons
-  const base = L.react
-    ? {}
-    : req(`${L.icons}/lib/components/AntdIcon`).default.props
-  addRuntime('Icon', {
-    exportName: 'Icon',
+  // `src/icon.ts` renders the icon its `prop` names
+  const { pkg, component, prop, example, base } = L.icons
+  addRuntime(component, {
+    exportName: component,
     local: './icon',
-    comp: { props: { type: String, ...base } },
+    comp: { props: { [prop]: String, ...(base && req(base).default.props) } },
   })
-  const page = docs.find((p) => p.page === 'icon')
-  // the rest of the page is how to install the library and make icons
-  const intro = (text) => text?.match(/^[^。.]*[。.]/)?.[0]
-  page.introZh = intro(page.introZh)
-  page.introEn = intro(page.introEn)
-  page.sections = page.sections
-    .filter((s) => /^通用图标/.test(s.heading))
-    .map((s) => ({
-      ...s,
-      heading: 'API',
-      rows: [
-        {
-          name: 'type',
-          desc: `图标名称，即 ${L.icons} 的导出名，例如 SearchOutlined`,
-          descEn: `Icon name, an export of ${L.icons} such as SearchOutlined`,
-          type: 'string',
-        },
-        // "Only supports the two-tone icon" comes first: no label
-        ...s.rows.map((row) =>
-          row.name === 'twoToneColor'
-            ? {
-                ...row,
-                desc: '双色图标的主要颜色，仅适用双色图标',
-                descEn: 'Two-tone color, only for two-tone icons',
-              }
-            : row,
-        ),
-      ],
-    }))
-  if (!page.sections.length) throw new Error('No props of the icons')
+  L.icons.document(pageOf(docs, 'icon'), {
+    name: prop,
+    desc: `图标名称，即 ${pkg} 的导出名，例如 ${example}`,
+    descEn: `Icon name, an export of ${pkg} such as ${example}`,
+    type: 'string',
+  })
 }
 
 // ---------- nav: titles and categories ----------
@@ -855,13 +888,19 @@ const SLOT = {
   initialValue: { type: 'JSSlot', value: [] },
 }
 const asConfig = (x) => (typeof x === 'string' ? { componentName: x } : x)
-const iconSetter = (library, component, nameProp) => ({
+const iconSetter = (library, component, nameProp, wrapper) => ({
   componentName: 'CIconSetter',
-  props: { library, ...(component ? { component, nameProp } : {}) },
+  props: {
+    library,
+    ...(component ? { component, nameProp } : {}),
+    ...(wrapper ? { wrapper } : {}),
+  },
 })
 /**
  * Icons of a library: a prop that takes a name (`string`), or a node
- * (`node`). Element Plus takes icon components, which no setter writes.
+ * (`node`); `slots`: the only ones that take it. The icon props of Element Plus
+ * take components, which no setter writes: an icon goes into the slot of the
+ * same name, where the component has one.
  */
 const ICONS = {
   'element-ui': { string: iconSetter('element') },
@@ -872,6 +911,22 @@ const ICONS = {
   vant4: {
     string: iconSetter('vant'),
     node: iconSetter('vant', 'VanIcon', 'name'),
+  },
+  'element-plus': {
+    node: iconSetter('element-plus', 'ElSvgIcon', 'name', 'ElIcon'),
+    slots: new RegExp(
+      `^(${[
+        'El(Alert|Button|CollapseItem|DropdownItem|Link|PageHeader|Step)\\.icon',
+        'El(Autocomplete|Input|InputNumber|InputTag)\\.(prefix|suffix)',
+        'El(Cascader|Select|SelectV2|TreeSelect)\\.prefix',
+        'ElDatePicker(Panel)?\\.(prev|next)-(month|year)',
+        'ElInput\\.password-icon',
+        'ElInputNumber\\.(decrease|increase)-icon',
+        'ElSwitch\\.(active|inactive)(-action)?',
+        'ElTableColumn\\.filter-icon',
+        'ElTabs\\.add-icon',
+      ].join('|')})$`,
+    ),
   },
   antd1: { node: iconSetter('antd3', 'AIcon', 'type') },
   antd4: { node: iconSetter('antd', 'AIcon', 'type') },
@@ -901,12 +956,15 @@ const SETTERS = {
         ]),
       ),
     },
-    'element-plus': Object.fromEntries(
-      ['start', 'end', 'minTime', 'maxTime'].map((name) => [
-        `ElTimeSelect.${name}`,
-        [time('HH:mm'), asConfig('StringSetter')],
-      ]),
-    ),
+    'element-plus': {
+      'ElSvgIcon.name': iconName(iconSetter('element-plus')),
+      ...Object.fromEntries(
+        ['start', 'end', 'minTime', 'maxTime'].map((name) => [
+          `ElTimeSelect.${name}`,
+          [time('HH:mm'), asConfig('StringSetter')],
+        ]),
+      ),
+    },
     vant2: { 'VanIcon.name': iconName(iconSetter('vant')) },
     vant4: {
       'VanIcon.name': iconName(iconSetter('vant')),
@@ -984,7 +1042,12 @@ function setterFor(path, name, row, runtimeProp) {
         ...setters.filter((s) => s.componentName === 'FunctionSetter'),
       ],
     }
-  if (ICONS && !NOT_ICON.test(path)) {
+  if (ICONS?.slots?.test(path))
+    return {
+      ...result,
+      setter: [...iconNode(ICONS.node), ...without('SlotSetter')],
+    }
+  if (ICONS && !ICONS.slots && !NOT_ICON.test(path)) {
     const type = row.type || ''
     if (
       ICONS.string &&
@@ -1016,7 +1079,7 @@ function slotSetter(spec, name, row) {
   // a prop of the same meaning takes the name of an icon
   const named = ICONS?.string && camel(name) in spec.runtimeProps
   return ICONS?.node &&
-    takesIconNode(name, row) &&
+    (ICONS.slots ? ICONS.slots.test(path) : takesIconNode(name, row)) &&
     !NOT_ICON.test(path) &&
     !named
     ? iconNode(ICONS.node)
@@ -1424,7 +1487,7 @@ for (const page of docs) {
                 zh: page.introZh || page.introEn,
                 en: page.introEn || docTitleEn || componentName,
               }
-            : undefined,
+            : s.intro,
         category:
           navEntry.category ||
           (L.react
@@ -1718,13 +1781,17 @@ function metaOf(spec) {
       },
       component,
     },
-    snippets: [
-      {
-        title,
-        screenshot: spec.screenshot,
-        schema: { componentName: spec.componentName, ...recipe },
-      },
-    ],
+    // an icon that another component holds: the snippet is that one's
+    snippets:
+      spec.local && !spec.isMain
+        ? []
+        : [
+            {
+              title,
+              screenshot: spec.screenshot,
+              schema: { componentName: spec.componentName, ...recipe },
+            },
+          ],
   }
   return meta
 }
@@ -1839,7 +1906,7 @@ if (L.skip)
     }
 const icon = [...specs.values()].find((spec) => spec.local === './icon')
 if (icon) {
-  icon.props.find((p) => p.name === 'type').supportVariable = false
+  icon.props.find((p) => p.name === L.icons.prop).supportVariable = false
   // the icons forward the events of their element, which the docs leave out
   if (L.react)
     reactRow(icon, {
@@ -1906,16 +1973,16 @@ if (write) {
       reactPropsSource(out, '../src').text,
     )
   } else writeVueEntry(out)
-  // code generation: the exports the `type` of the icon component can name
+  // code generation: the exports the icon component can name
   if (icon)
     writeFileSync(
       join(dir, 'src', 'codegen.json'),
       JSON.stringify({
         [icon.componentName]: {
-          package: L.icons,
-          exportProp: 'type',
-          exportNames: Object.keys(req(L.icons))
-            .filter((name) => ICON.test(name))
+          package: L.icons.pkg,
+          exportProp: L.icons.prop,
+          exportNames: Object.keys(req(L.icons.pkg))
+            .filter((name) => L.icons.names.test(name))
             .sort(),
         },
       }),

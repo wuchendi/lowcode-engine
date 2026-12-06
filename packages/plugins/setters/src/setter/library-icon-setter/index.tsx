@@ -4,13 +4,14 @@ import React, { PureComponent, useState } from 'react'
 
 import { LIBRARIES } from './libraries'
 import { intl } from './locale'
+import type { IconForm } from './value'
 import { readIcon, writeIcon } from './value'
 
 import './index.css'
 
 type Library = keyof typeof LIBRARIES
 
-interface IconSetterProps {
+interface IconSetterProps extends IconForm {
   value?: unknown
   placeholder?: string
   hasClear?: boolean
@@ -19,10 +20,6 @@ interface IconSetterProps {
   removeProp?: () => void
   /** Icon set to choose from (`element` by default). */
   library?: Library
-  /** Component drawing the icon: the value is a slot holding it, not a name. */
-  component?: string
-  /** Prop of `component` taking the name (`type` by default). */
-  nameProp?: string
 }
 
 function IconPicker({
@@ -57,21 +54,20 @@ function IconPicker({
 }
 
 /**
- * `CIconSetter`: picks an icon of a component library (Element UI, Vant, Ant
- * Design). A value of another form is shown as custom content and kept until
- * the user picks an icon or clears it.
+ * `CIconSetter`: picks an icon of a component library (Element UI, Element
+ * Plus, Vant, Ant Design). A value of another form is shown as custom content
+ * and kept until the user picks an icon or clears it.
  */
 export default class LibraryIconSetter extends PureComponent<IconSetterProps> {
   static defaultProps = {
     hasClear: true,
     placeholder: intl('SelectIcon'),
     library: 'element' as Library,
-    nameProp: 'type',
   }
 
   onSelectIcon = (icon: string) => {
-    const { onChange, component, nameProp } = this.props
-    onChange?.(writeIcon(icon, component, nameProp!))
+    const { onChange, value } = this.props
+    onChange?.(writeIcon(icon, this.props, value))
   }
 
   onClear = () => {
@@ -82,9 +78,9 @@ export default class LibraryIconSetter extends PureComponent<IconSetterProps> {
   }
 
   render() {
-    const { value, placeholder, hasClear, component, nameProp } = this.props
+    const { value, placeholder, hasClear } = this.props
     const library = this.props.library!
-    const icon = readIcon(value, component, nameProp!)
+    const icon = readIcon(value, this.props)
     const text = icon ?? intl('CustomContent')
 
     return (

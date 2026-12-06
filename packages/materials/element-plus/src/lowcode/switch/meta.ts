@@ -465,13 +465,24 @@ const meta = {
             'en-US': 'customize active action',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'inactive-action',
@@ -487,13 +498,24 @@ const meta = {
             'en-US': 'customize inactive action',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'active',
@@ -509,13 +531,24 @@ const meta = {
             'en-US': 'customize active content',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'inactive',
@@ -531,13 +564,24 @@ const meta = {
             'en-US': 'customize inactive content',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
     ],
     supports: {

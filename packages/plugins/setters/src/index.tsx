@@ -180,7 +180,8 @@ const DataIconSetter = {
   component: LibraryIconSetter,
   title: { type: 'i18n', 'zh-CN': '图标选择', 'en-US': 'Icon' },
   // Other slot content is left to the SlotSetter of the list
-  condition: (field: any) => isIconValue(field.getValue()),
+  condition: (field: any, props?: object) =>
+    isIconValue(field.getValue(), props),
   valueType: ['string', 'JSSlot'],
 }
 
@@ -203,7 +204,7 @@ const setters = {
   ColorSetter: DataColorSetter,
   JsonSetter: DataJsonSetter,
   StyleSetter: StyleSetterV2,
-  // Icons of Element UI, Vant and Ant Design, for their materials
+  // Icons of Element UI, Element Plus, Vant and Ant Design, for their materials
   CIconSetter: DataIconSetter,
   ClassNameSetter,
   I18nSetter,

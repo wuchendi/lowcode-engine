@@ -40,7 +40,7 @@ export const fieldsOf = (metas: Metas, path: string): string[] =>
       .items ?? []
   ).map((f: any) => f.name + (f.isRequired ? '*' : ''))
 
-const ICONS = ['element', 'vant', 'antd', 'antd3']
+const ICONS = ['element', 'element-plus', 'vant', 'antd', 'antd3']
 /** Setters of a value that is no list. */
 const SCALAR =
   /^(String|TextArea|Number|Bool|Color|Select|RadioGroup|CIcon)Setter$/

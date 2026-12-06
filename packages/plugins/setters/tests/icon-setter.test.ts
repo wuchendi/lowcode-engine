@@ -35,7 +35,12 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
       createSetterContent: (name: string, props: object) =>
         name === 'CIconSetter'
           ? React.createElement(registered(name).component, props)
-          : React.createElement('span', { className: name }),
+          : React.createElement(
+              'span',
+              { className: name },
+              name === 'StringSetter' &&
+                React.createElement(registered(name), props),
+            ),
     },
   }
 })
@@ -46,6 +51,9 @@ const { default: LibraryIconSetter } = await import(
 )
 const { antd3Icons } = await import(
   '../src/setter/library-icon-setter/antd3/icon'
+)
+const { elementPlusIcons } = await import(
+  '../src/setter/library-icon-setter/element-plus/icon'
 )
 const { LIBRARIES } = await import(
   '../src/setter/library-icon-setter/libraries'
@@ -104,6 +112,23 @@ const search = (value: string) =>
 const slot = (name: string, component = 'Icon', nameProp = 'type') => ({
   type: 'JSSlot',
   value: [{ componentName: component, props: { [nameProp]: name } }],
+})
+
+/** The icon setter of the Element Plus material. */
+const elementPlus = {
+  library: 'element-plus',
+  component: 'ElSvgIcon',
+  nameProp: 'name',
+  wrapper: 'ElIcon',
+}
+const svgIcon = (name: unknown, props?: object) => ({
+  componentName: 'ElSvgIcon',
+  props: { ...props, name },
+})
+/** A slot holding `children` in an ElIcon. */
+const wrapped = (children: unknown, node?: object) => ({
+  type: 'JSSlot',
+  value: [{ componentName: 'ElIcon', ...node, children }],
 })
 
 /** `slot` as reading the prop of a node returns it. */
@@ -187,6 +212,36 @@ describe('icon libraries', () => {
     expect(missing).toEqual([])
   })
 
+  it('element-plus: the exports of @element-plus/icons-vue, every path', () => {
+    const { open, onChange, prefix } = setup({
+      value: 'AddLocation',
+      library: 'element-plus',
+    })
+    const svg = prefix()!
+    expect(svg.getAttribute('viewBox')).toBe('0 0 1024 1024')
+    expect(svg.getAttribute('fill')).toBe('currentColor')
+    expect(svg.getAttribute('width')).toBe('1em')
+    expect(
+      [...svg.querySelectorAll('path')].map((path) => path.getAttribute('d')),
+    ).toEqual(elementPlusIcons.AddLocation)
+    expect(elementPlusIcons.AddLocation).toHaveLength(3)
+    open()
+    expect(titles()).toHaveLength(293)
+    expect(titles()).toEqual(expect.arrayContaining(['Search', 'ArrowDown']))
+    expect(items().every((item) => item.querySelector('svg path'))).toBe(true)
+    pick('Search')
+    expect(onChange.mock.calls).toEqual([['Search']])
+  })
+
+  it.each(['NoSuchIcon', 'constructor'])(
+    'element-plus: draws no icon for %s',
+    (value) => {
+      const { input, prefix } = setup({ value, library: 'element-plus' })
+      expect(input.value).toBe(value)
+      expect(prefix()).toBeNull()
+    },
+  )
+
   it('draws no icon for an unknown name, and shows the name', () => {
     const { input, prefix } = setup({ value: 'NoSuchIcon', library: 'antd' })
     expect(input.value).toBe('NoSuchIcon')
@@ -205,6 +260,7 @@ describe('icon libraries', () => {
     ['vant', 'Cart', 'cart-o', /cart/],
     ['antd', 'search', 'FileSearchOutlined', /search/i],
     ['antd3', 'SEARCH', 'file-search', /search/],
+    ['element-plus', 'arrow', 'DArrowLeft', /arrow/i],
   ])('searches %s by name', (library, text, name, pattern) => {
     const { open } = setup({ value: '', library })
     open()
@@ -335,8 +391,99 @@ describe('icon values', () => {
   })
 })
 
+describe('icons in a wrapper', () => {
+  it('writes the icon in the wrapper', () => {
+    const { open, onChange } = setup(elementPlus)
+    open()
+    pick('Search')
+    expect(onChange.mock.calls).toEqual([[wrapped([svgIcon('Search')])]])
+  })
+
+  it.each([
+    ['children in a list', wrapped([svgIcon('Edit')])],
+    ['one child', wrapped(svgIcon('Edit'))],
+    [
+      'one node',
+      { type: 'JSSlot', value: wrapped([svgIcon('Edit')]).value[0] },
+    ],
+    ['a bare icon', slot('Edit', 'ElSvgIcon', 'name')],
+    [
+      'exported',
+      wrapped([{ ...svgIcon('Edit'), id: 'node_2', condition: true }], {
+        id: 'node_1',
+        props: {},
+        hidden: false,
+      }),
+    ],
+  ])('reads %s, and replaces it', (_, value) => {
+    const { input, prefix, open, onChange } = setup({ ...elementPlus, value })
+    expect(input.value).toBe('Edit')
+    expect(prefix()!.tagName).toBe('svg')
+    expect(onChange).not.toHaveBeenCalled()
+    open()
+    pick('Search')
+    expect(onChange.mock.calls).toEqual([[wrapped([svgIcon('Search')])]])
+  })
+
+  it('keeps the props of the wrapper and of the icon', () => {
+    const { open, onChange } = setup({
+      ...elementPlus,
+      value: wrapped([svgIcon('Edit', { class: 'a' })], {
+        props: { size: 20, color: 'red' },
+      }),
+    })
+    open()
+    pick('Search')
+    expect(onChange.mock.calls).toEqual([
+      [
+        wrapped([svgIcon('Search', { class: 'a' })], {
+          props: { size: 20, color: 'red' },
+        }),
+      ],
+    ])
+  })
+
+  it.each<[string, unknown]>([
+    ['a string', 'Edit'],
+    ['a text in the wrapper', wrapped('Edit')],
+    ['an empty wrapper', wrapped([])],
+    ['two icons in the wrapper', wrapped([svgIcon('Edit'), svgIcon('Plus')])],
+    ['another component in the wrapper', wrapped(slot('Edit').value)],
+    [
+      'an icon in another component',
+      wrapped([svgIcon('Edit')], { componentName: 'ElButton' }),
+    ],
+    ['a wrapper in a wrapper', wrapped(wrapped([svgIcon('Edit')]).value)],
+    [
+      'a wrapper and a text',
+      { type: 'JSSlot', value: [...wrapped([svgIcon('Edit')]).value, 'x'] },
+    ],
+    ['an icon with content', wrapped([{ ...svgIcon('Edit'), children: 'x' }])],
+    ['a bound name', wrapped([svgIcon({ type: 'JSExpression', value: 'a' })])],
+  ])('keeps custom content: %s', (_, value) => {
+    const { input, prefix, open, onChange } = setup({ ...elementPlus, value })
+    expect(input.value).toBe(CUSTOM)
+    expect(prefix()).toBeNull()
+    open()
+    expect(onChange).not.toHaveBeenCalled()
+    pick('Search')
+    expect(onChange.mock.calls).toEqual([[wrapped([svgIcon('Search')])]])
+  })
+
+  it('clears by removing the prop', () => {
+    const removeProp = vi.fn()
+    const value = wrapped([svgIcon('Edit')])
+    const { clear, onChange } = setup({ ...elementPlus, value, removeProp })
+    clear()
+    expect(removeProp).toHaveBeenCalledTimes(1)
+    expect(onChange).not.toHaveBeenCalled()
+  })
+})
+
 describe('CIconSetter next to SlotSetter', () => {
-  function choose(value: unknown) {
+  const antd: object = { library: 'antd', component: 'Icon', nameProp: 'type' }
+
+  function choose(value: unknown, props = antd) {
     const field = {
       getValue: () => value,
       setValue: vi.fn(),
@@ -351,10 +498,7 @@ describe('CIconSetter next to SlotSetter', () => {
       value,
       onChange,
       setters: [
-        {
-          componentName: 'CIconSetter',
-          props: { library: 'antd', component: 'Icon', nameProp: 'type' },
-        },
+        { componentName: 'CIconSetter', props },
         { componentName: 'SlotSetter' },
       ],
     })
@@ -401,12 +545,161 @@ describe('CIconSetter next to SlotSetter', () => {
     expect(choose(value)).toBe('SlotSetter')
   })
 
+  it.each([
+    ['an icon', wrapped([svgIcon('Search')])],
+    ['one child', wrapped(svgIcon('Search'))],
+    ['a bare icon', slot('Search', 'ElSvgIcon', 'name')],
+    ['no value', undefined],
+  ])('wrapper: %s selects CIconSetter', (_, value) => {
+    expect(choose(value, elementPlus)).toBe('CIconSetter')
+  })
+
+  it.each([
+    ['a text', wrapped('Search')],
+    ['two icons', wrapped([svgIcon('Search'), svgIcon('Edit')])],
+    [
+      'an icon in a button',
+      wrapped([svgIcon('Search')], { componentName: 'ElButton' }),
+    ],
+    // `Search` is also an icon name
+    ['an input', slot('Search', 'ElInput', 'placeholder')],
+  ])('wrapper: %s selects SlotSetter', (_, value) => {
+    expect(choose(value, elementPlus)).toBe('SlotSetter')
+  })
+
+  it('wrapper: without a StringSetter, a string shows as custom content', () => {
+    expect(choose('Search', elementPlus)).toBe('CIconSetter')
+    const input = document.querySelector<HTMLInputElement>(
+      '.lc-icon-setter input',
+    )!
+    expect(input.value).toBe(CUSTOM)
+  })
+
+  it.each([
+    ['an input', slot('Search', 'Input', 'placeholder')],
+    [
+      'an icon in a button',
+      wrapped(slot('SearchOutlined').value, { componentName: 'Button' }),
+    ],
+    ['an Element Plus icon', wrapped([svgIcon('Search')])],
+  ])('other libraries: %s selects SlotSetter', (_, value) => {
+    expect(choose(value)).toBe('SlotSetter')
+  })
+
   it('does not match an expression', () => {
     const value = { type: 'JSExpression', value: 'this.state.icon' }
     const { condition, valueType, title } = registered('CIconSetter')
     expect(condition({ getValue: () => value })).toBe(false)
     expect(valueType).toEqual(['string', 'JSSlot'])
     expect(title).toMatchObject({ type: 'i18n' })
+  })
+})
+
+describe.each<[string, object[]]>([
+  ['SlotSetter', [{ componentName: 'SlotSetter' }]],
+  [
+    'SlotSetter with a condition',
+    [
+      {
+        componentName: 'SlotSetter',
+        condition: (field: any) => field.getValue()?.type === 'JSSlot',
+      },
+    ],
+  ],
+])('CIconSetter with a wrapper, %s and StringSetter', (_, slotSetter) => {
+  describe.each([
+    ['', []],
+    [', bindable', [{ componentName: 'VariableSetter' }]],
+  ])('in a list%s', (_, variable) => {
+    /** The setter of a new node with `initial`, following its value. */
+    function edit(initial: unknown) {
+      let value = initial
+      const onChange = vi.fn((next: unknown) => {
+        value = next
+        act(() => root!.render(React.createElement(MixedSetter, props())))
+      })
+      const field: any = {
+        getValue: () => value,
+        setValue: vi.fn(),
+        path: ['icon'],
+        node: {},
+        isUseVariable: () => false,
+      }
+      const setters = [
+        { componentName: 'CIconSetter', props: elementPlus },
+        ...slotSetter,
+        { componentName: 'StringSetter' },
+        ...variable,
+      ]
+      const props = (): any => ({ field, value, onChange, setters })
+      const container = render(MixedSetter, props())
+      return {
+        onChange,
+        field,
+        current: () =>
+          ['lc-icon-setter', 'SlotSetter', 'StringSetter'].filter((name) =>
+            container.querySelector(`.${name}`),
+          ),
+        input: () => container.querySelector('input')!,
+        remount() {
+          act(() => root!.unmount())
+          root = createRoot(container)
+          act(() => root!.render(React.createElement(MixedSetter, props())))
+        },
+        switchTo(name: string) {
+          act(() => {
+            fireEvent.click(container.querySelector('.ant-dropdown-trigger')!)
+          })
+          act(() => {
+            fireEvent.click(
+              document.querySelector(`[data-menu-id$="-${name}"]`)!,
+            )
+          })
+        },
+      }
+    }
+
+    it.each<[string, unknown, string]>([
+      ['a string', 'Search', 'StringSetter'],
+      ['no value', undefined, 'lc-icon-setter'],
+      ['null', null, 'lc-icon-setter'],
+      ['an empty string', '', 'lc-icon-setter'],
+      ['a wrapped icon', wrapped([svgIcon('Search')]), 'lc-icon-setter'],
+      ['other content', wrapped('Search'), 'SlotSetter'],
+      ['an empty slot', { type: 'JSSlot', value: [] }, 'SlotSetter'],
+    ])('opens %s', (_, value, expected) => {
+      const { current, remount, onChange, field } = edit(value)
+      expect(current()).toEqual([expected])
+      remount()
+      expect(current()).toEqual([expected])
+      expect(onChange).not.toHaveBeenCalled()
+      expect(field.setValue).not.toHaveBeenCalled()
+    })
+
+    it('edits a string as text', () => {
+      const { current, input, onChange } = edit('Search')
+      expect(input().value).toBe('Search')
+      act(() => {
+        fireEvent.change(input(), { target: { value: 'Edit' } })
+      })
+      expect(onChange.mock.calls).toEqual([['Edit']])
+      expect(current()).toEqual(['StringSetter'])
+      expect(input().value).toBe('Edit')
+    })
+
+    it('replaces a string by an icon', () => {
+      const { current, input, onChange, field, switchTo } = edit('Search')
+      switchTo('CIconSetter')
+      expect(current()).toEqual(['lc-icon-setter'])
+      expect(input().value).toBe(CUSTOM)
+      expect(onChange).not.toHaveBeenCalled()
+      expect(field.setValue).not.toHaveBeenCalled()
+      act(() => input().click())
+      pick('Edit')
+      expect(onChange.mock.calls).toEqual([[wrapped([svgIcon('Edit')])]])
+      expect(current()).toEqual(['lc-icon-setter'])
+      expect(input().value).toBe('Edit')
+    })
   })
 })
 

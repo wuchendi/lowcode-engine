@@ -7,7 +7,7 @@ for **Vue 3**, rendered by `@cdlab996/lowcode-vue3`.
 
 ## Components
 
-107 components: every component documented by `element-plus` 2.14.9
+108 components: every component documented by `element-plus` 2.14.9
 has a meta, with the props, events and slots of [its docs](https://element-plus.org/zh-CN/component/overview.html),
 a snippet and a `docUrl` to its page.
 

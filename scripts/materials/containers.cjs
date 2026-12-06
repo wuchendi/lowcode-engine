@@ -50,18 +50,19 @@ const CONTAINERS = {
       ElCard ElCarousel ElCarouselItem ElCheckboxGroup ElCol ElCollapse
       ElCollapseItem ElContainer ElDescriptions ElDescriptionsItem ElDialog
       ElDrawer ElDropdown ElDropdownMenu ElEmpty ElFooter ElForm ElFormItem
-      ElHeader ElIcon ElImageViewer ElMain ElMenu ElMenuItemGroup ElOptionGroup
-      ElPageHeader ElPopover ElRadioGroup ElRow ElScrollbar ElSelect ElSkeleton
-      ElSpace ElSplitter ElSplitterPanel ElSteps ElSubMenu ElTabPane ElTable ElTabs
-      ElTimeline ElTimelineItem ElTooltip ElTour ElTourStep ElUpload ElWatermark`,
+      ElHeader ElIcon ElImageViewer ElMain ElMenu ElMenuItem ElMenuItemGroup
+      ElOptionGroup ElPageHeader ElPopover ElRadioGroup ElRow ElScrollbar ElSelect
+      ElSkeleton ElSpace ElSplitter ElSplitterPanel ElSteps ElSubMenu ElTabPane
+      ElTable ElTabs ElTimeline ElTimelineItem ElTooltip ElTour ElTourStep ElUpload
+      ElWatermark`,
     text: `
       ElAlert ElAnchorLink ElAvatar ElBreadcrumbItem ElButton ElCheckbox
-      ElCheckboxButton ElCheckTag ElDivider ElDropdownItem ElLink ElMenuItem
+      ElCheckboxButton ElCheckTag ElDivider ElDropdownItem ElLink
       ElOption ElRadio ElRadioButton ElTag ElText`,
     leaf: `
       ElColorPicker ElColorPickerPanel ElCountdown ElImage ElInput ElInputNumber
       ElInputOtp ElInputTag ElPopconfirm ElRate ElResult ElSkeletonItem ElSlider
-      ElStatistic ElStep ElSwitch ElTimePicker ElTimeSelect`,
+      ElStatistic ElStep ElSvgIcon ElSwitch ElTimePicker ElTimeSelect`,
     data: 'ElMention ElTableV2',
     part: 'ElBacktop ElPagination ElProgress',
     scoped: `

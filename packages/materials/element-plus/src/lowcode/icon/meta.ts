@@ -93,7 +93,14 @@ const meta = {
         props: {
           size: 24,
         },
-        children: '★',
+        children: [
+          {
+            componentName: 'ElSvgIcon',
+            props: {
+              name: 'StarFilled',
+            },
+          },
+        ],
       },
     },
   ],

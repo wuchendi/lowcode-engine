@@ -4,6 +4,7 @@ import React from 'react'
 
 import { antd3Icons } from './antd3/icon'
 import { elementIcons } from './element/icon'
+import { elementPlusIcons } from './element-plus/icon'
 import { vantIcons } from './vant/icon'
 
 import './element/icon.css'
@@ -30,11 +31,29 @@ function outlined(type: string) {
   return `${pascal}Outlined`
 }
 
+const elementPlusNames = Object.keys(elementPlusIcons)
+
+function drawElementPlus(name: string) {
+  return elementPlusNames.includes(name) ? (
+    <svg
+      className="lowcode-icon-svg"
+      viewBox="0 0 1024 1024"
+      width="1em"
+      height="1em"
+      fill="currentColor"
+    >
+      {elementPlusIcons[name]!.map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  ) : null
+}
+
 /**
  * The icon sets of the component libraries. The names are what the library
  * takes: class names for Element UI, icon names for Vant, the components of
- * `@ant-design/icons` (antd) and the types of Ant Design 3 (antd3, for
- * ant-design-vue 1).
+ * `@ant-design/icons` (antd), the types of Ant Design 3 (antd3, for
+ * ant-design-vue 1) and the components of `@element-plus/icons-vue`.
  */
 export const LIBRARIES = {
   element: { icons: elementIcons, draw: (name) => <i className={name} /> },
@@ -44,4 +63,5 @@ export const LIBRARIES = {
   },
   antd: { icons: antdIcons, draw: drawAntd },
   antd3: { icons: antd3Icons, draw: (name) => drawAntd(outlined(name)) },
+  'element-plus': { icons: elementPlusNames, draw: drawElementPlus },
 } satisfies Record<string, IconLibrary>
