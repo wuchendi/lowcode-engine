@@ -194,8 +194,11 @@ playwright install chromium`, or the
   as written in `src/lowcode/index.js` (React: `src/react/lowcode/index.js`);
   keep those files plain JavaScript.
 - E2E: `e2e/codegen.spec.ts` (dialog, zip, every runtime);
-  `e2e/react-codegen-app.sh` with `e2e/codegen-app.spec.ts` (in the Playwright image, with npm access)
-  installs, builds and runs the generated React project of the sample.
+  `e2e/codegen-app.sh <vue2|vue3|react> [npm|pnpm]` with
+  `e2e/codegen-app.spec.ts` (in the Playwright image, with npm access)
+  installs, builds and runs the generated project of the sample and the
+  preset blocks. What else its page gets goes into `ADDITIONS`
+  (`e2e/codegen-app.ts`), with its checks.
 
 ### Designer (`apps/designer`)
 

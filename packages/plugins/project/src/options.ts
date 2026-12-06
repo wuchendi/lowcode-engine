@@ -2,6 +2,7 @@ import type {
   IPublicTypeAssetsJson,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
+import type { BlocksOptions } from './utils/presets'
 import type { ProjectRuntime, ProjectStorage } from './utils/storage'
 
 export interface ProjectOptions {
@@ -16,6 +17,8 @@ export interface ProjectOptions {
     /** Project messages (`this.i18n(key)`). */
     i18n?: Record<string, Record<string, string>>
   }
+  /** Preset blocks, next to the user's own. */
+  blocks?: BlocksOptions
   /** Logo in the top bar. */
   logo?: { src: string; href?: string }
   /** Extra query of the preview (`preview.html?page=&locale=`). */

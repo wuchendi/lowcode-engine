@@ -104,8 +104,9 @@ behaviour one runtime has are tagged and selected by the projects' `grep`:
 `@vue` (the Vue typings, v-loading, setters, the canvas context menu and
 locale, JSONP data sources), `@vue3` (setter dialogs, the runtime switch, the
 Vue version of an imported project) and `@react` (pages, low-code components,
-blocks, outline, source panel, style setter, the generated project run by
-`e2e/react-codegen-app.sh`).
+blocks, outline, source panel, style setter).
+`e2e/codegen-app.sh <vue2|vue3|react> [npm|pnpm]` installs, builds and runs
+the generated project of the sample and the preset blocks.
 `pnpm test:e2e` serves the designer build (`pnpm build:designer`, then the
 preview on port 5577), or runs against `DESIGNER_URL` when set, in every
 runtime; `--project=vue2|vue3|react` runs the checks of one runtime.

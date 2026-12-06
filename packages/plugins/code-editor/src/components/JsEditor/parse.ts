@@ -119,9 +119,17 @@ function readSetupBindings(setupNode: any): SetupBindings {
   return bindings
 }
 
+/** A short hash of `text`. */
+function hash(text: string) {
+  let value = 0
+  for (const char of text) value = (value * 31 + char.codePointAt(0)!) >>> 0
+  return value.toString(36)
+}
+
+// The renderers cache modules by `$id`: changed module code has another one
 function createInitModuleCode(id: string, code: string) {
   return `(() => {const $id = ${JSON.stringify(
-    id,
+    `${id}:${hash(code)}`,
   )}; return ($cached, $scope = window) => {
   if ($id in $cached) return $cached[$id];
   const exports = $cached[$id] = {};

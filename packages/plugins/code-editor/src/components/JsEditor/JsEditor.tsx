@@ -16,8 +16,8 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { generate } from 'short-uuid'
 import type { Framework } from '../../frameworks'
+import { withPageCode } from '../../page-code'
 import { isFunction } from '../../utils'
 import type { FunctionEventParams } from './insert'
 
@@ -34,21 +34,12 @@ export interface JsEditorInst {
   code: MutableRefObject<string>
   monaco: MutableRefObject<Monaco>
   addFunction(params: FunctionEventParams): void
+  /** Replaces the code, as an edit. */
+  setCode(code: string): void
   focusByFunctionName(name: string): void
   transformSchema(
     rawSchema: IPublicTypeRootSchema,
   ): IPublicTypeRootSchema | void
-}
-
-function getLibraryMap(material: IPublicApiMaterial, framework: Framework) {
-  const packages = material.getAssets()?.packages ?? []
-  const packageMap: Record<string, string> = { ...framework.globals }
-  packages.forEach(({ package: _pkg, library }) => {
-    if (_pkg) {
-      packageMap[_pkg] = library
-    }
-  })
-  return packageMap
 }
 
 const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
@@ -62,28 +53,16 @@ const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
     transformSchema(
       rawSchema: IPublicTypeRootSchema,
     ): IPublicTypeRootSchema | void {
-      const code = codeRef.current
-      const {
-        state: _state,
-        methods: _methods,
-        lifeCycles: _lifeCycles,
-        ...rest
-      } = rawSchema
-      const transformed: IPublicTypeRootSchema = { ...rest }
-      const libraryMap = getLibraryMap(props.material, props.framework)
-      const { state, methods, lifeCycles, meta } = props.framework.transform(
-        transformed.id || (transformed.id = generate()),
-        code,
-        libraryMap,
+      return withPageCode(
+        props.framework,
+        props.material,
+        rawSchema,
+        codeRef.current,
       )
-
-      if (Object.keys(state).length > 0) transformed.state = state
-      if (Object.keys(methods).length > 0) transformed.methods = methods
-      if (Object.keys(lifeCycles).length > 0)
-        transformed.lifeCycles = lifeCycles
-
-      transformed.meta = { ...transformed.meta, ...meta, originCode: code }
-      return transformed
+    },
+    setCode(code: string) {
+      codeRef.current = code
+      editorRef.current?.getModel()?.setValue(code)
     },
     focusByFunctionName(name: string) {
       const { current: monacoEditor } = editorRef

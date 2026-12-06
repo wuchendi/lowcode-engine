@@ -100,7 +100,10 @@ and the designer plugin use.
   (Vue 3).
 - `package.json`, `vite.config.js`, `index.html`, `src/main.js`, `src/App.vue`,
   `README.md`, `pnpm-workspace.yaml`, and `src/router.js` (vue-router 3 / 5,
-  hash history) when there are several pages.
+  hash history) when there are several pages. The project installs with npm
+  and pnpm: for Vue 2.7, `package.json` and `pnpm-workspace.yaml`
+  allow `@vitejs/plugin-vue2` with Vite 8 (`overrides` for npm,
+  `peerDependencyRules` for pnpm).
 
 ## Output (React)
 

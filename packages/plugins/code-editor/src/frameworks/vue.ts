@@ -7,6 +7,7 @@ import { loadVueTypes } from '../components/JsEditor/types'
 import { defaultCode, defaultSetupCode, defaultStateCode } from '../config'
 import { isString } from '../utils'
 import type { Framework } from './types'
+import { insertBlock } from './vue-block'
 
 function getIndentStr(indent: number) {
   let indentStr = ''
@@ -30,7 +31,7 @@ function guessValueType(val: unknown) {
 function guessStrValueType(val: string) {
   if (val === 'true' || val === 'false') {
     return 'Boolean'
-  } else if (!isNaN(Number(val))) {
+  } else if (val.trim() && !isNaN(Number(val))) {
     return 'Number'
   } else if (val[0] === '/' && val[val.length - 1] === '/') {
     return 'RegExp'
@@ -43,6 +44,23 @@ function guessStrValueType(val: string) {
   }
 }
 
+/** A property name of an object literal. */
+const keyCode = (name: string) =>
+  /^[A-Za-z_$][\w$]*$/.test(name) ? name : JSON.stringify(name)
+
+/** A value of the schema as code. */
+function valueCode(value: unknown): string {
+  if (isJSExpression(value) || isJSFunction(value)) return value.value
+  if (Array.isArray(value)) return `[${value.map(valueCode).join(', ')}]`
+  if (isObject(value)) {
+    const entries = Object.entries(value).map(
+      ([key, item]) => `${keyCode(key)}: ${valueCode(item)}`,
+    )
+    return entries.length ? `{ ${entries.join(', ')} }` : '{}'
+  }
+  return JSON.stringify(value) ?? 'undefined'
+}
+
 function parseSchemaToCode(
   schema: Record<string, unknown>,
   indent: number,
@@ -52,7 +70,7 @@ function parseSchemaToCode(
   for (const name in schema) {
     const schemaItem = schema[name]
     if (isJSExpression(schemaItem)) {
-      code.push(`${indentStr[0]}${name}: ${schemaItem.value},`)
+      code.push(`${indentStr[0]}${keyCode(name)}: ${schemaItem.value},`)
     } else if (isJSFunction(schemaItem)) {
       code.push(
         `${indentStr[0]}${schemaItem.value
@@ -64,8 +82,10 @@ function parseSchemaToCode(
         ? guessStrValueType(schemaItem)
         : guessValueType(schemaItem)
       code.push(
-        `${indentStr[0]}${name}: ${
-          type === 'String' ? JSON.stringify(schemaItem) : schemaItem
+        `${indentStr[0]}${keyCode(name)}: ${
+          type === 'String' || !isString(schemaItem)
+            ? valueCode(schemaItem)
+            : schemaItem
         },`,
       )
     }
@@ -81,16 +101,18 @@ function parsePropsToCode(
   const code: string[] = []
 
   for (const name in schema) {
+    // Attributes of the root element, reserved in Vue 2
+    if (['style', 'class', 'className'].includes(name)) continue
     const schemaItem = schema[name]
     if (isJSExpression(schemaItem)) {
-      code.push(`${indentStr[0]}${name}: {`)
+      code.push(`${indentStr[0]}${keyCode(name)}: {`)
       indentStr.unshift(indentStr[0] + '  ')
       code.push(`${indentStr[0]}type: ${guessValueType(schemaItem.value)},`)
       code.push(`${indentStr[0]}default: ${schemaItem.value},`)
       indentStr.shift()
       code.push(`${indentStr[0]}},`)
     } else if (isJSFunction(schemaItem)) {
-      code.push(`${indentStr[0]}${name}: {`)
+      code.push(`${indentStr[0]}${keyCode(name)}: {`)
       indentStr.unshift(indentStr[0] + '  ')
       code.push(`${indentStr[0]}type: Function,`)
       code.push(
@@ -104,14 +126,22 @@ function parsePropsToCode(
       const type = isString(schemaItem)
         ? guessStrValueType(schemaItem)
         : guessValueType(schemaItem)
-      code.push(`${indentStr[0]}${name}: {`)
+      code.push(`${indentStr[0]}${keyCode(name)}: {`)
       indentStr.unshift(indentStr[0] + '  ')
       code.push(`${indentStr[0]}type: ${type},`)
-      code.push(`${indentStr[0]}default: ${schemaItem}`)
+      const value =
+        type === 'String' || !isString(schemaItem)
+          ? valueCode(schemaItem)
+          : schemaItem
+      // Vue takes an object or an array from a function
+      const isFactory = type === 'Object' || type === 'Array'
+      code.push(
+        `${indentStr[0]}default: ${isFactory ? `() => (${value})` : value},`,
+      )
       indentStr.shift()
       code.push(`${indentStr[0]}},`)
     } else {
-      code.push(`${indentStr[0]}${name}: {},`)
+      code.push(`${indentStr[0]}${keyCode(name)}: {},`)
     }
   }
   return code.join('\n')
@@ -175,6 +205,7 @@ export function vue(version: VueVersion): Framework {
       }
     },
     insertFunction,
+    insertBlock,
     loadTypes: () => loadVueTypes(version),
     globals: { vue: 'Vue', 'vue-router': 'VueRouter' },
   }

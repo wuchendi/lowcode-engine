@@ -109,6 +109,11 @@ export function projectFiles(input: ProjectInput): Record<string, string> {
     scripts: { dev: 'vite', build: 'vite build', preview: 'vite preview' },
     dependencies: sortKeys(dependencies),
     devDependencies: sortKeys(devDependencies),
+    // @vitejs/plugin-vue2 declares Vite up to 7; it builds with Vite 8. npm
+    // reads this, pnpm the `peerDependencyRules` of pnpm-workspace.yaml
+    ...(vue === 2
+      ? { overrides: { '@vitejs/plugin-vue2': { vite: '$vite' } } }
+      : {}),
   }
   const plugin = vue === 3 ? '@vitejs/plugin-vue' : '@vitejs/plugin-vue2'
   const files: Record<string, string> = {

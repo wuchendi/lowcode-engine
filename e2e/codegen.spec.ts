@@ -1,9 +1,9 @@
+import { ADDITIONS } from './codegen-app'
 import type { Runtime } from './designer'
 import {
   collectErrors,
   dialogButton,
   expect,
-  insert,
   openDesigner,
   test,
   topButton,
@@ -37,15 +37,9 @@ test('generates the project of the page', async ({ page, runtime }) => {
     },
   )
   await openDesigner(page, runtime)
-  // What the app run by e2e/react-codegen-app.sh shows besides the sample
+  // What the app run by e2e/codegen-app.sh shows besides the sample
   if (process.env.CODEGEN_ZIP) {
-    const icon = { componentName: 'Icon', props: { type: 'SearchOutlined' } }
-    await insert(page, icon)
-    await insert(page, {
-      componentName: 'Button',
-      props: { icon: { type: 'JSSlot', value: [icon] } },
-      children: 'Button with an icon',
-    })
+    for (const addition of ADDITIONS[runtime]) await addition.add(page)
   }
   await topButton(page, '出码').click()
   await expect(page.locator('.ant-modal-title')).toHaveText(
@@ -63,7 +57,7 @@ test('generates the project of the page', async ({ page, runtime }) => {
     dialogButton(page, '下载 zip').click(),
   ])
   expect(download.suggestedFilename()).toMatch(/\.zip$/)
-  // e2e/react-codegen-app.sh builds and runs the downloaded project
+  // e2e/codegen-app.sh builds and runs the downloaded project
   if (process.env.CODEGEN_ZIP) await download.saveAs(process.env.CODEGEN_ZIP)
   expect(errors).toEqual([])
 })

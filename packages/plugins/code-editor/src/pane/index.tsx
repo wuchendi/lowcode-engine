@@ -14,8 +14,9 @@ import { JsEditor, SaveIcon } from '../components'
 import type { JsEditorInst } from '../components/JsEditor/JsEditor'
 import type { Framework } from '../frameworks'
 import { intl } from '../locale'
-import { isString } from '../utils'
-import { mergePaneSchema, onDocumentReplaced } from './sync'
+import { pageCode } from '../page-code'
+import type { BlockMerge } from './sync'
+import { mergePaneSchema, onDocumentReplaced, setUnsavedCode } from './sync'
 
 interface CodeEditorPaneProps {
   project: IPublicApiProject
@@ -23,6 +24,7 @@ interface CodeEditorPaneProps {
   skeleton: IPublicApiSkeleton
   material: IPublicApiMaterial
   framework: Framework
+  blocks: BlockMerge
 }
 
 enum TAB_KEY {
@@ -35,6 +37,7 @@ export const CodeEditorPane = ({
   material,
   event,
   framework,
+  blocks,
 }: CodeEditorPaneProps) => {
   const editor = useRef<JsEditorInst | null>(null)
   const [currentTab, setCurrentTab] = useState(TAB_KEY.JS)
@@ -46,12 +49,7 @@ export const CodeEditorPane = ({
       : null
   })
   const jsCode = useMemo<string>(() => {
-    if (!schema) return ''
-    const originCode = schema.meta?.originCode
-    if (isString(originCode)) {
-      return originCode
-    }
-    return framework.initialCode(schema)
+    return schema ? pageCode(framework, schema) : ''
   }, [schema])
   const cssCode = useRef<string>(schema?.css ?? '')
 
@@ -59,12 +57,28 @@ export const CodeEditorPane = ({
   const shown = useRef({ js: jsCode, css: schema?.css ?? '' })
   shown.current = { js: jsCode, css: schema?.css ?? '' }
 
+  const editedCode = () => editor.current?.code.current ?? shown.current.js
+  const isEdited = () =>
+    editedCode() !== shown.current.js || cssCode.current !== shown.current.css
+
+  /** Brings the unsaved code up to the blocks inserted into the page. */
+  const mergeBlocks = (
+    doc: IPublicModelDocumentModel,
+    latest: IPublicTypeRootSchema,
+    last = false,
+  ) => {
+    const code = editedCode()
+    const merged = blocks.merge(doc.id, pageCode(framework, latest), code, last)
+    if (merged !== code) editor.current?.setCode(merged)
+  }
+
   const doSave = useCallback(() => {
     const doc = project.currentDocument
     const latest = doc?.exportSchema(IPublicEnumTransformStage.Render)
     if (!doc || !latest) return
     let newSchema: IPublicTypeRootSchema
     try {
+      mergeBlocks(doc, latest, true)
       newSchema = mergePaneSchema(
         latest,
         (latest) => editor.current?.transformSchema(latest),
@@ -81,32 +95,44 @@ export const CodeEditorPane = ({
 
   // Show the code of the page being edited, and follow its changes made
   // outside the pane (schema imports, undo / redo) unless the pane has
-  // unsaved edits: saving merges those into the latest schema
+  // unsaved edits: saving merges those into the latest schema. Edited code
+  // gets the blocks inserted meanwhile
   useEffect(() => {
-    const show = (next: IPublicTypeRootSchema | null) => {
+    const show = (doc: IPublicModelDocumentModel) => {
+      const next = doc.exportSchema(IPublicEnumTransformStage.Render) ?? null
+      if (next) blocks.shown(doc.id, pageCode(framework, next))
       cssCode.current = next?.css ?? ''
       setSchema(next)
     }
+    const follow = (doc: IPublicModelDocumentModel) => {
+      if (!isEdited()) {
+        show(doc)
+        return
+      }
+      const latest = doc.exportSchema(IPublicEnumTransformStage.Render)
+      if (latest) mergeBlocks(doc, latest)
+    }
     const watch = (doc: IPublicModelDocumentModel | null) =>
-      doc
-        ? onDocumentReplaced(doc, () => {
-            const edited =
-              (editor.current?.code.current ?? shown.current.js) !==
-                shown.current.js || cssCode.current !== shown.current.css
-            if (!edited) {
-              show(doc.exportSchema(IPublicEnumTransformStage.Render) ?? null)
-            }
-          })
-        : undefined
+      doc ? onDocumentReplaced(doc, () => follow(doc)) : undefined
+    if (project.currentDocument) show(project.currentDocument)
     let unwatch = watch(project.currentDocument)
     const offChangeDocument = project.onChangeDocument((doc) => {
       unwatch?.()
       unwatch = watch(doc)
-      show(doc.exportSchema(IPublicEnumTransformStage.Render) ?? null)
+      show(doc)
     })
+    // After the plugin recorded the block
+    const offInsertBlock = event.on('common:codeEditor.insertBlock', () => {
+      if (project.currentDocument) follow(project.currentDocument)
+    })
+    const offUnsaved = setUnsavedCode(() =>
+      isEdited() ? editedCode() : undefined,
+    )
     return () => {
       unwatch?.()
       offChangeDocument()
+      offInsertBlock()
+      offUnsaved()
     }
   }, [project])
 

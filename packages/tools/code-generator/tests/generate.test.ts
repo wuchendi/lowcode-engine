@@ -62,6 +62,7 @@ describe('generateProject (Vue 3)', async () => {
       'vue-router': '5.6.1',
     })
     expect(pkg.devDependencies).toHaveProperty('@vitejs/plugin-vue')
+    expect(pkg).not.toHaveProperty('overrides')
     expect(files['src/main.js']).toContain("import 'vant/lib/index.css'")
     expect(files['src/App.vue']).toContain('<router-view')
     expect(files['src/router.js']).toContain("path: '/about'")
@@ -199,6 +200,13 @@ describe('generateProject (Vue 2.7)', async () => {
     expect(pkg.dependencies['vue-router']).toBe('3.6.5')
     expect(pkg.devDependencies).toHaveProperty('@vitejs/plugin-vue2')
     expect(pkg.devDependencies).toHaveProperty('esbuild')
+    // npm and pnpm install the plugin with a Vite newer than it declares
+    expect(pkg.overrides).toEqual({
+      '@vitejs/plugin-vue2': { vite: '$vite' },
+    })
+    expect(files['pnpm-workspace.yaml']).toContain(
+      '"@vitejs/plugin-vue2>vite": "8"',
+    )
     expect(files['pnpm-workspace.yaml']).toContain('esbuild: true')
     expect(files['pnpm-workspace.yaml']).toContain('strictDepBuilds: false')
     expect(files['src/main.js']).toContain('new Vue(')
