@@ -474,3 +474,10 @@ Material metas are bilingual and generated: English comes from the
 libraries' English docs, missing English falls back to the English title or
 the identifier, never to Chinese. Snippet page content stays in Chinese (it
 is page data copied into the user's schema, not designer UI).
+
+## 2026-12-07 01:04 [decision]
+
+`HtmlContent` always renders in an iframe with an empty `sandbox`; its node
+props pass an allow list shared by the renderers and the generators
+(`htmlContentProps` in the protocol package). Markdown is left out: it needs
+a parser dependency.
