@@ -14,6 +14,7 @@ interface ColorPickerInputProps {
   /** The text typed or picked; `''` when cleared. */
   onChange: (value: string) => void
   className?: string
+  placeholder?: string
 }
 
 /** A text input for any CSS color, with antd's color picker as its prefix. */
@@ -21,11 +22,13 @@ export default function ColorPickerInput({
   value,
   onChange,
   className,
+  placeholder,
 }: ColorPickerInputProps) {
   return (
     <Input
       className={className}
       allowClear
+      placeholder={placeholder}
       value={value ?? ''}
       onChange={(e) => onChange(e.target.value)}
       prefix={

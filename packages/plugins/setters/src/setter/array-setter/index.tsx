@@ -1,18 +1,25 @@
 import { DeleteOutlined, EditOutlined, HolderOutlined } from '@ant-design/icons'
-import { commonUI } from '@cdlab996/lowcode-engine'
+import { commonUI, config } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelSettingField,
   IPublicTypeFieldConfig,
+  IPublicTypeSetterConfig,
   IPublicTypeSetterType,
   IPublicTypeSettingsPopup,
 } from '@cdlab996/lowcode-types'
-import { isSetterConfig } from '@cdlab996/lowcode-utils'
+import {
+  isJSExpression,
+  isPlainObject,
+  isSetterConfig,
+} from '@cdlab996/lowcode-utils'
 import { Alert, Button } from 'antd'
 import * as React from 'react'
 import { Component, Fragment } from 'react'
 import Sortable from './sortable'
 import './style.css'
 import { intl } from '../../locale'
+import { clone, isList, kindOf } from '../../value'
+import JsonFallback from '../json-setter/fallback'
 
 const { Title, PopupContext } = commonUI
 
@@ -64,15 +71,102 @@ interface ArraySetterProps {
   value: any[]
   field: IPublicModelSettingField
   itemSetter?: IPublicTypeSetterType
+  /**
+   * Key of the child records: every record gets a field of that name, edited
+   * by the same setter.
+   */
+  childrenKey?: string
   columns?: IPublicTypeFieldConfig[]
   multiValue?: boolean
   hideDescription?: boolean
   onChange?: (values: any[]) => void
+  removeProp?: () => void
   extraProps?: {
     renderFooter?: (
       options: ArraySetterProps & { onAdd: (val?: {}) => void },
     ) => React.ReactNode
   }
+}
+
+type RecordConfig = { items?: IPublicTypeFieldConfig[] }
+
+/** The fields of the records, when they are edited by an ObjectSetter. */
+function recordConfig(
+  itemSetter: IPublicTypeSetterType | undefined,
+): RecordConfig | undefined {
+  if (
+    !isSetterConfig(itemSetter) ||
+    itemSetter.componentName !== 'ObjectSetter'
+  ) {
+    return undefined
+  }
+  const { config } = (itemSetter.props ?? {}) as { config?: RecordConfig }
+  return Array.isArray(config?.items) ? config : undefined
+}
+
+/**
+ * The item setter with the field of the child records. It refers to the
+ * given item setter, so each level is built when its list is shown.
+ */
+function withChildren({
+  itemSetter,
+  childrenKey,
+}: ArraySetterProps): IPublicTypeSetterType | undefined {
+  const recordFields = recordConfig(itemSetter)
+  if (
+    !childrenKey ||
+    !recordFields ||
+    recordFields.items!.some((item) => item.name === childrenKey)
+  ) {
+    return itemSetter
+  }
+  const setter = itemSetter as IPublicTypeSetterConfig
+  const children: IPublicTypeFieldConfig = {
+    name: childrenKey,
+    title: intl('ChildrenTitle'),
+    setter: {
+      componentName: 'ArraySetter',
+      props: { itemSetter, childrenKey },
+    },
+  }
+  return {
+    ...setter,
+    props: {
+      ...setter.props,
+      config: { ...recordFields, items: [...recordFields.items!, children] },
+    },
+  }
+}
+
+/** Setters of plain values: they cannot show an object or an expression. */
+const LITERAL_SETTERS = [
+  'StringSetter',
+  'TextAreaSetter',
+  'NumberSetter',
+  'BoolSetter',
+  'ColorSetter',
+]
+
+/** Whether the item setter cannot show an item (ObjectSetter tells itself). */
+function needsJson(
+  itemSetter: IPublicTypeSetterType | undefined,
+  item: unknown,
+) {
+  const name = isSetterConfig(itemSetter)
+    ? itemSetter.componentName
+    : itemSetter
+  const kind = kindOf(item)
+  if (
+    !LITERAL_SETTERS.includes(name as string) ||
+    kind === undefined ||
+    kind === 'string' ||
+    kind === 'number' ||
+    kind === 'boolean'
+  ) {
+    return false
+  }
+  // Bound to a variable, which the engine's own switch shows
+  return !(isJSExpression(item) && config.get('supportVariableGlobally'))
 }
 
 export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
@@ -99,17 +193,17 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
       if (!item) {
         item = field.createField({
           name: i.toString(),
-          setter: props.itemSetter,
+          setter: withChildren(props),
           forceInline: 1,
           type: 'field',
           extraProps: {
-            defaultValue: value[i],
+            // Adding an item writes its initial value; showing it does not
+            ignoreDefaultValue: () => true,
             setValue: (target: IPublicModelSettingField) => {
               onItemChange(target, item, props)
             },
           },
         })
-        item.setValue(value[i])
       }
       items.push(item)
     }
@@ -141,7 +235,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
       ? newValue
       : typeof initialValue === 'function'
         ? initialValue(field)
-        : initialValue
+        : clone(initialValue)
     this.scrollToLast = true
     onChange?.([...(value || []), defaultValue])
   }
@@ -156,12 +250,17 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
       newItems[i].setKey(i)
     }
     removed.remove()
-    removed.purge()
     this.setState({ items: newItems })
     const pureValues = values.map((item: any) =>
-      typeof item === 'object' ? Object.assign({}, item) : item,
+      isPlainObject(item) ? { ...item } : item,
     )
     onChange?.(pureValues)
+  }
+
+  componentDidUpdate(_: ArraySetterProps, prevState: ArraySetterState) {
+    for (const item of prevState.items) {
+      if (!this.state.items.includes(item)) item.purge()
+    }
   }
 
   componentWillUnmount() {
@@ -171,7 +270,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
   }
 
   render() {
-    const { hideDescription, extraProps = {} } = this.props
+    const { hideDescription, itemSetter, value, extraProps = {} } = this.props
     const { renderFooter } = extraProps
     let columns: any = null
     const { items } = this.state
@@ -200,6 +299,8 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
                 key={field.id}
                 scrollIntoView={scrollToLast && index === lastIndex}
                 field={field}
+                value={value[index]}
+                asJson={needsJson(itemSetter, value[index])}
                 onRemove={this.onRemove.bind(this, field)}
               />
             ))}
@@ -241,6 +342,9 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
 }
 class ArrayItem extends Component<{
   field: IPublicModelSettingField
+  value: unknown
+  /** The item setter cannot show the value. */
+  asJson: boolean
   onRemove: () => void
   scrollIntoView: boolean
 }> {
@@ -256,7 +360,7 @@ class ArrayItem extends Component<{
   }
 
   render() {
-    const { onRemove, field } = this.props
+    const { onRemove, field, value, asJson } = this.props
     return (
       <div
         className="lc-listitem"
@@ -265,7 +369,11 @@ class ArrayItem extends Component<{
         }}
       >
         <div className="lc-listitem-body">
-          {commonUI.createSettingFieldView(field, field.parent)}
+          {asJson ? (
+            <JsonFallback inline field={field} value={value} />
+          ) : (
+            commonUI.createSettingFieldView(field, field.parent)
+          )}
         </div>
         <div className="lc-listitem-actions">
           <Button
@@ -306,30 +414,36 @@ export default class ArraySetter extends Component<
 
   private pipe: ReturnType<IPublicTypeSettingsPopup['create']> | undefined
 
+  componentWillUnmount() {
+    this.pipe?.close()
+  }
+
+  componentDidUpdate() {
+    if (!isList(this.props.value)) this.pipe?.close()
+  }
+
   render() {
     const { mode, forceInline, ...props } = this.props
-    const { field, itemSetter } = props
-    let columns: IPublicTypeFieldConfig[] | undefined
-    if (
-      isSetterConfig(itemSetter) &&
-      itemSetter.componentName === 'ObjectSetter'
-    ) {
-      const setterProps = itemSetter.props as
-        | { config?: { items?: IPublicTypeFieldConfig[] } }
-        | undefined
-      const items = setterProps?.config?.items
-      if (items && Array.isArray(items)) {
-        columns = items.filter(
-          (item) =>
-            item.isRequired ||
-            item.important ||
-            (isSetterConfig(item.setter) && item.setter.isRequired),
-        )
-        if (columns.length > 4) {
-          columns = columns.slice(0, 4)
-        }
-      }
+    const { field, value, onChange, removeProp } = props
+    if (!isList(value)) {
+      return (
+        <JsonFallback
+          inline={!!forceInline}
+          field={field}
+          value={value}
+          onChange={onChange as (value: unknown) => void}
+          removeProp={removeProp}
+        />
+      )
     }
+    const columns = recordConfig(props.itemSetter)
+      ?.items!.filter(
+        (item) =>
+          item.isRequired ||
+          item.important ||
+          (isSetterConfig(item.setter) && item.setter.isRequired),
+      )
+      .slice(0, 4)
 
     if (mode === 'popup' || forceInline) {
       const title = (
@@ -367,7 +481,7 @@ export default class ArraySetter extends Component<
         </Button>
       )
     } else {
-      return <ListSetter {...props} columns={columns?.slice(0, 4)} />
+      return <ListSetter {...props} columns={columns} />
     }
   }
 }

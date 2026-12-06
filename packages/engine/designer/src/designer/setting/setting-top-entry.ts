@@ -212,10 +212,19 @@ export class SettingTopEntry
   }
 
   /**
-   * Get a child prop value
+   * Get a child prop value. A read writes nothing: it neither creates the
+   * prop nor turns a value on its path into a map or a list.
    */
   getPropValue(propName: string | number): any {
-    return this.first?.getProp(propName.toString(), true)?.getValue()
+    const props = this.first?.props
+    const path = propName.toString()
+    const dot = path.indexOf('.')
+    const entry = dot > 0 ? path.slice(0, dot) : path
+    // `has` and `value` are the reaction points (`get` is an untracked action)
+    if (!props?.has(entry)) return undefined
+    const prop = props.get(entry)
+    const value = prop?.value
+    return entry === path ? value : props.get(path)?.getValue()
   }
 
   /**

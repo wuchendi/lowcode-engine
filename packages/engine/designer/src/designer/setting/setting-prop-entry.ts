@@ -197,12 +197,12 @@ export class SettingPropEntry implements ISettingPropEntry {
         return 2
       }
       const propName = this.path.join('.')
-      const first = this.nodes[0].getProp(propName)!
+      const first = this.nodes[0].getProp(propName, false)
       let l = this.nodes.length
       let state = 2
       while (--l > 0) {
         const next = this.nodes[l].getProp(propName, false)
-        const s = first.compare(next)
+        const s = first ? first.compare(next) : !next || next.isUnset() ? 0 : 2
         if (s > 1) {
           return -1
         }
@@ -210,7 +210,7 @@ export class SettingPropEntry implements ISettingPropEntry {
           state = 1
         }
       }
-      if (state === 2 && first.isUnset()) {
+      if (state === 2 && (!first || first.isUnset())) {
         return 0
       }
       return state

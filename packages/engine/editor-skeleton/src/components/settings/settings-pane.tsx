@@ -159,9 +159,11 @@ class SettingFieldView extends Component<
     } else if (isSetterConfig(setter)) {
       setterType = setter.componentName
       if (setter.props) {
-        setterProps = setter.props
-        if (typeof setterProps === 'function') {
-          setterProps = setterProps(this.field.internalToShellField())
+        // a copy: the props belong to the meta
+        setterProps = {
+          ...(typeof setter.props === 'function'
+            ? setter.props(this.field.internalToShellField())
+            : setter.props),
         }
       }
       if (setter.initialValue != null) {
@@ -209,7 +211,7 @@ class SettingFieldView extends Component<
         Array.isArray(setterProps.setters) &&
         !setterProps.setters.includes('VariableSetter')
       ) {
-        setterProps.setters.push('VariableSetter')
+        setterProps.setters = [...setterProps.setters, 'VariableSetter']
       }
     } else {
       setterType = 'MixedSetter'

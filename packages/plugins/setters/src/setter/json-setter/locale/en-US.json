@@ -3,5 +3,6 @@
   "EditData": "Edit Data",
   "FailedToSaveData": "Failed to save data",
   "Cancel": "Cancel",
-  "Confirm": "Confirm"
+  "Confirm": "Confirm",
+  "FallbackNotice": "This value has no visual editor; it is edited as JSON"
 }

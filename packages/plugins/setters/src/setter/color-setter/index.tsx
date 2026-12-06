@@ -1,49 +1,26 @@
 import * as React from 'react'
 import ColorPickerInput from '../../components/color-picker-input'
 
-interface ColorSetterProps {
-  value: string
-  onChange: (val: any) => void
-  defaultValue: string
+export interface ColorSetterProps {
+  value?: unknown
+  /** `undefined` when cleared. */
+  onChange: (value: string | undefined) => void
+  placeholder?: string
+  /** A hint, unless there is a `placeholder`. */
+  defaultValue?: unknown
 }
-interface ColorSetterState {
-  setterValue: string | null
+
+const text = (value: unknown) => (typeof value === 'string' ? value : undefined)
+
+export default function ColorSetter(props: ColorSetterProps) {
+  const { value, onChange, placeholder, defaultValue } = props
+  return (
+    <ColorPickerInput
+      className="lowcode-setter-color"
+      value={text(value)}
+      placeholder={placeholder ?? text(defaultValue)}
+      onChange={(color) => onChange(color || undefined)}
+    />
+  )
 }
-export default class ColorSetter extends React.Component<
-  ColorSetterProps,
-  ColorSetterState
-> {
-  static displayName = 'ColorSetter'
-  constructor(props: ColorSetterProps) {
-    super(props)
-    this.state = {
-      setterValue: null,
-    }
-  }
-  static getDerivedStateFromProps(
-    nextProps: ColorSetterProps,
-    prevState: ColorSetterState,
-  ): any {
-    const { value, defaultValue } = nextProps
-    if (prevState.setterValue == null) {
-      if (value == undefined && defaultValue) {
-        return {
-          setterValue: defaultValue,
-        }
-      }
-    }
-    return {
-      setterValue: value,
-    }
-  }
-  render() {
-    const { setterValue } = this.state
-    return (
-      <ColorPickerInput
-        className="lowcode-setter-color"
-        value={setterValue ?? ''}
-        onChange={this.props.onChange}
-      />
-    )
-  }
-}
+ColorSetter.displayName = 'ColorSetter'

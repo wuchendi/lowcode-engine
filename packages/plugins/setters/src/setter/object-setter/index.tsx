@@ -9,12 +9,14 @@ import type {
   IPublicTypeSettingsPopup,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
-import { isSetterConfig, isSettingField } from '@cdlab996/lowcode-utils'
+import { isI18nData, isSetterConfig } from '@cdlab996/lowcode-utils'
 import { Button } from 'antd'
 import * as React from 'react'
-import { Component, Fragment } from 'react'
+import { Component } from 'react'
 import './index.css'
 import { intl } from '../../locale'
+import { isRecord } from '../../value'
+import JsonFallback from '../json-setter/fallback'
 
 const { Title, PopupContext } = commonUI
 
@@ -31,9 +33,23 @@ export default class ObjectSetter extends Component<{
   mode?: 'popup' | 'form'
   // 1: in tablerow  2: in listrow 3: in column-cell
   forceInline?: number
+  onChange?: (value: unknown) => void
+  removeProp?: () => void
 }> {
   render() {
-    const { mode, forceInline = 0, ...props } = this.props
+    const { mode, forceInline = 0, onChange, removeProp, ...props } = this.props
+    const { field, value } = props
+    if (!isRecord(value)) {
+      return (
+        <JsonFallback
+          inline={!!forceInline}
+          field={field}
+          value={value}
+          onChange={onChange}
+          removeProp={removeProp}
+        />
+      )
+    }
     if (forceInline || mode === 'popup') {
       if (forceInline > 2 || mode === 'popup') {
         // popup
@@ -51,7 +67,8 @@ export default class ObjectSetter extends Component<{
 interface ObjectSetterConfig {
   items?: IPublicTypeFieldConfig[]
   extraSetter?: IPublicTypeSetterType
-  canCloseByOutSideClick: boolean
+  /** Whether a click outside closes the popup (the default). */
+  canCloseByOutSideClick?: boolean
 }
 
 interface RowSetterProps {
@@ -65,45 +82,55 @@ interface RowSetterProps {
 
 interface RowSetterState {
   items: IPublicModelSettingField[]
-  descriptor?: IPublicTypeTitleContent
 }
 
-/** Makes `setValue` of a child field also call the parent's `setValue`. */
-function chainSetValue(
-  item: IPublicModelSettingField,
-  parentSetValue: IPublicTypeFieldExtraProps['setValue'],
-) {
-  const originalSetValue = item.extraProps.setValue
-  item.extraProps.setValue = (target, value) => {
-    // Call the child field's own setValue
-    originalSetValue?.(target, value)
-    // Call the parent field's own setValue
-    parentSetValue?.(target, value)
+type SetValue = IPublicTypeFieldExtraProps['setValue']
+
+/** The `setValue` of a child field, which also calls the parent's. */
+function chained(own: SetValue, parent: SetValue): SetValue {
+  if (!parent) return own
+  return (target, value) => {
+    own?.(target, value)
+    parent(target, value)
   }
 }
 
-function getItemsFromProps(props: RowSetterProps, state?: RowSetterState) {
+/** A field of the record. */
+function createChild(
+  field: IPublicModelSettingField,
+  conf: IPublicTypeFieldConfig,
+  extra?: IPublicTypeFieldExtraProps,
+) {
+  return field.createField({
+    ...conf,
+    ...extra,
+    extraProps: {
+      ...conf.extraProps,
+      setValue: chained(
+        conf.extraProps?.setValue ?? conf.setValue,
+        field.extraProps.setValue,
+      ),
+    },
+  })
+}
+
+/** The quick edit fields of a row; the ones it has are kept. */
+function getItemsFromProps(props: RowSetterProps, state: RowSetterState) {
   const { config, field, columns } = props
-  const { extraProps } = field
   const items: IPublicModelSettingField[] = []
   if (columns && config?.items) {
     const l = Math.min(config.items.length, columns)
-    for (let i = 0; i < config.items.length; i++) {
-      const conf = config.items[i]
+    for (const conf of config.items) {
       if (
         conf.isRequired ||
         conf.important ||
         (isSetterConfig(conf.setter) && conf.setter.isRequired)
       ) {
-        const item =
-          state?.items?.filter((d) => d.name === conf.name)?.[0] ||
-          field.createField({
-            ...conf,
+        items.push(
+          state.items.find((item) => item.name === conf.name) ??
             // in column-cell
-            forceInline: 3,
-          })
-        chainSetValue(item, extraProps.setValue)
-        items.push(item)
+            createChild(field, conf, { forceInline: 3 }),
+        )
       }
       if (items.length >= l) {
         break
@@ -113,13 +140,42 @@ function getItemsFromProps(props: RowSetterProps, state?: RowSetterState) {
   return items
 }
 
+/** Keys whose text identifies a record. */
+const TITLE_KEYS = ['title', 'label', 'name', 'key']
+
+/** What identifies the record of a field. */
+function recordTitle(
+  field: IPublicModelSettingField,
+  descriptor?: ObjectDescriptor,
+): IPublicTypeTitleContent {
+  const record = field.getValue()
+  const texts: unknown[] =
+    typeof descriptor === 'function'
+      ? [descriptor(field)]
+      : [descriptor ? field.getPropValue(descriptor) : undefined]
+  if (isRecord(record)) {
+    texts.push(...TITLE_KEYS.map((key) => record?.[key]))
+  }
+  for (const value of texts) {
+    if (value == null || value === '') continue
+    if (typeof value === 'number') return String(value)
+    if (typeof value === 'string' || typeof descriptor === 'function') {
+      return value as IPublicTypeTitleContent
+    }
+    if (isI18nData(value)) return value
+  }
+  const index = Number(field.name)
+  return field.name === '' || Number.isNaN(index)
+    ? field.title
+    : intl('ObjectItem', { index: index + 1 })
+}
+
 class RowSetter extends Component<RowSetterProps, RowSetterState> {
   static contextType = PopupContext
 
   declare context: IPublicTypeSettingsPopup
 
   state: RowSetterState = {
-    descriptor: '',
     items: [],
   }
 
@@ -132,57 +188,40 @@ class RowSetter extends Component<RowSetterProps, RowSetterState> {
     }
   }
 
-  constructor(props: RowSetterProps) {
-    super(props)
-    const { descriptor, field } = props
-    const items: IPublicModelSettingField[] = getItemsFromProps(props)
-    this.state = { items }
+  private dispose: (() => void) | undefined
 
-    let firstRun = true
-    field.onEffect(() => {
-      const state: Pick<RowSetterState, 'descriptor'> = {
-        descriptor: !descriptor
-          ? field.title
-          : typeof descriptor === 'function'
-            ? descriptor(field)
-            : field.getPropValue(descriptor),
-      }
-
-      if (firstRun) {
-        firstRun = false
-        this.state = { ...this.state, ...state }
-      } else {
-        this.setState(state)
-      }
+  componentDidMount() {
+    const { descriptor, field } = this.props
+    let mounted = false
+    this.dispose = field.onEffect(() => {
+      // what the title reads is what the effect follows
+      recordTitle(field, descriptor)
+      if (mounted) this.forceUpdate()
     })
+    mounted = true
   }
 
-  shouldComponentUpdate(nextProps: RowSetterProps, nextState: RowSetterState) {
-    if (this.state.descriptor !== nextState.descriptor) {
-      return true
-    }
-    if (this.props.value !== nextProps.value) {
-      return true
-    }
-    return false
+  componentWillUnmount() {
+    this.dispose?.()
+    this.pipe?.close()
+  }
+
+  shouldComponentUpdate(nextProps: RowSetterProps) {
+    return this.props.value !== nextProps.value
   }
 
   private pipe: ReturnType<IPublicTypeSettingsPopup['create']> | undefined
 
   render() {
     const { items } = this.state
-    const { field, config } = this.props
+    const { field, config, descriptor } = this.props
 
     const pipe = (this.pipe ??= this.context.create({
       width: 320,
-      canCloseByOutSideClick: config.canCloseByOutSideClick,
+      canCloseByOutSideClick: config?.canCloseByOutSideClick,
     }))
 
-    const title = (
-      <Fragment>
-        <Title title={this.state.descriptor} />
-      </Fragment>
-    )
+    const title = <Title title={recordTitle(field, descriptor)} />
 
     pipe.send(
       <FormSetter key={field.id} field={field} config={config} />,
@@ -219,9 +258,7 @@ class RowSetter extends Component<RowSetterProps, RowSetterState> {
             pipe.show(e.target as Element, field.id)
           }}
         />
-        <div className="lc-setter-object-row-body">
-          {intl('ObjectNoQuickEdit', { descriptor: this.state.descriptor })}
-        </div>
+        <div className="lc-setter-object-row-body">{title}</div>
       </div>
     )
   }
@@ -237,21 +274,11 @@ class FormSetter extends Component<FormSetterProps> {
   constructor(props: FormSetterProps) {
     super(props)
     const { config, field } = props
-    const { extraProps } = field
-
-    if (Array.isArray(field.items) && field.items.length > 0) {
-      for (const item of field.items) {
-        if (isSettingField(item)) chainSetValue(item, extraProps.setValue)
-      }
-      this.items = field.items
-    } else {
-      this.items = (config?.items || []).map((conf) =>
-        field.createField({
-          ...conf,
-          setValue: extraProps?.setValue,
-        }),
-      )
-    }
+    const own = field.items
+    this.items =
+      Array.isArray(own) && own.length > 0
+        ? own
+        : (config?.items || []).map((conf) => createChild(field, conf))
     // TODO: extraConfig for custom fields
   }
 

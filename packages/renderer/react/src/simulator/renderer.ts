@@ -51,6 +51,7 @@ import {
   getReactInternalFiber,
   reactFindDOMNodes,
 } from './utils/react-find-dom-nodes'
+import { resolveInstance } from './utils/resolve-instance'
 import { parseQuery, withQueryParams } from './utils/url'
 
 const loader = new AssetLoader()
@@ -162,10 +163,10 @@ export class DocumentInstance {
     }
   }
 
-  mountInstance(id: string, instance: ReactInstance | null) {
+  mountInstance(id: string, ref: ReactInstance | null) {
     const docId = this.document.id
     const { instancesMap } = this
-    if (instance == null) {
+    if (ref == null) {
       let instances = this.instancesMap.get(id)
       if (instances) {
         instances = instances.filter(checkInstanceMounted)
@@ -179,6 +180,7 @@ export class DocumentInstance {
       }
       return
     }
+    const instance: ReactInstance = resolveInstance(ref)
     const unmountInstance = this.unmountInstance.bind(this)
     const origId = (instance as any)[SYMBOL_VNID]
     if (origId && origId !== id) {

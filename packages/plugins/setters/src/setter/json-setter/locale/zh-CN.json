@@ -3,5 +3,6 @@
   "EditData": "编辑数据",
   "FailedToSaveData": "数据保存失败",
   "Cancel": "取消",
-  "Confirm": "确定"
+  "Confirm": "确定",
+  "FallbackNotice": "该值无法可视化编辑，以 JSON 编辑"
 }

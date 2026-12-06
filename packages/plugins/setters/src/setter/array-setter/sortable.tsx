@@ -128,7 +128,7 @@ class Sortable extends Component<{
       }
 
       setTimeout(() => {
-        source!.classList.add('lc-dragging')
+        source?.classList.add('lc-dragging')
       }, 0)
       return true
     }

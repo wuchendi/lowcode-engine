@@ -8,11 +8,16 @@ import type {
   IPublicTypeSetterConfig,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
-import { isDynamicSetter, isSetterConfig } from '@cdlab996/lowcode-utils'
+import {
+  isDynamicSetter,
+  isJSExpression,
+  isSetterConfig,
+} from '@cdlab996/lowcode-utils'
 import { Dropdown } from 'antd'
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
 import React, { Component } from 'react'
+import { clone, kindOf } from '../../value'
 import { intlNode } from './locale'
 
 import './index.css'
@@ -54,27 +59,51 @@ function valueTypeOf(setter: object): unknown[] | undefined {
     : undefined
 }
 
-/** Prop that remembers the setter chosen for a field. */
-function mixedSelectPath(field: IPublicModelSettingField) {
-  const path = [...(field.path || [])]
-  if (!path.length) return undefined
-  path.splice(
-    path.length - 1,
-    1,
-    `_unsafe_MixedSetter_${path[path.length - 1]}_select`,
-  )
-  return path.join('.')
+/**
+ * The setters chosen for the fields of a node, by path: state of the UI, not
+ * of the schema.
+ */
+const choices = new WeakMap<object, Map<string, string>>()
+
+function chosenSetter(field: IPublicModelSettingField): string | undefined {
+  return field.node
+    ? choices.get(field.node)?.get(field.path.join('.'))
+    : undefined
 }
 
-function getMixedSelect(field: IPublicModelSettingField): string | undefined {
-  const path = mixedSelectPath(field)
-  return path ? field.node?.getPropValue(path) : undefined
+function rememberSetter(field: IPublicModelSettingField, name: string) {
+  const { node } = field
+  if (!node) return
+  let ofNode = choices.get(node)
+  if (!ofNode) choices.set(node, (ofNode = new Map()))
+  ofNode.set(field.path.join('.'), name)
 }
 
-function setMixedSelect(field: IPublicModelSettingField, usedSetter: string) {
-  const path = mixedSelectPath(field)
-  if (path) field.node?.setPropValue(path, usedSetter)
+/** Value types of the setters that register none. */
+const VALUE_TYPES: Record<string, unknown[]> = {
+  StringSetter: ['string'],
+  TextAreaSetter: ['string'],
+  ColorSetter: ['string'],
+  NumberSetter: ['number'],
+  BoolSetter: ['boolean'],
 }
+
+/** Whether a setter can represent a value. */
+function takes(setter: SetterItem, value: unknown) {
+  const kind = kindOf(value)
+  if (kind === undefined) return true
+  const types = setter.valueType ?? VALUE_TYPES[setter.name]
+  if (!types) return kind !== 'JSExpression'
+  return types.includes(kind) || (kind === 'boolean' && types.includes('bool'))
+}
+
+/** Whether a setter edits variables only. */
+function isVariableItem({ valueType }: SetterItem) {
+  return !!valueType?.length && valueType.every((t) => t === 'JSExpression')
+}
+
+/** Setters that show what they cannot represent as JSON. */
+const JSON_FALLBACK = ['ArraySetter', 'ObjectSetter', 'JsonSetter']
 
 interface VariableSetter {
   isPopup?: boolean
@@ -95,7 +124,8 @@ function nomalizeSetters(setters?: MixedSetterSetters): SetterItem[] {
   if (!setters) {
     const normalized: SetterItem[] = []
     getSettersMap().forEach((setter, name) => {
-      if (name === 'MixedSetter') {
+      // CIconSetter takes any string, or none: only a meta can ask for icons
+      if (name === 'MixedSetter' || name === 'CIconSetter') {
         return
       }
       normalized.push({
@@ -176,6 +206,13 @@ function nomalizeSetters(setters?: MixedSetterSetters): SetterItem[] {
   })
 }
 
+interface MixedSetterState {
+  /** Name of the chosen setter. */
+  used?: string
+  /** JSON of the value the chosen setter was chosen over but cannot take. */
+  held?: string
+}
+
 export default class MixedSetter extends Component<
   {
     field: IPublicModelSettingField
@@ -185,7 +222,7 @@ export default class MixedSetter extends Component<
     value?: unknown
     className?: string
   },
-  { used?: string }
+  MixedSetterState
 > {
   private fromMixedSetterSelect = false
 
@@ -194,31 +231,28 @@ export default class MixedSetter extends Component<
   // set name ,used in setting Transducer
   static displayName = 'MixedSetter'
 
-  state = { used: getMixedSelect(this.props.field) }
+  state: MixedSetterState = { used: chosenSetter(this.props.field) }
 
-  private get used() {
-    return this.state.used
+  /** Whether the chosen setter still shows the value it was chosen over. */
+  private get isHeld() {
+    const { held } = this.state
+    return (
+      held !== undefined && held === JSON.stringify(this.props.field.getValue())
+    )
   }
 
   private getCurrentSetter() {
     const { field } = this.props
-    let firstMatched: SetterItem | undefined
-    let firstDefault: SetterItem | undefined
-    for (const setter of this.setters) {
-      if (setter.name === this.used) {
-        return setter
-      }
-      if (!setter.condition) {
-        if (!firstDefault) {
-          firstDefault = setter
-        }
-        continue
-      }
-      if (!firstMatched && setter.condition(field)) {
-        firstMatched = setter
-      }
-    }
-    return firstMatched || firstDefault || this.setters[0]
+    const { used } = this.state
+    const value = field.getValue()
+    const chosen = this.setters.find((setter) => setter.name === used)
+    if (chosen && (this.isHeld || takes(chosen, value))) return chosen
+    return (
+      this.setters.find((setter) => setter.condition?.(field)) ||
+      chosen ||
+      this.setters.find((setter) => !setter.condition) ||
+      this.setters[0]
+    )
   }
 
   // A popup VariableSetter replaces the inline setter switch.
@@ -226,64 +260,61 @@ export default class MixedSetter extends Component<
     (item) => item.name === 'VariableSetter',
   )
 
+  /**
+   * Switches to a setter. The value is written only to bind it to a variable
+   * (which keeps it as `mock`), to restore it from one, to turn a text into a
+   * slot, or to give a field without a value its initial one. A value that
+   * the setter cannot represent stays until the user edits it.
+   */
   private useSetter = (name: string, usedName: string) => {
-    this.fromMixedSetterSelect = true
-    const { field } = this.props
+    if (name === usedName) return
+    const { field, onChange } = this.props
+    const target = this.setters.find((item) => item.name === name)
+    if (!target) return
 
     if (name === 'VariableSetter') {
       const setterComponent = popupVariableSetter()
       if (setterComponent) {
         setterComponent.show({ prop: field })
-        this.syncSelectSetter(name)
         return
       }
+    }
+    this.fromMixedSetterSelect = true
+
+    let value = field.getValue()
+    if (isVariableItem(target)) {
+      if (value != null) field.setUseVariable(true)
     } else {
-      // Setting a variable type to undefined directly would change the initial value
-      if (name !== this.used) {
-        // reset value
-        field.setValue(undefined)
+      if (isJSExpression(value)) {
+        const { mock } = value as { mock?: unknown }
+        if (mock != null || !value.value?.trim()) {
+          value = mock
+          field.setValue(value)
+        }
+      }
+      if (
+        value == null ||
+        (typeof value === 'string' &&
+          target.valueType?.includes('JSSlot') &&
+          !takes(target, value))
+      ) {
+        const initial = this.initialOf(target, value)
+        if (initial !== undefined) onChange?.(initial)
       }
     }
-    if (name === this.used) {
-      return
-    }
 
-    const usedSetter = this.setters.find((item) => item.name === usedName)
-    // Get this setter's value type
-    const usedValueType = usedSetter?.valueType || ['string']
-
-    const setter = this.setters.find((item) => item.name === name)
-
-    const valueType = setter?.valueType || ['string']
-
-    // Keep the current value when both setters share a value type
-    const fieldValue = usedValueType.some((item) => valueType.includes(item))
-      ? field.getValue()
-      : undefined
-
-    this.syncSelectSetter(name)
-
-    if (setter) {
-      this.handleInitial(setter, fieldValue)
-    }
+    value = field.getValue()
+    this.setState({
+      used: name,
+      held: takes(target, value) ? undefined : JSON.stringify(value),
+    })
+    rememberSetter(field, name)
   }
 
-  private syncSelectSetter(name: string) {
-    // TODO: sync into engine ext.props
-    const { field } = this.props
-    this.setState({ used: name })
-    setMixedSelect(field, name)
-  }
-
-  private handleInitial({ initialValue }: SetterItem, fieldValue?: unknown) {
-    const { field, onChange } = this.props
-    let newValue = initialValue
-    if (typeof newValue === 'function') {
-      newValue = newValue(field)
-    } else if (fieldValue) {
-      newValue = fieldValue
-    }
-    onChange?.(newValue)
+  private initialOf({ initialValue }: SetterItem, value?: unknown) {
+    return typeof initialValue === 'function'
+      ? initialValue(this.props.field, value)
+      : clone(initialValue)
   }
 
   private shell: HTMLDivElement | null = null
@@ -339,9 +370,15 @@ export default class MixedSetter extends Component<
       field,
       ...restProps,
       ...extraProps,
+      // Kept in the schema, but nothing this setter could show
+      ...(this.isHeld &&
+      currentSetter.name === this.state.used &&
+      !JSON_FALLBACK.includes(currentSetter.name)
+        ? { value: undefined }
+        : undefined),
       ...dynamicProps,
       onInitial: () => {
-        this.handleInitial(currentSetter)
+        restProps.onChange?.(this.initialOf(currentSetter))
       },
     })
   }
@@ -394,7 +431,7 @@ export default class MixedSetter extends Component<
     } else {
       // >=3: show the current setter <the bound value, click calls VariableSetter.show> in place; the icon tip shows the bound value; click shows the setter switcher, clicking another setter switches to it, clicking Variable Setter -> VariableSetter.show
       const currentSetter =
-        !this.used && field.isUseVariable()
+        field.isUseVariable() && !this.isHeld
           ? this.setters.find((item) => item.name === 'VariableSetter')
           : this.getCurrentSetter()
       if (currentSetter?.name === 'VariableSetter') {
@@ -422,7 +459,7 @@ export default class MixedSetter extends Component<
   }
 
   private renderSwitchAction(currentSetter?: SetterItem) {
-    const usedName = currentSetter?.name || this.used
+    const usedName = currentSetter?.name || this.state.used
     const triggerNode = (
       <Title
         title={{

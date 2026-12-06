@@ -1,8 +1,9 @@
 import { EditOutlined } from '@ant-design/icons'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import { Button, Modal } from 'antd'
+import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import { isJSExpression } from '@cdlab996/lowcode-utils'
+import { Alert, Button, Modal } from 'antd'
 import React, { PureComponent } from 'react'
-import { intl as packageIntl } from '../../locale'
 import { formatJson } from '../../utils'
 import { intl } from './locale'
 
@@ -31,6 +32,7 @@ const defaultEditorOption = {
 }
 
 interface JsonSetterProps {
+  field?: IPublicModelSettingField
   value?: unknown
   onChange: (value: unknown) => void
   removeProp: () => void
@@ -41,18 +43,28 @@ function jsonOf(value: unknown) {
   return JSON.stringify(value) ?? ''
 }
 
-export default class JsonSetter extends PureComponent<JsonSetterProps> {
+interface JsonSetterState {
+  isShowDialog: boolean
+  /** Why the text is not valid JSON. */
+  error?: string
+}
+
+export default class JsonSetter extends PureComponent<
+  JsonSetterProps,
+  JsonSetterState
+> {
   static displayName = 'JsonSetter'
 
   private datasourceCode = ''
 
-  state = {
+  state: JsonSetterState = {
     isShowDialog: false,
   }
 
   openDialog = () => {
     this.setState({
       isShowDialog: true,
+      error: undefined,
     })
 
     this.datasourceCode = jsonOf(this.props.value)
@@ -69,9 +81,16 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
    */
   renderButton = (value: string) => {
     return !value ? (
-      <Button onClick={this.openDialog}>{intl('BindingData')}</Button>
+      <Button className="lc-setter-json-edit" onClick={this.openDialog}>
+        {intl('BindingData')}
+      </Button>
     ) : (
-      <Button type="primary" icon={<EditOutlined />} onClick={this.openDialog}>
+      <Button
+        className="lc-setter-json-edit"
+        type="primary"
+        icon={<EditOutlined />}
+        onClick={this.openDialog}
+      >
         {intl('EditData')}
       </Button>
     )
@@ -82,19 +101,22 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
   }
 
   onDialogOk = () => {
-    const { onChange, removeProp } = this.props
+    const { field, value, onChange, removeProp } = this.props
     if (this.datasourceCode && this.datasourceCode != '') {
+      let edited: unknown
       try {
-        onChange(JSON.parse(this.datasourceCode))
-        this.closeDialog()
+        edited = JSON.parse(this.datasourceCode)
       } catch (e) {
-        Modal.error({
-          title: intl('FailedToSaveData'),
-          okText: packageIntl('Ok'),
-          centered: true,
-          content: e instanceof Error ? e.message : String(e),
-        })
+        this.setState({ error: e instanceof Error ? e.message : String(e) })
+        return
       }
+      if (field && isJSExpression(value)) {
+        // `onChange` would only change the literal (`mock`) of the expression
+        field.setValue(edited as never)
+      } else {
+        onChange(edited)
+      }
+      this.closeDialog()
     } else {
       removeProp()
       this.closeDialog()
@@ -120,7 +142,7 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
 
   render() {
     const value = jsonOf(this.props.value)
-    const { isShowDialog } = this.state
+    const { isShowDialog, error } = this.state
     return (
       <div>
         {this.renderButton(value)}
@@ -136,6 +158,13 @@ export default class JsonSetter extends PureComponent<JsonSetterProps> {
             onCancel={this.closeDialog}
             onOk={this.onDialogOk}
           >
+            {error ? (
+              <Alert
+                type="error"
+                title={intl('FailedToSaveData')}
+                description={error}
+              />
+            ) : null}
             <div style={{ width: '500px', height: '400px' }}>
               <MonacoEditor
                 value={formatJson(value)}

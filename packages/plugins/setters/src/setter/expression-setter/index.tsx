@@ -77,12 +77,15 @@ export default class ExpressionView extends PureComponent<
     this.setState({ value: realInputValue })
     // Prepend the variable expression by default
     this.t && clearTimeout(this.t)
-    this.t = setTimeout(() => {
-      this.props.onChange?.({
-        type: 'JSExpression',
-        value: realInputValue,
-      })
-    }, 300)
+    this.t = setTimeout(this.flush, 300)
+  }
+
+  /** Writes the typed text now. */
+  flush = () => {
+    if (!this.t) return
+    clearTimeout(this.t)
+    this.t = undefined
+    this.props.onChange?.({ type: 'JSExpression', value: this.state.value })
   }
 
   /**
@@ -175,6 +178,7 @@ export default class ExpressionView extends PureComponent<
                 value={value}
                 classNames={{ popup: { root: 'expression-setter-item-inner' } }}
                 onChange={this.onChange.bind(this)}
+                onBlur={this.flush}
                 showSearch={{ filterOption: this.filterOption.bind(this) }}
               >
                 <Input
@@ -210,7 +214,20 @@ export default class ExpressionView extends PureComponent<
     }
   }
 
+  componentDidUpdate(prevProps: ExpressionSetterProps) {
+    // The value changed elsewhere (undo, the dialog)
+    const value = ExpressionView.getInitValue(this.props.value)
+    if (
+      !this.t &&
+      value !== this.state.value &&
+      value !== ExpressionView.getInitValue(prevProps.value)
+    ) {
+      this.setState({ value })
+    }
+  }
+
   componentWillUnmount() {
+    clearTimeout(this.t)
     if (this.listenerFun && this.$input) {
       this.$input.removeEventListener('keyup', this.listenerFun, false)
       this.$input.removeEventListener('mouseup', this.listenerFun, false)

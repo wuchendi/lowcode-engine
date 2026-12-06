@@ -14,6 +14,7 @@ import type {
   PluginConfig,
   PluginProps,
 } from '@cdlab996/lowcode-types'
+import { isJSExpression } from '@cdlab996/lowcode-utils'
 import type { TreeProps } from 'antd'
 import {
   Button,
@@ -157,7 +158,7 @@ export default class VariableBindDialog extends Component<
 
   initCode = () => {
     const fieldValue = this.state.field?.getValue()
-    const jsCode = fieldValue?.value ?? ''
+    const jsCode = isJSExpression(fieldValue) ? (fieldValue.value ?? '') : ''
 
     const { maxTextSize } = this.props.config?.props || {}
 
@@ -381,10 +382,7 @@ export default class VariableBindDialog extends Component<
     field.setValue({
       type: 'JSExpression',
       value: jsCode,
-      mock:
-        Object.prototype.toString.call(fieldValue) === '[object Object]'
-          ? fieldValue.mock
-          : fieldValue,
+      mock: isJSExpression(fieldValue) ? fieldValue.mock : fieldValue,
     })
   }
 
@@ -397,11 +395,7 @@ export default class VariableBindDialog extends Component<
     const { field } = this.state
     if (!field) return
     const fieldValue = field.getValue()
-    const value =
-      Object.prototype.toString.call(fieldValue) === '[object Object]'
-        ? fieldValue.mock
-        : fieldValue
-    field.setValue(value)
+    if (isJSExpression(fieldValue)) field.setValue(fieldValue.mock)
     this.closeDialog()
   }
 

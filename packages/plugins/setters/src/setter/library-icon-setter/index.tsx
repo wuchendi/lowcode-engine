@@ -1,154 +1,125 @@
 import { CloseCircleFilled } from '@ant-design/icons'
 import { Input, Popover } from 'antd'
-import React, { PureComponent } from 'react'
+import React, { PureComponent, useState } from 'react'
 
-import { elementIcons } from './element/icon'
+import { LIBRARIES } from './libraries'
 import { intl } from './locale'
-import { vantIcons } from './vant/icon'
-
-import './element/icon.css'
-import './vant/icon.css'
+import { readIcon, writeIcon } from './value'
 
 import './index.css'
 
-/**
- * The icon sets of the component libraries. The value is what the library's
- * `icon` prop takes: the class name for Element UI, the name for Vant.
- */
-const LIBRARIES = {
-  element: { icons: elementIcons, className: (icon: string) => icon },
-  vant: {
-    icons: vantIcons,
-    className: (icon: string) => `van-icon van-icon-${icon}`,
-  },
-}
+type Library = keyof typeof LIBRARIES
 
 interface IconSetterProps {
-  value: string
-  type: string
-  defaultValue: string
-  placeholder: string
-  hasClear: boolean
-  onChange: (icon: string) => undefined
+  value?: unknown
+  placeholder?: string
+  hasClear?: boolean
+  onChange?: (value: unknown) => void
+  /** Removes the prop (given by the settings pane). */
+  removeProp?: () => void
   /** Icon set to choose from (`element` by default). */
-  library?: keyof typeof LIBRARIES
-}
-interface SetterValueType {
-  props?: {
-    type?: string
-  }
-}
-
-interface IconSetterState {
-  setterValue: SetterValueType | string | null
+  library?: Library
+  /** Component drawing the icon: the value is a slot holding it, not a name. */
+  component?: string
+  /** Prop of `component` taking the name (`type` by default). */
+  nameProp?: string
 }
 
-/** `CIconSetter`: picks an icon of a component library (Element UI, Vant). */
-export default class LibraryIconSetter extends PureComponent<
-  IconSetterProps,
-  IconSetterState
-> {
+function IconPicker({
+  library,
+  onSelect,
+}: {
+  library: Library
+  onSelect: (icon: string) => void
+}) {
+  const [search, setSearch] = useState('')
+  const { icons, draw } = LIBRARIES[library]
+  const text = search.trim().toLowerCase()
+  return (
+    <>
+      <Input
+        allowClear
+        placeholder={intl('SearchIcon')}
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+      <ul className="lowcode-icon-list">
+        {icons
+          .filter((icon) => icon.toLowerCase().includes(text))
+          .map((icon) => (
+            <li key={icon} title={icon} onClick={() => onSelect(icon)}>
+              {draw(icon)}
+            </li>
+          ))}
+      </ul>
+    </>
+  )
+}
+
+/**
+ * `CIconSetter`: picks an icon of a component library (Element UI, Vant, Ant
+ * Design). A value of another form is shown as custom content and kept until
+ * the user picks an icon or clears it.
+ */
+export default class LibraryIconSetter extends PureComponent<IconSetterProps> {
   static defaultProps = {
-    value: undefined,
-    type: 'string',
-    defaultValue: '',
     hasClear: true,
     placeholder: intl('SelectIcon'),
-    onChange: () => undefined,
-  }
-
-  static getDerivedStateFromProps(
-    nextProps: IconSetterProps,
-    prevState: IconSetterState,
-  ) {
-    const { value, defaultValue } = nextProps
-
-    if (prevState.setterValue == null) {
-      if (value === undefined && defaultValue) {
-        return {
-          setterValue: defaultValue,
-        }
-      }
-    }
-
-    return {
-      setterValue: value,
-    }
-  }
-
-  state = {
-    setterValue: null,
-  }
-
-  _onChange = (icon: string) => {
-    const { onChange, type } = this.props
-    if (type === 'string') {
-      onChange(icon)
-    } else if (type === 'node') {
-      // @ts-expect-error
-      onChange({
-        componentName: 'Icon',
-        props: {
-          type: icon,
-        },
-      })
-    }
+    library: 'element' as Library,
+    nameProp: 'type',
   }
 
   onSelectIcon = (icon: string) => {
-    this._onChange(icon)
+    const { onChange, component, nameProp } = this.props
+    onChange?.(writeIcon(icon, component, nameProp!))
+  }
+
+  onClear = () => {
+    const { onChange, removeProp, component } = this.props
+    if (!component) onChange?.('')
+    else if (removeProp) removeProp()
+    else onChange?.(undefined)
   }
 
   render() {
-    const { placeholder, hasClear, library } = this.props
-    const { setterValue } = this.state
-    const { icons, className } = LIBRARIES[library ?? 'element']
-    const _value =
-      typeof setterValue === 'object'
-        ? (setterValue as unknown as SetterValueType)?.props?.type
-        : setterValue
-
-    const currentIcon = _value ? <i className={className(_value)} /> : null
-    const clearIcon = hasClear && _value && (
-      <CloseCircleFilled
-        id="icon-clear"
-        onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          this.onSelectIcon('')
-        }}
-      />
-    )
-
-    const triggerNode = (
-      <div>
-        <Input
-          placeholder={placeholder}
-          prefix={currentIcon}
-          value={_value}
-          readOnly
-          suffix={clearIcon || <span />}
-        />
-      </div>
-    )
+    const { value, placeholder, hasClear, component, nameProp } = this.props
+    const library = this.props.library!
+    const icon = readIcon(value, component, nameProp!)
+    const text = icon ?? intl('CustomContent')
 
     return (
       <div className="lc-icon-setter">
         <Popover
           trigger="click"
           placement="left"
+          destroyOnHidden
           classNames={{ root: 'lowcode-icon-setter-popup' }}
           content={
-            <ul className="lowcode-icon-list">
-              {icons.map((icon) => (
-                <li key={icon} onClick={() => this.onSelectIcon(icon)}>
-                  <i className={className(icon)}></i>
-                </li>
-              ))}
-            </ul>
+            <IconPicker library={library} onSelect={this.onSelectIcon} />
           }
         >
-          {triggerNode}
+          <div>
+            <Input
+              placeholder={placeholder}
+              prefix={icon ? LIBRARIES[library].draw(icon) : null}
+              value={text}
+              readOnly
+              suffix={
+                hasClear && text ? (
+                  <CloseCircleFilled
+                    className="lc-icon-setter-clear"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      this.onClear()
+                    }}
+                  />
+                ) : (
+                  <span />
+                )
+              }
+            />
+          </div>
         </Popover>
       </div>
     )

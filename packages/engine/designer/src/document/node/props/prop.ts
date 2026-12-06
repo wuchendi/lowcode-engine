@@ -201,6 +201,7 @@ export class Prop implements IProp, IPropParent {
           let prop: IProp
           if (this._maps?.has(idx.toString())) {
             prop = this._maps.get(idx.toString())!
+            prop.key = idx
             prop.setValue(item)
           } else {
             prop = new Prop(this, item, idx)
@@ -421,6 +422,8 @@ export class Prop implements IProp, IPropParent {
       | IPublicTypeNodeData
       | IPublicTypeNodeData[],
   ) {
+    // A purged item prop is reused when its parent gets a new value
+    this.purged = false
     if (val === this._value) return
     const oldValue = this._value
     this._value = val
