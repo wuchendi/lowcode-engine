@@ -467,3 +467,10 @@ candidates are listed at the end of that file.
 Event bindings have one source: the node's event props. The events setter
 derives the bound events from JSFunction event props (and root lifecycles
 from `lifeCycles`); the separate `__events` prop is gone.
+
+## 2026-12-06 18:00 [decision]
+
+Material metas are bilingual and generated: English comes from the
+libraries' English docs, missing English falls back to the English title or
+the identifier, never to Chinese. Snippet page content stays in Chinese (it
+is page data copied into the user's schema, not designer UI).
