@@ -97,7 +97,7 @@ Each task is a single line linking to its detail file. All detailed information 
 - [d] [**20261206-1000-material-meta-i18n Material metas in Chinese and English**](20261206-1000-material-meta-i18n.md) `P2`
 - [d] [**20261206-1400-event-binding-source Event bindings read from the node's props**](20261206-1400-event-binding-source.md) `P1`
 - [d] [**20261206-1430-workbench-layout Responsive top bar and resizable panes**](20261206-1430-workbench-layout.md) `P1`
-- [ ] [**20261206-2340-visual-setters Icon and list values edited visually**](20261206-2340-visual-setters.md) `P1`
+- [d] [**20261206-2340-visual-setters Icon and list values edited visually**](20261206-2340-visual-setters.md) `P1`
 - [ ] [**20261206-2340-material-gaps Missing components and better setters in the materials**](20261206-2340-material-gaps.md) `P1`
 - [d] [**20261206-2340-base-elements The same basic and media elements on every runtime**](20261206-2340-base-elements.md) `P2`
 - [ ] [**20261206-2340-preset-blocks Preset business blocks**](20261206-2340-preset-blocks.md) `P2`
