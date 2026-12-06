@@ -158,6 +158,81 @@ const record =
 
 const fixtures: Fixture[] = [
   {
+    name: 'native elements',
+    node: {
+      componentName: 'div',
+      children: [
+        ...['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'].map((tag) => ({
+          componentName: tag,
+          props: { children: `text of ${tag}`, className: 'x' },
+        })),
+        { componentName: 'img', props: { src: '/i.png', alt: 'An image' } },
+        {
+          componentName: 'a',
+          props: { href: expr('this.url'), target: '_blank' },
+          children: ['link'],
+        },
+        {
+          componentName: 'video',
+          props: {
+            src: '/v.mp4',
+            poster: '/p.png',
+            controls: true,
+            loop: true,
+          },
+        },
+        { componentName: 'audio', props: { src: '/a.mp3', controls: false } },
+        { componentName: 'iframe', props: { src: '/frame', title: 'Frame' } },
+      ],
+    },
+    state: { url: '/bound' },
+  },
+  {
+    name: 'HtmlContent',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'HtmlContent',
+          props: {
+            className: 'c',
+            style: { width: '10px' },
+            title: 'T',
+            html: '<p class="a" id=\'b\'>{{ x }} {y} &amp; `${z}`\n\\n</p></template><script>1</script>',
+          },
+        },
+        { componentName: 'HtmlContent', props: { html: expr('this.html') } },
+        {
+          componentName: 'HtmlContent',
+          props: { html: expr('item') },
+          loop: ['<i>1</i>', '<i>2</i>'],
+        },
+        { componentName: 'HtmlContent', props: {} },
+        {
+          componentName: 'HtmlContent',
+          props: {
+            html: 'safe',
+            sandbox: 'allow-scripts allow-same-origin',
+            SandBox: 'allow-scripts',
+            src: 'https://evil.test/',
+            srcdoc: 'evil',
+            srcDoc: 'evil',
+            SRCDOC: 'evil',
+            '.srcdoc': 'evil',
+            '^sandbox': 'allow-scripts',
+            innerHTML: 'evil',
+            'v-html': 'evil',
+            attrs: { sandbox: 'allow-scripts', srcdoc: 'evil' },
+            domProps: { srcdoc: 'evil', innerHTML: 'evil' },
+            onLoad: 'globalThis.evil = 1',
+            children: 'evil',
+          },
+        },
+      ],
+    },
+    state: { html: '<b>{{ bound }}</b>' },
+  },
+  {
     name: 'text and expressions',
     node: { componentName: 'div', children: ['Hello', expr('this.name')] },
     state: { name: 'Ada' },

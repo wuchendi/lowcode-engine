@@ -131,6 +131,11 @@ renders them inline (with its condition and loop), a falsy literal `loop` is
 no loop, any other non-array loop value renders nothing, and a missing i18n
 message is empty.
 
+Lower-case component names are native tags. The built-in `HtmlContent`
+becomes `<iframe sandbox="">` with its `html` as `srcdoc` (`srcDoc` in React);
+of its other props only presentation attributes (`class`, `style`, `id`,
+`title`, `width`, `height`, `data-*`, `aria-*`) and event handlers are kept.
+
 Component imports come from the `codegen` manifest that
 `@cdlab996/lowcode-material-builder` writes into `assets.json`:
 

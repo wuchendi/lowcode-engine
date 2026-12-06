@@ -6,6 +6,8 @@ import type {
 } from '@cdlab996/lowcode-protocol'
 import {
   ensureArray,
+  HTML_CONTENT,
+  htmlContentProps,
   isEventKey,
   isFunction,
   isI18nData,
@@ -43,6 +45,7 @@ import type { RendererContext } from '../context'
 import { getRendererContextKey, useRendererContext } from '../context'
 import { createIntl } from '../simulator/locale'
 import type { LeafProps, RendererProps } from './base'
+import { nativeTag } from './build-components'
 import type { LeafState } from './leaf'
 import { createLeafState, useLeafStore } from './leaf'
 import { useRootScope, useScopeVersion } from './root-scope'
@@ -185,7 +188,9 @@ export function useLeaf(
     // Without comp, infer it from the node's componentName
     if (!comp && !fragment) {
       // read at render time: the component map may be replaced
-      comp = context.components[nodeSchema.componentName]
+      comp =
+        context.components[nodeSchema.componentName] ??
+        nativeTag(nodeSchema.componentName)
     }
 
     if (!comp && !fragment) {
@@ -230,10 +235,17 @@ export function useLeaf(
         isDesignMode && key !== undefined
           ? instancePropsOf(key, nodeSchema)
           : undefined
-      const slots = buildSlots(state.slots, ctx)
+      const isHtml = nodeSchema.componentName === HTML_CONTENT
+      const nodeProps = isHtml
+        ? {
+            ...htmlContentProps(state.props),
+            ...('html' in state.props && { html: state.props.html }),
+          }
+        : state.props
+      const slots = isHtml ? {} : buildSlots(state.slots, ctx)
       return adapter.h(
         nodeComp!,
-        { ...buildProps(state.props, ctx, extraProps), key },
+        { ...buildProps(nodeProps, ctx, extraProps), key },
         // Passed slots make Vue update the component on every parent render
         Object.keys(slots).length ? slots : undefined,
       )

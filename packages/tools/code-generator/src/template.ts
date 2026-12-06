@@ -1,6 +1,8 @@
 import type { SchemaSlot } from '@cdlab996/lowcode-protocol'
 import {
   eventNameOf,
+  HTML_CONTENT,
+  htmlContentProps,
   isEventKey,
   loopArgsOf,
   modelOf,
@@ -178,6 +180,17 @@ export class TemplateBuilder {
   private props(node: NodeSchema, depth: number) {
     const split = splitNodeSchema(node)
     const attrs: string[] = []
+    if (node.componentName === HTML_CONTENT) {
+      const { html } = split.props
+      attrs.push('sandbox=""')
+      // Always bound: Vue 2 rejects `{{` in an attribute, and prettier
+      // formats a literal srcdoc
+      if (html !== undefined)
+        attrs.push(`:srcdoc="${escapeAttr(this.value(html))}"`)
+      split.props = htmlContentProps(split.props)
+      split.slots = {}
+      split.children = []
+    }
     for (const [key, value] of Object.entries(split.props)) {
       if (key.startsWith('__')) continue
       const model = modelOf(key)
@@ -265,7 +278,9 @@ export class TemplateBuilder {
         : []
     const tag = fragment.length
       ? 'template'
-      : this.resolve(schema.componentName).tag
+      : schema.componentName === HTML_CONTENT
+        ? 'iframe'
+        : this.resolve(schema.componentName).tag
     const directives: string[] = []
     const hasCondition =
       schema.condition !== undefined && schema.condition !== true

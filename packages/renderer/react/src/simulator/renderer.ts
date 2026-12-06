@@ -38,12 +38,15 @@ import React, { createElement } from 'react'
 import { flushSync } from 'react-dom'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
+import { setBuiltinComponents } from '../core/components/elements'
 import LowCodeRenderer from '../index'
+import { canvasFrames } from './builtin-components/frame'
 import Leaf from './builtin-components/leaf'
 import Slot from './builtin-components/slot'
 import { host } from './host'
 import SimulatorRendererView from './renderer-view'
 import { getClientRects } from './utils/get-client-rects'
+import { installLinkGuard } from './utils/link-guard'
 import {
   getReactInternalFiber,
   reactFindDOMNodes,
@@ -327,6 +330,10 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
       componentsMap: computed,
     })
     this.autoRender = host.autoRender
+    setBuiltinComponents(canvasFrames)
+    this.disposeFunctions.push(
+      installLinkGuard(() => this._designMode === 'design'),
+    )
 
     this.disposeFunctions.push(
       host.connect(this, () => {

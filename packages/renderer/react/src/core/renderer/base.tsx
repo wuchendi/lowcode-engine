@@ -24,6 +24,7 @@ import {
 import classnames from 'classnames'
 import adapter from '../adapter'
 import divFactory from '../components/Div'
+import { resolveComponent } from '../components/elements'
 import visualDomFactory from '../components/VisualDom'
 import contextFactory from '../context'
 import { compWrapper } from '../hoc'
@@ -624,9 +625,11 @@ export default function baseRendererFactory(): IBaseRenderComponent {
         if (!isNodeSchemaLike(schema)) {
           return null
         }
-        let Comp =
+        let Comp = resolveComponent(
+          schema.componentName,
           components[schema.componentName] ||
-          this.props.__container?.components?.[schema.componentName]
+            this.props.__container?.components?.[schema.componentName],
+        )
 
         // Container component context is passed via props to avoid nesting issues with React context
         const otherProps: any = isFileSchema(schema)

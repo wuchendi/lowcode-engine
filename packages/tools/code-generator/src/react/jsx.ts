@@ -1,5 +1,7 @@
 import {
   fileClassNameOf,
+  HTML_CONTENT,
+  htmlContentProps,
   isNodeSchemaLike,
   loopArgsOf,
   splitNodeSchema,
@@ -168,9 +170,19 @@ export class JsxBuilder {
   }
 
   private element(schema: NodeSchema, key?: string): string {
-    const tag = this.resolve(schema.componentName)
+    const isHtml = schema.componentName === HTML_CONTENT
+    const tag = isHtml ? 'iframe' : this.resolve(schema.componentName)
     const split = splitNodeSchema(schema)
     const attrs = key ? [`key={${key}}`] : []
+    if (isHtml) {
+      const { html } = split.props
+      attrs.push('sandbox=""')
+      // Never a string attribute, which prettier would format
+      if (html !== undefined) attrs.push(`srcDoc={${this.value(html)}}`)
+      split.props = htmlContentProps(split.props)
+      split.slots = {}
+      split.children = []
+    }
     for (const [name, value] of Object.entries(split.props)) {
       if (name.startsWith('__')) continue
       if (name === 'ref' && typeof value === 'string') {

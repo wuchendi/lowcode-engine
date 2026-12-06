@@ -104,7 +104,7 @@ export const Renderer = defineComponent({
       for (const [name, comp] of Object.entries(props.components)) {
         components[name] = adapter.normalizeComponent(comp)
       }
-      return components
+      return Object.assign(components, rendererConfig.getBuiltins())
     })
 
     const renderContent = () => {

@@ -114,6 +114,31 @@ export function modelOf(key: string): { arg?: string } | null {
   return matched[1] ? { arg: lowerFirst(camelize(matched[1])) } : {}
 }
 
+/** The built-in component showing its `html` prop in a sandboxed iframe. */
+export const HTML_CONTENT = 'HtmlContent'
+
+const HTML_CONTENT_PROP =
+  /^(?:key|ref|id|title|class|className|style|width|height|data-[\w-]+|aria-[\w-]+)$/
+
+/**
+ * The props of an `HtmlContent` its iframe takes besides `html`. An allow
+ * list: nothing else may reach the element, in no spelling, or it could lift
+ * the sandbox or replace the document (`sandbox`, `srcdoc`, Vue 2's `attrs` /
+ * `domProps`, ...). A string is no event handler: as an attribute it would
+ * run outside the sandbox.
+ */
+export function htmlContentProps(
+  props: Record<string, unknown>,
+): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([key, value]) =>
+        HTML_CONTENT_PROP.test(key) ||
+        (isEventKey(key) && typeof value !== 'string'),
+    ),
+  )
+}
+
 /** Loop item and index names (`item`, `index` by default). */
 export function loopArgsOf(schema: { loopArgs?: unknown }): [string, string] {
   const args: [string, string] = ['item', 'index']

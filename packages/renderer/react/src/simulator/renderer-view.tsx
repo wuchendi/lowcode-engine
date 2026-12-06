@@ -268,10 +268,6 @@ class Renderer extends Component<{
               </div>
             )
           }
-          if (viewProps._componentName === 'a') {
-            // biome-ignore lint/performance/noDelete: the key must be absent, not undefined
-            delete viewProps.href
-          }
           if (!isReactComponent(Component)) {
             console.error(
               `${viewProps._componentName} is not a react component!`,

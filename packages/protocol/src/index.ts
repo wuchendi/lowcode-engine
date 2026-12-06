@@ -75,6 +75,8 @@ export { rewriteThis } from './rewrite-this'
 export {
   eventNameOf,
   fileClassNameOf,
+  HTML_CONTENT,
+  htmlContentProps,
   isEventKey,
   isNodeData,
   isNodeSchemaLike,

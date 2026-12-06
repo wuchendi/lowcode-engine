@@ -60,11 +60,11 @@ export async function openDesigner(
   runtime: Runtime,
   locale: 'zh-CN' | 'en-US' = 'zh-CN',
 ): Promise<Frame> {
-  await page.addInitScript(
-    (locale) =>
-      localStorage.setItem('lowcode-config', JSON.stringify({ locale })),
-    locale,
-  )
+  await page.addInitScript((locale) => {
+    // Runs in every frame: sandboxed and data: documents have no storage
+    if (window.origin === 'null') return
+    localStorage.setItem('lowcode-config', JSON.stringify({ locale }))
+  }, locale)
   await page.goto(`/?runtime=${runtime}`)
   const element = await page.waitForSelector(
     'iframe.lc-simulator-content-frame',

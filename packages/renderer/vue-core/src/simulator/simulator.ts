@@ -19,6 +19,7 @@ import {
   rendererConfig,
 } from '../renderer'
 import { Leaf, Page, Slot } from './builtin-components'
+import { canvasFrames } from './builtin-components/frame'
 import { getHost } from './host'
 import type {
   ComponentInstance,
@@ -36,6 +37,7 @@ import {
   getClosestNodeInstance,
   getClosestNodeInstanceByComponent,
   getCompRootData,
+  installLinkGuard,
   installNativeSelectionGuard,
   isComponentRecord,
   setCompRootData,
@@ -244,6 +246,8 @@ export function createSimulatorRenderer(
 
   const disposeFunctions: Array<() => void> = []
   disposeFunctions.push(installNativeSelectionGuard())
+  disposeFunctions.push(installLinkGuard(() => designMode.value === 'design'))
+  rendererConfig.setBuiltins(canvasFrames)
 
   const documentInstanceMap = new Map<string, DocumentInstance>()
 

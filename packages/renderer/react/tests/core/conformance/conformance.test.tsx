@@ -80,7 +80,82 @@ interface Fixture {
   text?: string
 }
 
+/** Props that must not reach the sandboxed iframe of an HtmlContent. */
+const HOSTILE = {
+  sandbox: 'allow-scripts allow-same-origin',
+  SandBox: 'allow-scripts',
+  src: 'https://evil.test/',
+  SRC: 'https://evil.test/',
+  srcdoc: 'evil',
+  srcDoc: 'evil',
+  SRCDOC: 'evil',
+  dangerouslySetInnerHTML: { __html: 'evil' },
+  innerHTML: 'evil',
+  'v-html': 'evil',
+  attrs: { sandbox: 'allow-scripts', srcdoc: 'evil' },
+  domProps: { srcdoc: 'evil', innerHTML: 'evil' },
+  onLoad: 'globalThis.evil = 1',
+  children: 'evil',
+}
+
 const fixtures: Fixture[] = [
+  {
+    name: 'native elements',
+    page: {
+      state: { url: '/bound' },
+      children: [
+        ...['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'].map((tag) => ({
+          componentName: tag,
+          props: { children: `text of ${tag}`, className: 'x' },
+        })),
+        { componentName: 'img', props: { src: '/i.png', alt: 'An image' } },
+        {
+          componentName: 'a',
+          props: { href: expr('this.state.url'), target: '_blank' },
+          children: ['link'],
+        },
+        {
+          componentName: 'video',
+          props: {
+            src: '/v.mp4',
+            poster: '/p.png',
+            controls: true,
+            loop: true,
+          },
+        },
+        { componentName: 'audio', props: { src: '/a.mp3', controls: false } },
+        { componentName: 'iframe', props: { src: '/frame', title: 'Frame' } },
+      ],
+    },
+  },
+  {
+    name: 'HtmlContent',
+    page: {
+      state: { html: '<b>{{ bound }}</b>' },
+      children: [
+        {
+          componentName: 'HtmlContent',
+          props: {
+            className: 'c',
+            style: { width: '10px' },
+            title: 'T',
+            html: '<p class="a" id=\'b\'>{{ x }} {y} &amp; `${z}`\n\\n</p></template><script>1</script>',
+          },
+        },
+        {
+          componentName: 'HtmlContent',
+          props: { html: expr('this.state.html') },
+        },
+        {
+          componentName: 'HtmlContent',
+          props: { html: expr('this.item') },
+          loop: ['<i>1</i>', '<i>2</i>'],
+        },
+        { componentName: 'HtmlContent', props: {} },
+        { componentName: 'HtmlContent', props: { html: 'safe', ...HOSTILE } },
+      ],
+    },
+  },
   {
     name: 'text and expressions',
     page: {

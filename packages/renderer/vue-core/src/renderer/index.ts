@@ -15,6 +15,7 @@ export {
 } from './build-components'
 export { buildUtils, type UtilsMetadata } from './build-utils'
 export { RendererConfig, type RendererModules, rendererConfig } from './config'
+export { HtmlContent } from './html-content'
 export { lowCodeComponent } from './lowcode-component'
 export { Renderer, type RendererProps } from './renderer'
 export {
