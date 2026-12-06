@@ -461,3 +461,9 @@ keeps modal visibility, shell document events are scoped to their document.
 Audit follow-up complete (both batches): every task of
 `docs/audit/20261204-1900-repo-audit.md` is done. Open follow-up
 candidates are listed at the end of that file.
+
+## 2026-12-06 16:00 [decision]
+
+Event bindings have one source: the node's event props. The events setter
+derives the bound events from JSFunction event props (and root lifecycles
+from `lifeCycles`); the separate `__events` prop is gone.
