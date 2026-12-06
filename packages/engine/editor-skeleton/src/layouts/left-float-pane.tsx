@@ -9,6 +9,7 @@ import { Component } from 'react'
 import type { Area } from '../area'
 import type { Panel } from '../widget/panel'
 import { LeftPanePanels, PanelSlots } from './left-pane-panels'
+import { hasStoredPaneSize, LEFT_PANE_SIZE, readPaneSizes } from './pane-size'
 
 export default class LeftFloatPane extends Component<{
   area: Area<IPublicTypePanelConfig, Panel>
@@ -124,13 +125,9 @@ export default class LeftFloatPane extends Component<{
 
   render() {
     const { area } = this.props
-    const width = area.current?.config.props?.width
-
-    const style = width
-      ? {
-          width,
-        }
-      : undefined
+    const width = hasStoredPaneSize('leftPaneWidth')
+      ? readPaneSizes().leftPaneWidth
+      : (area.current?.config.props?.width ?? LEFT_PANE_SIZE.default)
     return (
       <div
         ref={(ref) => {
@@ -139,7 +136,7 @@ export default class LeftFloatPane extends Component<{
         className={classNames('lc-left-float-pane', {
           'lc-area-visible': area.visible,
         })}
-        style={style}
+        style={{ width }}
       >
         <PanelSlots panels={area.container.items} />
         <LeftPanePanels skeleton={area.skeleton} />

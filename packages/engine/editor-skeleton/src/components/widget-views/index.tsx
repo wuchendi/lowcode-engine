@@ -15,7 +15,6 @@ import type { PanelDock } from '../../widget/panel-dock'
 import { composeTitle } from '../../widget/utils'
 import type { IWidget } from '../../widget/widget'
 import type { WidgetContainer } from '../../widget/widget-container'
-import DraggableLine from '../draggable-line'
 import PanelOperationRow from './panel-operation-row'
 
 import './index.css'
@@ -109,82 +108,6 @@ observer(PanelDockView)
 
 export class DialogDockView extends Component {}
 
-export class DraggableLineView extends Component<{ panel: Panel }> {
-  private shell: any
-  private defaultWidth: number
-
-  private getDefaultWidth() {
-    const configWidth = this.props.panel?.config.props?.width
-    if (configWidth) {
-      return configWidth
-    }
-    if (this.defaultWidth) {
-      return this.defaultWidth
-    }
-    const containerRef = this.shell?.getParent()
-    if (containerRef) {
-      this.defaultWidth = containerRef.offsetWidth
-      return this.defaultWidth
-    }
-    return 300
-  }
-
-  onDrag(value: number) {
-    const defaultWidth = this.getDefaultWidth()
-    const width = defaultWidth + value
-
-    const containerRef = this.shell?.getParent()
-    if (containerRef) {
-      containerRef.style.width = `${width}px`
-    }
-
-    // Emit an event; panel plugins that must re-render when the width changes listen to it themselves
-    const editor = this.props.panel.skeleton.editor
-    editor?.eventBus.emit('dockpane.drag', width)
-  }
-
-  onDragChange(type: 'start' | 'end') {
-    const editor = this.props.panel.skeleton.editor
-    editor?.eventBus.emit('dockpane.dragchange', type)
-    // Block mouse events on builtinSimulator
-    editor?.eventBus.emit(
-      'designer.builtinSimulator.disabledEvents',
-      type === 'start',
-    )
-  }
-
-  render() {
-    // Resizing is not allowed in left fixed mode
-    // Off by default, enabled via config
-    const enableDrag = this.props.panel.config.props?.enableDrag
-    const isRightArea = this.props.panel.config?.area === 'rightArea'
-    if (
-      isRightArea ||
-      !enableDrag ||
-      this.props.panel?.parent?.name === 'leftFixedArea'
-    ) {
-      return null
-    }
-    return (
-      <DraggableLine
-        ref={(ref) => {
-          this.shell = ref
-        }}
-        position="right"
-        className="lc-engine-slate-draggable-line-right"
-        onDrag={(e) => this.onDrag(e)}
-        onDragStart={() => this.onDragChange('start')}
-        onDragEnd={() => this.onDragChange('end')}
-        maxIncrement={500}
-        maxDecrement={0}
-        // TODO: optimize
-        // maxIncrement={dock.getMaxWidth() - this.cachedSize.width}
-        // maxDecrement={this.cachedSize.width - dock.getWidth()}
-      />
-    )
-  }
-}
-
 export class TitledPanelView extends Component<{
   panel: Panel
   area?: string
@@ -236,7 +159,6 @@ export class TitledPanelView extends Component<{
         <PanelOperationRow panel={panel} />
         <PanelTitle panel={panel} />
         <div className="lc-panel-body">{panel.body}</div>
-        <DraggableLineView panel={panel} />
       </div>
     )
   }
@@ -247,7 +169,6 @@ export class PanelView extends Component<{
   panel: Panel
   area?: string
   hideOperationRow?: boolean
-  hideDragLine?: boolean
 }> {
   private lastVisible = false
 
@@ -273,7 +194,7 @@ export class PanelView extends Component<{
   }
 
   render() {
-    const { panel, area, hideOperationRow, hideDragLine } = this.props
+    const { panel, area, hideOperationRow } = this.props
     if (!panel.inited) {
       return null
     }
@@ -295,7 +216,6 @@ export class PanelView extends Component<{
       >
         {!hideOperationRow && <PanelOperationRow panel={panel} />}
         {panel.body}
-        {!hideDragLine && <DraggableLineView panel={panel} />}
       </div>
     )
   }
@@ -318,7 +238,6 @@ export class TabsPanelView extends Component<{
           key={container.items[0].id}
           panel={container.items[0]}
           hideOperationRow
-          hideDragLine
         />,
       )
     } else {
@@ -326,14 +245,7 @@ export class TabsPanelView extends Component<{
         titles.push(
           <PanelTitle key={item.id} panel={item} className="lc-tab-title" />,
         )
-        contents.push(
-          <PanelView
-            key={item.id}
-            panel={item}
-            hideOperationRow
-            hideDragLine
-          />,
-        )
+        contents.push(<PanelView key={item.id} panel={item} hideOperationRow />)
       })
     }
 

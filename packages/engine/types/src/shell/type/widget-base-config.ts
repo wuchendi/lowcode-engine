@@ -21,7 +21,6 @@ export interface IPublicTypePanelConfigProps
   onInit?: (widget: any) => any
   onDestroy?: () => any
   shortcut?: string // toggles show only in specific positions
-  enableDrag?: boolean // whether the width can be resized by dragging
   keepVisibleWhileDragging?: boolean // whether to stay visible while dragging inside this panel
 }
 

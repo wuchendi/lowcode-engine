@@ -32,6 +32,8 @@ export default class Viewport implements IViewport {
 
   private viewportElement?: HTMLElement
 
+  private resizeObserver?: ResizeObserver
+
   constructor() {
     makeObservable<
       this,
@@ -63,6 +65,16 @@ export default class Viewport implements IViewport {
       return
     }
     this.viewportElement = viewportElement
+    this._bounds = undefined
+    // Re-layout whenever the canvas container resizes (window resize, pane resizing)
+    this.resizeObserver?.disconnect()
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => {
+        this._bounds = undefined
+        this.touch()
+      })
+      this.resizeObserver.observe(viewportElement)
+    }
     this.touch()
   }
 
@@ -185,7 +197,6 @@ export default class Viewport implements IViewport {
         this._scrolling = false
       }, 80)
     })
-    target.addEventListener('resize', () => this.touch())
     this._scrollTarget = scrollTarget
   }
 
