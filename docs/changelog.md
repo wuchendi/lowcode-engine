@@ -481,3 +481,10 @@ is page data copied into the user's schema, not designer UI).
 props pass an allow list shared by the renderers and the generators
 (`htmlContentProps` in the protocol package). Markdown is left out: it needs
 a parser dependency.
+
+## 2026-12-07 03:49 [decision]
+
+Materials: what a library offers and what its components hold is data with a
+test (`scripts/materials/coverage.cjs`, `containers.cjs`), not a rule of
+thumb. An icon component bundles its whole icon set on the canvas, since the
+name is only known at run time; generated projects import the icons they use.
