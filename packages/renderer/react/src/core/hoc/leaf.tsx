@@ -451,78 +451,87 @@ export function leafWrapper(
 
     /** Listen to prop changes */
     initOnPropsChangeEvent(leaf = this.leaf): void {
-      const handlePropsChange = debounce(
-        (propChangeInfo: IPublicTypePropChangeOptions) => {
-          const { key, newValue } = propChangeInfo
-          const node = leaf
+      // The changes since the last render, by key
+      const changes = new Map<
+        IPublicTypePropChangeOptions['key'],
+        IPublicTypePropChangeOptions['newValue']
+      >()
+      const handlePropsChange = debounce(() => {
+        const changed = new Map(changes)
+        changes.clear()
+        const node = leaf
 
-          if (key === '___condition___') {
-            const { condition } =
-              this.leaf?.export(IPublicEnumTransformStage.Render) || {}
-            const conditionValue = __parseData?.(condition ?? true, scope)
-            __debug(
-              `key is ___condition___, change condition value to [${condition}]`,
-            )
-            // The condition expression changed
-            this.setState({
-              condition: conditionValue,
-            })
-            return
-          }
+        // If the loop condition changes, re-render from the root node
+        // With nested loops we cannot tell which level to re-render from yet, so use this blunt approach for now
+        if (changed.delete('___loop___')) {
+          __debug('key is ___loop___, render a page!')
+          container?.rerender()
+          // The scope changed, so clear the cache and use the new scope
+          cache.component.delete(componentCacheId)
+        }
 
-          // If the loop condition changes, re-render from the root node
-          // With nested loops we cannot tell which level to re-render from yet, so use this blunt approach for now
-          if (key === '___loop___') {
-            __debug('key is ___loop___, render a page!')
-            container?.rerender()
-            // The scope changed, so clear the cache and use the new scope
-            cache.component.delete(componentCacheId)
-            return
-          }
-          this.beforeRender(RerenderType.PropsChanged)
-          const { state } = this
-          const { nodeCacheProps } = state
-          const nodeSchema = node?.export?.(
-            IPublicEnumTransformStage.Render,
-          ) as IPublicTypeNodeSchema
-          const nodeProps = getProps(nodeSchema, scope, Comp, componentInfo)
+        // One setState: the state cache is taken from the state before it
+        const conditionState: Partial<IComponentHocState> = {}
+        if (changed.delete('___condition___')) {
+          const { condition } =
+            this.leaf?.export(IPublicEnumTransformStage.Render) || {}
+          const conditionValue = __parseData?.(condition ?? true, scope)
+          __debug(
+            `key is ___condition___, change condition value to [${condition}]`,
+          )
+          // The condition expression changed
+          conditionState.condition = conditionValue
+          if (!changed.size) this.setState(conditionState)
+        }
+
+        if (!changed.size) return
+        this.beforeRender(RerenderType.PropsChanged)
+        const { state } = this
+        const { nodeCacheProps } = state
+        const nodeSchema = node?.export?.(
+          IPublicEnumTransformStage.Render,
+        ) as IPublicTypeNodeSchema
+        const nodeProps = getProps(nodeSchema, scope, Comp, componentInfo)
+        for (const [key, newValue] of changed) {
           if (key && !(key in nodeProps) && key in this.props) {
             // When the key is in this.props but not in the computed values, override the this.props value with newValue
             nodeCacheProps[key] = newValue
           }
-          __debug(
-            `${leaf?.componentName}[${this.props.componentId}] component trigger onPropsChange!`,
-            nodeProps,
-            nodeCacheProps,
-            key,
-            newValue,
-          )
-          this.setState(
-            'children' in nodeProps || key === 'children'
-              ? {
-                  // Without a `children` prop, the node children show again
-                  nodeChildren: isNil(nodeProps.children)
-                    ? getChildren(nodeSchema, scope, Comp)
-                    : nodeProps.children,
-                  nodeProps,
-                  childrenInState: true,
-                  nodeCacheProps,
-                }
-              : {
-                  nodeProps,
-                  nodeCacheProps,
-                },
-          )
+        }
+        __debug(
+          `${leaf?.componentName}[${this.props.componentId}] component trigger onPropsChange!`,
+          nodeProps,
+          nodeCacheProps,
+          changed,
+        )
+        this.setState(
+          'children' in nodeProps || changed.has('children')
+            ? {
+                ...conditionState,
+                // Without a `children` prop, the node children show again
+                nodeChildren: isNil(nodeProps.children)
+                  ? getChildren(nodeSchema, scope, Comp)
+                  : nodeProps.children,
+                nodeProps,
+                childrenInState: true,
+                nodeCacheProps,
+              }
+            : {
+                ...conditionState,
+                nodeProps,
+                nodeCacheProps,
+              },
+        )
 
-          this.judgeMiniUnitRender()
-        },
-      )
+        this.judgeMiniUnitRender()
+      })
       const dispose = leaf?.onPropChange?.(
         (propChangeInfo: IPublicTypePropChangeOptions) => {
           if (!this.autoRepaintNode) {
             return
           }
-          handlePropsChange(propChangeInfo)
+          changes.set(propChangeInfo.key, propChangeInfo.newValue)
+          handlePropsChange()
         },
       )
 
