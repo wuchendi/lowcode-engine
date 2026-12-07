@@ -28,7 +28,7 @@ const SingleMonacoEditor = (props: ISingleMonacoEditorProps) => {
     containerRef,
     monacoRef,
     editorRef,
-    valueRef,
+    settingValueRef,
   } = useEditor<editor.IStandaloneCodeEditor>('single', props)
   const subscriptionRef = useRef<IDisposable | undefined>(undefined)
 
@@ -56,23 +56,15 @@ const SingleMonacoEditor = (props: ISingleMonacoEditorProps) => {
         (event) => {
           const editorValue = editorInstance.getModel()?.getValue()
 
-          if (editorValue !== undefined && valueRef.current !== editorValue) {
+          if (editorValue !== undefined && !settingValueRef.current) {
             onChangeRef.current?.(editorValue, event)
           }
         },
       )
     }
-  }, [editorRef, isEditorReady, subscriptionRef, valueRef])
+  }, [editorRef, isEditorReady, settingValueRef, subscriptionRef])
 
-  useEffect(() => {
-    return () => {
-      const editorInstance = editorRef.current
-      subscriptionRef.current?.dispose()
-      editorInstance?.getModel()?.dispose()
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-      editorRef.current?.dispose()
-    }
-  }, [editorRef])
+  useEffect(() => () => subscriptionRef.current?.dispose(), [])
 
   useEffect(() => {
     const model = editorRef.current?.getModel()
@@ -158,15 +150,6 @@ const DiffMonacoEditor = (props: IDiffMonacoEditorProps) => {
     }
     editorRef.current?.getModel()?.original.setValue(original ?? '')
   }, [editorRef, isEditorReady, original])
-
-  useEffect(() => {
-    return () => {
-      editorRef.current?.getModel()?.original.dispose()
-      editorRef.current?.getModel()?.modified.dispose()
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-      editorRef.current?.dispose()
-    }
-  }, [editorRef])
 
   useEffect(() => {
     const models = editorRef.current?.getModel()

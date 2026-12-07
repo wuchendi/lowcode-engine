@@ -26,10 +26,6 @@ export interface IGeneralManacoEditorProps {
   editorDidMount?: (monaco: Monaco, editor: IEditorInstance) => void
   /** callback after monaco's loaded and before editor's loaded */
   editorWillMount?: (monaco: Monaco) => void
-  /** path of the current model, useful when creating a multi-model editor */
-  path?: string
-  /** whether to save the models' view states between model changes or not */
-  saveViewState?: boolean
   /** language of the editor @see https://microsoft.github.io/monaco-editor/ for available languages */
   language?: string
   /** theme of the editor, "light" | "vs-dark" */
@@ -130,9 +126,7 @@ export const useEditor = <T = IEditorInstance>(
     editorWillMount,
     theme,
     value,
-    path,
     language,
-    saveViewState,
     defaultValue,
     enhancers,
     overrideServices,
@@ -143,9 +137,9 @@ export const useEditor = <T = IEditorInstance>(
   const [loading, setLoading] = useState(false)
   const defaultValueRef = useRef(defaultValue)
   const valueRef = useRef(value)
+  /** Whether the text changes because of the value: not an edit to report. */
+  const settingValueRef = useRef(false)
   const languageRef = useRef(language || 'text')
-  const pathRef = useRef(path)
-  const previousPath = usePrevious(path)
   const optionRef = useRef(props.options)
   const monacoRef = useRef<Monaco | undefined>(undefined)
   const editorRef = useRef<IEditorInstance | undefined>(undefined)
@@ -159,9 +153,8 @@ export const useEditor = <T = IEditorInstance>(
   >(undefined)
 
   const decomposeRef = useRef(false)
-  const viewStatusRef = useRef<Map<any, oEditor.ICodeEditorViewState>>(
-    new Map(),
-  )
+  /** The models this editor created: it disposes them, and no others. */
+  const modelsRef = useRef<oEditor.ITextModel[]>([])
 
   const enhancersRef = useRef<any>({})
 
@@ -189,6 +182,12 @@ export const useEditor = <T = IEditorInstance>(
     defaultValueRef.current = defaultValue
   }, [defaultValue])
 
+  const createModel = (monaco: Monaco, text: string) => {
+    const model = monaco.editor.createModel(text, languageRef.current)
+    modelsRef.current.push(model)
+    return model
+  }
+
   // make sure loader / editor only init once
   useEffect(() => {
     setLoading(true)
@@ -206,11 +205,9 @@ export const useEditor = <T = IEditorInstance>(
           | oEditor.IStandaloneCodeEditor
           | oEditor.IStandaloneDiffEditor
         if (typeRef.current === 'single') {
-          const model = getOrCreateModel(
+          const model = createModel(
             monaco,
             valueRef.current ?? defaultValueRef.current ?? '',
-            languageRef.current,
-            pathRef.current,
           )
           editor = monaco.editor.create(
             containerRef.current,
@@ -223,15 +220,9 @@ export const useEditor = <T = IEditorInstance>(
           )
           editor.setModel(model)
         } else {
-          const originalModel = monaco.editor.createModel(
-            valueRef.current ?? '',
-            languageRef.current,
-          )
+          const originalModel = createModel(monaco, valueRef.current ?? '')
 
-          const modifiedModel = monaco.editor.createModel(
-            valueRef.current ?? '',
-            languageRef.current,
-          )
+          const modifiedModel = createModel(monaco, valueRef.current ?? '')
 
           const diffEditor = monaco.editor.createDiffEditor(
             containerRef.current,
@@ -298,17 +289,16 @@ export const useEditor = <T = IEditorInstance>(
   useEffect(() => {
     return () => {
       decomposeRef.current = true
+      editorRef.current?.dispose()
+      for (const model of modelsRef.current) model.dispose()
+      modelsRef.current = []
     }
   }, [])
 
-  // controlled value -- diff mode / without path only
+  // controlled value
   useEffect(() => {
     const monaco = monacoRef.current
     if (!isEditorReady || !monaco) {
-      return
-    }
-
-    if (type !== 'diff' && !!path) {
       return
     }
 
@@ -321,62 +311,36 @@ export const useEditor = <T = IEditorInstance>(
 
     const nextValue = value ?? defaultValueRef.current ?? ''
     const model = editor?.getModel()
-    if (editor?.getOption?.(monaco.editor.EditorOption.readOnly)) {
-      editor?.setValue(nextValue)
-    } else if (model && value !== editor?.getValue()) {
-      editor?.executeEdits('', [
-        {
-          range: model.getFullModelRange(),
-          text: nextValue,
-          forceMoveMarkers: true,
-        },
-      ])
-
-      editor?.pushUndoStop()
-    }
-  }, [isEditorReady, path, type, value])
-
-  // multi-model && controlled value (shouldn't be diff mode)
-  useEffect(() => {
-    const monaco = monacoRef.current
-    const editor = editorRef.current as
-      | oEditor.IStandaloneCodeEditor
-      | undefined
-    if (!isEditorReady || !monaco || !editor) {
+    if (!model || nextValue === editor.getValue()) {
       return
     }
 
-    if (type === 'diff') {
-      return
-    }
-
-    if (path === previousPath) {
-      return
-    }
-
-    const model = getOrCreateModel(
-      monaco,
-      valueRef.current ?? defaultValueRef.current ?? '',
-      languageRef.current,
-      path,
-    )
-
-    if (
-      valueRef.current !== null &&
-      valueRef.current !== undefined &&
-      model.getValue() !== valueRef.current
-    ) {
-      model.setValue(valueRef.current)
-    }
-    if (model !== editor.getModel()) {
-      const viewState = saveViewState && editor.saveViewState()
-      if (viewState) viewStatusRef.current.set(previousPath, viewState)
-      editor.setModel(model)
-      if (saveViewState) {
-        editor.restoreViewState(viewStatusRef.current.get(path) ?? null)
+    if (!editor.getOption(monaco.editor.EditorOption.readOnly)) {
+      settingValueRef.current = true
+      try {
+        editor.executeEdits('', [
+          {
+            range: model.getFullModelRange(),
+            text: nextValue,
+            forceMoveMarkers: true,
+          },
+        ])
+      } finally {
+        settingValueRef.current = false
       }
+
+      editor.pushUndoStop()
+    } else if (type === 'diff') {
+      editor.setValue(nextValue)
+    } else {
+      // Another text to read: a model of its own, without the scroll position
+      // and the markers (some still being computed) of the one before
+      const previous = modelsRef.current
+      modelsRef.current = []
+      editor.setModel(createModel(monaco, nextValue))
+      for (const old of previous) old.dispose()
     }
-  }, [isEditorReady, value, path, previousPath, type])
+  }, [isEditorReady, type, value])
 
   let retEditorRef: MutableRefObject<T> = editorRef as any
   return {
@@ -386,34 +350,6 @@ export const useEditor = <T = IEditorInstance>(
     containerRef,
     monacoRef,
     editorRef: retEditorRef,
-    valueRef,
+    settingValueRef,
   } as const
-}
-
-function getOrCreateModel(
-  monaco: Monaco,
-  value: string,
-  language?: string,
-  path?: string,
-) {
-  if (path) {
-    const prevModel = monaco.editor.getModel(monaco.Uri.parse(path))
-    if (prevModel) {
-      return prevModel
-    }
-  }
-
-  return monaco.editor.createModel(
-    value,
-    language,
-    path ? monaco.Uri.parse(path) : undefined,
-  )
-}
-
-function usePrevious<T>(value: T) {
-  const ref = useRef<T | undefined>(undefined)
-  useEffect(() => {
-    ref.current = value
-  }, [value])
-  return ref.current
 }

@@ -1,5 +1,6 @@
-import { InputNumber, Select, Slider } from 'antd'
+import { Select, Slider } from 'antd'
 import * as React from 'react'
+import InputNumber from '../../../../components/input-number'
 import ColorInput from '../../components/color-input'
 import NumberInput from '../../components/number'
 import Row from '../../components/row'

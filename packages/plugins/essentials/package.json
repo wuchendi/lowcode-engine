@@ -36,9 +36,6 @@
     "lint:type": "tsc -p ./tsconfig.json --noEmit",
     "prepack": "pnpm build"
   },
-  "dependencies": {
-    "uuid": "^14.0.3"
-  },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-engine": "workspace:*",

@@ -1,3 +1,4 @@
+import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
 import {
   isI18nData,
   isJSExpression,
@@ -33,6 +34,12 @@ export function kindOf(value: unknown): ValueKind | undefined {
     : undefined
 }
 
+/** What the settings pane shows for a field: the default without a value. */
+export function shownValue(field: IPublicModelSettingField) {
+  const value = field.getValue()
+  return value === undefined ? field.getDefaultValue() : value
+}
+
 /** Whether ArraySetter can edit the value. */
 export const isList = (value: unknown) =>
   value == null || kindOf(value) === 'array'
@@ -40,6 +47,17 @@ export const isList = (value: unknown) =>
 /** Whether ObjectSetter can edit the value. */
 export const isRecord = (value: unknown) =>
   value == null || kindOf(value) === 'object'
+
+/**
+ * What a cleared field holds: nothing, which removes its prop; `empty` in a
+ * list, where an item keeps its place.
+ */
+export function cleared<T>(
+  field: Pick<IPublicModelSettingField, 'name'> | undefined,
+  empty: T,
+): T | undefined {
+  return /(^|\.)\d+$/.test(String(field?.name)) ? empty : undefined
+}
 
 /** A deep copy of plain data; anything else is kept as it is. */
 export function clone<T>(value: T): T {

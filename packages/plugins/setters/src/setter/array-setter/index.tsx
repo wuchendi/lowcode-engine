@@ -197,8 +197,6 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
           forceInline: 1,
           type: 'field',
           extraProps: {
-            // Adding an item writes its initial value; showing it does not
-            ignoreDefaultValue: () => true,
             setValue: (target: IPublicModelSettingField) => {
               onItemChange(target, item, props)
             },

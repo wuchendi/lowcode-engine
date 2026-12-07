@@ -19,7 +19,6 @@ import type {
 } from '@cdlab996/lowcode-types'
 import {
   createContent,
-  isJSSlot,
   isSetterConfig,
   isSettingField,
   shouldUseVariableSetter,
@@ -37,31 +36,9 @@ function isStandardComponent(componentMeta: IComponentMeta | null | undefined) {
   return prototype == null
 }
 
-/**
- * Whether initialValue is non-empty, which means:
- *  1. for a slot structure, value is a non-empty array and visible is not false
- *  2. otherwise, value is not undefined / null
- * @param initialValue
- * @returns
- */
-function isInitialValueNotEmpty(initialValue: any) {
-  if (isJSSlot(initialValue)) {
-    return (
-      initialValue.visible !== false &&
-      Array.isArray(initialValue.value) &&
-      initialValue.value.length > 0
-    )
-  }
-  return initialValue !== undefined && initialValue !== null
-}
-
 type SettingFieldViewProps = { field: ISettingField }
-type SettingFieldViewState = { fromOnChange: boolean; value: any }
 
-class SettingFieldView extends Component<
-  SettingFieldViewProps,
-  SettingFieldViewState
-> {
+class SettingFieldView extends Component<SettingFieldViewProps> {
   static contextType = SkeletonContext
 
   stageName: string | undefined
@@ -120,21 +97,6 @@ class SettingFieldView extends Component<
     }
 
     return true
-  }
-
-  get ignoreDefaultValue(): boolean {
-    const { extraProps } = this.field
-    const { ignoreDefaultValue } = extraProps
-    try {
-      if (typeof ignoreDefaultValue === 'function') {
-        return ignoreDefaultValue(this.field.internalToShellField())
-      }
-      return false
-    } catch (error) {
-      console.error('exception when ignoreDefaultValue is excuted', error)
-    }
-
-    return false
   }
 
   get setterInfo(): {
@@ -226,31 +188,11 @@ class SettingFieldView extends Component<
     }
   }
 
+  /** What the setter shows: the default while there is no value. */
   get value() {
-    return this.field.valueState === -1 ? null : this.field.getValue()
-  }
-
-  initDefaultValue() {
-    const { initialValue } = this.setterInfo
-    if (
-      this.state?.fromOnChange ||
-      !isInitialValueNotEmpty(initialValue) ||
-      this.ignoreDefaultValue ||
-      this.value !== undefined
-    ) {
-      return
-    }
-    // When the field has no value, write initialValue into it
-    // initialValue rather than defaultValue is used to stay consistent with props.onInitial
-    const _initialValue =
-      typeof initialValue === 'function'
-        ? initialValue(this.field.internalToShellField())
-        : initialValue
-    this.field.setValue(_initialValue)
-  }
-
-  componentDidMount() {
-    this.initDefaultValue()
+    if (this.field.valueState === -1) return null
+    const value = this.field.getValue()
+    return value === undefined ? this.field.getDefaultValue() : value
   }
 
   render() {
@@ -302,11 +244,6 @@ class SettingFieldView extends Component<
           value, // reaction point
           initialValue,
           onChange: (value: any) => {
-            this.setState({
-              fromOnChange: true,
-              // eslint-disable-next-line react/no-unused-state
-              value,
-            })
             field.setValue(value, true)
             if (onChangeAPI) onChangeAPI(value, field.internalToShellField())
           },
@@ -318,10 +255,6 @@ class SettingFieldView extends Component<
               typeof initialValue === 'function'
                 ? initialValue(field.internalToShellField())
                 : initialValue
-            this.setState({
-              // eslint-disable-next-line react/no-unused-state
-              value,
-            })
             field.setValue(value, true)
           },
 

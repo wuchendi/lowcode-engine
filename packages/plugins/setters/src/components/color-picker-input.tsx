@@ -11,6 +11,8 @@ export function colorText(color: Color) {
 
 interface ColorPickerInputProps {
   value?: string
+  /** The color picked from without a value. */
+  defaultColor?: string
   /** The text typed or picked; `''` when cleared. */
   onChange: (value: string) => void
   className?: string
@@ -20,6 +22,7 @@ interface ColorPickerInputProps {
 /** A text input for any CSS color, with antd's color picker as its prefix. */
 export default function ColorPickerInput({
   value,
+  defaultColor,
   onChange,
   className,
   placeholder,
@@ -34,7 +37,7 @@ export default function ColorPickerInput({
       prefix={
         <ColorPicker
           size="small"
-          value={value || undefined}
+          value={value || defaultColor}
           onChange={(color) => onChange(colorText(color))}
         />
       }

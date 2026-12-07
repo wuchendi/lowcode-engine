@@ -110,7 +110,9 @@ export default class JsonSetter extends PureComponent<
         this.setState({ error: e instanceof Error ? e.message : String(e) })
         return
       }
-      if (field && isJSExpression(value)) {
+      if (jsonOf(edited) === jsonOf(value)) {
+        // shown, not edited
+      } else if (field && isJSExpression(value)) {
         // `onChange` would only change the literal (`mock`) of the expression
         field.setValue(edited as never)
       } else {

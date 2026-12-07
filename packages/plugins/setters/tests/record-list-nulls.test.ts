@@ -84,6 +84,7 @@ function createField(config: any, parent?: any) {
       return [...(parent?.path ?? []), field.name]
     },
     getValue: () => (parent ? parent.getValue()?.[field.name] : store),
+    getDefaultValue: () => undefined,
     setValue(value: any) {
       if (!parent) {
         onChange(value)

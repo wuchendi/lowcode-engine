@@ -20,6 +20,7 @@ import {
   isCustomView,
   isDynamicSetter,
   isJSExpression,
+  isPlainObject,
 } from '@cdlab996/lowcode-utils'
 import { SettingPropEntry } from './setting-prop-entry'
 import type { ISettingTopEntry } from './setting-top-entry'
@@ -38,6 +39,13 @@ function getSettingFieldCollectorKey(
   }
   return path.join('.')
 }
+
+const isField = (
+  entry: ISettingTopEntry | ISettingField,
+): entry is ISettingField => entry instanceof SettingField
+
+const isStructure = (value: unknown): value is Record<string | number, any> =>
+  Array.isArray(value) || isPlainObject(value)
 
 export class SettingField extends SettingPropEntry {
   readonly isSettingField = true
@@ -167,6 +175,50 @@ export class SettingField extends SettingPropEntry {
 
   purge() {
     this.disposeItems()
+  }
+
+  /**
+   * What the field shows while it has no value: its part of the default its
+   * parent shows, or its own default. A function makes up a value to write,
+   * which nothing has before.
+   */
+  getDefaultValue(): any {
+    let { parent } = this
+    while (isField(parent) && parent.isGroup) parent = parent.parent
+    if (isField(parent) && this.name != null) {
+      const value = parent.getValue()
+      const shown = value === undefined ? parent.getDefaultValue() : undefined
+      if (isStructure(shown) && shown[this.name] !== undefined) {
+        return shown[this.name]
+      }
+    }
+    const value = super.getDefaultValue()
+    return typeof value === 'function' ? undefined : value
+  }
+
+  /**
+   * Writes the object or list this field shows by default, as a part of it is
+   * about to be edited: the rest of what is shown stays.
+   */
+  private keepShownDefault() {
+    if (isField(this.parent)) this.parent.keepShownDefault()
+    if (this.isGroup) return
+    const value = this.getDefaultValue()
+    if (!isStructure(value)) return
+    const path = this.path.join('.')
+    for (const node of this.nodes) {
+      if (node.getPropValue(path) === undefined) node.setPropValue(path, value)
+    }
+  }
+
+  setPropValue(propName: string | number, value: any) {
+    this.keepShownDefault()
+    super.setPropValue(propName, value)
+  }
+
+  clearPropValue(propName: string | number) {
+    this.keepShownDefault()
+    super.clearPropValue(propName)
   }
 
   setValue(

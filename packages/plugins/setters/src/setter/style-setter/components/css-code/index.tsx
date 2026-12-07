@@ -67,8 +67,8 @@ export default class CssCode extends React.Component<CodeProps> {
 
   styleSave = () => {
     const { cssCode } = this.state
-    const { onStyleDataChange } = this.props
-    const newStyleData = parseToStyleData(cssCode)
+    const { onStyleDataChange, styleData } = this.props
+    const newStyleData = parseToStyleData(cssCode, styleData)
     // Check whether it is identical to the original styleData
     if (newStyleData) {
       onStyleDataChange(newStyleData)
@@ -100,7 +100,12 @@ export default class CssCode extends React.Component<CodeProps> {
         { onDidBlurEditorWidget: unknown }
       >
       editor.onDidBlurEditorWidget(() => {
-        this.styleSave()
+        // Left without an edit, it saves nothing
+        const shown = parseToCssCode(this.props.styleData)
+        const isSame =
+          JSON.stringify(parseToStyleData(this.state.cssCode)) ===
+          JSON.stringify(parseToStyleData(shown))
+        if (!isSame) this.styleSave()
       })
       editor.onDidChangeModelDecorations(() => {
         updateEditorHeight()

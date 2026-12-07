@@ -32,12 +32,6 @@ export interface IPublicTypeFieldExtraProps {
   condition?: (target: IPublicModelSettingField) => boolean
 
   /**
-   * Whether this prop skips default value handling; when it returns true the engine does not handle the default value
-   * @returns boolean
-   */
-  ignoreDefaultValue?: (target: IPublicModelSettingField) => boolean
-
-  /**
    * autorun when something change
    */
   autorun?: (target: IPublicModelSettingField) => void

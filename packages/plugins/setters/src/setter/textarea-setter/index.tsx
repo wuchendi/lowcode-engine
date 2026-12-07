@@ -1,42 +1,30 @@
+import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
 import { Input } from 'antd'
-import React, { PureComponent } from 'react'
-import { intl } from '../../locale'
+import * as React from 'react'
+import { useInputValue } from '../../input-value'
+import { cleared } from '../../value'
 
 interface TextAreaSetterProps {
-  onChange: (value: string) => undefined
-  value: string
-  defaultValue: string
-  placeholder: string
-}
-interface TextAreaSetterState {
-  setterValue: string | null
+  field?: IPublicModelSettingField
+  value?: string
+  placeholder?: string
+  /** `undefined` when cleared. */
+  onChange: (val: string | undefined) => void
 }
 
-export default class TextAreaSetter extends PureComponent<
-  TextAreaSetterProps,
-  TextAreaSetterState
-> {
-  static defaultPorps = {
-    onChange: () => undefined,
-    value: undefined,
-    defaultValue: null as any,
-    placeholder: intl('InputPlaceholder'),
-  }
-  static displayName = 'TextAreaSetter'
-
-  state: TextAreaSetterState = {
-    setterValue: null,
-  }
-
-  render() {
-    const { onChange, placeholder, value } = this.props
-    return (
-      <Input.TextArea
-        value={value || ''}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        style={{ width: '100%' }}
-      />
-    )
-  }
+export default function TextAreaSetter(props: TextAreaSetterProps) {
+  const { field, onChange, placeholder } = props
+  const { value, hint, setEmptied } = useInputValue(field, props.value)
+  return (
+    <Input.TextArea
+      value={value ?? ''}
+      placeholder={hint ?? placeholder}
+      onChange={(e) => {
+        setEmptied(!e.target.value)
+        onChange(e.target.value || cleared(field, ''))
+      }}
+      style={{ width: '100%' }}
+    />
+  )
 }
+TextAreaSetter.displayName = 'TextAreaSetter'

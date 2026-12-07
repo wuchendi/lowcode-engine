@@ -177,9 +177,8 @@ export function GeneratorButton({
                 ))}
               </ul>
               <div style={styles.code}>
-                {/* one editor, one model per file: no editor disposed while it loads */}
+                {/* one editor for every file: none disposed while it loads */}
                 <MonacoEditor
-                  path={current}
                   value={project.files[current] ?? ''}
                   language={
                     LANGUAGES[current.split('.').pop() ?? ''] ?? 'plaintext'

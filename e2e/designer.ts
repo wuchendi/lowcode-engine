@@ -227,6 +227,29 @@ export function topButton(page: Page, text: string) {
   return page.locator('.lc-top-area button', { hasText: text })
 }
 
+/**
+ * The text of the file the code generator dialog shows (Monaco renders only
+ * some lines).
+ */
+export const shownCode = (page: Page): Promise<string | undefined> =>
+  page.evaluate(() =>
+    window.monaco?.editor
+      .getEditors()
+      .find((editor: { getDomNode(): HTMLElement | null }) =>
+        editor.getDomNode()?.closest('.lowcode-code-generator'),
+      )
+      ?.getValue(),
+  )
+
+/** A file of the code generator dialog, from its editor. */
+export async function generatedFile(page: Page, path: string) {
+  await page
+    .locator('.lowcode-code-generator-files li', { hasText: path })
+    .click()
+  await expect.poll(() => shownCode(page)).toBeTruthy()
+  return (await shownCode(page)) as string
+}
+
 /** Dialogs of the designer (antd). */
 export const DIALOG = '.ant-modal'
 

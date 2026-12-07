@@ -3,10 +3,6 @@ import type {
   IEditorInstance,
   Monaco,
 } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
-import type {
-  IPublicApiMaterial,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
 import type { editor as Editor } from 'monaco-editor'
 import type { MutableRefObject } from 'react'
 import React, {
@@ -17,53 +13,30 @@ import React, {
   useState,
 } from 'react'
 import type { Framework } from '../../frameworks'
-import { withPageCode } from '../../page-code'
 import { isFunction } from '../../utils'
 import type { FunctionEventParams } from './insert'
 
 export type { FunctionEventParams } from './insert'
 
 export interface JsEditorProps {
-  jsCode?: string
-  material: IPublicApiMaterial
+  jsCode: string
+  onChange(code: string): void
   /** The framework of the page code. */
   framework: Framework
 }
 
 export interface JsEditorInst {
-  code: MutableRefObject<string>
   monaco: MutableRefObject<Monaco>
   addFunction(params: FunctionEventParams): void
-  /** Replaces the code, as an edit. */
-  setCode(code: string): void
   focusByFunctionName(name: string): void
-  transformSchema(
-    rawSchema: IPublicTypeRootSchema,
-  ): IPublicTypeRootSchema | void
 }
 
 const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
   const monacoRef = useRef<Monaco | undefined>(undefined)
   const editorRef = useRef<Editor.ICodeEditor | undefined>(undefined)
-  const codeRef = useRef<string>(props.jsCode || '')
 
   const [instance] = useState<JsEditorInst>(() => ({
-    code: codeRef as MutableRefObject<string>,
     monaco: monacoRef as MutableRefObject<Monaco>,
-    transformSchema(
-      rawSchema: IPublicTypeRootSchema,
-    ): IPublicTypeRootSchema | void {
-      return withPageCode(
-        props.framework,
-        props.material,
-        rawSchema,
-        codeRef.current,
-      )
-    },
-    setCode(code: string) {
-      codeRef.current = code
-      editorRef.current?.getModel()?.setValue(code)
-    },
     focusByFunctionName(name: string) {
       const { current: monacoEditor } = editorRef
       const model = monacoEditor?.getModel()
@@ -94,15 +67,10 @@ const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
     addFunction(params: FunctionEventParams) {
       const model = editorRef.current?.getModel()
       if (!model) return
-      model.setValue(props.framework.insertFunction(codeRef.current, params))
+      model.setValue(props.framework.insertFunction(model.getValue(), params))
       params.functionName && this.focusByFunctionName(params.functionName)
     },
   }))
-
-  // Another page opened: its code replaces the edited one
-  useEffect(() => {
-    codeRef.current = props.jsCode || ''
-  }, [props.jsCode])
 
   useEffect(() => {
     if (isFunction(ref)) {
@@ -152,7 +120,7 @@ const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
       value={props.jsCode}
       height="100%"
       editorDidMount={initEditor}
-      onChange={(code) => (codeRef.current = code)}
+      onChange={props.onChange}
     ></MonacoEditor>
   )
 })

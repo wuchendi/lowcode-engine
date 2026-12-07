@@ -17,7 +17,7 @@ import { Dropdown } from 'antd'
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
 import React, { Component } from 'react'
-import { clone, kindOf } from '../../value'
+import { clone, kindOf, shownValue } from '../../value'
 import { intlNode } from './locale'
 
 import './index.css'
@@ -96,6 +96,14 @@ function takes(setter: SetterItem, value: unknown) {
   const types = setter.valueType ?? VALUE_TYPES[setter.name]
   if (!types) return kind !== 'JSExpression'
   return types.includes(kind) || (kind === 'boolean' && types.includes('bool'))
+}
+
+/** Whether a setter can show a value: a text input also shows numbers. */
+function shows(setter: SetterItem, value: unknown) {
+  return (
+    takes(setter, value) ||
+    (typeof value === 'number' && takes(setter, String(value)))
+  )
 }
 
 /** Whether a setter edits variables only. */
@@ -238,21 +246,34 @@ export default class MixedSetter extends Component<
   private get isHeld() {
     const { held } = this.state
     return (
-      held !== undefined && held === JSON.stringify(this.props.field.getValue())
+      held !== undefined &&
+      held === JSON.stringify(shownValue(this.props.field))
     )
   }
 
   private getCurrentSetter() {
     const { field } = this.props
     const { used } = this.state
-    const value = field.getValue()
+    const value = shownValue(field)
     const chosen = this.setters.find((setter) => setter.name === used)
-    if (chosen && (this.isHeld || takes(chosen, value))) return chosen
+    if (
+      chosen &&
+      (this.isHeld || field.getValue() === undefined || takes(chosen, value))
+    ) {
+      return chosen
+    }
     return (
       this.setters.find(({ condition, props }) =>
-        condition?.(field, typeof props === 'function' ? props(field) : props),
+        condition?.(
+          // it reads the value to show
+          Object.create(field, { getValue: { value: () => value } }),
+          typeof props === 'function' ? props(field) : props,
+        ),
       ) ||
       chosen ||
+      this.setters.find(
+        (setter) => !setter.condition && shows(setter, value),
+      ) ||
       this.setters.find((setter) => !setter.condition) ||
       this.setters[0]
     )
@@ -295,6 +316,7 @@ export default class MixedSetter extends Component<
           field.setValue(value)
         }
       }
+      if (value === undefined) value = field.getDefaultValue()
       if (
         value == null ||
         (typeof value === 'string' &&
@@ -306,7 +328,7 @@ export default class MixedSetter extends Component<
       }
     }
 
-    value = field.getValue()
+    value = shownValue(field)
     this.setState({
       used: name,
       held: takes(target, value) ? undefined : JSON.stringify(value),
@@ -374,12 +396,19 @@ export default class MixedSetter extends Component<
       ...restProps,
       ...extraProps,
       // Kept in the schema, but nothing this setter could show
-      ...(this.isHeld &&
+      ...((this.isHeld || !shows(currentSetter, restProps.value)) &&
       currentSetter.name === this.state.used &&
       !JSON_FALLBACK.includes(currentSetter.name)
         ? { value: undefined }
         : undefined),
       ...dynamicProps,
+      onChange: (value: unknown) => {
+        // An input emptied by the user stays, whatever the default is
+        if (value === undefined && currentSetter.name in VALUE_TYPES) {
+          this.setState({ used: currentSetter.name })
+        }
+        restProps.onChange?.(value)
+      },
       onInitial: () => {
         restProps.onChange?.(this.initialOf(currentSetter))
       },
@@ -416,7 +445,9 @@ export default class MixedSetter extends Component<
           (item) => item.name !== 'VariableSetter',
         )!
         setterContent = this.renderCurrentSetter(otherSetter, {
-          value: field.getMockOrValue(),
+          value: field.isUseVariable()
+            ? field.getMockOrValue()
+            : shownValue(field),
         })
       }
       actions = (

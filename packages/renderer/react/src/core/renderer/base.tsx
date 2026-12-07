@@ -67,7 +67,7 @@ export function executeLifeCycleMethod(
   if (!context || !isNodeSchemaLike(schema) || !method) {
     return
   }
-  const lifeCycleMethods = getValue(schema, 'lifeCycles', {})
+  const lifeCycleMethods = getValue(schema, 'lifeCycles', {}) ?? {}
   let fn = lifeCycleMethods[method]
 
   if (!fn) {

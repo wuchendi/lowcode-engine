@@ -624,3 +624,39 @@ describe('not render leaf', () => {
     expect(rerenderCount).toBe(nextCount)
   })
 })
+
+describe('a prop without a value', () => {
+  it('a cleared prop is undefined, a null stays null', () => {
+    // biome-ignore lint/performance/noDelete: the prop must be absent
+    delete TextNode.schema.props.content
+    TextNode.emitPropChange({ key: 'content', newValue: undefined } as any)
+    expect(lastProps(TextComp).content).toBeUndefined()
+
+    TextNode.schema.props = { content: null }
+    TextNode.emitPropChange({ key: 'content', newValue: null } as any)
+    expect(lastProps(TextComp).content).toBeNull()
+  })
+
+  it('a cleared children prop shows the node children', () => {
+    DivNode.schema.props = { children: 'prop' }
+    DivNode.schema.children = ['node']
+    DivNode.emitPropChange({ key: 'children', newValue: 'prop' } as any)
+    expect(component.container.textContent).toBe('prop')
+
+    DivNode.schema.props = { children: null }
+    DivNode.emitPropChange({ key: 'children', newValue: null } as any)
+    expect(component.container.textContent).toBe('node')
+
+    DivNode.schema.props = { children: 'prop' }
+    DivNode.emitPropChange({ key: 'children', newValue: 'prop' } as any)
+    DivNode.schema.props = {}
+    DivNode.emitPropChange({ key: 'children', newValue: undefined } as any)
+    expect(component.container.textContent).toBe('node')
+  })
+
+  it('a null condition is none', () => {
+    TextNode.schema.condition = null
+    TextNode.emitPropChange({ key: '___condition___', newValue: null } as any)
+    expect(component.container.textContent).toBe('content')
+  })
+})

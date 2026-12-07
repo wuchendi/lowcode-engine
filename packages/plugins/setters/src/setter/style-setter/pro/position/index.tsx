@@ -1,5 +1,6 @@
-import { InputNumber, Select } from 'antd'
+import { Select } from 'antd'
 import * as React from 'react'
+import InputNumber from '../../../../components/input-number'
 import Row from '../../components/row'
 import Section from '../../components/section'
 import { isCssVarBind } from '../../utils'

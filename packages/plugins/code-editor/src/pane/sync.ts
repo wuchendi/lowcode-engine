@@ -36,6 +36,74 @@ export function mergePaneSchema(
   return merged
 }
 
+/** The texts of the pane's editors. */
+export interface PaneCode {
+  js: string
+  css: string
+}
+
+let lastEditors = 0
+
+/** The texts of a document in the pane. */
+export class PaneDocument {
+  /** What the editors show: the saved texts, or unsaved edits. */
+  edited: PaneCode
+  /** What the editors were last given. */
+  given: PaneCode
+  /** Of its own editors: another one when they have to be new ones. */
+  editors = ++lastEditors
+
+  constructor(
+    /** The texts of the document the edits are based on. */
+    public saved: PaneCode,
+  ) {
+    this.edited = saved
+    this.given = saved
+  }
+
+  get isEdited() {
+    return (
+      this.edited.js !== this.saved.js || this.edited.css !== this.saved.css
+    )
+  }
+
+  /** The user changed a text. */
+  edit(code: Partial<PaneCode>) {
+    this.edited = { ...this.edited, ...code }
+  }
+
+  /** Gives the editors other texts. */
+  give(code: Partial<PaneCode>) {
+    for (const tab of ['js', 'css'] as const) {
+      const text = code[tab] ?? this.edited[tab]
+      // An editor given the same text again keeps the one typed since
+      if (text !== this.edited[tab] && text === this.given[tab]) {
+        this.editors = ++lastEditors
+      }
+    }
+    this.edited = { ...this.edited, ...code }
+    this.given = this.edited
+  }
+
+  /** Shows the texts of the document. */
+  show(saved: PaneCode) {
+    this.give(saved)
+    this.saved = saved
+  }
+}
+
+const paneDocuments = new WeakMap<object, PaneDocument>()
+
+/** The texts of a document, kept as long as it exists. */
+export function paneDocument(doc: object, read: () => PaneCode) {
+  let texts = paneDocuments.get(doc)
+  if (!texts) {
+    texts = new PaneDocument(read())
+    paneDocuments.set(doc, texts)
+  }
+  return texts
+}
+
 interface InsertedBlock {
   documentId: string
   name: string

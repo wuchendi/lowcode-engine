@@ -9,6 +9,7 @@ import {
   nodesOf,
   openDesigner,
   pageSelector,
+  shownCode,
   test,
   topButton,
 } from './designer'
@@ -268,15 +269,9 @@ async function generatedPage(page: Page) {
   await expect(dialog.locator('.monaco-editor').first()).toBeVisible()
   // Components it cannot import, among others
   await expect(dialog.locator('.ant-alert')).toHaveCount(0)
-  const code = () =>
-    page.evaluate(() => {
-      const model = window.monaco?.editor
-        .getModels()
-        .find((model: any) => /src\/pages\/index\.\w+$/.test(model.uri.path))
-      return (model?.getValue() as string) ?? ''
-    })
-  await expect.poll(code).not.toBe('')
-  return code()
+  // The page is the file it opens with
+  await expect.poll(() => shownCode(page)).toBeTruthy()
+  return (await shownCode(page)) as string
 }
 
 test('drags the added components in, selects them and generates their code', async ({

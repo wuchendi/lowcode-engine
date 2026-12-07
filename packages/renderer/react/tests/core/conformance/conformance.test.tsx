@@ -50,6 +50,13 @@ const stubs: Record<string, React.ElementType> = {
       {children}
     </button>
   ),
+  /** Shows the props it gets: one `none` without a value is `undefined`. */
+  XProps: ({ none = 'default', items, config, children, ...rest }: any) => (
+    <pre className="x-props">
+      {JSON.stringify({ none, items, config, rest: ownProps(rest) })}
+      {children}
+    </pre>
+  ),
   Text: ({ text, children }: any) => (
     <p className="x-text" data-text={text}>
       {children}
@@ -227,6 +234,96 @@ const fixtures: Fixture[] = [
     },
     text: 'rest',
     warnings: [/Nope/, /XIcon/],
+  },
+  {
+    name: 'null props',
+    page: {
+      state: { none: null },
+      props: { className: null, style: null, id: null },
+      children: [
+        {
+          componentName: 'XProps',
+          props: {
+            none: null,
+            items: [null, { label: 'a', value: null }, [null]],
+            config: { none: null, nested: { none: null } },
+          },
+        },
+        { componentName: 'XProps', props: {} },
+        { componentName: 'XProps', props: { children: null } },
+        {
+          componentName: 'XProps',
+          props: { children: null },
+          children: ['node children'],
+        },
+        { componentName: 'XProps', props: { none: expr('this.state.none') } },
+        {
+          componentName: 'span',
+          props: {
+            id: null,
+            title: null,
+            className: null,
+            style: null,
+            key: null,
+            ref: null,
+            onClick: null,
+          },
+          children: 'x',
+        },
+        {
+          componentName: 'span',
+          props: { style: { color: null, width: '1px' } },
+          children: 'x',
+        },
+        {
+          componentName: 'XBox',
+          props: { title: null, header: null },
+          children: 'x',
+        },
+        {
+          componentName: 'XBox',
+          props: { header: { type: 'JSSlot', value: null } },
+          children: 'x',
+        },
+        { componentName: 'XButton', props: { onPress: null }, children: 'x' },
+        { componentName: 'HtmlContent', props: { html: null, title: null } },
+      ],
+    },
+  },
+  {
+    name: 'null condition, loop, loop arguments and page options (as if unset)',
+    page: {
+      state: null,
+      methods: null,
+      lifeCycles: null,
+      dataSource: null,
+      css: null,
+      meta: null,
+      children: [
+        { componentName: 'span', condition: null, children: 'shown' },
+        { componentName: 'span', loop: null, children: 'once' },
+        {
+          componentName: 'span',
+          loop: [null, 'b'],
+          loopArgs: null,
+          condition: null,
+          children: [expr('this.item'), expr('this.index')],
+        },
+        {
+          componentName: 'span',
+          loop: ['a'],
+          loopArgs: [null, 'i'],
+          children: [expr('this.item'), expr('this.i')],
+        },
+        {
+          componentName: 'Fragment',
+          condition: null,
+          children: [{ componentName: 'i', children: 'x' }],
+        },
+        { componentName: 'span', children: null },
+      ],
+    },
+    text: 'shownonce0b1a0x',
   },
   {
     name: 'text and expressions',

@@ -5,6 +5,7 @@ import {
   collectExternalRequests,
   expect,
   expectNoChinese,
+  generatedFile,
   insert,
   isVue,
   openDesigner,
@@ -476,19 +477,7 @@ test('edits, previews and generates the elements', async ({
   // The generated page, in the dialog of the code generator
   await topButton(page, '出码').click()
   const file = `src/pages/index.${isVue(runtime) ? 'vue' : 'jsx'}`
-  await page
-    .locator('.lowcode-code-generator-files li', { hasText: file })
-    .click()
-  const code = () =>
-    page.evaluate(
-      (file) =>
-        (window.monaco?.editor.getModels() ?? [])
-          .find((model: any) => model.uri.path.endsWith(file))
-          ?.getValue() ?? '',
-      file,
-    ) as Promise<string>
-  await expect.poll(code).not.toBe('')
-  const source = await code()
+  const source = await generatedFile(page, file)
   for (const name of NAMES.filter((name) => name !== 'HtmlContent')) {
     expect(source).toMatch(
       new RegExp(`<${name}\\b[^<]*?class(Name)?="e2e-${name}"`),

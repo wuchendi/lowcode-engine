@@ -2,6 +2,7 @@ import type {
   INode,
   IPublicTypePropChangeOptions,
 } from '@cdlab996/lowcode-designer'
+import { isNil } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeEngineOptions,
   IPublicTypeNodeSchema,
@@ -235,7 +236,7 @@ export function leafWrapper(
   }
 
   const getDefaultState = (props: any) => {
-    const { hidden = false, condition = true } =
+    const { hidden = false, condition } =
       props.__inner__ ||
       getLeaf(props)?.export?.(IPublicEnumTransformStage.Render) ||
       {}
@@ -243,7 +244,7 @@ export function leafWrapper(
       nodeChildren: null,
       childrenInState: false,
       visible: !hidden,
-      condition: __parseData?.(condition, scope),
+      condition: __parseData?.(condition ?? true, scope),
       nodeCacheProps: {},
       nodeProps: {},
     }
@@ -284,7 +285,7 @@ export function leafWrapper(
         nodeChildren: children,
         childrenInState: true,
       }
-      if ('children' in nextProps) {
+      if (!isNil(nextProps.children)) {
         nextState.nodeChildren = nextProps.children
       }
 
@@ -452,13 +453,13 @@ export function leafWrapper(
     initOnPropsChangeEvent(leaf = this.leaf): void {
       const handlePropsChange = debounce(
         (propChangeInfo: IPublicTypePropChangeOptions) => {
-          const { key, newValue = null } = propChangeInfo
+          const { key, newValue } = propChangeInfo
           const node = leaf
 
           if (key === '___condition___') {
-            const { condition = true } =
+            const { condition } =
               this.leaf?.export(IPublicEnumTransformStage.Render) || {}
-            const conditionValue = __parseData?.(condition, scope)
+            const conditionValue = __parseData?.(condition ?? true, scope)
             __debug(
               `key is ___condition___, change condition value to [${condition}]`,
             )
@@ -481,14 +482,10 @@ export function leafWrapper(
           this.beforeRender(RerenderType.PropsChanged)
           const { state } = this
           const { nodeCacheProps } = state
-          const nodeProps = getProps(
-            node?.export?.(
-              IPublicEnumTransformStage.Render,
-            ) as IPublicTypeNodeSchema,
-            scope,
-            Comp,
-            componentInfo,
-          )
+          const nodeSchema = node?.export?.(
+            IPublicEnumTransformStage.Render,
+          ) as IPublicTypeNodeSchema
+          const nodeProps = getProps(nodeSchema, scope, Comp, componentInfo)
           if (key && !(key in nodeProps) && key in this.props) {
             // When the key is in this.props but not in the computed values, override the this.props value with newValue
             nodeCacheProps[key] = newValue
@@ -501,9 +498,12 @@ export function leafWrapper(
             newValue,
           )
           this.setState(
-            'children' in nodeProps
+            'children' in nodeProps || key === 'children'
               ? {
-                  nodeChildren: nodeProps.children,
+                  // Without a `children` prop, the node children show again
+                  nodeChildren: isNil(nodeProps.children)
+                    ? getChildren(nodeSchema, scope, Comp)
+                    : nodeProps.children,
                   nodeProps,
                   childrenInState: true,
                   nodeCacheProps,

@@ -256,6 +256,9 @@ export class Prop implements IProp, IPropParent {
 
   private purged = false
 
+  /** Puts a prop read from a value without props into it, once written. */
+  private attach?: () => void
+
   constructor(
     public parent: IPropParent,
     value:
@@ -387,7 +390,7 @@ export class Prop implements IProp, IPropParent {
       this.items!.forEach((prop, key) => {
         if (!prop.isUnset()) {
           const v = prop.export(stage)
-          if (v != null) {
+          if (v !== undefined) {
             maps = maps || {}
             maps[prop.key || key] = v
           }
@@ -401,7 +404,9 @@ export class Prop implements IProp, IPropParent {
         return this._value
       }
       return this.items!.map((prop) => {
-        return prop?.export(stage)
+        const v = prop?.export(stage)
+        // A record without values keeps its place in the list
+        return v === undefined && prop?.type === 'map' ? {} : v
       })
     }
   }
@@ -422,9 +427,14 @@ export class Prop implements IProp, IPropParent {
       | IPublicTypeNodeData
       | IPublicTypeNodeData[],
   ) {
+    const { attach } = this
+    this.attach = undefined
+    attach?.()
     // A purged item prop is reused when its parent gets a new value
     this.purged = false
-    if (val === this._value) return
+    const wasUnset = this._type === 'unset'
+    // An unset prop keeps the value it had
+    if (val === this._value && !wasUnset) return
     const oldValue = this._value
     this._value = val
     this._code = null
@@ -456,7 +466,7 @@ export class Prop implements IProp, IPropParent {
     // Without rebuilding items on setValue, items' setValue is not triggered and the children's reactivity breaks
     this.setupItems()
 
-    if (oldValue !== this._value) {
+    if (wasUnset || oldValue !== this._value) {
       this.emitChange({ oldValue })
     }
   }
@@ -629,7 +639,16 @@ export class Prop implements IProp, IPropParent {
 
     if (createIfNone) {
       prop = new Prop(this, UNSET, entry)
-      this.set(entry, prop, true)
+      if (
+        type === 'map' ||
+        type === 'list' ||
+        (type === 'unset' && !this.attach)
+      ) {
+        this.set(entry, prop, true)
+      } else {
+        // A read keeps the value: writing the prop replaces it
+        prop.attach = () => this.set(entry, prop, true)
+      }
       if (nest) {
         return prop.get(nest, true)
       }

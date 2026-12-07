@@ -102,7 +102,9 @@ export function hexify(color: string) {
 export function parseToCssCode(styleData: StyleData) {
   const parseStyleData: StyleData = {}
   for (const styleKey in styleData) {
-    parseStyleData[toLine(styleKey)] = styleData[styleKey]
+    // CSS has no null
+    if (styleData[styleKey] != null)
+      parseStyleData[toLine(styleKey)] = styleData[styleKey]
   }
 
   const cssJson = {
@@ -117,8 +119,11 @@ export function parseToCssCode(styleData: StyleData) {
   return toCSS(cssJson)
 }
 
-export function parseToStyleData(cssCode: string) {
-  const styleData: StyleData = {}
+/** The style of a CSS code; the nulls of `current`, which it lacks, stay. */
+export function parseToStyleData(cssCode: string, current: StyleData = {}) {
+  const styleData: StyleData = Object.fromEntries(
+    Object.entries(current).filter(([, value]) => value === null),
+  )
   try {
     const cssJson = toJSON(cssCode)
     const cssJsonData = cssJson?.children?.['#main']?.attributes

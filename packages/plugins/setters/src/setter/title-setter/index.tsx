@@ -1,11 +1,9 @@
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
 import { Input, Switch } from 'antd'
 import React, { useState } from 'react'
 
 import './index.css'
 
 export interface TitleSetterProps {
-  field?: IPublicModelSettingField
   value: string
   defaultValue: string
   defaultChecked?: boolean
@@ -13,12 +11,11 @@ export interface TitleSetterProps {
 }
 
 const TitleSetter = (props: TitleSetterProps) => {
-  const { value, defaultValue, defaultChecked, onChange, field } = props
-  const [checked, setChecked] = useState(defaultChecked)
-  const theVal = field?.getValue() || defaultValue || value
+  const { value, defaultValue, defaultChecked, onChange } = props
+  const [checked, setChecked] = useState(defaultChecked ?? !!value)
 
   const handleToggle = (vis: boolean) => {
-    onChange?.(vis ? theVal : '')
+    onChange?.(vis ? value || defaultValue : '')
     setChecked(vis)
   }
   const handleChangeText = (text: string | number) => {
@@ -30,7 +27,7 @@ const TitleSetter = (props: TitleSetterProps) => {
       <Switch size="small" checked={checked} onChange={handleToggle} />
       {checked && (
         <Input
-          value={theVal}
+          value={value}
           onChange={(e) => handleChangeText(e.target.value)}
         />
       )}

@@ -118,6 +118,24 @@ const stubs: TestComponentsMap = {
         },
       }),
   }),
+  /** Shows the props it gets: one `none` without a value is `undefined`. */
+  XProps: testComponent({
+    name: 'XProps',
+    props: {
+      none: { type: null, default: 'default' },
+      items: null,
+      config: null,
+      value: null,
+      modelValue: null,
+    } as never,
+    render: ({ props, slots }) =>
+      h('pre', { class: 'x-props' }, {
+        default: () => [
+          JSON.stringify({ ...props }),
+          ...(slots.default ? (slots.default() as object[]) : []),
+        ],
+      } as never),
+  }),
   Text: testComponent({
     name: 'Text',
     props: ['text'],
@@ -320,6 +338,92 @@ const fixtures: Fixture[] = [
     state: { list: ['a', 'b'], on: false },
     methods: { onPress: record },
     click: ['.star'],
+  },
+  {
+    name: 'null props',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'XProps',
+          props: {
+            none: null,
+            items: [null, { label: 'a', value: null }, [null]],
+            config: { none: null, nested: { none: null } },
+          },
+        },
+        { componentName: 'XProps', props: {} },
+        { componentName: 'XProps', props: { children: null } },
+        {
+          componentName: 'XProps',
+          props: { children: null },
+          children: ['node children'],
+        },
+        { componentName: 'XProps', props: { 'v-model': null } },
+        { componentName: 'XProps', props: { none: expr('this.none') } },
+        {
+          componentName: 'span',
+          props: {
+            id: null,
+            title: null,
+            className: null,
+            style: null,
+            key: null,
+            ref: null,
+            onClick: null,
+          },
+          children: ['x'],
+        },
+        {
+          componentName: 'span',
+          props: { style: { color: null, width: '1px' } },
+          children: ['x'],
+        },
+        {
+          componentName: 'XBox',
+          props: { title: null, header: null, default: null },
+          children: ['x'],
+        },
+        {
+          componentName: 'XBox',
+          props: { header: { type: 'JSSlot', value: null } },
+          children: ['x'],
+        },
+        { componentName: 'XButton', props: { onPress: null }, children: ['x'] },
+        { componentName: 'HtmlContent', props: { html: null, title: null } },
+      ],
+    },
+    state: { none: null },
+    click: ['span', '.x-button'],
+  },
+  {
+    name: 'null condition, loop and loop arguments (as if unset)',
+    node: {
+      componentName: 'div',
+      children: [
+        { componentName: 'span', condition: null, children: ['shown'] },
+        { componentName: 'span', loop: null, children: ['once'] },
+        {
+          componentName: 'span',
+          loop: [null, 'b'],
+          loopArgs: null,
+          condition: null,
+          children: [expr('this.item'), expr('this.index')],
+        },
+        {
+          componentName: 'span',
+          loop: ['a'],
+          loopArgs: [null, 'i'],
+          children: [expr('this.item'), expr('this.i')],
+        },
+        {
+          componentName: 'Fragment',
+          condition: null,
+          children: [{ componentName: 'i', children: ['x'] }],
+        },
+        { componentName: 'span', children: null },
+      ],
+    },
   },
   {
     name: 'text and expressions',
@@ -914,6 +1018,8 @@ const normalize = (html: string) =>
       (_, names: string) =>
         ` class="${names.split(/\s+/).filter(Boolean).sort().join(' ')}"`,
     )
+    // Vue 3 templates write a null class as an empty one
+    .replace(/ class=""/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/>\s+</g, '><')
     .replace(/\s+/g, ' ')

@@ -290,7 +290,9 @@ export class TemplateBuilder {
         : this.resolve(schema.componentName).tag
     const directives: string[] = []
     const hasCondition =
-      schema.condition !== undefined && schema.condition !== true
+      schema.condition !== undefined &&
+      schema.condition !== null &&
+      schema.condition !== true
     // Like the renderer, a falsy literal loop renders the node once
     const hasLoop = !!schema.loop
     const condition = hasCondition ? this.value(schema.condition) : ''

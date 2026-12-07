@@ -35,7 +35,8 @@ type I18nPropValue = { type: 'i18n'; key?: string } & Record<string, string>
 
 interface I18nSetterProps {
   value?: I18nPropValue
-  onChange: (value: I18nPropValue | Record<string, never>) => void
+  /** `undefined` when cleared. */
+  onChange: (value: I18nPropValue | undefined) => void
 }
 
 interface I18nSetterState {
@@ -112,7 +113,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
       isShowBindDataPopUp: false,
     })
 
-    onChange({})
+    onChange(undefined)
   }
 
   setI18nValue = (

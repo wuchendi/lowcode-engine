@@ -161,9 +161,44 @@ describe('unified leaf', () => {
     expect(count()).toBe(1)
     expect(internalAttrs(mounted.el)).toEqual([])
 
+    // Without a value, no condition
+    for (const none of [null, undefined]) {
+      emit('___condition___', false)
+      await mounted.flush()
+      expect(count()).toBe(0)
+      emit('___condition___', none)
+      await mounted.flush()
+      expect(count()).toBe(1)
+    }
+
     emit('___loop___', [1, 2])
     await mounted.flush()
     expect(count()).toBe(2)
     expect(internalAttrs(mounted.el)).toEqual([])
+  })
+
+  it('shows the node children again when the children prop is cleared', async () => {
+    const leafSchema = {
+      componentName: 'div',
+      id: 'leaf',
+      props: { id: 'leaf-el' },
+      children: ['node'],
+    }
+    const { node, emit } = createNodeStub(leafSchema)
+    mounted = await mountRenderer({
+      schema: { componentName: 'Page', id: 'page', children: [leafSchema] },
+      components: { div: 'div' },
+      designMode: 'design',
+      getNode: ((id: string) => (id === 'leaf' ? node : null)) as never,
+    })
+    const text = () => mounted!.el.querySelector('#leaf-el')!.textContent
+    for (const none of [null, undefined]) {
+      emit('children', 'prop')
+      await mounted.flush()
+      expect(text()).toBe('prop')
+      emit('children', none)
+      await mounted.flush()
+      expect(text()).toBe('node')
+    }
   })
 })

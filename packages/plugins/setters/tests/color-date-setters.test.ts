@@ -152,6 +152,7 @@ describe('registrations', () => {
     const field = {
       path: ['a'],
       getValue: () => value,
+      getDefaultValue: () => undefined,
       getMockOrValue: () => value,
       isUseVariable: () => value === expression,
       setValue: vi.fn(),

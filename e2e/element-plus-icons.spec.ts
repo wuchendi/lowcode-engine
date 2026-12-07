@@ -6,6 +6,7 @@ import {
   dialogButton,
   drag,
   expect,
+  generatedFile,
   insert,
   nodesOf,
   openDesigner,
@@ -125,24 +126,6 @@ async function preview(page: Page, check: (preview: Page) => Promise<void>) {
   await check(opened)
   expect(errors).toEqual([])
   await opened.close()
-}
-
-/** A file of the code generator dialog, from its editor. */
-async function generatedFile(page: Page, path: string) {
-  await page
-    .locator('.lowcode-code-generator-files li', { hasText: path })
-    .click()
-  const read = () =>
-    page.evaluate(
-      (path) =>
-        window.monaco?.editor
-          .getModels()
-          .find((model: any) => model.uri.path.endsWith(path))
-          ?.getValue() as string | undefined,
-      path,
-    )
-  await expect.poll(read).toBeTruthy()
-  return (await read()) as string
 }
 
 /** The icons the generated page imports, and the tags it gives them. */

@@ -1,7 +1,8 @@
 import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
-import { InputNumber, Select } from 'antd'
+import { Select } from 'antd'
 import * as React from 'react'
 import { useEffect, useMemo, useState } from 'react'
+import InputNumber from '../../../../components/input-number'
 import {
   addUnit,
   getPlaceholderPropertyValue,

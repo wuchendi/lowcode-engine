@@ -15,7 +15,7 @@ import * as React from 'react'
 import { Component } from 'react'
 import './index.css'
 import { intl } from '../../locale'
-import { isRecord } from '../../value'
+import { isRecord, shownValue } from '../../value'
 import JsonFallback from '../json-setter/fallback'
 
 const { Title, PopupContext } = commonUI
@@ -148,11 +148,16 @@ function recordTitle(
   field: IPublicModelSettingField,
   descriptor?: ObjectDescriptor,
 ): IPublicTypeTitleContent {
-  const record = field.getValue()
+  const record = shownValue(field)
   const texts: unknown[] =
     typeof descriptor === 'function'
       ? [descriptor(field)]
-      : [descriptor ? field.getPropValue(descriptor) : undefined]
+      : descriptor
+        ? [
+            field.getPropValue(descriptor),
+            isRecord(record) && record?.[descriptor],
+          ]
+        : []
   if (isRecord(record)) {
     texts.push(...TITLE_KEYS.map((key) => record?.[key]))
   }

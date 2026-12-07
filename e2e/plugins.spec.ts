@@ -80,6 +80,70 @@ test('creates a data source in the data source pane', async ({
   expect(errors).toEqual([])
 })
 
+test('resets the exported data sources, not another editor', async ({
+  page,
+  runtime,
+}) => {
+  const errors = collectErrors(page)
+  await openDesigner(page, runtime)
+  await page.evaluate(() => {
+    const doc = window.LowCodeEngine.project.currentDocument
+    doc.importSchema({
+      ...doc.exportSchema(),
+      dataSource: {
+        list: [
+          {
+            type: 'fetch',
+            id: 'users',
+            isInit: false,
+            options: {
+              uri: '/api/users',
+              params: {},
+              method: 'GET',
+              isCors: true,
+              timeout: 5000,
+              headers: {},
+            },
+          },
+        ],
+      },
+    })
+  })
+  /** The texts of the editors in an element. */
+  const texts = (selector: string): Promise<string[]> =>
+    page.evaluate(
+      (selector) =>
+        window.monaco?.editor
+          .getEditors()
+          .filter((item: { getDomNode(): Element }) =>
+            item.getDomNode().closest(selector),
+          )
+          .map((item: { getValue(): string }) => item.getValue()) ?? [],
+      selector,
+    )
+  const source = '.code-editor-pane'
+  await showPanel(page, 'codeEditor')
+  await expect.poll(() => texts(source)).toHaveLength(1)
+  const before = await texts(source)
+
+  await showPanel(page, 'dataSourcePane')
+  const pane = page.locator('.lowcode-plugin-datasource-pane-container')
+  await pane.getByRole('button', { name: '导出' }).click()
+  await pane.getByRole('checkbox').first().click()
+  await pane.getByRole('button', { name: '导出 1 项' }).click()
+  const detail = '.lowcode-plugin-datasource-pane-detail'
+  await expect.poll(async () => (await texts(detail))[0]).toContain('users')
+  const exported = await texts(detail)
+  await page.locator(`${detail} .monaco-editor .view-lines`).click()
+  await page.keyboard.press('Control+End')
+  await page.keyboard.type('typed')
+  await expect.poll(async () => (await texts(detail))[0]).toContain('typed')
+  await page.locator(detail).getByRole('button', { name: '重置' }).click()
+  await expect.poll(() => texts(detail)).toEqual(exported)
+  expect(await texts(source)).toEqual(before)
+  expect(errors).toEqual([])
+})
+
 test('styles the components pane', async ({ page, runtime }) => {
   await openDesigner(page, runtime)
   await showPanel(page, 'componentsPane')

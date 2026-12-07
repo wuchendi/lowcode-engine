@@ -144,7 +144,7 @@ export default (props: fontProps) => {
     onStyleChange(styleDataList)
   }
 
-  const onBorderTypeChange = (styleKey: string, value: string) => {
+  const onBorderTypeChange = (styleKey: string, value: string | null) => {
     onStyleChange([
       {
         styleKey,
@@ -330,7 +330,7 @@ export default (props: fontProps) => {
               onChange={(value) => {
                 onBorderTypeChange(
                   `${borderDirection}Style`,
-                  value == null ? '' : String(value),
+                  value == null ? null : String(value),
                 )
               }}
               options={['solid', 'dashed', 'dotted'].map((value) => ({

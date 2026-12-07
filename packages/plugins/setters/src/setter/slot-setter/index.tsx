@@ -1,5 +1,9 @@
 import { CloseOutlined } from '@ant-design/icons'
-import type { IPublicTypeJSSlot } from '@cdlab996/lowcode-types'
+import type {
+  IPublicModelSettingField,
+  IPublicTypeJSSlot,
+} from '@cdlab996/lowcode-types'
+import { isJSSlot } from '@cdlab996/lowcode-utils'
 import { Button, Input, Select, Space, Switch } from 'antd'
 import React, { Component } from 'react'
 import './index.css'
@@ -22,24 +26,31 @@ type SlotValue =
   | null
 
 export default class SlotSetter extends Component<{
+  field?: IPublicModelSettingField
   value?: SlotValue
   defaultValue?: SlotValue
   checkedText?: string
   unCheckedText?: string
   hideParams?: boolean
-  onChange?: (value: SlotValue) => void
+  /** `undefined`, or `null` over a default slot, when turned off. */
+  onChange?: (value: SlotValue | undefined) => void
   onInitial?: () => void
   // Whether slot params can be set
   supportParams?: boolean
   templates: Template[]
 }> {
   onChangeSwitch = (checked: boolean) => {
-    const { onChange } = this.props
     if (checked) {
       this.handleInitial()
     } else {
-      onChange && onChange(null)
+      this.turnOff()
     }
+  }
+
+  /** Nothing in the slot; `null` where nothing means the default. */
+  private turnOff = () => {
+    const { field, onChange } = this.props
+    onChange?.(isJSSlot(field?.getDefaultValue()) ? null : undefined)
   }
 
   private handleInitial = () => {
@@ -64,7 +75,7 @@ export default class SlotSetter extends Component<{
     if (value === 'jsslot') {
       this.handleInitial()
     } else if (value === 'disable') {
-      onChange && onChange(null)
+      this.turnOff()
     } else {
       const template = templates.find((item) => item.value === value)
       if (template) {

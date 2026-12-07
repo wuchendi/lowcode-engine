@@ -215,7 +215,7 @@ export class Props
         let name = item.key as string
         if (name == null || item.isUnset() || item.isVirtual()) return
         let value = item.export(stage)
-        if (value != null) {
+        if (value !== undefined) {
           allProps[name] = value
         }
       })

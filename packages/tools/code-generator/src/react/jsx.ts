@@ -326,7 +326,7 @@ export class JsxBuilder {
       .join(' ')
     const { className, style, id } = props
     const attrs = [
-      typeof className === 'string' || className === undefined
+      typeof className === 'string' || className == null
         ? `className="${[base, className].filter(Boolean).join(' ')}"`
         : `className={\`${base} \${${this.value(className)}}\`}`,
     ]

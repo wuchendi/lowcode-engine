@@ -1,9 +1,9 @@
-import type { Page } from '@playwright/test'
 import {
   clearPage,
   collectErrors,
   collectExternalRequests,
   expect,
+  generatedFile,
   insert,
   openDesigner,
   pageSelector,
@@ -29,24 +29,6 @@ const MATERIALS = [
     file: 'src/pages/index.vue',
   },
 ]
-
-/** A file of the code generator dialog, from its editor. */
-async function generatedFile(page: Page, path: string) {
-  await page
-    .locator('.lowcode-code-generator-files li', { hasText: path })
-    .click()
-  const read = () =>
-    page.evaluate(
-      (path) =>
-        window.monaco?.editor
-          .getModels()
-          .find((model: any) => model.uri.path.endsWith(path))
-          ?.getValue() as string | undefined,
-      path,
-    )
-  await expect.poll(read).toBeTruthy()
-  return (await read()) as string
-}
 
 for (const { tag, button, icon, library, file } of MATERIALS) {
   test.describe(`icons of ${library}`, { tag }, () => {

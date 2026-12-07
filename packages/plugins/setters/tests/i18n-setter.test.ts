@@ -46,4 +46,11 @@ describe('I18nSetter', () => {
     act(() => root.unmount())
     container.remove()
   })
+  it('removes the value when cleared', () => {
+    const onChange = vi.fn()
+    const setter = new I18nSetter({ onChange } as never)
+    setter.setState = () => {}
+    setter.clearI18n()
+    expect(onChange.mock.calls).toEqual([[undefined]])
+  })
 })

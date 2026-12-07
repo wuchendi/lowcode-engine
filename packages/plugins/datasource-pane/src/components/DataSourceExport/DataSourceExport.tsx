@@ -53,6 +53,8 @@ export class DataSourceExport extends PureComponent<
 
   private monacoRef: any
 
+  private editor?: editor.IStandaloneCodeEditor
+
   constructor(props: DataSourceExportProps) {
     super(props)
     this.state.code = JSON.stringify(
@@ -118,8 +120,9 @@ export class DataSourceExport extends PureComponent<
     }
   }
 
-  handleEditorDidMount = (editor: any, monaco: any) => {
-    this.monacoRef = editor?.editor
+  handleEditorDidMount = (monaco: any, editor: any) => {
+    this.monacoRef = monaco?.editor
+    this.editor = editor
   }
 
   handleReset = () => {
@@ -128,9 +131,8 @@ export class DataSourceExport extends PureComponent<
       null,
       2,
     )
-    if (this.monacoRef) {
-      this.monacoRef.getModels()?.[0]?.setValue?.(code)
-    }
+    this.editor?.setValue(code)
+    this.setState({ isCodeValid: true, code })
   }
 
   render() {

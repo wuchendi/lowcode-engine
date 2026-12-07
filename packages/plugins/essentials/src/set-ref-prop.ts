@@ -3,7 +3,6 @@ import type {
   IPublicTypeFieldConfig as FieldConfig,
   IPublicTypeTransformedComponentMetadata as TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
-import { v4 as uuidv4 } from 'uuid'
 import { intl } from './locale'
 
 function addonCombine(metadata: TransformedComponentMetadata) {
@@ -27,10 +26,6 @@ function addonCombine(metadata: TransformedComponentMetadata) {
     name: 'ref',
     setter: {
       componentName: 'StringSetter',
-    },
-    defaultValue: () => {
-      const uuid = uuidv4().replace('-', '').substring(0, 8)
-      return `${componentName.toLowerCase()}-${uuid}`
     },
     extraProps: {
       display: 'block',

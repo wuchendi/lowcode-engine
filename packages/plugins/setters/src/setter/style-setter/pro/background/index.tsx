@@ -1,5 +1,6 @@
-import { Button, Input, InputNumber, Slider } from 'antd'
+import { Button, Input, Slider } from 'antd'
 import React, { useEffect, useState } from 'react'
+import InputNumber from '../../../../components/input-number'
 import ColorInput from '../../components/color-input'
 import Icon from '../../components/icon'
 import NumberInput from '../../components/number'

@@ -4,35 +4,24 @@ import './index.css'
 
 const RadioGroup = Radio.Group
 interface RadioGroupSetterProps {
-  value: boolean
+  value: unknown
   disabled: boolean
   options: any
   defaultValue: any
   onChange: (val: number) => void
 }
-interface RadioGroupSetterState {
-  setterValue: string | null
-}
-export default class RadioGroupSetter extends React.PureComponent<
-  RadioGroupSetterProps,
-  RadioGroupSetterState
-> {
+export default class RadioGroupSetter extends React.PureComponent<RadioGroupSetterProps> {
   static displayName = 'RadioGroupSetter'
 
-  state: RadioGroupSetterState = {
-    setterValue: null,
-  }
-
   renderLabel = (dataSource: any): any[] => {
-    const { onChange } = this.props
-    const { setterValue } = this.state
+    const { onChange, value } = this.props
 
     const labelList = dataSource.map((item: any, index: number) => {
       return item.img ? (
         <span
           key={index}
           className={`setter-choose-option ${
-            (setterValue === item.value && 'setter-choose-checked') || ''
+            (value === item.value && 'setter-choose-checked') || ''
           }`}
           onClick={() => {
             return onChange(item.value)
@@ -47,7 +36,7 @@ export default class RadioGroupSetter extends React.PureComponent<
         <span
           key={index}
           className={`setter-choose-label ${
-            (setterValue === (item.value === undefined ? item : item.value) &&
+            (value === (item.value === undefined ? item : item.value) &&
               'setter-choose-checked') ||
             ''
           }`}

@@ -22,6 +22,16 @@ describe('style setter utils', () => {
     expect(parseToStyleData(css)).toEqual(style)
   })
 
+  it('keeps the nulls, which CSS has not', () => {
+    const style = { color: null, fontSize: '14px' } as never
+    const css = parseToCssCode(style)
+    expect(css).not.toContain('color')
+    expect(parseToStyleData(css, style)).toEqual(style)
+    expect(parseToStyleData('#main { color: red; }', style)).toEqual({
+      color: 'red',
+    })
+  })
+
   it('converts property names', () => {
     expect(toLine('borderTopLeftRadius')).toBe('border-top-left-radius')
     expect(toHump('border-top-left-radius')).toBe('borderTopLeftRadius')

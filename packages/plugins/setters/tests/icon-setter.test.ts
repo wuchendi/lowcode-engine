@@ -486,6 +486,7 @@ describe('CIconSetter next to SlotSetter', () => {
   function choose(value: unknown, props = antd) {
     const field = {
       getValue: () => value,
+      getDefaultValue: () => undefined,
       setValue: vi.fn(),
       path: ['icon'],
       node: { getPropValue: () => undefined, setPropValue: vi.fn() },
@@ -620,6 +621,7 @@ describe.each<[string, object[]]>([
       })
       const field: any = {
         getValue: () => value,
+        getDefaultValue: () => undefined,
         setValue: vi.fn(),
         path: ['icon'],
         node: {},
@@ -711,6 +713,7 @@ describe('MixedSetter without a list', () => {
   ])('%s selects no icon setter', (_, value, expected) => {
     const field = {
       getValue: () => value,
+      getDefaultValue: () => undefined,
       path: ['any'],
       isUseVariable: () => false,
     }
