@@ -16,6 +16,7 @@ import { Route, Router, Routes } from 'react-router'
 import LowCodeRenderer from '../index'
 import { host } from './host'
 import type { DocumentInstance, SimulatorRendererContainer } from './renderer'
+import { isNodeInstance } from './utils/is-node-instance'
 import { isRendererDetached } from './utils/misc'
 import './renderer.css'
 import { createIntl } from './locale'
@@ -288,7 +289,9 @@ class Renderer extends Component<{
         __host={host}
         __container={container}
         onCompGetRef={(schema: any, ref: ReactInstance | null) => {
-          documentInstance.mountInstance(schema.id, ref)
+          if (ref && isNodeInstance(ref, schema.id)) {
+            documentInstance.mountInstance(schema.id, ref)
+          }
         }}
         enableStrictNotFoundMode={host.enableStrictNotFoundMode}
       />

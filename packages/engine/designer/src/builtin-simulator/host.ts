@@ -1303,11 +1303,19 @@ export class BuiltinSimulatorHost
    */
   isEnter(e: ILocateEvent): boolean {
     const rect = this.viewport.bounds
+    if (
+      e.globalY < rect.top ||
+      e.globalY > rect.bottom ||
+      e.globalX < rect.left ||
+      e.globalX > rect.right
+    ) {
+      return false
+    }
+    // a pane, a dialog or a popup over the canvas is not the canvas
+    const canvas = this._iframe?.closest('.lc-simulator-canvas-viewport')
     return (
-      e.globalY >= rect.top &&
-      e.globalY <= rect.bottom &&
-      e.globalX >= rect.left &&
-      e.globalX <= rect.right
+      !canvas ||
+      canvas.contains(document.elementFromPoint(e.globalX, e.globalY))
     )
   }
 

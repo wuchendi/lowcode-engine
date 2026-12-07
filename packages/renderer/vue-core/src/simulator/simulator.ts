@@ -28,7 +28,7 @@ import type {
   VueSimulatorRenderer,
 } from './interface'
 import { DocumentView, SimulatorRendererView } from './simulator-view'
-import type { CompRootHTMLElement } from './utils'
+import type { CompRootData, CompRootHTMLElement } from './utils'
 import {
   ComponentRecord,
   cursor,
@@ -63,8 +63,8 @@ export function createDocumentInstance(
 ): DocumentInstance {
   /** Component instances of each node */
   const instancesMap = new Map<string, ComponentInstance[]>()
-  /** Map from Vue component instance to component uid */
-  const vueInstanceMap = new Map<number, ComponentInstance>()
+  /** Vue component instances and their nodes, by component uid */
+  const vueInstanceMap = new Map<number, CompRootData>()
 
   const timestamp = ref(Date.now())
 
@@ -98,7 +98,7 @@ export function createDocumentInstance(
   }
 
   const getComponentInstance = (id: number) => {
-    return vueInstanceMap.get(id)
+    return vueInstanceMap.get(id)?.instance
   }
 
   const mountInstance = (id: string, instance: ComponentInstance | null) => {
@@ -158,9 +158,58 @@ export function createDocumentInstance(
     } else {
       instances = [instance]
     }
-    vueInstanceMap.set(adapter.instanceId(instance), instance)
+    vueInstanceMap.set(adapter.instanceId(instance), {
+      nodeId: id,
+      docId,
+      instance,
+    })
     instancesMap.set(id, instances)
     setHostInstance(docId, id, instances)
+  }
+
+  const isRegistered = (id: number) => vueInstanceMap.has(id)
+
+  const findDOMNodes: DocumentInstance['findDOMNodes'] = (id) => {
+    const instance = getComponentInstance(id)
+    if (!instance) return null
+    const nodes = adapter.domNodesOf(instance)
+    if (nodes) return nodes
+    // Nothing in its place: what it shows elsewhere (a dialog)
+    const portals = adapter.portalsOf(instance, isRegistered)
+    return portals.length ? portals : null
+  }
+
+  const getRootData: DocumentInstance['getRootData'] = (instance) =>
+    vueInstanceMap.get(adapter.instanceId(instance))
+
+  const isInside = (instance: ComponentInstance, outer: ComponentInstance) => {
+    const id = adapter.instanceId(outer)
+    for (let up = instance.$parent; up; up = up.$parent) {
+      if (adapter.instanceId(up) === id) return true
+    }
+    return false
+  }
+
+  // Read anew: a dialog renders its content when it opens, without an update
+  // of the component of the node
+  const getOwners: DocumentInstance['getOwners'] = () => {
+    const owners = new Map<Node, CompRootData>()
+    for (const [nodeId, instances] of instancesMap) {
+      for (const instance of instances.filter(checkInstanceAlive)) {
+        const nodes = [
+          instance.$el,
+          ...(adapter.domNodesOf(instance) ?? []),
+          ...adapter.portalsOf(instance, isRegistered),
+        ]
+        for (const node of nodes) {
+          if (!node) continue
+          const owner = owners.get(node)
+          if (owner && isInside(owner.instance, instance)) continue
+          owners.set(node, { docId: document.id, nodeId, instance })
+        }
+      }
+    }
+    return owners
   }
 
   const unmountInstance = (id: string, instance: ComponentInstance) => {
@@ -217,6 +266,9 @@ export function createDocumentInstance(
     mountInstance,
     unmountInstance,
     getComponentInstance,
+    findDOMNodes,
+    getRootData,
+    getOwners,
     rerender: () => {
       timestamp.value = Date.now()
     },
@@ -320,17 +372,31 @@ export function createSimulatorRenderer(
       const { cid, did } = el
       const documentInstance = documentInstanceMap.get(did)
       const instance = documentInstance?.getComponentInstance(cid) ?? null
-      return instance && getClosestNodeInstanceByComponent(instance, specId)
+      return (
+        instance &&
+        getClosestNodeInstanceByComponent(
+          instance,
+          specId,
+          documentInstance?.getRootData,
+        )
+      )
     }
-    return getClosestNodeInstance(el as Element, specId)
+    return getClosestNodeInstance(
+      el as Element,
+      specId,
+      // Most elements of a page that hold others are roots of a node
+      isCompRootHTMLElement(el as Element)
+        ? undefined
+        : simulator.getCurrentDocument()?.getOwners(),
+    )
   }
 
   simulator.findDOMNodes = (instance: ComponentRecord) => {
     if (instance) {
-      const { did, cid } = instance
+      const { did, cid, portal } = instance
+      if (portal?.isConnected) return [portal]
       const documentInstance = documentInstanceMap.get(did)
-      const compInst = documentInstance?.getComponentInstance(cid)
-      return compInst ? adapter.domNodesOf(compInst) : null
+      return documentInstance?.findDOMNodes(cid) ?? null
     }
     return null
   }

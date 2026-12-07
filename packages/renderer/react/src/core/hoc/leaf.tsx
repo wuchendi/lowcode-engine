@@ -372,6 +372,8 @@ export function leafWrapper(
       this.initOnChildrenChangeEvent(_leaf)
       this.initOnVisibleChangeEvent(_leaf)
       this.recordTime()
+      // The node's instance, whatever the component gives as its ref
+      engine.props?.onCompGetRef?.(schema, this)
     }
 
     setState(state: any) {

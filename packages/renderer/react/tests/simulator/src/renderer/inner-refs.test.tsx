@@ -81,12 +81,14 @@ afterEach(() => {
 
 const instancesOf = (id: string) =>
   rendererContainer.documentInstances[0].instancesMap.get(id)
+const elementsOf = (id: string) =>
+  instancesOf(id)?.map((instance) => rendererContainer.findDOMNodes(instance))
 
 it('takes the root element of a component whose ref is inside it', () => {
   const roots = container.querySelectorAll('.inner-root')
   expect(roots).toHaveLength(3)
-  expect(instancesOf('a')).toEqual([roots[0]])
-  expect(instancesOf('b')).toEqual([roots[1]])
+  expect(elementsOf('a')).toEqual([[roots[0]]])
+  expect(elementsOf('b')).toEqual([[roots[1]]])
 })
 
 it('finds the node by any element of the component', () => {
@@ -95,16 +97,28 @@ it('finds the node by any element of the component', () => {
       container.querySelector(selector) as any,
     )
     expect(found?.nodeId).toBe('a')
-    expect(found?.instance).toBe(container.querySelector('.inner-root'))
+    expect(found?.instance).toBe(instancesOf('a')?.[0])
   }
 })
 
-it('stays in the portal of the element', () => {
-  expect(instancesOf('popup')).toEqual([document.querySelector('.popup-root')])
+it('finds the node by what its component renders elsewhere', () => {
+  expect(elementsOf('popup')).toEqual([[container.querySelector('.trigger')]])
+  for (const selector of ['.trigger', '.popup-root', '.popup']) {
+    const found = rendererContainer.getClosestNodeInstance(
+      document.querySelector(selector) as any,
+    )
+    expect(found?.nodeId).toBe('popup')
+    expect(found?.instance).toBe(instancesOf('popup')?.[0])
+  }
 })
 
-it('leaves a ref which is the element of a child node', () => {
-  expect(instancesOf('passing')).toEqual([
-    container.querySelector('.passing .holder'),
+it('keeps a node and the child given its ref apart', () => {
+  expect(elementsOf('passing')).toEqual([[container.querySelector('.passing')]])
+  expect(elementsOf('c')).toEqual([
+    [container.querySelector('.passing .inner-root')],
   ])
+  const found = rendererContainer.getClosestNodeInstance(
+    container.querySelector('.passing .holder') as any,
+  )
+  expect(found?.nodeId).toBe('c')
 })

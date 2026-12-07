@@ -209,6 +209,31 @@ describe('BuiltinSimulatorHost', () => {
       ).toBeFalsy()
     })
 
+    it('isEnter: what floats over the canvas is not the canvas', () => {
+      document.body.innerHTML =
+        '<div class="lc-simulator-canvas-viewport"><b></b><iframe></iframe></div><div id="pane"><i></i></div>'
+      const viewport = document.querySelector<HTMLElement>(
+        '.lc-simulator-canvas-viewport',
+      )!
+      viewport.getBoundingClientRect = () => new DOMRect(10, 10, 90, 90)
+      host.mountViewport(viewport)
+      ;(host as any)._iframe = viewport.querySelector('iframe')
+      // jsdom has no layout
+      const elementFromPoint = vi.fn()
+      document.elementFromPoint = elementFromPoint
+      const enters = (selector: string) => {
+        elementFromPoint.mockReturnValue(document.querySelector(selector))
+        return host.isEnter({ globalX: 50, globalY: 60 } as any)
+      }
+      expect(enters('iframe')).toBe(true)
+      expect(elementFromPoint).toHaveBeenCalledWith(50, 60)
+      expect(enters('.lc-simulator-canvas-viewport > b')).toBe(true)
+      expect(enters('#pane')).toBe(false)
+      expect(enters('#pane > i')).toBe(false)
+      Reflect.deleteProperty(document, 'elementFromPoint')
+      document.body.innerHTML = ''
+    })
+
     it('fixEvent', () => {
       expect(host.fixEvent({ fixed: true, clientX: 1 })).toEqual({
         fixed: true,

@@ -24,6 +24,7 @@ import {
   markRaw,
   onBeforeMount,
   resolveDirective,
+  Teleport,
   withDirectives,
 } from 'vue'
 
@@ -160,6 +161,30 @@ function collectFromVNode(vnode: VNode, target: (Element | Text)[]): void {
   }
 }
 
+/** What the teleports below a vnode render, in their target or in place. */
+function collectPortals(
+  vnode: VNode,
+  isOther: (id: number) => boolean,
+  target: (Element | Text)[],
+): void {
+  const { component, suspense, children, type } = vnode
+  if (component) {
+    if (component.subTree && !isOther(component.uid)) {
+      collectPortals(component.subTree, isOther, target)
+    }
+    return
+  }
+  if (suspense?.activeBranch) {
+    collectPortals(suspense.activeBranch, isOther, target)
+  }
+  if (!Array.isArray(children)) return
+  for (const child of children) {
+    if (!isVNode(child)) continue
+    if (type === Teleport) collectFromVNode(child, target)
+    collectPortals(child, isOther, target)
+  }
+}
+
 export const vue3Adapter: VueAdapter = {
   version: 3,
   h,
@@ -215,6 +240,11 @@ export const vue3Adapter: VueAdapter = {
     const nodes: (Element | Text)[] = []
     collectFromVNode(internal(instance).subTree, nodes)
     return nodes.length ? nodes : null
+  },
+  portalsOf(instance, isOther) {
+    const nodes: (Element | Text)[] = []
+    collectPortals(internal(instance).subTree, isOther, nodes)
+    return nodes
   },
   mount(root, props, el, router) {
     const app = createApp(root as Component, props)

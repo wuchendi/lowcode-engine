@@ -24,6 +24,8 @@ export class ComponentRecord {
     public did: string,
     public nid: string,
     public cid: number,
+    /** The element it was found by, if not a marked one: where it shows. */
+    public portal?: Element,
   ) {}
 }
 

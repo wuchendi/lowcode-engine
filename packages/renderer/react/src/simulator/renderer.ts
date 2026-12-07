@@ -52,7 +52,6 @@ import {
   reactFindDOMNodes,
 } from './utils/react-find-dom-nodes'
 import { resolveInstance } from './utils/resolve-instance'
-import { rootElementOf } from './utils/root-element'
 import { parseQuery, withQueryParams } from './utils/url'
 
 const loader = new AssetLoader()
@@ -181,10 +180,7 @@ export class DocumentInstance {
       }
       return
     }
-    const resolved = resolveInstance(ref)
-    const instance: ReactInstance = isElement(resolved)
-      ? rootElementOf(resolved, id)
-      : resolved
+    const instance: ReactInstance = resolveInstance(ref)
     const unmountInstance = this.unmountInstance.bind(this)
     const origId = (instance as any)[SYMBOL_VNID]
     if (origId && origId !== id) {
@@ -713,20 +709,21 @@ function getNodeInstance(
   fiberNode: any,
   specId?: string,
 ): IPublicTypeNodeInstance<ReactInstance> | null {
-  const instance = fiberNode?.stateNode
-  if (instance && SYMBOL_VNID in instance) {
-    const nodeId = instance[SYMBOL_VNID]
-    const docId = instance[SYMBOL_VDID]
-    if (!specId || specId === nodeId) {
-      return {
-        docId,
-        nodeId,
-        instance,
+  for (let fiber = fiberNode; fiber; fiber = fiber.return) {
+    const instance = fiber.stateNode
+    if (instance && SYMBOL_VNID in instance) {
+      const nodeId = instance[SYMBOL_VNID]
+      const docId = instance[SYMBOL_VDID]
+      if (!specId || specId === nodeId) {
+        return {
+          docId,
+          nodeId,
+          instance,
+        }
       }
     }
   }
-  if (!instance && !fiberNode?.return) return null
-  return getNodeInstance(fiberNode?.return)
+  return null
 }
 
 function checkInstanceMounted(instance: any): boolean {

@@ -131,6 +131,15 @@ export interface VueAdapter {
   isAlive(instance: ComponentInstance): boolean
   /** DOM nodes rendered by an instance, or null when it renders nothing. */
   domNodesOf(instance: ComponentInstance): (Element | Text)[] | null
+  /**
+   * DOM nodes an instance shows elsewhere than in its place (teleported, or
+   * moved to the body), except those of the instances inside it that
+   * `isOther` tells by their id.
+   */
+  portalsOf(
+    instance: ComponentInstance,
+    isOther: (id: number) => boolean,
+  ): (Element | Text)[]
 
   /** Mounts `root` with `props`; a router (simulator only) is installed. */
   mount(

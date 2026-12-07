@@ -21,6 +21,9 @@ import { getComponentOption, toVNodeData } from './vnode-data'
 type Vue2Instance = ComponentInstance & {
   readonly _uid: number
   readonly _isDestroyed: boolean
+  readonly _vnode: VNode | null
+  readonly $vnode?: VNode
+  readonly $children: Vue2Instance[]
   $options: { created?: Array<() => void> }
 }
 
@@ -85,6 +88,36 @@ const PassThrough = {
   },
 }
 
+/** The elements of an instance outside the parent element they render in. */
+function collectPortals(
+  instance: Vue2Instance,
+  isOther: (id: number) => boolean,
+  target: Element[],
+): void {
+  const ofVNode = (vnode: VNode, parent: Node | null) => {
+    const child = vnode.componentInstance as unknown as Vue2Instance | undefined
+    if (child) {
+      if (!isOther(child._uid)) ofInstance(child, parent)
+      return
+    }
+    const elm = vnode.elm as Node | undefined
+    if (elm instanceof Element && parent && !parent.contains(elm)) {
+      target.push(elm)
+    }
+    for (const item of vnode.children ?? []) ofVNode(item, elm ?? null)
+  }
+  const ofInstance = (vm: Vue2Instance, parent: Node | null) => {
+    if (vm._vnode) ofVNode(vm._vnode, parent)
+    // Mounted by the component itself: `new Vue({ parent: this })`
+    for (const child of vm.$children) {
+      if (child.$vnode || isOther(child._uid)) continue
+      if (child.$el instanceof Element) target.push(child.$el)
+      ofInstance(child, null)
+    }
+  }
+  ofInstance(instance, null)
+}
+
 export const vue2Adapter: VueAdapter = {
   version: 2,
   h,
@@ -144,6 +177,11 @@ export const vue2Adapter: VueAdapter = {
       return null
     }
     return [el as Element | Text]
+  },
+  portalsOf(instance, isOther) {
+    const elements: Element[] = []
+    collectPortals(instance as Vue2Instance, isOther, elements)
+    return elements
   },
   mount(root, props, el, router) {
     const vm = new Vue({

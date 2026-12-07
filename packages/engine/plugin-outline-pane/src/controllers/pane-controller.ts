@@ -146,7 +146,7 @@ export class PaneController
     const notMyEvent = e.originalEvent.view?.document !== document
 
     if (!e.target || notMyEvent) {
-      e.target = document.elementFromPoint(e.canvasX!, e.canvasY!)
+      e.target = document.elementFromPoint(e.globalX, e.globalY)
     }
 
     // documentModel: the target document
@@ -256,7 +256,7 @@ export class PaneController
           undefined
         this.dwell.reset()
       }
-      return
+      return originLoc
     }
 
     this.indentTrack.reset()
@@ -317,13 +317,10 @@ export class PaneController
     if (!this._shell) {
       return false
     }
-    const rect = this._shell.getBoundingClientRect()
-    return (
-      e.globalY >= rect.top &&
-      e.globalY <= rect.bottom &&
-      e.globalX >= rect.left &&
-      e.globalX <= rect.right
-    )
+    // the tree itself: neither what floats over it nor the blank below it, the
+    // settings pane's place while the outline stands in for it
+    const target = document.elementFromPoint(e.globalX, e.globalY)
+    return target !== this._shell && this._shell.contains(target)
   }
 
   /**

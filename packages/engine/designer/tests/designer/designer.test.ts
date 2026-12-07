@@ -80,13 +80,13 @@ describe('Designer', () => {
         new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
       )
 
-      fireEvent.mouseMove(document, { clientX: 108, clientY: 108 })
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 108, clientY: 108 })
       expect(dragStartMockFn).toHaveBeenCalledTimes(1)
       expect(dragStartMockFn2).toHaveBeenCalledTimes(1)
       expect(dragMockFn).toHaveBeenCalledTimes(1)
       expect(dragMockFn2).toHaveBeenCalledTimes(1)
 
-      fireEvent.mouseMove(document, { clientX: 110, clientY: 110 })
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 110, clientY: 110 })
       expect(dragMockFn).toHaveBeenCalledTimes(2)
       expect(dragMockFn2).toHaveBeenCalledTimes(2)
 
@@ -156,13 +156,13 @@ describe('Designer', () => {
         new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
       )
 
-      fireEvent.mouseMove(document, { clientX: 108, clientY: 108 })
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 108, clientY: 108 })
       expect(dragStartMockFn).toHaveBeenCalledTimes(1)
       expect(dragStartMockFn2).toHaveBeenCalledTimes(1)
       expect(dragMockFn).toHaveBeenCalledTimes(1)
       expect(dragMockFn2).toHaveBeenCalledTimes(1)
 
-      fireEvent.mouseMove(document, { clientX: 110, clientY: 110 })
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 110, clientY: 110 })
       expect(dragMockFn).toHaveBeenCalledTimes(2)
       expect(dragMockFn2).toHaveBeenCalledTimes(2)
 
