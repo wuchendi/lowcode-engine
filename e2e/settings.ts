@@ -33,9 +33,16 @@ export function lookAtSettings(page: Page, id: string, select = true) {
   return page.evaluate(
     async ({ id, select }) => {
       const doc = window.LowCodeEngine.project.currentDocument
-      // the pane follows
       const frames = async () => {
         for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
+      }
+      // the pane follows, on a slow machine many frames later
+      const until = async (what: string, done: () => boolean | undefined) => {
+        const end = Date.now() + 10_000
+        while (!done()) {
+          if (Date.now() > end) throw new Error(what)
+          await new Promise(requestAnimationFrame)
+        }
       }
       const pane = () => {
         const element = document.querySelector('.lc-settings-main')
@@ -48,7 +55,17 @@ export function lookAtSettings(page: Page, id: string, select = true) {
             '.lc-settings-tab-pane .ant-collapse-item:not(.ant-collapse-item-active) > .ant-collapse-header',
           ),
         ].find((header) => header.offsetParent)
-      if (select) doc.getNodeById(id).select()
+      if (select && doc.selection.selected.join() !== id) {
+        // the settings of another node are other elements
+        const shown = document.querySelector(
+          '.lc-settings-main .ant-tabs-tabpane-active > *',
+        )
+        doc.getNodeById(id).select()
+        await until(
+          `The settings do not follow to ${id}`,
+          () => !shown?.isConnected,
+        )
+      }
       await frames()
       if (doc.selection.selected.join() !== id)
         throw new Error(`${id} is not selected`)
@@ -58,14 +75,23 @@ export function lookAtSettings(page: Page, id: string, select = true) {
       ]
       const count = tabs().length
       for (let i = 0; i < count; i++) {
-        tabs()[i].click()
+        const tab = tabs()[i]
+        tab.click()
+        await until(`Tab ${tab.innerText} did not open`, () =>
+          tabs()[i]?.classList.contains('ant-tabs-tab-active'),
+        )
         await frames()
-        if (!tabs()[i].classList.contains('ant-tabs-tab-active'))
-          throw new Error(`Tab ${tabs()[i].innerText} did not open`)
         // an opened group leaves the list, and may show another one
         for (let header = closed(), n = 0; header; header = closed()) {
           if (n++ > 100) throw new Error(`${header.innerText} did not open`)
+          const group = header.parentElement
           header.click()
+          await until(
+            `${header.innerText} did not open`,
+            () =>
+              !group?.isConnected ||
+              group.classList.contains('ant-collapse-item-active'),
+          )
           await frames()
         }
         fields += [
