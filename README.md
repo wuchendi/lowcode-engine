@@ -145,6 +145,13 @@ pnpm test:e2e             # Playwright checks of the designer build
 scripts, the tests, the material meta generator, CI, releases and deploying
 the designer. [AGENTS.md](./AGENTS.md) holds the rules for coding agents.
 
+## Acknowledgements
+
+This project started from
+[alibaba/lowcode-engine](https://github.com/alibaba/lowcode-engine) and its
+plugins (MIT License, Copyright (c) 2021 Alibaba). Thanks to its authors and
+contributors.
+
 ## License
 
 [MIT](./LICENSE)
