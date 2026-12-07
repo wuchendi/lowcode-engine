@@ -39,7 +39,11 @@ export default defineConfig(({ mode }) => {
         fileName: () => `js/${bundle.file}.js`,
         cssFileName: `css/${bundle.file}`,
       },
-      rolldownOptions: { output: { exports: 'named' } },
+      rolldownOptions: {
+        output: { exports: 'named' },
+        // The "use client" of React packages means nothing in a browser bundle
+        checks: { moduleLevelDirective: false },
+      },
     },
   }
 })
