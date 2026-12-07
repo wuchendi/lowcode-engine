@@ -149,9 +149,9 @@ the designer. [AGENTS.md](./AGENTS.md) holds the rules for coding agents.
 
 This project started from
 [alibaba/lowcode-engine](https://github.com/alibaba/lowcode-engine) and its
-plugins (MIT License, Copyright (c) 2021 Alibaba). Thanks to its authors and
-contributors.
+plugins (MIT License, see [LICENSE.third-party](./LICENSE.third-party)).
+Thanks to its authors and contributors.
 
 ## License
 
-[MIT](./LICENSE)
+[AGPL-3.0](./LICENSE), Copyright (C) 2026-present wudi

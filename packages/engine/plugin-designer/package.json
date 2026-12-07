@@ -15,7 +15,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/engine/plugin-designer"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {

@@ -159,4 +159,4 @@ missing, a variable or not in `exportNames` is left out, with a warning.
 
 ## License
 
-[MIT](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)
+[AGPL-3.0](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)

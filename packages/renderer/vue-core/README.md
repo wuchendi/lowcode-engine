@@ -99,4 +99,4 @@ and builds test components that work on both versions.
 
 ## License
 
-[MIT](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)
+[AGPL-3.0](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)

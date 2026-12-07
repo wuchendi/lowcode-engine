@@ -1,7 +1,15 @@
+Parts of this software derive from the projects below, which were released
+under the MIT License. Their copyright and permission notice follows; the
+software as a whole is licensed under the GNU Affero General Public License
+version 3 (see LICENSE).
+
+- alibaba/lowcode-engine and its plugins: https://github.com/alibaba/lowcode-engine
+- cdLab996 Vue plugins and setters: https://github.com/cdLab996
+
 MIT License
 
 Copyright (c) 2021 Alibaba
-Copyright (c) 2026-present wudi
+Copyright (c) 2023-PRESENT cdLab996 <https://github.com/cdLab996>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

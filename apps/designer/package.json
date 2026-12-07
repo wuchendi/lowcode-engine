@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Designer for the LowCode Engine running the Vue 2.7, Vue 3 or React renderer (?runtime=vue2|vue3|react).",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi",
   "scripts": {
     "build": "vite build",

@@ -123,4 +123,4 @@ The designer app (`pnpm dev`) serves the build from `/runtime/setters/`.
 
 ## License
 
-[MIT](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)
+[AGPL-3.0](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)

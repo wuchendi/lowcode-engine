@@ -59,4 +59,4 @@ property: `type`, `title`, `required`, `default`, `enum`, `readOnly`,
 
 ## License
 
-[MIT](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)
+[AGPL-3.0](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)
