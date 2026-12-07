@@ -1,8 +1,14 @@
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { strFromU8, unzipSync } from 'fflate'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { runCli } from '../src/run-cli'
 import { packages, project } from './fixtures'
 
@@ -20,6 +26,10 @@ beforeEach(() => {
   logs = []
   writeFileSync(join(dir, 'schema.json'), JSON.stringify(project))
   writeFileSync(join(dir, 'assets.json'), JSON.stringify({ packages }))
+})
+
+afterEach(() => {
+  rmSync(dir, { recursive: true, force: true })
 })
 
 describe('lowcode-codegen', () => {
