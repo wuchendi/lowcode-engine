@@ -970,7 +970,7 @@ const meta = {
         'zh-CN': '表格 Column',
         'en-US': 'Table Column',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/table-column.webp',
       schema: {
         componentName: 'Table.Column',
       },

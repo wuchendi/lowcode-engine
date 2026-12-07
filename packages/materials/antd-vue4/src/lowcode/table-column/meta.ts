@@ -88,7 +88,7 @@ const meta = {
         'zh-CN': '表格 TableColumn',
         'en-US': 'Table TableColumn',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/table-column.webp',
       schema: {
         componentName: 'ATableColumn',
         props: {},

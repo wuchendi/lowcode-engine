@@ -190,7 +190,7 @@ const meta = {
         'zh-CN': '侧边导航 SidebarItem',
         'en-US': 'Sidebar SidebarItem',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/sidebar-item.webp',
       schema: {
         componentName: 'VanSidebarItem',
         props: {

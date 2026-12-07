@@ -278,7 +278,7 @@ const meta = {
         'zh-CN': '时间线 TimelineItem',
         'en-US': 'Timeline TimelineItem',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/timeline-item.webp',
       schema: {
         componentName: 'ElTimelineItem',
         props: {},

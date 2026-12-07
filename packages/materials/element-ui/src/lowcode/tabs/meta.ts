@@ -267,7 +267,7 @@ const meta = {
         'zh-CN': '标签页',
         'en-US': 'Tabs',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/tabs.webp',
       schema: {
         componentName: 'ElTabs',
         props: {

@@ -112,7 +112,7 @@ const meta = {
         'zh-CN': '选择器 Option',
         'en-US': 'Select Option',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/option.webp',
       schema: {
         componentName: 'ElOption',
         props: {

@@ -80,7 +80,7 @@ const meta = {
         'zh-CN': '标签页 TabPane',
         'en-US': 'Tabs TabPane',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/tabs-tab-pane.webp',
       schema: {
         componentName: 'ATabsTabPane',
         props: {

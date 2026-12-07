@@ -218,7 +218,7 @@ const meta = {
         'zh-CN': '步骤条',
         'en-US': 'Steps',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/steps.webp',
       schema: {
         componentName: 'ASteps',
         props: {

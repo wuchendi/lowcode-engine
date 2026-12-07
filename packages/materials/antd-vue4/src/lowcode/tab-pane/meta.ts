@@ -113,7 +113,7 @@ const meta = {
         'zh-CN': '标签页 TabPane',
         'en-US': 'Tabs TabPane',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/tab-pane.webp',
       schema: {
         componentName: 'ATabPane',
         props: {

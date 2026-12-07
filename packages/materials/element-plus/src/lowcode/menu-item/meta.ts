@@ -137,7 +137,7 @@ const meta = {
         'zh-CN': '菜单 MenuItem',
         'en-US': 'Menu MenuItem',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/menu-item.webp',
       schema: {
         componentName: 'ElMenuItem',
         props: {

@@ -159,7 +159,7 @@ const meta = {
         'zh-CN': '步骤条 Step',
         'en-US': 'Steps Step',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/step.webp',
       schema: {
         componentName: 'ElStep',
         props: {},

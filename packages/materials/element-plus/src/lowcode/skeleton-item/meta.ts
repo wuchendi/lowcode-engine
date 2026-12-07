@@ -103,7 +103,7 @@ const meta = {
         'zh-CN': '骨架屏 SkeletonItem',
         'en-US': 'Skeleton SkeletonItem',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/skeleton-item.webp',
       schema: {
         componentName: 'ElSkeletonItem',
         props: {},

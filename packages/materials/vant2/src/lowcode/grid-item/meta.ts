@@ -219,7 +219,7 @@ const meta = {
         'zh-CN': '宫格 GridItem',
         'en-US': 'Grid GridItem',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/grid-item.webp',
       schema: {
         componentName: 'VanGridItem',
         props: {
