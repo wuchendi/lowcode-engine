@@ -108,12 +108,27 @@ const meta = {
         'zh-CN': '徽标数 BadgeRibbon',
         'en-US': 'Badge BadgeRibbon',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/badge-ribbon.webp',
       schema: {
         componentName: 'ABadgeRibbon',
         props: {
-          text: '徽标数',
+          text: '标签',
         },
+        children: [
+          {
+            componentName: 'ACard',
+            props: {
+              title: '卡片',
+            },
+            children: [
+              {
+                componentName: 'div',
+                props: {},
+                children: '卡片内容',
+              },
+            ],
+          },
+        ],
       },
     },
   ],

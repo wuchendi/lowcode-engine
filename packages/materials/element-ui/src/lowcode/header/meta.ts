@@ -59,10 +59,10 @@ const meta = {
         'zh-CN': '布局容器 Header',
         'en-US': 'Container Header',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/header.webp',
       schema: {
         componentName: 'ElHeader',
-        props: {},
+        children: 'Header',
       },
     },
   ],

@@ -205,10 +205,24 @@ const meta = {
         'zh-CN': '弹性布局',
         'en-US': 'Flex',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/flex.webp',
       schema: {
         componentName: 'AFlex',
-        props: {},
+        props: {
+          gap: 'small',
+        },
+        children: [
+          {
+            componentName: 'AButton',
+            props: {},
+            children: '按钮一',
+          },
+          {
+            componentName: 'AButton',
+            props: {},
+            children: '按钮二',
+          },
+        ],
       },
     },
   ],

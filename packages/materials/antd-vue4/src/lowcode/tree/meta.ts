@@ -753,10 +753,31 @@ const meta = {
         'zh-CN': '树形控件',
         'en-US': 'Tree',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/tree.webp',
       schema: {
         componentName: 'ATree',
-        props: {},
+        props: {
+          treeData: [
+            {
+              title: '节点一',
+              value: '1',
+              key: '1',
+              children: [
+                {
+                  title: '子节点',
+                  value: '1-1',
+                  key: '1-1',
+                },
+              ],
+            },
+            {
+              title: '节点二',
+              value: '2',
+              key: '2',
+            },
+          ],
+          defaultExpandAll: true,
+        },
       },
     },
   ],

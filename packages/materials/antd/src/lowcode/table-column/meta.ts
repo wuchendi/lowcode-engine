@@ -973,6 +973,10 @@ const meta = {
       screenshot: './screenshots/table-column.webp',
       schema: {
         componentName: 'Table.Column',
+        props: {
+          title: '列',
+          dataIndex: 'name',
+        },
       },
     },
   ],

@@ -142,10 +142,26 @@ const meta = {
         'zh-CN': '分隔面板 beta',
         'en-US': 'Splitter',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/splitter.webp',
       schema: {
         componentName: 'ElSplitter',
-        props: {},
+        props: {
+          style: {
+            height: '120px',
+          },
+        },
+        children: [
+          {
+            componentName: 'ElSplitterPanel',
+            props: {},
+            children: '面板一',
+          },
+          {
+            componentName: 'ElSplitterPanel',
+            props: {},
+            children: '面板二',
+          },
+        ],
       },
     },
   ],

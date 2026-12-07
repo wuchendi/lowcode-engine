@@ -79,10 +79,30 @@ const meta = {
         'zh-CN': '输入框 InputGroup',
         'en-US': 'Input InputGroup',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/input-group.webp',
       schema: {
         componentName: 'AInputGroup',
-        props: {},
+        props: {
+          compact: true,
+        },
+        children: [
+          {
+            componentName: 'AInput',
+            props: {
+              style: {
+                width: '50%',
+              },
+            },
+          },
+          {
+            componentName: 'AInput',
+            props: {
+              style: {
+                width: '50%',
+              },
+            },
+          },
+        ],
       },
     },
   ],

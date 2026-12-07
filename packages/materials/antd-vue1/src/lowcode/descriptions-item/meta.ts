@@ -79,10 +79,13 @@ const meta = {
         'zh-CN': '描述列表 Item',
         'en-US': 'Descriptions Item',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/descriptions-item.webp',
       schema: {
         componentName: 'ADescriptionsItem',
-        props: {},
+        props: {
+          label: '名称',
+        },
+        children: '内容',
       },
     },
   ],

@@ -269,10 +269,28 @@ const meta = {
         'zh-CN': '描述列表',
         'en-US': 'Descriptions',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/descriptions.webp',
       schema: {
         componentName: 'ElDescriptions',
-        props: {},
+        props: {
+          title: '描述列表',
+        },
+        children: [
+          {
+            componentName: 'ElDescriptionsItem',
+            props: {
+              label: '名称',
+            },
+            children: '内容',
+          },
+          {
+            componentName: 'ElDescriptionsItem',
+            props: {
+              label: '状态',
+            },
+            children: '正常',
+          },
+        ],
       },
     },
   ],

@@ -220,9 +220,19 @@ const meta = {
         'zh-CN': '悬浮按钮 Group',
         'en-US': 'FloatButton Group',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/float-button-group.webp',
       schema: {
         componentName: 'FloatButton.Group',
+        children: [
+          {
+            componentName: 'FloatButton',
+            props: {},
+          },
+          {
+            componentName: 'FloatButton',
+            props: {},
+          },
+        ],
       },
     },
   ],

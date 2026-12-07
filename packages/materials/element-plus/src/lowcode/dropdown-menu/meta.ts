@@ -49,19 +49,13 @@ const meta = {
         children: [
           {
             componentName: 'ElDropdownItem',
-            props: {
-              title: '筛选',
-              options: [
-                {
-                  text: '全部',
-                  value: 0,
-                },
-                {
-                  text: '新款',
-                  value: 1,
-                },
-              ],
-            },
+            props: {},
+            children: '菜单一',
+          },
+          {
+            componentName: 'ElDropdownItem',
+            props: {},
+            children: '菜单二',
           },
         ],
       },

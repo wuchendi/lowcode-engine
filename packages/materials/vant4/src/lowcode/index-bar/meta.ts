@@ -191,10 +191,35 @@ const meta = {
         'zh-CN': '索引栏',
         'en-US': 'IndexBar',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/index-bar.webp',
       schema: {
         componentName: 'VanIndexBar',
-        props: {},
+        children: [
+          {
+            componentName: 'VanIndexAnchor',
+            props: {
+              index: 'A',
+            },
+          },
+          {
+            componentName: 'VanCell',
+            props: {
+              title: '文本',
+            },
+          },
+          {
+            componentName: 'VanIndexAnchor',
+            props: {
+              index: 'B',
+            },
+          },
+          {
+            componentName: 'VanCell',
+            props: {
+              title: '文本',
+            },
+          },
+        ],
       },
     },
   ],

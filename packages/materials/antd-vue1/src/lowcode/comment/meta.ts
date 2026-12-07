@@ -133,10 +133,14 @@ const meta = {
         'zh-CN': '评论',
         'en-US': 'Comment',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/comment.webp',
       schema: {
         componentName: 'AComment',
-        props: {},
+        props: {
+          author: '张三',
+          content: '这是一条评论',
+          datetime: '刚刚',
+        },
       },
     },
   ],

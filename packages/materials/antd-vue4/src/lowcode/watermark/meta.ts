@@ -214,10 +214,24 @@ const meta = {
         'zh-CN': '水印',
         'en-US': 'Watermark',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/watermark.webp',
       schema: {
         componentName: 'AWatermark',
-        props: {},
+        props: {
+          content: '水印',
+        },
+        children: [
+          {
+            componentName: 'div',
+            props: {
+              style: {
+                height: '120px',
+                padding: '16px',
+              },
+            },
+            children: '内容',
+          },
+        ],
       },
     },
   ],

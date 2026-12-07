@@ -153,10 +153,13 @@ const meta = {
         'zh-CN': '折叠面板 CollapsePanel',
         'en-US': 'Collapse CollapsePanel',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/collapse-panel.webp',
       schema: {
         componentName: 'ACollapsePanel',
-        props: {},
+        props: {
+          header: '面板',
+        },
+        children: '内容',
       },
     },
   ],

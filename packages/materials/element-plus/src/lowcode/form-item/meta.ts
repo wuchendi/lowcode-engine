@@ -323,8 +323,15 @@ const meta = {
       screenshot: './screenshots/form-item.webp',
       schema: {
         componentName: 'ElFormItem',
-        props: {},
-        children: '表单',
+        props: {
+          label: '名称',
+        },
+        children: [
+          {
+            componentName: 'ElInput',
+            props: {},
+          },
+        ],
       },
     },
   ],

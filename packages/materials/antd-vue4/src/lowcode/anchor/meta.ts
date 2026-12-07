@@ -363,10 +363,24 @@ const meta = {
         'zh-CN': '锚点',
         'en-US': 'Anchor',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/anchor.webp',
       schema: {
         componentName: 'AAnchor',
-        props: {},
+        props: {
+          affix: false,
+          items: [
+            {
+              key: '1',
+              href: '#a',
+              title: '锚点一',
+            },
+            {
+              key: '2',
+              href: '#b',
+              title: '锚点二',
+            },
+          ],
+        },
       },
     },
   ],

@@ -505,10 +505,12 @@ const meta = {
         'zh-CN': '分页',
         'en-US': 'Pagination',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/pagination.webp',
       schema: {
         componentName: 'ElPagination',
-        props: {},
+        props: {
+          total: 50,
+        },
       },
     },
   ],

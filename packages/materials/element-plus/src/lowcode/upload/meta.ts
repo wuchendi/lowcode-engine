@@ -685,8 +685,13 @@ const meta = {
       screenshot: './screenshots/upload.webp',
       schema: {
         componentName: 'ElUpload',
-        props: {},
-        children: '上传',
+        children: [
+          {
+            componentName: 'ElButton',
+            props: {},
+            children: '点击上传',
+          },
+        ],
       },
     },
   ],

@@ -233,10 +233,13 @@ const meta = {
         'zh-CN': '页头',
         'en-US': 'PageHeader',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/page-header.webp',
       schema: {
         componentName: 'APageHeader',
-        props: {},
+        props: {
+          title: '页面标题',
+          subTitle: '副标题',
+        },
       },
     },
   ],

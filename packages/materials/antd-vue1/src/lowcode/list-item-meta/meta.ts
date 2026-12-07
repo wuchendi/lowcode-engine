@@ -109,10 +109,13 @@ const meta = {
         'zh-CN': '列表 Meta',
         'en-US': 'List Meta',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/list-item-meta.webp',
       schema: {
         componentName: 'AListItemMeta',
-        props: {},
+        props: {
+          title: '标题',
+          description: '描述',
+        },
       },
     },
   ],

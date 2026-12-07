@@ -54,10 +54,21 @@ const meta = {
         'zh-CN': '轮播 SwipeItem',
         'en-US': 'Swipe SwipeItem',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/swipe-item.webp',
       schema: {
         componentName: 'VanSwipeItem',
-        props: {},
+        children: [
+          {
+            componentName: 'div',
+            props: {
+              style: {
+                height: '150px',
+                background: '#99a9bf',
+              },
+            },
+            children: '1',
+          },
+        ],
       },
     },
   ],

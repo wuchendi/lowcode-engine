@@ -143,7 +143,7 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanStep',
-        props: {},
+        children: '步骤',
       },
     },
   ],

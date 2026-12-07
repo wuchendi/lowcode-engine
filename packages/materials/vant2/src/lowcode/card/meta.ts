@@ -386,17 +386,15 @@ const meta = {
         'zh-CN': '商品卡片',
         'en-US': 'Card',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/card.webp',
       schema: {
         componentName: 'VanCard',
-        props: {},
-        children: [
-          {
-            componentName: 'div',
-            props: {},
-            children: '卡片内容',
-          },
-        ],
+        props: {
+          title: '商品名称',
+          desc: '描述信息',
+          price: '2.00',
+          num: 2,
+        },
       },
     },
   ],

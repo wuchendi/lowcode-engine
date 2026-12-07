@@ -127,10 +127,22 @@ const meta = {
         'zh-CN': '间距 Compact',
         'en-US': 'Space Compact',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/compact.webp',
       schema: {
         componentName: 'ACompact',
-        props: {},
+        children: [
+          {
+            componentName: 'AInput',
+            props: {},
+          },
+          {
+            componentName: 'AButton',
+            props: {
+              type: 'primary',
+            },
+            children: '提交',
+          },
+        ],
       },
     },
   ],

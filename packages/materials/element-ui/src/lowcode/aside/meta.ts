@@ -59,10 +59,10 @@ const meta = {
         'zh-CN': '布局容器 Aside',
         'en-US': 'Container Aside',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/aside.webp',
       schema: {
         componentName: 'ElAside',
-        props: {},
+        children: 'Aside',
       },
     },
   ],

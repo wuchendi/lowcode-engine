@@ -218,10 +218,20 @@ const meta = {
         'zh-CN': '联系人列表',
         'en-US': 'ContactList',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/contact-list.webp',
       schema: {
         componentName: 'VanContactList',
-        props: {},
+        props: {
+          modelValue: '1',
+          list: [
+            {
+              id: '1',
+              name: '张三',
+              tel: '13000000000',
+              isDefault: true,
+            },
+          ],
+        },
       },
     },
   ],

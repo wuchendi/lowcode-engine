@@ -516,10 +516,16 @@ const meta = {
         'zh-CN': '上传',
         'en-US': 'Upload',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/upload.webp',
       schema: {
         componentName: 'AUpload',
-        props: {},
+        children: [
+          {
+            componentName: 'AButton',
+            props: {},
+            children: '点击上传',
+          },
+        ],
       },
     },
   ],

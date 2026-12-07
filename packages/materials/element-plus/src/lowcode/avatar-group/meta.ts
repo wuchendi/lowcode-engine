@@ -357,10 +357,21 @@ const meta = {
         'zh-CN': '头像 AvatarGroup',
         'en-US': 'Avatar AvatarGroup',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/avatar-group.webp',
       schema: {
         componentName: 'ElAvatarGroup',
-        props: {},
+        children: [
+          {
+            componentName: 'ElAvatar',
+            props: {},
+            children: 'A',
+          },
+          {
+            componentName: 'ElAvatar',
+            props: {},
+            children: 'B',
+          },
+        ],
       },
     },
   ],

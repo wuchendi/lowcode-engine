@@ -85,7 +85,13 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AListItem',
-        props: {},
+        children: [
+          {
+            componentName: 'div',
+            props: {},
+            children: '列表项',
+          },
+        ],
       },
     },
   ],

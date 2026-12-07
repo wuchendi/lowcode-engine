@@ -205,10 +205,15 @@ const meta = {
         'zh-CN': '文本省略',
         'en-US': 'TextEllipsis',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/text-ellipsis.webp',
       schema: {
         componentName: 'VanTextEllipsis',
-        props: {},
+        props: {
+          content:
+            '这是一段很长的文本，超出一行的部分会省略，点击可以展开全部内容',
+          expandText: '展开',
+          collapseText: '收起',
+        },
       },
     },
   ],

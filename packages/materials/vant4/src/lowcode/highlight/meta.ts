@@ -210,11 +210,12 @@ const meta = {
         'zh-CN': '高亮文本',
         'en-US': 'Highlight',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/highlight.webp',
       schema: {
         componentName: 'VanHighlight',
         props: {
-          keywords: '',
+          keywords: '高亮',
+          sourceString: '这是一段高亮文本',
         },
       },
     },

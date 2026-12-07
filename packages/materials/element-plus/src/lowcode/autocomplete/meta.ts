@@ -732,7 +732,16 @@ const meta = {
       screenshot: './screenshots/autocomplete.webp',
       schema: {
         componentName: 'ElAutocomplete',
-        props: {},
+        props: {
+          fetchSuggestions: [
+            {
+              value: '选项一',
+            },
+            {
+              value: '选项二',
+            },
+          ],
+        },
       },
     },
   ],

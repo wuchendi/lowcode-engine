@@ -102,10 +102,13 @@ const meta = {
         'zh-CN': '折叠面板 CollapseItem',
         'en-US': 'Collapse CollapseItem',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/collapse-item.webp',
       schema: {
         componentName: 'ElCollapseItem',
-        props: {},
+        props: {
+          title: '面板',
+        },
+        children: '内容',
       },
     },
   ],

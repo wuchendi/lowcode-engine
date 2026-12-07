@@ -259,10 +259,13 @@ const meta = {
         'zh-CN': '骨架屏',
         'en-US': 'Skeleton',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/skeleton.webp',
       schema: {
         componentName: 'VanSkeleton',
-        props: {},
+        props: {
+          title: true,
+          row: 3,
+        },
       },
     },
   ],

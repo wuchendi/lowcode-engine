@@ -91,7 +91,10 @@ const meta = {
       screenshot: './screenshots/table-column.webp',
       schema: {
         componentName: 'ATableColumn',
-        props: {},
+        props: {
+          title: '列',
+          dataIndex: 'name',
+        },
       },
     },
   ],

@@ -349,10 +349,13 @@ const meta = {
         'zh-CN': '分段控制器',
         'en-US': 'Segmented',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/segmented.webp',
       schema: {
         componentName: 'ElSegmented',
-        props: {},
+        props: {
+          modelValue: '选项一',
+          options: ['选项一', '选项二'],
+        },
       },
     },
   ],

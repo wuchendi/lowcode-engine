@@ -240,6 +240,24 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'Masonry',
+        props: {
+          columns: 2,
+          gutter: 16,
+          items: [
+            {
+              key: '1',
+              children: '内容一',
+            },
+            {
+              key: '2',
+              children: '内容二',
+            },
+            {
+              key: '3',
+              children: '内容三',
+            },
+          ],
+        },
       },
     },
   ],

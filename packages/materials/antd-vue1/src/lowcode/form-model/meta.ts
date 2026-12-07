@@ -266,10 +266,23 @@ const meta = {
         'zh-CN': '表单',
         'en-US': 'FormModel',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/form-model.webp',
       schema: {
         componentName: 'AFormModel',
-        props: {},
+        children: [
+          {
+            componentName: 'AFormModelItem',
+            props: {
+              label: '名称',
+            },
+            children: [
+              {
+                componentName: 'AInput',
+                props: {},
+              },
+            ],
+          },
+        ],
       },
     },
   ],

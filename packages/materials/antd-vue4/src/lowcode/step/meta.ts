@@ -170,7 +170,9 @@ const meta = {
       screenshot: './screenshots/step.webp',
       schema: {
         componentName: 'AStep',
-        props: {},
+        props: {
+          title: '步骤',
+        },
       },
     },
   ],

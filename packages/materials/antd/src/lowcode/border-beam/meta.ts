@@ -289,6 +289,14 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'BorderBeam',
+        children: [
+          {
+            componentName: 'Card',
+            props: {
+              title: '卡片',
+            },
+          },
+        ],
       },
     },
   ],

@@ -100,10 +100,13 @@ const meta = {
         'zh-CN': '卡片 CardMeta',
         'en-US': 'Card CardMeta',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/card-meta.webp',
       schema: {
         componentName: 'ACardMeta',
-        props: {},
+        props: {
+          title: '标题',
+          description: '描述',
+        },
       },
     },
   ],

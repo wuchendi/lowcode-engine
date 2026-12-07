@@ -509,10 +509,18 @@ const meta = {
         'zh-CN': '表单 FormItem',
         'en-US': 'Form FormItem',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/form-item.webp',
       schema: {
         componentName: 'AFormItem',
-        props: {},
+        props: {
+          label: '名称',
+        },
+        children: [
+          {
+            componentName: 'AInput',
+            props: {},
+          },
+        ],
       },
     },
   ],

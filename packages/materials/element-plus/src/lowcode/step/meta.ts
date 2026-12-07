@@ -162,7 +162,9 @@ const meta = {
       screenshot: './screenshots/step.webp',
       schema: {
         componentName: 'ElStep',
-        props: {},
+        props: {
+          title: '步骤',
+        },
       },
     },
   ],

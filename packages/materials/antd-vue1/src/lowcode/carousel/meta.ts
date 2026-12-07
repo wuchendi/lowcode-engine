@@ -190,11 +190,43 @@ const meta = {
         'zh-CN': '走马灯',
         'en-US': 'Carousel',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/carousel.webp',
       schema: {
         componentName: 'ACarousel',
-        props: {},
-        children: [],
+        children: [
+          {
+            componentName: 'div',
+            props: {},
+            children: [
+              {
+                componentName: 'div',
+                props: {
+                  style: {
+                    height: '150px',
+                    background: '#99a9bf',
+                  },
+                },
+                children: '1',
+              },
+            ],
+          },
+          {
+            componentName: 'div',
+            props: {},
+            children: [
+              {
+                componentName: 'div',
+                props: {
+                  style: {
+                    height: '150px',
+                    background: '#d3dce6',
+                  },
+                },
+                children: '2',
+              },
+            ],
+          },
+        ],
       },
     },
   ],

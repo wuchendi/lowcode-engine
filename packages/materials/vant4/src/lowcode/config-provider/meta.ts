@@ -195,7 +195,14 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanConfigProvider',
-        props: {},
+        children: [
+          {
+            componentName: 'VanButton',
+            props: {
+              text: '按钮',
+            },
+          },
+        ],
       },
     },
   ],

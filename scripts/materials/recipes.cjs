@@ -68,9 +68,169 @@ const LAYOUT = {
 const DRAGGER_ICON = { fontSize: '48px', color: '#1677ff' }
 const DRAGGER_TEXT = '点击或拖拽文件到此区域上传'
 
+const box = (children, style) => ({
+  componentName: 'div',
+  props: style ? { style } : {},
+  children,
+})
+const PANE = { height: '120px', padding: '16px' }
+const SLIDES = [
+  ['1', '#99a9bf'],
+  ['2', '#d3dce6'],
+].map(([text, background]) => box(text, { height: '150px', background }))
+
+/** Snippets of the libraries of one family. */
+const ANTD_VUE = {
+  Tree: () => ({ props: { treeData: TREE, defaultExpandAll: true } }),
+  Descriptions: (node) => ({
+    props: { title: '描述列表' },
+    children: [
+      node('DescriptionsItem', { label: '名称' }, '内容'),
+      node('DescriptionsItem', { label: '状态' }, '正常'),
+    ],
+  }),
+  DescriptionsItem: () => ({ props: { label: '名称' }, children: '内容' }),
+  Upload: (node) => ({ children: [node('Button', {}, '点击上传')] }),
+  Comment: () => ({
+    props: { author: '张三', content: '这是一条评论', datetime: '刚刚' },
+  }),
+  PageHeader: () => ({ props: { title: '页面标题', subTitle: '副标题' } }),
+  InputGroup: (node) => ({
+    props: { compact: true },
+    children: [
+      node('Input', { style: { width: '50%' } }),
+      node('Input', { style: { width: '50%' } }),
+    ],
+  }),
+  // the slides take the style of their root
+  Carousel: () => ({ children: SLIDES.map((slide) => box([slide])) }),
+  FormItem: (node) => ({
+    props: { label: '名称' },
+    children: [node('Input', {})],
+  }),
+  CardMeta: () => ({ props: { title: '标题', description: '描述' } }),
+  ListItemMeta: () => ({ props: { title: '标题', description: '描述' } }),
+  ListItem: () => ({ children: [box('列表项')] }),
+  CollapsePanel: () => ({ props: { header: '面板' }, children: '内容' }),
+  TableColumn: () => ({ props: { title: '列', dataIndex: 'name' } }),
+}
+const ELEMENT = {
+  Descriptions: ANTD_VUE.Descriptions,
+  DescriptionsItem: ANTD_VUE.DescriptionsItem,
+  FormItem: ANTD_VUE.FormItem,
+  Upload: ANTD_VUE.Upload,
+  Step: () => ({ props: { title: '步骤' } }),
+  TableColumn: () => ({ props: { prop: 'name', label: '列' } }),
+  DropdownMenu: (node) => ({
+    children: [
+      node('DropdownItem', {}, '菜单一'),
+      node('DropdownItem', {}, '菜单二'),
+    ],
+  }),
+}
+const VANT = {
+  Field: () => ({ props: { label: '名称', placeholder: '请输入' } }),
+  IndexBar: (node) => ({
+    children: ['A', 'B'].flatMap((index) => [
+      node('IndexAnchor', { index }),
+      node('Cell', { title: '文本' }),
+    ]),
+  }),
+  Skeleton: () => ({ props: { title: true, row: 3 } }),
+  Step: () => ({ children: '步骤' }),
+  SwipeItem: () => ({ children: [SLIDES[0]] }),
+  TabbarItem: () => ({ props: { icon: 'home-o' }, children: '标签' }),
+}
+const CONTACTS = [
+  { id: '1', name: '张三', tel: '13000000000', isDefault: true },
+]
+
 /** Snippets of one library, where the components of the same name differ. */
 const SNIPPETS = {
+  antd1: {
+    ...ANTD_VUE,
+    TreeDirectoryTree: ANTD_VUE.Tree,
+    Anchor: (node) => ({
+      props: { affix: false },
+      children: [
+        node('AnchorLink', { href: '#a', title: '锚点一' }),
+        node('AnchorLink', { href: '#b', title: '锚点二' }),
+      ],
+    }),
+    FormModel: (node) => ({
+      children: [node('FormModelItem', { label: '名称' }, [node('Input', {})])],
+    }),
+    StepsStep: () => ({ props: { title: '步骤' } }),
+  },
+  antd4: {
+    ...ANTD_VUE,
+    DirectoryTree: ANTD_VUE.Tree,
+    Anchor: () => ({
+      props: {
+        affix: false,
+        items: [
+          { key: '1', href: '#a', title: '锚点一' },
+          { key: '2', href: '#b', title: '锚点二' },
+        ],
+      },
+    }),
+    AvatarGroup: (node) => ({
+      children: [node('Avatar', {}, 'A'), node('Avatar', {}, 'B')],
+    }),
+    BadgeRibbon: (node) => ({
+      props: { text: '标签' },
+      children: [node('Card', { title: '卡片' }, [box('卡片内容')])],
+    }),
+    Flex: (node) => ({
+      props: { gap: 'small' },
+      children: [node('Button', {}, '按钮一'), node('Button', {}, '按钮二')],
+    }),
+    Compact: (node) => ({
+      children: [
+        node('Input', {}),
+        node('Button', { type: 'primary' }, '提交'),
+      ],
+    }),
+    FloatButtonGroup: (node) => ({
+      children: [node('FloatButton', {}), node('FloatButton', {})],
+    }),
+    Step: () => ({ props: { title: '步骤' } }),
+    Watermark: () => ({
+      props: { content: '水印' },
+      children: [box('内容', PANE)],
+    }),
+  },
+  'element-plus': {
+    ...ELEMENT,
+    Autocomplete: () => ({
+      props: { fetchSuggestions: [{ value: '选项一' }, { value: '选项二' }] },
+    }),
+    AvatarGroup: (node) => ({
+      children: [node('Avatar', {}, 'A'), node('Avatar', {}, 'B')],
+    }),
+    Pagination: () => ({ props: { total: 50 } }),
+    Segmented: () => ({
+      props: { modelValue: '选项一', options: ['选项一', '选项二'] },
+    }),
+    Splitter: (node) => ({
+      props: { style: { height: '120px' } },
+      children: [
+        node('SplitterPanel', {}, '面板一'),
+        node('SplitterPanel', {}, '面板二'),
+      ],
+    }),
+    Watermark: () => ({
+      props: { content: '水印' },
+      children: [box('内容', PANE)],
+    }),
+  },
   'element-ui': {
+    ...ELEMENT,
+    Aside: () => ({ children: 'Aside' }),
+    Header: () => ({ children: 'Header' }),
+    Footer: () => ({ children: 'Footer' }),
+    CollapseItem: () => ({ props: { title: '面板' }, children: '内容' }),
+    Statistic: () => ({ props: { title: '用户数', value: 1128 } }),
     // it finds a header among its children by the tag `el-header` only
     Container: (node) => ({
       props: { direction: 'vertical' },
@@ -81,12 +241,6 @@ const SNIPPETS = {
       ],
     }),
     Main: () => ({ props: {}, children: 'Main' }),
-    DropdownMenu: (node) => ({
-      children: [
-        node('DropdownItem', {}, '菜单一'),
-        node('DropdownItem', {}, '菜单二'),
-      ],
-    }),
     Icon: () => ({ props: { name: 'star-on', style: { fontSize: '24px' } } }),
     Scrollbar: () => ({
       props: { style: { height: '120px' } },
@@ -109,7 +263,29 @@ const SNIPPETS = {
       ],
     }),
   },
+  vant4: {
+    ...VANT,
+    ConfigProvider: (node) => ({
+      children: [node('Button', { text: '按钮' })],
+    }),
+    ContactList: () => ({ props: { modelValue: '1', list: CONTACTS } }),
+    Highlight: () => ({
+      props: { keywords: '高亮', sourceString: '这是一段高亮文本' },
+    }),
+    TextEllipsis: () => ({
+      props: {
+        content:
+          '这是一段很长的文本，超出一行的部分会省略，点击可以展开全部内容',
+        expandText: '展开',
+        collapseText: '收起',
+      },
+    }),
+  },
   vant2: {
+    ...VANT,
+    Card: () => ({
+      props: { title: '商品名称', desc: '描述信息', price: '2.00', num: 2 },
+    }),
     Dialog: () => ({
       props: { title: '标题', showCancelButton: true },
       children: [
@@ -1079,6 +1255,25 @@ exports.reactSnippet = (spec, specs) => {
       }
     case 'Watermark':
       return { props: { content: '水印' } }
+    case 'Upload':
+      return { children: list(node('Button', {}, '点击上传')) }
+    case 'BorderBeam':
+      return { children: list(node('Card', { title: '卡片' })) }
+    case 'FloatButton.Group':
+      return { children: list(node('FloatButton'), node('FloatButton')) }
+    case 'Table.Column':
+      return { props: { title: '列', dataIndex: 'name' } }
+    case 'Masonry':
+      return {
+        props: {
+          columns: 2,
+          gutter: 16,
+          items: ['内容一', '内容二', '内容三'].map((children, i) => ({
+            key: `${i + 1}`,
+            children,
+          })),
+        },
+      }
     default:
       return {}
   }

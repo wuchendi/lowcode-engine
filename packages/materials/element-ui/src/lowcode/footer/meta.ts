@@ -59,10 +59,10 @@ const meta = {
         'zh-CN': '布局容器 Footer',
         'en-US': 'Container Footer',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/footer.webp',
       schema: {
         componentName: 'ElFooter',
-        props: {},
+        children: 'Footer',
       },
     },
   ],

@@ -1081,10 +1081,13 @@ const meta = {
         'zh-CN': '输入框',
         'en-US': 'Field',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/field.webp',
       schema: {
         componentName: 'VanField',
-        props: {},
+        props: {
+          label: '名称',
+          placeholder: '请输入',
+        },
       },
     },
   ],

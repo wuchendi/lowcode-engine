@@ -285,10 +285,13 @@ const meta = {
         'zh-CN': '统计数值',
         'en-US': 'Statistic',
       },
-      screenshot: './screenshots/fallback.svg',
+      screenshot: './screenshots/statistic.webp',
       schema: {
         componentName: 'ElStatistic',
-        props: {},
+        props: {
+          title: '用户数',
+          value: 1128,
+        },
       },
     },
   ],

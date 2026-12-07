@@ -216,7 +216,10 @@ const meta = {
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanTabbarItem',
-        props: {},
+        props: {
+          icon: 'home-o',
+        },
+        children: '标签',
       },
     },
   ],
