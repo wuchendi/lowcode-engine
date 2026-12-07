@@ -104,3 +104,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [d] [**20261207-0452-element-plus-icons Element Plus icons chosen from a list**](20261207-0452-element-plus-icons.md) `P2`
 - [ ] [**20261207-0730-canvas-interaction Drops and clicks on the canvas hit what is under the mouse**](20261207-0730-canvas-interaction.md) `P1`
 - [ ] [**20261207-0730-page-data Viewing a page never changes it, exporting never loses data**](20261207-0730-page-data.md) `P1`
+- [ ] [**20261207-0809-pin-keeps-edits Pinning a pane keeps the canvas and the unsaved edits**](20261207-0809-pin-keeps-edits.md) `P0`
