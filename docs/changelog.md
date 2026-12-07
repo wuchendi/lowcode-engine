@@ -495,3 +495,8 @@ antd's Splitter keys its panels by index: rendering one conditionally before
 another remounts the latter. With the canvas in it, that reloaded the frame
 and lost unsaved edits. Keep the number of panels fixed and give a hidden one
 size 0.
+
+## 2026-12-07 10:47 [decision]
+
+A meta's `defaultValue` is shown, never written: what a component does without
+a prop is the library's business, so a default in a meta only describes it.
