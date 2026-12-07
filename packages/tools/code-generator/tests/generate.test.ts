@@ -71,6 +71,44 @@ describe('generateProject (Vue 3)', async () => {
     expect(files['vite.config.js']).not.toContain('less')
   })
 
+  it('gives ant-design-vue 1 the moment build it can read', async () => {
+    const schema = {
+      ...project,
+      componentsTree: [
+        {
+          componentName: 'Page',
+          fileName: '/',
+          children: [{ componentName: 'ADatePicker' }],
+        },
+      ],
+    } as unknown as typeof project
+    const config = async (vue: 2 | 3, version: string) => {
+      const { files } = await generateProject(schema, {
+        framework: 'vue',
+        vue,
+        packages: [
+          {
+            package: 'antd-material',
+            codegen: {
+              exports: {
+                ADatePicker: {
+                  package: 'ant-design-vue',
+                  exportName: 'DatePicker',
+                },
+              },
+              styles: [],
+              dependencies: { 'ant-design-vue': version },
+            },
+          },
+        ],
+      })
+      return files['vite.config.js']
+    }
+    const alias = "{ find: /^moment$/, replacement: 'moment/moment.js' }"
+    expect(await config(2, '1.7.8')).toContain(alias)
+    expect(await config(3, '4.2.6')).not.toContain('moment')
+  })
+
   it('resolves webpack-style imports of less styles', async () => {
     const less = [
       {

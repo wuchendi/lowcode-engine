@@ -118,7 +118,11 @@ export function projectFiles(input: ProjectInput): Record<string, string> {
   const plugin = vue === 3 ? '@vitejs/plugin-vue' : '@vitejs/plugin-vue2'
   const files: Record<string, string> = {
     'package.json': `${JSON.stringify(pkg, null, 2)}\n`,
-    'vite.config.js': viteConfig(plugin, less),
+    'vite.config.js': viteConfig(
+      plugin,
+      less,
+      vue === 2 && 'ant-design-vue' in dependencies,
+    ),
     'index.html': `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>${input.name}</title>\n  </head>\n  <body>\n    <div id="app"></div>\n    <script type="module" src="/src/main.js"></script>\n  </body>\n</html>\n`,
     'src/main.js': mainSource(vue, withRouter, styles, directives),
     'src/App.vue': withRouter
@@ -136,7 +140,7 @@ export function projectFiles(input: ProjectInput): Record<string, string> {
   return files
 }
 
-function viteConfig(plugin: string, less: boolean) {
+function viteConfig(plugin: string, less: boolean, moment: boolean) {
   const lines = [
     `import vue from '${plugin}'`,
     "import { defineConfig } from 'vite'",
@@ -144,12 +148,30 @@ function viteConfig(plugin: string, less: boolean) {
     'export default defineConfig({',
     '  plugins: [vue()],',
   ]
+  const alias: string[] = []
   if (less) {
+    alias.push(
+      '// Less styles of UI libraries import packages as `~pkg`',
+      "{ find: /^~(?=[@\\w])/, replacement: '' },",
+    )
+  }
+  if (moment) {
+    alias.push(
+      '// ant-design-vue 1 reads moment as a namespace, which its ES build is not',
+      "{ find: /^moment$/, replacement: 'moment/moment.js' },",
+    )
+  }
+  if (alias.length > 0) {
     lines.push(
       '  resolve: {',
-      '    // Less styles of UI libraries import packages as `~pkg`',
-      "    alias: [{ find: /^~(?=[@\\w])/, replacement: '' }],",
+      '    alias: [',
+      ...alias.map((line) => `      ${line}`),
+      '    ],',
       '  },',
+    )
+  }
+  if (less) {
+    lines.push(
       '  css: { preprocessorOptions: { less: { javascriptEnabled: true } } },',
     )
   }

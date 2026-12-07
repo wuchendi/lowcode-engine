@@ -13,4 +13,8 @@ export default defineConfig({
       },
     }),
   ],
+  resolve: {
+    // ant-design-vue 1 reads moment as a namespace, which its ES build is not
+    alias: [{ find: /^moment$/, replacement: 'moment/moment.js' }],
+  },
 })
