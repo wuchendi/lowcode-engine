@@ -23,8 +23,6 @@ import './workbench.css'
 import type { EditorConfig, PluginClassSet } from '@cdlab996/lowcode-types'
 import { SkeletonContext } from '../context'
 
-type Pane = 'left' | 'center' | 'right'
-
 export class Workbench extends Component<
   {
     skeleton: ISkeleton
@@ -35,9 +33,6 @@ export class Workbench extends Component<
   },
   PaneSizes
 > {
-  /** The panes of the splitter in their order, as last rendered. */
-  private panes: Pane[] = []
-
   constructor(props: any) {
     super(props)
     const { config, components, skeleton } = this.props
@@ -45,12 +40,20 @@ export class Workbench extends Component<
     this.state = readPaneSizes()
   }
 
-  private toPaneSizes(sizes: number[]): Partial<PaneSizes> {
+  private get showLeft() {
+    return this.props.skeleton.leftFixedArea.visible
+  }
+
+  private get showRight() {
+    const { rightArea } = this.props.skeleton
+    return !rightArea.isEmpty() && rightArea.visible
+  }
+
+  /** The widths of the side panes; a hidden one, 0 in the splitter, keeps its own. */
+  private toPaneSizes([left, , right]: number[]): Partial<PaneSizes> {
     const result: Partial<PaneSizes> = {}
-    this.panes.forEach((pane, index) => {
-      if (pane === 'left') result.leftPaneWidth = sizes[index]
-      if (pane === 'right') result.rightAreaWidth = sizes[index]
-    })
+    if (this.showLeft) result.leftPaneWidth = left
+    if (this.showRight) result.rightAreaWidth = right
     return result
   }
 
@@ -78,13 +81,9 @@ export class Workbench extends Component<
     const { skeleton, className, topAreaItemClassName } = this.props
     const { leftPaneWidth, rightAreaWidth } = this.state
     const { leftFixedArea, rightArea } = skeleton
-    const showLeft = leftFixedArea.visible
-    const showRight = !rightArea.isEmpty() && rightArea.visible
-    this.panes = [
-      ...(showLeft ? ['left' as const] : []),
-      'center' as const,
-      ...(showRight ? ['right' as const] : []),
-    ]
+    const { showLeft, showRight } = this
+    // Always three panels: the splitter keys them by index, so adding or
+    // removing the left one would remount the center, and the canvas with it
     return (
       <div className="lc-workbench-scroller">
         <div className={classNames('lc-workbench', className)}>
@@ -102,15 +101,15 @@ export class Workbench extends Component<
                 onResize={this.handleResize}
                 onResizeEnd={this.handleResizeEnd}
               >
-                {showLeft && (
-                  <Splitter.Panel
-                    size={leftPaneWidth}
-                    min={LEFT_PANE_SIZE.min}
-                    max={LEFT_PANE_SIZE.max}
-                  >
-                    <LeftFixedPane area={leftFixedArea} />
-                  </Splitter.Panel>
-                )}
+                <Splitter.Panel
+                  className={showLeft ? undefined : 'lc-workbench-pane-hidden'}
+                  size={showLeft ? leftPaneWidth : 0}
+                  min={LEFT_PANE_SIZE.min}
+                  max={LEFT_PANE_SIZE.max}
+                  resizable={showLeft}
+                >
+                  {showLeft && <LeftFixedPane area={leftFixedArea} />}
+                </Splitter.Panel>
                 <Splitter.Panel min={CENTER_MIN_SIZE}>
                   <div className="lc-workbench-center">
                     <Toolbar area={skeleton.toolbar} />
@@ -118,15 +117,15 @@ export class Workbench extends Component<
                     <BottomArea area={skeleton.bottomArea} />
                   </div>
                 </Splitter.Panel>
-                {showRight && (
-                  <Splitter.Panel
-                    size={rightAreaWidth}
-                    min={RIGHT_AREA_SIZE.min}
-                    max={RIGHT_AREA_SIZE.max}
-                  >
-                    <RightArea area={rightArea} />
-                  </Splitter.Panel>
-                )}
+                <Splitter.Panel
+                  className={showRight ? undefined : 'lc-workbench-pane-hidden'}
+                  size={showRight ? rightAreaWidth : 0}
+                  min={RIGHT_AREA_SIZE.min}
+                  max={RIGHT_AREA_SIZE.max}
+                  resizable={showRight}
+                >
+                  {showRight && <RightArea area={rightArea} />}
+                </Splitter.Panel>
               </Splitter>
             </div>
           </SkeletonContext.Provider>

@@ -1,5 +1,5 @@
 import { Editor, engineConfig } from '@cdlab996/lowcode-editor-core'
-import { act } from 'react'
+import { act, createRef, useEffect } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
 import { Workbench } from '../../src/layouts/workbench'
@@ -84,5 +84,106 @@ describe('Workbench splitter', () => {
       (container.querySelector('.lc-left-float-pane') as HTMLElement).style
         .width,
     ).toBe('420px')
+  })
+
+  it('keeps the center mounted when the side panes show and hide', () => {
+    let mounts = 0
+    function Canvas() {
+      useEffect(() => {
+        mounts += 1
+      }, [])
+      return <div className="canvas" />
+    }
+    const skeleton = new Skeleton(new Editor())
+    skeleton.add({
+      type: 'Widget',
+      name: 'canvas',
+      area: 'mainArea',
+      content: Canvas,
+    })
+    skeleton.add({
+      type: 'Panel',
+      name: 'settings',
+      area: 'rightArea',
+      content: Content,
+    })
+    const pinned = skeleton.add({
+      type: 'Panel',
+      name: 'outline',
+      area: 'leftFixedArea',
+      content: Content,
+    }) as Panel
+
+    act(() => {
+      root.render(<Workbench skeleton={skeleton} />)
+    })
+    const canvas = container.querySelector('.canvas')
+    expect(canvas).not.toBeNull()
+    const shown = () => [
+      !!container.querySelector('.lc-left-fixed-pane'),
+      !!container.querySelector('.lc-right-area'),
+    ]
+    const steps: [() => void, boolean[]][] = [
+      [() => pinned.setActive(true), [true, true]],
+      [() => skeleton.rightArea.hide(), [true, false]],
+      [() => pinned.setActive(false), [false, false]],
+      [() => skeleton.rightArea.show(), [false, true]],
+    ]
+    for (const [step, expected] of steps) {
+      act(step)
+      expect(shown()).toEqual(expected)
+      expect(container.querySelector('.canvas')).toBe(canvas)
+      expect(mounts).toBe(1)
+    }
+  })
+
+  it('a hidden side pane keeps its width when the other one is resized', () => {
+    engineConfig.getPreference().set('leftPaneWidth', 420, 'skeleton')
+    engineConfig.getPreference().set('rightAreaWidth', 400, 'skeleton')
+    const skeleton = new Skeleton(new Editor())
+    skeleton.add({
+      type: 'Panel',
+      name: 'settings',
+      area: 'rightArea',
+      content: Content,
+    })
+    const pinned = skeleton.add({
+      type: 'Panel',
+      name: 'outline',
+      area: 'leftFixedArea',
+      content: Content,
+    }) as Panel
+    const ref = createRef<Workbench>()
+    act(() => {
+      root.render(<Workbench ref={ref} skeleton={skeleton} />)
+    })
+    // jsdom lays nothing out: no drag, the handlers of the splitter instead
+    const workbench = ref.current as any
+    const resize = (sizes: number[]) =>
+      act(() => {
+        workbench.handleResize(sizes)
+        workbench.handleResizeEnd(sizes)
+      })
+    const stored = () => [
+      engineConfig.getPreference().get('leftPaneWidth', 'skeleton'),
+      engineConfig.getPreference().get('rightAreaWidth', 'skeleton'),
+    ]
+
+    resize([0, 500, 350])
+    expect(stored()).toEqual([420, 350])
+    expect(ref.current!.state).toEqual({
+      leftPaneWidth: 420,
+      rightAreaWidth: 350,
+    })
+
+    act(() => {
+      pinned.setActive(true)
+      skeleton.rightArea.hide()
+    })
+    resize([450, 500, 0])
+    expect(stored()).toEqual([450, 350])
+    act(() => skeleton.rightArea.show())
+    expect(panelOf('.lc-left-fixed-pane')?.style.flexBasis).toBe('450px')
+    expect(panelOf('.lc-right-area')?.style.flexBasis).toBe('350px')
   })
 })

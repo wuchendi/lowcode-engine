@@ -503,6 +503,85 @@ describe('BuiltinSimulatorHost', () => {
     })
   })
 
+  describe('a canvas frame that loses its document', () => {
+    /** A frame whose window dispatches its own events. */
+    const createFrame = () => {
+      const events = new EventTarget()
+      const contentDocument = getMockDocument()
+      const write = vi.spyOn(contentDocument, 'write')
+      const contentWindow = {
+        ...getMockWindow(contentDocument),
+        addEventListener: events.addEventListener.bind(events),
+        removeEventListener: events.removeEventListener.bind(events),
+        dispatchEvent: events.dispatchEvent.bind(events),
+      }
+      const frame: any = { contentWindow, contentDocument, dispatchEvent() {} }
+      return { frame, contentWindow, write }
+    }
+
+    beforeEach(() => {
+      host.componentsConsumer.consume(() => {})
+      host.injectionConsumer.consume(() => {})
+    })
+
+    it('is replaced, its renderer disposed', async () => {
+      const { frame, contentWindow } = createFrame()
+      await host.mountContentFrame(frame)
+      const dispose = vi.fn(() => {
+        contentWindow.SimulatorRenderer = null
+      })
+      contentWindow.addEventListener('beforeunload', dispose)
+      host.setInstance('doc', 'node', [{} as any])
+      const key = host.frameKey
+
+      contentWindow.dispatchEvent(new Event('pagehide'))
+      expect(dispose).toHaveBeenCalledTimes(1)
+      expect((host as any).instancesMap).toEqual({})
+      expect(host.frameKey).not.toBe(key)
+
+      const next = createFrame()
+      await host.mountContentFrame(next.frame)
+      expect(host.contentWindow).toBe(next.contentWindow)
+
+      // The view then removes the old frame: nothing to replace
+      const nextKey = host.frameKey
+      contentWindow.dispatchEvent(new Event('pagehide'))
+      expect(host.frameKey).toBe(nextKey)
+      expect(host.contentWindow).toBe(next.contentWindow)
+    })
+
+    it('does not dispose a renderer that did so itself', async () => {
+      const { frame, contentWindow } = createFrame()
+      await host.mountContentFrame(frame)
+      const dispose = vi.fn()
+      contentWindow.addEventListener('beforeunload', dispose)
+      contentWindow.SimulatorRenderer = null as any
+      contentWindow.dispatchEvent(new Event('pagehide'))
+      expect(dispose).not.toHaveBeenCalled()
+    })
+
+    it('the next one gets the environment set before the props change', async () => {
+      host.set('environment', ['vue.js'])
+      await host.mountContentFrame(createFrame().frame)
+      host.setProps({ device: 'phone' })
+      const { frame, write } = createFrame()
+      await host.mountContentFrame(frame)
+      expect(write.mock.calls[0][0]).toContain('src="vue.js"')
+    })
+
+    it('the next one loads the added libraries too', async () => {
+      host.set('library', [{ package: 'a', library: 'A', urls: ['a.js'] }])
+      await host.mountContentFrame(createFrame().frame)
+      await host.setupComponents([
+        { package: 'b', library: 'B', urls: ['b.js'] },
+      ])
+      const { frame, write } = createFrame()
+      await host.mountContentFrame(frame)
+      expect(write.mock.calls[0][0]).toContain('src="a.js"')
+      expect(write.mock.calls[0][0]).toContain('src="b.js"')
+    })
+  })
+
   it('mountContentFrame and canvas events', async () => {
     const mockDocument = getMockDocument()
     const mockWindow = getMockWindow(mockDocument)

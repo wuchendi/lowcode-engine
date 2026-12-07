@@ -124,6 +124,7 @@ class Content extends Component<{ host: BuiltinSimulatorHost }> {
     return (
       <div className="lc-simulator-content">
         <iframe
+          key={sim.frameKey}
           name={`${viewName}-SimulatorRenderer`}
           className="lc-simulator-content-frame"
           style={frameStyle}

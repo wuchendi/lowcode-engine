@@ -54,9 +54,6 @@ export default class ResourceConsumer<T = any> {
   }
 
   consume(consumerOrRenderer: BuiltinSimulatorRenderer | ((data: T) => any)) {
-    if (this._consuming) {
-      return
-    }
     let consumer: (data: T) => any
     if (isSimulatorRenderer(consumerOrRenderer)) {
       if (!this.consumer) {
@@ -69,6 +66,10 @@ export default class ResourceConsumer<T = any> {
     } else {
       consumer = consumerOrRenderer
     }
+    // The renderer of a reloaded canvas takes over from the previous one
+    this._consuming?.()
+    this._firstConsumed = false
+    this.resolveFirst = undefined
     this._consuming = autorun(async () => {
       if (this._data === UNSET) {
         return

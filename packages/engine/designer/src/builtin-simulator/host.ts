@@ -264,6 +264,16 @@ export class BuiltinSimulatorHost
 
   private _iframe?: HTMLIFrameElement
 
+  /**
+   * Key of the canvas frame; a new one replaces the frame
+   */
+  frameKey = 0
+
+  /**
+   * Libraries added after the initial ones
+   */
+  private addedLibrary: LibraryItem[] = []
+
   private disableHovering?: () => void
 
   private disableDetecting?: () => void
@@ -307,6 +317,7 @@ export class BuiltinSimulatorHost
       _contentDocument: observableRef,
       _appHelper: observableRef,
       instancesMap: observable,
+      frameKey: observableRef,
     })
     this.project = project
     this.designer = designer
@@ -352,7 +363,8 @@ export class BuiltinSimulatorHost
    * @see ISimulator
    */
   setProps(props: BuiltinSimulatorProps) {
-    this._props = props
+    // Those of `set`, like the environment, are for the next frames too
+    this._props = { ...this._props, ...props }
   }
 
   set(key: string, value: any) {
@@ -479,7 +491,10 @@ export class BuiltinSimulatorHost
     this._contentWindow = iframe.contentWindow!
     this._contentDocument = this._contentWindow.document
 
-    const libraryAsset: AssetList = this.buildLibrary()
+    const libraryAsset: AssetList = this.buildLibrary([
+      ...((this.get('library') as LibraryItem[]) || []),
+      ...this.addedLibrary,
+    ])
 
     const vendors = [
       // required & use once
@@ -502,9 +517,11 @@ export class BuiltinSimulatorHost
     ]
 
     // wait for the iframe content and library injection
-    const renderer = await createSimulator(this, iframe, vendors)
-
-    // TODO: !!! thinkof reload onloa
+    const simulator = createSimulator(this, iframe, vendors)
+    this._contentWindow.addEventListener('pagehide', () =>
+      this.replaceContentFrame(iframe),
+    )
+    const renderer = await simulator
 
     // wait for the first consumption of business components, otherwise rendering fails
     await this.componentsConsumer.waitFirstConsume()
@@ -518,6 +535,11 @@ export class BuiltinSimulatorHost
       Object.keys(this.asyncLibraryMap).forEach((key) => {
         delete this.asyncLibraryMap[key]
       })
+    }
+
+    // The frame was replaced meanwhile
+    if (this._iframe !== iframe) {
+      return
     }
 
     // step 5 ready & render
@@ -537,7 +559,32 @@ export class BuiltinSimulatorHost
     // TODO: dispose the bindings
   }
 
+  /**
+   * Replaces a frame whose document is gone (reloaded, or detached): its
+   * written document and the renderer do not come back with it.
+   */
+  private replaceContentFrame(iframe: HTMLIFrameElement) {
+    if (this._iframe !== iframe) {
+      return
+    }
+    this._iframe = undefined
+    this.liveEditing.saveAndDispose()
+    const win = this._contentWindow as any
+    if (win.SimulatorRenderer) {
+      // The renderer disposes itself then; the browser is silent on a detach
+      win.dispatchEvent(new Event('beforeunload'))
+    }
+    this.instancesMap = {}
+    this.frameKey += 1
+  }
+
   async setupComponents(library: LibraryItem[]) {
+    this.addedLibrary = [
+      ...this.addedLibrary.filter(
+        (added) => !library.some((item) => item.package === added.package),
+      ),
+      ...library,
+    ]
     const libraryAsset: AssetList = this.buildLibrary(library)
     await this.renderer?.load(libraryAsset)
     if (Object.keys(this.asyncLibraryMap).length > 0) {

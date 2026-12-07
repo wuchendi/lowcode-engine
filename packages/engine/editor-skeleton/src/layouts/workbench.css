@@ -427,6 +427,10 @@ body {
 .lc-workbench .lc-workbench-body .lc-workbench-splitter > .ant-splitter-bar {
   z-index: 821;
 }
+.lc-workbench-splitter > .lc-workbench-pane-hidden + .ant-splitter-bar,
+.lc-workbench-splitter > .ant-splitter-bar:has(+ .lc-workbench-pane-hidden) {
+  display: none;
+}
 .lc-workbench
   .lc-workbench-splitter
   > .ant-splitter-bar
