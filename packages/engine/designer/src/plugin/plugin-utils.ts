@@ -1,8 +1,8 @@
-import { isPlainObject } from 'lodash'
 import type {
   IPublicTypePluginDeclaration,
   IPublicTypePluginRegisterOptions,
 } from '@cdlab996/lowcode-types'
+import { isPlainObject } from 'lodash'
 
 export function isValidPreferenceKey(
   key: string,

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (tabs); see https://antdv.com/components/tabs-cn
 const meta = {
   componentName: 'ATabs',
-  title: '标签页',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签页',
+    'en-US': 'Tabs',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '选项卡切换组件。',
+    'en-US': 'Tabs make it easy to switch between different views.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/tabs-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'v-model:activeKey',
-            'en-US': 'v-model:activeKey',
+            'en-US': "Current TabPane's key",
           },
-          tip: '当前激活 tab 面板的 key',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前激活 tab 面板的 key',
+            'en-US': "Current TabPane's key",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,13 @@ const meta = {
             'zh-CN': '是否使用动画切换 Tabs',
             'en-US': 'animated',
           },
-          tip: '是否使用动画切换 Tabs，在 tabPosition="top" | "bottom" 时有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否使用动画切换 Tabs，在 tabPosition="top" | "bottom" 时有效',
+            'en-US':
+              'Whether to change tabs with animation. Only works while tabPosition="top" | "bottom"',
+          },
         },
         setter: [
           {
@@ -51,7 +78,11 @@ const meta = {
             'zh-CN': '标签居中展示',
             'en-US': 'centered',
           },
-          tip: '标签居中展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签居中展示',
+            'en-US': 'centered',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -65,7 +96,11 @@ const meta = {
             'zh-CN': 'destroyInactiveTabPane',
             'en-US': 'destroyInactiveTabPane',
           },
-          tip: '被隐藏时是否销毁 DOM 结构',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '被隐藏时是否销毁 DOM 结构',
+            'en-US': 'Whether destroy inactive TabPane when change tab',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -79,7 +114,12 @@ const meta = {
             'zh-CN': '是否隐藏加号图标',
             'en-US': 'hideAdd',
           },
-          tip: '是否隐藏加号图标，在 type="editable-card" 时有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否隐藏加号图标，在 type="editable-card" 时有效',
+            'en-US':
+              'Hide plus icon or not. Only works while type="editable-card"',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -91,9 +131,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '大小',
-            'en-US': 'size',
+            'en-US': 'Preset tab bar size',
           },
-          tip: '大小，提供 large middle 和 small 三种大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '大小，提供 large middle 和 small 三种大小',
+            'en-US': 'preset tab bar size',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -105,9 +149,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tabs 之间的间隙',
-            'en-US': 'tabBarGutter',
+            'en-US': 'The gap between tabs',
           },
-          tip: 'tabs 之间的间隙',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tabs 之间的间隙',
+            'en-US': 'The gap between tabs',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -118,9 +166,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tab bar 的样式对象',
-            'en-US': 'tabBarStyle',
+            'en-US': 'Tab bar style object',
           },
-          tip: 'tab bar 的样式对象',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tab bar 的样式对象',
+            'en-US': 'Tab bar style object',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -131,9 +183,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '页签位置',
-            'en-US': 'tabPosition',
+            'en-US': 'Position of tabs',
           },
-          tip: '页签位置，可选值有 top right bottom left',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '页签位置，可选值有 top right bottom left',
+            'en-US': 'Position of tabs',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -167,9 +223,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '页签的基本样式',
-            'en-US': 'type',
+            'en-US': 'Basic style of tabs',
           },
-          tip: '页签的基本样式，可选 line、card editable-card 类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '页签的基本样式，可选 line、card editable-card 类型',
+            'en-US': 'Basic style of tabs',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -181,17 +241,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义添加按钮',
-            'en-US': 'addIcon',
+            'en-US': 'Customize add icon',
           },
-          tip: '自定义添加按钮',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义添加按钮',
+            'en-US': 'Customize add icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'leftExtra',
@@ -201,7 +275,11 @@ const meta = {
             'zh-CN': 'leftExtra',
             'en-US': 'leftExtra',
           },
-          tip: 'tab bar 上左侧额外的元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tab bar 上左侧额外的元素',
+            'en-US': 'Extra content in tab bar left',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -219,15 +297,29 @@ const meta = {
             'zh-CN': '自定义折叠 icon',
             'en-US': 'moreIcon',
           },
-          tip: '自定义折叠 icon',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义折叠 icon',
+            'en-US': 'The custom icon of ellipsis',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'renderTabBar',
@@ -235,9 +327,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '替换 TabBar',
-            'en-US': 'renderTabBar',
+            'en-US': 'Replace the TabBar',
           },
-          tip: '替换 TabBar，用于二次封装标签头',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '替换 TabBar，用于二次封装标签头',
+            'en-US': 'Replace the TabBar',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -255,7 +351,11 @@ const meta = {
             'zh-CN': 'rightExtra',
             'en-US': 'rightExtra',
           },
-          tip: 'tab bar 上右侧额外的元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tab bar 上右侧额外的元素',
+            'en-US': 'Extra content in tab bar right',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -272,37 +372,60 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '切换面板的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换面板的回调',
+            'en-US': 'Callback executed when active tab is changed',
+          },
           template:
-            "onChange(extParams) {\n  // 切换面板的回调\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Callback executed when active tab is changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onEdit',
-          description: '新增和删除页签的回调，在 type="editable-card" 时有效',
+          description: {
+            type: 'i18n',
+            'zh-CN': '新增和删除页签的回调，在 type="editable-card" 时有效',
+            'en-US':
+              'Callback executed when tab is added or removed. Only works while type="editable-card"',
+          },
           template:
-            'onEdit(extParams) {\n  // 新增和删除页签的回调，在 type="editable-card" 时有效\n  console.log(\'onEdit\', extParams)\n}',
+            'onEdit(extParams) {\n  // Callback executed when tab is added or removed. Only works while type="editable-card"\n  console.log(\'onEdit\', extParams)\n}',
         },
         {
           name: 'onTabClick',
-          description: 'tab 被点击的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'tab 被点击的回调',
+            'en-US': 'Callback executed when tab is clicked',
+          },
           template:
-            "onTabClick(extParams) {\n  // tab 被点击的回调\n  console.log('onTabClick', extParams)\n}",
+            "onTabClick(extParams) {\n  // Callback executed when tab is clicked\n  console.log('onTabClick', extParams)\n}",
         },
         {
           name: 'onTabScroll',
-          description: '滚动 TabBar 时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '滚动 TabBar 时触发',
+            'en-US': 'tabScroll',
+          },
           template:
-            "onTabScroll(extParams) {\n  // 滚动 TabBar 时触发\n  console.log('onTabScroll', extParams)\n}",
+            "onTabScroll(extParams) {\n  // tabScroll\n  console.log('onTabScroll', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '标签页',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签页',
+        'en-US': 'Tabs',
+      },
       screenshot: './screenshots/tabs.webp',
       schema: {
         componentName: 'ATabs',

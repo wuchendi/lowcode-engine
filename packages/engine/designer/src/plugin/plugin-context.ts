@@ -17,11 +17,8 @@ import type {
   IPublicApiProject,
   IPublicApiSetters,
   IPublicApiSkeleton,
-  IPublicApiWorkspace,
-  IPublicEnumPluginRegisterLevel,
   IPublicModelEngineConfig,
   IPublicModelPluginContext,
-  IPublicModelWindow,
   IPublicTypePluginDeclaration,
   IPublicTypePreferenceValueType,
 } from '@cdlab996/lowcode-types'
@@ -48,11 +45,7 @@ export default class PluginContext
   preference: IPluginPreferenceMananger
   pluginEvent: IPublicApiEvent
   canvas: IPublicApiCanvas
-  workspace: IPublicApiWorkspace
-  registerLevel: IPublicEnumPluginRegisterLevel
-  editorWindow: IPublicModelWindow
   commonUI: IPublicApiCommonUI
-  isPluginRegisteredInWorkspace: false
   command: IPublicApiCommand
 
   constructor(

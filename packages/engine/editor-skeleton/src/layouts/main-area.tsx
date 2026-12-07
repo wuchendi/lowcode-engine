@@ -1,6 +1,6 @@
-import { Component } from 'react'
-import classNames from 'classnames'
 import { observer } from '@cdlab996/lowcode-editor-core'
+import classNames from 'classnames'
+import { Component } from 'react'
 import type { Area } from '../area'
 import type { Panel } from '../widget/panel'
 import type { Widget } from '../widget/widget'

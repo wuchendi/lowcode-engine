@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (button); see https://1x.antdv.com/components/button-cn/
 const meta = {
   componentName: 'AButton',
-  title: '按钮',
-  group: 'Ant Design 组件',
-  category: '通用',
+  title: {
+    type: 'i18n',
+    'zh-CN': '按钮',
+    'en-US': 'Button',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '按钮用于开始一个即时操作。',
+    'en-US': 'To trigger an operation.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '通用',
+    'en-US': 'General',
+  },
   docUrl: 'https://1x.antdv.com/components/button-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮失效状态',
-            'en-US': 'disabled',
+            'en-US': 'Disabled state of button',
           },
-          tip: '按钮失效状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮失效状态',
+            'en-US': 'disabled state of button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,12 @@ const meta = {
             'zh-CN': '幽灵属性',
             'en-US': 'ghost',
           },
-          tip: '幽灵属性，使按钮背景透明',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '幽灵属性，使按钮背景透明',
+            'en-US':
+              'make background transparent and invert text and border colors, added in 2.7',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,7 +72,11 @@ const meta = {
             'zh-CN': 'htmlType',
             'en-US': 'htmlType',
           },
-          tip: '设置 button 原生的 type 值，可选值请参考 HTML 标准',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 button 原生的 type 值，可选值请参考 HTML 标准',
+            'en-US': 'set the original html type of button, see: MDN',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,12 +87,26 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置按钮的图标类型',
-            'en-US': 'icon',
+            'zh-CN': '按钮的图标类型',
+            'en-US': 'The icon of button',
           },
-          tip: '设置按钮的图标类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮的图标类型',
+            'en-US': 'set the icon of button, see: Icon component',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd3',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -70,15 +114,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置按钮载入状态',
+            'zh-CN': '按钮载入状态',
             'en-US': 'loading',
           },
-          tip: '设置按钮载入状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮载入状态',
+            'en-US': 'set the loading status of button',
+          },
         },
         setter: [
-          {
-            componentName: 'NumberSetter',
-          },
           {
             componentName: 'BoolSetter',
           },
@@ -87,16 +132,21 @@ const meta = {
           },
         ],
         supportVariable: true,
+        defaultValue: false,
       },
       {
         name: 'shape',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置按钮形状',
+            'zh-CN': '按钮形状',
             'en-US': 'shape',
           },
-          tip: '设置按钮形状，可选值为 circle、 round 或者不设',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮形状，可选值为 circle、 round 或者不设',
+            'en-US': 'can be set to circle, round or omitted',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -120,10 +170,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置按钮大小',
+            'zh-CN': '按钮大小',
             'en-US': 'size',
           },
-          tip: '设置按钮大小，可选值为 small large 或者不设',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮大小，可选值为 small large 或者不设',
+            'en-US': 'can be set to small large or omitted',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -148,10 +202,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置按钮类型',
+            'zh-CN': '按钮类型',
             'en-US': 'type',
           },
-          tip: '设置按钮类型，可选值为 primary dashed danger link 或者不设',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '设置按钮类型，可选值为 primary dashed danger link 或者不设',
+            'en-US':
+              'can be set to primary ghost dashed danger link or omitted (meaning default)',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -187,7 +247,11 @@ const meta = {
             'zh-CN': 'block',
             'en-US': 'block',
           },
-          tip: '将按钮宽度调整为其父宽度的选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将按钮宽度调整为其父宽度的选项',
+            'en-US': 'option to fit button width to its parent width',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -200,9 +264,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击按钮时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击按钮时的回调',
+            'en-US': 'set the handler to handle click event',
+          },
           template:
-            "onClick(extParams) {\n  // 点击按钮时的回调\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // set the handler to handle click event\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -212,7 +280,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '按钮',
+      title: {
+        type: 'i18n',
+        'zh-CN': '按钮',
+        'en-US': 'Button',
+      },
       screenshot: './screenshots/button.webp',
       schema: {
         componentName: 'AButton',

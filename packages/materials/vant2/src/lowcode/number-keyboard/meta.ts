@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (number-keyboard); see https://vant-ui.github.io/vant/v2/#/zh-CN/number-keyboard
 const meta = {
   componentName: 'VanNumberKeyboard',
-  title: '数字键盘',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '数字键盘',
+    'en-US': 'NumberKeyboard',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '虚拟数字键盘，可以配合密码输入框组件或自定义的输入框组件使用。',
+    'en-US': 'NumberKeyboard',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/number-keyboard',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前输入值',
-            'en-US': 'v-model',
+            'en-US': 'Current value',
           },
-          tip: '当前输入值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前输入值',
+            'en-US': 'Current value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示键盘',
-            'en-US': 'show',
+            'en-US': 'Whether to show keyboard',
           },
-          tip: '是否显示键盘',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示键盘',
+            'en-US': 'Whether to show keyboard',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -42,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '键盘标题',
-            'en-US': 'title',
+            'en-US': 'Keyboard title',
           },
-          tip: '键盘标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '键盘标题',
+            'en-US': 'Keyboard title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +86,11 @@ const meta = {
             'zh-CN': '样式风格',
             'en-US': 'theme',
           },
-          tip: '样式风格，可选值为 custom',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '样式风格，可选值为 custom',
+            'en-US': 'Keyboard theme，can be set to custom',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -69,9 +102,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入值最大长度',
-            'en-US': 'maxlength',
+            'en-US': 'Value maxlength',
           },
-          tip: '输入值最大长度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入值最大长度',
+            'en-US': 'Value maxlength',
+          },
         },
         setter: [
           {
@@ -91,7 +128,11 @@ const meta = {
             'zh-CN': '是否开启过场动画',
             'en-US': 'transition',
           },
-          tip: '是否开启过场动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启过场动画',
+            'en-US': 'Whether to show transition animation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -103,9 +144,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '键盘 z-index 层级',
-            'en-US': 'zIndex',
+            'en-US': 'Keyboard z-index',
           },
-          tip: '键盘 z-index 层级',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '键盘 z-index 层级',
+            'en-US': 'Keyboard z-index',
+          },
         },
         setter: [
           {
@@ -126,7 +171,11 @@ const meta = {
             'zh-CN': '底部额外按键的内容',
             'en-US': 'extraKey',
           },
-          tip: '底部额外按键的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '底部额外按键的内容',
+            'en-US': 'Content of bottom left key',
+          },
         },
         setter: [
           {
@@ -144,9 +193,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭按钮文字',
-            'en-US': 'closeButtonText',
+            'en-US': 'Close button text',
           },
-          tip: '关闭按钮文字，空则不展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭按钮文字，空则不展示',
+            'en-US': 'Close button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -157,9 +210,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '删除按钮文字',
-            'en-US': 'deleteButtonText',
+            'en-US': 'Delete button text',
           },
-          tip: '删除按钮文字，空则展示删除图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '删除按钮文字，空则展示删除图标',
+            'en-US': 'Delete button text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -172,7 +229,12 @@ const meta = {
             'zh-CN': 'closeButtonLoading',
             'en-US': 'closeButtonLoading',
           },
-          tip: '是否将关闭按钮设置为加载中状态，仅在 theme="custom" 时有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否将关闭按钮设置为加载中状态，仅在 theme="custom" 时有效',
+            'en-US': 'Whether to show loading close button in custom theme',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -186,7 +248,11 @@ const meta = {
             'zh-CN': '是否展示删除图标',
             'en-US': 'showDeleteKey',
           },
-          tip: '是否展示删除图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示删除图标',
+            'en-US': 'Whether to show delete button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -200,7 +266,11 @@ const meta = {
             'zh-CN': '点击外部时是否收起键盘',
             'en-US': 'hideOnClickOutside',
           },
-          tip: '点击外部时是否收起键盘',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击外部时是否收起键盘',
+            'en-US': 'Whether to hide keyboard when outside is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -214,7 +284,11 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'getContainer',
           },
-          tip: '指定挂载的节点，用法示例',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，用法示例',
+            'en-US': 'Return the mount node for NumberKeyboard',
+          },
         },
         setter: [
           {
@@ -234,7 +308,11 @@ const meta = {
             'zh-CN': '是否开启底部安全区适配',
             'en-US': 'safeAreaInsetBottom',
           },
-          tip: '是否开启底部安全区适配',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启底部安全区适配',
+            'en-US': 'Whether to enable bottom safe area adaptation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -248,7 +326,11 @@ const meta = {
             'zh-CN': '是否将通过随机顺序展示按键',
             'en-US': 'randomKeyOrder',
           },
-          tip: '是否将通过随机顺序展示按键',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将通过随机顺序展示按键',
+            'en-US': 'Whether to shuffle the order of keys',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -260,9 +342,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义删除按键内容',
-            'en-US': 'delete',
+            'en-US': 'Custom delete key content',
           },
-          tip: '自定义删除按键内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义删除按键内容',
+            'en-US': 'Custom delete key content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -278,9 +364,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义左下角按键内容',
-            'en-US': 'extra-key',
+            'en-US': 'Custom extra key content',
           },
-          tip: '自定义左下角按键内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义左下角按键内容',
+            'en-US': 'Custom extra key content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -296,9 +386,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标题栏左侧内容',
-            'en-US': 'title-left',
+            'en-US': 'Custom title left content',
           },
-          tip: '自定义标题栏左侧内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标题栏左侧内容',
+            'en-US': 'Custom title left content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -315,39 +409,64 @@ const meta = {
       events: [
         {
           name: 'onInput',
-          description: '点击按键时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击按键时触发',
+            'en-US': 'Emitted when keydown',
+          },
           template:
-            "onInput(extParams) {\n  // 点击按键时触发\n  console.log('onInput', extParams)\n}",
+            "onInput(extParams) {\n  // Emitted when keydown\n  console.log('onInput', extParams)\n}",
         },
         {
           name: 'onDelete',
-          description: '点击删除键时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击删除键时触发',
+            'en-US': 'Emitted when the delete key is pressed',
+          },
           template:
-            "onDelete(extParams) {\n  // 点击删除键时触发\n  console.log('onDelete', extParams)\n}",
+            "onDelete(extParams) {\n  // Emitted when the delete key is pressed\n  console.log('onDelete', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '点击关闭按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击关闭按钮时触发',
+            'en-US': 'Emitted when the close button is clicked',
+          },
           template:
-            "onClose(extParams) {\n  // 点击关闭按钮时触发\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Emitted when the close button is clicked\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onBlur',
-          description: '点击关闭按钮或非键盘区域时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击关闭按钮或非键盘区域时触发',
+            'en-US':
+              'Emitted when the close button is clicked or the keyboard is blurred',
+          },
           template:
-            "onBlur(extParams) {\n  // 点击关闭按钮或非键盘区域时触发\n  console.log('onBlur', extParams)\n}",
+            "onBlur(extParams) {\n  // Emitted when the close button is clicked or the keyboard is blurred\n  console.log('onBlur', extParams)\n}",
         },
         {
           name: 'onShow',
-          description: '键盘完全弹出时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '键盘完全弹出时触发',
+            'en-US': 'Emitted when keyboard is fully displayed',
+          },
           template:
-            "onShow(extParams) {\n  // 键盘完全弹出时触发\n  console.log('onShow', extParams)\n}",
+            "onShow(extParams) {\n  // Emitted when keyboard is fully displayed\n  console.log('onShow', extParams)\n}",
         },
         {
           name: 'onHide',
-          description: '键盘完全收起时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '键盘完全收起时触发',
+            'en-US': 'Emitted when keyboard is fully hidden',
+          },
           template:
-            "onHide(extParams) {\n  // 键盘完全收起时触发\n  console.log('onHide', extParams)\n}",
+            "onHide(extParams) {\n  // Emitted when keyboard is fully hidden\n  console.log('onHide', extParams)\n}",
         },
       ],
       loop: true,
@@ -357,7 +476,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '数字键盘',
+      title: {
+        type: 'i18n',
+        'zh-CN': '数字键盘',
+        'en-US': 'NumberKeyboard',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanNumberKeyboard',

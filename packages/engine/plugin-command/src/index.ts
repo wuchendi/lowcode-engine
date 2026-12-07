@@ -2,8 +2,8 @@ import type {
   IPublicModelPluginContext,
   IPublicTypePlugin,
 } from '@cdlab996/lowcode-types'
-import { nodeCommand } from './node-command'
 import { historyCommand } from './history-command'
+import { nodeCommand } from './node-command'
 
 export const CommandPlugin: IPublicTypePlugin = (
   ctx: IPublicModelPluginContext,

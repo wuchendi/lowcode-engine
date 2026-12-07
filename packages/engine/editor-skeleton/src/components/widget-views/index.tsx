@@ -1,21 +1,20 @@
-import type { ReactElement, ReactNode } from 'react'
-import { Component } from 'react'
-import classNames from 'classnames'
+import { HelpTip, intl, observer, Title } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeTipConfig,
   IPublicTypeTitleConfig,
 } from '@cdlab996/lowcode-types'
 import { createIcon, isTitleConfig } from '@cdlab996/lowcode-utils'
 import { Button, Tooltip } from 'antd'
-import { HelpTip, intl, observer, Title } from '@cdlab996/lowcode-editor-core'
+import classNames from 'classnames'
+import type { ReactElement, ReactNode } from 'react'
+import { Component } from 'react'
+import { SkeletonEvents } from '../../skeleton'
 import type { DockProps } from '../../types'
+import type { Panel } from '../../widget/panel'
 import type { PanelDock } from '../../widget/panel-dock'
 import { composeTitle } from '../../widget/utils'
-import type { WidgetContainer } from '../../widget/widget-container'
-import type { Panel } from '../../widget/panel'
 import type { IWidget } from '../../widget/widget'
-import { SkeletonEvents } from '../../skeleton'
-import DraggableLine from '../draggable-line'
+import type { WidgetContainer } from '../../widget/widget-container'
 import PanelOperationRow from './panel-operation-row'
 
 import './index.css'
@@ -109,82 +108,6 @@ observer(PanelDockView)
 
 export class DialogDockView extends Component {}
 
-export class DraggableLineView extends Component<{ panel: Panel }> {
-  private shell: any
-  private defaultWidth: number
-
-  private getDefaultWidth() {
-    const configWidth = this.props.panel?.config.props?.width
-    if (configWidth) {
-      return configWidth
-    }
-    if (this.defaultWidth) {
-      return this.defaultWidth
-    }
-    const containerRef = this.shell?.getParent()
-    if (containerRef) {
-      this.defaultWidth = containerRef.offsetWidth
-      return this.defaultWidth
-    }
-    return 300
-  }
-
-  onDrag(value: number) {
-    const defaultWidth = this.getDefaultWidth()
-    const width = defaultWidth + value
-
-    const containerRef = this.shell?.getParent()
-    if (containerRef) {
-      containerRef.style.width = `${width}px`
-    }
-
-    // 抛出事件，对于有些需要 panel 插件随着 度变化进行再次渲染的，由panel插件内部监听事件实现
-    const editor = this.props.panel.skeleton.editor
-    editor?.eventBus.emit('dockpane.drag', width)
-  }
-
-  onDragChange(type: 'start' | 'end') {
-    const editor = this.props.panel.skeleton.editor
-    editor?.eventBus.emit('dockpane.dragchange', type)
-    // builtinSimulator 屏蔽掉 鼠标事件
-    editor?.eventBus.emit(
-      'designer.builtinSimulator.disabledEvents',
-      type === 'start',
-    )
-  }
-
-  render() {
-    // left fixed 下不允许改变宽度
-    // 默认 关闭，通过配置开启
-    const enableDrag = this.props.panel.config.props?.enableDrag
-    const isRightArea = this.props.panel.config?.area === 'rightArea'
-    if (
-      isRightArea ||
-      !enableDrag ||
-      this.props.panel?.parent?.name === 'leftFixedArea'
-    ) {
-      return null
-    }
-    return (
-      <DraggableLine
-        ref={(ref) => {
-          this.shell = ref
-        }}
-        position="right"
-        className="lc-engine-slate-draggable-line-right"
-        onDrag={(e) => this.onDrag(e)}
-        onDragStart={() => this.onDragChange('start')}
-        onDragEnd={() => this.onDragChange('end')}
-        maxIncrement={500}
-        maxDecrement={0}
-        // TODO: 优化
-        // maxIncrement={dock.getMaxWidth() - this.cachedSize.width}
-        // maxDecrement={this.cachedSize.width - dock.getWidth()}
-      />
-    )
-  }
-}
-
 export class TitledPanelView extends Component<{
   panel: Panel
   area?: string
@@ -236,7 +159,6 @@ export class TitledPanelView extends Component<{
         <PanelOperationRow panel={panel} />
         <PanelTitle panel={panel} />
         <div className="lc-panel-body">{panel.body}</div>
-        <DraggableLineView panel={panel} />
       </div>
     )
   }
@@ -247,7 +169,6 @@ export class PanelView extends Component<{
   panel: Panel
   area?: string
   hideOperationRow?: boolean
-  hideDragLine?: boolean
 }> {
   private lastVisible = false
 
@@ -273,7 +194,7 @@ export class PanelView extends Component<{
   }
 
   render() {
-    const { panel, area, hideOperationRow, hideDragLine } = this.props
+    const { panel, area, hideOperationRow } = this.props
     if (!panel.inited) {
       return null
     }
@@ -295,7 +216,6 @@ export class PanelView extends Component<{
       >
         {!hideOperationRow && <PanelOperationRow panel={panel} />}
         {panel.body}
-        {!hideDragLine && <DraggableLineView panel={panel} />}
       </div>
     )
   }
@@ -304,21 +224,20 @@ observer(PanelView)
 
 export class TabsPanelView extends Component<{
   container: WidgetContainer<Panel>
-  // shouldHideSingleTab: 一个布尔值，用于控制当 Tabs 组件只有一个标签时是否隐藏该标签。
+  // shouldHideSingleTab: whether to hide the tab when Tabs has only one tab.
   shouldHideSingleTab?: boolean
 }> {
   render() {
     const { container } = this.props
     const titles: ReactElement[] = []
     const contents: ReactElement[] = []
-    // 如果只有一个标签且 shouldHideSingleTab 为 true，则不显示 Tabs
+    // Do not render Tabs when there is only one tab and shouldHideSingleTab is true
     if (this.props.shouldHideSingleTab && container.items.length === 1) {
       contents.push(
         <PanelView
           key={container.items[0].id}
           panel={container.items[0]}
           hideOperationRow
-          hideDragLine
         />,
       )
     } else {
@@ -326,14 +245,7 @@ export class TabsPanelView extends Component<{
         titles.push(
           <PanelTitle key={item.id} panel={item} className="lc-tab-title" />,
         )
-        contents.push(
-          <PanelView
-            key={item.id}
-            panel={item}
-            hideOperationRow
-            hideDragLine
-          />,
-        )
+        contents.push(<PanelView key={item.id} panel={item} hideOperationRow />)
       })
     }
 

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (mentions); see https://ant.design/components/mentions-cn
 const meta = {
   componentName: 'Mentions',
-  title: '提及',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '提及',
+    'en-US': 'Mentions',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于在输入中提及某人或某事。',
+    'en-US': 'Used to mention someone or something in an input.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/mentions-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '是否显示清除按钮',
             'en-US': 'allowClear',
           },
-          tip: '是否显示清除按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示清除按钮',
+            'en-US': 'Whether to show a clear button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,13 @@ const meta = {
             'zh-CN': '自适应内容高度',
             'en-US': 'autoSize',
           },
-          tip: '自适应内容高度，可设置为 true | false 或对象：{ minRows: 2, maxRows: 6 }',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自适应内容高度，可设置为 true | false 或对象：{ minRows: 2, maxRows: 6 }',
+            'en-US':
+              'Textarea height autosize feature, can be set to true | false or an object { minRows: 2, maxRows: 6 }',
+          },
         },
         setter: [
           {
@@ -51,9 +78,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认值',
-            'en-US': 'defaultValue',
+            'en-US': 'Default value',
           },
-          tip: '默认值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认值',
+            'en-US': 'Default value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -64,9 +95,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义过滤逻辑',
-            'en-US': 'filterOption',
+            'en-US': 'Customize filter option logic',
           },
-          tip: '自定义过滤逻辑',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义过滤逻辑',
+            'en-US': 'Customize filter option logic',
+          },
         },
         setter: [
           {
@@ -89,7 +124,11 @@ const meta = {
             'zh-CN': 'getPopupContainer',
             'en-US': 'getPopupContainer',
           },
-          tip: '指定建议框挂载的 HTML 节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定建议框挂载的 HTML 节点',
+            'en-US': 'Set the mount HTML node for suggestions',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -100,9 +139,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载中状态',
-            'en-US': 'loading',
+            'en-US': 'Indicate loading state',
           },
-          tip: '加载中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载中状态',
+            'en-US': 'Indicate loading state',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -116,7 +159,11 @@ const meta = {
             'zh-CN': '当下拉列表为空时显示的内容',
             'en-US': 'notFoundContent',
           },
-          tip: '当下拉列表为空时显示的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当下拉列表为空时显示的内容',
+            'en-US': 'Set mentions content when not match',
+          },
         },
         setter: [
           {
@@ -138,9 +185,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹出层展示位置',
-            'en-US': 'placement',
+            'en-US': 'Popup placement',
           },
-          tip: '弹出层展示位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹出层展示位置',
+            'en-US': 'Set popup placement',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -168,7 +219,11 @@ const meta = {
             'zh-CN': '自定义下拉菜单渲染',
             'en-US': 'popupRender',
           },
-          tip: '自定义下拉菜单渲染',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义下拉菜单渲染',
+            'en-US': 'Customize the dropdown menu rendering',
+          },
         },
         setter: [
           {
@@ -190,9 +245,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '触发关键字',
-            'en-US': 'prefix',
+            'en-US': 'Trigger prefix keyword',
           },
-          tip: '设置触发关键字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置触发关键字',
+            'en-US': 'Set trigger prefix keyword',
+          },
         },
         setter: [
           {
@@ -212,7 +271,11 @@ const meta = {
             'zh-CN': '选中项前后分隔符',
             'en-US': 'split',
           },
-          tip: '设置选中项前后分隔符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置选中项前后分隔符',
+            'en-US': 'Set split string before and after selected mention',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -225,7 +288,11 @@ const meta = {
             'zh-CN': '控件大小',
             'en-US': 'size',
           },
-          tip: '控件大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控件大小',
+            'en-US': 'The size of the input box',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -254,9 +321,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '校验状态',
-            'en-US': 'status',
+            'en-US': 'Validation status',
           },
-          tip: '设置校验状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置校验状态',
+            'en-US': 'Set validation status',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -291,7 +362,12 @@ const meta = {
             'zh-CN': '自定义搜索文本的校验逻辑',
             'en-US': 'validateSearch',
           },
-          tip: '自定义搜索文本的校验逻辑，返回 false 时不显示建议列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义搜索文本的校验逻辑，返回 false 时不显示建议列表',
+            'en-US':
+              'Custom validation for search text. Return false to hide suggestions.',
+          },
         },
         setter: [
           {
@@ -312,9 +388,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '值',
-            'en-US': 'value',
+            'en-US': 'Value of mentions',
           },
-          tip: '设置值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置值',
+            'en-US': 'Set value of mentions',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -325,9 +405,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '形态变体',
-            'en-US': 'variant',
+            'en-US': 'Variants of Input',
           },
-          tip: '形态变体',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '形态变体',
+            'en-US': 'Variants of Input',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -361,11 +445,85 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项配置',
-            'en-US': 'options',
+            'en-US': 'Option Configuration',
           },
-          tip: '选项配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项配置',
+            'en-US': 'Option Configuration',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -387,51 +545,84 @@ const meta = {
       events: [
         {
           name: 'onBlur',
-          description: '失去焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '失去焦点时触发',
+            'en-US': 'Trigger when mentions lose focus',
+          },
           template:
-            "onBlur(...args) {\n  // 失去焦点时触发\n  console.log('onBlur', ...args)\n}",
+            "onBlur(...args) {\n  // Trigger when mentions lose focus\n  console.log('onBlur', ...args)\n}",
         },
         {
           name: 'onChange',
-          description: '值改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '值改变时触发',
+            'en-US': 'Trigger when value changed',
+          },
           template:
-            "onChange(...args) {\n  // 值改变时触发\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Trigger when value changed\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onClear',
-          description: '按下清除按钮的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '按下清除按钮的回调',
+            'en-US': 'Callback when click the clear button',
+          },
           template:
-            "onClear(...args) {\n  // 按下清除按钮的回调\n  console.log('onClear', ...args)\n}",
+            "onClear(...args) {\n  // Callback when click the clear button\n  console.log('onClear', ...args)\n}",
         },
         {
           name: 'onFocus',
-          description: '获得焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '获得焦点时触发',
+            'en-US': 'Trigger when mentions get focus',
+          },
           template:
-            "onFocus(...args) {\n  // 获得焦点时触发\n  console.log('onFocus', ...args)\n}",
+            "onFocus(...args) {\n  // Trigger when mentions get focus\n  console.log('onFocus', ...args)\n}",
         },
         {
           name: 'onResize',
-          description: 'resize 回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'resize 回调',
+            'en-US':
+              'The callback function that is triggered when textarea resize',
+          },
           template:
-            "onResize(...args) {\n  // resize 回调\n  console.log('onResize', ...args)\n}",
+            "onResize(...args) {\n  // The callback function that is triggered when textarea resize\n  console.log('onResize', ...args)\n}",
         },
         {
           name: 'onSearch',
-          description: '搜索时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '搜索时触发',
+            'en-US': 'Trigger when prefix hit',
+          },
           template:
-            "onSearch(...args) {\n  // 搜索时触发\n  console.log('onSearch', ...args)\n}",
+            "onSearch(...args) {\n  // Trigger when prefix hit\n  console.log('onSearch', ...args)\n}",
         },
         {
           name: 'onSelect',
-          description: '选择选项时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选择选项时触发',
+            'en-US': 'Trigger when user select the option',
+          },
           template:
-            "onSelect(...args) {\n  // 选择选项时触发\n  console.log('onSelect', ...args)\n}",
+            "onSelect(...args) {\n  // Trigger when user select the option\n  console.log('onSelect', ...args)\n}",
         },
         {
           name: 'onPopupScroll',
-          description: '滚动时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '滚动时触发',
+            'en-US': 'Trigger when mentions scroll',
+          },
           template:
-            "onPopupScroll(...args) {\n  // 滚动时触发\n  console.log('onPopupScroll', ...args)\n}",
+            "onPopupScroll(...args) {\n  // Trigger when mentions scroll\n  console.log('onPopupScroll', ...args)\n}",
         },
       ],
       loop: true,
@@ -441,7 +632,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '提及',
+      title: {
+        type: 'i18n',
+        'zh-CN': '提及',
+        'en-US': 'Mentions',
+      },
       screenshot: './screenshots/mentions.webp',
       schema: {
         componentName: 'Mentions',

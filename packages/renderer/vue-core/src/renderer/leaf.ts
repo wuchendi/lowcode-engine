@@ -1,11 +1,16 @@
 import type { Node, Prop } from '@cdlab996/lowcode-designer'
+import {
+  ensureArray,
+  isJSSlot,
+  isNil,
+  loopArgsOf,
+  splitNodeSchema,
+} from '@cdlab996/lowcode-protocol'
 import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { InjectionKey } from 'vue'
 import { inject, onUnmounted, provide, shallowReactive } from 'vue'
 import { getAdapter } from '../adapter'
-import { ensureArray, isJSSlot, isNil } from '../shared'
-import { loopArgsOf, splitNodeSchema } from '../shared/schema'
 import type { PropSchemaMap, SlotSchemaMap } from './use'
 
 /**
@@ -128,7 +133,8 @@ function reducePropChange(state: LeafState, node: Node, info: PropChangeInfo) {
   } else if (key === '___hidden___') {
     state.hidden = !!newValue
   } else if (key === '___condition___') {
-    state.condition = newValue
+    // Without a value, no condition
+    state.condition = newValue ?? true
   } else if (key === '___loop___') {
     state.loop = newValue
   } else if (key === '___loopArgs___') {
@@ -145,7 +151,8 @@ function reducePropChange(state: LeafState, node: Node, info: PropChangeInfo) {
       isJSSlot(newValue)
         ? prop?.slotNode?.export(IPublicEnumTransformStage.Render)
         : isNil(newValue)
-          ? undefined
+          ? // The node children, which the prop replaced
+            ensureArray(node.export(IPublicEnumTransformStage.Render).children)
           : ensureArray(newValue),
     )
   } else if (isJSSlot(newValue)) {

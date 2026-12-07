@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (result); see https://element.eleme.cn/#/zh-CN/component/result
 const meta = {
   componentName: 'ElResult',
-  title: '结果',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '结果',
+    'en-US': 'Result',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于对用户的操作结果或者异常状态做反馈。',
+    'en-US':
+      "Used to give feedback on the result of user's operation or access exception.",
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/result',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
+            'en-US': 'Title',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
             'en-US': 'title',
           },
-          tip: '标题',
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '二级标题',
-            'en-US': 'subTitle',
+            'en-US': 'Sub title',
           },
-          tip: '二级标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '二级标题',
+            'en-US': 'sub title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类型',
-            'en-US': 'icon',
+            'en-US': 'Icon type',
           },
-          tip: '图标类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类型',
+            'en-US': 'icon type',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -78,9 +108,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义底部额外区域',
-            'en-US': 'extra',
+            'en-US': 'Custom  extra area',
           },
-          tip: '自定义底部额外区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义底部额外区域',
+            'en-US': 'custom  extra area',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -102,7 +136,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '结果',
+      title: {
+        type: 'i18n',
+        'zh-CN': '结果',
+        'en-US': 'Result',
+      },
       screenshot: './screenshots/result.webp',
       schema: {
         componentName: 'ElResult',

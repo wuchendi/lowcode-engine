@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (steps); see https://element.eleme.cn/#/zh-CN/component/steps
 const meta = {
   componentName: 'ElSteps',
-  title: '步骤条',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '步骤条',
+    'en-US': 'Steps',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '引导用户按照流程完成任务的分步导航条，可根据实际应用场景设定步骤，步骤不得少于 2 步。',
+    'en-US':
+      "Guide the user to complete tasks in accordance with the process. Its steps can be set according to the actual application scenario and the number of the steps can't be less than 2.",
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/steps',
   devMode: 'proCode',
   configure: {
@@ -18,7 +37,12 @@ const meta = {
             'zh-CN': '每个 step 的间距',
             'en-US': 'space',
           },
-          tip: '每个 step 的间距，不填写将自适应间距。支持百分比。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每个 step 的间距，不填写将自适应间距。支持百分比。',
+            'en-US':
+              'the spacing of each step, will be responsive if omitted. Supports percentage.',
+          },
         },
         setter: [
           {
@@ -36,9 +60,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示方向',
-            'en-US': 'direction',
+            'en-US': 'Display direction',
           },
-          tip: '显示方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示方向',
+            'en-US': 'display direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -63,10 +91,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置当前激活步骤',
-            'en-US': 'active',
+            'zh-CN': '当前激活步骤',
+            'en-US': 'Current activation step',
           },
-          tip: '设置当前激活步骤',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置当前激活步骤',
+            'en-US': 'current activation step',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -77,10 +109,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置当前步骤的状态',
-            'en-US': 'processStatus',
+            'zh-CN': '当前步骤的状态',
+            'en-US': 'Status of current step',
           },
-          tip: '设置当前步骤的状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置当前步骤的状态',
+            'en-US': 'status of current step',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -117,10 +153,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置结束步骤的状态',
-            'en-US': 'finishStatus',
+            'zh-CN': '结束步骤的状态',
+            'en-US': 'Status of end step',
           },
-          tip: '设置结束步骤的状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置结束步骤的状态',
+            'en-US': 'status of end step',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -158,9 +198,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进行居中对齐',
-            'en-US': 'alignCenter',
+            'en-US': 'Center title and description',
           },
-          tip: '进行居中对齐',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进行居中对齐',
+            'en-US': 'center title and description',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -174,7 +218,11 @@ const meta = {
             'zh-CN': '是否应用简洁风格',
             'en-US': 'simple',
           },
-          tip: '是否应用简洁风格',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否应用简洁风格',
+            'en-US': 'whether to apply simple theme',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -188,11 +236,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '步骤条',
+      title: {
+        type: 'i18n',
+        'zh-CN': '步骤条',
+        'en-US': 'Steps',
+      },
       screenshot: './screenshots/steps.webp',
       schema: {
         componentName: 'ElSteps',

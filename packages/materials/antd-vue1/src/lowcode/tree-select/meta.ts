@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (tree-select); see https://1x.antdv.com/components/tree-select-cn/
 const meta = {
   componentName: 'ATreeSelect',
-  title: '树型选择控件',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '树型选择控件',
+    'en-US': 'TreeSelect',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/tree-select-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示清除按钮',
-            'en-US': 'allowClear',
+            'en-US': 'Whether allow clear',
           },
-          tip: '显示清除按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示清除按钮',
+            'en-US': 'Whether allow clear',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +48,11 @@ const meta = {
             'zh-CN': '指定默认选中的条目',
             'en-US': 'defaultValue',
           },
-          tip: '指定默认选中的条目',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定默认选中的条目',
+            'en-US': 'To set the initial selected treeNode(s).',
+          },
         },
         setter: [
           {
@@ -50,9 +70,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disabled or not',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Disabled or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -64,9 +88,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'dropdownClassName',
-            'en-US': 'dropdownClassName',
+            'en-US': 'ClassName of dropdown menu',
           },
-          tip: '下拉菜单的 className 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉菜单的 className 属性',
+            'en-US': 'className of dropdown menu',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -79,7 +107,12 @@ const meta = {
             'zh-CN': '下拉菜单和选择器同宽',
             'en-US': 'dropdownMatchSelectWidth',
           },
-          tip: '下拉菜单和选择器同宽',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉菜单和选择器同宽',
+            'en-US':
+              'Determine whether the dropdown menu and the select input are the same width',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -93,7 +126,11 @@ const meta = {
             'zh-CN': '下拉菜单的样式',
             'en-US': 'dropdownStyle',
           },
-          tip: '下拉菜单的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉菜单的样式',
+            'en-US': 'To set the style of the dropdown menu',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -106,7 +143,13 @@ const meta = {
             'zh-CN': '是否根据输入项进行筛选',
             'en-US': 'filterTreeNode',
           },
-          tip: '是否根据输入项进行筛选，默认用 treeNodeFilterProp 的值作为要筛选的 TreeNode 的属性值',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否根据输入项进行筛选，默认用 treeNodeFilterProp 的值作为要筛选的 TreeNode 的属性值',
+            'en-US':
+              'Whether to filter treeNodes by input value. The value of treeNodeFilterProp is used for filtering by default.',
+          },
         },
         setter: [
           {
@@ -120,7 +163,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'Function',
       },
       {
         name: 'getPopupContainer',
@@ -130,7 +172,13 @@ const meta = {
             'zh-CN': '菜单渲染父节点',
             'en-US': 'getPopupContainer',
           },
-          tip: '菜单渲染父节点。默认渲染到 body 上，如果你遇到菜单滚动定位问题，试试修改为滚动的区域，并相对其定位。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '菜单渲染父节点。默认渲染到 body 上，如果你遇到菜单滚动定位问题，试试修改为滚动的区域，并相对其定位。',
+            'en-US':
+              'To set the container of the dropdown menu. The default is to create a div element in body, you can reset it to the scrolling area and make a relative reposition.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -143,7 +191,13 @@ const meta = {
             'zh-CN': 'labelInValue',
             'en-US': 'labelInValue',
           },
-          tip: '是否把每个选项的 label 包装到 value 中，会把 value 类型从 string 变为 {value: string, label: VNode, halfChecked(treeCheckStrictly 时有效): string[] } 的格式',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否把每个选项的 label 包装到 value 中，会把 value 类型从 string 变为 {value: string, label: VNode, halfChecked(treeCheckStrictly 时有效): string[] } 的格式',
+            'en-US':
+              'whether to embed label in value, turn the format of value from string to {value: string, label: VNode, halfChecked: string[]}',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -155,9 +209,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '异步加载数据',
-            'en-US': 'loadData',
+            'en-US': 'Load data asynchronously',
           },
-          tip: '异步加载数据',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '异步加载数据',
+            'en-US': 'Load data asynchronously.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -170,7 +228,11 @@ const meta = {
             'zh-CN': '最多显示多少个 tag',
             'en-US': 'maxTagCount',
           },
-          tip: '最多显示多少个 tag',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最多显示多少个 tag',
+            'en-US': 'Max tag count to show',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -183,7 +245,11 @@ const meta = {
             'zh-CN': '隐藏 tag 时显示的内容',
             'en-US': 'maxTagPlaceholder',
           },
-          tip: '隐藏 tag 时显示的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '隐藏 tag 时显示的内容',
+            'en-US': 'Placeholder for not showing tags',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -194,9 +260,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '支持多选',
-            'en-US': 'multiple',
+            'en-US': 'Support multiple or not',
           },
-          tip: '支持多选（当设置 treeCheckable 时自动变为 true）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持多选（当设置 treeCheckable 时自动变为 true）',
+            'en-US':
+              'Support multiple or not, will be true when enable treeCheckable.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -210,7 +281,11 @@ const meta = {
             'zh-CN': '选择框默认文字',
             'en-US': 'placeholder',
           },
-          tip: '选择框默认文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选择框默认文字',
+            'en-US': 'Placeholder of the select input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -223,7 +298,11 @@ const meta = {
             'zh-CN': '搜索框默认文字',
             'en-US': 'searchPlaceholder',
           },
-          tip: '搜索框默认文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '搜索框默认文字',
+            'en-US': 'Placeholder of the search input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -236,7 +315,11 @@ const meta = {
             'zh-CN': '搜索框的值',
             'en-US': 'searchValue',
           },
-          tip: '搜索框的值，可以通过 search 事件获取用户输入',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '搜索框的值，可以通过 search 事件获取用户输入',
+            'en-US': 'work with search event to make search value controlled.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -249,7 +332,13 @@ const meta = {
             'zh-CN': 'treeIcon',
             'en-US': 'treeIcon',
           },
-          tip: '是否展示 TreeNode title 前的图标，没有默认样式，如设置为 true，需要自行定义图标相关样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否展示 TreeNode title 前的图标，没有默认样式，如设置为 true，需要自行定义图标相关样式',
+            'en-US':
+              "Shows the icon before a TreeNode's title. There is no default style; you must set a custom style for it if set to true",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -263,11 +352,16 @@ const meta = {
             'zh-CN': '定义选中项回填的方式',
             'en-US': 'showCheckedStrategy',
           },
-          tip: '定义选中项回填的方式。TreeSelect.SHOW_ALL: 显示所有选中节点(包括父节点). TreeSelect.SHOW_PARENT: 只显示父节点(当父节点下所有子节点都选中时). 默认只显示子节点.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '定义选中项回填的方式。TreeSelect.SHOW_ALL: 显示所有选中节点(包括父节点). TreeSelect.SHOW_PARENT: 只显示父节点(当父节点下所有子节点都选中时). 默认只显示子节点.',
+            'en-US':
+              'The way show selected item in box. Default: just show child nodes. TreeSelect.SHOW_ALL: show all checked treeNodes (include parent treeNode). TreeSelect.SHOW_PARENT: show checked treeNodes (just show parent treeNode).',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'TreeSelect.SHOW_CHILD',
       },
       {
         name: 'showSearch',
@@ -277,7 +371,12 @@ const meta = {
             'zh-CN': '在下拉中显示搜索框',
             'en-US': 'showSearch',
           },
-          tip: '在下拉中显示搜索框(仅在单选模式下生效)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在下拉中显示搜索框(仅在单选模式下生效)',
+            'en-US':
+              'Whether to display a search input in the dropdown menu(valid only in the single mode)',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -291,7 +390,12 @@ const meta = {
             'zh-CN': '选择框大小',
             'en-US': 'size',
           },
-          tip: '选择框大小，可选 large small',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选择框大小，可选 large small',
+            'en-US':
+              'To set the size of the select input, options: large small',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -303,17 +407,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义的选择框后缀图标',
-            'en-US': 'suffixIcon',
+            'en-US': 'The custom suffix icon',
           },
-          tip: '自定义的选择框后缀图标',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义的选择框后缀图标',
+            'en-US': 'The custom suffix icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd3',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -324,7 +442,11 @@ const meta = {
             'zh-CN': '显示 checkbox',
             'en-US': 'treeCheckable',
           },
-          tip: '显示 checkbox',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示 checkbox',
+            'en-US': 'Whether to show checkbox on the treeNodes',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -338,7 +460,13 @@ const meta = {
             'zh-CN': 'treeCheckStrictly',
             'en-US': 'treeCheckStrictly',
           },
-          tip: 'checkable 状态下节点选择完全受控（父子节点选中状态不再关联），会使得 labelInValue 强制为 true',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'checkable 状态下节点选择完全受控（父子节点选中状态不再关联），会使得 labelInValue 强制为 true',
+            'en-US':
+              'Whether to check nodes precisely (in the checkable mode), means parent and child nodes are not associated, and it will make labelInValue be true',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -350,11 +478,95 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'treeNodes 数据',
-            'en-US': 'treeData',
+            'en-US': 'Data of the treeNodes',
           },
-          tip: 'treeNodes 数据，如果设置则不需要手动构造 TreeNode 节点（value 在整个树范围内唯一）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'treeNodes 数据，如果设置则不需要手动构造 TreeNode 节点（value 在整个树范围内唯一）',
+            'en-US':
+              'Data of the treeNodes, manual construction work is no longer needed if this property has been set(ensure the Uniqueness of each value)',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"value":Math.random().toString(36).slice(2, 8),"title":"节点"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'title',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'disableCheckbox',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '禁用复选框',
+                          'en-US': 'Disable checkbox',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'selectable',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否可选中',
+                          'en-US': 'Selectable',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -363,9 +575,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'replaceFields',
-            'en-US': 'replaceFields',
+            'en-US': 'Replace the title',
           },
-          tip: '替换 treeNode 中 title,value,key,children 字段为 treeData 中对应的字段',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '替换 treeNode 中 title,value,key,children 字段为 treeData 中对应的字段',
+            'en-US':
+              'Replace the title,value, key and children fields in treeNode with the corresponding fields in treeData',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -378,11 +596,16 @@ const meta = {
             'zh-CN': 'treeDataSimpleMode',
             'en-US': 'treeDataSimpleMode',
           },
-          tip: '使用简单格式的 treeData，具体设置参考可设置的类型 (此时 treeData 应变为这样的数据结构: [{id:1, pId:0, value:\'1\', label:"test1",...},...], pId 是父节点的 id)',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '使用简单格式的 treeData，具体设置参考可设置的类型 (此时 treeData 应变为这样的数据结构: [{id:1, pId:0, value:\'1\', label:"test1",...},...], pId 是父节点的 id)',
+            'en-US':
+              "Enable simple mode of treeData. Changes the treeData schema to: [{id:1, pId:0, value:'1', title:\"test1\",...},...] where pId is parent node's id). It is possible to replace the default id and pId keys by providing object to treeDataSimpleMode",
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'false',
       },
       {
         name: 'treeDefaultExpandAll',
@@ -392,7 +615,11 @@ const meta = {
             'zh-CN': '默认展开所有树节点',
             'en-US': 'treeDefaultExpandAll',
           },
-          tip: '默认展开所有树节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认展开所有树节点',
+            'en-US': 'Whether to expand all treeNodes by default',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -404,16 +631,20 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认展开的树节点',
-            'en-US': 'treeDefaultExpandedKeys',
+            'en-US': 'Default expanded treeNodes',
           },
-          tip: '默认展开的树节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认展开的树节点',
+            'en-US': 'Default expanded treeNodes',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -426,17 +657,21 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置展开的树节点',
-            'en-US': 'treeExpandedKeys',
+            'zh-CN': '展开的树节点',
+            'en-US': 'Expanded keys',
           },
-          tip: '设置展开的树节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置展开的树节点',
+            'en-US': 'Set expanded keys',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -452,7 +687,12 @@ const meta = {
             'zh-CN': 'treeNodeFilterProp',
             'en-US': 'treeNodeFilterProp',
           },
-          tip: '输入项过滤对应的 treeNode 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入项过滤对应的 treeNode 属性',
+            'en-US':
+              'Will be used for filtering if filterTreeNode returns true',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -466,11 +706,14 @@ const meta = {
             'zh-CN': '作为显示的 prop 设置',
             'en-US': 'treeNodeLabelProp',
           },
-          tip: '作为显示的 prop 设置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '作为显示的 prop 设置',
+            'en-US': 'Will render as content of select',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'title',
       },
       {
         name: 'v-model',
@@ -480,7 +723,11 @@ const meta = {
             'zh-CN': '指定当前选中的条目',
             'en-US': 'v-model',
           },
-          tip: '指定当前选中的条目',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定当前选中的条目',
+            'en-US': 'To set the current selected treeNode(s).',
+          },
         },
         setter: [
           {
@@ -499,37 +746,63 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '选中树节点时调用此函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选中树节点时调用此函数',
+            'en-US':
+              'A callback function, can be executed when selected treeNodes or input value change',
+          },
           template:
-            "onChange(extParams) {\n  // 选中树节点时调用此函数\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // A callback function, can be executed when selected treeNodes or input value change\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onSearch',
-          description: '文本框值变化时回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '文本框值变化时回调',
+            'en-US':
+              'A callback function, can be executed when the search input changes.',
+          },
           template:
-            "onSearch(extParams) {\n  // 文本框值变化时回调\n  console.log('onSearch', extParams)\n}",
+            "onSearch(extParams) {\n  // A callback function, can be executed when the search input changes.\n  console.log('onSearch', extParams)\n}",
         },
         {
           name: 'onSelect',
-          description: '被选中时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': '被选中时调用',
+            'en-US':
+              'A callback function, can be executed when you select a treeNode.',
+          },
           template:
-            "onSelect(extParams) {\n  // 被选中时调用\n  console.log('onSelect', extParams)\n}",
+            "onSelect(extParams) {\n  // A callback function, can be executed when you select a treeNode.\n  console.log('onSelect', extParams)\n}",
         },
         {
           name: 'onTreeExpand',
-          description: '展开节点时调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': '展开节点时调用',
+            'en-US':
+              'A callback function, can be executed when treeNode expanded',
+          },
           template:
-            "onTreeExpand(extParams) {\n  // 展开节点时调用\n  console.log('onTreeExpand', extParams)\n}",
+            "onTreeExpand(extParams) {\n  // A callback function, can be executed when treeNode expanded\n  console.log('onTreeExpand', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '树型选择控件',
+      title: {
+        type: 'i18n',
+        'zh-CN': '树型选择控件',
+        'en-US': 'TreeSelect',
+      },
       screenshot: './screenshots/tree-select.webp',
       schema: {
         componentName: 'ATreeSelect',

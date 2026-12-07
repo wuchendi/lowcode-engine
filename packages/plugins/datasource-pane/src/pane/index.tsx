@@ -1,6 +1,6 @@
+import type { InterpretDataSourceConfig } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicApiEvent as Event,
-  InterpretDataSourceConfig,
   IPublicApiProject as Project,
   IPublicApiSetters as Setters,
 } from '@cdlab996/lowcode-types'
@@ -9,6 +9,7 @@ import { Alert, Button } from 'antd'
 import React, { PureComponent } from 'react'
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
+import type { FallbackProps } from 'react-error-boundary'
 import { ErrorBoundary } from 'react-error-boundary'
 import type Logger from 'zen-logger'
 import { DataSourceImport } from '../components/DataSourceImport'
@@ -21,6 +22,7 @@ import { createStateService } from '../utils/stateMachine'
 import { DataSourcePane } from './DataSourcePane'
 
 import './index.css'
+import { intl } from '../locale'
 
 export interface DataSource {
   list: InterpretDataSourceConfig[]
@@ -35,11 +37,11 @@ export interface DataSourcePanePluginProps {
   importPlugins?: DataSourcePaneImportPlugin[]
   dataSourceTypes: DataSourceType[]
   logger: Logger
-  onError?: (error: Error) => void
+  onError?: (error: unknown) => void
 }
 
 export interface DataSourcePanePluginState {
-  /** 面板是否打开 */
+  /** Whether the pane is open */
   active: boolean
   panelKey: number
   /** The document being edited */
@@ -49,7 +51,7 @@ export interface DataSourcePanePluginState {
 const BUILTIN_IMPORT_PLUGINS: DataSourcePaneImportPlugin[] = [
   {
     name: 'default',
-    title: '源码',
+    title: intl('SourceCode'),
     component: DataSourceImport,
   },
 ]
@@ -80,7 +82,7 @@ export default class DataSourcePanePlugin extends PureComponent<
 
   constructor(props: DataSourcePanePluginProps) {
     super(props)
-    // 第一次 active 事件不会触发监听器
+    // The first active event does not trigger the listener
     this.state.active = true
 
     const { event } = this.props
@@ -140,9 +142,9 @@ export default class DataSourcePanePlugin extends PureComponent<
       IPublicEnumTransformStage.Save,
     )?.dataSource as DataSource | undefined
     if (!isSchemaValid(schema)) {
-      logger.warn('发现不合法的 schema', schema)
+      logger.warn('Found an invalid schema', schema)
       schema = correctSchema(schema)
-      logger.log('进行修正', schema)
+      logger.log('Corrected the schema', schema)
     }
 
     return (
@@ -178,17 +180,19 @@ export default class DataSourcePanePlugin extends PureComponent<
   }
 }
 
-interface ErrorFallbackProps {
-  error: Error
-  resetErrorBoundary: () => void
-}
-function ErrorFallback(props: ErrorFallbackProps) {
+function ErrorFallback(props: FallbackProps) {
   return (
     <Alert
       type="error"
-      title="渲染异常"
-      description={props.error.message}
-      action={<Button onClick={props.resetErrorBoundary}>刷新面板</Button>}
+      title={intl('RenderError')}
+      description={
+        props.error instanceof Error ? props.error.message : String(props.error)
+      }
+      action={
+        <Button onClick={props.resetErrorBoundary}>
+          {intl('RefreshPane')}
+        </Button>
+      }
     />
   )
 }

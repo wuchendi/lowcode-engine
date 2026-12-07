@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { evaluate, evaluateExpression, newFunction } from '../../src/script'
 
 describe('evaluate', () => {

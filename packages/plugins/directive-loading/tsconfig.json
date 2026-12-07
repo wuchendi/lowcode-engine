@@ -1,4 +1,0 @@
-{
-  "extends": "@cdlab996/lowcode-tsconfig/react.json",
-  "include": ["./src", "./tsdown.config.ts"]
-}

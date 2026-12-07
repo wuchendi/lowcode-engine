@@ -1,3 +1,4 @@
+// @vitest-environment node
 import {
   generateComponentName,
   getNormalizedImportPath,
@@ -9,7 +10,7 @@ import {
   toTitleCase,
 } from '../../../src/builtin-simulator/utils/path'
 
-describe('builtin-simulator/utils/path 测试', () => {
+describe('builtin-simulator/utils/path', () => {
   it('isPackagePath', () => {
     expect(isPackagePath('a')).toBeTruthy()
     expect(isPackagePath('@ali/a')).toBeTruthy()

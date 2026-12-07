@@ -15,7 +15,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/engine/designer"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
@@ -42,16 +42,11 @@
     "@cdlab996/lowcode-utils": "workspace:*",
     "classnames": "catalog:shared",
     "lodash": "catalog:shared",
-    "prop-types": "catalog:shared",
-    "ric-shim": "catalog:shared",
     "semver": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
-    "@cdlab996/lowcode-editor-skeleton": "workspace:*",
-    "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
-    "@cdlab996/lowcode-workspace": "workspace:*",
     "@tsdown/css": "catalog:dev",
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",

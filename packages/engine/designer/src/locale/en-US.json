@@ -7,5 +7,6 @@
   "Condition Group": "Condition Group",
   "No opened document": "No opened document, open some document to editing",
   "locked": "locked",
-  "Item": "Item"
+  "Item": "Item",
+  "Drop into {title}": "Drop into this {title}"
 }

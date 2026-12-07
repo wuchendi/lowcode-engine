@@ -7,7 +7,7 @@ import { enUS, zhCN } from './locale'
 
 const plugin = (ctx: IPublicModelPluginContext, options: any) => {
   return {
-    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    // Plugin init function, called right after the engine initializes
     init() {
       const { intl, intlNode, getLocale } = ctx.common.utils.createIntl({
         'en-US': enUS,
@@ -16,10 +16,10 @@ const plugin = (ctx: IPublicModelPluginContext, options: any) => {
       Object.assign(ctx, { intl, intlNode, getLocale })
       const isProjectSchema = (options && options['isProjectSchema']) === true
 
-      // 往引擎增加面板
+      // Add a panel to the engine
       ctx.skeleton.add({
         area: 'leftArea',
-        name: 'LowcodePluginAliLowcodePluginSchema',
+        name: 'LowcodePluginSchema',
         type: 'PanelDock',
         props: {
           align: 'bottom',
@@ -40,15 +40,15 @@ const plugin = (ctx: IPublicModelPluginContext, options: any) => {
   }
 }
 
-plugin.pluginName = 'LowcodePluginAliLowcodePluginSchema'
+plugin.pluginName = 'LowcodePluginSchema'
 plugin.meta = {
   preferenceDeclaration: {
-    title: 'schema 面板配置',
+    title: 'Schema panel settings',
     properties: [
       {
         key: 'isProjectSchema',
         type: 'boolean',
-        description: '是否是项目级 schema',
+        description: 'Whether the panel shows the project schema',
         default: false,
       },
     ],

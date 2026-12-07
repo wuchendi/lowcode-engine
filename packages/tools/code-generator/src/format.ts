@@ -1,6 +1,7 @@
 const PARSERS: Record<string, string> = {
   vue: 'vue',
   js: 'babel',
+  jsx: 'babel',
   json: 'json',
   html: 'html',
   css: 'css',

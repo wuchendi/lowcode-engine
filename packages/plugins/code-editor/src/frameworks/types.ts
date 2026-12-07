@@ -11,6 +11,14 @@ export interface SourceResult {
   meta?: Record<string, unknown>
 }
 
+/** The page code a block brings, owned by its name. */
+export interface BlockCode {
+  /** Initial value of the block's one state entry, an object literal. */
+  state: string
+  /** Function declarations; their names start with the block's name. */
+  functions: string[]
+}
+
 /** How a framework's page code maps to the root schema. */
 export interface Framework {
   /** Code of a page saved without source (or a new page). */
@@ -23,6 +31,12 @@ export interface Framework {
   ): SourceResult
   /** Adds an event handler created by the designer. */
   insertFunction(code: string, params: FunctionEventParams): string
+  /**
+   * Adds the code of a block, its state as `name`; the rest of the code stays
+   * as it is. Throws an `Error` with a message for the user when the code
+   * cannot be extended.
+   */
+  insertBlock(code: string, name: string, block: BlockCode): string
   /** Declarations of the framework for the editor. */
   loadTypes(): Promise<ExtraLib[]>
   /** Page globals of the framework's packages, by package name. */

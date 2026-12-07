@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (container); see https://element.eleme.cn/#/zh-CN/component/container
 const meta = {
   componentName: 'ElFooter',
-  title: '布局容器 Footer',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局容器 Footer',
+    'en-US': 'Container Footer',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/container',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '底栏高度',
-            'en-US': 'height',
+            'en-US': 'Height of the header',
           },
-          tip: '底栏高度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '底栏高度',
+            'en-US': 'height of the header',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -32,15 +48,21 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '布局容器 Footer',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局容器 Footer',
+        'en-US': 'Container Footer',
+      },
+      screenshot: './screenshots/footer.webp',
       schema: {
         componentName: 'ElFooter',
-        props: {},
+        children: 'Footer',
       },
     },
   ],

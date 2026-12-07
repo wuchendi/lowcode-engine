@@ -1,209 +1,271 @@
 # Architecture
 
-What the packages are and how a schema flows through them: the engine first,
-then its React and Vue renderers and the two designers. Details:
-[design/unified-renderer.md](./design/unified-renderer.md) (Vue renderer core
-and adapter), the README of each package, [changelog.md](./changelog.md)
-(decisions and pitfalls).
+What the packages are, how they depend on each other and how a schema flows
+from the designer to the canvas, the preview and generated code. The
+renderers are detailed in
+[design/unified-renderer.md](./design/unified-renderer.md); decisions and
+pitfalls are in [changelog.md](./changelog.md).
 
-## Packages
+## Layers
 
-```
-packages/engine     the designer engine (React): API, designer, skeleton, shell,
-                    data source engine, ...
-packages/plugins    designer plugins (official ones and ours) and setters (React)
-packages/renderer   React: core, renderer, simulator; Vue: core + Vue 2.7 / 3
-packages/materials  component-library materials: six Vue, one antd 6 (React)
-packages/tools      code generator, material builder, material scaffold (Vue)
-packages/tsconfig   shared tsconfig presets (private): base / engine / vue / react / node
-apps/designer       one designer for Vue 2.7, Vue 3 and React (?runtime=vue2|vue3|react)
-```
+A pnpm monorepo (`pnpm-workspace.yaml`). Every published package is named
+`@cdlab996/lowcode-*` (the scaffold is `@cdlab996/create-lowcode`); the app,
+`packages/style` and `packages/tsconfig` are private.
 
 ```
-@cdlab996/lowcode-renderer-core       React renderer core (uses the data source engine)
-└─ @cdlab996/lowcode-react-renderer
-   └─ @cdlab996/lowcode-react-simulator-renderer   the React canvas
-
-@cdlab996/lowcode-vue-core            renderer, simulator, schema rules
-├─ @cdlab996/lowcode-vue2             Vue 2.7 adapter
-├─ @cdlab996/lowcode-vue3             Vue 3 adapter
-└─ @cdlab996/lowcode-code-generator   core/schema only
-   └─ @cdlab996/lowcode-plugin-code-generator
+packages/protocol        schema helpers and the data source core (no dependencies)
+packages/engine/*        the designer engine (React): types, utils, editor-core,
+                         designer, editor-skeleton, shell, plugin-command,
+                         plugin-designer, plugin-outline-pane, engine
+packages/renderer/*      react (React 19), vue-core + vue2 (Vue 2.7) / vue3 (Vue 3)
+packages/plugins/*       designer plugins, the setters (setters) and the small
+                         plugins (essentials)
+packages/materials/*     antd (React, antd 6); antd-vue1, element-ui, vant2 (Vue 2.7);
+                         antd-vue4, element-plus, vant4 (Vue 3)
+apps/designer            one designer for Vue 2.7, Vue 3 and React
+packages/tools/*         code-generator, material-builder, create-lowcode
+packages/style           shared Tailwind entry of the designer UI (private)
+packages/tsconfig        tsconfig presets: base / engine / vue / react / node (private)
 ```
 
-The renderer, the designer plugins and the code generator use the engine's
-types and helpers (`@cdlab996/lowcode-types`, `-utils`, `-designer`; the
-plugins call the `@cdlab996/lowcode-engine` API, which the designer page
-provides as `window.AliLowCodeEngine`). Nothing else depends on another
-package of the repository at runtime: the materials, the material builder
-and the scaffold stand alone (materials are built with the material
-builder, a dev dependency).
-Packages depend on each other with `workspace:*`; only the UMD bundles inline
-the renderer cores. Every public package is released under one version.
+| Directory                         | Package                                                                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/protocol`               | `@cdlab996/lowcode-protocol`                                                                                                                                                          |
+| `packages/engine/<name>`          | `@cdlab996/lowcode-<name>` (`types`, `utils`, `editor-core`, `designer`, `editor-skeleton`, `shell`, `plugin-command`, `plugin-designer`, `plugin-outline-pane`, `engine`)            |
+| `packages/renderer/react`         | `@cdlab996/lowcode-react-renderer`                                                                                                                                                    |
+| `packages/renderer/vue-core`      | `@cdlab996/lowcode-vue-core`                                                                                                                                                          |
+| `packages/renderer/vue2`, `vue3`  | `@cdlab996/lowcode-vue2`, `@cdlab996/lowcode-vue3`                                                                                                                                    |
+| `packages/plugins/setters`        | `@cdlab996/lowcode-setters`                                                                                                                                                           |
+| `packages/plugins/<name>`         | `@cdlab996/lowcode-plugin-<name>` (`base-monaco-editor`, `code-editor`, `code-generator`, `components-pane`, `datasource-pane`, `essentials`, `inject`, `project`, `schema`, `zh-en`) |
+| `packages/materials/<name>`       | `@cdlab996/lowcode-materials-<name>`                                                                                                                                                  |
+| `packages/tools/code-generator`   | `@cdlab996/lowcode-code-generator` (CLI `lowcode-codegen`)                                                                                                                            |
+| `packages/tools/material-builder` | `@cdlab996/lowcode-material-builder` (CLI `lowcode-material`)                                                                                                                         |
+| `packages/tools/create-lowcode`   | `@cdlab996/create-lowcode` (CLI `create-lowcode`)                                                                                                                                     |
+| `apps/designer`                   | `@cdlab996/lowcode-designer-app`                                                                                                                                                      |
+
+## Dependency direction
+
+Dependencies point down the layers: protocol <- engine <- renderers,
+plugins, code generator <- designer app. The graph of `workspace:`
+dependencies (`dependencies`, `peerDependencies` and `devDependencies` of
+every `package.json`) has no cycles. The tools stand beside the layers: the
+code generator (protocol, types) is a runtime dependency of
+`plugin-code-generator` and `plugin-code-editor`; the material builder is a
+build-time dependency (materials, `engine`, `react-renderer`, `setters` and
+the root read its `globals` Vite plugin); `create-lowcode` stands alone.
+
+| Package                              | Workspace dependencies (runtime; dev-only in brackets)                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `protocol`                           | —                                                                                                                                    |
+| `types`                              | protocol                                                                                                                             |
+| `utils`                              | types                                                                                                                                |
+| `editor-core`                        | types, utils                                                                                                                         |
+| `designer`                           | editor-core, types, utils                                                                                                            |
+| `editor-skeleton`                    | designer, editor-core, types, utils                                                                                                  |
+| `shell`                              | designer, editor-core, editor-skeleton, types, utils                                                                                 |
+| `plugin-command`                     | types, utils                                                                                                                         |
+| `plugin-designer`                    | designer, editor-core, types, utils                                                                                                  |
+| `plugin-outline-pane`                | types, utils                                                                                                                         |
+| `engine`                             | designer, editor-core, editor-skeleton, plugin-command, plugin-designer, plugin-outline-pane, shell, types, utils (material-builder) |
+| `react-renderer`                     | designer, protocol, types, utils (material-builder)                                                                                  |
+| `vue-core`                           | protocol, types (designer)                                                                                                           |
+| `vue2`                               | protocol, vue-core (designer)                                                                                                        |
+| `vue3`                               | vue-core (designer)                                                                                                                  |
+| `code-generator`                     | protocol, types                                                                                                                      |
+| `plugin-*`, `setters`                | engine API, types, utils, protocol, base-monaco-editor, code-generator (see each `package.json`)                                     |
+| materials                            | (material-builder, types)                                                                                                            |
+| `material-builder`, `create-lowcode` | —                                                                                                                                    |
+| `designer-app`                       | the plugins, protocol, types, utils (engine, renderers, materials, setters, style)                                                   |
+
+- Inside one package, runtime imports stay acyclic and a package never
+  imports its own entry at runtime (Biome sorts imports, so initialization
+  must not depend on import order).
+- Plugins use the public engine API (`@cdlab996/lowcode-engine`, a peer or
+  dev dependency) and receive it at runtime as `window.LowCodeEngine`; they
+  never import engine internals and never import Vue.
+- Packages depend on each other with `workspace:*` (peers `workspace:^`);
+  only the browser bundles inline other packages. Every public package is
+  released under one version (`pnpm release`).
+
+## Runtime globals
+
+The designer page, the canvas iframe and the preview page share globals
+instead of bundling the libraries twice. Browser bundles read them through
+the `globals()` Vite plugin of `@cdlab996/lowcode-material-builder/globals`
+(`PAGE_GLOBALS`: `react` -> `React`, `react-dom` -> `ReactDOM`, `lodash` ->
+`_`), which also covers `require()` calls of bundled CommonJS code.
+
+| Global                        | Set by                                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------------------- |
+| `LowCodeEngine`               | the engine's UMD bundle (`packages/engine/engine`, `dist/js/engine-core.js`)                  |
+| `React`, `ReactDOM`           | `dist/js/react.js` / `dist/js/react-dom.js` of the engine package (React 19 has no UMD build) |
+| `antd`, `icons`, `dayjs`, `_` | the UMD builds of antd, `@ant-design/icons`, dayjs and lodash                                 |
+| `LowCodeEngineExt`            | the setters' IIFE bundle (`packages/plugins/setters`, `dist/setters.js`)                      |
+| `LowCodeReactRenderer`        | `react-renderer.js` of `@cdlab996/lowcode-react-renderer` (preview)                           |
+| `LCVueRenderer`               | `renderer.umd.js` / `simulator.umd.js` of `@cdlab996/lowcode-vue2` / `-vue3`                  |
+| `Vue`                         | Vue's runtime build, loaded into the canvas and the preview                                   |
+| `SimulatorRenderer`           | the simulator bundle, inside the canvas iframe                                                |
+| `LCSimulatorHost`             | the engine's simulator host, set on the canvas iframe for the simulator                       |
+
+Materials are UMD bundles too: each exposes its `library` global (for
+example `Cdlab996LowcodeMaterialsAntd`) and reads `Vue`, `React`,
+`ReactDOM` and `LCVueRenderer` from the page (`DEFAULT_EXTERNALS` of the
+material builder).
+
+## Protocol
+
+`@cdlab996/lowcode-protocol` is framework agnostic and has no runtime
+dependencies. It holds what the renderers and the code generator must agree
+on:
+
+- schema guards (`isJSExpression`, `isJSFunction`, `isJSSlot`,
+  `isI18nData`, `isNodeSchema`, ...) and schema reading (`splitNodeSchema`,
+  `modelOf`, `eventNameOf`, `loopArgsOf`, `fileClassNameOf`,
+  `withGlobalDataHandler`, ...);
+- expressions (`evaluateExpression`, `parseExpression`, `parseSchema`,
+  `rewriteThis`), i18n lookup (`getI18nMessage`) and asset loading
+  (`AssetLoader`, `loadScript`, `evaluateScript`);
+- the data source core (`./data-source`).
+
+`@cdlab996/lowcode-types` builds the engine's protocol and API types on it.
+
+### Data source core
+
+One implementation (`packages/protocol/src/data-source`) for the React
+renderer, the Vue renderer and generated projects.
+`createDataSourceManager(dataSource, context)` returns `dataSource`
+(`this.dataSource[id](params)`, loads without writing to the scope),
+`dataSourceMap` (`this.dataSourceMap[id]`: `data`, `error`, `status`,
+`load`) and `reloadDataSource`. The container supplies a
+`DataSourceContext`: `parse` (evaluates schema values against its scope),
+`setState`, optional `requestHandlersMap`, `scope` and `reactive` (Vue
+passes `shallowReactive`). Built-in request handlers are `fetch` and
+`jsonp`; handlers of `requestHandlersMap` take precedence. `isInit` items
+load on creation: the `isSync` ones in list order, the others in parallel.
+
+The protocol build emits it a second time as `dist/data-source.mjs`, one
+file without imports, which the code generator copies into generated
+projects.
 
 ## Engine
 
-The engine packages (`packages/engine/*`) and how they depend on each other.
+The engine (`packages/engine/*`) is a React application; it does not render
+schemas itself.
 
-### Packages
-
-| Package               | Depends on                                                                                                                   |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `datasource-types`    | —                                                                                                                            |
-| `types`               | datasource-types                                                                                                             |
-| `utils`               | types                                                                                                                        |
-| `editor-core`         | types, utils                                                                                                                 |
-| `designer`            | editor-core, types, utils                                                                                                    |
-| `editor-skeleton`     | designer, editor-core, shell, types, utils                                                                                   |
-| `shell`               | designer, editor-core, editor-skeleton, types, utils, workspace                                                              |
-| `workspace`           | designer, editor-core, editor-skeleton, shell, types, utils                                                                  |
-| `plugin-command`      | types, utils                                                                                                                 |
-| `plugin-designer`     | designer, editor-core, utils                                                                                                 |
-| `plugin-outline-pane` | types, utils                                                                                                                 |
-| `datasource-engine`   | datasource-types, types                                                                                                      |
-| `engine`              | designer, editor-core, editor-skeleton, plugin-command, plugin-designer, plugin-outline-pane, shell, types, utils, workspace |
-
-- `types`: the protocol and the public API types.
-- `datasource-types`, `datasource-engine`: the data source protocol and the
-  engine that runs the data sources of a schema (used by the React
-  renderer).
-- `utils`: helpers shared by every package (schema checks, assets, logger,
-  context menu).
-- `editor-core`: the editor (event bus, config, DI through `power-di`),
-  setters registry, hotkeys, intl, mobx re-exports and shared widgets.
+- `types`: protocol and public API types.
+- `utils`: helpers shared by the engine packages (schema checks, assets,
+  logger, context menu, `findDOMNode` as a fiber lookup).
+- `editor-core`: event bus, config, DI, setters registry, hotkeys, intl and
+  shared widgets.
 - `designer`: document model (project, documents, nodes, props, history),
-  the built-in simulator host that talks to the canvas renderer, drag and
-  drop, selection and settings fields.
-- `editor-skeleton`: the areas, panels and widgets of the designer page,
+  drag and drop, selection, settings fields and the built-in simulator host.
+- `editor-skeleton`: areas, panels and widgets of the designer page,
   including the settings pane.
-- `shell`: the public model layer handed to plugins (`project`, `skeleton`,
-  `material`, `setters`, `common`, ...).
-- `workspace`: workspace mode (several resources and windows).
-- `plugin-*`: built-in plugins (canvas, outline pane, commands).
-- `engine`: `init()`, the inner plugins and the public exports; its browser
-  bundle is the whole engine as `window.AliLowCodeEngine`.
+- `shell`: the public models handed to plugins (`project`, `skeleton`,
+  `material`, `setters`, `common`, `commonUI`, ...).
+- `plugin-command`, `plugin-designer`, `plugin-outline-pane`: built-in
+  plugins (commands, canvas, outline tree).
+- `engine`: `init()`, the inner plugins and the public exports. Its UMD
+  bundle is the whole engine as `window.LowCodeEngine`;
+  `window.LowCodeEngine.version` is the package version
+  (`VERSION_PLACEHOLDER`).
 
-Cycles are part of the inherited design (`editor-skeleton`, `shell` and
-`workspace` depend on each other);
-packages also import their own entry. Initialization therefore depends on
-import order (see AGENTS.md).
+The engine UI is antd 6, read from `window.antd`.
 
-### Builds
+## Designer app and the simulator
 
-- Inside the repository the engine packages, their tests and the UMD build
-  read each other's sources (`source` export condition); every other
-  consumer reads `dist`.
-- tsdown per package: ESM + `.d.mts` (+ `index.css`, plain CSS or Tailwind);
-  dependencies and peers stay external.
-- `engine` adds a Vite library build: `dist/js/engine-core.js` (UMD) and
-  `dist/css/engine-core.css`. React, ReactDOM, PropTypes, antd and lodash
-  are read from page globals through a resolve plugin, which also
-  covers `require()` calls of bundled CommonJS dependencies.
-- The version shown by `AliLowCodeEngine.version` comes from
-  `packages/engine/engine/package.json` (`VERSION_PLACEHOLDER`).
-
-### Canvas
-
-The engine does not render schemas. The simulator host loads the renderer
-bundle given by `simulatorUrl` into the canvas iframe and talks to the
-`window.SimulatorRenderer` it installs: the React simulator (below) or the
-Vue one (see "The Vue canvas protocol").
-
-## React renderer and designer
-
-The React simulator bundle (`react-simulator-renderer.js`) installs
-`window.SimulatorRenderer` in the canvas iframe and renders each document
-with `@cdlab996/lowcode-react-renderer`; React, ReactDOM and PropTypes come
-from the designer page (the engine's default canvas environment), lodash
-and the materials from the packages of the assets. With `?runtime=react`,
-`apps/designer` serves the simulator and `@cdlab996/lowcode-materials-antd`
-(antd 6, bundled in the material) from packages and previews the saved
-project with `react-renderer.js` (`window.AliLowCodeReactRenderer`).
-
-## One designer, three runtimes
-
-The engine (`packages/engine`, see "Engine" below) is a React application.
-Its canvas is an iframe that loads a
-_simulator renderer_ bundle, and that bundle decides which framework renders
-the schema. The designer page is therefore the same for every runtime;
-`?runtime=vue2|vue3|react` (`apps/designer/src/runtime.ts`) only selects what
-the iframe loads, the materials, a few runtime-only plugins and where the
-project is stored. For Vue:
+`apps/designer` is one designer for every runtime:
+`?runtime=vue2|vue3|react` (`src/runtime.ts`, default `react`) selects what
+the canvas loads, the asset package (`src/assets/assets-{react,vue2,vue3}.json`),
+a few runtime-only plugins (`src/plugins/registry.ts`), the code generator
+options and where the project is stored. The top bar switch saves the project and
+reloads with another runtime.
 
 ```
-designer page (React 18, antd 6, engine, plugins, engine-ext setters)
-│  setupDesignerEnvironment(project, { vue })   -> the Vue runtime URL
-│  init({ simulatorUrl: [simulator.js, simulator.css] })
-│  material.setAssets(assets-vue{2,3}.json)     -> material scripts and metas
+designer page (index.html)
+│  /runtime/vendor/{react,react-dom,lodash,dayjs,antd,antd-icons,engine-core}.js
+│  /runtime/setters/setters.js                       window.LowCodeEngineExt
+│  src/editor.ts: plugins, setupDesignerEnvironment (Vue only),
+│                 init(container, { simulatorUrl: runtimeFiles.simulator })
+│  plugin-project init: material.setAssets(assets-<runtime>.json)
 ▼
-canvas iframe
-   /runtime/vue{2,3}/vue.js          window.Vue
-   /runtime/vue{2,3}/simulator.js    lowcode-vue{2,3} simulator.umd.js (core inlined)
-   /materials/<name>/index.js        window[library] of each material
+canvas iframe (the engine's simulator host)
+   environment     React: window.React / ReactDOM from the parent page
+                   Vue:   /runtime/vue{2,3}/vue.js (setupDesignerEnvironment)
+   simulator       /runtime/react/simulator.{js,css}     react-simulator-renderer
+                   /runtime/vue{2,3}/simulator.{js,css}  simulator.umd.js
+   assets          packages of the asset package, e.g. /materials/<name>/index.js
 ```
 
-- The simulator bundle installs `window.SimulatorRenderer`; the engine hands
-  it the simulator host, and the core renders each document of the project
-  as a route of an in-memory router.
-- Design-mode updates go from the engine's node model to the renderer through
-  node subscriptions, and component instances go back through
-  `onCompGetCtx` (see "Rendering model" in the design note).
-- The preview page loads `vue.js` and `renderer.js` (`renderer.umd.js`, no
-  simulator, no vue-router) and renders the saved schema.
-- Plugins never import Vue. The ones that depend on the version take it as an
-  option (the source panel's `{ framework: 'vue2' | 'vue3' }`, the generated
-  project's `{ vue: 2 | 3 }`).
+- The simulator host sets `window.LCSimulatorHost` in the iframe and loads
+  the environment, the simulator bundle and the asset packages; the bundle
+  installs `window.SimulatorRenderer`, which renders every document of the
+  project and reports component instances and DOM nodes back to the host.
+- Materials are listed in the asset package: `packages` (URL and `library`
+  global of each bundle) and `components` (inline metas or a `meta.js` URL
+  with its `exportName`). `@cdlab996/lowcode-plugin-project` loads the
+  package of the runtime, and its materials plugin adds third-party
+  materials at runtime by the URL of their `assets.json`.
+- The preview page (`preview.html`, `src/preview.ts`, `src/preview/`)
+  renders the saved project: Vue loads `vue.js` and
+  `/runtime/vue{2,3}/renderer.js` (`window.LCVueRenderer`, no simulator, no
+  vue-router); React loads React, ReactDOM and lodash from
+  `/runtime/vendor/` and `/runtime/react/renderer.js`
+  (`window.LowCodeReactRenderer`).
+- Pages, low-code components, blocks, materials, the canvas locale, save /
+  export / import / reset / preview and project storage come from
+  `@cdlab996/lowcode-plugin-project` (`createProjectPlugins`, configured in
+  `src/project.ts`); storage is `localStorage` per runtime by default.
 
-## The Vue canvas protocol
+### Served files
 
-What the simulator (`vue-core/src/simulator`) and the engine's host exchange:
+`apps/designer/vite.config.mts` (`runtimeFiles`) and
+`scripts/vite/designer.ts` (`commonRuntimeFiles`, `designerRuntime`) map
+routes to package files:
 
-| Direction            | What                                                                       | How                                                                                                                                                                                            |
-| -------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| host → simulator     | library map, components map, device, locale, design mode, request handlers | `host.connect()` reaction; components are rebuilt when the maps change                                                                                                                         |
-| host → simulator     | documents of the project                                                   | `host.autorun()`: one route of the in-memory router per document, removed with it; the current document is the current route                                                                   |
-| simulator → renderer | the schema of a document                                                   | a computed over `document.export(Render)`; `rerender()` bumps a timestamp                                                                                                                      |
-| host → renderer      | a prop or child change of a node                                           | the node state subscribes to `node.onPropChange` / `onChildrenChange` (design mode); the node's container re-renders                                                                           |
-| renderer → host      | component instances of a node                                              | `ref` -> `onCompGetCtx` -> `mountInstance`: records `(document, node, instance id)` and calls `host.setInstance`; an unmount reports `null` and dead instances (`adapter.isAlive`) are dropped |
-| host → simulator     | which node owns a DOM element or an instance                               | the root element of each instance carries its node id; `getClosestNodeInstance` walks up from the element                                                                                      |
-| host → simulator     | the DOM nodes and rectangles of an instance                                | `findDOMNodes` (`adapter.domNodesOf`), `getClientRects`                                                                                                                                        |
+| Route                                                       | File                                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `runtime/vendor/*`                                          | React / ReactDOM globals and the engine bundle (engine package), lodash, dayjs, antd, `@ant-design/icons` |
+| `runtime/setters/setters.{js,css}`                          | `packages/plugins/setters/dist`                                                                           |
+| `runtime/vue{2,3}/vue.js`                                   | Vue's runtime build                                                                                       |
+| `runtime/vue{2,3}/{renderer,simulator}.js`, `simulator.css` | `packages/renderer/vue{2,3}/dist`                                                                         |
+| `runtime/react/{renderer,simulator}.js`, `simulator.css`    | `@cdlab996/lowcode-react-renderer` `dist/js`, `dist/css`                                                  |
+| `materials/<name>/`                                         | `packages/materials/<name>/dist` (`index.js`, `index.css`, `meta.js`, `assets.json`, screenshots)         |
 
-The module has no import-time side effects: `createSimulatorRenderer(host)`
-creates it, `installSimulatorRenderer()` (the UMD bundle) exposes it as
-`window.SimulatorRenderer`. It is tested under jsdom with a stub host
-(`vue-core/tests/simulator`).
+The dev and preview servers serve them from the packages; a production
+build copies them into `dist`. The site makes no third-party requests:
+fonts, images and icon sprites ship with the package that uses them, and
+Monaco is bundled as ESM (`src/monaco.ts`, registered with
+`setMonacoLoader` in `src/editor.ts`) and loads when the first editor opens.
+The E2E checks fail on any third-party request (`e2e/designer.spec.ts`).
 
-## One core, two adapters
+## Code generation
 
-The core is written against the Composition API that Vue 2.7 and Vue 3
-share and calls the `VueAdapter` (`vue-core/src/adapter.ts`) for the rest:
-creating vnodes from Vue 3 style flat props, reactive `set` / `del`,
-`v-model` conventions, instance internals, mounting and the router.
-`@cdlab996/lowcode-vue2` / `@cdlab996/lowcode-vue3` implement it and call
-`setAdapter()` when imported. The adapter is module state of the core, which
-is why an application must have exactly one core (a published package, not
-inlined into the distributions).
+`@cdlab996/lowcode-code-generator` (`generateProject(schema, options)`, CLI
+`lowcode-codegen <schema.json> --framework <vue|react>`) turns a project
+schema into a Vite project:
 
-The core suites run twice, once per Vue version.
+- `{ framework: 'vue', vue: 2 | 3 }`: Vue SFCs (`App.vue`, pages in
+  `src/pages`, blocks and components in `src/components`) and
+  `vue-router` (3 for Vue 2.7, 5 for Vue 3).
+- `{ framework: 'react' }` (`src/react/`): React 19, `src/main.jsx`, function
+  components with JSX in `src/pages/*.jsx` and `src/components/*.jsx`,
+  routes with `react-router` 8.
+- Both get `src/lowcode/`: `data-source.js` (the protocol's
+  `dist/data-source.mjs`), `index.js` (the page context: data sources,
+  `utils`, `constants`, i18n) and `project.js`. Generated projects do not
+  depend on any package of this repository.
+- Component imports come from the `codegen` manifest the material builder
+  writes into each material's `assets.json` (component -> export of the
+  library, styles, dependency versions).
 
-## Schema: one reading, two consumers
-
-```
-schema ──► renderer (canvas, preview)            what the designer shows
-       └─► code generator (Vite + Vue project)   what the user downloads
-```
-
-Both read a node schema through `@cdlab996/lowcode-vue-core/schema`
-(children, `JSSlot`, events, `v-model`, loop arguments, the global data
-handler), and `vue-core/tests/conformance` compares what they render. The
-generated project does not depend on the renderer: templates are plain Vue
-SFCs, and data sources, `utils`, `constants` and `i18n` come from a small
-runtime emitted into `src/lowcode/`. The designer's 出码 button
-(`@cdlab996/lowcode-plugin-code-generator`) previews and downloads it.
-
-Component imports of generated code come from the `codegen` manifest the
-material builder writes into each material's `assets.json` (component ->
-export of the library, styles, dependency versions).
+Generated code reads schemas through the same protocol helpers as the
+renderers; conformance suites render fixtures with both and compare them
+(`packages/renderer/vue-core/tests/conformance`,
+`packages/renderer/react/tests/core/conformance`).
+`@cdlab996/lowcode-plugin-code-generator` is the designer's top bar button
+(preview and zip download); the designer passes its runtime
+(`{ framework: 'vue', vue }` or `{ framework: 'react' }`).
 
 ## Materials
 
@@ -215,18 +277,58 @@ library docs (pinned version) ─► scripts/materials ─► src/lowcode/*/meta
 ```
 
 Metas are generated from the docs of the library version each material
-pins, checked against the components of that version by the `materials`
-tests, and rendered one by one in the E2E checks. Third-party materials use
-the same builder (`@cdlab996/create-lowcode` scaffolds a project) and are
-added to the designer at runtime by the URL of their `assets.json`.
+pins, checked against that version by the `materials` tests and rendered
+one by one in the E2E checks. Third-party materials use the same builder
+(`@cdlab996/create-lowcode` scaffolds a Vue 2.7 or Vue 3 project).
 
-## Designer app
+## Build and dev pipeline
 
-A static site with no third-party requests: the engine (the UMD bundle of
-`@cdlab996/lowcode-engine`), React, antd, dayjs, lodash and Monaco are
-served from their packages under `/runtime/`, Monaco loads when the first editor opens. Projects (pages,
-low-code components, runtime materials) are saved through `ProjectStorage`
-(`localStorage` per runtime by default) of `@cdlab996/lowcode-plugin-project`,
-which also provides the pages, blocks, materials, canvas locale and top bar
-actions of the designer. See
-[apps/designer/README.md](../apps/designer/README.md).
+- Packages build with tsdown (ESM, `.mjs` + `.d.mts`; dependencies and peers
+  external). Browser bundles use Vite library builds or tsdown UMD:
+  - `engine`: `tsdown && vite build` (UMD `dist/js/engine-core.js`,
+    `dist/css/engine-core.css`) plus `vite.globals.config.ts` for
+    `dist/js/react.js` and `dist/js/react-dom.js`;
+  - `react-renderer`: `tsdown && vite build && vite build --mode simulator`
+    (`dist/js/react-renderer.js`, `dist/js/react-simulator-renderer.js`);
+  - `vue2` / `vue3`: tsdown, ESM plus the UMD `renderer.umd.js` and
+    `simulator.umd.js` (everything but Vue inlined);
+  - `setters`, `plugin-code-editor`: `vite build` and `tsc` for the types;
+  - materials: `lowcode-material build --clean`.
+- Inside the repository, engine packages, their tests, the engine UMD build
+  and the React renderer resolve engine packages to their sources (`source`
+  export condition); everything else reads `dist`.
+- `apps/designer` builds with Vite (`index.html`, `preview.html`).
+
+Root scripts (`package.json`):
+
+| Script                | Command                                                                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm build`          | `pnpm -r --filter "./packages/**" build`                                                                                            |
+| `pnpm build:designer` | `pnpm -C apps/designer build`                                                                                                       |
+| `pnpm dev`            | `turbo watch dev:build dev --filter=@cdlab996/lowcode-designer-app`                                                                 |
+| `pnpm lint`           | `biome check`                                                                                                                       |
+| `pnpm lint:type`      | `pnpm build && pnpm -r lint:type && tsc -p ./tsconfig.node.json && tsc -p ./e2e/tsconfig.json`                                      |
+| `pnpm test`           | `vitest --run`                                                                                                                      |
+| `pnpm test:e2e`       | `playwright test`                                                                                                                   |
+| `pnpm check:publint`  | `pnpm -r --filter "./packages/**" --filter "!@cdlab996/lowcode-tsconfig" --filter "!@cdlab996/lowcode-style" exec publint --strict` |
+| `pnpm prepare`        | `pnpm build` (runs on `pnpm install`)                                                                                               |
+| `pnpm release`        | `bumpp`                                                                                                                             |
+| `pnpm format`         | `biome format --write`                                                                                                              |
+| `pnpm clean`          | `bash ./scripts/clean.sh`                                                                                                           |
+
+`pnpm dev` runs two persistent tasks of the designer app (`turbo.json`):
+`dev:build` (`vite build --watch --mode development`) and `dev`
+(`nsl run -n lowcode -c -- vite preview --mode development --port NSL_PORT --strictPort`,
+served at `http://lowcode.localhost:<port>`). Both depend on `^build`, so
+turbo builds every workspace dependency of the app first and, in watch mode,
+rebuilds a package when its files change. The preview server reloads open
+pages when the designer build or a served package build changes.
+
+`pnpm test` runs the Vitest projects of `vitest.config.ts`: `engine-*`
+(engine packages and the React renderer: `engine-react-core`,
+`engine-react`, `engine-react-simulator`), `protocol`, `vue2`, `vue3` (the
+Vue core suites once per Vue version), `plugins`, `designer`, `materials`
+and `tools`.
+
+`pnpm test:e2e` runs the Playwright suite in `e2e/` once per designer
+runtime (projects `vue2`, `vue3` and `react` of `playwright.config.ts`).

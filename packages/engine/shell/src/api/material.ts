@@ -1,8 +1,5 @@
-import { globalContext } from '@cdlab996/lowcode-editor-core'
 import type { IDesigner } from '@cdlab996/lowcode-designer'
 import { isComponentMeta } from '@cdlab996/lowcode-designer'
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
-import { getLogger } from '@cdlab996/lowcode-utils'
 import type {
   IPublicApiMaterial,
   IPublicModelComponentMeta,
@@ -15,30 +12,16 @@ import type {
   IPublicTypeMetadataTransducer,
   IPublicTypeNpmInfo,
 } from '@cdlab996/lowcode-types'
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
-import { designerSymbol, editorSymbol } from '../symbols'
-import { ComponentMeta as ShellComponentMeta } from '../model'
+import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
 import type { ComponentType } from 'react'
-
-const logger = getLogger({ level: 'warn', bizName: 'shell-material' })
+import { ComponentMeta as ShellComponentMeta } from '../model'
+import { designerSymbol, editorSymbol } from '../symbols'
 
 const innerEditorSymbol = Symbol('editor')
 export class Material implements IPublicApiMaterial {
   private readonly [innerEditorSymbol]: IPublicModelEditor
 
   get [editorSymbol](): IPublicModelEditor {
-    if (this.workspaceMode) {
-      return this[innerEditorSymbol]
-    }
-    const workspace: InnerWorkspace = globalContext.get('workspace')
-    if (workspace.isActive) {
-      if (!workspace.window.editor) {
-        logger.error('Material api 调用时机出现问题，请检查')
-        return this[innerEditorSymbol]
-      }
-      return workspace.window.editor
-    }
-
     return this[innerEditorSymbol]
   }
 
@@ -46,15 +29,12 @@ export class Material implements IPublicApiMaterial {
     return this[editorSymbol].get('designer')!
   }
 
-  constructor(
-    editor: IPublicModelEditor,
-    readonly workspaceMode: boolean = false,
-  ) {
+  constructor(editor: IPublicModelEditor) {
     this[innerEditorSymbol] = editor
   }
 
   /**
-   * 获取组件 map 结构
+   * Get the component map
    */
   get componentsMap(): {
     [key: string]: IPublicTypeNpmInfo | ComponentType<any> | object
@@ -63,7 +43,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 设置「资产包」结构
+   * Set the assets
    * @param assets
    * @returns
    */
@@ -72,7 +52,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 获取「资产包」结构
+   * Get the assets
    * @returns
    */
   getAssets(): IPublicTypeAssetsJson | undefined {
@@ -80,7 +60,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 加载增量的「资产包」结构，该增量包会与原有的合并
+   * Load incremental assets, merged into the existing ones
    * @param incrementalAssets
    * @returns
    */
@@ -89,7 +69,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 注册物料元数据管道函数
+   * Register a component metadata pipeline function
    * @param transducer
    * @param level
    * @param id
@@ -107,7 +87,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 获取所有物料元数据管道函数
+   * Get all component metadata pipeline functions
    * @returns
    */
   getRegisteredMetadataTransducers() {
@@ -117,7 +97,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 获取指定名称的物料元数据
+   * Get the component metadata with the given name
    * @param componentName
    * @returns
    */
@@ -147,7 +127,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 获取所有已注册的物料元数据
+   * Get all registered component metadata
    * @returns
    */
   getComponentMetasMap(): Map<string, IPublicModelComponentMeta> {
@@ -160,7 +140,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 在设计器辅助层增加一个扩展 action
+   * Add an extra action to the designer auxiliary layer
    * @param action
    */
   addBuiltinComponentAction = (action: IPublicTypeComponentAction) => {
@@ -168,14 +148,14 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 刷新 componentMetasMap，可触发模拟器里的 components 重新构建
+   * Refresh componentMetasMap; can trigger a rebuild of the components in the simulator
    */
   refreshComponentMetasMap = () => {
     this[designerSymbol].refreshComponentMetasMap()
   }
 
   /**
-   * 移除设计器辅助层的指定 action
+   * Remove the given action from the designer auxiliary layer
    * @param name
    */
   removeBuiltinComponentAction(name: string) {
@@ -183,7 +163,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 修改已有的设计器辅助层的指定 action
+   * Modify the given existing action of the designer auxiliary layer
    * @param actionName
    * @param handle
    */
@@ -198,14 +178,14 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * 监听 assets 变化的事件
+   * Listen to assets changes
    * @param fn
    */
   onChangeAssets(fn: () => void): IPublicTypeDisposable {
     const dispose = [
-      // 设置 assets，经过 setAssets 赋值
+      // assets set via setAssets
       this[editorSymbol].onChange('assets', fn),
-      // 增量设置 assets，经过 loadIncrementalAssets 赋值
+      // assets set incrementally via loadIncrementalAssets
       this[editorSymbol].eventBus.on('designer.incrementalAssetsReady', fn),
     ]
 

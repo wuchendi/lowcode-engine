@@ -1,4 +1,3 @@
-import type { ComponentType } from 'react'
 import type {
   IReactionDisposer,
   IReactionOptions,
@@ -36,27 +35,28 @@ import {
   Logger,
   mergeAssets,
 } from '@cdlab996/lowcode-utils'
-import type { IProject } from '../project'
-import { Project } from '../project'
-import type { DocumentModel, INode, Node } from '../document'
-import { insertChildren } from '../document'
+import type { ComponentType } from 'react'
+import { BemToolsManager } from '../builtin-simulator/bem-tools/manager'
+import { ComponentActions } from '../component-actions'
 import type { IComponentMeta } from '../component-meta'
 import { ComponentMeta } from '../component-meta'
+import type { IContextMenuActions } from '../context-menu-actions'
+import { ContextMenuActions } from '../context-menu-actions'
+import type { DocumentModel, INode, Node } from '../document'
+import { insertChildren } from '../document'
+import type { IProject } from '../project'
+import { Project } from '../project'
 import type { Component, INodeSelector } from '../simulator'
-import { Scroller } from './scroller'
-import type { IDragon } from './dragon'
-import { Dragon } from './dragon'
 import { ActiveTracker } from './active-tracker'
 import { Detecting } from './detecting'
+import type { IDragon } from './dragon'
+import { Dragon } from './dragon'
 import { DropLocation } from './location'
 import type { OffsetObserver } from './offset-observer'
 import { createOffsetObserver } from './offset-observer'
+import { Scroller } from './scroller'
 import type { ISettingTopEntry } from './setting'
 import { SettingTopEntry } from './setting'
-import { BemToolsManager } from '../builtin-simulator/bem-tools/manager'
-import { ComponentActions } from '../component-actions'
-import type { IContextMenuActions } from '../context-menu-actions'
-import { ContextMenuActions } from '../context-menu-actions'
 
 const logger = new Logger({ level: 'warn', bizName: 'designer' })
 
@@ -275,7 +275,7 @@ export class Designer {
       this.selectionDispose = undefined
     }
     const { currentSelection } = this
-    // TODO: 避免选中 Page 组件，默认选中第一个子节点；新增规则 或 判断 Live 模式
+    // TODO: avoid selecting the Page component and select its first child by default; add a rule or check Live mode
     if (
       currentSelection &&
       currentSelection.selected.length === 0 &&
@@ -304,7 +304,7 @@ export class Designer {
   }
 
   /**
-   * 创建插入位置，考虑放到 dragon 中
+   * Create the insertion location; consider moving this into dragon
    */
   createLocation(locationData: IPublicTypeLocationData<INode>): DropLocation {
     const loc = new DropLocation(locationData)
@@ -325,7 +325,7 @@ export class Designer {
   }
 
   /**
-   * 清除插入位置
+   * Clear the insertion location
    */
   clearLocation() {
     if (this._dropLocation && this._dropLocation.document) {
@@ -379,7 +379,7 @@ export class Designer {
       }
       if (props.simulatorProps !== this.props.simulatorProps) {
         this._simulatorProps = props.simulatorProps
-        // 重新 setupSelection
+        // Re-run setupSelection
         if (
           (props.simulatorProps as any)?.designMode !==
           (this.props.simulatorProps as any)?.designMode
@@ -427,20 +427,20 @@ export class Designer {
     }
 
     if (components) {
-      // 合并 assets
+      // Merge assets
       let assets = this.editor.get('assets') || {}
       let newAssets = mergeAssets(assets, incrementalAssets)
-      // 对于 assets 存在需要二次网络下载的过程，必须 await 等待结束之后，再进行事件触发
+      // Some assets need a second network download, so await completion before emitting the event
       await this.editor.set('assets', newAssets)
     }
-    // TODO: 因为涉及修改 prototype.view，之后在 renderer 里修改了 vc 的 view 获取逻辑后，可删除
+    // TODO: this touches prototype.view; remove it once the renderer changes how the vc view is obtained
     this.refreshComponentMetasMap()
-    // 完成加载增量资源后发送事件，方便插件监听并处理相关逻辑
+    // Emit an event after the incremental assets are loaded so plugins can listen and react
     this.editor.eventBus.emit('designer.incrementalAssetsReady')
   }
 
   /**
-   * 刷新 componentMetasMap，可间接触发模拟器里的 buildComponents
+   * Refresh componentMetasMap, which indirectly triggers buildComponents in the simulator
    */
   refreshComponentMetasMap() {
     this._componentMetasMap = new Map(this._componentMetasMap)
@@ -462,7 +462,7 @@ export class Designer {
   }
 
   /**
-   * 提供给模拟器的参数
+   * Props passed to the simulator
    */
   get projectSimulatorProps(): any {
     return {

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (tree); see https://ant.design/components/tree-cn
 const meta = {
   componentName: 'Tree.DirectoryTree',
-  title: '树形控件 DirectoryTree',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '树形控件 DirectoryTree',
+    'en-US': 'Tree DirectoryTree',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/tree-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '目录展开逻辑',
-            'en-US': 'expandAction',
+            'en-US': 'Directory opening logic',
           },
-          tip: '目录展开逻辑，可选：false | click | doubleClick',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '目录展开逻辑，可选：false | click | doubleClick',
+            'en-US':
+              'Directory opening logic, options: false | click | doubleClick',
+          },
         },
         setter: [
           {
@@ -43,7 +60,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '树形控件 DirectoryTree',
+      title: {
+        type: 'i18n',
+        'zh-CN': '树形控件 DirectoryTree',
+        'en-US': 'Tree DirectoryTree',
+      },
       screenshot: './screenshots/tree-directory-tree.webp',
       schema: {
         componentName: 'Tree.DirectoryTree',

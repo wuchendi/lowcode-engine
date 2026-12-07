@@ -1,45 +1,45 @@
 import type { Node, Prop } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypeSlotSchema,
+  BlockScope,
   JSFunction,
-} from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import type { Ref } from 'vue'
-import { computed, provide, reactive, toRaw } from 'vue'
-import type {
-  ComponentInstance,
-  Slot,
-  Slots,
-  VNode,
-  VueComponent,
-} from '../adapter'
-import { getAdapter, markScopedSlot } from '../adapter'
-import type { RendererContext } from '../context'
-import { getRendererContextKey, useRendererContext } from '../context'
-import type { BlockScope, MaybeArray } from '../shared'
+  MaybeArray,
+} from '@cdlab996/lowcode-protocol'
 import {
   ensureArray,
+  HTML_CONTENT,
+  htmlContentProps,
+  isEventKey,
   isFunction,
+  isI18nData,
   isJSExpression,
   isJSFunction,
   isJSSlot,
   isNil,
   isObject,
+  isNodeData as isSchemaNodeData,
   isString,
+  modelOf,
+  normalizeEventKey,
   parseExpression,
   parseSchema,
   parseSlotScope,
   toDisplayString,
-} from '../shared'
-import {
-  isEventKey,
-  isNodeData as isSchemaNodeData,
-  modelOf,
-  normalizeEventKey,
-} from '../shared/schema'
+} from '@cdlab996/lowcode-protocol'
+import type {
+  IPublicTypeNodeData,
+  IPublicTypeNodeSchema,
+  IPublicTypeSlotSchema,
+} from '@cdlab996/lowcode-types'
+import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import type { Ref } from 'vue'
+import { computed, provide, reactive, toRaw } from 'vue'
+import type { Slot, Slots, VNode, VueComponent } from '../adapter'
+import { getAdapter, markScopedSlot } from '../adapter'
+import type { RendererContext } from '../context'
+import { getRendererContextKey, useRendererContext } from '../context'
+import { createIntl } from '../simulator/locale'
 import type { LeafProps, RendererProps } from './base'
+import { nativeTag } from './build-components'
 import type { LeafState } from './leaf'
 import { createLeafState, useLeafStore } from './leaf'
 import { useRootScope, useScopeVersion } from './root-scope'
@@ -86,8 +86,8 @@ export function useLeaf(
   const isDesignMode = designMode === 'design'
 
   /**
-   * 获取节点的渲染状态：设计模式下由 store 订阅节点变更，否则直接由 schema 推导
-   * @param schema - 节点 schema
+   * Get the render state of a node: in design mode a store subscribes to node changes, otherwise it is derived from the schema
+   * @param schema - node schema
    */
   const resolveState = (schema: IPublicTypeNodeSchema): LeafState => {
     const target = isDesignMode && schema.id ? getNode(schema.id) : null
@@ -96,7 +96,7 @@ export function useLeaf(
       : createLeafState(schema, null, isDesignMode)
   }
 
-  /** 当前节点的渲染状态，schema 被替换时重新推导 */
+  /** Render state of the current node, re-derived when the schema is replaced */
   const state = computed(() => resolveState(props.schema))
 
   /** Whether a designer node or one of its ancestors is locked. */
@@ -110,8 +110,7 @@ export function useLeaf(
   /**
    * Props reporting a node's instances to the simulator, one per vnode key:
    * stable functions (a new one would count as a prop change and re-render
-   * the component). `ref` reports the instance, the unmounted hook its
-   * removal once it is gone.
+   * the component).
    */
   const instanceProps = new Map<
     string,
@@ -122,20 +121,13 @@ export function useLeaf(
     if (!entry) {
       const created = {
         schema,
-        props: {
-          ref: (inst: unknown) => {
-            if (inst) {
-              context.triggerCompGetCtx(
-                created.schema,
-                inst as ComponentInstance,
-              )
-            }
-          },
-          ...adapter.unmountedHook(() => {
+        props: adapter.instanceProps(
+          (inst) => context.triggerCompGetCtx(created.schema, inst),
+          () => {
             instanceProps.delete(key)
             context.triggerCompGetCtx(created.schema, null)
-          }),
-        },
+          },
+        ),
       }
       instanceProps.set(key, created)
       entry = created
@@ -145,11 +137,11 @@ export function useLeaf(
   }
 
   /**
-   * 渲染节点 vnode，循环节点的每一项直接渲染为兄弟节点
-   * @param schema - 节点 schema
-   * @param blockScope - 节点块级作用域
-   * @param comp - 节点渲染的组件，若不传入，则根据节点的 componentName 推断
-   * @param parentScope - 节点所在的作用域（默认为渲染器作用域）
+   * Render the node vnode; each item of a loop node renders as a sibling
+   * @param schema - node schema
+   * @param blockScope - block scope of the node
+   * @param comp - component to render; inferred from the node's componentName if omitted
+   * @param parentScope - scope of the node (defaults to the renderer scope)
    */
   const renderComp = (
     schema: IPublicTypeNodeData,
@@ -159,23 +151,35 @@ export function useLeaf(
   ): VNode | VNode[] | null => {
     const mergedScope = mergeScope(parentScope, blockScope)
 
-    // 若 schema 不为 IPublicTypeNodeSchema，则直接渲染
+    // If the schema is not an IPublicTypeNodeSchema, render it directly
     if (isString(schema)) {
       return adapter.text(schema as unknown as string)
-    } else if (isJSExpression(schema)) {
-      const result = parseExpression(schema, mergedScope)
+    } else if (isJSExpression(schema) || isI18nData(schema)) {
+      const result = parseSchema(schema, mergedScope)
       return adapter.text(toDisplayString(result))
     }
 
     const nodeSchema = schema as IPublicTypeNodeSchema
+    const state = resolveState(nodeSchema)
 
-    // 若不传入 comp，则根据节点的 componentName 推断
-    if (!comp) {
+    // A Fragment with children renders them inline, without a component
+    const fragment =
+      !comp &&
+      nodeSchema.componentName === 'Fragment' &&
+      Array.isArray(state.slots.default) &&
+      state.slots.default.length
+        ? state.slots.default
+        : null
+
+    // Without comp, infer it from the node's componentName
+    if (!comp && !fragment) {
       // read at render time: the component map may be replaced
-      comp = context.components[nodeSchema.componentName]
+      comp =
+        context.components[nodeSchema.componentName] ??
+        nativeTag(nodeSchema.componentName)
     }
 
-    if (!comp) {
+    if (!comp && !fragment) {
       return adapter.h('div', null, {
         default: () => [
           adapter.text(`component not found: ${nodeSchema.componentName}`),
@@ -184,11 +188,13 @@ export function useLeaf(
     }
 
     const target = isDesignMode && nodeSchema.id ? getNode(nodeSchema.id) : null
-    const baseKey =
+    const keySuffix =
+      (mergedScope as { __keySuffix?: string }).__keySuffix ?? ''
+    const nodeKey =
       target && nodeSchema.id
         ? store.keyOf(nodeSchema.id, target)
         : nodeSchema.id
-    const state = resolveState(nodeSchema)
+    const baseKey = nodeKey && nodeKey + keySuffix
     const { hidden, condition, loop, loopArgs } = state
     if (hidden) return null
     if (
@@ -198,19 +204,39 @@ export function useLeaf(
     )
       return null
 
-    const nodeComp = comp
-    const renderNode = (key: string | undefined, scope: RuntimeScope) => {
+    const nodeComp = comp ?? null
+    const renderNode = (
+      key: string | undefined,
+      scope: RuntimeScope,
+    ): VNode | VNode[] => {
       // A scope change (new bindings) renders the node again
       void scopeVersion.value
+      if (fragment) {
+        return fragment.flatMap((child) =>
+          ensureArray(renderComp(child, null, undefined, scope)),
+        )
+      }
       const ctx: NodeContext = { scope, node: target, comp: nodeComp }
       const extraProps =
         isDesignMode && key !== undefined
           ? instancePropsOf(key, nodeSchema)
           : undefined
-      const slots = buildSlots(state.slots, ctx)
+      const isHtml = nodeSchema.componentName === HTML_CONTENT
+      const ownProps = isHtml
+        ? {
+            ...htmlContentProps(state.props),
+            ...('html' in state.props && { html: state.props.html }),
+          }
+        : state.props
+      const slots = isHtml ? {} : buildSlots(state.slots, ctx)
+      const nodeProps = buildProps(ownProps, ctx, extraProps)
+      // The canvas gives it a size to select it and drop into it
+      if (!slots.default && optsOutOfPlaceholder(target)) {
+        nodeProps.class = [nodeProps.class, 'lc-container-empty']
+      }
       return adapter.h(
-        nodeComp,
-        { ...buildProps(state.props, ctx, extraProps), key },
+        nodeComp!,
+        { ...nodeProps, key },
         // Passed slots make Vue update the component on every parent render
         Object.keys(slots).length ? slots : undefined,
       )
@@ -226,7 +252,7 @@ export function useLeaf(
 
     const offset = mergedScope.__loopRefOffset ?? 0
     const [itemKey, indexKey] = loopArgs
-    return items.map((item, index) =>
+    return items.flatMap((item, index) =>
       renderNode(
         `${baseKey}-${index}`,
         mergeScope(mergedScope, {
@@ -235,17 +261,20 @@ export function useLeaf(
           __loopScope: true,
           __loopRefIndex: offset + index,
           __loopRefOffset: items.length * index,
+          // The children of a looped Fragment repeat in one parent: keep
+          // their keys apart
+          ...(fragment && { __keySuffix: `${keySuffix}-${index}` }),
         }),
       ),
     )
   }
 
   /**
-   * 将单个属性 schema 转化成真实值
+   * Convert a single prop schema into its real value
    *
-   * @param schema - 属性 schema
-   * @param scope - 当前作用域
-   * @param prop - 属性对象，仅在 design 模式下有值
+   * @param schema - prop schema
+   * @param scope - current scope
+   * @param prop - prop object, only set in design mode
    */
   const buildProp = (
     schema: unknown,
@@ -253,25 +282,30 @@ export function useLeaf(
     prop?: Prop | null,
   ): unknown => {
     if (isJSExpression(schema) || isJSFunction(schema)) {
-      // 处理表达式和函数
+      // Handle expressions and functions
       return parseExpression(schema, scope)
+    } else if (isI18nData(schema)) {
+      // The message of the current locale
+      return parseSchema(schema, scope)
     } else if (isJSSlot(schema)) {
-      // 处理属性插槽
+      // Handle prop slots
       let slotParams: string[]
       let slotSchema: IPublicTypeNodeData[] | IPublicTypeSlotSchema
       if (prop?.slotNode) {
-        // design 模式，从 prop 中导出 schema
+        // Design mode: export the schema from the prop
         slotSchema = prop.slotNode.export<IPublicTypeSlotSchema>(
           IPublicEnumTransformStage.Render,
         )
         slotParams = slotSchema.params ?? []
       } else {
-        // live 模式，直接获取 schema 值
-        slotSchema = ensureArray(schema.value)
+        // Live mode: use the schema value directly
+        slotSchema = ensureArray(
+          schema.value as IPublicTypeNodeData | IPublicTypeNodeData[],
+        )
         slotParams = schema.params ?? []
       }
 
-      // 返回 slot 函数
+      // Return a slot function
       return (...args: unknown[]) => {
         const slotScope = parseSlotScope(args, slotParams)
         const vnodes: VNode[] = []
@@ -283,12 +317,12 @@ export function useLeaf(
         return vnodes
       }
     } else if (Array.isArray(schema)) {
-      // 属性值为 array，递归处理属性的每一项
+      // Array value: process each item recursively
       return schema.map((item, idx) =>
         buildProp(item, scope, prop?.get(idx) as Prop | null),
       )
     } else if (schema && isObject(schema)) {
-      // 属性值为 object，递归处理属性的每一项
+      // Object value: process each entry recursively
       const res: Record<string, unknown> = {}
       Object.keys(schema).forEach((key) => {
         if (key.startsWith('__')) return
@@ -303,11 +337,11 @@ export function useLeaf(
   }
 
   /**
-   * 构建 ref prop，将 string ref 其转化为 function
+   * Build the ref prop, converting a string ref into a function
    *
    * @param schema - prop schema
-   * @param scope - 当前作用域
-   * @param prop - 属性对象，仅在 design 模式下有值
+   * @param scope - current scope
+   * @param prop - prop object, only set in design mode
    */
   const buildRefProp = (
     schema: unknown,
@@ -357,14 +391,14 @@ export function useLeaf(
   }
 
   /**
-   * 处理属性 schema，主要处理的目标：
-   * - ref 逻辑 (合并 ref function)
-   * - 事件绑定逻辑 (重复注册的事件转化为数组)
-   * - 双向绑定逻辑 (v-model)
-   * @param target - 组件属性目标对象
-   * @param key - 属性名
-   * @param val - 属性值
-   * @param comp - 节点的组件（v-model 的默认 model）
+   * Process a prop schema, mainly:
+   * - ref logic (merge ref functions)
+   * - event binding (duplicate handlers become an array)
+   * - two-way binding (v-model)
+   * @param target - target props object
+   * @param key - prop name
+   * @param val - prop value
+   * @param comp - the node component (default model for v-model)
    */
   const processProp = (
     target: Record<string, unknown>,
@@ -374,7 +408,7 @@ export function useLeaf(
   ) => {
     const model = modelOf(key)
     if (key.startsWith('v-model')) {
-      // 双向绑定逻辑
+      // Two-way binding
       if (!model) return target
 
       let valueProp: string
@@ -388,7 +422,7 @@ export function useLeaf(
         eventProp = `on${compModel.event[0].toUpperCase()}${compModel.event.slice(1)}`
       }
 
-      // 若值为表达式，则自定注册 onUpdate 事件，实现双向绑定
+      // If the value is an expression, register an onUpdate handler automatically for two-way binding
       if (isJSExpression(val)) {
         const updateEventFn: JSFunction = {
           type: 'JSFunction',
@@ -401,13 +435,13 @@ export function useLeaf(
       }
       target[valueProp] = val
     } else if (isEventKey(key) && isJSFunction(val)) {
-      // 事件绑定逻辑: onUpdateXxx => onUpdate:xxx
+      // Event binding: onUpdateXxx => onUpdate:xxx
       key = normalizeEventKey(key)
 
-      // 若事件名称重复，则自动转化为数组
+      // Duplicate event names become an array
       target[key] = key in target ? ensureArray(target[key]).concat(val) : val
     } else if (key === 'ref' && 'ref' in target) {
-      // ref 合并逻辑
+      // Merge refs
       const sourceRef = val
       const targetRef = target.ref
       if (isFunction(targetRef) && isFunction(sourceRef)) {
@@ -424,23 +458,23 @@ export function useLeaf(
   }
 
   /**
-   * 构建属性，将整个属性 schema 转化为真实的属性值
-   * @param propsSchema - 属性 schema
-   * @param ctx - 节点的作用域、设计器节点和组件
-   * @param extraProps - 运行时附加属性
+   * Build props, converting the whole props schema into real values
+   * @param propsSchema - props schema
+   * @param ctx - scope, designer node and component of the node
+   * @param extraProps - extra runtime props
    */
   const buildProps = (
     propsSchema: Record<string, unknown>,
     ctx: NodeContext,
     extraProps?: Record<string, unknown>,
   ): Record<string, unknown> => {
-    // 属性预处理
+    // Preprocess props
     const processed: Record<string, unknown> = {}
     Object.keys(propsSchema).forEach((propKey) => {
       processProp(processed, propKey, propsSchema[propKey], ctx.comp)
     })
 
-    // 将属性 schema 转化成真实的属性值
+    // Convert the props schema into real values
     const parsedProps: Record<string, unknown> = {}
     Object.keys(processed).forEach((propName) => {
       const schema = processed[propName]
@@ -451,7 +485,7 @@ export function useLeaf(
           : buildProp(schema, ctx.scope, prop)
     })
 
-    // 应用运行时附加的属性值
+    // Apply the extra runtime props
     if (extraProps) {
       Object.keys(extraProps).forEach((propKey) => {
         processProp(parsedProps, propKey, extraProps[propKey], ctx.comp)
@@ -460,13 +494,27 @@ export function useLeaf(
     return parsedProps
   }
 
+  /** Whether a designer node is a container and takes the placeholder. */
+  const takesPlaceholder = (node: Node | null): node is Node =>
+    !!node?.isContainer() && !optsOutOfPlaceholder(node)
+
+  /** Whether the meta of a container says it takes no placeholder. */
+  const optsOutOfPlaceholder = (node: Node | null): boolean =>
+    !!node?.isContainer() &&
+    !!node.componentMeta?.getMetadata().configure.component?.noPlaceholder
+
   /**
-   * 装饰默认插槽，当插槽为空时，渲染插槽占位符，便于拖拽
+   * Decorate the default slot: render a placeholder when it is empty to ease dragging
    *
-   * @param slot - 插槽渲染函数
-   * @param node - 设计器节点
+   * @param slot - slot render function
+   * @param node - designer node
+   * @param scope - current scope, its `currentLocale` picks the placeholder language
    */
-  const decorateDefaultSlot = (slot: Slot, node: Node): Slot => {
+  const decorateDefaultSlot = (
+    slot: Slot,
+    node: Node,
+    scope: RuntimeScope,
+  ): Slot => {
     return (...args: unknown[]) => {
       const vnodes = slot(...args)
       if (!vnodes.length) {
@@ -475,9 +523,12 @@ export function useLeaf(
           'lc-container-locked': locked,
           'lc-container-placeholder': true,
         }
-        const placeholder = locked
-          ? '锁定元素及子元素无法编辑'
-          : '拖拽组件或模板到这里'
+        const intl = createIntl(scope.currentLocale)
+        const placeholder = intl(
+          locked
+            ? 'Locked elements and child elements cannot be edited'
+            : 'Drag and drop components or templates here',
+        )
         vnodes.push(
           adapter.h(
             'div',
@@ -491,9 +542,9 @@ export function useLeaf(
   }
 
   /**
-   * 构建所有插槽 schema，将 schema 构建成 slot 函数
-   * @param slots - 插槽 schema
-   * @param ctx - 节点的作用域、设计器节点和组件
+   * Build all slot schemas into slot functions
+   * @param slots - slot schemas
+   * @param ctx - scope, designer node and component of the node
    */
   const buildSlots = (slots: SlotSchemaMap, ctx: NodeContext): Slots => {
     const { node, scope } = ctx
@@ -502,13 +553,13 @@ export function useLeaf(
         const slotSchema = slots[next]
         const isDefaultSlot = next === 'default'
 
-        // 插槽数据为 null 或 undefined 时不渲染插槽
+        // Skip slots whose data is null or undefined
         if (isNil(slotSchema)) return prev
 
-        // 默认插槽内容为空，且当前节点不是容器节点时，不渲染默认插槽
+        // Skip an empty default slot when it shows no placeholder
         if (
           isDefaultSlot &&
-          !node?.isContainer() &&
+          !takesPlaceholder(node) &&
           Array.isArray(slotSchema) &&
           slotSchema.length === 0
         )
@@ -517,14 +568,14 @@ export function useLeaf(
         let renderSlot: Slot
 
         if (Array.isArray(slotSchema)) {
-          // 插槽为数组，则当前插槽不可拖拽编辑，直接渲染插槽内容
+          // An array slot is not drag-editable; render its content directly
           renderSlot = () => {
             return slotSchema.flatMap((item) =>
               ensureArray(renderComp(item, null, undefined, scope)),
             )
           }
         } else if (slotSchema!.id) {
-          // 存在 slot id，则当前插槽可拖拽编辑
+          // With a slot id the slot is drag-editable
           renderSlot = (...args: unknown[]) => {
             return ensureArray(
               renderComp(
@@ -536,7 +587,7 @@ export function useLeaf(
             )
           }
         } else {
-          // 不存在 slot id，插槽不可拖拽编辑，直接渲染插槽内容
+          // Without a slot id the slot is not drag-editable; render its content directly
           renderSlot = (...args: unknown[]) => {
             const slotScope = parseSlotScope(args, slotSchema!.params ?? [])
             return ensureArray(slotSchema!.children).flatMap((item) =>
@@ -549,8 +600,8 @@ export function useLeaf(
         if (params?.length) markScopedSlot(renderSlot)
 
         prev[next] =
-          isDefaultSlot && isDesignMode && node?.isContainer()
-            ? decorateDefaultSlot(renderSlot, node) // 当节点为容器节点，且为设计模式下，则装饰默认插槽
+          isDefaultSlot && isDesignMode && takesPlaceholder(node)
+            ? decorateDefaultSlot(renderSlot, node, scope) // Decorate the default slot for container nodes in design mode
             : renderSlot
 
         return prev

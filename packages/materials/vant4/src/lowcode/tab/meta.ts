@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (tab); see https://vant-ui.github.io/vant/#/zh-CN/tab
 const meta = {
   componentName: 'VanTab',
-  title: '标签页 Tab',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签页 Tab',
+    'en-US': 'Tab Tab',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/tab',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'Title',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'Title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用标签',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable tab',
           },
-          tip: '是否禁用标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用标签',
+            'en-US': 'Whether to disable tab',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -45,7 +65,11 @@ const meta = {
             'zh-CN': '是否在标题右上角显示小红点',
             'en-US': 'dot',
           },
-          tip: '是否在标题右上角显示小红点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在标题右上角显示小红点',
+            'en-US': 'Whether to show red dot on the title',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -59,7 +83,12 @@ const meta = {
             'zh-CN': '图标右上角徽标的内容',
             'en-US': 'badge',
           },
-          tip: '图标右上角徽标的内容（dot 为 fasle 时生效）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标右上角徽标的内容（dot 为 fasle 时生效）',
+            'en-US':
+              'Content of the badge on the title (Effective when dot is false)',
+          },
         },
         setter: [
           {
@@ -77,9 +106,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签名称',
-            'en-US': 'name',
+            'en-US': 'Identifier',
           },
-          tip: '标签名称，作为匹配的标识符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签名称，作为匹配的标识符',
+            'en-US': 'Identifier',
+          },
         },
         setter: [
           {
@@ -97,9 +130,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击后跳转的链接地址',
-            'en-US': 'url',
+            'en-US': 'Link',
           },
-          tip: '点击后跳转的链接地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的链接地址',
+            'en-US': 'Link',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -112,7 +149,12 @@ const meta = {
             'zh-CN': '点击后跳转的目标路由对象',
             'en-US': 'to',
           },
-          tip: '点击后跳转的目标路由对象，等同于 Vue Router 的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的目标路由对象，等同于 Vue Router 的 to 属性',
+            'en-US':
+              'The target route should navigate to when clicked on, same as the to prop of Vue Router',
+          },
         },
         setter: [
           {
@@ -130,9 +172,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否在跳转时替换当前页面历史',
-            'en-US': 'replace',
+            'en-US': 'If true',
           },
-          tip: '是否在跳转时替换当前页面历史',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在跳转时替换当前页面历史',
+            'en-US': 'If true, the navigation will not leave a history record',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -144,9 +190,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标题样式',
-            'en-US': 'titleStyle',
+            'en-US': 'Custom title style',
           },
-          tip: '自定义标题样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标题样式',
+            'en-US': 'Custom title style',
+          },
         },
         setter: [
           {
@@ -164,9 +214,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标题类名',
-            'en-US': 'titleClass',
+            'en-US': 'Custom title class name',
           },
-          tip: '自定义标题类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标题类名',
+            'en-US': 'Custom title class name',
+          },
         },
         setter: [
           {
@@ -186,7 +240,11 @@ const meta = {
             'zh-CN': 'showZeroBadge',
             'en-US': 'showZeroBadge',
           },
-          tip: '当 badge 为数字 0 时，是否展示徽标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当 badge 为数字 0 时，是否展示徽标',
+            'en-US': 'Whether to show badge when the value is zero',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -209,7 +267,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '标签页 Tab',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签页 Tab',
+        'en-US': 'Tab Tab',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanTab',

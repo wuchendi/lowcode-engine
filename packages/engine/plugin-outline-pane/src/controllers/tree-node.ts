@@ -5,25 +5,25 @@ import type {
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
 import {
+  EventEmitter,
   isI18nData,
   isLocationChildrenDetail,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
-import EventEmitter from 'events'
 import type { Tree } from './tree'
 import type { IOutlinePanelPluginContext } from './tree-master'
 
 /**
- * 大纲树过滤结果
+ * Outline tree filter result
  */
 export interface FilterResult {
-  // 过滤条件是否生效
+  // Whether the filter is active
   filterWorking: boolean
-  // 命中子节点
+  // Matches a child node
   matchChild: boolean
-  // 命中本节点
+  // Matches this node
   matchSelf: boolean
-  // 关键字
+  // Keywords
   keywords: string
 }
 
@@ -61,8 +61,8 @@ export default class TreeNode {
   }
 
   /**
-   * 默认为折叠状态
-   * 在初始化根节点时，设置为展开状态
+   * Collapsed by default
+   * Expanded when the root node is initialized
    */
   private _expanded = false
 
@@ -73,7 +73,7 @@ export default class TreeNode {
   }
 
   /**
-   * 是否可以展开
+   * Whether it can be expanded
    */
   get expandable(): boolean {
     if (this.locked) return false
@@ -87,7 +87,7 @@ export default class TreeNode {
   }
 
   /**
-   * 插入"线"位置信息
+   * Position of the insertion "line"
    */
   get dropDetail(): IPublicTypeLocationChildrenDetail | undefined | null {
     const loc = this.pluginContext.project.getCurrentDocument()?.dropLocation
@@ -144,9 +144,7 @@ export default class TreeNode {
       return title
     }
     if (isI18nData(title)) {
-      const currentLocale = this.pluginContext.getLocale()
-      const currentTitle = title[currentLocale]
-      return currentTitle
+      return this.pluginContext.common.utils.intl(title)
     }
     return this.node.componentName
   }
@@ -265,7 +263,7 @@ export default class TreeNode {
   }
 
   /**
-   * 触发 onExpandableChanged 回调
+   * Fire the onExpandableChanged callback
    */
   notifyExpandableChanged(): void {
     this.event.emit(EVENT_NAMES.expandableChanged, this.expandable)
@@ -318,7 +316,7 @@ export default class TreeNode {
   }
 
   /**
-   * 是否是响应投放区
+   * Whether this is the responding drop area
    */
   isResponseDropping(): boolean {
     const loc = this.pluginContext.project.getCurrentDocument()?.dropLocation
@@ -342,14 +340,14 @@ export default class TreeNode {
   }
 
   /**
-   * 是否是容器，允许子节点拖入
+   * Whether this is a container that accepts dragged-in children
    */
   isContainer(): boolean {
     return this.node.isContainerNode
   }
 
   /**
-   * 判断是否有"插槽"
+   * Whether it has "slots"
    */
   hasSlots(): boolean {
     return this.node.hasSlots()
@@ -371,11 +369,11 @@ export default class TreeNode {
   }
 
   /**
-   * 展开节点，支持依次展开父节点
+   * Expand the node, optionally expanding its parents in turn
    */
   expand(tryExpandParents = false) {
-    // 这边不能直接使用 expanded，需要额外判断是否可以展开
-    // 如果只使用 expanded，会漏掉不可以展开的情况，即在不可以展开的情况下，会触发展开
+    // expanded alone is not enough; also check whether it can be expanded,
+    // otherwise a node that cannot be expanded would still be expanded
     if (this.expandable && !this._expanded) {
       this.setExpanded(true)
     }

@@ -1,7 +1,7 @@
 /*
  * Theme Colors
  *
- * 乐高设计器的主要主题色变量
+ * Main theme color variables of the designer
  */
 :root {
   --color-brand: #006cff;
@@ -93,18 +93,8 @@
   --popup-border-radius: 6px;
   --left-area-width: 48px;
   --workspace-left-area-width: 48px;
-  --right-area-width: 300px;
   --top-area-height: 48px;
   --toolbar-height: 36px;
-  --dock-pane-width: 300px;
-  --dock-fixed-pane-width: 300px;
-}
-@media (min-width: 1860px) {
-  :root {
-    --right-area-width: 400px;
-    --dock-pane-width: 452px;
-    --dock-fixed-pane-width: 350px;
-  }
 }
 html,
 body {
@@ -163,81 +153,41 @@ body {
 .lc-panel.hidden {
   display: none;
 }
-.workspace-engine-main {
+.lc-workbench-scroller {
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-background);
-  position: absolute;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
-.workspace-engine-main.active {
-  z-index: 999;
-}
-.workspace-engine-main .engine-editor-view {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-}
-.workspace-engine-main .engine-editor-view.active {
-  z-index: 999;
-  background: var(--color-background);
-}
-.lc-workbench,
-.lc-workspace-workbench {
+.lc-workbench {
   height: 100%;
+  min-width: 1024px;
   display: flex;
   flex-direction: column;
   background-color: var(--color-background);
 }
-.lc-workbench.engine-main,
-.lc-workspace-workbench.engine-main {
+.lc-workbench.engine-main {
   height: 100%;
   display: flex;
   flex-direction: column;
   background-color: var(--color-background);
 }
 .lc-workbench .lc-top-area,
-.lc-workspace-workbench .lc-top-area,
-.lc-workbench .lc-workspace-sub-top-area,
-.lc-workspace-workbench .lc-workspace-sub-top-area {
+.lc-workbench .lc-workspace-sub-top-area {
   width: 100%;
   display: none;
   margin-bottom: 2px;
   padding: 8px 12px 8px 16px;
 }
 .lc-workbench .lc-top-area.lc-top-area,
-.lc-workspace-workbench .lc-top-area.lc-top-area,
-.lc-workbench .lc-workspace-sub-top-area.lc-top-area,
-.lc-workspace-workbench .lc-workspace-sub-top-area.lc-top-area {
+.lc-workbench .lc-workspace-sub-top-area.lc-top-area {
   background-color: var(
     --color-top-area-background,
     var(--color-pane-background)
   );
   height: var(--top-area-height);
 }
-.lc-workbench .lc-top-area.lc-workspace-top-area,
-.lc-workspace-workbench .lc-top-area.lc-workspace-top-area,
-.lc-workbench .lc-workspace-sub-top-area.lc-workspace-top-area,
-.lc-workspace-workbench .lc-workspace-sub-top-area.lc-workspace-top-area {
-  background-color: var(
-    --color-workspace-top-area-background,
-    var(--color-pane-background)
-  );
-}
 .lc-workbench .lc-top-area.lc-workspace-sub-top-area,
-.lc-workspace-workbench .lc-top-area.lc-workspace-sub-top-area,
-.lc-workbench .lc-workspace-sub-top-area.lc-workspace-sub-top-area,
-.lc-workspace-workbench .lc-workspace-sub-top-area.lc-workspace-sub-top-area {
+.lc-workbench .lc-workspace-sub-top-area.lc-workspace-sub-top-area {
   background-color: var(
     --color-workspace-sub-top-area-background,
     var(--color-pane-background)
@@ -247,111 +197,45 @@ body {
   padding: var(--workspace-sub-top-area-padding, 8px 12px 8px 16px);
 }
 .lc-workbench .lc-top-area.lc-area-visible,
-.lc-workspace-workbench .lc-top-area.lc-area-visible,
-.lc-workbench .lc-workspace-sub-top-area.lc-area-visible,
-.lc-workspace-workbench .lc-workspace-sub-top-area.lc-area-visible {
+.lc-workbench .lc-workspace-sub-top-area.lc-area-visible {
   display: flex;
 }
-.lc-workbench .lc-top-area .lc-top-area-left,
-.lc-workspace-workbench .lc-top-area .lc-top-area-left,
-.lc-workbench .lc-workspace-sub-top-area .lc-top-area-left,
-.lc-workspace-workbench .lc-workspace-sub-top-area .lc-top-area-left,
-.lc-workbench .lc-top-area .lc-workspace-sub-top-area-left,
-.lc-workspace-workbench .lc-top-area .lc-workspace-sub-top-area-left,
-.lc-workbench .lc-workspace-sub-top-area .lc-workspace-sub-top-area-left,
-.lc-workspace-workbench
-  .lc-workspace-sub-top-area
-  .lc-workspace-sub-top-area-left {
-  display: flex;
+.lc-workbench .lc-top-area {
   align-items: center;
-  max-width: 100%;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
 }
-.lc-workbench .lc-top-area .lc-top-area-center,
-.lc-workspace-workbench .lc-top-area .lc-top-area-center,
-.lc-workbench .lc-workspace-sub-top-area .lc-top-area-center,
-.lc-workspace-workbench .lc-workspace-sub-top-area .lc-top-area-center,
-.lc-workbench .lc-top-area .lc-workspace-sub-top-area-center,
-.lc-workspace-workbench .lc-top-area .lc-workspace-sub-top-area-center,
-.lc-workbench .lc-workspace-sub-top-area .lc-workspace-sub-top-area-center,
-.lc-workspace-workbench
-  .lc-workspace-sub-top-area
-  .lc-workspace-sub-top-area-center {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  margin: 0 8px;
+.lc-top-area .lc-top-area-item,
+.lc-top-area .lc-top-area-more {
+  flex: none;
 }
-.lc-workbench .lc-top-area .lc-top-area-right,
-.lc-workspace-workbench .lc-top-area .lc-top-area-right,
-.lc-workbench .lc-workspace-sub-top-area .lc-top-area-right,
-.lc-workspace-workbench .lc-workspace-sub-top-area .lc-top-area-right,
-.lc-workbench .lc-top-area .lc-workspace-sub-top-area-right,
-.lc-workspace-workbench .lc-top-area .lc-workspace-sub-top-area-right,
-.lc-workbench .lc-workspace-sub-top-area .lc-workspace-sub-top-area-right,
-.lc-workspace-workbench
-  .lc-workspace-sub-top-area
-  .lc-workspace-sub-top-area-right {
+.lc-top-area-item,
+.lc-top-area-item-body {
   display: flex;
   align-items: center;
 }
-.lc-workbench .lc-top-area .lc-top-area-right > *,
-.lc-workspace-workbench .lc-top-area .lc-top-area-right > *,
-.lc-workbench .lc-workspace-sub-top-area .lc-top-area-right > *,
-.lc-workspace-workbench .lc-workspace-sub-top-area .lc-top-area-right > *,
-.lc-workbench .lc-top-area .lc-workspace-sub-top-area-right > *,
-.lc-workspace-workbench .lc-top-area .lc-workspace-sub-top-area-right > *,
-.lc-workbench .lc-workspace-sub-top-area .lc-workspace-sub-top-area-right > *,
-.lc-workspace-workbench
-  .lc-workspace-sub-top-area
-  .lc-workspace-sub-top-area-right
-  > * {
-  margin-left: 4px;
-  margin-right: 4px;
-}
-.lc-workbench .lc-top-area .lc-top-area-right .ve-quick-search-trigger,
-.lc-workspace-workbench
-  .lc-top-area
-  .lc-top-area-right
-  .ve-quick-search-trigger,
-.lc-workbench
-  .lc-workspace-sub-top-area
-  .lc-top-area-right
-  .ve-quick-search-trigger,
-.lc-workspace-workbench
-  .lc-workspace-sub-top-area
-  .lc-top-area-right
-  .ve-quick-search-trigger,
-.lc-workbench
-  .lc-top-area
-  .lc-workspace-sub-top-area-right
-  .ve-quick-search-trigger,
-.lc-workspace-workbench
-  .lc-top-area
-  .lc-workspace-sub-top-area-right
-  .ve-quick-search-trigger,
-.lc-workbench
-  .lc-workspace-sub-top-area
-  .lc-workspace-sub-top-area-right
-  .ve-quick-search-trigger,
-.lc-workspace-workbench
-  .lc-workspace-sub-top-area
-  .lc-workspace-sub-top-area-right
-  .ve-quick-search-trigger {
+.lc-top-area-menu {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: var(--color-pane-background, #fff);
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05);
 }
-.lc-workbench .lc-workbench-body,
-.lc-workspace-workbench .lc-workbench-body,
-.lc-workbench .lc-workspace-workbench-body,
-.lc-workspace-workbench .lc-workspace-workbench-body {
+.lc-workbench .lc-workbench-body {
   flex: 1;
   display: flex;
   min-height: 0;
   position: relative;
 }
-.lc-workbench .lc-workbench-body .lc-tabs-title,
-.lc-workspace-workbench .lc-workbench-body .lc-tabs-title,
-.lc-workbench .lc-workspace-workbench-body .lc-tabs-title,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-tabs-title {
+.lc-workbench .lc-workbench-body .lc-tabs-title {
   width: 100%;
   height: 32px;
   position: relative;
@@ -361,13 +245,7 @@ body {
   align-items: center;
   border-bottom: 1px solid var(--color-line-normal, #edeff3);
 }
-.lc-workbench .lc-workbench-body .lc-tabs-title .lc-tab-title,
-.lc-workspace-workbench .lc-workbench-body .lc-tabs-title .lc-tab-title,
-.lc-workbench .lc-workspace-workbench-body .lc-tabs-title .lc-tab-title,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-tabs-title
-  .lc-tab-title {
+.lc-workbench .lc-workbench-body .lc-tabs-title .lc-tab-title {
   flex: 1;
   height: 32px;
   display: flex;
@@ -377,66 +255,38 @@ body {
   cursor: pointer;
   font-size: 12px;
 }
-.lc-workbench .lc-workbench-body .lc-tabs-title .lc-tab-title.actived,
-.lc-workspace-workbench .lc-workbench-body .lc-tabs-title .lc-tab-title.actived,
-.lc-workbench .lc-workspace-workbench-body .lc-tabs-title .lc-tab-title.actived,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-tabs-title
-  .lc-tab-title.actived {
+.lc-workbench .lc-workbench-body .lc-tabs-title .lc-tab-title.actived {
   color: var(--color-brand, #0079f2);
   border-bottom-color: var(--color-brand, #0079f2);
 }
-.lc-workbench .lc-workbench-body .lc-tabs-content,
-.lc-workspace-workbench .lc-workbench-body .lc-tabs-content,
-.lc-workbench .lc-workspace-workbench-body .lc-tabs-content,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-tabs-content {
+.lc-workbench .lc-workbench-body .lc-tabs-content {
   position: absolute;
   top: 32px;
   bottom: 0;
   left: 0;
   right: 0;
 }
-.lc-workbench .lc-workbench-body .lc-pane-icon-close,
-.lc-workspace-workbench .lc-workbench-body .lc-pane-icon-close,
-.lc-workbench .lc-workspace-workbench-body .lc-pane-icon-close,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-pane-icon-close {
+.lc-workbench .lc-workbench-body .lc-pane-icon-close {
   position: absolute;
   right: 12px;
   top: calc(var(--pane-title-height, 48px) / 2 - 12px);
   z-index: 2;
 }
-.lc-workbench .lc-workbench-body .lc-pane-icon-close .lc-icon,
-.lc-workspace-workbench .lc-workbench-body .lc-pane-icon-close .lc-icon,
-.lc-workbench .lc-workspace-workbench-body .lc-pane-icon-close .lc-icon,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-pane-icon-close
-  .lc-icon {
+.lc-workbench .lc-workbench-body .lc-pane-icon-close .lc-icon {
   line-height: 1;
   color: var(--color-icon-pane);
 }
 .lc-workbench .lc-workbench-body .lc-pane-icon-fix,
-.lc-workspace-workbench .lc-workbench-body .lc-pane-icon-fix,
-.lc-workbench .lc-workspace-workbench-body .lc-pane-icon-fix,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-pane-icon-fix,
-.lc-workbench .lc-workbench-body .lc-pane-icon-float,
-.lc-workspace-workbench .lc-workbench-body .lc-pane-icon-float,
-.lc-workbench .lc-workspace-workbench-body .lc-pane-icon-float,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-pane-icon-float {
+.lc-workbench .lc-workbench-body .lc-pane-icon-float {
   position: absolute;
   right: 40px;
   top: calc(var(--pane-title-height, 48px) / 2 - 12px);
   z-index: 2;
 }
-.lc-workbench .lc-workbench-body .lc-left-float-pane,
-.lc-workspace-workbench .lc-workbench-body .lc-left-float-pane,
-.lc-workbench .lc-workspace-workbench-body .lc-left-float-pane,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-left-float-pane {
+.lc-workbench .lc-workbench-body .lc-left-float-pane {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: var(--dock-pane-width);
   left: calc(var(--left-area-width) + 1px);
   background-color: var(
     --color-left-float-pane-background,
@@ -447,22 +297,14 @@ body {
   z-index: 820;
   display: none;
 }
-.lc-workbench .lc-workbench-body .lc-left-float-pane.lc-area-visible,
-.lc-workspace-workbench .lc-workbench-body .lc-left-float-pane.lc-area-visible,
-.lc-workbench .lc-workspace-workbench-body .lc-left-float-pane.lc-area-visible,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-float-pane.lc-area-visible {
+.lc-workbench .lc-workbench-body .lc-left-float-pane.lc-area-visible {
   display: block;
 }
-.lc-workbench .lc-workbench-body .lc-left-area,
-.lc-workspace-workbench .lc-workbench-body .lc-left-area,
-.lc-workbench .lc-workspace-workbench-body .lc-left-area,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-left-area,
-.lc-workbench .lc-workbench-body .lc-workspace-left-area,
-.lc-workspace-workbench .lc-workbench-body .lc-workspace-left-area,
-.lc-workbench .lc-workspace-workbench-body .lc-workspace-left-area,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-workspace-left-area {
+.lc-left-pane-slot,
+.lc-left-pane-panel {
+  display: contents;
+}
+.lc-workbench .lc-workbench-body .lc-left-area {
   height: 100%;
   width: var(--workspace-left-area-width, --left-area-width);
   display: none;
@@ -475,85 +317,11 @@ body {
     var(--color-pane-background)
   );
 }
-.lc-workbench .lc-workbench-body .lc-left-area.lc-workspace-left-area,
-.lc-workspace-workbench .lc-workbench-body .lc-left-area.lc-workspace-left-area,
-.lc-workbench .lc-workspace-workbench-body .lc-left-area.lc-workspace-left-area,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area.lc-workspace-left-area,
-.lc-workbench .lc-workbench-body .lc-workspace-left-area.lc-workspace-left-area,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area.lc-workspace-left-area,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area.lc-workspace-left-area,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area.lc-workspace-left-area {
-  background-color: var(
-    --color-workspace-left-area-background,
-    var(--color-pane-background)
-  );
-}
-.lc-workbench .lc-workbench-body .lc-left-area.lc-area-visible,
-.lc-workspace-workbench .lc-workbench-body .lc-left-area.lc-area-visible,
-.lc-workbench .lc-workspace-workbench-body .lc-left-area.lc-area-visible,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area.lc-area-visible,
-.lc-workbench .lc-workbench-body .lc-workspace-left-area.lc-area-visible,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area.lc-area-visible,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area.lc-area-visible,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area.lc-area-visible {
+.lc-workbench .lc-workbench-body .lc-left-area.lc-area-visible {
   display: flex;
 }
 .lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-top,
-.lc-workspace-workbench .lc-workbench-body .lc-left-area .lc-left-area-top,
-.lc-workbench .lc-workspace-workbench-body .lc-left-area .lc-left-area-top,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top,
-.lc-workbench .lc-workbench-body .lc-workspace-left-area .lc-left-area-top,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top,
-.lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-bottom,
-.lc-workspace-workbench .lc-workbench-body .lc-left-area .lc-left-area-bottom,
-.lc-workbench .lc-workspace-workbench-body .lc-left-area .lc-left-area-bottom,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom,
-.lc-workbench .lc-workbench-body .lc-workspace-left-area .lc-left-area-bottom,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom {
+.lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-bottom {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -562,77 +330,7 @@ body {
   color: var(--color-text);
 }
 .lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-top .lc-title,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title,
-.lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-bottom .lc-title,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title {
+.lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-bottom .lc-title {
   flex-direction: column;
   width: calc(var(--left-area-width) - 2px);
   height: 46px;
@@ -646,79 +344,9 @@ body {
   .lc-left-area
   .lc-left-area-top
   .lc-title.has-tip,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.has-tip,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.has-tip,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.has-tip,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.has-tip,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.has-tip,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.has-tip,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.has-tip,
 .lc-workbench
   .lc-workbench-body
   .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.has-tip,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.has-tip,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.has-tip,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.has-tip,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.has-tip,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.has-tip,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.has-tip,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
   .lc-left-area-bottom
   .lc-title.has-tip {
   cursor: pointer;
@@ -728,79 +356,9 @@ body {
   .lc-left-area
   .lc-left-area-top
   .lc-title.actived,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.actived,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.actived,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.actived,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.actived,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.actived,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.actived,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.actived,
 .lc-workbench
   .lc-workbench-body
   .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.actived,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.actived,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.actived,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.actived,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.actived,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.actived,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.actived,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
   .lc-left-area-bottom
   .lc-title.actived {
   color: var(--color-brand, #0079f2);
@@ -810,79 +368,9 @@ body {
   .lc-left-area
   .lc-left-area-top
   .lc-title.disabled,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.disabled,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.disabled,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title.disabled,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.disabled,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.disabled,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.disabled,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title.disabled,
 .lc-workbench
   .lc-workbench-body
   .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.disabled,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.disabled,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.disabled,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title.disabled,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.disabled,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.disabled,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title.disabled,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
   .lc-left-area-bottom
   .lc-title.disabled {
   opacity: 0.4;
@@ -893,93 +381,9 @@ body {
   .lc-left-area-top
   .lc-title
   .lc-title-icon,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon,
 .lc-workbench
   .lc-workbench-body
   .lc-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
   .lc-left-area-bottom
   .lc-title
   .lc-title-icon {
@@ -994,272 +398,94 @@ body {
   .lc-title
   .lc-title-icon
   .lc-icon::before,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
 .lc-workbench
   .lc-workbench-body
   .lc-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom
-  .lc-title
-  .lc-title-icon
-  .lc-icon::before,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
   .lc-left-area-bottom
   .lc-title
   .lc-title-icon
   .lc-icon::before {
   line-height: 1 !important;
 }
-.lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-top,
-.lc-workspace-workbench .lc-workbench-body .lc-left-area .lc-left-area-top,
-.lc-workbench .lc-workspace-workbench-body .lc-left-area .lc-left-area-top,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-top,
-.lc-workbench .lc-workbench-body .lc-workspace-left-area .lc-left-area-top,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-top {
+.lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-top {
   padding-top: 12px;
 }
-.lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-bottom,
-.lc-workspace-workbench .lc-workbench-body .lc-left-area .lc-left-area-bottom,
-.lc-workbench .lc-workspace-workbench-body .lc-left-area .lc-left-area-bottom,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area
-  .lc-left-area-bottom,
-.lc-workbench .lc-workbench-body .lc-workspace-left-area .lc-left-area-bottom,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area
-  .lc-left-area-bottom {
+.lc-workbench .lc-workbench-body .lc-left-area .lc-left-area-bottom {
   padding-bottom: 12px;
 }
-.lc-workbench .lc-workbench-body .lc-left-fixed-pane,
-.lc-workspace-workbench .lc-workbench-body .lc-left-fixed-pane,
-.lc-workbench .lc-workspace-workbench-body .lc-left-fixed-pane,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-left-fixed-pane {
-  width: var(--dock-fixed-pane-width);
+.lc-workbench .lc-workbench-body .lc-workbench-splitter {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  position: relative;
+  z-index: 0;
+}
+.lc-workbench .lc-workbench-body .lc-workbench-splitter > .ant-splitter-panel {
+  min-width: 0;
+  overflow: visible;
+}
+.lc-workbench .lc-workbench-body .lc-workbench-splitter > .ant-splitter-bar {
+  z-index: 821;
+}
+.lc-workbench-splitter > .lc-workbench-pane-hidden + .ant-splitter-bar,
+.lc-workbench-splitter > .ant-splitter-bar:has(+ .lc-workbench-pane-hidden) {
+  display: none;
+}
+.lc-workbench
+  .lc-workbench-splitter
+  > .ant-splitter-bar
+  .ant-splitter-bar-dragger::before {
+  width: 1px;
+  background: var(--color-line-normal);
+}
+.lc-workbench
+  .lc-workbench-splitter
+  > .ant-splitter-bar
+  .ant-splitter-bar-dragger:hover::before,
+.lc-workbench
+  .lc-workbench-splitter
+  > .ant-splitter-bar
+  .ant-splitter-bar-dragger-active::before {
+  width: 2px;
+  background: var(--color-brand);
+}
+.lc-workbench
+  .lc-workbench-splitter
+  > .ant-splitter-bar
+  .ant-splitter-bar-dragger::after {
+  display: none;
+}
+.lc-workbench .lc-workbench-body .lc-left-fixed-pane {
+  width: 100%;
   background-color: var(--color-pane-background);
   height: 100%;
   display: none;
-  flex-shrink: 0;
   position: relative;
   z-index: 820;
 }
-.lc-workbench .lc-workbench-body .lc-left-fixed-pane.lc-area-visible,
-.lc-workspace-workbench .lc-workbench-body .lc-left-fixed-pane.lc-area-visible,
-.lc-workbench .lc-workspace-workbench-body .lc-left-fixed-pane.lc-area-visible,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-fixed-pane.lc-area-visible {
+.lc-workbench .lc-workbench-body .lc-left-fixed-pane.lc-area-visible {
   display: block;
 }
 .lc-workbench
   .lc-workbench-body
   .lc-left-area.lc-area-visible
-  ~ .lc-left-fixed-pane,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area.lc-area-visible
-  ~ .lc-left-fixed-pane,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area.lc-area-visible
-  ~ .lc-left-fixed-pane,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area.lc-area-visible
-  ~ .lc-left-fixed-pane {
+  ~ .lc-workbench-splitter {
   margin-left: 1px;
 }
 .lc-workbench
   .lc-workbench-body
-  .lc-left-area.lc-area-visible
-  ~ .lc-workbench-center,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-left-area.lc-area-visible
-  ~ .lc-workbench-center,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area.lc-area-visible
-  ~ .lc-workbench-center,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-left-area.lc-area-visible
-  ~ .lc-workbench-center {
-  margin-left: 2px;
-}
-.lc-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area.lc-area-visible
-  ~ .lc-workspace-workbench-center,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workspace-left-area.lc-area-visible
-  ~ .lc-workspace-workbench-center,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area.lc-area-visible
-  ~ .lc-workspace-workbench-center,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-left-area.lc-area-visible
-  ~ .lc-workspace-workbench-center {
-  margin-left: 2px;
-}
-.lc-workbench
-  .lc-workbench-body
-  .lc-outline-pane
-  .lc-outline-tree
-  .tree-node
-  .tree-node-title,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-outline-pane
-  .lc-outline-tree
-  .tree-node
-  .tree-node-title,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-outline-pane
-  .lc-outline-tree
-  .tree-node
-  .tree-node-title,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
   .lc-outline-pane
   .lc-outline-tree
   .tree-node
   .tree-node-title {
   border-bottom: none;
 }
-.lc-workbench .lc-workbench-body .lc-workbench-center,
-.lc-workspace-workbench .lc-workbench-body .lc-workbench-center,
-.lc-workbench .lc-workspace-workbench-body .lc-workbench-center,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-workbench-center {
-  flex: 1;
+.lc-workbench .lc-workbench-body .lc-workbench-center {
+  height: 100%;
   display: flex;
   flex-direction: column;
 }
-.lc-workbench .lc-workbench-body .lc-workbench-center .lc-toolbar,
-.lc-workspace-workbench .lc-workbench-body .lc-workbench-center .lc-toolbar,
-.lc-workbench .lc-workspace-workbench-body .lc-workbench-center .lc-toolbar,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workbench-center
-  .lc-toolbar {
+.lc-workbench .lc-workbench-body .lc-workbench-center .lc-toolbar {
   display: flex;
   height: var(--toolbar-height);
   background-color: var(
@@ -1272,44 +498,17 @@ body {
   .lc-workbench-body
   .lc-workbench-center
   .lc-toolbar
-  .lc-toolbar-center,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workbench-center
-  .lc-toolbar
-  .lc-toolbar-center,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workbench-center
-  .lc-toolbar
-  .lc-toolbar-center,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workbench-center
-  .lc-toolbar
   .lc-toolbar-center {
   display: flex;
   justify-content: center;
   align-items: center;
   flex: 1;
 }
-.lc-workbench .lc-workbench-body .lc-workbench-center .lc-main-area,
-.lc-workspace-workbench .lc-workbench-body .lc-workbench-center .lc-main-area,
-.lc-workbench .lc-workspace-workbench-body .lc-workbench-center .lc-main-area,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workbench-center
-  .lc-main-area {
+.lc-workbench .lc-workbench-body .lc-workbench-center .lc-main-area {
   flex: 1;
   background-color: var(--color-background);
 }
-.lc-workbench .lc-workbench-body .lc-workbench-center .lc-bottom-area,
-.lc-workspace-workbench .lc-workbench-body .lc-workbench-center .lc-bottom-area,
-.lc-workbench .lc-workspace-workbench-body .lc-workbench-center .lc-bottom-area,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workbench-center
-  .lc-bottom-area {
+.lc-workbench .lc-workbench-body .lc-workbench-center .lc-bottom-area {
   height: var(--bottom-area-height);
   background-color: var(--color-pane-background);
   display: none;
@@ -1317,43 +516,20 @@ body {
 .lc-workbench
   .lc-workbench-body
   .lc-workbench-center
-  .lc-bottom-area.lc-area-visible,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-workbench-center
-  .lc-bottom-area.lc-area-visible,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-workbench-center
-  .lc-bottom-area.lc-area-visible,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workbench-center
   .lc-bottom-area.lc-area-visible {
   display: block;
 }
-.lc-workbench .lc-workbench-body .lc-right-area,
-.lc-workspace-workbench .lc-workbench-body .lc-right-area,
-.lc-workbench .lc-workspace-workbench-body .lc-right-area,
-.lc-workspace-workbench .lc-workspace-workbench-body .lc-right-area {
+.lc-workbench .lc-workbench-body .lc-right-area {
   height: 100%;
-  width: var(--right-area-width);
+  width: 100%;
   background-color: var(
     --color-right-area-background,
     var(--color-pane-background)
   );
   display: none;
-  flex-shrink: 0;
-  margin-left: 2px;
   position: relative;
 }
-.lc-workbench .lc-workbench-body .lc-right-area > .lc-panel,
-.lc-workspace-workbench .lc-workbench-body .lc-right-area > .lc-panel,
-.lc-workbench .lc-workspace-workbench-body .lc-right-area > .lc-panel,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-right-area
-  > .lc-panel {
+.lc-workbench .lc-workbench-body .lc-right-area > .lc-panel {
   position: absolute;
   background-color: var(
     --color-right-area-background,
@@ -1363,34 +539,11 @@ body {
   top: 0;
   z-index: 1;
 }
-.lc-workbench .lc-workbench-body .lc-right-area.lc-area-visible,
-.lc-workspace-workbench .lc-workbench-body .lc-right-area.lc-area-visible,
-.lc-workbench .lc-workspace-workbench-body .lc-right-area.lc-area-visible,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-right-area.lc-area-visible {
+.lc-workbench .lc-workbench-body .lc-right-area.lc-area-visible {
   display: block;
 }
 .lc-workbench
   .lc-workbench-body
-  .lc-right-area
-  .lc-settings-tabs
-  > .ant-tabs-nav
-  .ant-tabs-tab,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-right-area
-  .lc-settings-tabs
-  > .ant-tabs-nav
-  .ant-tabs-tab,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-right-area
-  .lc-settings-tabs
-  > .ant-tabs-nav
-  .ant-tabs-tab,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
   .lc-right-area
   .lc-settings-tabs
   > .ant-tabs-nav
@@ -1398,120 +551,18 @@ body {
   font-size: 12px;
   line-height: 12px;
 }
-.lc-workbench .lc-workbench-body .lc-right-area .lc-settings-tabs .lc-title,
-.lc-workspace-workbench
-  .lc-workbench-body
-  .lc-right-area
-  .lc-settings-tabs
-  .lc-title,
-.lc-workbench
-  .lc-workspace-workbench-body
-  .lc-right-area
-  .lc-settings-tabs
-  .lc-title,
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-right-area
-  .lc-settings-tabs
-  .lc-title {
+.lc-workbench .lc-workbench-body .lc-right-area .lc-settings-tabs .lc-title {
   color: inherit;
   line-height: inherit !important;
 }
-.lc-workbench .engine-actionitem,
-.lc-workspace-workbench .engine-actionitem {
+.lc-workbench .engine-actionitem {
   max-width: 100%;
   color: var(--color-text);
-}
-.lc-workspace-workbench {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-background);
-}
-.lc-workspace-workbench .lc-workspace-workbench-body {
-  flex: 1;
-  display: flex;
-  min-height: 0;
-  position: relative;
-}
-.lc-workspace-workbench .lc-workspace-workbench-body > .lc-left-float-pane {
-  left: calc(var(--workspace-left-area-width, var(--left-area-width)) + 1px);
-}
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-workbench-center {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  z-index: 10;
-  position: relative;
-}
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-workbench-center
-  .lc-toolbar {
-  display: flex;
-  height: var(--toolbar-height);
-  background-color: var(
-    --color-toolbar-background,
-    var(--color-pane-background)
-  );
-  padding: var(--toolbar-padding, 8px 16px);
-}
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-workbench-center
-  .lc-toolbar
-  .lc-toolbar-center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex: 1;
-}
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-workbench-center
-  .lc-main-area {
-  flex: 1;
-}
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-workbench-center
-  .lc-bottom-area {
-  height: var(--bottom-area-height);
-  background-color: var(--color-pane-background);
-  display: none;
-}
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-workbench-center
-  .lc-bottom-area.lc-area-visible {
-  display: block;
-}
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-workbench-center-content {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  flex-direction: column;
-  display: flex;
-  align-content: stretch;
-}
-.lc-workspace-workbench
-  .lc-workspace-workbench-body
-  .lc-workspace-workbench-window {
-  position: relative;
-  height: 100%;
 }
 
 /* Thin scrollbars, as on ant.design (`scrollbar-width` is not inherited) */
 .lc-workbench,
 .lc-workbench *,
-.lc-workspace-workbench,
-.lc-workspace-workbench *,
 .ant-modal-wrap *,
 .ant-popover *,
 .ant-dropdown * {

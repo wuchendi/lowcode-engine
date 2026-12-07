@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (splitter); see https://ant.design/components/splitter-cn
 const meta = {
   componentName: 'Splitter.Panel',
-  title: '分隔面板 Panel',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分隔面板 Panel',
+    'en-US': 'Splitter Panel',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://ant.design/components/splitter-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '快速折叠',
-            'en-US': 'collapsible',
+            'en-US': 'Quick folding',
           },
-          tip: '快速折叠',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '快速折叠',
+            'en-US': 'Quick folding',
+          },
         },
         setter: [
           {
@@ -39,7 +55,12 @@ const meta = {
             'zh-CN': '初始面板大小',
             'en-US': 'defaultSize',
           },
-          tip: "初始面板大小，支持数字 px 或者文字 '百分比%' 类型",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "初始面板大小，支持数字 px 或者文字 '百分比%' 类型",
+            'en-US':
+              "Initial panel size support number for px or 'percent%' usage",
+          },
         },
         setter: [
           {
@@ -59,7 +80,13 @@ const meta = {
             'zh-CN': '折叠时',
             'en-US': 'destroyOnHidden',
           },
-          tip: '折叠时（size 为 0）销毁面板内容，覆盖 Splitter 的 destroyOnHidden',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '折叠时（size 为 0）销毁面板内容，覆盖 Splitter 的 destroyOnHidden',
+            'en-US':
+              "Destroy panel content when collapsed (size is 0). Overrides Splitter's destroyOnHidden",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -72,7 +99,12 @@ const meta = {
             'zh-CN': '最大阈值',
             'en-US': 'max',
           },
-          tip: "最大阈值，支持数字 px 或者文字 '百分比%' 类型",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "最大阈值，支持数字 px 或者文字 '百分比%' 类型",
+            'en-US':
+              "Maximum threshold support number for px or 'percent%' usage",
+          },
         },
         setter: [
           {
@@ -92,7 +124,12 @@ const meta = {
             'zh-CN': '最小阈值',
             'en-US': 'min',
           },
-          tip: "最小阈值，支持数字 px 或者文字 '百分比%' 类型",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "最小阈值，支持数字 px 或者文字 '百分比%' 类型",
+            'en-US':
+              "Minimum threshold support number for px or 'percent%' usage",
+          },
         },
         setter: [
           {
@@ -112,7 +149,11 @@ const meta = {
             'zh-CN': '是否开启拖拽伸缩',
             'en-US': 'resizable',
           },
-          tip: '是否开启拖拽伸缩',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启拖拽伸缩',
+            'en-US': 'Whether to enable drag and drop',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -126,7 +167,12 @@ const meta = {
             'zh-CN': '受控面板大小',
             'en-US': 'size',
           },
-          tip: "受控面板大小，支持数字 px 或者文字 '百分比%' 类型",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "受控面板大小，支持数字 px 或者文字 '百分比%' 类型",
+            'en-US':
+              "Controlled panel size support number for px or 'percent%' usage",
+          },
         },
         setter: [
           {
@@ -155,7 +201,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '分隔面板 Panel',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分隔面板 Panel',
+        'en-US': 'Splitter Panel',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'Splitter.Panel',

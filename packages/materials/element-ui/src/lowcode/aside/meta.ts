@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (container); see https://element.eleme.cn/#/zh-CN/component/container
 const meta = {
   componentName: 'ElAside',
-  title: '布局容器 Aside',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局容器 Aside',
+    'en-US': 'Container Aside',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/container',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '侧边栏宽度',
             'en-US': 'width',
           },
-          tip: '侧边栏宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '侧边栏宽度',
+            'en-US': 'width of the side section',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -32,15 +48,21 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '布局容器 Aside',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局容器 Aside',
+        'en-US': 'Container Aside',
+      },
+      screenshot: './screenshots/aside.webp',
       schema: {
         componentName: 'ElAside',
-        props: {},
+        children: 'Aside',
       },
     },
   ],

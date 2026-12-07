@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (cell); see https://vant-ui.github.io/vant/#/zh-CN/cell
 const meta = {
   componentName: 'VanCell',
-  title: '单元格',
-  group: 'Vant 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单元格',
+    'en-US': 'Cell',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '单元格为列表中的单个展示项。',
+    'en-US': 'The cell is a single display item in the list.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/cell',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧标题',
-            'en-US': 'title',
+            'en-US': 'Title',
           },
-          tip: '左侧标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧标题',
+            'en-US': 'Title',
+          },
         },
         setter: [
           {
@@ -36,9 +57,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '右侧内容',
-            'en-US': 'value',
+            'en-US': 'Right text',
           },
-          tip: '右侧内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '右侧内容',
+            'en-US': 'Right text',
+          },
         },
         setter: [
           {
@@ -56,9 +81,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题下方的描述信息',
-            'en-US': 'label',
+            'en-US': 'Description below the title',
           },
-          tip: '标题下方的描述信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题下方的描述信息',
+            'en-US': 'Description below the title',
+          },
         },
         setter: [
           {
@@ -76,9 +105,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '单元格大小',
-            'en-US': 'size',
+            'en-US': 'Size',
           },
-          tip: '单元格大小，可选值为 large normal',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '单元格大小，可选值为 large normal',
+            'en-US': 'Size, can be set to large normal',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -103,16 +136,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧图标名称或图片链接',
-            'en-US': 'icon',
+            'en-US': 'Left Icon',
           },
-          tip: '左侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
-        },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Left Icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -121,9 +163,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类名前缀',
-            'en-US': 'iconPrefix',
+            'en-US': 'Icon className prefix',
           },
-          tip: '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+            'en-US': 'Icon className prefix',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -135,9 +181,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tag',
-            'en-US': 'tag',
+            'en-US': 'Custom element tag',
           },
-          tip: '根节点对应的 HTML 标签名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '根节点对应的 HTML 标签名',
+            'en-US': 'Custom element tag',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -149,9 +199,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击后跳转的链接地址',
-            'en-US': 'url',
+            'en-US': 'Link URL',
           },
-          tip: '点击后跳转的链接地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的链接地址',
+            'en-US': 'Link URL',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -164,7 +218,12 @@ const meta = {
             'zh-CN': '点击后跳转的目标路由对象',
             'en-US': 'to',
           },
-          tip: '点击后跳转的目标路由对象，等同于 Vue Router 的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的目标路由对象，等同于 Vue Router 的 to 属性',
+            'en-US':
+              'The target route should navigate to when clicked on, same as the to prop of Vue Router',
+          },
         },
         setter: [
           {
@@ -184,7 +243,11 @@ const meta = {
             'zh-CN': '是否显示内边框',
             'en-US': 'border',
           },
-          tip: '是否显示内边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示内边框',
+            'en-US': 'Whether to show inner border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -196,9 +259,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否在跳转时替换当前页面历史',
-            'en-US': 'replace',
+            'en-US': 'If true',
           },
-          tip: '是否在跳转时替换当前页面历史',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在跳转时替换当前页面历史',
+            'en-US': 'If true, the navigation will not leave a history record',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -212,7 +279,11 @@ const meta = {
             'zh-CN': '是否开启点击反馈',
             'en-US': 'clickable',
           },
-          tip: '是否开启点击反馈',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启点击反馈',
+            'en-US': 'Whether to show click feedback when clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -225,7 +296,11 @@ const meta = {
             'zh-CN': 'isLink',
             'en-US': 'isLink',
           },
-          tip: '是否展示右侧箭头并开启点击反馈',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示右侧箭头并开启点击反馈',
+            'en-US': 'Whether to show link icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -239,7 +314,11 @@ const meta = {
             'zh-CN': '是否显示表单必填星号',
             'en-US': 'required',
           },
-          tip: '是否显示表单必填星号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示表单必填星号',
+            'en-US': 'Whether to show required mark',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -253,7 +332,11 @@ const meta = {
             'zh-CN': '是否使内容垂直居中',
             'en-US': 'center',
           },
-          tip: '是否使内容垂直居中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否使内容垂直居中',
+            'en-US': 'Whether to center content vertically',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -267,7 +350,11 @@ const meta = {
             'zh-CN': '箭头方向',
             'en-US': 'arrowDirection',
           },
-          tip: '箭头方向，可选值为 left up down',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '箭头方向，可选值为 left up down',
+            'en-US': 'Can be set to left up down',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -297,9 +384,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧标题额外样式',
-            'en-US': 'titleStyle',
+            'en-US': 'Title style',
           },
-          tip: '左侧标题额外样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧标题额外样式',
+            'en-US': 'Title style',
+          },
         },
         setter: [
           {
@@ -317,9 +408,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧标题额外类名',
-            'en-US': 'titleClass',
+            'en-US': 'Title className',
           },
-          tip: '左侧标题额外类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧标题额外类名',
+            'en-US': 'Title className',
+          },
         },
         setter: [
           {
@@ -337,9 +432,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '右侧内容额外类名',
-            'en-US': 'valueClass',
+            'en-US': 'Value className',
           },
-          tip: '右侧内容额外类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '右侧内容额外类名',
+            'en-US': 'Value className',
+          },
         },
         setter: [
           {
@@ -357,9 +456,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '描述信息额外类名',
-            'en-US': 'labelClass',
+            'en-US': 'Label className',
           },
-          tip: '描述信息额外类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '描述信息额外类名',
+            'en-US': 'Label className',
+          },
         },
         setter: [
           {
@@ -377,17 +480,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义右侧图标',
-            'en-US': 'right-icon',
+            'en-US': 'Custom right icon',
           },
-          tip: '自定义右侧图标',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义右侧图标',
+            'en-US': 'Custom right icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+              component: 'VanIcon',
+              nameProp: 'name',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'extra',
@@ -397,7 +514,11 @@ const meta = {
             'zh-CN': '自定义单元格最右侧的额外内容',
             'en-US': 'extra',
           },
-          tip: '自定义单元格最右侧的额外内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义单元格最右侧的额外内容',
+            'en-US': 'Custom extra content on the right',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -414,19 +535,30 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击单元格时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击单元格时触发',
+            'en-US': 'Emitted when cell is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击单元格时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when cell is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+      noPlaceholder: true,
+    },
   },
   snippets: [
     {
-      title: '单元格',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单元格',
+        'en-US': 'Cell',
+      },
       screenshot: './screenshots/cell.webp',
       schema: {
         componentName: 'VanCell',

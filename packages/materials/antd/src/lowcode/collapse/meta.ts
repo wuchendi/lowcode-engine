@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (collapse); see https://ant.design/components/collapse-cn
 const meta = {
   componentName: 'Collapse',
-  title: '折叠面板',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '折叠面板',
+    'en-US': 'Collapse',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '可以折叠/展开的内容区域。',
+    'en-US': 'A content area which can be collapsed and expanded.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/collapse-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '手风琴模式',
-            'en-US': 'accordion',
+            'en-US': 'If true',
           },
-          tip: '手风琴模式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '手风琴模式',
+            'en-US': 'If true, Collapse renders as Accordion',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': 'activeKey',
             'en-US': 'activeKey',
           },
-          tip: '当前激活 tab 面板的 key',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前激活 tab 面板的 key',
+            'en-US': 'Key of the active panel',
+          },
         },
         setter: [
           {
@@ -55,7 +80,12 @@ const meta = {
             'zh-CN': '带边框风格的折叠面板',
             'en-US': 'bordered',
           },
-          tip: '带边框风格的折叠面板',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带边框风格的折叠面板',
+            'en-US':
+              'Toggles rendering of the border around the collapse block',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,7 +99,12 @@ const meta = {
             'zh-CN': 'collapsible',
             'en-US': 'collapsible',
           },
-          tip: '所有子面板是否可折叠或指定可折叠触发区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '所有子面板是否可折叠或指定可折叠触发区域',
+            'en-US':
+              'Specify how to trigger Collapse. Either by clicking icon or by clicking any area in header or disable collapse functionality itself',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -100,7 +135,11 @@ const meta = {
             'zh-CN': '初始化选中面板的 key',
             'en-US': 'defaultActiveKey',
           },
-          tip: '初始化选中面板的 key',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始化选中面板的 key',
+            'en-US': 'Key of the initial active panel',
+          },
         },
         setter: [
           {
@@ -121,9 +160,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '销毁折叠隐藏的面板',
-            'en-US': 'destroyOnHidden',
+            'en-US': 'Destroy Inactive Panel',
           },
-          tip: '销毁折叠隐藏的面板',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '销毁折叠隐藏的面板',
+            'en-US': 'Destroy Inactive Panel',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -137,7 +180,11 @@ const meta = {
             'zh-CN': '自定义切换图标',
             'en-US': 'expandIcon',
           },
-          tip: '自定义切换图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义切换图标',
+            'en-US': 'Customize the collapse expand icon',
+          },
         },
         setter: [
           {
@@ -159,9 +206,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标位置',
-            'en-US': 'expandIconPlacement',
+            'en-US': 'Expand icon placement',
           },
-          tip: '设置图标位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置图标位置',
+            'en-US': 'Set expand icon placement',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -189,7 +240,12 @@ const meta = {
             'zh-CN': '使折叠面板透明且无边框',
             'en-US': 'ghost',
           },
-          tip: '使折叠面板透明且无边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '使折叠面板透明且无边框',
+            'en-US':
+              'Make the collapse borderless and its background transparent',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -201,9 +257,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '折叠面板大小',
-            'en-US': 'size',
+            'en-US': 'The size of collapse',
           },
-          tip: '设置折叠面板大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置折叠面板大小',
+            'en-US': 'Set the size of collapse',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -233,11 +293,154 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '折叠项目内容',
-            'en-US': 'items',
+            'en-US': 'Collapse items content',
           },
-          tip: '折叠项目内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '折叠项目内容',
+            'en-US': 'collapse items content',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"label":"面板","children":"内容"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'children',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '内容',
+                          'en-US': 'Content',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'extra',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '额外内容',
+                          'en-US': 'Extra',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'showArrow',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否显示箭头',
+                          'en-US': 'Show arrow',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'forceRender',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '强制渲染',
+                          'en-US': 'Force render',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'collapsible',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '触发区域',
+                          'en-US': 'Collapsible',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'header',
+                                value: 'header',
+                              },
+                              {
+                                title: 'icon',
+                                value: 'icon',
+                              },
+                              {
+                                title: 'disabled',
+                                value: 'disabled',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
     ],
@@ -247,9 +450,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '切换面板的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换面板的回调',
+            'en-US': 'Callback function executed when active panel is changed',
+          },
           template:
-            "onChange(...args) {\n  // 切换面板的回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback function executed when active panel is changed\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -259,7 +466,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '折叠面板',
+      title: {
+        type: 'i18n',
+        'zh-CN': '折叠面板',
+        'en-US': 'Collapse',
+      },
       screenshot: './screenshots/collapse.webp',
       schema: {
         componentName: 'Collapse',

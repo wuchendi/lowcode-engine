@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (space); see https://antdv.com/components/space-cn
 const meta = {
   componentName: 'ACompact',
-  title: '间距 Compact',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '间距 Compact',
+    'en-US': 'Space Compact',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://antdv.com/components/space-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '将宽度调整为父元素宽度的选项',
             'en-US': 'block',
           },
-          tip: '将宽度调整为父元素宽度的选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将宽度调整为父元素宽度的选项',
+            'en-US': "Option to fit width to its parent\\'s width",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,11 +46,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定排列方向',
-            'en-US': 'direction',
+            'en-US': 'Direction of layout',
           },
-          tip: '指定排列方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定排列方向',
+            'en-US': 'Set direction of layout',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'vertical',
+                value: 'vertical',
+              },
+              {
+                title: 'horizontal',
+                value: 'horizontal',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'horizontal',
       },
@@ -44,11 +78,33 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '子组件大小',
-            'en-US': 'size',
+            'en-US': 'Child component size',
           },
-          tip: '子组件大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子组件大小',
+            'en-US': 'Set child component size',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'large',
+                value: 'large',
+              },
+              {
+                title: 'middle',
+                value: 'middle',
+              },
+              {
+                title: 'small',
+                value: 'small',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'middle',
       },
@@ -60,15 +116,33 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '间距 Compact',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '间距 Compact',
+        'en-US': 'Space Compact',
+      },
+      screenshot: './screenshots/compact.webp',
       schema: {
         componentName: 'ACompact',
-        props: {},
+        children: [
+          {
+            componentName: 'AInput',
+            props: {},
+          },
+          {
+            componentName: 'AButton',
+            props: {
+              type: 'primary',
+            },
+            children: '提交',
+          },
+        ],
       },
     },
   ],

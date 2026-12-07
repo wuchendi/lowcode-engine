@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (input); see https://1x.antdv.com/components/input-cn/
 const meta = {
   componentName: 'AInputGroup',
-  title: '输入框 Group',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '输入框 Group',
+    'en-US': 'Input Group',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/input-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否用紧凑模式',
-            'en-US': 'compact',
+            'en-US': 'Whether use compact style',
           },
-          tip: '是否用紧凑模式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否用紧凑模式',
+            'en-US': 'Whether use compact style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +46,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'size',
-            'en-US': 'size',
+            'en-US': 'The size of Input',
           },
-          tip: 'Input.Group 中所有的 Input 的大小，可选 large default small',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'Input.Group 中所有的 Input 的大小，可选 large default small',
+            'en-US':
+              'The size of Input.Group specifies the size of the included Input fields. Available: large default small',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -46,15 +68,41 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '输入框 Group',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '输入框 Group',
+        'en-US': 'Input Group',
+      },
+      screenshot: './screenshots/input-group.webp',
       schema: {
         componentName: 'AInputGroup',
-        props: {},
+        props: {
+          compact: true,
+        },
+        children: [
+          {
+            componentName: 'AInput',
+            props: {
+              style: {
+                width: '50%',
+              },
+            },
+          },
+          {
+            componentName: 'AInput',
+            props: {
+              style: {
+                width: '50%',
+              },
+            },
+          },
+        ],
       },
     },
   ],

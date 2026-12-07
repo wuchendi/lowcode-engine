@@ -1,5 +1,6 @@
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import React, { PureComponent } from 'react'
+import { intl } from '../../locale'
 import type { DataSourceInfoTag } from '../../types'
 import { generateClassName } from '../../utils/misc'
 import type { IDataSourcePaneContext } from '../../utils/panel-context'
@@ -22,28 +23,28 @@ interface DataSourceListState {
 
 const OPERATIONS = [
   {
-    title: '查看',
+    title: intl('View'),
     icon: 'eye',
     type: 'view',
     disabled: false,
     visible: true,
   },
   {
-    title: '编辑',
+    title: intl('Edit'),
     icon: 'edit',
     type: 'edit',
     disabled: false,
     visible: true,
   },
   {
-    title: '删除',
+    title: intl('Delete'),
     icon: 'ashbin',
     type: 'remove',
     disabled: false,
     visible: true,
   },
   {
-    title: '复制',
+    title: intl('Duplicate'),
     icon: 'copy',
     type: 'duplicate',
     disabled: false,
@@ -71,7 +72,6 @@ export class DataSourceList extends PureComponent<
     this.serviceS = this.context?.stateService?.subscribe?.((state) => {
       this.setState({ current: state })
       /* if (state.value === 'idle') {
-          console.log('idle', this.props.dataSource);
           this.setState({
             dataSource: this.props.dataSource
           });
@@ -108,7 +108,9 @@ export class DataSourceList extends PureComponent<
     }))
     if (dataSource.length === 0) {
       return (
-        <span className={generateClassName('list-empty')}>没有找到数据源</span>
+        <span className={generateClassName('list-empty')}>
+          {intl('NoDataSources')}
+        </span>
       )
     }
     return (
@@ -136,14 +138,12 @@ export class DataSourceList extends PureComponent<
   }
 
   handleStartDrag = (dragId: string) => {
-    // TODO 响应两次
-    // console.log('start drag', dragId);
+    // TODO fires twice
     this.setState({ dragId })
     // this.setState({ dataSource: this.state.dataSource.slice() });
   }
 
   handleDragOver = (dragOverId: string) => {
-    // console.log('drag over', dragOverId);
     this.setState(({ dataSource }) => {
       const nextDataSource = dataSource.slice()
       const fromItemIndex = nextDataSource.findIndex(

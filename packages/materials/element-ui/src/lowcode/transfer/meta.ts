@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (transfer); see https://element.eleme.cn/#/zh-CN/component/transfer
 const meta = {
   componentName: 'ElTransfer',
-  title: '穿梭框',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '穿梭框',
+    'en-US': 'Transfer',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/transfer',
   devMode: 'proCode',
   configure: {
@@ -16,11 +28,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -29,11 +55,67 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Transfer 的数据源',
-            'en-US': 'data',
+            'en-US': 'Data source',
           },
-          tip: 'Transfer 的数据源',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Transfer 的数据源',
+            'en-US': 'data source',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"label":"选项"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -42,9 +124,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否可搜索',
-            'en-US': 'filterable',
+            'en-US': 'Whether Transfer is filterable',
           },
-          tip: '是否可搜索',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可搜索',
+            'en-US': 'whether Transfer is filterable',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -58,7 +144,11 @@ const meta = {
             'zh-CN': '搜索框占位符',
             'en-US': 'filterPlaceholder',
           },
-          tip: '搜索框占位符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '搜索框占位符',
+            'en-US': 'placeholder for the filter input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -69,9 +159,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义搜索方法',
-            'en-US': 'filterMethod',
+            'en-US': 'Custom filter method',
           },
-          tip: '自定义搜索方法',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义搜索方法',
+            'en-US': 'custom filter method',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -84,7 +178,13 @@ const meta = {
             'zh-CN': '右侧列表元素的排序策略',
             'en-US': 'targetOrder',
           },
-          tip: '右侧列表元素的排序策略：若为 original，则保持与数据源相同的顺序；若为 push，则新加入的元素排在最后；若为 unshift，则新加入的元素排在最前',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '右侧列表元素的排序策略：若为 original，则保持与数据源相同的顺序；若为 push，则新加入的元素排在最后；若为 unshift，则新加入的元素排在最前',
+            'en-US':
+              'order strategy for elements in the target list. If set to original, the elements will keep the same order as the data source. If set to push, the newly added elements will be pushed to the bottom. If set to unshift, the newly added elements will be inserted on the top',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -114,9 +214,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义列表标题',
-            'en-US': 'titles',
+            'en-US': 'Custom list titles',
           },
-          tip: '自定义列表标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义列表标题',
+            'en-US': 'custom list titles',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -127,9 +231,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义按钮文案',
-            'en-US': 'buttonTexts',
+            'en-US': 'Custom button texts',
           },
-          tip: '自定义按钮文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义按钮文案',
+            'en-US': 'custom button texts',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -142,7 +250,11 @@ const meta = {
             'zh-CN': '自定义数据项渲染函数',
             'en-US': 'renderContent',
           },
-          tip: '自定义数据项渲染函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义数据项渲染函数',
+            'en-US': 'custom render function for data items',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -155,7 +267,11 @@ const meta = {
             'zh-CN': '列表顶部勾选状态文案',
             'en-US': 'format',
           },
-          tip: '列表顶部勾选状态文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列表顶部勾选状态文案',
+            'en-US': 'texts for checking status in list header',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -168,7 +284,11 @@ const meta = {
             'zh-CN': '数据源的字段别名',
             'en-US': 'props',
           },
-          tip: '数据源的字段别名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数据源的字段别名',
+            'en-US': 'prop aliases for data source',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -181,9 +301,24 @@ const meta = {
             'zh-CN': 'leftDefaultChecked',
             'en-US': 'leftDefaultChecked',
           },
-          tip: '初始状态下左侧列表的已勾选项的 key 数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始状态下左侧列表的已勾选项的 key 数组',
+            'en-US':
+              'key array of initially checked data items of the left list',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -194,9 +329,24 @@ const meta = {
             'zh-CN': 'rightDefaultChecked',
             'en-US': 'rightDefaultChecked',
           },
-          tip: '初始状态下右侧列表的已勾选项的 key 数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始状态下右侧列表的已勾选项的 key 数组',
+            'en-US':
+              'key array of initially checked data items of the right list',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -207,7 +357,11 @@ const meta = {
             'zh-CN': '左侧列表底部的内容',
             'en-US': 'left-footer',
           },
-          tip: '左侧列表底部的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧列表底部的内容',
+            'en-US': 'content of left list footer',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -225,7 +379,11 @@ const meta = {
             'zh-CN': '右侧列表底部的内容',
             'en-US': 'right-footer',
           },
-          tip: '右侧列表底部的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '右侧列表底部的内容',
+            'en-US': 'content of right list footer',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -242,21 +400,35 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '右侧列表元素变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '右侧列表元素变化时触发',
+            'en-US': 'triggers when data items change in the right list',
+          },
           template:
-            "onChange(extParams) {\n  // 右侧列表元素变化时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // triggers when data items change in the right list\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onLeft-check-change',
-          description: '左侧列表元素被用户选中 / 取消选中时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '左侧列表元素被用户选中 / 取消选中时触发',
+            'en-US':
+              'triggers when end user changes the checked state of any data item in the left list',
+          },
           template:
-            "onLeftCheckChange(extParams) {\n  // 左侧列表元素被用户选中 / 取消选中时触发\n  console.log('onLeftCheckChange', extParams)\n}",
+            "onLeftCheckChange(extParams) {\n  // triggers when end user changes the checked state of any data item in the left list\n  console.log('onLeftCheckChange', extParams)\n}",
         },
         {
           name: 'onRight-check-change',
-          description: '右侧列表元素被用户选中 / 取消选中时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '右侧列表元素被用户选中 / 取消选中时触发',
+            'en-US':
+              'triggers when end user changes the checked state of any data item in the right list',
+          },
           template:
-            "onRightCheckChange(extParams) {\n  // 右侧列表元素被用户选中 / 取消选中时触发\n  console.log('onRightCheckChange', extParams)\n}",
+            "onRightCheckChange(extParams) {\n  // triggers when end user changes the checked state of any data item in the right list\n  console.log('onRightCheckChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -266,7 +438,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '穿梭框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '穿梭框',
+        'en-US': 'Transfer',
+      },
       screenshot: './screenshots/transfer.webp',
       schema: {
         componentName: 'ElTransfer',

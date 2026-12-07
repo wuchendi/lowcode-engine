@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (avatar); see https://element-plus.org/zh-CN/component/avatar.html
 const meta = {
   componentName: 'ElAvatar',
-  title: '头像',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '头像',
+    'en-US': 'Avatar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      'Avatar 组件可以用来代表人物或对象，支持使用图片、图标或者文字作为 Avatar。',
+    'en-US':
+      'Avatars can be used to represent people or objects. It supports images, Icons, or characters.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/avatar.html',
   devMode: 'proCode',
   configure: {
@@ -15,10 +34,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'icon',
-            'en-US': 'icon',
+            'zh-CN': 'Avatar 的图标类型',
+            'en-US': 'Representation type to icon',
           },
-          tip: 'representation type to icon, more info on icon component.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 Avatar 的图标类型，具体参考 Icon 组件',
+            'en-US':
+              'representation type to icon, more info on icon component.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -28,10 +52,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
-            'en-US': 'size',
+            'zh-CN': 'Avatar 大小',
+            'en-US': 'Avatar size',
           },
-          tip: 'avatar size.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Avatar 大小',
+            'en-US': 'avatar size.',
+          },
         },
         setter: [
           {
@@ -64,10 +92,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'shape',
-            'en-US': 'shape',
+            'zh-CN': 'Avatar 形状',
+            'en-US': 'Avatar shape',
           },
-          tip: 'avatar shape.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Avatar 形状',
+            'en-US': 'avatar shape.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -91,10 +123,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'src',
+            'zh-CN': 'Avatar 图片的源地址',
             'en-US': 'src',
           },
-          tip: 'the source of the image for an image avatar.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Avatar 图片的源地址',
+            'en-US': 'the source of the image for an image avatar.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -107,7 +143,11 @@ const meta = {
             'zh-CN': 'srcSet',
             'en-US': 'srcSet',
           },
-          tip: 'native attribute srcset of image avatar.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片 Avatar 的原生 srcset 属性',
+            'en-US': 'native attribute srcset of image avatar.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -120,7 +160,11 @@ const meta = {
             'zh-CN': 'alt',
             'en-US': 'alt',
           },
-          tip: 'native attribute alt of image avatar.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片 Avatar 的原生 alt 属性',
+            'en-US': 'native attribute alt of image avatar.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -130,10 +174,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'fit',
+            'zh-CN': '当展示类型为图片的时候',
             'en-US': 'fit',
           },
-          tip: 'set how the image fit its container for an image avatar.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当展示类型为图片的时候，设置图片如何适应容器',
+            'en-US': 'set how the image fit its container for an image avatar.',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -172,7 +220,11 @@ const meta = {
       events: [
         {
           name: 'onError',
-          description: 'trigger when image load error.',
+          description: {
+            type: 'i18n',
+            'zh-CN': '图片加载失败时触发',
+            'en-US': 'trigger when image load error.',
+          },
           template:
             "onError(...args, extParams) {\n  // trigger when image load error.\n  console.log('onError', ...args)\n}",
         },
@@ -184,7 +236,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '头像',
+      title: {
+        type: 'i18n',
+        'zh-CN': '头像',
+        'en-US': 'Avatar',
+      },
       screenshot: './screenshots/avatar.webp',
       schema: {
         componentName: 'ElAvatar',

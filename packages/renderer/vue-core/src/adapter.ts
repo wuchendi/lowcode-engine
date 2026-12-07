@@ -115,8 +115,14 @@ export interface VueAdapter {
   /** `v-model` without argument: prop and event of the component. */
   modelOf(component: unknown): { prop: string; event: string }
 
-  /** Props of a component vnode calling `callback` once it is unmounted. */
-  unmountedHook(callback: () => void): Record<string, unknown>
+  /**
+   * Props of a component vnode reporting its instance, again as it updates
+   * (it may replace its root element), and that it is unmounted.
+   */
+  instanceProps(
+    mounted: (instance: ComponentInstance) => void,
+    unmounted: () => void,
+  ): Record<string, unknown>
   /** Writable `$refs` of an instance. */
   refsOf(instance: ComponentInstance): Record<string, unknown>
   /** Runs `callback` where Vue runs `created`: after setup, before mount. */
@@ -125,6 +131,15 @@ export interface VueAdapter {
   isAlive(instance: ComponentInstance): boolean
   /** DOM nodes rendered by an instance, or null when it renders nothing. */
   domNodesOf(instance: ComponentInstance): (Element | Text)[] | null
+  /**
+   * DOM nodes an instance shows elsewhere than in its place (teleported, or
+   * moved to the body), except those of the instances inside it that
+   * `isOther` tells by their id.
+   */
+  portalsOf(
+    instance: ComponentInstance,
+    isOther: (id: number) => boolean,
+  ): (Element | Text)[]
 
   /** Mounts `root` with `props`; a router (simulator only) is installed. */
   mount(

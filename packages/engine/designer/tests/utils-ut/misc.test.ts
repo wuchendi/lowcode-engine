@@ -109,7 +109,7 @@ describe('isDOMNodeVisible', () => {
       ),
     ).toBeTruthy()
 
-    // 左侧出界了
+    // Out of bounds on the left
     expect(
       isDOMNodeVisible(
         genMockNode({
@@ -122,7 +122,7 @@ describe('isDOMNodeVisible', () => {
       ),
     ).toBeFalsy()
 
-    // 右侧出界了
+    // Out of bounds on the right
     expect(
       isDOMNodeVisible(
         genMockNode({
@@ -135,7 +135,7 @@ describe('isDOMNodeVisible', () => {
       ),
     ).toBeFalsy()
 
-    // 上侧出界了
+    // Out of bounds at the top
     expect(
       isDOMNodeVisible(
         genMockNode({
@@ -148,7 +148,7 @@ describe('isDOMNodeVisible', () => {
       ),
     ).toBeFalsy()
 
-    // 下侧出界了
+    // Out of bounds at the bottom
     expect(
       isDOMNodeVisible(
         genMockNode({

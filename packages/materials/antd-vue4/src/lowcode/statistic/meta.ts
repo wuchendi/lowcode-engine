@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (statistic); see https://antdv.com/components/statistic-cn
 const meta = {
   componentName: 'AStatistic',
-  title: '统计数值',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '统计数值',
+    'en-US': 'Statistic',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '展示统计数值。',
+    'en-US': 'Display statistic number.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/statistic-cn',
   devMode: 'proCode',
   configure: {
@@ -15,10 +32,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置小数点',
-            'en-US': 'decimalSeparator',
+            'zh-CN': '小数点',
+            'en-US': 'Decimal separator',
           },
-          tip: '设置小数点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置小数点',
+            'en-US': 'decimal separator',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义数值展示',
-            'en-US': 'formatter',
+            'en-US': 'Customize value display logic',
           },
-          tip: '自定义数值展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义数值展示',
+            'en-US': 'customize value display logic',
+          },
         },
         setter: [
           {
@@ -49,10 +74,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置千分位标识符',
-            'en-US': 'groupSeparator',
+            'zh-CN': '千分位标识符',
+            'en-US': 'Group separator',
           },
-          tip: '设置千分位标识符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置千分位标识符',
+            'en-US': 'group separator',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -63,9 +92,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数值精度',
-            'en-US': 'precision',
+            'en-US': 'Precision of input value',
           },
-          tip: '数值精度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值精度',
+            'en-US': 'precision of input value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -75,10 +108,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置数值的前缀',
-            'en-US': 'prefix',
+            'zh-CN': '数值的前缀',
+            'en-US': 'Prefix node of value',
           },
-          tip: '设置数值的前缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置数值的前缀',
+            'en-US': 'prefix node of value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -88,10 +125,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置数值的后缀',
-            'en-US': 'suffix',
+            'zh-CN': '数值的后缀',
+            'en-US': 'Suffix node of value',
           },
-          tip: '设置数值的后缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置数值的后缀',
+            'en-US': 'suffix node of value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -102,9 +143,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数值的标题',
-            'en-US': 'title',
+            'en-US': 'Display title',
           },
-          tip: '数值的标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值的标题',
+            'en-US': 'Display title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -115,9 +160,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数值内容',
-            'en-US': 'value',
+            'en-US': 'Display value',
           },
-          tip: '数值内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值内容',
+            'en-US': 'Display value',
+          },
         },
         setter: [
           {
@@ -134,10 +183,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置数值的样式',
-            'en-US': 'valueStyle',
+            'zh-CN': '数值的样式',
+            'en-US': 'Value css style',
           },
-          tip: '设置数值的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置数值的样式',
+            'en-US': 'Set value css style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -154,7 +207,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '统计数值',
+      title: {
+        type: 'i18n',
+        'zh-CN': '统计数值',
+        'en-US': 'Statistic',
+      },
       screenshot: './screenshots/statistic.webp',
       schema: {
         componentName: 'AStatistic',

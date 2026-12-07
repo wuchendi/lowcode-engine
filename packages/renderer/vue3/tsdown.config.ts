@@ -5,7 +5,7 @@ import { defineConfig } from 'tsdown'
 // Vue and vue-router peers; all stay external. The UMD bundles inline
 // everything but Vue.
 
-const umd = (entry: string, file: string, minify: boolean): UserConfig => ({
+const umd = (entry: string, file: string): UserConfig => ({
   dts: false,
   format: ['umd'],
   entry: [entry],
@@ -13,7 +13,7 @@ const umd = (entry: string, file: string, minify: boolean): UserConfig => ({
   platform: 'browser',
   target: 'ES2018',
   clean: false,
-  minify,
+  minify: true,
   define: {
     'process.env.NODE_ENV': JSON.stringify('production'),
     // Feature flags of the bundled vue-router (esm-bundler build); 5.5.3
@@ -34,37 +34,23 @@ const umd = (entry: string, file: string, minify: boolean): UserConfig => ({
   },
 })
 
-// Watch mode (`pnpm dev`): only the bundles the designer loads, unminified
-const devConfig = [
-  umd('./src/umd/renderer.ts', 'renderer.umd.js', false),
-  umd('./src/umd/simulator.ts', 'simulator.umd.js', false),
-]
-
-export default defineConfig((options) =>
-  options.watch
-    ? devConfig
-    : [
-        {
-          dts: true,
-          format: ['esm'],
-          entry: ['./src/index.ts', './src/runtime.ts', './src/designer.ts'],
-          target: 'ES2018',
-          clean: true,
-          deps: {
-            dts: {
-              neverBundle: [
-                /^@cdlab996\/lowcode-(?:types|utils|designer|engine)$/,
-              ],
-            },
-          },
-          // Kept as `<package>/simulator.css` for the designer setups using it
-          copy: [
-            { from: '../vue-core/src/simulator/simulator.css', to: 'dist' },
-          ],
-        },
-        // Preview pages: the renderer API as `window.LCVueRenderer`
-        umd('./src/umd/renderer.ts', 'renderer.umd.js', true),
-        // Designer canvas: also installs `window.SimulatorRenderer`
-        umd('./src/umd/simulator.ts', 'simulator.umd.js', true),
-      ],
-)
+export default defineConfig([
+  {
+    dts: true,
+    format: ['esm'],
+    entry: ['./src/index.ts', './src/runtime.ts', './src/designer.ts'],
+    target: 'ES2018',
+    clean: true,
+    deps: {
+      dts: {
+        neverBundle: [/^@cdlab996\/lowcode-(?:types|utils|designer|engine)$/],
+      },
+    },
+    // Kept as `<package>/simulator.css` for the designer setups using it
+    copy: [{ from: '../vue-core/src/simulator/simulator.css', to: 'dist' }],
+  },
+  // Preview pages: the renderer API as `window.LCVueRenderer`
+  umd('./src/umd/renderer.ts', 'renderer.umd.js'),
+  // Designer canvas: also installs `window.SimulatorRenderer`
+  umd('./src/umd/simulator.ts', 'simulator.umd.js'),
+])

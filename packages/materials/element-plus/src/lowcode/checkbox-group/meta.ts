@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (checkbox); see https://element-plus.org/zh-CN/component/checkbox.html
 const meta = {
   componentName: 'ElCheckboxGroup',
-  title: '多选框 CheckboxGroup',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '多选框 CheckboxGroup',
+    'en-US': 'Checkbox CheckboxGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/checkbox.html',
   devMode: 'proCode',
   configure: {
@@ -16,16 +28,20 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -39,9 +55,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '多选框组尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of checkbox',
           },
-          tip: '多选框组尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '多选框组尺寸',
+            'en-US': 'size of checkbox',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -72,7 +92,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the nesting checkboxes are disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -86,7 +110,11 @@ const meta = {
             'zh-CN': 'min',
             'en-US': 'min',
           },
-          tip: '可被勾选的 checkbox 的最小数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可被勾选的 checkbox 的最小数量',
+            'en-US': 'minimum number of checkbox checked',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -99,7 +127,11 @@ const meta = {
             'zh-CN': 'max',
             'en-US': 'max',
           },
-          tip: '可被勾选的 checkbox 的最大数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可被勾选的 checkbox 的最大数量',
+            'en-US': 'maximum number of checkbox checked',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -110,9 +142,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaLabel',
-            'en-US': 'ariaLabel',
+            'en-US': 'Native aria-label attribute',
           },
-          tip: 'native aria-label attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 aria-label属性',
+            'en-US': 'native aria-label attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -125,7 +161,11 @@ const meta = {
             'zh-CN': '当按钮为活跃状态时的字体颜色',
             'en-US': 'textColor',
           },
-          tip: '当按钮为活跃状态时的字体颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当按钮为活跃状态时的字体颜色',
+            'en-US': 'font color when button is active',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -139,9 +179,13 @@ const meta = {
             'zh-CN': 'fill',
             'en-US': 'fill',
           },
-          tip: '当按钮为活跃状态时的边框和背景颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当按钮为活跃状态时的边框和背景颜色',
+            'en-US': 'border and background color when button is active',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: '#409eff',
       },
@@ -153,7 +197,11 @@ const meta = {
             'zh-CN': '复选框组元素标签',
             'en-US': 'tag',
           },
-          tip: '复选框组元素标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '复选框组元素标签',
+            'en-US': 'element tag of the checkbox group',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -167,7 +215,11 @@ const meta = {
             'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
-          tip: '是否触发表单验证',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否触发表单验证',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -178,27 +230,72 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'options',
-            'en-US': 'options',
+            'zh-CN': '选项的数据源',
+            'en-US': 'Data of the options',
           },
-          tip: 'data of the options, the key of value and label and disabled can be customize by props',
-        },
-        setter: 'JsonSetter',
-        supportVariable: true,
-      },
-      {
-        name: 'props',
-        title: {
-          label: {
+          tip: {
             type: 'i18n',
-            'zh-CN': 'props',
-            'en-US': 'props',
+            'zh-CN':
+              '选项的数据源， value 的 key 和 label 和  disabled可以通过 props自定义.',
+            'en-US':
+              'data of the options, the key of value and label and disabled can be customize by props',
           },
-          tip: 'configuration options',
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -207,14 +304,35 @@ const meta = {
         supportVariable: true,
       },
       {
+        name: 'props',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'options 的配置',
+            'en-US': 'Configuration options',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'options 的配置',
+            'en-US': 'configuration options',
+          },
+        },
+        setter: 'JsonSetter',
+        supportVariable: true,
+      },
+      {
         name: 'type',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': '用于渲染选项的组件类型',
             'en-US': 'type',
           },
-          tip: "component type to render options (e.g. 'button')",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于渲染选项的组件类型（例如 &#39;button&#39;）',
+            'en-US': "component type to render options (e.g. 'button')",
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -241,9 +359,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当绑定值变化时触发的事件',
+            'en-US': 'triggers when the binding value changes',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 当绑定值变化时触发的事件\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // triggers when the binding value changes\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -251,11 +373,16 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [
     {
-      title: '多选框 CheckboxGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '多选框 CheckboxGroup',
+        'en-US': 'Checkbox CheckboxGroup',
+      },
       screenshot: './screenshots/checkbox-group.webp',
       schema: {
         componentName: 'ElCheckboxGroup',

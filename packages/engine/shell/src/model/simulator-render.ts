@@ -1,6 +1,6 @@
+import type { BuiltinSimulatorRenderer } from '@cdlab996/lowcode-designer'
 import type { IPublicModelSimulatorRender } from '@cdlab996/lowcode-types'
 import { simulatorRenderSymbol } from '../symbols'
-import type { BuiltinSimulatorRenderer } from '@cdlab996/lowcode-designer'
 
 export class SimulatorRender implements IPublicModelSimulatorRender {
   private readonly [simulatorRenderSymbol]: BuiltinSimulatorRenderer

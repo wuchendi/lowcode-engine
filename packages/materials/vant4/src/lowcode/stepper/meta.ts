@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (stepper); see https://vant-ui.github.io/vant/#/zh-CN/stepper
 const meta = {
   componentName: 'VanStepper',
-  title: '步进器',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '步进器',
+    'en-US': 'Stepper',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '步进器由增加按钮、减少按钮和输入框组成，用于在一定范围内输入、调整数字。',
+    'en-US':
+      'The stepper component consists of an increase button, a decrease button and an input box, which are used to input and adjust numbers within a certain range.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/stepper',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前输入的值',
-            'en-US': 'v-model',
+            'en-US': 'Current value',
           },
-          tip: '当前输入的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前输入的值',
+            'en-US': 'Current value',
+          },
         },
         setter: [
           {
@@ -36,9 +59,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最小值',
-            'en-US': 'min',
+            'en-US': 'Min value',
           },
-          tip: '最小值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最小值',
+            'en-US': 'Min value',
+          },
         },
         setter: [
           {
@@ -57,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最大值',
-            'en-US': 'max',
+            'en-US': 'Max value',
           },
-          tip: '最大值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大值',
+            'en-US': 'Max value',
+          },
         },
         setter: [
           {
@@ -79,7 +110,13 @@ const meta = {
             'zh-CN': 'autoFixed',
             'en-US': 'autoFixed',
           },
-          tip: '是否自动校正超出限制范围的数值，设置为 false 后输入超过限制范围的数值将不会自动校正',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否自动校正超出限制范围的数值，设置为 false 后输入超过限制范围的数值将不会自动校正',
+            'en-US':
+              'Whether to auto fix value that is out of range, set to false and value that is out of range won’t be auto fixed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -91,9 +128,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '初始值',
-            'en-US': 'defaultValue',
+            'en-US': 'Default value',
           },
-          tip: '初始值，当 v-model 为空时生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始值，当 v-model 为空时生效',
+            'en-US': 'Default value, valid when v-model is empty',
+          },
         },
         setter: [
           {
@@ -112,9 +153,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '步长',
-            'en-US': 'step',
+            'en-US': 'Value change step',
           },
-          tip: '步长，每次点击时改变的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '步长，每次点击时改变的值',
+            'en-US': 'Value change step',
+          },
         },
         setter: [
           {
@@ -133,9 +178,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标识符',
-            'en-US': 'name',
+            'en-US': 'Stepper name',
           },
-          tip: '标识符，通常为一个唯一的字符串或数字，可以在 change 事件回调参数中获取',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '标识符，通常为一个唯一的字符串或数字，可以在 change 事件回调参数中获取',
+            'en-US': 'Stepper name, usually a unique string or number',
+          },
         },
         setter: [
           {
@@ -153,9 +203,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框宽度',
-            'en-US': 'inputWidth',
+            'en-US': 'Input width',
           },
-          tip: '输入框宽度，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框宽度，默认单位为 px',
+            'en-US': 'Input width',
+          },
         },
         setter: [
           {
@@ -174,9 +228,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮大小以及输入框高度',
-            'en-US': 'buttonSize',
+            'en-US': 'Button size',
           },
-          tip: '按钮大小以及输入框高度，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮大小以及输入框高度，默认单位为 px',
+            'en-US': 'Button size',
+          },
         },
         setter: [
           {
@@ -195,9 +253,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '固定显示的小数位数',
-            'en-US': 'decimalLength',
+            'en-US': 'Decimal length',
           },
-          tip: '固定显示的小数位数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '固定显示的小数位数',
+            'en-US': 'Decimal length',
+          },
         },
         setter: [
           {
@@ -215,9 +277,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '样式风格',
-            'en-US': 'theme',
+            'en-US': 'Theme',
           },
-          tip: '样式风格，可选值为 round',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '样式风格，可选值为 round',
+            'en-US': 'Theme, can be set to round',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -228,9 +294,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框占位提示文字',
-            'en-US': 'placeholder',
+            'en-US': 'Input placeholder',
           },
-          tip: '输入框占位提示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框占位提示文字',
+            'en-US': 'Input placeholder',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -243,7 +313,11 @@ const meta = {
             'zh-CN': '是否只允许输入整数',
             'en-US': 'integer',
           },
-          tip: '是否只允许输入整数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否只允许输入整数',
+            'en-US': 'Whether to allow only integers',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -257,7 +331,11 @@ const meta = {
             'zh-CN': '是否禁用步进器',
             'en-US': 'disabled',
           },
-          tip: '是否禁用步进器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用步进器',
+            'en-US': 'Whether to disable value change',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -271,7 +349,11 @@ const meta = {
             'zh-CN': '是否禁用增加按钮',
             'en-US': 'disablePlus',
           },
-          tip: '是否禁用增加按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用增加按钮',
+            'en-US': 'Whether to disable plus button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -285,7 +367,11 @@ const meta = {
             'zh-CN': '是否禁用减少按钮',
             'en-US': 'disableMinus',
           },
-          tip: '是否禁用减少按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用减少按钮',
+            'en-US': 'Whether to disable minus button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -297,9 +383,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用输入框',
-            'en-US': 'disableInput',
+            'en-US': 'Whether to disable input',
           },
-          tip: '是否禁用输入框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用输入框',
+            'en-US': 'Whether to disable input',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -313,7 +403,13 @@ const meta = {
             'zh-CN': '输入值变化前的回调函数',
             'en-US': 'beforeChange',
           },
-          tip: '输入值变化前的回调函数，返回 false 可阻止输入，支持返回 Promise',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '输入值变化前的回调函数，返回 false 可阻止输入，支持返回 Promise',
+            'en-US':
+              'Callback function before changing, return false to prevent change, support return Promise',
+          },
         },
         setter: [
           {
@@ -330,7 +426,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'false',
       },
       {
         name: 'showPlus',
@@ -340,7 +435,11 @@ const meta = {
             'zh-CN': '是否显示增加按钮',
             'en-US': 'showPlus',
           },
-          tip: '是否显示增加按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示增加按钮',
+            'en-US': 'Whether to show plus button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -354,7 +453,11 @@ const meta = {
             'zh-CN': '是否显示减少按钮',
             'en-US': 'showMinus',
           },
-          tip: '是否显示减少按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示减少按钮',
+            'en-US': 'Whether to show minus button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -366,9 +469,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示输入框',
-            'en-US': 'showInput',
+            'en-US': 'Whether to show input',
           },
-          tip: '是否显示输入框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示输入框',
+            'en-US': 'Whether to show input',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -382,7 +489,12 @@ const meta = {
             'zh-CN': '是否开启长按手势',
             'en-US': 'longPress',
           },
-          tip: '是否开启长按手势，开启后可以长按增加和减少按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启长按手势，开启后可以长按增加和减少按钮',
+            'en-US':
+              'Whether to enable the long press gesture, when enabled you can long press the increase and decrease buttons',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -396,7 +508,12 @@ const meta = {
             'zh-CN': '是否允许输入的值为空',
             'en-US': 'allowEmpty',
           },
-          tip: '是否允许输入的值为空，设置为 true 后允许传入空字符串',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许输入的值为空，设置为 true 后允许传入空字符串',
+            'en-US':
+              'Whether to allow the input value to be empty, set to true to allow an empty string to be passed in',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -409,39 +526,63 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当绑定值变化时触发的事件',
+            'en-US': 'Emitted when value changed',
+          },
           template:
-            "onChange(extParams) {\n  // 当绑定值变化时触发的事件\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when value changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onOverlimit',
-          description: '点击不可用的按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击不可用的按钮时触发',
+            'en-US': 'Emitted when a disabled button is clicked',
+          },
           template:
-            "onOverlimit(extParams) {\n  // 点击不可用的按钮时触发\n  console.log('onOverlimit', extParams)\n}",
+            "onOverlimit(extParams) {\n  // Emitted when a disabled button is clicked\n  console.log('onOverlimit', extParams)\n}",
         },
         {
           name: 'onPlus',
-          description: '点击增加按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击增加按钮时触发',
+            'en-US': 'Emitted when the plus button is clicked',
+          },
           template:
-            "onPlus(extParams) {\n  // 点击增加按钮时触发\n  console.log('onPlus', extParams)\n}",
+            "onPlus(extParams) {\n  // Emitted when the plus button is clicked\n  console.log('onPlus', extParams)\n}",
         },
         {
           name: 'onMinus',
-          description: '点击减少按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击减少按钮时触发',
+            'en-US': 'Emitted when the minus button is clicked',
+          },
           template:
-            "onMinus(extParams) {\n  // 点击减少按钮时触发\n  console.log('onMinus', extParams)\n}",
+            "onMinus(extParams) {\n  // Emitted when the minus button is clicked\n  console.log('onMinus', extParams)\n}",
         },
         {
           name: 'onFocus',
-          description: '输入框聚焦时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框聚焦时触发',
+            'en-US': 'Emitted when the input is focused',
+          },
           template:
-            "onFocus(extParams) {\n  // 输入框聚焦时触发\n  console.log('onFocus', extParams)\n}",
+            "onFocus(extParams) {\n  // Emitted when the input is focused\n  console.log('onFocus', extParams)\n}",
         },
         {
           name: 'onBlur',
-          description: '输入框失焦时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框失焦时触发',
+            'en-US': 'Emitted when the input is blurred',
+          },
           template:
-            "onBlur(extParams) {\n  // 输入框失焦时触发\n  console.log('onBlur', extParams)\n}",
+            "onBlur(extParams) {\n  // Emitted when the input is blurred\n  console.log('onBlur', extParams)\n}",
         },
       ],
       loop: true,
@@ -451,7 +592,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '步进器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '步进器',
+        'en-US': 'Stepper',
+      },
       screenshot: './screenshots/stepper.webp',
       schema: {
         componentName: 'VanStepper',

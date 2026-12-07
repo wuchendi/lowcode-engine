@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (statistic); see https://element-plus.org/zh-CN/component/statistic.html
 const meta = {
   componentName: 'ElCountdown',
-  title: '统计组件 Countdown',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '统计组件 Countdown',
+    'en-US': 'Statistic Countdown',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/statistic.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '目标时间',
-            'en-US': 'value',
+            'en-US': 'Target time',
           },
-          tip: '目标时间',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '目标时间',
+            'en-US': 'target time',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -31,7 +47,11 @@ const meta = {
             'zh-CN': '格式化倒计时',
             'en-US': 'format',
           },
-          tip: '格式化倒计时',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '格式化倒计时',
+            'en-US': 'Formatting the countdown display',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -41,10 +61,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置倒计时前缀',
+            'zh-CN': '倒计时前缀',
             'en-US': 'prefix',
           },
-          tip: '设置倒计时前缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置倒计时前缀',
+            'en-US': 'Sets the prefix of a countdown',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -54,10 +78,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置倒计时的后缀',
+            'zh-CN': '倒计时的后缀',
             'en-US': 'suffix',
           },
-          tip: '设置倒计时的后缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置倒计时的后缀',
+            'en-US': 'Sets the suffix of a countdown',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -68,9 +96,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '倒计时标题',
-            'en-US': 'title',
+            'en-US': 'Countdown titles',
           },
-          tip: '倒计时标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '倒计时标题',
+            'en-US': 'countdown titles',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -81,9 +113,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '倒计时值的样式',
-            'en-US': 'valueStyle',
+            'en-US': 'Styles countdown values',
           },
-          tip: '倒计时值的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '倒计时值的样式',
+            'en-US': 'Styles countdown values',
+          },
         },
         setter: [
           {
@@ -102,15 +138,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '时间差改变事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '时间差改变事件',
+            'en-US': 'Time difference change event',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 时间差改变事件\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // Time difference change event\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onFinish',
-          description: '倒计时结束事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '倒计时结束事件',
+            'en-US': 'countdown end event',
+          },
           template:
-            "onFinish(...args, extParams) {\n  // 倒计时结束事件\n  console.log('onFinish', ...args)\n}",
+            "onFinish(...args, extParams) {\n  // countdown end event\n  console.log('onFinish', ...args)\n}",
         },
       ],
       loop: true,
@@ -120,7 +164,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '统计组件 Countdown',
+      title: {
+        type: 'i18n',
+        'zh-CN': '统计组件 Countdown',
+        'en-US': 'Statistic Countdown',
+      },
       screenshot: './screenshots/countdown.webp',
       schema: {
         componentName: 'ElCountdown',

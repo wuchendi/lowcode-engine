@@ -6,11 +6,11 @@ import type {
 } from './'
 
 /**
- * 属性面板配置
+ * Settings panel field config
  */
 export interface IPublicTypeFieldConfig extends IPublicTypeFieldExtraProps {
   /**
-   * 面板配置隶属于单个 field 还是分组
+   * Whether the config is a single field or a group
    */
   type?: 'field' | 'group'
 
@@ -26,7 +26,7 @@ export interface IPublicTypeFieldConfig extends IPublicTypeFieldExtraProps {
   title?: IPublicTypeTitleContent
 
   /**
-   * 单个属性的 setter 配置
+   * Setter config of a single field
    *
    * the field body contains when .type = 'field'
    */
@@ -39,7 +39,7 @@ export interface IPublicTypeFieldConfig extends IPublicTypeFieldExtraProps {
 
   /**
    * extra props for field
-   * 其他配置属性（不做流通要求）
+   * Other config props (not part of the spec)
    */
   extraProps?: IPublicTypeFieldExtraProps
 }

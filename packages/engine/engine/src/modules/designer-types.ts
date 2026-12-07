@@ -1,6 +1,6 @@
 import type * as designer from '@cdlab996/lowcode-designer'
 
-// 这样做的目的是为了去除 Node / DocumentModel 等的值属性，仅保留类型属性
+// This strips the value members of Node / DocumentModel etc. and keeps only the types
 export type Node = designer.Node
 export type DocumentModel = designer.DocumentModel
 export type RootNode = designer.IRootNode

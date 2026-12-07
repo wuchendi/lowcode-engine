@@ -16,9 +16,10 @@ export interface LowcodeBuiltinAssets {
 
 export interface LowcodeAssetsConfig {
   /**
-   * Base URL of the published files, or one URL per mode. `{name}`,
-   * `{version}` and `{origin}` are replaced.
-   * Defaults to `https://unpkg.com/{name}@{version}`.
+   * Base URL of the published files (e.g. a CDN), or one URL per mode; the
+   * output directory's path is appended. `{name}`, `{version}` and
+   * `{origin}` are replaced. Defaults to URLs relative to the generated
+   * assets.json; a mode without an entry uses that default too.
    */
   baseUrl?: string | Record<string, string>
   groups?: string[]

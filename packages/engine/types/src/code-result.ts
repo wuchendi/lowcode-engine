@@ -1,26 +1,26 @@
 /**
- * 导出内容结构，文件夹
+ * Exported content structure: a directory
  *
  * @export
  * @interface ResultDir
  */
 export interface ResultDir {
   /**
-   * 文件夹名称，Root 名称默认为 .
+   * Directory name; the root name defaults to .
    *
    * @type {string}
    * @memberof ResultDir
    */
   name: string
   /**
-   * 子目录
+   * Subdirectories
    *
    * @type {ResultDir[]}
    * @memberof ResultDir
    */
   dirs: ResultDir[]
   /**
-   * 文件夹内文件
+   * Files in the directory
    *
    * @type {ResultFile[]}
    * @memberof ResultDir
@@ -29,28 +29,28 @@ export interface ResultDir {
 }
 
 /**
- * 导出内容，对文件的描述
+ * Exported content: a file description
  *
  * @export
  * @interface ResultFile
  */
 export interface ResultFile {
   /**
-   * 文件名
+   * File name
    *
    * @type {string}
    * @memberof ResultFile
    */
   name: string
   /**
-   * 文件类型扩展名，例如 .js .less
+   * File extension, e.g. .js .less
    *
    * @type {string}
    * @memberof ResultFile
    */
   ext: string
   /**
-   * 文件内容
+   * File content
    *
    * @type {string}
    * @memberof ResultFile

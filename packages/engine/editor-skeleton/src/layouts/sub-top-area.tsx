@@ -1,8 +1,8 @@
-import type { ReactElement } from 'react'
-import { Component, Fragment } from 'react'
-import classNames from 'classnames'
 import { observer } from '@cdlab996/lowcode-editor-core'
 import type { Area } from '@cdlab996/lowcode-editor-skeleton'
+import classNames from 'classnames'
+import type { ReactElement } from 'react'
+import { Component, Fragment } from 'react'
 
 export default class SubTopArea extends Component<{
   area: Area

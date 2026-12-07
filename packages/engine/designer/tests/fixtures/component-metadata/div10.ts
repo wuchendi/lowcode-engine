@@ -2,7 +2,7 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 export default {
   componentName: 'Div',
   title: '容器',
-  docUrl: 'https://github.com/alibaba/lowcode-materials/tree/main/docs',
+  docUrl: 'https://example.com/docs',
   devMode: 'proCode',
   tags: ['布局'],
   configure: {

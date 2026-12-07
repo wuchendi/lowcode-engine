@@ -1,11 +1,11 @@
-import type { CSSProperties, ReactNode } from 'react'
-import { cloneElement, createElement, isValidElement } from 'react'
 import type {
   IPublicTypeIconConfig,
   IPublicTypeIconType,
 } from '@cdlab996/lowcode-types'
-import { isReactComponent } from './is-react'
+import type { CSSProperties, ReactNode } from 'react'
+import { cloneElement, createElement, isValidElement } from 'react'
 import { isESModule } from './is-es-module'
+import { isReactComponent } from './is-react'
 import './icon-font.css'
 
 const URL_RE = /^(https?:)\/\//i

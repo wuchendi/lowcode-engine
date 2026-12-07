@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (notify); see https://vant-ui.github.io/vant/#/zh-CN/notify
 const meta = {
   componentName: 'VanNotify',
-  title: '消息通知',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '消息通知',
+    'en-US': 'Notify',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '在页面顶部展示消息提示，支持组件调用和函数调用两种方式。',
+    'en-US':
+      'The display message prompt is at the top of the page, and supports two methods: component call and function call.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/notify',
   devMode: 'proCode',
   configure: {
@@ -16,13 +34,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示通知',
-            'en-US': 'v-model:show',
+            'en-US': 'Whether to show notify',
           },
-          tip: '是否显示通知',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示通知',
+            'en-US': 'Whether to show notify',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'type',
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': '类型',
             'en-US': 'type',
           },
-          tip: '类型，可选值为 primary success warning',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型，可选值为 primary success warning',
+            'en-US': 'Can be set to primary success warning',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -62,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '展示文案',
-            'en-US': 'message',
+            'en-US': 'Message',
           },
-          tip: '展示文案，支持通过\\n换行',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示文案，支持通过\\n换行',
+            'en-US': 'Message',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -77,7 +106,11 @@ const meta = {
             'zh-CN': 'zIndex',
             'en-US': 'zIndex',
           },
-          tip: '将组件的 z-index 层级设置为一个固定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将组件的 z-index 层级设置为一个固定值',
+            'en-US': 'Set the z-index to a fixed value',
+          },
         },
         setter: [
           {
@@ -95,9 +128,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹出位置',
-            'en-US': 'position',
+            'en-US': 'Position',
           },
-          tip: '弹出位置，可选值为 bottom',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹出位置，可选值为 bottom',
+            'en-US': 'Position, can be set to bottom',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -109,9 +146,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '字体颜色',
-            'en-US': 'color',
+            'en-US': 'Message color',
           },
-          tip: '字体颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '字体颜色',
+            'en-US': 'Message color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -123,11 +164,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '背景颜色',
-            'en-US': 'background',
+            'en-US': 'Background color',
           },
-          tip: '背景颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '背景颜色',
+            'en-US': 'Background color',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
       {
@@ -136,9 +181,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义类名',
-            'en-US': 'className',
+            'en-US': 'Custom className',
           },
-          tip: '自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义类名',
+            'en-US': 'Custom className',
+          },
         },
         setter: [
           {
@@ -158,7 +207,11 @@ const meta = {
             'zh-CN': '是否锁定背景滚动',
             'en-US': 'lockScroll',
           },
-          tip: '是否锁定背景滚动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否锁定背景滚动',
+            'en-US': 'Whether to lock background scroll',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -172,7 +225,11 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'teleport',
           },
-          tip: '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+            'en-US': 'Specifies a target element where Notify will be mounted',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -184,21 +241,33 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时的回调函数',
+            'en-US': 'Callback function after click',
+          },
           template:
-            "onClick(extParams) {\n  // 点击时的回调函数\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Callback function after click\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭时的回调函数',
+            'en-US': 'Callback function after close',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭时的回调函数\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Callback function after close\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onOpened',
-          description: '完全展示后的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '完全展示后的回调函数',
+            'en-US': 'Callback function after opened',
+          },
           template:
-            "onOpened(extParams) {\n  // 完全展示后的回调函数\n  console.log('onOpened', extParams)\n}",
+            "onOpened(extParams) {\n  // Callback function after opened\n  console.log('onOpened', extParams)\n}",
         },
       ],
       loop: true,
@@ -206,11 +275,16 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [
     {
-      title: '消息通知',
+      title: {
+        type: 'i18n',
+        'zh-CN': '消息通知',
+        'en-US': 'Notify',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanNotify',

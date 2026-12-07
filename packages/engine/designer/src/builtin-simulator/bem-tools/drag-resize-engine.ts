@@ -1,11 +1,11 @@
-import type { ISimulatorHost } from '../../simulator'
-import type { Designer, Point } from '../../designer'
-import { cursor } from '@cdlab996/lowcode-utils'
-import { makeEventsHandler } from '../../utils/misc'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import { cursor } from '@cdlab996/lowcode-utils'
+import type { Designer, Point } from '../../designer'
+import type { ISimulatorHost } from '../../simulator'
+import { makeEventsHandler } from '../../utils/misc'
 
-// 拖动缩放
+// Drag to resize
 export default class DragResizeEngine {
   private emitter: IEventBus
 

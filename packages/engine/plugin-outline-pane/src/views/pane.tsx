@@ -1,12 +1,12 @@
-import { PureComponent } from 'react'
 import { Spin } from 'antd'
+import { PureComponent } from 'react'
 import type { PaneController } from '../controllers/pane-controller'
 import TreeView from './tree'
 import './style.css'
-import Filter from './filter'
-import type { TreeMaster } from '../controllers/tree-master'
-import type { Tree } from '../controllers/tree'
 import type { IPublicTypeDisposable } from '@cdlab996/lowcode-types'
+import type { Tree } from '../controllers/tree'
+import type { TreeMaster } from '../controllers/tree-master'
+import Filter from './filter'
 
 export class Pane extends PureComponent<
   {

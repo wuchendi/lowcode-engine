@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { join } from 'node:path'
 import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 import * as library from 'vant'

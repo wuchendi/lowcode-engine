@@ -1,6 +1,7 @@
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import _uniqueId from 'lodash/uniqueId'
 import { assign, createActor, createMachine } from 'xstate'
+import { intl } from '../locale'
 import type { DataSourceType } from '../types'
 
 export interface DataSourcePaneStateContext {
@@ -35,30 +36,36 @@ export interface DataSourcePaneEventData {
   pluginName?: string
 }
 
-export type DataSourcePaneStateEvent = DataSourcePaneEventData & {
-  type:
-    | 'START_DUPLICATE'
-    | 'FINISH_IMPORT'
-    | 'SHOW_EXPORT_DETAIL'
-    | 'SHOW_IMPORT_DETAIL'
-    | 'START_EXPORT'
-    | 'START_SORT'
-    | 'START_CREATE'
-    | 'DETAIL_CANCEL'
-    | 'START_EDIT'
-    | 'FILTER_CHANGE'
-    | 'FINISH_SORT'
-    | 'SORT_UPDATE'
-    | 'FINISH_EXPORT'
-    | 'FINISH_CREATE'
-    | 'FINISH_EDIT'
-    | 'UPDATE_DS'
-    | 'REMOVE'
-    | 'SAVE_SORT'
-    | 'CANCEL_SORT'
-    | 'START_VIEW'
-    | 'EXPORT.toggleSelect'
-}
+export type DataSourcePaneStateEvent =
+  | {
+      type: 'EXPORT.toggleSelect'
+      dataSourceId: string
+    }
+  | {
+      type: 'START_EDIT' | 'START_VIEW' | 'START_DUPLICATE'
+      dataSourceId: string
+      dataSourceTypes: DataSourceType[]
+    }
+  | (DataSourcePaneEventData & {
+      type:
+        | 'FINISH_IMPORT'
+        | 'SHOW_EXPORT_DETAIL'
+        | 'SHOW_IMPORT_DETAIL'
+        | 'START_EXPORT'
+        | 'START_SORT'
+        | 'START_CREATE'
+        | 'DETAIL_CANCEL'
+        | 'FILTER_CHANGE'
+        | 'FINISH_SORT'
+        | 'SORT_UPDATE'
+        | 'FINISH_EXPORT'
+        | 'FINISH_CREATE'
+        | 'FINISH_EDIT'
+        | 'UPDATE_DS'
+        | 'REMOVE'
+        | 'SAVE_SORT'
+        | 'CANCEL_SORT'
+    })
 
 export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
   createMachine({
@@ -144,8 +151,8 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
               detail: ({ context, event }) => {
                 return {
                   visible: true,
-                  title: '导出',
-                  // okText: '创建',
+                  title: intl('Export'),
+                  // okText: 'Create',
                   target: 'export',
                   data: event.payload,
                 }
@@ -175,7 +182,7 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
                 target: 'idle',
                 actions: assign({
                   dataSourceList: ({ context, event }) => {
-                    // 直接 concat 会出现重复
+                    // A plain concat would produce duplicates
                     const filterDataSourceList = context.dataSourceList.filter(
                       (item) => {
                         return !event.payload.find(
@@ -310,8 +317,10 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
         actions: assign({
           detail: ({ context, event }) => ({
             visible: true,
-            title: `创建数据源 ${event.dataSourceType.type}`,
-            okText: '创建',
+            title: intl('CreateDataSource', {
+              type: event.dataSourceType.type,
+            }),
+            okText: intl('Create'),
             // target: 'FINISH_CREATE',
             data: {
               dataSourceType: event.dataSourceType,
@@ -327,11 +336,11 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
               (item) => item.id === event.dataSourceId,
             )
             const dataSourceType = event.dataSourceTypes.find(
-              (i) => i.type === dataSource.type,
+              (i) => i.type === dataSource?.type,
             )
             return {
               visible: true,
-              title: `编辑数据源 ${dataSourceType.type}`,
+              title: intl('EditDataSource', { type: dataSourceType?.type }),
               data: {
                 dataSource,
                 dataSourceType,
@@ -349,13 +358,13 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
             )
             return {
               visible: true,
-              title: '查看数据源',
+              title: intl('ViewDataSource'),
               ok: false,
-              cancelText: '关闭',
+              cancelText: intl('Close'),
               data: {
                 dataSource,
                 dataSourceType: event.dataSourceTypes.find(
-                  (i) => i.type === dataSource.type,
+                  (i) => i.type === dataSource?.type,
                 ),
               },
             }
@@ -371,14 +380,14 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
             )
             return {
               visible: true,
-              title: '复制数据源',
+              title: intl('DuplicateDataSource'),
               data: {
                 dataSource: {
                   ...dataSource,
                   id: _uniqueId(`${event.dataSourceId}_`),
                 },
                 dataSourceType: event.dataSourceTypes.find(
-                  (i) => i.type === dataSource.type,
+                  (i) => i.type === dataSource?.type,
                 ),
               },
             }
@@ -401,7 +410,7 @@ export const createStateMachine = (dataSourceList: DataSourceConfig[] = []) =>
           detail: ({ context, event }) => {
             return {
               visible: true,
-              title: '导入',
+              title: intl('Import'),
               data: {
                 pluginName: event.pluginName,
               },

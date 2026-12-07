@@ -1,5 +1,15 @@
 import { engineConfig } from '@cdlab996/lowcode-editor-core'
+import type {
+  IPublicTypePlugin,
+  IPublicTypePluginRegisterOptions,
+  IPublicTypePreferenceValueType,
+} from '@cdlab996/lowcode-types'
 import { getLogger } from '@cdlab996/lowcode-utils'
+import semverSatisfies from 'semver/functions/satisfies'
+// eslint-disable-next-line import/no-named-as-default
+import { invariant } from '../utils'
+import { LowCodePluginRuntime } from './plugin'
+import LowCodePluginContext from './plugin-context'
 import type {
   ILowCodePluginContextApiAssembler,
   ILowCodePluginManager,
@@ -8,21 +18,11 @@ import type {
   PluginPreference,
 } from './plugin-types'
 import { filterValidOptions, isLowCodeRegisterOptions } from './plugin-utils'
-import { LowCodePluginRuntime } from './plugin'
-import LowCodePluginContext from './plugin-context'
-// eslint-disable-next-line import/no-named-as-default
-import { invariant } from '../utils'
 import sequencify from './sequencify'
-import semverSatisfies from 'semver/functions/satisfies'
-import type {
-  IPublicTypePlugin,
-  IPublicTypePluginRegisterOptions,
-  IPublicTypePreferenceValueType,
-} from '@cdlab996/lowcode-types'
 
 const logger = getLogger({ level: 'warn', bizName: 'designer:pluginManager' })
 
-// 保留的事件前缀
+// Reserved event prefixes
 const RESERVED_EVENT_PREFIX = [
   'designer',
   'editor',
@@ -95,7 +95,7 @@ export class LowCodePluginManager implements ILowCodePluginManager {
       registerOptions = options
       options = {}
     }
-    let { pluginName, meta = {} } = pluginModel
+    const { pluginName, meta = {} } = pluginModel
     const { preferenceDeclaration, engines } = meta
     // filter invalid eventPrefix
     const { eventPrefix } = meta
@@ -122,8 +122,6 @@ export class LowCodePluginManager implements ILowCodePluginManager {
       newPluginModel.meta?.preferenceDeclaration,
     )
     const config = newPluginModel(ctx, newOptions)
-    // compat the legacy way to declare pluginName
-    pluginName = pluginName || config.name
     invariant(pluginName, 'pluginConfigCreator.pluginName required', config)
 
     ctx.setPreference(pluginName, preferenceDeclaration)
@@ -238,7 +236,7 @@ export class LowCodePluginManager implements ILowCodePluginManager {
     return new Proxy(this, {
       get(target, prop, receiver) {
         if (target.pluginsMap.has(prop as string)) {
-          // 禁用态的插件，直接返回 undefined
+          // Disabled plugins return undefined directly
           if (target.pluginsMap.get(prop as string)!.disabled) {
             return undefined
           }

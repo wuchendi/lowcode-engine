@@ -10,8 +10,8 @@ import type {
   IPublicModelLocateEvent,
   IPublicModelNode,
   IPublicModelSensor,
-  IPublicTypeDragObject,
   IPublicTypeDragNodeObject,
+  IPublicTypeDragObject,
 } from '@cdlab996/lowcode-types'
 import {
   cursor,
@@ -21,8 +21,8 @@ import {
 import type { INode } from '../document'
 import type { ISimulatorHost } from '../simulator'
 import { isSimulatorHost } from '../simulator'
-import type { IDesigner } from './designer'
 import { makeEventsHandler } from '../utils/misc'
+import type { IDesigner } from './designer'
 
 /** What can be dragged: the shell's drag objects or the designer's own nodes. */
 export type IDragObjectInput =
@@ -34,7 +34,7 @@ export interface ILocateEvent extends IPublicModelLocateEvent {
   readonly type: 'LocateEvent'
 
   /**
-   * 激活的感应器
+   * Active sensor
    */
   sensor?: IPublicModelSensor
 }
@@ -86,21 +86,12 @@ export function setShaken(e: any) {
   e.shaken = true
 }
 
-function getSourceSensor(
-  dragObject: IPublicModelDragObject,
-): ISimulatorHost | null {
-  if (!isDragNodeObject<INode>(dragObject)) {
-    return null
-  }
-  return dragObject.nodes[0]?.document?.simulator || null
-}
-
 function isDragEvent(e: any): e is DragEvent {
   return e?.type?.startsWith('drag')
 }
 
 /**
- * Drag-on 拖拽引擎
+ * Drag-on drag engine
  */
 export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   private sensors: IPublicModelSensor[] = []
@@ -110,7 +101,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   key = Math.random()
 
   /**
-   * current active sensor, 可用于感应区高亮
+   * current active sensor, can be used to highlight the sensing area
    */
   private _activeSensor: IPublicModelSensor | undefined
 
@@ -166,10 +157,10 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   }
 
   /**
-   * boost your dragObject for dragging(flying) 发射拖拽对象
+   * boost your dragObject for dragging(flying)
    *
-   * @param dragObject 拖拽对象
-   * @param boostEvent 拖拽初始时事件
+   * @param dragObject the drag object
+   * @param boostEvent the event that starts the drag
    */
   boost(
     input: IDragObjectInput,
@@ -202,8 +193,9 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
 
     const checkesc = (e: KeyboardEvent) => {
       if (e.keyCode === 27) {
-        designer.clearLocation()
-        over()
+        cancel()
+        // the button is still held
+        ignoreClick()
       }
     }
 
@@ -240,17 +232,15 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
     }
 
     let lastArrive: any
-    const drag = (e: MouseEvent | DragEvent) => {
-      // FIXME: donot setcopy when: newbie & no location
-      checkcopy(e)
+    // locate where the mouse is, when it has moved
+    const arrive = (e: MouseEvent | DragEvent): ILocateEvent | undefined => {
+      // only the drag API sends points of nowhere
+      if (isBoostFromDragAPI && isInvalidPoint(e, lastArrive)) return
 
-      if (isInvalidPoint(e, lastArrive)) return
-
-      if (lastArrive && isSameAs(e, lastArrive)) {
-        lastArrive = e
-        return
-      }
+      const moved =
+        !lastArrive || e.view !== lastArrive.view || !isSameAs(e, lastArrive)
       lastArrive = e
+      if (!moved) return
 
       const { isRGL, rglNode } = getRGL(e)
       const locateEvent = createLocateEvent(e)
@@ -258,19 +248,18 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
 
       /* istanbul ignore next */
       if (isRGL) {
-        // 禁止被拖拽元素的阻断
+        // Prevent the dragged element from blocking events
         const nodeInst = dragObject.nodes![0]!.getDOMNode()
         if (nodeInst && nodeInst.style) {
           this.nodeInstPointerEvents = true
           nodeInst.style.pointerEvents = 'none'
         }
-        // 原生拖拽
+        // Native drag
         this.emitter.emit('rgl.sleeping', false)
         if (fromRglNode && fromRglNode.id === rglNode!.id) {
           designer.clearLocation()
           this.clearState()
-          this.emitter.emit('drag', locateEvent)
-          return
+          return locateEvent
         }
         this._canDrop = !!sensor?.locate(locateEvent)
         if (this._canDrop) {
@@ -282,21 +271,26 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
           })
           designer.clearLocation()
           this.clearState()
-          this.emitter.emit('drag', locateEvent)
-          return
+          return locateEvent
         }
       } else {
         this._canDrop = false
         this.emitter.emit('rgl.remove.placeholder')
         this.emitter.emit('rgl.sleeping', true)
       }
-      if (sensor) {
-        sensor.fixEvent(locateEvent)
-        sensor.locate(locateEvent)
-      } else {
+      if (!sensor?.locate(locateEvent)) {
         designer.clearLocation()
       }
-      this.emitter.emit('drag', locateEvent)
+      return locateEvent
+    }
+
+    const drag = (e: MouseEvent | DragEvent) => {
+      // FIXME: donot setcopy when: newbie & no location
+      checkcopy(e)
+      const locateEvent = arrive(e)
+      if (locateEvent) {
+        this.emitter.emit('drag', locateEvent)
+      }
     }
 
     const dragstart = () => {
@@ -312,7 +306,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       // ESC cancel drag
       if (!isBoostFromDragAPI) {
         handleEvents((doc) => {
-          doc.addEventListener('keydown', checkesc, false)
+          doc.addEventListener('keydown', checkesc, true)
         })
       }
 
@@ -324,6 +318,10 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       /* istanbul ignore next */
       if (isBoostFromDragAPI) {
         e.preventDefault()
+      } else if (e.buttons === 0) {
+        // the mouse was released where no document listens
+        cancel()
+        return
       }
       if (this._dragging) {
         // process dragging
@@ -347,9 +345,47 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       didDrop = true
     }
 
+    // the click that follows the release of a dragged thing is no click
+    const ignoreClick = (released = false) => {
+      const ignore = (e: Event) => {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+      const off = () =>
+        handleEvents((doc) => {
+          doc.removeEventListener('click', ignore, true)
+          doc.removeEventListener('mousedown', off, true)
+          doc.removeEventListener('mouseup', offLater, true)
+        })
+      const offLater = () => {
+        setTimeout(off)
+      }
+      handleEvents((doc) => {
+        doc.addEventListener('click', ignore, true)
+        doc.addEventListener('mousedown', off, true)
+        doc.addEventListener('mouseup', offLater, true)
+      })
+      if (released) offLater()
+    }
+
+    // the drag ends where the mouse is released
+    const release = (e: MouseEvent) => {
+      if (this._dragging) {
+        arrive(e)
+        ignoreClick(true)
+      }
+      over(e)
+    }
+
+    // the drag ends nowhere
+    const cancel = () => {
+      designer.clearLocation()
+      over()
+    }
+
     // end-tail drag process
     const over = (e?: any) => {
-      // 禁止被拖拽元素的阻断
+      // Prevent the dragged element from blocking events
       if (this.nodeInstPointerEvents) {
         const nodeInst = dragObject.nodes![0]!.getDOMNode()
         if (nodeInst && nodeInst.style) {
@@ -358,14 +394,14 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
         this.nodeInstPointerEvents = false
       }
 
-      // 发送drop事件
+      // Emit the drop event
       if (e) {
         const { isRGL, rglNode } = getRGL(e)
         /* istanbul ignore next */
         if (isRGL && this._canDrop && this._dragging) {
           const tarNode = dragObject.nodes![0]!
           if (rglNode!.id !== tarNode.id) {
-            // 避免死循环
+            // Avoid an infinite loop
             this.emitter.emit('rgl.drop', {
               rglNode,
               node: tarNode,
@@ -376,7 +412,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
         }
       }
 
-      // 移除磁帖占位消息
+      // Remove the tile placeholder message
       this.emitter.emit('rgl.remove.placeholder')
 
       /* istanbul ignore next */
@@ -415,10 +451,10 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
           doc.removeEventListener('drop', drop, true)
         } else {
           doc.removeEventListener('mousemove', move, true)
-          doc.removeEventListener('mouseup', over, true)
+          doc.removeEventListener('mouseup', release, true)
         }
-        doc.removeEventListener('mousedown', over, true)
-        doc.removeEventListener('keydown', checkesc, false)
+        doc.removeEventListener('mousedown', cancel, true)
+        doc.removeEventListener('keydown', checkesc, true)
         doc.removeEventListener('keydown', checkcopy, false)
         doc.removeEventListener('keyup', checkcopy, false)
       })
@@ -476,37 +512,24 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       return evt
     }
 
-    const sourceSensor = getSourceSensor(dragObject)
     /* istanbul ignore next */
     const chooseSensor = (e: ILocateEvent) => {
       // this.sensors will change on dragstart
       const sensors: IPublicModelSensor[] = this.sensors.concat(
         masterSensors as IPublicModelSensor[],
       )
-      let sensor =
+      const sensor =
         e.sensor && e.sensor.isEnter(e)
           ? e.sensor
           : sensors.find((s) => s.sensorAvailable && s.isEnter(e))
-      if (!sensor) {
-        // TODO: enter some area like componentspanel cancel
-        if (lastSensor) {
-          sensor = lastSensor
-        } else if (e.sensor) {
-          sensor = e.sensor
-        } else if (sourceSensor) {
-          sensor = sourceSensor as IPublicModelSensor
-        }
-      }
       if (sensor !== lastSensor) {
         if (lastSensor) {
           lastSensor.deactiveSensor()
         }
         lastSensor = sensor
       }
-      if (sensor) {
-        e.sensor = sensor
-        sensor.fixEvent(e)
-      }
+      e.sensor = sensor
+      sensor?.fixEvent(e)
       this._activeSensor = sensor
       return sensor
     }
@@ -540,9 +563,9 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
         doc.addEventListener('dragend', over, true)
       } else {
         doc.addEventListener('mousemove', move, true)
-        doc.addEventListener('mouseup', over, true)
+        doc.addEventListener('mouseup', release, true)
       }
-      doc.addEventListener('mousedown', over, true)
+      doc.addEventListener('mousedown', cancel, true)
     })
 
     // future think: drag things from browser-out or a iframe-pane
@@ -584,7 +607,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   }
 
   /**
-   * 设置拖拽态
+   * Set the dragging state
    */
   private setDraggingState(state: boolean) {
     cursor.setDragging(state)
@@ -594,7 +617,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   }
 
   /**
-   * 设置拷贝态
+   * Set the copy state
    */
   private setCopyState(state: boolean) {
     cursor.setCopy(state)
@@ -604,7 +627,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   }
 
   /**
-   * 清除所有态：拖拽态、拷贝态
+   * Clear all states: dragging and copy
    */
   private clearState() {
     cursor.release()
@@ -615,14 +638,14 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   // #endregion
 
   /**
-   * 添加投放感应区
+   * Add a drop sensor
    */
   addSensor(sensor: any) {
     this.sensors.push(sensor)
   }
 
   /**
-   * 移除投放感应
+   * Remove a drop sensor
    */
   removeSensor(sensor: any) {
     const i = this.sensors.indexOf(sensor)

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (space); see https://ant.design/components/space-cn
 const meta = {
   componentName: 'Space.Compact',
-  title: '间距 Compact',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '间距 Compact',
+    'en-US': 'Space Compact',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://ant.design/components/space-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '将宽度调整为父元素宽度的选项',
             'en-US': 'block',
           },
-          tip: '将宽度调整为父元素宽度的选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将宽度调整为父元素宽度的选项',
+            'en-US': "Option to fit width to its parent\\'s width",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +46,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定排列方向',
-            'en-US': 'orientation',
+            'en-US': 'Direction of layout',
           },
-          tip: '指定排列方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定排列方向',
+            'en-US': 'Set direction of layout',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -58,9 +78,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '子组件大小',
-            'en-US': 'size',
+            'en-US': 'Child component size',
           },
-          tip: '子组件大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子组件大小',
+            'en-US': 'Set child component size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -90,9 +114,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否垂直',
-            'en-US': 'vertical',
+            'en-US': 'Orientation',
           },
-          tip: '是否垂直，和 orientation 同时配置以 orientation 优先',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否垂直，和 orientation 同时配置以 orientation 优先',
+            'en-US':
+              'Orientation, Simultaneously configure with orientation and prioritize orientation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -112,7 +141,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '间距 Compact',
+      title: {
+        type: 'i18n',
+        'zh-CN': '间距 Compact',
+        'en-US': 'Space Compact',
+      },
       screenshot: './screenshots/space-compact.webp',
       schema: {
         componentName: 'Space.Compact',

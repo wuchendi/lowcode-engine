@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (checkbox); see https://element.eleme.cn/#/zh-CN/component/checkbox
 const meta = {
   componentName: 'ElCheckboxButton',
-  title: '多选框 CheckboxButton',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '多选框 CheckboxButton',
+    'en-US': 'Checkbox CheckboxButton',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/checkbox',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,12 @@ const meta = {
             'zh-CN': '选中状态的值',
             'en-US': 'label',
           },
-          tip: '选中状态的值（只有在checkbox-group或者绑定对象类型为array时有效）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '选中状态的值（只有在checkbox-group或者绑定对象类型为array时有效）',
+            'en-US': 'value of the Checkbox when used inside a checkbox-group',
+          },
         },
         setter: [
           {
@@ -41,7 +58,11 @@ const meta = {
             'zh-CN': '选中时的值',
             'en-US': 'trueLabel',
           },
-          tip: '选中时的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中时的值',
+            'en-US': "value of the Checkbox if it's checked",
+          },
         },
         setter: [
           {
@@ -61,7 +82,11 @@ const meta = {
             'zh-CN': '没有选中时的值',
             'en-US': 'falseLabel',
           },
-          tip: '没有选中时的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '没有选中时的值',
+            'en-US': "value of the Checkbox if it's not checked",
+          },
         },
         setter: [
           {
@@ -81,7 +106,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the Checkbox is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -93,9 +122,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '原生 name 属性',
-            'en-US': 'name',
+            'en-US': "Native 'name' attribute",
           },
-          tip: '原生 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 name 属性',
+            'en-US': "native 'name' attribute",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -108,11 +141,14 @@ const meta = {
             'zh-CN': '当前是否勾选',
             'en-US': 'checked',
           },
-          tip: '当前是否勾选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前是否勾选',
+            'en-US': 'if the Checkbox is checked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
     ],
     supports: {
@@ -121,7 +157,11 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
@@ -131,13 +171,17 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['ElCheckbox', 'ElCheckboxGroup'],
+        parentWhitelist: ['ElCheckboxGroup'],
       },
     },
   },
   snippets: [
     {
-      title: '多选框 CheckboxButton',
+      title: {
+        type: 'i18n',
+        'zh-CN': '多选框 CheckboxButton',
+        'en-US': 'Checkbox CheckboxButton',
+      },
       screenshot: './screenshots/checkbox-button.webp',
       schema: {
         componentName: 'ElCheckboxButton',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (autocomplete); see https://element-plus.org/zh-CN/component/autocomplete.html
 const meta = {
   componentName: 'ElAutocomplete',
-  title: '自动补全输入框',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '自动补全输入框',
+    'en-US': 'Autocomplete',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '根据输入内容提供对应的输入建议。',
+    'en-US': 'Get some recommended tips based on the current input.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/autocomplete.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中项绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '选中项绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': '占位文本',
             'en-US': 'placeholder',
           },
-          tip: '占位文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '占位文本',
+            'en-US': 'the placeholder of Autocomplete',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,7 +69,11 @@ const meta = {
             'zh-CN': '是否可清空',
             'en-US': 'clearable',
           },
-          tip: '是否可清空',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可清空',
+            'en-US': 'whether to show clear button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -58,7 +87,11 @@ const meta = {
             'zh-CN': '自动补全组件是否被禁用',
             'en-US': 'disabled',
           },
-          tip: '自动补全组件是否被禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动补全组件是否被禁用',
+            'en-US': 'whether Autocomplete is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -72,7 +105,11 @@ const meta = {
             'zh-CN': '输入建议对象中用于显示的键名',
             'en-US': 'valueKey',
           },
-          tip: '输入建议对象中用于显示的键名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入建议对象中用于显示的键名',
+            'en-US': 'key name of the input suggestion object for display',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -84,9 +121,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '获取输入建议的防抖延时',
-            'en-US': 'debounce',
+            'en-US': 'Debounce delay when typing',
           },
-          tip: '获取输入建议的防抖延时，单位为毫秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '获取输入建议的防抖延时，单位为毫秒',
+            'en-US': 'debounce delay when typing, in milliseconds',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -100,7 +141,11 @@ const meta = {
             'zh-CN': '菜单弹出位置',
             'en-US': 'placement',
           },
-          tip: '菜单弹出位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单弹出位置',
+            'en-US': 'placement of the popup menu',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -144,7 +189,13 @@ const meta = {
             'zh-CN': '获取输入建议的方法',
             'en-US': 'fetchSuggestions',
           },
-          tip: '获取输入建议的方法，仅当你的输入建议数据 resolve 时，通过调用 callback(data:[])  来返回它',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '获取输入建议的方法，仅当你的输入建议数据 resolve 时，通过调用 callback(data:[])  来返回它',
+            'en-US':
+              'a method to fetch input suggestions. When suggestions are ready, invoke callback(data:[]) to return them to Autocomplete',
+          },
         },
         setter: [
           {
@@ -167,7 +218,11 @@ const meta = {
             'zh-CN': 'triggerOnFocus',
             'en-US': 'triggerOnFocus',
           },
-          tip: 'whether show suggestions when input focus',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether show suggestions when input focus',
+            'en-US': 'whether show suggestions when input focus',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -181,7 +236,13 @@ const meta = {
             'zh-CN': 'selectWhenUnmatched',
             'en-US': 'selectWhenUnmatched',
           },
-          tip: '在输入没有任何匹配建议的情况下，按下回车是否触发 select 事件',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '在输入没有任何匹配建议的情况下，按下回车是否触发 select 事件',
+            'en-US':
+              'whether to emit a select event on enter when there is no autocomplete match',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -195,7 +256,11 @@ const meta = {
             'zh-CN': 'name',
             'en-US': 'name',
           },
-          tip: '等价于原生 input name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '等价于原生 input name 属性',
+            'en-US': 'same as name in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -206,9 +271,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaLabel',
-            'en-US': 'ariaLabel',
+            'en-US': 'Native aria-label attribute',
           },
-          tip: 'native aria-label attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 aria-label属性',
+            'en-US': 'native aria-label attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -221,7 +290,11 @@ const meta = {
             'zh-CN': '是否隐藏远程加载时的加载图标',
             'en-US': 'hideLoading',
           },
-          tip: '是否隐藏远程加载时的加载图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否隐藏远程加载时的加载图标',
+            'en-US': 'whether to hide the loading icon in remote search',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -235,7 +308,11 @@ const meta = {
             'zh-CN': '下拉列表的类名',
             'en-US': 'popperClass',
           },
-          tip: '下拉列表的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉列表的类名',
+            'en-US': "custom class name for autocomplete's dropdown",
+          },
         },
         setter: [
           {
@@ -255,7 +332,11 @@ const meta = {
             'zh-CN': 'popperStyle',
             'en-US': 'popperStyle',
           },
-          tip: "custom style for autocomplete's dropdown",
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'autocomplete 下拉列表的类名',
+            'en-US': "custom style for autocomplete's dropdown",
+          },
         },
         setter: [
           {
@@ -273,9 +354,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'popperOptions',
-            'en-US': 'popperOptions',
+            'en-US': 'Popper',
           },
-          tip: 'popper.js parameters',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'popper.js parameters',
+            'en-US': 'popper.js parameters',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -288,7 +373,11 @@ const meta = {
             'zh-CN': 'showArrow',
             'en-US': 'showArrow',
           },
-          tip: 'whether the dropdown has an arrow',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'whether the dropdown has an arrow',
+            'en-US': 'whether the dropdown has an arrow',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -302,7 +391,11 @@ const meta = {
             'zh-CN': 'teleported',
             'en-US': 'teleported',
           },
-          tip: '是否将下拉列表元素插入 append-to 指向的元素下',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将下拉列表元素插入 append-to 指向的元素下',
+            'en-US': 'whether select dropdown is teleported to the body',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -316,7 +409,11 @@ const meta = {
             'zh-CN': 'appendTo',
             'en-US': 'appendTo',
           },
-          tip: 'which select dropdown appends to',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉框挂载到哪个 DOM 元素',
+            'en-US': 'which select dropdown appends to',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -329,7 +426,12 @@ const meta = {
             'zh-CN': 'highlightFirstItem',
             'en-US': 'highlightFirstItem',
           },
-          tip: '是否默认高亮远程搜索结果的第一项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否默认高亮远程搜索结果的第一项',
+            'en-US':
+              'whether to highlight first item in remote search suggestions by default',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -343,7 +445,12 @@ const meta = {
             'zh-CN': '下拉框的宽度是否与输入框相同',
             'en-US': 'fitInputWidth',
           },
-          tip: '下拉框的宽度是否与输入框相同',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉框的宽度是否与输入框相同',
+            'en-US':
+              'whether the width of the dropdown is the same as the input',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -354,10 +461,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'loopNavigation',
+            'zh-CN': '键盘导航是否从末尾循环到开头',
             'en-US': 'loopNavigation',
           },
-          tip: 'whether keyboard navigation loops from end to start',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '键盘导航是否从末尾循环到开头',
+            'en-US': 'whether keyboard navigation loops from end to start',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -368,10 +479,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'header',
+            'zh-CN': '下拉列表顶部的内容',
             'en-US': 'header',
           },
-          tip: 'content at the top of the dropdown',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉列表顶部的内容',
+            'en-US': 'content at the top of the dropdown',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -386,10 +501,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footer',
+            'zh-CN': '下拉列表底部的内容',
             'en-US': 'footer',
           },
-          tip: 'content at the bottom of the dropdown',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉列表底部的内容',
+            'en-US': 'content at the bottom of the dropdown',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -405,17 +524,32 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框头部内容',
-            'en-US': 'prefix',
+            'en-US': 'Content as Input prefix',
           },
-          tip: '输入框头部内容',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框头部内容',
+            'en-US': 'content as Input prefix',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'suffix',
@@ -423,17 +557,32 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框尾部内容',
-            'en-US': 'suffix',
+            'en-US': 'Content as Input suffix',
           },
-          tip: '输入框尾部内容',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框尾部内容',
+            'en-US': 'content as Input suffix',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'prepend',
@@ -443,7 +592,11 @@ const meta = {
             'zh-CN': '输入框前置内容',
             'en-US': 'prepend',
           },
-          tip: '输入框前置内容，在 prefix 之前',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框前置内容，在 prefix 之前',
+            'en-US': 'content to prepend before Input',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -461,7 +614,11 @@ const meta = {
             'zh-CN': '输入框后置内容',
             'en-US': 'append',
           },
-          tip: '输入框后置内容，在 suffix 之后',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框后置内容，在 suffix 之后',
+            'en-US': 'content to append after Input',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -476,10 +633,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'loading',
-            'en-US': 'loading',
+            'zh-CN': '修改加载区域内容',
+            'en-US': 'Override loading content',
           },
-          tip: 'override loading content',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '修改加载区域内容',
+            'en-US': 'override loading content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -496,39 +657,64 @@ const meta = {
       events: [
         {
           name: 'onBlur',
-          description: '当选择器的输入框失去焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当选择器的输入框失去焦点时触发',
+            'en-US': 'triggers when Input blurs',
+          },
           template:
-            "onBlur(...args, extParams) {\n  // 当选择器的输入框失去焦点时触发\n  console.log('onBlur', ...args)\n}",
+            "onBlur(...args, extParams) {\n  // triggers when Input blurs\n  console.log('onBlur', ...args)\n}",
         },
         {
           name: 'onFocus',
-          description: '当选择器的输入框获得焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当选择器的输入框获得焦点时触发',
+            'en-US': 'triggers when Input focuses',
+          },
           template:
-            "onFocus(...args, extParams) {\n  // 当选择器的输入框获得焦点时触发\n  console.log('onFocus', ...args)\n}",
+            "onFocus(...args, extParams) {\n  // triggers when Input focuses\n  console.log('onFocus', ...args)\n}",
         },
         {
           name: 'onInput',
-          description: '在 Input 值改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在 Input 值改变时触发',
+            'en-US': 'triggers when the Input value change',
+          },
           template:
-            "onInput(...args, extParams) {\n  // 在 Input 值改变时触发\n  console.log('onInput', ...args)\n}",
+            "onInput(...args, extParams) {\n  // triggers when the Input value change\n  console.log('onInput', ...args)\n}",
         },
         {
           name: 'onClear',
-          description: '在点击由 clearable 属性生成的清空按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在点击由 clearable 属性生成的清空按钮时触发',
+            'en-US':
+              'triggers when the Input is cleared by clicking the clear button',
+          },
           template:
-            "onClear(...args, extParams) {\n  // 在点击由 clearable 属性生成的清空按钮时触发\n  console.log('onClear', ...args)\n}",
+            "onClear(...args, extParams) {\n  // triggers when the Input is cleared by clicking the clear button\n  console.log('onClear', ...args)\n}",
         },
         {
           name: 'onSelect',
-          description: '点击选中建议项时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击选中建议项时触发',
+            'en-US': 'triggers when a suggestion is clicked',
+          },
           template:
-            "onSelect(...args, extParams) {\n  // 点击选中建议项时触发\n  console.log('onSelect', ...args)\n}",
+            "onSelect(...args, extParams) {\n  // triggers when a suggestion is clicked\n  console.log('onSelect', ...args)\n}",
         },
         {
           name: 'onChange',
-          description: '在 Input 值改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在 Input 值改变时触发',
+            'en-US': 'triggers when the icon inside Input value change',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 在 Input 值改变时触发\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // triggers when the icon inside Input value change\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -538,11 +724,24 @@ const meta = {
   },
   snippets: [
     {
-      title: '自动补全输入框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '自动补全输入框',
+        'en-US': 'Autocomplete',
+      },
       screenshot: './screenshots/autocomplete.webp',
       schema: {
         componentName: 'ElAutocomplete',
-        props: {},
+        props: {
+          fetchSuggestions: [
+            {
+              value: '选项一',
+            },
+            {
+              value: '选项二',
+            },
+          ],
+        },
       },
     },
   ],

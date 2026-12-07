@@ -1,6 +1,6 @@
 import '../fixtures/window'
-import { Project } from '../../src/project/project'
 import { Designer } from '../../src/designer/designer'
+import { Project } from '../../src/project/project'
 import formSchema from '../fixtures/schema/form'
 
 const mockCreateSettingEntry = vi.fn()
@@ -33,8 +33,8 @@ beforeAll(() => {
   designer = new Designer({})
 })
 
-describe('选择区测试', () => {
-  it('常规方法', () => {
+describe('Selection', () => {
+  it('common methods', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -82,14 +82,14 @@ describe('选择区测试', () => {
     expect(selection.selected).toEqual([])
     selectionChangeHandler.mockClear()
 
-    // 无选中时调用 clear，不再触发事件
+    // clear with nothing selected fires no event
     selection.clear()
     expect(selectionChangeHandler).toHaveBeenCalledTimes(0)
     expect(selection.selected).toEqual([])
     selectionChangeHandler.mockClear()
   })
 
-  it('add 方法', () => {
+  it('add', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -106,7 +106,7 @@ describe('选择区测试', () => {
     expect(selection.selected).toEqual(['form'])
     selectionChangeHandler.mockClear()
 
-    // 再加一次相同的节点，不触发事件
+    // Adding the same node again fires no event
     selection.add('form')
     expect(selectionChangeHandler).toHaveBeenCalledTimes(0)
     expect(selection.selected).toEqual(['form'])
@@ -119,7 +119,7 @@ describe('选择区测试', () => {
     selectionChangeHandler.mockClear()
   })
 
-  it('selectAll 包含不存在的 id', () => {
+  it('selectAll with ids that do not exist', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -133,7 +133,7 @@ describe('选择区测试', () => {
     expect(selection.selected).toEqual(['form', 'node_k1ow3cbj'])
   })
 
-  it('dispose 方法 - 选中的节点没有被删除的', () => {
+  it('dispose - keeps selected nodes that were not removed', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -151,7 +151,7 @@ describe('选择区测试', () => {
     expect(selectionChangeHandler).not.toHaveBeenCalled()
   })
 
-  it('containsNode 方法', () => {
+  it('containsNode', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -183,7 +183,7 @@ describe('选择区测试', () => {
     ])
   })
 
-  it('containsNode 方法 - excludeRoot: true', () => {
+  it('containsNode - excludeRoot: true', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -206,7 +206,7 @@ describe('选择区测试', () => {
     selectionChangeHandler.mockClear()
   })
 
-  it('containsNode 方法 - excludeRoot: true', () => {
+  it('onSelectionChange disposer stops change events', () => {
     const project = new Project(designer, {
       componentsTree: [formSchema],
     })
@@ -222,7 +222,7 @@ describe('选择区测试', () => {
     expect(selectionChangeHandler.mock.calls[0][0]).toEqual(['form'])
     selectionChangeHandler.mockClear()
 
-    // dispose 后，selected 会被赋值，但是变更事件不会被触发
+    // After dispose, selected is updated but no change event fires
     dispose()
     selection.select('page')
     expect(selectionChangeHandler).toHaveBeenCalledTimes(0)

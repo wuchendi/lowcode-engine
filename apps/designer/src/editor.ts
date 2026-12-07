@@ -1,9 +1,25 @@
 import './tailwind.css'
 import { init, project } from '@cdlab996/lowcode-engine'
+import { setMonacoLoader } from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import { setupDesignerEnvironment } from '@cdlab996/lowcode-vue3/designer'
+import { intl } from './locale'
 import registerPlugins from './plugins/registry'
 import { isVue, runtimeFiles } from './runtime'
 import './editor.css'
+
+declare global {
+  interface Window {
+    monaco?: typeof import('./monaco')
+  }
+}
+
+// Every code editor of the page (the plugins and the setters) loads this one,
+// also the page's `window.monaco` (the E2E checks read the editor models)
+setMonacoLoader(async () => {
+  const monaco = await import('./monaco')
+  window.monaco = monaco
+  return monaco
+})
 
 void (async () => {
   const preference = new Map()
@@ -22,11 +38,11 @@ void (async () => {
                   type: 'object',
                   properties: {
                     jsonpCallback: {
-                      title: '回调参数名',
+                      title: intl('JsonpCallbackParam'),
                       type: 'string',
                     },
                     jsonpCallbackFunction: {
-                      title: '回调函数名',
+                      title: intl('JsonpCallbackFunction'),
                       type: 'string',
                     },
                   },

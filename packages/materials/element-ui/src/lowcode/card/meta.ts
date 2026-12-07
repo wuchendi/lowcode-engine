@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (card); see https://element.eleme.cn/#/zh-CN/component/card
 const meta = {
   componentName: 'ElCard',
-  title: '卡片',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '卡片',
+    'en-US': 'Card',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '将信息聚合在卡片容器中展示。',
+    'en-US': 'Integrate information in a card container.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/card',
   devMode: 'proCode',
   configure: {
@@ -15,10 +32,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置 header',
-            'en-US': 'header',
+            'zh-CN': 'header',
+            'en-US': 'Title of the card',
           },
-          tip: '设置 header，也可以通过 slot#header 传入 DOM',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 header，也可以通过 slot#header 传入 DOM',
+            'en-US':
+              'title of the card. Also accepts a DOM passed by slot#header',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -28,10 +50,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置 body 的样式',
-            'en-US': 'bodyStyle',
+            'zh-CN': 'body 的样式',
+            'en-US': 'CSS style of body',
           },
-          tip: '设置 body 的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 body 的样式',
+            'en-US': 'CSS style of body',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -41,10 +67,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置阴影显示时机',
+            'zh-CN': '阴影显示时机',
             'en-US': 'shadow',
           },
-          tip: '设置阴影显示时机',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置阴影显示时机',
+            'en-US': 'when to show card shadows',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -76,11 +106,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '卡片',
+      title: {
+        type: 'i18n',
+        'zh-CN': '卡片',
+        'en-US': 'Card',
+      },
       screenshot: './screenshots/card.webp',
       schema: {
         componentName: 'ElCard',

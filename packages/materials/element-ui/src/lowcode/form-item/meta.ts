@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (form); see https://element.eleme.cn/#/zh-CN/component/form
 const meta = {
   componentName: 'ElFormItem',
-  title: '表单 FormItem',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '表单 FormItem',
+    'en-US': 'Form FormItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/form',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表单域 model 字段',
-            'en-US': 'prop',
+            'en-US': 'A key of model',
           },
-          tip: '表单域 model 字段，在使用 validate、resetFields 方法的情况下，该属性是必填的',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表单域 model 字段，在使用 validate、resetFields 方法的情况下，该属性是必填的',
+            'en-US':
+              'a key of model. In the use of validate and resetFields method, the attribute is required',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +47,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签文本',
+            'en-US': 'Label',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签文本',
             'en-US': 'label',
           },
-          tip: '标签文本',
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +64,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表单域标签的的宽度',
-            'en-US': 'labelWidth',
+            'en-US': 'Width of label',
           },
-          tip: "表单域标签的的宽度，例如 '50px'。支持 auto。",
+          tip: {
+            type: 'i18n',
+            'zh-CN': "表单域标签的的宽度，例如 '50px'。支持 auto。",
+            'en-US': "width of label, e.g. '50px'. Width auto is supported.",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +83,12 @@ const meta = {
             'zh-CN': '是否必填',
             'en-US': 'required',
           },
-          tip: '是否必填，如不设置，则会根据校验规则自动生成',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否必填，如不设置，则会根据校验规则自动生成',
+            'en-US':
+              'whether the field is required or not, will be determined by validation rules if omitted',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表单验证规则',
-            'en-US': 'rules',
+            'en-US': 'Validation rules of form',
           },
-          tip: '表单验证规则',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '表单验证规则',
+            'en-US': 'validation rules of form',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -82,9 +117,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '表单域验证错误信息',
-            'en-US': 'error',
+            'en-US': 'Field error message',
           },
-          tip: '表单域验证错误信息, 设置该值会使表单验证状态变为error，并显示该错误信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '表单域验证错误信息, 设置该值会使表单验证状态变为error，并显示该错误信息',
+            'en-US':
+              'field error message, set its value and the field will validate error and show this message immediately',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -97,7 +138,11 @@ const meta = {
             'zh-CN': '是否显示校验错误信息',
             'en-US': 'showMessage',
           },
-          tip: '是否显示校验错误信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示校验错误信息',
+            'en-US': 'whether to show the error message',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -109,9 +154,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '以行内形式展示校验信息',
-            'en-US': 'inlineMessage',
+            'en-US': 'Inline style validate message',
           },
-          tip: '以行内形式展示校验信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '以行内形式展示校验信息',
+            'en-US': 'inline style validate message',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -125,7 +174,11 @@ const meta = {
             'zh-CN': '用于控制该表单域下组件的尺寸',
             'en-US': 'size',
           },
-          tip: '用于控制该表单域下组件的尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于控制该表单域下组件的尺寸',
+            'en-US': 'control the size of components in this form-item',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -157,6 +210,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['ElForm'],
       },
@@ -164,11 +218,23 @@ const meta = {
   },
   snippets: [
     {
-      title: '表单 FormItem',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '表单 FormItem',
+        'en-US': 'Form FormItem',
+      },
+      screenshot: './screenshots/form-item.webp',
       schema: {
         componentName: 'ElFormItem',
-        props: {},
+        props: {
+          label: '名称',
+        },
+        children: [
+          {
+            componentName: 'ElInput',
+            props: {},
+          },
+        ],
       },
     },
   ],

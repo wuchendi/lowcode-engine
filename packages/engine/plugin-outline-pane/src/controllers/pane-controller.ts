@@ -1,12 +1,5 @@
 /* eslint-disable max-len */
 
-import requestIdleCallback, { cancelIdleCallback } from 'ric-shim'
-import {
-  isDragAnyObject,
-  isDragNodeObject,
-  isLocationChildrenDetail,
-  uniqueId,
-} from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelDragObject,
   IPublicModelDropLocation,
@@ -21,15 +14,23 @@ import type {
   IPublicTypeScrollable,
 } from '@cdlab996/lowcode-types'
 import { IPublicTypeLocationDetailType } from '@cdlab996/lowcode-types'
-import type TreeNode from './tree-node'
+import {
+  cancelIdle,
+  isDragAnyObject,
+  isDragNodeObject,
+  isLocationChildrenDetail,
+  requestIdle,
+  uniqueId,
+} from '@cdlab996/lowcode-utils'
+import DwellTimer from '../helper/dwell-timer'
 import { IndentTrack } from '../helper/indent-track'
 import { nodeRow, rowOf, subtreeRect } from '../helper/rows'
-import DwellTimer from '../helper/dwell-timer'
 import type {
   IOutlinePanelPluginContext,
   ITreeBoard,
   TreeMaster,
 } from './tree-master'
+import type TreeNode from './tree-node'
 
 type NestingDragObject =
   | IPublicTypeDragNodeObject
@@ -145,13 +146,13 @@ export class PaneController
     const notMyEvent = e.originalEvent.view?.document !== document
 
     if (!e.target || notMyEvent) {
-      e.target = document.elementFromPoint(e.canvasX!, e.canvasY!)
+      e.target = document.elementFromPoint(e.globalX, e.globalY)
     }
 
-    // documentModel : 目标文档
+    // documentModel: the target document
     e.documentModel = this.pluginContext.project.getCurrentDocument()
 
-    // 事件已订正
+    // The event has been fixed
     e.fixed = true
     return e
   }
@@ -180,7 +181,7 @@ export class PaneController
       return canMove
     })
 
-    // 如果拖拽的是 Node 才需要后面的判断，拖拽 data 不需要
+    // The checks below only apply when dragging a Node, not data
     if (
       isDragNodeObject(dragObject) &&
       (!operationalNodes || operationalNodes.length === 0)
@@ -255,7 +256,7 @@ export class PaneController
           undefined
         this.dwell.reset()
       }
-      return
+      return originLoc
     }
 
     this.indentTrack.reset()
@@ -316,13 +317,10 @@ export class PaneController
     if (!this._shell) {
       return false
     }
-    const rect = this._shell.getBoundingClientRect()
-    return (
-      e.globalY >= rect.top &&
-      e.globalY <= rect.bottom &&
-      e.globalX >= rect.left &&
-      e.globalX <= rect.right
-    )
+    // the tree itself: neither what floats over it nor the blank below it, the
+    // settings pane's place while the outline stands in for it
+    const target = document.elementFromPoint(e.globalX, e.globalY)
+    return target !== this._shell && this._shell.contains(target)
   }
 
   /**
@@ -344,7 +342,7 @@ export class PaneController
    */
   scrollToNode(treeNode: TreeNode, detail?: any, tryTimes = 0) {
     if (tryTimes < 1 && this.tryScrollAgain) {
-      cancelIdleCallback(this.tryScrollAgain)
+      cancelIdle(this.tryScrollAgain)
       this.tryScrollAgain = null
     }
     if (!this.bounds || !this.scroller || !this.scrollTarget) {
@@ -361,7 +359,7 @@ export class PaneController
 
     if (!rect) {
       if (tryTimes < 3) {
-        this.tryScrollAgain = requestIdleCallback(() =>
+        this.tryScrollAgain = requestIdle(() =>
           this.scrollToNode(treeNode, detail, tryTimes + 1),
         )
       }
@@ -382,7 +380,7 @@ export class PaneController
     }
     // make tail scroll be sure
     if (tryTimes < 4) {
-      this.tryScrollAgain = requestIdleCallback(() =>
+      this.tryScrollAgain = requestIdle(() =>
         this.scrollToNode(treeNode, detail, 4),
       )
     }
@@ -417,7 +415,7 @@ export class PaneController
     }
 
     if (node.isSlotNode) {
-      // 是个插槽根节点
+      // A slot root node
       if (!treeNode.isContainer() && !treeNode.hasSlots()) {
         return canvas.createLocation({
           target: node.parent!,
@@ -537,7 +535,7 @@ export class PaneController
     const isContainer = treeNode.isContainer()
 
     if (container.isSlotNode && !treeNode.expanded) {
-      // 未展开，直接定位到内部第一个节点
+      // Not expanded: go straight to the first inner node
       if (isSlotContainer) {
         detail.index = null
         detail.focus = { type: 'slots' }
@@ -562,7 +560,7 @@ export class PaneController
           focusSlots = true
           items = treeNode.slots
         } else if (!isContainer) {
-          // 不在 slots 范围，又不是 container 的情况，高亮 slots 区
+          // Outside the slots and not a container: highlight the slots area
           detail.index = null
           detail.focus = { type: 'slots' }
           detail.valid = false

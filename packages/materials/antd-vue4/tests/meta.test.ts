@@ -1,4 +1,6 @@
 import { join } from 'node:path'
+import * as icons from '@ant-design/icons-vue'
+import AntdIcon from '@ant-design/icons-vue/lib/components/AntdIcon'
 import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 import * as library from 'ant-design-vue'
 import { describe, expect, it } from 'vitest'
@@ -21,6 +23,9 @@ describe('antd-vue4 metas', () => {
         dir: join(import.meta.dirname, '..'),
         metas,
         library: lib,
+        named: {
+          '@ant-design/icons-vue': { library: icons, base: AntdIcon },
+        },
         vue: 3,
         docs: 'https://antdv.com/',
       }),

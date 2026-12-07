@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (anchor); see https://element-plus.org/zh-CN/component/anchor.html
 const meta = {
   componentName: 'ElAnchorLink',
-  title: '锚点 AnchorLink',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '锚点 AnchorLink',
+    'en-US': 'Anchor AnchorLink',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/anchor.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '链接的文本内容',
             'en-US': 'title',
           },
-          tip: '链接的文本内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '链接的文本内容',
+            'en-US': 'The text content of the anchor link.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +47,11 @@ const meta = {
             'zh-CN': '链接的地址',
             'en-US': 'href',
           },
-          tip: '链接的地址。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '链接的地址。',
+            'en-US': 'The address of the anchor link.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +62,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '子链接的槽位',
-            'en-US': 'sub-link',
+            'en-US': 'Slots for child links',
           },
-          tip: '子链接的槽位',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子链接的槽位',
+            'en-US': 'Slots for child links.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -61,7 +85,11 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
@@ -70,7 +98,6 @@ const meta = {
       condition: true,
     },
     component: {
-      isContainer: true,
       nestingRule: {
         parentWhitelist: ['ElAnchor'],
       },
@@ -78,7 +105,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '锚点 AnchorLink',
+      title: {
+        type: 'i18n',
+        'zh-CN': '锚点 AnchorLink',
+        'en-US': 'Anchor AnchorLink',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElAnchorLink',

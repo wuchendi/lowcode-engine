@@ -2,230 +2,8 @@ import type {
   IPublicModelPluginContext,
   IPublicTypeNodeSchema,
   IPublicTypePlugin,
-  IPublicTypePropType,
 } from '@cdlab996/lowcode-types'
 import { isNodeSchema } from '@cdlab996/lowcode-utils'
-
-const sampleNodeSchema: IPublicTypePropType = {
-  type: 'shape',
-  value: [
-    {
-      name: 'id',
-      propType: 'string',
-    },
-    {
-      name: 'componentName',
-      propType: {
-        type: 'string',
-        isRequired: true,
-      },
-    },
-    {
-      name: 'props',
-      propType: 'object',
-    },
-    {
-      name: 'condition',
-      propType: 'any',
-    },
-    {
-      name: 'loop',
-      propType: 'any',
-    },
-    {
-      name: 'loopArgs',
-      propType: 'any',
-    },
-    {
-      name: 'children',
-      propType: 'any',
-    },
-  ],
-}
-
-export const nodeSchemaPropType: IPublicTypePropType = {
-  type: 'shape',
-  value: [
-    sampleNodeSchema.value[0],
-    sampleNodeSchema.value[1],
-    {
-      name: 'props',
-      propType: {
-        type: 'objectOf',
-        value: {
-          type: 'oneOfType',
-          // 不会强制校验，更多作为提示
-          value: [
-            'any',
-            {
-              type: 'shape',
-              value: [
-                {
-                  name: 'type',
-                  propType: {
-                    type: 'oneOf',
-                    value: ['JSExpression'],
-                  },
-                },
-                {
-                  name: 'value',
-                  propType: 'string',
-                },
-              ],
-            },
-            {
-              type: 'shape',
-              value: [
-                {
-                  name: 'type',
-                  propType: {
-                    type: 'oneOf',
-                    value: ['JSFunction'],
-                  },
-                },
-                {
-                  name: 'value',
-                  propType: 'string',
-                },
-              ],
-            },
-            {
-              type: 'shape',
-              value: [
-                {
-                  name: 'type',
-                  propType: {
-                    type: 'oneOf',
-                    value: ['JSSlot'],
-                  },
-                },
-                {
-                  name: 'value',
-                  propType: {
-                    type: 'oneOfType',
-                    value: [
-                      sampleNodeSchema,
-                      {
-                        type: 'arrayOf',
-                        value: sampleNodeSchema,
-                      },
-                    ],
-                  },
-                },
-              ],
-            },
-          ],
-        },
-      },
-    },
-    {
-      name: 'condition',
-      propType: {
-        type: 'oneOfType',
-        value: [
-          'bool',
-          {
-            type: 'shape',
-            value: [
-              {
-                name: 'type',
-                propType: {
-                  type: 'oneOf',
-                  value: ['JSExpression'],
-                },
-              },
-              {
-                name: 'value',
-                propType: 'string',
-              },
-            ],
-          },
-        ],
-      },
-    },
-    {
-      name: 'loop',
-      propType: {
-        type: 'oneOfType',
-        value: [
-          'array',
-          {
-            type: 'shape',
-            value: [
-              {
-                name: 'type',
-                propType: {
-                  type: 'oneOf',
-                  value: ['JSExpression'],
-                },
-              },
-              {
-                name: 'value',
-                propType: 'string',
-              },
-            ],
-          },
-        ],
-      },
-    },
-    {
-      name: 'loopArgs',
-      propType: {
-        type: 'oneOfType',
-        value: [
-          {
-            type: 'arrayOf',
-            value: {
-              type: 'oneOfType',
-              value: [
-                'any',
-                {
-                  type: 'shape',
-                  value: [
-                    {
-                      name: 'type',
-                      propType: {
-                        type: 'oneOf',
-                        value: ['JSExpression'],
-                      },
-                    },
-                    {
-                      name: 'value',
-                      propType: 'string',
-                    },
-                  ],
-                },
-              ],
-            },
-          },
-          {
-            type: 'shape',
-            value: [
-              {
-                name: 'type',
-                propType: {
-                  type: 'oneOf',
-                  value: ['JSExpression'],
-                },
-              },
-              {
-                name: 'value',
-                propType: 'string',
-              },
-            ],
-          },
-        ],
-      },
-    },
-    {
-      name: 'children',
-      propType: {
-        type: 'arrayOf',
-        value: sampleNodeSchema,
-      },
-    },
-  ],
-}
 
 export const nodeCommand: IPublicTypePlugin = (
   ctx: IPublicModelPluginContext,
@@ -265,17 +43,14 @@ export const nodeCommand: IPublicTypePlugin = (
         parameters: [
           {
             name: 'parentNodeId',
-            propType: 'string',
             description: 'The id of the parent node.',
           },
           {
             name: 'nodeSchema',
-            propType: nodeSchemaPropType,
             description: 'The node to be added.',
           },
           {
             name: 'index',
-            propType: 'number',
             description: 'The index of the node to be added.',
           },
         ],
@@ -323,23 +98,14 @@ export const nodeCommand: IPublicTypePlugin = (
         parameters: [
           {
             name: 'nodeId',
-            propType: {
-              type: 'string',
-              isRequired: true,
-            },
             description: 'The id of the node to be moved.',
           },
           {
             name: 'targetNodeId',
-            propType: {
-              type: 'string',
-              isRequired: true,
-            },
             description: 'The id of the target node.',
           },
           {
             name: 'index',
-            propType: 'number',
             description: 'The index of the node to be moved.',
           },
         ],
@@ -361,7 +127,6 @@ export const nodeCommand: IPublicTypePlugin = (
         parameters: [
           {
             name: 'nodeId',
-            propType: 'string',
             description: 'The id of the node to be removed.',
           },
         ],
@@ -387,12 +152,10 @@ export const nodeCommand: IPublicTypePlugin = (
         parameters: [
           {
             name: 'nodeId',
-            propType: 'string',
             description: 'The id of the node to be updated.',
           },
           {
             name: 'nodeSchema',
-            propType: nodeSchemaPropType,
             description: 'The node to be updated.',
           },
         ],
@@ -416,12 +179,10 @@ export const nodeCommand: IPublicTypePlugin = (
         parameters: [
           {
             name: 'nodeId',
-            propType: 'string',
             description: 'The id of the node to be updated.',
           },
           {
             name: 'props',
-            propType: 'object',
             description: 'The properties to be updated.',
           },
         ],
@@ -445,12 +206,10 @@ export const nodeCommand: IPublicTypePlugin = (
         parameters: [
           {
             name: 'nodeId',
-            propType: 'string',
             description: 'The id of the node to be updated.',
           },
           {
             name: 'propNames',
-            propType: 'array',
             description: 'The properties to be removed.',
           },
         ],

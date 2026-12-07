@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (space); see https://1x.antdv.com/components/space-cn/
 const meta = {
   componentName: 'ASpace',
-  title: '间距',
-  group: 'Ant Design 组件',
-  category: '布局',
+  title: {
+    type: 'i18n',
+    'zh-CN': '间距',
+    'en-US': 'Space',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '设置组件之间的间距。',
+    'en-US': 'Set components spacing.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '布局',
+    'en-US': 'Layout',
+  },
   docUrl: 'https://1x.antdv.com/components/space-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '对齐方式',
-            'en-US': 'align',
+            'en-US': 'Align items',
           },
-          tip: '对齐方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '对齐方式',
+            'en-US': 'Align items',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距方向',
-            'en-US': 'direction',
+            'en-US': 'The space direction',
           },
-          tip: '间距方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间距方向',
+            'en-US': 'The space direction',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间距大小',
-            'en-US': 'size',
+            'en-US': 'The space size',
           },
-          tip: '间距大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间距大小',
+            'en-US': 'The space size',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -58,11 +87,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '间距',
+      title: {
+        type: 'i18n',
+        'zh-CN': '间距',
+        'en-US': 'Space',
+      },
       screenshot: './screenshots/space.webp',
       schema: {
         componentName: 'ASpace',

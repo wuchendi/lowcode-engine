@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { isRequiredPropType } from '../../../src'
 
 describe('test isRequiredType', () => {

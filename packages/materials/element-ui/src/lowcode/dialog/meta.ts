@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (dialog); see https://element.eleme.cn/#/zh-CN/component/dialog
 const meta = {
   componentName: 'ElDialog',
-  title: '对话框',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '对话框',
+    'en-US': 'Dialog',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '在保留当前页面状态的情况下，告知用户并承载相关操作。',
+    'en-US': 'Informs users while preserving the current page state.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/dialog',
   devMode: 'proCode',
   configure: {
@@ -16,13 +33,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示 Dialog',
-            'en-US': 'visible',
+            'en-US': 'Visibility of Dialog',
           },
-          tip: '是否显示 Dialog，支持 .sync 修饰符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示 Dialog，支持 .sync 修饰符',
+            'en-US': 'visibility of Dialog, supports the .sync modifier',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'title',
@@ -30,9 +50,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Dialog 的标题',
-            'en-US': 'title',
+            'en-US': 'Title of Dialog',
           },
-          tip: 'Dialog 的标题，也可通过具名 slot （见下表）传入',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Dialog 的标题，也可通过具名 slot （见下表）传入',
+            'en-US':
+              'title of Dialog. Can also be passed with a named slot (see the following table)',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Dialog 的宽度',
-            'en-US': 'width',
+            'en-US': 'Width of Dialog',
           },
-          tip: 'Dialog 的宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Dialog 的宽度',
+            'en-US': 'width of Dialog',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -59,7 +88,11 @@ const meta = {
             'zh-CN': '是否为全屏 Dialog',
             'en-US': 'fullscreen',
           },
-          tip: '是否为全屏 Dialog',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为全屏 Dialog',
+            'en-US': 'whether the Dialog takes up full screen',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,7 +106,11 @@ const meta = {
             'zh-CN': 'top',
             'en-US': 'top',
           },
-          tip: 'Dialog CSS 中的 margin-top 值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Dialog CSS 中的 margin-top 值',
+            'en-US': 'value for margin-top of Dialog CSS',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -87,7 +124,11 @@ const meta = {
             'zh-CN': '是否需要遮罩层',
             'en-US': 'modal',
           },
-          tip: '是否需要遮罩层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否需要遮罩层',
+            'en-US': 'whether a mask is displayed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -101,7 +142,13 @@ const meta = {
             'zh-CN': 'modalAppendToBody',
             'en-US': 'modalAppendToBody',
           },
-          tip: '遮罩层是否插入至 body 元素上，若为 false，则遮罩层会插入至 Dialog 的父元素上',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '遮罩层是否插入至 body 元素上，若为 false，则遮罩层会插入至 Dialog 的父元素上',
+            'en-US':
+              "whether to append modal to body element. If false, the modal will be appended to Dialog's parent element",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -115,7 +162,13 @@ const meta = {
             'zh-CN': 'appendToBody',
             'en-US': 'appendToBody',
           },
-          tip: 'Dialog 自身是否插入至 body 元素上。嵌套的 Dialog 必须指定该属性并赋值为 true',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'Dialog 自身是否插入至 body 元素上。嵌套的 Dialog 必须指定该属性并赋值为 true',
+            'en-US':
+              'whether to append Dialog itself to body. A nested Dialog should have this attribute set to true',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -129,7 +182,12 @@ const meta = {
             'zh-CN': 'lockScroll',
             'en-US': 'lockScroll',
           },
-          tip: '是否在 Dialog 出现时将 body 滚动锁定',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在 Dialog 出现时将 body 滚动锁定',
+            'en-US':
+              'whether scroll of body is disabled while Dialog is displayed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -143,7 +201,11 @@ const meta = {
             'zh-CN': 'Dialog 的自定义类名',
             'en-US': 'customClass',
           },
-          tip: 'Dialog 的自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Dialog 的自定义类名',
+            'en-US': 'custom class names for Dialog',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -156,7 +218,11 @@ const meta = {
             'zh-CN': 'closeOnClickModal',
             'en-US': 'closeOnClickModal',
           },
-          tip: '是否可以通过点击 modal 关闭 Dialog',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可以通过点击 modal 关闭 Dialog',
+            'en-US': 'whether the Dialog can be closed by clicking the mask',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -170,7 +236,11 @@ const meta = {
             'zh-CN': 'closeOnPressEscape',
             'en-US': 'closeOnPressEscape',
           },
-          tip: '是否可以通过按下 ESC 关闭 Dialog',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可以通过按下 ESC 关闭 Dialog',
+            'en-US': 'whether the Dialog can be closed by pressing ESC',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -184,7 +254,11 @@ const meta = {
             'zh-CN': '是否显示关闭按钮',
             'en-US': 'showClose',
           },
-          tip: '是否显示关闭按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示关闭按钮',
+            'en-US': 'whether to show a close button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -196,9 +270,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭前的回调',
-            'en-US': 'beforeClose',
+            'en-US': 'Callback before Dialog closes',
           },
-          tip: '关闭前的回调，会暂停 Dialog 的关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭前的回调，会暂停 Dialog 的关闭',
+            'en-US':
+              'callback before Dialog closes, and it will prevent Dialog from closing',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -211,7 +290,11 @@ const meta = {
             'zh-CN': '是否对头部和底部采用居中布局',
             'en-US': 'center',
           },
-          tip: '是否对头部和底部采用居中布局',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否对头部和底部采用居中布局',
+            'en-US': 'whether to align the header and footer in center',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -225,7 +308,11 @@ const meta = {
             'zh-CN': 'destroyOnClose',
             'en-US': 'destroyOnClose',
           },
-          tip: '关闭时销毁 Dialog 中的元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭时销毁 Dialog 中的元素',
+            'en-US': 'Destroy elements in Dialog when closed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -239,7 +326,11 @@ const meta = {
             'zh-CN': 'footer',
             'en-US': 'footer',
           },
-          tip: 'Dialog 按钮操作区的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Dialog 按钮操作区的内容',
+            'en-US': 'content of the Dialog footer',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -256,43 +347,65 @@ const meta = {
       events: [
         {
           name: 'onOpen',
-          description: 'Dialog 打开的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'Dialog 打开的回调',
+            'en-US': 'triggers when the Dialog opens',
+          },
           template:
-            "onOpen(extParams) {\n  // Dialog 打开的回调\n  console.log('onOpen', extParams)\n}",
+            "onOpen(extParams) {\n  // triggers when the Dialog opens\n  console.log('onOpen', extParams)\n}",
         },
         {
           name: 'onOpened',
-          description: 'Dialog 打开动画结束时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'Dialog 打开动画结束时的回调',
+            'en-US': 'triggers when the Dialog opening animation ends',
+          },
           template:
-            "onOpened(extParams) {\n  // Dialog 打开动画结束时的回调\n  console.log('onOpened', extParams)\n}",
+            "onOpened(extParams) {\n  // triggers when the Dialog opening animation ends\n  console.log('onOpened', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: 'Dialog 关闭的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'Dialog 关闭的回调',
+            'en-US': 'triggers when the Dialog closes',
+          },
           template:
-            "onClose(extParams) {\n  // Dialog 关闭的回调\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // triggers when the Dialog closes\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onClosed',
-          description: 'Dialog 关闭动画结束时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'Dialog 关闭动画结束时的回调',
+            'en-US': 'triggers when the Dialog closing animation ends',
+          },
           template:
-            "onClosed(extParams) {\n  // Dialog 关闭动画结束时的回调\n  console.log('onClosed', extParams)\n}",
+            "onClosed(extParams) {\n  // triggers when the Dialog closing animation ends\n  console.log('onClosed', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
     component: {
+      isContainer: true,
       isModal: true,
     },
   },
   snippets: [
     {
-      title: '对话框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '对话框',
+        'en-US': 'Dialog',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElDialog',
         props: {},
+        children: '对话框',
       },
     },
   ],

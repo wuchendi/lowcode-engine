@@ -1,7 +1,7 @@
-import type { IPublicModelClipboard } from '@cdlab996/lowcode-types'
-import { clipboardSymbol } from '../symbols'
 import type { IClipboard } from '@cdlab996/lowcode-designer'
 import { clipboard } from '@cdlab996/lowcode-designer'
+import type { IPublicModelClipboard } from '@cdlab996/lowcode-types'
+import { clipboardSymbol } from '../symbols'
 
 export class Clipboard implements IPublicModelClipboard {
   private readonly [clipboardSymbol]: IClipboard

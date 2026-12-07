@@ -1,5 +1,3 @@
-import type { ConfigProviderProps, MenuProps } from 'antd'
-import { ConfigProvider, Dropdown } from 'antd'
 import { CheckOutlined } from '@ant-design/icons'
 import type {
   IPublicModelNode,
@@ -8,10 +6,12 @@ import type {
   IPublicTypeContextMenuItem,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
-import { Logger } from '@cdlab996/lowcode-utils'
+import type { ConfigProviderProps, MenuProps } from 'antd'
+import { ConfigProvider, Dropdown } from 'antd'
 import classNames from 'classnames'
 import type React from 'react'
 import { createRoot } from 'react-dom/client'
+import { Logger } from './logger'
 import './context-menu.css'
 
 const logger = new Logger({ level: 'warn', bizName: 'utils' })

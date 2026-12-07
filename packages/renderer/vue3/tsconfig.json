@@ -13,7 +13,6 @@
   },
   "include": [
     "./src",
-    "./tests",
     "./tsdown.config.ts",
     "../vue-core/src",
     "../vue-core/tests"

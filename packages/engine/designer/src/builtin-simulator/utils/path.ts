@@ -1,5 +1,5 @@
 /**
- * Check whether a component is external package, e.g. @ali/uxcore
+ * Check whether a component is external package, e.g. antd
  * @param path Component path
  */
 export function isPackagePath(path: string): boolean {
@@ -60,7 +60,7 @@ export function getNormalizedImportPath(path: string): string {
  * @param fromPath absolute path
  */
 export function makeRelativePath(toPath: string, fromPath: string) {
-  // not a absolute path, eg. @ali/uxcore
+  // not a absolute path, eg. antd
   if (!toPath.startsWith('/')) {
     return toPath
   }
@@ -141,7 +141,7 @@ function normalize(path: string): string {
  */
 export function resolveAbsoluatePath(path: string, base: string): string {
   if (!path.startsWith('.')) {
-    // eg.  /usr/path/to, @ali/button
+    // eg.  /usr/path/to, @scope/button
     return path
   }
   path = path.replace(/\\/g, '/')

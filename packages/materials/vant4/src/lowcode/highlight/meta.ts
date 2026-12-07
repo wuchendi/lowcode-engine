@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (highlight); see https://vant-ui.github.io/vant/#/zh-CN/highlight
 const meta = {
   componentName: 'VanHighlight',
-  title: '高亮文本',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '高亮文本',
+    'en-US': 'Highlight',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '高亮指定文本内容。请升级 vant 到 >= 4.8.0 版本来使用该组件。',
+    'en-US':
+      'Highlight the specified text content. Please upgrade vant to >= v4.8.0 before using this component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/highlight',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,11 @@ const meta = {
             'zh-CN': '是否自动转义',
             'en-US': 'autoEscape',
           },
-          tip: '是否自动转义',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动转义',
+            'en-US': 'Whether to automatically escape',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +52,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否区分大小写',
-            'en-US': 'caseSensitive',
+            'en-US': 'Is case sensitive',
           },
-          tip: '是否区分大小写',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否区分大小写',
+            'en-US': 'Is case sensitive',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,7 +72,11 @@ const meta = {
             'zh-CN': '高亮元素的类名',
             'en-US': 'highlightClass',
           },
-          tip: '高亮元素的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '高亮元素的类名',
+            'en-US': 'Class name of the highlight element',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -59,7 +89,11 @@ const meta = {
             'zh-CN': 'highlightTag',
             'en-US': 'highlightTag',
           },
-          tip: '高亮元素对应的 HTML 标签名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '高亮元素对应的 HTML 标签名',
+            'en-US': 'HTML Tag of highlighted element',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -71,9 +105,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '期望高亮的文本',
-            'en-US': 'keywords',
+            'en-US': 'Expected highlighted text',
           },
-          tip: '期望高亮的文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '期望高亮的文本',
+            'en-US': 'Expected highlighted text',
+          },
         },
         setter: [
           {
@@ -91,9 +129,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '源文本',
-            'en-US': 'sourceString',
+            'en-US': 'Source text',
           },
-          tip: '源文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '源文本',
+            'en-US': 'Source text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -106,7 +148,11 @@ const meta = {
             'zh-CN': 'tag',
             'en-US': 'tag',
           },
-          tip: '根节点对应的 HTML 标签名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '根节点对应的 HTML 标签名',
+            'en-US': 'HTML Tag of root element',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -120,7 +166,11 @@ const meta = {
             'zh-CN': '非高亮元素的类名',
             'en-US': 'unhighlightClass',
           },
-          tip: '非高亮元素的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '非高亮元素的类名',
+            'en-US': 'Class name of the unhighlight element',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -133,7 +183,11 @@ const meta = {
             'zh-CN': 'unhighlightTag',
             'en-US': 'unhighlightTag',
           },
-          tip: '非高亮元素对应的 HTML 标签名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '非高亮元素对应的 HTML 标签名',
+            'en-US': 'HTML Tag of unhighlighted element',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -151,12 +205,17 @@ const meta = {
   },
   snippets: [
     {
-      title: '高亮文本',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '高亮文本',
+        'en-US': 'Highlight',
+      },
+      screenshot: './screenshots/highlight.webp',
       schema: {
         componentName: 'VanHighlight',
         props: {
-          keywords: '',
+          keywords: '高亮',
+          sourceString: '这是一段高亮文本',
         },
       },
     },

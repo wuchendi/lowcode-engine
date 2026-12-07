@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (circle); see https://vant-ui.github.io/vant/v2/#/zh-CN/circle
 const meta = {
   componentName: 'VanCircle',
-  title: '环形进度条',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '环形进度条',
+    'en-US': 'Circle',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '圆环形的进度条组件，支持进度渐变动画。',
+    'en-US': 'Circle',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/circle',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前进度',
-            'en-US': 'v-model',
+            'en-US': 'Current rate',
           },
-          tip: '当前进度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前进度',
+            'en-US': 'Current rate',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '目标进度',
-            'en-US': 'rate',
+            'en-US': 'Target rate',
           },
-          tip: '目标进度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '目标进度',
+            'en-US': 'Target rate',
+          },
         },
         setter: [
           {
@@ -50,9 +75,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '圆环直径',
-            'en-US': 'size',
+            'en-US': 'Circle size',
           },
-          tip: '圆环直径，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '圆环直径，默认单位为 px',
+            'en-US': 'Circle size',
+          },
         },
         setter: [
           {
@@ -71,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度条颜色',
-            'en-US': 'color',
+            'en-US': 'Progress color',
           },
-          tip: '进度条颜色，传入对象格式可以定义渐变色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条颜色，传入对象格式可以定义渐变色',
+            'en-US': 'Progress color, passing object to render gradient',
+          },
         },
         setter: [
           {
@@ -92,9 +125,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '轨道颜色',
-            'en-US': 'layerColor',
+            'en-US': 'Layer color',
           },
-          tip: '轨道颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '轨道颜色',
+            'en-US': 'Layer color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -106,11 +143,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '填充颜色',
-            'en-US': 'fill',
+            'en-US': 'Fill color',
           },
-          tip: '填充颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '填充颜色',
+            'en-US': 'Fill color',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: 'none',
       },
@@ -120,9 +161,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画速度',
-            'en-US': 'speed',
+            'en-US': 'Animate speed（rate/s）',
           },
-          tip: '动画速度（单位为 rate/s）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画速度（单位为 rate/s）',
+            'en-US': 'Animate speed（rate/s）',
+          },
         },
         setter: [
           {
@@ -141,9 +186,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文字',
-            'en-US': 'text',
+            'en-US': 'Text',
           },
-          tip: '文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文字',
+            'en-US': 'Text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -154,9 +203,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度条宽度',
-            'en-US': 'strokeWidth',
+            'en-US': 'Stroke width',
           },
-          tip: '进度条宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条宽度',
+            'en-US': 'Stroke width',
+          },
         },
         setter: [
           {
@@ -177,7 +230,11 @@ const meta = {
             'zh-CN': '进度条端点的形状',
             'en-US': 'strokeLinecap',
           },
-          tip: '进度条端点的形状，可选值为square butt',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条端点的形状，可选值为square butt',
+            'en-US': 'Stroke linecap，can be set to square butt',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -203,9 +260,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否顺时针增加',
-            'en-US': 'clockwise',
+            'en-US': 'Whether to be clockwise',
           },
-          tip: '是否顺时针增加',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否顺时针增加',
+            'en-US': 'Whether to be clockwise',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -223,7 +284,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '环形进度条',
+      title: {
+        type: 'i18n',
+        'zh-CN': '环形进度条',
+        'en-US': 'Circle',
+      },
       screenshot: './screenshots/circle.webp',
       schema: {
         componentName: 'VanCircle',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (input-otp); see https://element-plus.org/zh-CN/component/input-otp.html
 const meta = {
   componentName: 'ElInputOtp',
-  title: '一次性密码输入框 beta',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '一次性密码输入框 beta',
+    'en-US': 'InputOtp',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于输入一次性密码',
+    'en-US': 'Used to enter a one-time password (OTP).',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/input-otp.html',
   devMode: 'proCode',
   configure: {
@@ -15,10 +32,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
+            'zh-CN': 'OTP字段的值',
             'en-US': 'v-model',
           },
-          tip: 'The value of the OTP fields. Since numbers must not have leading zeros, modelValue is allowed to be a number only during initialization.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'OTP字段的值。由于数字不能有前导零，modelValue 仅在初始化期间允许为数字。',
+            'en-US':
+              'The value of the OTP fields. Since numbers must not have leading zeros, modelValue is allowed to be a number only during initialization.',
+          },
         },
         setter: [
           {
@@ -35,10 +58,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'length',
-            'en-US': 'length',
+            'zh-CN': 'OTP字段长度',
+            'en-US': 'The OTP fields length',
           },
-          tip: 'The OTP fields length',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'OTP字段长度',
+            'en-US': 'The OTP fields length',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -49,10 +76,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validator',
-            'en-US': 'validator',
+            'zh-CN': '自定义验证函数',
+            'en-US': 'Custom validator function',
           },
-          tip: 'Custom validator function',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义验证函数',
+            'en-US': 'Custom validator function',
+          },
         },
         setter: [
           {
@@ -76,9 +107,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'inputmode',
-            'en-US': 'inputmode',
+            'en-US': 'Native inputmode attribute',
           },
-          tip: 'Native inputmode attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 inputmode 属性',
+            'en-US': 'Native inputmode attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -88,10 +123,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': 'OTP字段类型',
             'en-US': 'type',
           },
-          tip: 'The type of the OTP fields',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'OTP字段类型',
+            'en-US': 'The type of the OTP fields',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -120,10 +159,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
+            'zh-CN': 'OTP字段的尺寸',
             'en-US': 'size',
           },
-          tip: 'The size of the OTP fields',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'OTP字段的尺寸',
+            'en-US': 'The size of the OTP fields',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -151,10 +194,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'mask',
+            'zh-CN': '是否启用密码模式',
             'en-US': 'mask',
           },
-          tip: 'Whether to enable password mode',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否启用密码模式',
+            'en-US': 'Whether to enable password mode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -164,10 +211,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '是否禁用OTP字段',
             'en-US': 'disabled',
           },
-          tip: 'Whether the OTP fields are disabled',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用OTP字段',
+            'en-US': 'Whether the OTP fields are disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -177,10 +228,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'separator',
+            'zh-CN': 'OTP字段之间的分隔符',
             'en-US': 'separator',
           },
-          tip: 'The separator between OTP fields',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'OTP字段之间的分隔符',
+            'en-US': 'The separator between OTP fields',
+          },
         },
         setter: [
           {
@@ -197,10 +252,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validateEvent',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
-          tip: 'Whether to trigger form validation',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否触发表单验证',
+            'en-US': 'Whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -214,7 +273,11 @@ const meta = {
             'zh-CN': 'readonly',
             'en-US': 'readonly',
           },
-          tip: 'Same as readonly in native input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '与原生输入中的 readonly 相同',
+            'en-US': 'Same as readonly in native input',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -225,10 +288,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'id',
-            'en-US': 'id',
+            'zh-CN': '原生 id 属性',
+            'en-US': 'Native id attribute',
           },
-          tip: 'Native id attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 id 属性',
+            'en-US': 'Native id attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -239,9 +306,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaLabel',
-            'en-US': 'ariaLabel',
+            'en-US': 'Native aria-label attribute',
           },
-          tip: 'Native aria-label attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 aria-label 属性',
+            'en-US': 'Native aria-label attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -253,27 +324,43 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当输入框失去焦点后且值发生变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当输入框失去焦点后且值发生变化时触发',
+            'en-US': 'Triggers when the value changes after input blur',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 当输入框失去焦点后且值发生变化时触发\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // Triggers when the value changes after input blur\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onFinish',
-          description: '当所有字段都已填写时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当所有字段都已填写时触发',
+            'en-US': 'Fires when all fields have been filled',
+          },
           template:
-            "onFinish(...args, extParams) {\n  // 当所有字段都已填写时触发\n  console.log('onFinish', ...args)\n}",
+            "onFinish(...args, extParams) {\n  // Fires when all fields have been filled\n  console.log('onFinish', ...args)\n}",
         },
         {
           name: 'onFocus',
-          description: '输入框获得焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框获得焦点时触发',
+            'en-US': 'Triggers when input is focused',
+          },
           template:
-            "onFocus(...args, extParams) {\n  // 输入框获得焦点时触发\n  console.log('onFocus', ...args)\n}",
+            "onFocus(...args, extParams) {\n  // Triggers when input is focused\n  console.log('onFocus', ...args)\n}",
         },
         {
           name: 'onBlur',
-          description: '输入框失去焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框失去焦点时触发',
+            'en-US': 'Triggers when input is blurred',
+          },
           template:
-            "onBlur(...args, extParams) {\n  // 输入框失去焦点时触发\n  console.log('onBlur', ...args)\n}",
+            "onBlur(...args, extParams) {\n  // Triggers when input is blurred\n  console.log('onBlur', ...args)\n}",
         },
       ],
       loop: true,
@@ -283,7 +370,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '一次性密码输入框 beta',
+      title: {
+        type: 'i18n',
+        'zh-CN': '一次性密码输入框 beta',
+        'en-US': 'InputOtp',
+      },
       screenshot: './screenshots/input-otp.webp',
       schema: {
         componentName: 'ElInputOtp',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (switch); see https://vant-ui.github.io/vant/#/zh-CN/switch
 const meta = {
   componentName: 'VanSwitch',
-  title: '开关',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '开关',
+    'en-US': 'Switch',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于在打开和关闭状态之间进行切换。',
+    'en-US': 'Used to switch between open and closed states.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/switch',
   devMode: 'proCode',
   configure: {
@@ -16,13 +33,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '开关选中状态',
-            'en-US': 'v-model',
+            'en-US': 'Check status of Switch',
           },
-          tip: '开关选中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '开关选中状态',
+            'en-US': 'Check status of Switch',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'false',
       },
       {
         name: 'loading',
@@ -32,7 +52,11 @@ const meta = {
             'zh-CN': '是否为加载状态',
             'en-US': 'loading',
           },
-          tip: '是否为加载状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为加载状态',
+            'en-US': 'Whether to show loading icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -44,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为禁用状态',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable switch',
           },
-          tip: '是否为禁用状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为禁用状态',
+            'en-US': 'Whether to disable switch',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -58,9 +86,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '开关按钮的尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of switch button',
           },
-          tip: '开关按钮的尺寸，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '开关按钮的尺寸，默认单位为 px',
+            'en-US': 'Size of switch button',
+          },
         },
         setter: [
           {
@@ -79,9 +111,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '打开时的背景色',
-            'en-US': 'activeColor',
+            'en-US': 'Background color when active',
           },
-          tip: '打开时的背景色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '打开时的背景色',
+            'en-US': 'Background color when active',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -93,9 +129,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭时的背景色',
-            'en-US': 'inactiveColor',
+            'en-US': 'Background color when inactive',
           },
-          tip: '关闭时的背景色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭时的背景色',
+            'en-US': 'Background color when inactive',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -106,13 +146,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '打开时对应的值',
-            'en-US': 'activeValue',
+            'en-US': 'Value when active',
           },
-          tip: '打开时对应的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '打开时对应的值',
+            'en-US': 'Value when active',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'true',
       },
       {
         name: 'inactiveValue',
@@ -120,13 +163,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭时对应的值',
-            'en-US': 'inactiveValue',
+            'en-US': 'Value when inactive',
           },
-          tip: '关闭时对应的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭时对应的值',
+            'en-US': 'Value when inactive',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'false',
       },
       {
         name: 'node',
@@ -136,7 +182,11 @@ const meta = {
             'zh-CN': '自定义按钮的内容',
             'en-US': 'node',
           },
-          tip: '自定义按钮的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义按钮的内容',
+            'en-US': 'Custom the content of node',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -154,7 +204,11 @@ const meta = {
             'zh-CN': '自定义开关的背景内容',
             'en-US': 'background',
           },
-          tip: '自定义开关的背景内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义开关的背景内容',
+            'en-US': 'Custom the background of switch',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -171,15 +225,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '开关状态切换时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '开关状态切换时触发',
+            'en-US': 'Emitted when check status changed',
+          },
           template:
-            "onChange(extParams) {\n  // 开关状态切换时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when check status changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Emitted when component is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when component is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -189,7 +251,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '开关',
+      title: {
+        type: 'i18n',
+        'zh-CN': '开关',
+        'en-US': 'Switch',
+      },
       screenshot: './screenshots/switch.webp',
       schema: {
         componentName: 'VanSwitch',

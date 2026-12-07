@@ -6,7 +6,7 @@ import type { IPublicTypeLiveTextEditingConfig } from './'
  */
 export interface IPublicTypeFieldExtraProps {
   /**
-   * 是否必填参数
+   * Whether the prop is required
    */
   isRequired?: boolean
 
@@ -32,12 +32,6 @@ export interface IPublicTypeFieldExtraProps {
   condition?: (target: IPublicModelSettingField) => boolean
 
   /**
-   * 配置当前 prop 是否忽略默认值处理逻辑，如果返回值是 true 引擎不会处理默认值
-   * @returns boolean
-   */
-  ignoreDefaultValue?: (target: IPublicModelSettingField) => boolean
-
-  /**
    * autorun when something change
    */
   autorun?: (target: IPublicModelSettingField) => void
@@ -58,23 +52,23 @@ export interface IPublicTypeFieldExtraProps {
   forceInline?: number
 
   /**
-   * 是否支持变量配置
+   * Whether variable binding is supported
    */
   supportVariable?: boolean
 
   /**
-   * compatiable vision display
+   * how the field is laid out in the settings pane
    */
   display?: 'accordion' | 'inline' | 'block' | 'plain' | 'popup' | 'entry'
 
-  // @todo 这个 omit 是否合理？
+  // @todo is this omit reasonable?
   /**
-   * @todo 待补充文档
+   * @todo add docs
    */
   liveTextEditing?: Omit<IPublicTypeLiveTextEditingConfig, 'propTarget'>
 
   /**
-   * onChange 事件
+   * onChange event
    */
   onChange?: (value: any, field: IPublicModelSettingField) => void
 }

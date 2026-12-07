@@ -2,8 +2,8 @@ import type {
   IPublicApiSetters,
   IPublicModelEditor,
 } from '@cdlab996/lowcode-types'
-import type { IDesigner } from '../designer'
 import type { INode } from '../../document'
+import type { IDesigner } from '../designer'
 import type { ISettingField } from './setting-field'
 
 export interface ISettingEntry {
@@ -12,37 +12,37 @@ export interface ISettingEntry {
   readonly id: string
 
   /**
-   * 同样类型的节点
+   * Nodes of the same type
    */
   readonly isSameComponent: boolean
 
   /**
-   * 一个
+   * Single
    */
   readonly isSingle: boolean
 
   /**
-   * 多个
+   * Multiple
    */
   readonly isMultiple: boolean
 
   /**
-   * 编辑器引用
+   * Editor reference
    */
   readonly editor: IPublicModelEditor
 
   readonly setters: IPublicApiSetters
 
   /**
-   * 取得子项
+   * Get a child item
    */
   get: (propName: string | number) => ISettingField | null
 
   readonly nodes: INode[]
 
-  // @todo 补充 node 定义
+  // @todo add the node definition
   /**
-   * 获取 node 中的第一项
+   * Get the first node
    */
   getNode: () => any
 }

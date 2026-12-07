@@ -1,10 +1,10 @@
-import { camelize } from '@cdlab996/lowcode-vue-core'
+import { camelize } from '@cdlab996/lowcode-protocol'
 import type { ScopedSlot, VNodeData, VNodeDirective } from 'vue/types/vnode'
 
 type AnyComponent = unknown
 type EventHandlers = NonNullable<VNodeData['on']>
 
-const DIRECTIVE = /^v-([\w-]+)(:\w+)?((\.\w+)*)$/
+const DIRECTIVE = /^v-([\w-]+)(?::(\w+))?((?:\.\w+)*)$/
 const EVENT = /^on[A-Z]/
 const PASS_THROUGH = ['attrs', 'domProps', 'nativeOn'] as const
 
@@ -28,11 +28,8 @@ function getDeclaredProps(comp: AnyComponent): Set<string> {
   return new Set(names.map((name: string) => camelize(name)))
 }
 
-// Shape kept from the original adapter: `arg` keeps its leading colon and the
-// modifiers live under `directives`.
 interface NormalizedDirective extends VNodeDirective {
   rawName: string
-  directives: Record<string, boolean>
 }
 
 function toDirective(key: string, value: unknown): NormalizedDirective {
@@ -42,7 +39,7 @@ function toDirective(key: string, value: unknown): NormalizedDirective {
     rawName: key,
     value,
     arg: match[2],
-    directives: (match[3] || '')
+    modifiers: (match[3] || '')
       .split('.')
       .filter((s) => !!s)
       .reduce(
@@ -91,6 +88,9 @@ export function toVNodeData(
       // A declared prop wins over the event and directive conventions
       props[camelize(key)] = value
     } else if (EVENT.test(key)) {
+      // An unbound event arrives as `onXxx: undefined`, or null as the schema
+      // has it; Vue 2 rejects both
+      if (value === undefined || value === null) return
       const name = key.slice(2)
       on[name[0].toLowerCase() + name.slice(1)] = value as EventHandlers[string]
     } else if (DIRECTIVE.test(key)) {

@@ -1,4 +1,4 @@
-import { isObject } from '../../shared'
+import { isObject } from '@cdlab996/lowcode-protocol'
 
 export function deepMerge<TL, TR>(o1: TL, o2: TR): TL & TR {
   if (isObject(o1) && isObject(o2)) {

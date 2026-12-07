@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (backtop); see https://element.eleme.cn/#/zh-CN/component/backtop
 const meta = {
   componentName: 'ElBacktop',
-  title: '回到顶部',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '回到顶部',
+    'en-US': 'Backtop',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '返回页面顶部的操作按钮',
+    'en-US': 'A button to back to top',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/backtop',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '触发滚动的对象',
             'en-US': 'target',
           },
-          tip: '触发滚动的对象',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发滚动的对象',
+            'en-US': 'the target to trigger scroll',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,12 @@ const meta = {
             'zh-CN': '滚动高度达到此参数值才出现',
             'en-US': 'visibilityHeight',
           },
-          tip: '滚动高度达到此参数值才出现',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动高度达到此参数值才出现',
+            'en-US':
+              'the button will not show until the scroll height reaches this value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -43,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '控制其显示位置',
-            'en-US': 'right',
+            'en-US': 'Right distance',
           },
-          tip: '控制其显示位置, 距离页面右边距',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制其显示位置, 距离页面右边距',
+            'en-US': 'right distance',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -57,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '控制其显示位置',
-            'en-US': 'bottom',
+            'en-US': 'Bottom distance',
           },
-          tip: '控制其显示位置, 距离页面底部距离',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制其显示位置, 距离页面底部距离',
+            'en-US': 'bottom distance',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -72,9 +106,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击按钮触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击按钮触发的事件',
+            'en-US': 'triggers when click',
+          },
           template:
-            "onClick(extParams) {\n  // 点击按钮触发的事件\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // triggers when click\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -84,7 +122,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '回到顶部',
+      title: {
+        type: 'i18n',
+        'zh-CN': '回到顶部',
+        'en-US': 'Backtop',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElBacktop',

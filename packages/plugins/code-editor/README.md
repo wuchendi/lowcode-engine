@@ -3,6 +3,17 @@
 Source panel for the LowCode Engine designer: the page's JavaScript and
 `index.css`, as a React class component or a Vue component.
 
+## Install
+
+```bash
+pnpm add @cdlab996/lowcode-plugin-code-editor
+```
+
+Peer dependencies: `@ant-design/icons` (`^6.3.4`), `antd` (`^6.7.2`),
+`react` (`^19.3.1`), `@cdlab996/lowcode-types`.
+
+## Usage
+
 ```ts
 import { plugins } from '@cdlab996/lowcode-engine'
 import CodeEditor from '@cdlab996/lowcode-plugin-code-editor'
@@ -10,10 +21,34 @@ import CodeEditor from '@cdlab996/lowcode-plugin-code-editor'
 await plugins.register(CodeEditor, { framework: 'react' }) // or 'vue2', 'vue3'
 ```
 
+Exports: the plugin (default, plugin name `codeEditor`), `getFramework`,
+`insertBlockCode`, `unsavedCode` and the `BlockCode`, `Framework`,
+`FrameworkName`, `SourceResult` types; `./style.css` holds the panel styles
+(the entry imports it).
+
 On save, the code is read into the root schema (`state`, `methods`,
 `lifeCycles`, `css`) and kept in `meta.originCode`. Code that cannot be read
 is not saved; the panel shows why. Event handlers created from the designer
 (event binding dialog) are added to the code.
+
+## Blocks
+
+`insertBlockCode(framework, material, root, name, { state, functions })`
+returns the page with the code of a block added to its source
+(`Framework.insertBlock`): nothing else in the source changes, and a source
+that cannot be extended throws an `Error` for the user.
+
+- React: `state` becomes the key `name` of the `useState({ ... })` object
+  (added when missing), the functions go to the end of the page function;
+  their `state` / `setState` take the names the page uses.
+- Vue: `const <name> = reactive(state)` and the functions go into `setup()`,
+  which must end with its only `return { ... }`; an Options API page gets a
+  `setup()`.
+
+Emit `codeEditor.insertBlock` with `{ documentId, name, code }` after saving
+such a page: the panel shows the new code, or adds the block to its unsaved
+edits (on save at the latest, when they cannot be read yet). `unsavedCode()`
+is the code of the panel while it has unsaved edits.
 
 ## React
 
@@ -72,4 +107,4 @@ with their initial value when it is a literal (`ref(1)`,
 
 ## License
 
-[MIT](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)
+[AGPL-3.0](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)

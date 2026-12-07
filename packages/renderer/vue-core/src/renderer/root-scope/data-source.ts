@@ -1,6 +1,9 @@
-import { ref } from 'vue'
+import {
+  createDataSourceManager,
+  parseSchema,
+} from '@cdlab996/lowcode-protocol'
+import { ref, shallowReactive } from 'vue'
 import type { RendererProps } from '../base'
-import { createDataSourceManager } from '../data-source'
 import type { RuntimeScope } from '../scope'
 import type { AddToScope } from './scope'
 import type { RootData } from './state'
@@ -19,11 +22,14 @@ export function useRootDataSource(
   const { __schema: schema } = rendererProps
 
   const { dataSource, dataSourceMap, reloadDataSource } =
-    createDataSourceManager(
-      schema.dataSource ?? { list: [], dataHandler: undefined },
+    createDataSourceManager(schema.dataSource ?? { list: [] }, {
+      parse: (value) => parseSchema(value, scope),
+      setState: (state) => Object.assign(scope, state),
+      // The designer host passes null when no handler is registered
+      requestHandlersMap: rendererProps.__requestHandlersMap,
       scope,
-      rendererProps.__requestHandlersMap,
-    )
+      reactive: shallowReactive,
+    })
   for (const key of Object.keys(dataSourceMap)) {
     if (!(key in bindings)) bindings[key] = ref()
   }

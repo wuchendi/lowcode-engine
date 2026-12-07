@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (skeleton); see https://vant-ui.github.io/vant/#/zh-CN/skeleton
 const meta = {
   componentName: 'VanSkeletonAvatar',
-  title: '骨架屏 SkeletonAvatar',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '骨架屏 SkeletonAvatar',
+    'en-US': 'Skeleton SkeletonAvatar',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/skeleton',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '头像占位图大小',
-            'en-US': 'avatarSize',
+            'en-US': 'Size of avatar placeholder',
           },
-          tip: '头像占位图大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '头像占位图大小',
+            'en-US': 'Size of avatar placeholder',
+          },
         },
         setter: [
           {
@@ -37,9 +53,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '头像占位图形状',
-            'en-US': 'avatarShape',
+            'en-US': 'Shape of avatar placeholder',
           },
-          tip: '头像占位图形状，可选值为 square',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '头像占位图形状，可选值为 square',
+            'en-US': 'Shape of avatar placeholder, can be set to square',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +77,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '骨架屏 SkeletonAvatar',
+      title: {
+        type: 'i18n',
+        'zh-CN': '骨架屏 SkeletonAvatar',
+        'en-US': 'Skeleton SkeletonAvatar',
+      },
       screenshot: './screenshots/skeleton-avatar.webp',
       schema: {
         componentName: 'VanSkeletonAvatar',

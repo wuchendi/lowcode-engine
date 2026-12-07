@@ -1,24 +1,23 @@
-import React from 'react'
-import type { ReactInstance, ContextType } from 'react'
-import {
+import { findDOMNode } from '@cdlab996/lowcode-utils'
+import type { ContextType, ReactInstance } from 'react'
+import React, {
   Component,
-  PureComponent,
-  createElement,
   createContext,
+  createElement,
   forwardRef,
+  PureComponent,
 } from 'react'
 import ReactDOM from 'react-dom'
-import type { types } from '@cdlab996/lowcode-renderer-core'
+import type { types } from './core'
 import {
   adapter,
-  pageRendererFactory,
-  componentRendererFactory,
-  blockRendererFactory,
   addonRendererFactory,
-  tempRendererFactory,
+  blockRendererFactory,
+  componentRendererFactory,
+  pageRendererFactory,
   rendererFactory,
-} from '@cdlab996/lowcode-renderer-core'
-import { findDOMNode } from '@cdlab996/lowcode-utils'
+  tempRendererFactory,
+} from './core'
 
 window.React = React
 ;(window as any).ReactDom = ReactDOM

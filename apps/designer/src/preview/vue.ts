@@ -5,6 +5,7 @@ import {
   LOCALES,
   renderPreviewNav,
 } from '@cdlab996/lowcode-plugin-project/runtime'
+import { AssetLoader } from '@cdlab996/lowcode-protocol'
 import type * as LowcodeVue from '@cdlab996/lowcode-vue3'
 import { runtime, runtimeFiles } from '../runtime'
 import { loadScript } from './load-script'
@@ -12,13 +13,9 @@ import { loadScript } from './load-script'
 void (async () => {
   await loadScript(runtimeFiles.vue!)
   await loadScript(runtimeFiles.renderer)
-  const {
-    AssetLoader,
-    buildComponents,
-    getAdapter,
-    lowCodeComponent,
-    Renderer,
-  } = (window as unknown as { LCVueRenderer: typeof LowcodeVue }).LCVueRenderer
+  const { buildComponents, getAdapter, lowCodeComponent, Renderer } = (
+    window as unknown as { LCVueRenderer: typeof LowcodeVue }
+  ).LCVueRenderer
 
   const saved = await createLocalProjectStorage(
     window.localStorage,

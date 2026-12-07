@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (menu); see https://element.eleme.cn/#/zh-CN/component/menu
 const meta = {
   componentName: 'ElMenuItem',
-  title: '导航菜单 MenuItem',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '导航菜单 MenuItem',
+    'en-US': 'NavMenu MenuItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/menu',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '唯一标志',
-            'en-US': 'index',
+            'en-US': 'Unique identification',
           },
-          tip: '唯一标志',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '唯一标志',
+            'en-US': 'unique identification',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'route',
-            'en-US': 'route',
+            'en-US': 'Vue Router object',
           },
-          tip: 'Vue Router 路径对象',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Vue Router 路径对象',
+            'en-US': 'Vue Router object',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -42,9 +62,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -66,8 +90,12 @@ const meta = {
   },
   snippets: [
     {
-      title: '导航菜单 MenuItem',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '导航菜单 MenuItem',
+        'en-US': 'NavMenu MenuItem',
+      },
+      screenshot: './screenshots/menu-item.webp',
       schema: {
         componentName: 'ElMenuItem',
         props: {},

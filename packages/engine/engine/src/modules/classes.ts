@@ -1,3 +1,4 @@
+export { Node as InnerNode } from '@cdlab996/lowcode-designer'
 export {
   DocumentModel,
   History,
@@ -12,4 +13,3 @@ export {
   Skeleton,
   SkeletonItem,
 } from '@cdlab996/lowcode-shell'
-export { Node as InnerNode } from '@cdlab996/lowcode-designer'

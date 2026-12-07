@@ -1,14 +1,14 @@
 import '../../fixtures/window'
 import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../../src/project/project'
-import type { DocumentModel } from '../../../src/document/document-model'
-import { Designer } from '../../../src/designer/designer'
-import DragResizeEngine from '../../../src/builtin-simulator/bem-tools/drag-resize-engine'
-import formSchema from '../../fixtures/schema/form'
 import { createEvent, fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import DragResizeEngine from '../../../src/builtin-simulator/bem-tools/drag-resize-engine'
+import { Designer } from '../../../src/designer/designer'
+import type { DocumentModel } from '../../../src/document/document-model'
+import type { Project } from '../../../src/project/project'
+import formSchema from '../../fixtures/schema/form'
 
-describe('DragResizeEngine 测试', () => {
+describe('DragResizeEngine', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -133,7 +133,7 @@ describe('DragResizeEngine 测试', () => {
 
     const offFrom = resizeEngine.from(document, 'e', mockBoostFn)
 
-    // TODO: 想办法 mock 一个 iframe.currentDocument
+    // TODO: find a way to mock iframe.currentDocument
     fireEvent.mouseDown(document, { clientX: 100, clientY: 100 })
   })
 })

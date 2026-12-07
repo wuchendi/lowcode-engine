@@ -1,7 +1,7 @@
 # @cdlab996/lowcode-vue3
 
 LowCode Engine renderer and designer simulator for **Vue 3**: the Vue 3
-adapter on top of [`@cdlab996/lowcode-vue-core`](../core), re-exporting the
+adapter on top of [`@cdlab996/lowcode-vue-core`](../vue-core), re-exporting the
 core API with the adapter installed. Same API as `@cdlab996/lowcode-vue2`;
 only the peer Vue and vue-router versions differ.
 
@@ -43,7 +43,8 @@ getAdapter().mount(
 ```
 
 `buildComponents` reads the libraries from `window`, so load the material
-scripts first (`AssetLoader` does it from the asset `urls`).
+scripts first (`AssetLoader` of `@cdlab996/lowcode-protocol` does it from
+the asset `urls`).
 [`apps/designer/src/preview/vue.ts`](../../../apps/designer/src/preview/vue.ts) is a
 complete preview page.
 
@@ -61,9 +62,9 @@ Renderer props: `schema`, `components`, `scope`, `designMode`, `device`,
 
 ## Peer dependencies
 
-`vue` ^3.5.0 and `vue-router` ^4.2.0 || ^5.0.0 (the simulator's in-memory router; the
+`vue` ^3.5.47 and `vue-router` ^5.6.1 (the simulator's in-memory router; the
 `./runtime` entry does not import it).
 
 ## License
 
-[MIT](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)
+[AGPL-3.0](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)

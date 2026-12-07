@@ -31,7 +31,7 @@ export class JSONComp extends PureComponent<JSONProps, JSONState> {
     return (
       <div className={className} style={{ width: '100%', height: 150 }}>
         <MonacoEditor
-          theme="vs-vision"
+          theme="vs"
           value={(value ?? '') as string}
           language="json"
           onChange={this.handleEditorChange}

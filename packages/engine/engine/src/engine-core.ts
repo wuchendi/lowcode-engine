@@ -1,36 +1,6 @@
 /* eslint-disable max-len */
 /* eslint-disable no-param-reassign */
 
-import { createElement } from 'react'
-import type { ReactElement } from 'react'
-import type { ThemeConfig } from 'antd'
-import { App, ConfigProvider } from 'antd'
-import enUS from 'antd/es/locale/en_US'
-import zhCN from 'antd/es/locale/zh_CN'
-import { flushSync } from 'react-dom'
-import type { Root } from 'react-dom/client'
-import { createRoot } from 'react-dom/client'
-import type { IEditor } from '@cdlab996/lowcode-editor-core'
-import {
-  commonEvent,
-  Editor,
-  engineConfig,
-  globalContext,
-  globalLocale,
-  Command as InnerCommand,
-  Hotkey as InnerHotkey,
-  Setters as InnerSetters,
-} from '@cdlab996/lowcode-editor-core'
-import type {
-  IPublicApiPlugins,
-  IPublicApiWorkspace,
-  IPublicModelDocumentModel,
-  IPublicModelPluginContext,
-  IPublicTypeDisposable,
-  IPublicTypeEngineOptions,
-  IPublicTypePluginMeta,
-} from '@cdlab996/lowcode-types'
-import { IPublicEnumPluginRegisterLevel } from '@cdlab996/lowcode-types'
 import type {
   IDesigner,
   ILowCodePluginContextApiAssembler,
@@ -38,23 +8,29 @@ import type {
   PluginPreference,
 } from '@cdlab996/lowcode-designer'
 import { Designer, LowCodePluginManager } from '@cdlab996/lowcode-designer'
+import type { IEditor } from '@cdlab996/lowcode-editor-core'
+import {
+  commonEvent,
+  Editor,
+  Event,
+  engineConfig,
+  globalContext,
+  globalLocale,
+  Command as InnerCommand,
+  Hotkey as InnerHotkey,
+  Setters as InnerSetters,
+} from '@cdlab996/lowcode-editor-core'
 import {
   Skeleton as InnerSkeleton,
   registerDefaults,
   Workbench,
 } from '@cdlab996/lowcode-editor-skeleton'
-import type { IWorkspace } from '@cdlab996/lowcode-workspace'
-import {
-  Workspace as InnerWorkspace,
-  Workbench as WorkSpaceWorkbench,
-} from '@cdlab996/lowcode-workspace'
 import {
   Canvas,
   Command,
   Common,
   CommonUI,
   Config,
-  Event,
   Hotkey,
   Logger,
   Material,
@@ -62,30 +38,45 @@ import {
   Project,
   Setters,
   Skeleton,
-  Workspace,
 } from '@cdlab996/lowcode-shell'
+import type {
+  IPublicApiPlugins,
+  IPublicModelDocumentModel,
+  IPublicModelPluginContext,
+  IPublicTypeEngineOptions,
+  IPublicTypePluginMeta,
+} from '@cdlab996/lowcode-types'
 import { designerAntdConfig, isPlainObject } from '@cdlab996/lowcode-utils'
+import type { ThemeConfig } from 'antd'
+import { App, ConfigProvider } from 'antd'
+import enUS from 'antd/es/locale/en_US'
+import zhCN from 'antd/es/locale/zh_CN'
+import type { ReactElement } from 'react'
+import { createElement } from 'react'
+import { flushSync } from 'react-dom'
+import type { Root } from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import './modules/live-editing'
-import * as classes from './modules/classes'
-import symbols from './modules/symbols'
-import { componentMetaParser } from './inner-plugins/component-meta-parser'
-import { defaultPanelRegistry } from './inner-plugins/default-panel-registry'
-import { shellModelFactory } from './modules/shell-model-factory'
-import { builtinHotkey } from './inner-plugins/builtin-hotkey'
-import { defaultContextMenu } from './inner-plugins/default-context-menu'
 import { CommandPlugin } from '@cdlab996/lowcode-plugin-command'
 import { OutlinePlugin } from '@cdlab996/lowcode-plugin-outline-pane'
+import { builtinHotkey } from './inner-plugins/builtin-hotkey'
+import { componentMetaParser } from './inner-plugins/component-meta-parser'
+import { defaultContextMenu } from './inner-plugins/default-context-menu'
+import { defaultPanelRegistry } from './inner-plugins/default-panel-registry'
+import * as classes from './modules/classes'
+import { shellModelFactory } from './modules/shell-model-factory'
+import symbols from './modules/symbols'
 
-export * from './modules/skeleton-types'
 export * from './modules/designer-types'
 export * from './modules/lowcode-types'
+export * from './modules/skeleton-types'
 
 async function registryInnerPlugin(
   designer: IDesigner,
   editor: IEditor,
   plugins: IPublicApiPlugins,
-): Promise<IPublicTypeDisposable> {
-  // 注册一批内置插件
+): Promise<void> {
+  // Register the built-in plugins
   const componentMetaParserPlugin = componentMetaParser(designer)
   const defaultPanelRegistryPlugin = defaultPanelRegistry(editor)
   await plugins.register(OutlinePlugin, {}, { autoInit: true })
@@ -95,27 +86,11 @@ async function registryInnerPlugin(
   await plugins.register(registerDefaults, {}, { autoInit: true })
   await plugins.register(defaultContextMenu)
   await plugins.register(CommandPlugin, {})
-
-  return () => {
-    plugins.delete(OutlinePlugin.pluginName)
-    plugins.delete(componentMetaParserPlugin.pluginName)
-    plugins.delete(defaultPanelRegistryPlugin.pluginName)
-    plugins.delete(builtinHotkey.pluginName)
-    plugins.delete(registerDefaults.pluginName)
-    plugins.delete(defaultContextMenu.pluginName)
-    plugins.delete(CommandPlugin.pluginName)
-  }
 }
 
-const innerWorkspace: IWorkspace = new InnerWorkspace(
-  registryInnerPlugin,
-  shellModelFactory,
-)
-const workspace: IPublicApiWorkspace = new Workspace(innerWorkspace)
 const editor = new Editor()
 globalContext.register(editor, Editor)
 globalContext.register(editor, 'editor')
-globalContext.register(innerWorkspace, 'workspace')
 
 const engineContext: Partial<ILowCodePluginContextPrivate> = {}
 
@@ -130,7 +105,7 @@ const { project: innerProject } = designer
 const innerHotkey = new InnerHotkey()
 const hotkey = new Hotkey(innerHotkey)
 const project = new Project(innerProject)
-const skeleton = new Skeleton(innerSkeleton, 'any', false)
+const skeleton = new Skeleton(innerSkeleton, 'any')
 const innerSetters = new InnerSetters()
 const setters = new Setters(innerSetters)
 const innerCommand = new InnerCommand()
@@ -161,7 +136,7 @@ const pluginContextApiAssembler: ILowCodePluginContextApiAssembler = {
   ) => {
     context.hotkey = hotkey
     context.project = project
-    context.skeleton = new Skeleton(innerSkeleton, pluginName, false)
+    context.skeleton = new Skeleton(innerSkeleton, pluginName)
     context.setters = setters
     context.material = material
     const eventPrefix = meta?.eventPrefix || 'common'
@@ -175,7 +150,6 @@ const pluginContextApiAssembler: ILowCodePluginContextApiAssembler = {
       level: 'warn',
       bizName: `plugin:${pluginName}`,
     })
-    context.workspace = workspace
     context.commonUI = commonUI
     context.command = new Command(
       innerCommand,
@@ -184,8 +158,6 @@ const pluginContextApiAssembler: ILowCodePluginContextApiAssembler = {
         commandScope,
       },
     )
-    context.registerLevel = IPublicEnumPluginRegisterLevel.Default
-    context.isPluginRegisteredInWorkspace = false
     editor.set('pluginContext', context)
   },
 }
@@ -204,7 +176,6 @@ engineContext.event = event
 engineContext.logger = logger
 engineContext.hotkey = hotkey
 engineContext.common = common
-engineContext.workspace = workspace
 engineContext.canvas = canvas
 engineContext.commonUI = commonUI
 engineContext.command = command
@@ -223,7 +194,6 @@ export {
   project,
   setters,
   skeleton,
-  workspace,
 }
 // declare this is open-source version
 export const isOpenSource = true
@@ -288,7 +258,7 @@ function mount(element: ReactElement) {
 export const version: string = VERSION_PLACEHOLDER
 engineConfig.set('ENGINE_VERSION', version)
 
-const pluginPromise = registryInnerPlugin(designer, editor, plugins)
+registryInnerPlugin(designer, editor, plugins)
 
 export async function init(
   container?: HTMLElement,
@@ -312,28 +282,6 @@ export async function init(
     }
   }
   engineConfig.setEngineOptions(engineOptions as any)
-
-  if (options && options.enableWorkspaceMode) {
-    const disposeFun = await pluginPromise
-    disposeFun && disposeFun()
-    mount(
-      createElement(WorkSpaceWorkbench, {
-        workspace: innerWorkspace,
-        // skeleton: workspace.skeleton,
-        className: 'engine-main',
-        topAreaItemClassName: 'engine-actionitem',
-      }),
-    )
-    innerWorkspace.enableAutoOpenFirstWindow = engineConfig.get(
-      'enableAutoOpenFirstWindow',
-      true,
-    )
-    innerWorkspace.setActive(true)
-    innerWorkspace.initWindow()
-    innerHotkey.activate(false)
-    await innerWorkspace.plugins.init(pluginPreference)
-    return
-  }
 
   await plugins.init(pluginPreference as any)
 

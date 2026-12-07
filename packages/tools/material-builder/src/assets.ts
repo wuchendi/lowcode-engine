@@ -48,12 +48,13 @@ export function createAssets(input: AssetsInput): string {
       .replace(/{name}/g, npmInfo.package ?? '')
       .replace(/{origin}/g, origin)
       .replace(/{version}/g, npmInfo.version ?? '')
+  const base = input.localBaseUrl || currentBaseUrl
+  // Without a base URL the files are addressed relative to assets.json,
+  // which is written next to them.
   const resolveUrl = (file: string) =>
-    joinUrl(
-      fill(input.localBaseUrl || currentBaseUrl),
-      input.localBaseUrl ? '' : input.relativePath,
-      file,
-    )
+    base
+      ? joinUrl(fill(base), input.localBaseUrl ? '' : input.relativePath, file)
+      : `./${file}`
 
   const assets = {
     version: npmInfo.version ?? '',

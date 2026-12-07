@@ -2,11 +2,11 @@ import type {
   IDocumentModel as InnerDocumentModel,
   IHistory as InnerHistory,
 } from '@cdlab996/lowcode-designer'
-import { documentSymbol, historySymbol } from '../symbols'
 import type {
   IPublicModelHistory,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
+import { documentSymbol, historySymbol } from '../symbols'
 
 export class History implements IPublicModelHistory {
   private readonly [documentSymbol]: InnerDocumentModel
@@ -20,7 +20,7 @@ export class History implements IPublicModelHistory {
   }
 
   /**
-   * 历史记录跳转到指定位置
+   * Go to the given position in history
    * @param cursor
    */
   go(cursor: number): void {
@@ -28,28 +28,28 @@ export class History implements IPublicModelHistory {
   }
 
   /**
-   * 历史记录后退
+   * Step back in history
    */
   back(): void {
     this[historySymbol].back()
   }
 
   /**
-   * 历史记录前进
+   * Step forward in history
    */
   forward(): void {
     this[historySymbol].forward()
   }
 
   /**
-   * 保存当前状态
+   * Save the current state
    */
   savePoint(): void {
     this[historySymbol].savePoint()
   }
 
   /**
-   * 当前是否是「保存点」，即是否有状态变更但未保存
+   * Whether this is the save point, i.e. whether there are unsaved state changes
    * @returns
    */
   isSavePoint(): boolean {
@@ -57,7 +57,7 @@ export class History implements IPublicModelHistory {
   }
 
   /**
-   * 获取 state，判断当前是否为「可回退」、「可前进」的状态
+   * Get the state, telling whether undo / redo is possible
    * @returns
    */
   getState(): number {
@@ -65,7 +65,7 @@ export class History implements IPublicModelHistory {
   }
 
   /**
-   * 监听 state 变更事件
+   * Listen to state change events
    * @param func
    * @returns
    */
@@ -74,7 +74,7 @@ export class History implements IPublicModelHistory {
   }
 
   /**
-   * 监听历史记录游标位置变更事件
+   * Listen to history cursor change events
    * @param func
    * @returns
    */

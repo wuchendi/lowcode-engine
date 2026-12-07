@@ -1,5 +1,5 @@
-import { isI18NObject } from './is-object'
 import { get } from 'lodash'
+import { isI18NObject } from './is-object'
 export function isUseI18NSetter(prototype: any, propName: string) {
   const configure = prototype?.options?.configure
   if (Array.isArray(configure)) {
@@ -51,7 +51,7 @@ export function arrShallowEquals(arr1: any[], arr2: any[]): boolean {
 }
 
 /**
- * 判断当前 meta 是否从 vc prototype 转换而来
+ * Whether the meta was converted from a vc prototype
  * @param meta
  */
 export function executePendingFn(fn: () => void, timeout: number = 2000) {

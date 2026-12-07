@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (button); see https://element.eleme.cn/#/zh-CN/component/button
 const meta = {
   componentName: 'ElButton',
-  title: '按钮',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '按钮',
+    'en-US': 'Button',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '常用的操作按钮。',
+    'en-US': 'Commonly used button.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/button',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '尺寸',
-            'en-US': 'size',
+            'en-US': 'Button size',
           },
-          tip: '尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '尺寸',
+            'en-US': 'button size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -47,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '类型',
-            'en-US': 'type',
+            'en-US': 'Button type',
           },
-          tip: '类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型',
+            'en-US': 'button type',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -92,7 +117,11 @@ const meta = {
             'zh-CN': '是否朴素按钮',
             'en-US': 'plain',
           },
-          tip: '是否朴素按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否朴素按钮',
+            'en-US': "determine whether it's a plain button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -106,7 +135,11 @@ const meta = {
             'zh-CN': '是否圆角按钮',
             'en-US': 'round',
           },
-          tip: '是否圆角按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否圆角按钮',
+            'en-US': "determine whether it's a round button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -120,7 +153,11 @@ const meta = {
             'zh-CN': '是否圆形按钮',
             'en-US': 'circle',
           },
-          tip: '是否圆形按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否圆形按钮',
+            'en-US': "determine whether it's a circle button",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -132,9 +169,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否加载中状态',
-            'en-US': 'loading',
+            'en-US': "Determine whether it's loading",
           },
-          tip: '是否加载中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否加载中状态',
+            'en-US': "determine whether it's loading",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -146,9 +187,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用状态',
-            'en-US': 'disabled',
+            'en-US': 'Disable the button',
           },
-          tip: '是否禁用状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用状态',
+            'en-US': 'disable the button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -160,16 +205,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类名',
-            'en-US': 'icon',
+            'en-US': 'Icon class name',
           },
-          tip: '图标类名',
-        },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'element',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类名',
+            'en-US': 'icon class name',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -180,7 +234,11 @@ const meta = {
             'zh-CN': '是否默认聚焦',
             'en-US': 'autofocus',
           },
-          tip: '是否默认聚焦',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否默认聚焦',
+            'en-US': "same as native button's autofocus",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -194,7 +252,11 @@ const meta = {
             'zh-CN': '原生 type 属性',
             'en-US': 'nativeType',
           },
-          tip: '原生 type 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 type 属性',
+            'en-US': "same as native button's type",
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -225,7 +287,11 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
@@ -237,7 +303,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '按钮',
+      title: {
+        type: 'i18n',
+        'zh-CN': '按钮',
+        'en-US': 'Button',
+      },
       screenshot: './screenshots/button.webp',
       schema: {
         componentName: 'ElButton',

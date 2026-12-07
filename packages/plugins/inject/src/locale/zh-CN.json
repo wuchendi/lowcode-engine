@@ -1,0 +1,7 @@
+{
+  "component": "组件：",
+  "designerPlugin": "设计器插件：",
+  "injectedComponents": "成功注入以下组件",
+  "injectedPlugins": "成功注入以下插件",
+  "setter": "setter："
+}

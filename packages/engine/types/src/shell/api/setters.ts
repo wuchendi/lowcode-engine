@@ -7,7 +7,6 @@ import type {
 
 export interface IPublicApiSetters {
   /**
-   * 获取指定 setter
    * get setter by type
    * @param type
    * @returns
@@ -15,7 +14,6 @@ export interface IPublicApiSetters {
   getSetter(type: string): IPublicTypeRegisteredSetter | null
 
   /**
-   * 获取已注册的所有 settersMap
    * get map of all registered setters
    * @returns
    */
@@ -27,7 +25,6 @@ export interface IPublicApiSetters {
   >
 
   /**
-   * 注册一个 setter
    * register a setter
    * @param typeOrMaps
    * @param setter

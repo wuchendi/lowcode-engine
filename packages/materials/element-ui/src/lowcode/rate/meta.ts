@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (rate); see https://element.eleme.cn/#/zh-CN/component/rate
 const meta = {
   componentName: 'ElRate',
-  title: '评分',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '评分',
+    'en-US': 'Rate',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '评分组件',
+    'en-US': 'Used for rating',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/rate',
   devMode: 'proCode',
   configure: {
@@ -16,13 +33,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'max',
@@ -30,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最大分值',
-            'en-US': 'max',
+            'en-US': 'Max rating score',
           },
-          tip: '最大分值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大分值',
+            'en-US': 'max rating score',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -44,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为只读',
-            'en-US': 'disabled',
+            'en-US': 'Whether Rate is read-only',
           },
-          tip: '是否为只读',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为只读',
+            'en-US': 'whether Rate is read-only',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -60,7 +88,11 @@ const meta = {
             'zh-CN': '是否允许半选',
             'en-US': 'allowHalf',
           },
-          tip: '是否允许半选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许半选',
+            'en-US': 'whether picking half start is allowed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -74,7 +106,12 @@ const meta = {
             'zh-CN': '低分和中等分数的界限值',
             'en-US': 'lowThreshold',
           },
-          tip: '低分和中等分数的界限值，值本身被划分在低分中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '低分和中等分数的界限值，值本身被划分在低分中',
+            'en-US':
+              'threshold value between low and medium level. The value itself will be included in low level',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -88,7 +125,12 @@ const meta = {
             'zh-CN': '高分和中等分数的界限值',
             'en-US': 'highThreshold',
           },
-          tip: '高分和中等分数的界限值，值本身被划分在高分中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '高分和中等分数的界限值，值本身被划分在高分中',
+            'en-US':
+              'threshold value between medium and high level. The value itself will be included in high level',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -100,11 +142,27 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'icon 的颜色',
-            'en-US': 'colors',
+            'en-US': 'Colors for icons',
           },
-          tip: 'icon 的颜色。若传入数组，共有 3 个元素，为 3 个分段所对应的颜色；若传入对象，可自定义分段，键名为分段的界限值，键值为对应的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'icon 的颜色。若传入数组，共有 3 个元素，为 3 个分段所对应的颜色；若传入对象，可自定义分段，键名为分段的界限值，键值为对应的颜色',
+            'en-US':
+              'colors for icons. If array, it should have 3 elements, each of which corresponds with a score level, else if object, the key should be threshold value between two levels, and the value should be corresponding color',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'ColorSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -113,9 +171,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '未选中 icon 的颜色',
-            'en-US': 'voidColor',
+            'en-US': 'Color of unselected icons',
           },
-          tip: '未选中 icon 的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '未选中 icon 的颜色',
+            'en-US': 'color of unselected icons',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -129,7 +191,11 @@ const meta = {
             'zh-CN': 'disabledVoidColor',
             'en-US': 'disabledVoidColor',
           },
-          tip: '只读时未选中 icon 的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '只读时未选中 icon 的颜色',
+            'en-US': 'color of unselected read-only icons',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -141,11 +207,32 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'icon 的类名',
-            'en-US': 'iconClasses',
+            'en-US': 'Class names of icons',
           },
-          tip: 'icon 的类名。若传入数组，共有 3 个元素，为 3 个分段所对应的类名；若传入对象，可自定义分段，键名为分段的界限值，键值为对应的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'icon 的类名。若传入数组，共有 3 个元素，为 3 个分段所对应的类名；若传入对象，可自定义分段，键名为分段的界限值，键值为对应的类名',
+            'en-US':
+              'class names of icons. If array, ot should have 3 elements, each of which corresponds with a score level, else if object, the key should be threshold value between two levels, and the value should be corresponding icon class',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'CIconSetter',
+                props: {
+                  library: 'element',
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -156,9 +243,23 @@ const meta = {
             'zh-CN': '未选中 icon 的类名',
             'en-US': 'voidIconClass',
           },
-          tip: '未选中 icon 的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '未选中 icon 的类名',
+            'en-US': 'class name of unselected icons',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'el-icon-star-off',
       },
@@ -170,9 +271,23 @@ const meta = {
             'zh-CN': 'disabledVoidIconClass',
             'en-US': 'disabledVoidIconClass',
           },
-          tip: '只读时未选中 icon 的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '只读时未选中 icon 的类名',
+            'en-US': 'class name of unselected read-only icons',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'el-icon-star-on',
       },
@@ -182,9 +297,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示辅助文字',
-            'en-US': 'showText',
+            'en-US': 'Whether to display texts',
           },
-          tip: '是否显示辅助文字，若为真，则会从 texts 数组中选取当前分数对应的文字内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否显示辅助文字，若为真，则会从 texts 数组中选取当前分数对应的文字内容',
+            'en-US': 'whether to display texts',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -198,7 +318,12 @@ const meta = {
             'zh-CN': '是否显示当前分数',
             'en-US': 'showScore',
           },
-          tip: '是否显示当前分数，show-score 和 show-text 不能同时为真',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示当前分数，show-score 和 show-text 不能同时为真',
+            'en-US':
+              'whether to display current score. show-score and show-text cannot be true at the same time',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -210,9 +335,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '辅助文字的颜色',
-            'en-US': 'textColor',
+            'en-US': 'Color of texts',
           },
-          tip: '辅助文字的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '辅助文字的颜色',
+            'en-US': 'color of texts',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -224,11 +353,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '辅助文字数组',
-            'en-US': 'texts',
+            'en-US': 'Text array',
           },
-          tip: '辅助文字数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '辅助文字数组',
+            'en-US': 'text array',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -237,9 +380,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '分数显示模板',
-            'en-US': 'scoreTemplate',
+            'en-US': 'Score template',
           },
-          tip: '分数显示模板',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分数显示模板',
+            'en-US': 'score template',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -251,9 +398,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '分值改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '分值改变时触发',
+            'en-US': 'Triggers when rate value is changed',
+          },
           template:
-            "onChange(extParams) {\n  // 分值改变时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Triggers when rate value is changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -263,7 +414,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '评分',
+      title: {
+        type: 'i18n',
+        'zh-CN': '评分',
+        'en-US': 'Rate',
+      },
       screenshot: './screenshots/rate.webp',
       schema: {
         componentName: 'ElRate',

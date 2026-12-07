@@ -5,33 +5,33 @@ export interface IPublicModelSettingTopEntry<
   SettingField = IPublicModelSettingField,
 > {
   /**
-   * 返回所属的节点实例
+   * Get the node instance this entry belongs to
    */
   get node(): Node | null
 
   /**
-   * 获取子级属性对象
+   * Get a child prop object
    * @param propName
    * @returns
    */
   get(propName: string | number): SettingField | null
 
   /**
-   * 获取指定 propName 的值
+   * Get the value of the given propName
    * @param propName
    * @returns
    */
   getPropValue(propName: string | number): any
 
   /**
-   * 设置指定 propName 的值
+   * Set the value of the given propName
    * @param propName
    * @param value
    */
   setPropValue(propName: string | number, value: any): void
 
   /**
-   * 清除指定 propName 的值
+   * Clear the value of the given propName
    * @param propName
    */
   clearPropValue(propName: string | number): void

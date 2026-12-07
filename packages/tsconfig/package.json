@@ -9,6 +9,6 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/tsconfig"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>"
 }

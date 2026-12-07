@@ -1,3 +1,11 @@
+import {
+  action,
+  computed,
+  intl,
+  makeObservable,
+  observableRef,
+  untracked,
+} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeCustomView,
   IPublicTypeDisposable,
@@ -8,22 +16,13 @@ import type {
   IPublicTypeSetValueOptions,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
-import { Transducer } from './utils'
-import { SettingPropEntry } from './setting-prop-entry'
 import {
-  action,
-  computed,
-  intl,
-  makeObservable,
-  untracked,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
-import {
-  cloneDeep,
   isCustomView,
   isDynamicSetter,
   isJSExpression,
+  isPlainObject,
 } from '@cdlab996/lowcode-utils'
+import { SettingPropEntry } from './setting-prop-entry'
 import type { ISettingTopEntry } from './setting-top-entry'
 
 function getSettingFieldCollectorKey(
@@ -41,16 +40,19 @@ function getSettingFieldCollectorKey(
   return path.join('.')
 }
 
+const isField = (
+  entry: ISettingTopEntry | ISettingField,
+): entry is ISettingField => entry instanceof SettingField
+
+const isStructure = (value: unknown): value is Record<string | number, any> =>
+  Array.isArray(value) || isPlainObject(value)
+
 export class SettingField extends SettingPropEntry {
   readonly isSettingField = true
 
   readonly isRequired: boolean
 
-  readonly transducer: Transducer
-
   private _config: IPublicTypeFieldConfig
-
-  private hotValue: any
 
   parent: ISettingTopEntry | ISettingField
 
@@ -87,7 +89,6 @@ export class SettingField extends SettingPropEntry {
       _expanded: observableRef,
       setter: computed,
       setValue: action,
-      setMiniAppDataSourceValue: action,
       setHotValue: action,
     })
     const { title, items, setter, extraProps, ...rest } = config
@@ -109,9 +110,6 @@ export class SettingField extends SettingPropEntry {
     if (this.type !== 'group' && settingFieldCollector && config.name) {
       settingFieldCollector(getSettingFieldCollectorKey(parent, config), this)
     }
-
-    // compatiable old config
-    this.transducer = new Transducer(this, { setter })
   }
 
   get setter(): IPublicTypeSetterType | null {
@@ -166,7 +164,7 @@ export class SettingField extends SettingPropEntry {
     this._items = []
   }
 
-  // 创建子配置项，通常用于 object/array 类型数据
+  // Create child setting items, usually for object/array data
   createField(config: IPublicTypeFieldConfig): ISettingField {
     this.settingFieldCollector?.(
       getSettingFieldCollectorKey(this.parent, config),
@@ -179,26 +177,48 @@ export class SettingField extends SettingPropEntry {
     this.disposeItems()
   }
 
-  // ======= compatibles for vision ======
-
-  getConfig<K extends keyof IPublicTypeFieldConfig>(
-    configName?: K,
-  ): IPublicTypeFieldConfig[K] | IPublicTypeFieldConfig {
-    if (configName) {
-      return this.config[configName]
+  /**
+   * What the field shows while it has no value: its part of the default its
+   * parent shows, or its own default. A function makes up a value to write,
+   * which nothing has before.
+   */
+  getDefaultValue(): any {
+    let { parent } = this
+    while (isField(parent) && parent.isGroup) parent = parent.parent
+    if (isField(parent) && this.name != null) {
+      const value = parent.getValue()
+      const shown = value === undefined ? parent.getDefaultValue() : undefined
+      if (isStructure(shown) && shown[this.name] !== undefined) {
+        return shown[this.name]
+      }
     }
-    return this._config
+    const value = super.getDefaultValue()
+    return typeof value === 'function' ? undefined : value
   }
 
-  getItems(
-    filter?: (item: ISettingField | IPublicTypeCustomView) => boolean,
-  ): Array<ISettingField | IPublicTypeCustomView> {
-    return this._items.filter((item) => {
-      if (filter) {
-        return filter(item)
-      }
-      return true
-    })
+  /**
+   * Writes the object or list this field shows by default, as a part of it is
+   * about to be edited: the rest of what is shown stays.
+   */
+  private keepShownDefault() {
+    if (isField(this.parent)) this.parent.keepShownDefault()
+    if (this.isGroup) return
+    const value = this.getDefaultValue()
+    if (!isStructure(value)) return
+    const path = this.path.join('.')
+    for (const node of this.nodes) {
+      if (node.getPropValue(path) === undefined) node.setPropValue(path, value)
+    }
+  }
+
+  setPropValue(propName: string | number, value: any) {
+    this.keepShownDefault()
+    super.setPropValue(propName, value)
+  }
+
+  clearPropValue(propName: string | number) {
+    this.keepShownDefault()
+    super.clearPropValue(propName)
   }
 
   setValue(
@@ -214,34 +234,7 @@ export class SettingField extends SettingPropEntry {
     super.setValue(val, false, false, extraOptions)
   }
 
-  getHotValue(): any {
-    if (this.hotValue) {
-      return this.hotValue
-    }
-    // avoid View modify
-    let v = cloneDeep(this.getMockOrValue())
-    if (v == null) {
-      v = this.extraProps.defaultValue
-    }
-    return this.transducer.toHot(v)
-  }
-
-  /* istanbul ignore next */
-  setMiniAppDataSourceValue(data: any, options?: any) {
-    this.hotValue = data
-    const v = this.transducer.toNative(data)
-    this.setValue(v, false, false, options)
-    // dirty fix list setter
-    if (Array.isArray(data) && data[0] && data[0].__sid__) {
-      return
-    }
-
-    this.valueChange()
-  }
-
-  setHotValue(data: any, options?: IPublicTypeSetValueOptions) {
-    this.hotValue = data
-    const value = this.transducer.toNative(data)
+  setHotValue(value: any, options?: IPublicTypeSetValueOptions) {
     if (options) {
       options.fromSetHotValue = true
     } else {
@@ -277,7 +270,7 @@ export class SettingField extends SettingPropEntry {
     }
 
     // dirty fix list setter
-    if (Array.isArray(data) && data[0] && data[0].__sid__) {
+    if (Array.isArray(value) && value[0] && value[0].__sid__) {
       return
     }
 

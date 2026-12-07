@@ -1,12 +1,7 @@
 import type {
   AssetPackage,
+  FrameworkOptions,
   GeneratedProject,
-  VueVersion,
-} from '@cdlab996/lowcode-code-generator'
-import {
-  generateProject,
-  materialPackages,
-  toZip,
 } from '@cdlab996/lowcode-code-generator'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
@@ -18,6 +13,7 @@ import type { Intl } from './locale'
 const LANGUAGES: Record<string, string> = {
   vue: 'html',
   js: 'javascript',
+  jsx: 'javascript',
   json: 'json',
   css: 'css',
   html: 'html',
@@ -47,7 +43,22 @@ const styles = {
   code: { flex: 1, minWidth: 0 },
 } satisfies Record<string, React.CSSProperties>
 
-function download(files: Record<string, string>, name: string) {
+let generator: Promise<
+  typeof import('@cdlab996/lowcode-code-generator')
+> | null = null
+
+/** The generator (and fflate) load on first use, outside the designer's main chunk. */
+function loadGenerator() {
+  generator ??= import('@cdlab996/lowcode-code-generator').catch((error) => {
+    // Another click retries the load
+    generator = null
+    throw error
+  })
+  return generator
+}
+
+async function download(files: Record<string, string>, name: string) {
+  const { toZip } = await loadGenerator()
   const blob = new Blob([toZip(files) as BlobPart], { type: 'application/zip' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
@@ -60,15 +71,15 @@ function download(files: Record<string, string>, name: string) {
 
 export interface GeneratorButtonProps {
   ctx: IPublicModelPluginContext
-  vue: VueVersion
+  framework: FrameworkOptions
   name: string
   intl: Intl
 }
 
-/** 出码: generates the project of the current schema, previews it and downloads it. */
+/** Code generation: generates the project of the current schema, previews it and downloads it. */
 export function GeneratorButton({
   ctx,
-  vue,
+  framework,
   name,
   intl,
 }: GeneratorButtonProps) {
@@ -79,11 +90,17 @@ export function GeneratorButton({
   const generate = async () => {
     setLoading(true)
     try {
+      const { generateProject, materialPackages } = await loadGenerator()
       const assets = (ctx.material.getAssets()?.packages ??
         []) as AssetPackage[]
       const result = await generateProject(
         ctx.project.exportSchema(IPublicEnumTransformStage.Save),
-        { vue, packages: await materialPackages(assets), name, format: true },
+        {
+          ...framework,
+          packages: await materialPackages(assets),
+          name,
+          format: true,
+        },
       )
       const paths = Object.keys(result.files)
       setCurrent(
@@ -108,7 +125,12 @@ export function GeneratorButton({
         {intl('Generate')}
       </Button>
       <Modal
-        title={intl('DialogTitle', { version: vue === 2 ? '2.7' : '3' })}
+        title={intl('DialogTitle', {
+          framework:
+            framework.framework === 'react'
+              ? 'React'
+              : `Vue ${framework.vue === 2 ? '2.7' : '3'}`,
+        })}
         open={!!project}
         width="90vw"
         centered
@@ -116,7 +138,7 @@ export function GeneratorButton({
         footer={
           <Button
             type="primary"
-            onClick={() => project && download(project.files, name)}
+            onClick={() => project && void download(project.files, name)}
           >
             {intl('DownloadZip')}
           </Button>
@@ -155,9 +177,8 @@ export function GeneratorButton({
                 ))}
               </ul>
               <div style={styles.code}>
-                {/* one editor, one model per file: no editor disposed while it loads */}
+                {/* one editor for every file: none disposed while it loads */}
                 <MonacoEditor
-                  path={current}
                   value={project.files[current] ?? ''}
                   language={
                     LANGUAGES[current.split('.').pop() ?? ''] ?? 'plaintext'

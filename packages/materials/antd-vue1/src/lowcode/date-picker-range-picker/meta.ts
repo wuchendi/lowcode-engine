@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (date-picker); see https://1x.antdv.com/components/date-picker-cn/
 const meta = {
   componentName: 'ADatePickerRangePicker',
-  title: '日期选择框 RangePicker',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '日期选择框 RangePicker',
+    'en-US': 'DatePicker RangePicker',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/date-picker-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认日期',
-            'en-US': 'defaultValue',
+            'en-US': 'To set default date',
           },
-          tip: '默认日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认日期',
+            'en-US': 'to set default date',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -31,7 +47,11 @@ const meta = {
             'zh-CN': '默认面板日期',
             'en-US': 'defaultPickerValue',
           },
-          tip: '默认面板日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认面板日期',
+            'en-US': 'to set default picker date',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -44,7 +64,11 @@ const meta = {
             'zh-CN': '不可选择的时间',
             'en-US': 'disabledTime',
           },
-          tip: '不可选择的时间',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '不可选择的时间',
+            'en-US': 'to specify the time that cannot be selected',
+          },
         },
         setter: [
           {
@@ -76,7 +100,11 @@ const meta = {
             'zh-CN': '展示的日期格式',
             'en-US': 'format',
           },
-          tip: '展示的日期格式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示的日期格式',
+            'en-US': 'to set the date format',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -89,19 +117,13 @@ const meta = {
             'zh-CN': '预设时间范围快捷选择',
             'en-US': 'ranges',
           },
-          tip: '预设时间范围快捷选择',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预设时间范围快捷选择',
+            'en-US': 'preseted ranges for quick selection',
+          },
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'FunctionSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {
@@ -112,7 +134,11 @@ const meta = {
             'zh-CN': '在面板中添加额外的页脚',
             'en-US': 'renderExtraFooter',
           },
-          tip: '在面板中添加额外的页脚',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在面板中添加额外的页脚',
+            'en-US': 'render extra footer in panel by setting a scoped slot',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -128,10 +154,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置分隔符',
-            'en-US': 'separator',
+            'zh-CN': '分隔符',
+            'en-US': 'Separator between inputs',
           },
-          tip: '设置分隔符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置分隔符',
+            'en-US': 'set separator between inputs',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -144,7 +174,11 @@ const meta = {
             'zh-CN': '增加时间选择功能',
             'en-US': 'showTime',
           },
-          tip: '增加时间选择功能',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '增加时间选择功能',
+            'en-US': 'to provide an additional time selection',
+          },
         },
         setter: [
           {
@@ -162,9 +196,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '日期',
-            'en-US': 'v-model',
+            'en-US': 'To set date',
           },
-          tip: '日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '日期',
+            'en-US': 'to set date',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -176,21 +214,35 @@ const meta = {
       events: [
         {
           name: 'onCalendarChange',
-          description: '待选日期发生变化的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '待选日期发生变化的回调',
+            'en-US':
+              'a callback function, can be executed when the start time or the end time of the range is changing',
+          },
           template:
-            "onCalendarChange(extParams) {\n  // 待选日期发生变化的回调\n  console.log('onCalendarChange', extParams)\n}",
+            "onCalendarChange(extParams) {\n  // a callback function, can be executed when the start time or the end time of the range is changing\n  console.log('onCalendarChange', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '日期范围发生变化的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '日期范围发生变化的回调',
+            'en-US':
+              'a callback function, can be executed when the selected time is changing',
+          },
           template:
-            "onChange(extParams) {\n  // 日期范围发生变化的回调\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // a callback function, can be executed when the selected time is changing\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onOk',
-          description: '点击确定按钮的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击确定按钮的回调',
+            'en-US': 'callback when click ok button',
+          },
           template:
-            "onOk(extParams) {\n  // 点击确定按钮的回调\n  console.log('onOk', extParams)\n}",
+            "onOk(extParams) {\n  // callback when click ok button\n  console.log('onOk', extParams)\n}",
         },
       ],
       loop: true,
@@ -200,7 +252,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '日期选择框 RangePicker',
+      title: {
+        type: 'i18n',
+        'zh-CN': '日期选择框 RangePicker',
+        'en-US': 'DatePicker RangePicker',
+      },
       screenshot: './screenshots/date-picker-range-picker.webp',
       schema: {
         componentName: 'ADatePickerRangePicker',

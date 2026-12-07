@@ -1,19 +1,19 @@
 import '../fixtures/window'
 import { Editor, globalContext, Setters } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../src/project/project'
-import type { DocumentModel } from '../../src/document/document-model'
-import { Designer } from '../../src/designer/designer'
-import { Dragon } from '../../src/designer/dragon'
-import formSchema from '../fixtures/schema/form'
-import buttonMetadata from '../fixtures/component-metadata/button'
-import divMetadata from '../fixtures/component-metadata/div'
-import { delayObxTick } from '../utils'
-import { fireEvent } from '@testing-library/react'
 import {
   IPublicEnumDragObjectType,
   IPublicEnumTransformStage,
 } from '@cdlab996/lowcode-types'
+import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../src/designer/designer'
+import { Dragon } from '../../src/designer/dragon'
+import type { DocumentModel } from '../../src/document/document-model'
+import type { Project } from '../../src/project/project'
+import buttonMetadata from '../fixtures/component-metadata/button'
+import divMetadata from '../fixtures/component-metadata/div'
+import formSchema from '../fixtures/schema/form'
+import { delayObxTick } from '../utils'
 
 const mockNode = {
   internalToShellNode() {
@@ -21,7 +21,7 @@ const mockNode = {
   },
 }
 
-describe('Designer 测试', () => {
+describe('Designer', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -80,13 +80,13 @@ describe('Designer 测试', () => {
         new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
       )
 
-      fireEvent.mouseMove(document, { clientX: 108, clientY: 108 })
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 108, clientY: 108 })
       expect(dragStartMockFn).toHaveBeenCalledTimes(1)
       expect(dragStartMockFn2).toHaveBeenCalledTimes(1)
       expect(dragMockFn).toHaveBeenCalledTimes(1)
       expect(dragMockFn2).toHaveBeenCalledTimes(1)
 
-      fireEvent.mouseMove(document, { clientX: 110, clientY: 110 })
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 110, clientY: 110 })
       expect(dragMockFn).toHaveBeenCalledTimes(2)
       expect(dragMockFn2).toHaveBeenCalledTimes(2)
 
@@ -156,13 +156,13 @@ describe('Designer 测试', () => {
         new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
       )
 
-      fireEvent.mouseMove(document, { clientX: 108, clientY: 108 })
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 108, clientY: 108 })
       expect(dragStartMockFn).toHaveBeenCalledTimes(1)
       expect(dragStartMockFn2).toHaveBeenCalledTimes(1)
       expect(dragMockFn).toHaveBeenCalledTimes(1)
       expect(dragMockFn2).toHaveBeenCalledTimes(1)
 
-      fireEvent.mouseMove(document, { clientX: 110, clientY: 110 })
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 110, clientY: 110 })
       expect(dragMockFn).toHaveBeenCalledTimes(2)
       expect(dragMockFn2).toHaveBeenCalledTimes(2)
 
@@ -202,7 +202,7 @@ describe('Designer 测试', () => {
   })
 
   it('addPropsReducer / transformProps', () => {
-    // 没有相应的 reducer
+    // No matching reducer
     expect(
       designer.transformProps(
         { num: 1 },
@@ -210,7 +210,7 @@ describe('Designer 测试', () => {
         IPublicEnumTransformStage.Init,
       ),
     ).toEqual({ num: 1 })
-    // props 是数组
+    // props is an array
     expect(
       designer.transformProps(
         [{ num: 1 }],
@@ -310,7 +310,7 @@ describe('Designer 测试', () => {
   })
 
   it('setProps', () => {
-    // 第一次设置 props
+    // First props update
     const initialProps = {
       simulatorComponent: { isSimulatorComp: true },
       simulatorProps: { designMode: 'design' },
@@ -338,7 +338,7 @@ describe('Designer 测试', () => {
     expect(designer.get('suspensed')).toBeTruthy()
     expect(designer.get('xxx')).toBeUndefined()
 
-    // 第二次设置 props
+    // Second props update
     const updatedProps = {
       simulatorComponent: { isSimulatorComp2: true },
       simulatorProps: { designMode: 'live' },
@@ -359,7 +359,7 @@ describe('Designer 测试', () => {
     } = (designer as any).props
     expect(others2).toEqual(updatedProps)
 
-    // 第三次设置 props，跟第二次值一样，for 覆盖率测试
+    // Third props update, same value as the second, for coverage
     const updatedProps2 = updatedProps
     designer.setProps(updatedProps2)
 
@@ -380,9 +380,8 @@ describe('Designer 测试', () => {
     designer.createComponentMeta({
       componentName: 'Div',
       title: '容器',
-      docUrl:
-        'http://gitlab.alibaba-inc.com/vision-components/vc-block/blob/master/README.md',
-      devMode: 'procode',
+      docUrl: 'https://example.com/README.md',
+      devMode: 'proCode',
       tags: ['布局'],
     })
 
@@ -393,9 +392,8 @@ describe('Designer 测试', () => {
     designer.createComponentMeta({
       componentName: 'Div',
       title: '容器',
-      docUrl:
-        'http://gitlab.alibaba-inc.com/vision-components/vc-block/blob/master/README.md',
-      devMode: 'procode',
+      docUrl: 'https://example.com/README.md',
+      devMode: 'proCode',
       tags: ['布局'],
     })
 
@@ -418,8 +416,7 @@ describe('Designer 测试', () => {
           {
             componentName: 'Div2',
             title: '容器',
-            docUrl:
-              'http://gitlab.alibaba-inc.com/vision-components/vc-block/blob/master/README.md',
+            docUrl: 'https://example.com/README.md',
             devMode: 'proCode',
             tags: ['布局'],
           },

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   deriveFields,
   fromFormValues,
@@ -7,6 +7,8 @@ import {
   switchValue,
   toFormValues,
 } from '../src/utils/form-schema'
+
+vi.mock('@cdlab996/lowcode-engine', () => import('./engine-mock'))
 
 const fetchType = { type: 'fetch', schema: undefined as never }
 const mtopType = {

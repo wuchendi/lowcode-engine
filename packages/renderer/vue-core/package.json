@@ -16,13 +16,12 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/renderer/vue-core"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
     "./runtime": "./src/runtime.ts",
-    "./schema": "./src/shared/schema.ts",
     "./designer": "./src/shared/designer-environment.ts",
     "./simulator.css": "./src/simulator/simulator.css"
   },
@@ -36,6 +35,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "intl-messageformat": "catalog:renderer"
   },
@@ -63,10 +63,6 @@
       "./runtime": {
         "types": "./dist/runtime.d.mts",
         "default": "./dist/runtime.mjs"
-      },
-      "./schema": {
-        "types": "./dist/schema.d.mts",
-        "default": "./dist/schema.mjs"
       },
       "./designer": {
         "types": "./dist/designer.d.mts",

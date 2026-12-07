@@ -1,4 +1,3 @@
-import type { INode } from '../document/node/node'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   createModuleEventBus,
@@ -10,6 +9,7 @@ import type {
   IPublicTypeActiveTarget,
 } from '@cdlab996/lowcode-types'
 import { isNode } from '@cdlab996/lowcode-utils'
+import type { INode } from '../document/node/node'
 
 export interface IActiveTracker
   extends Omit<IPublicModelActiveTracker, 'track' | 'onChange' | 'target'> {

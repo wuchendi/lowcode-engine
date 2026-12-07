@@ -15,7 +15,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/engine/shell"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
@@ -40,8 +40,7 @@
     "@cdlab996/lowcode-editor-core": "workspace:*",
     "@cdlab996/lowcode-editor-skeleton": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
-    "@cdlab996/lowcode-utils": "workspace:*",
-    "@cdlab996/lowcode-workspace": "workspace:*"
+    "@cdlab996/lowcode-utils": "workspace:*"
   },
   "devDependencies": {
     "@cdlab996/lowcode-tsconfig": "workspace:*",

@@ -1,15 +1,15 @@
-import type { ComponentType, FunctionComponent, ReactNode } from 'react'
-import { createElement, forwardRef } from 'react'
 import type {
   IPublicTypeComponentSchema,
   IPublicTypeNpmInfo,
   IPublicTypeProjectSchema,
 } from '@cdlab996/lowcode-types'
-import { isESModule } from './is-es-module'
-import { acceptsRef, isReactComponent, wrapReactClass } from './is-react'
-import { isObject } from './is-object'
+import type { ComponentType, FunctionComponent, ReactNode } from 'react'
+import { createElement, forwardRef } from 'react'
 import { isLowcodeProjectSchema } from './check-types'
 import { isComponentSchema } from './check-types/is-component-schema'
+import { isESModule } from './is-es-module'
+import { isObject } from './is-object'
+import { acceptsRef, isReactComponent, wrapReactClass } from './is-react'
 
 type Component = ComponentType<any> | object
 interface LibraryMap {
@@ -89,8 +89,8 @@ function findComponent(
 }
 
 /**
- * 判断是否是一个混合组件，即 components 是一个对象，对象值是 React 组件
- * 示例：
+ * Whether this is a mixin component, i.e. components is an object whose values are React components
+ * Example:
  * {
  *    Button: ReactNode,
  *    Text: ReactNode,

@@ -1,8 +1,6 @@
-import EventEmitter from 'events'
+import { EventEmitter } from './event-emitter'
 
 let instance: AppHelper | null = null
-
-EventEmitter.defaultMaxListeners = 100
 
 export class AppHelper extends EventEmitter {
   static getInstance = () => {

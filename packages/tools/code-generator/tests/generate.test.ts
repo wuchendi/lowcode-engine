@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { Parser } from 'acorn'
 import { strFromU8, unzipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import { compileScript, compileTemplate, parse } from 'vue/compiler-sfc'
@@ -27,6 +29,7 @@ function compileErrors(file: string, source: string) {
 
 describe('generateProject (Vue 3)', async () => {
   const { files, warnings } = await generateProject(project, {
+    framework: 'vue',
     vue: 3,
     packages,
   })
@@ -40,6 +43,7 @@ describe('generateProject (Vue 3)', async () => {
         'package.json',
         'src/App.vue',
         'src/components/card.vue',
+        'src/lowcode/data-source.js',
         'src/lowcode/index.js',
         'src/lowcode/project.js',
         'src/main.js',
@@ -58,12 +62,51 @@ describe('generateProject (Vue 3)', async () => {
       'vue-router': '5.6.1',
     })
     expect(pkg.devDependencies).toHaveProperty('@vitejs/plugin-vue')
+    expect(pkg).not.toHaveProperty('overrides')
     expect(files['src/main.js']).toContain("import 'vant/lib/index.css'")
     expect(files['src/App.vue']).toContain('<router-view')
     expect(files['src/router.js']).toContain("path: '/about'")
     // Material libraries may have build scripts pnpm would refuse to skip
     expect(files['pnpm-workspace.yaml']).toContain('strictDepBuilds: false')
     expect(files['vite.config.js']).not.toContain('less')
+  })
+
+  it('gives ant-design-vue 1 the moment build it can read', async () => {
+    const schema = {
+      ...project,
+      componentsTree: [
+        {
+          componentName: 'Page',
+          fileName: '/',
+          children: [{ componentName: 'ADatePicker' }],
+        },
+      ],
+    } as unknown as typeof project
+    const config = async (vue: 2 | 3, version: string) => {
+      const { files } = await generateProject(schema, {
+        framework: 'vue',
+        vue,
+        packages: [
+          {
+            package: 'antd-material',
+            codegen: {
+              exports: {
+                ADatePicker: {
+                  package: 'ant-design-vue',
+                  exportName: 'DatePicker',
+                },
+              },
+              styles: [],
+              dependencies: { 'ant-design-vue': version },
+            },
+          },
+        ],
+      })
+      return files['vite.config.js']
+    }
+    const alias = "{ find: /^moment$/, replacement: 'moment/moment.js' }"
+    expect(await config(2, '1.7.8')).toContain(alias)
+    expect(await config(3, '4.2.6')).not.toContain('moment')
   })
 
   it('resolves webpack-style imports of less styles', async () => {
@@ -73,7 +116,11 @@ describe('generateProject (Vue 3)', async () => {
         codegen: { ...packages[0].codegen!, styles: ['vant/lib/index.less'] },
       },
     ]
-    const { files } = await generateProject(project, { vue: 3, packages: less })
+    const { files } = await generateProject(project, {
+      framework: 'vue',
+      vue: 3,
+      packages: less,
+    })
     expect(JSON.parse(files['package.json']).devDependencies).toHaveProperty(
       'less',
     )
@@ -91,7 +138,7 @@ describe('generateProject (Vue 3)', async () => {
     )
     expect(home).toContain('Click &quot;me&quot; &lt;now>')
     expect(home).toMatch(
-      /<template v-if="visible">\s*<div v-for="\(row, i\) in list" :key="i">/,
+      /<template v-if="visible">\s*<div v-for="\(row, i\) in \(Array\.isArray\(list\) \? list : \[\]\)" :key="i">/,
     )
     expect(home).toContain('{{ row.name }}')
     expect(home).toMatch(
@@ -133,6 +180,35 @@ describe('generateProject (Vue 3)', async () => {
     expect(files['src/lowcode/project.js']).toContain('"hello": "你好"')
   })
 
+  it('writes the page context as ES modules importing only vue and each other', () => {
+    for (const file of Object.keys(files).filter((f) =>
+      f.startsWith('src/lowcode/'),
+    )) {
+      const program = Parser.parse(files[file], {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+      }) as unknown as {
+        body: { type: string; source?: { value: string } | null }[]
+      }
+      const sources = program.body
+        .filter((node) => node.source)
+        .map((node) => node.source!.value)
+      for (const source of sources) {
+        expect(source === 'vue' || source.startsWith('./')).toBe(true)
+      }
+    }
+    expect(files['src/lowcode/index.js']).toContain(
+      "import { createDataSourceManager } from './data-source'",
+    )
+    // The protocol package's self-contained data source core, as built
+    expect(files['src/lowcode/data-source.js']).toBe(
+      readFileSync(
+        new URL('../../../protocol/dist/data-source.mjs', import.meta.url),
+        'utf8',
+      ),
+    )
+  })
+
   it('reports what it cannot export', () => {
     expect(warnings).toEqual([
       expect.stringContaining('Mystery'),
@@ -150,7 +226,11 @@ describe('generateProject (Vue 3)', async () => {
 })
 
 describe('generateProject (Vue 2.7)', async () => {
-  const { files } = await generateProject(project, { vue: 2, packages })
+  const { files } = await generateProject(project, {
+    framework: 'vue',
+    vue: 2,
+    packages,
+  })
 
   it('writes a Vue 2.7 project', () => {
     const pkg = JSON.parse(files['package.json'])
@@ -158,6 +238,13 @@ describe('generateProject (Vue 2.7)', async () => {
     expect(pkg.dependencies['vue-router']).toBe('3.6.5')
     expect(pkg.devDependencies).toHaveProperty('@vitejs/plugin-vue2')
     expect(pkg.devDependencies).toHaveProperty('esbuild')
+    // npm and pnpm install the plugin with a Vite newer than it declares
+    expect(pkg.overrides).toEqual({
+      '@vitejs/plugin-vue2': { vite: '$vite' },
+    })
+    expect(files['pnpm-workspace.yaml']).toContain(
+      '"@vitejs/plugin-vue2>vite": "8"',
+    )
     expect(files['pnpm-workspace.yaml']).toContain('esbuild: true')
     expect(files['pnpm-workspace.yaml']).toContain('strictDepBuilds: false')
     expect(files['src/main.js']).toContain('new Vue(')
@@ -174,6 +261,7 @@ describe('generateProject (Vue 2.7)', async () => {
 describe('formatting and zip', () => {
   it('formats the files with prettier', async () => {
     const { files, warnings } = await generateProject(project, {
+      framework: 'vue',
       vue: 3,
       packages,
       format: true,
@@ -187,7 +275,11 @@ describe('formatting and zip', () => {
   })
 
   it('zips the files', async () => {
-    const { files } = await generateProject(project, { vue: 3, packages })
+    const { files } = await generateProject(project, {
+      framework: 'vue',
+      vue: 3,
+      packages,
+    })
     const zip = toZip(files)
     expect(strFromU8(unzipSync(zip)['package.json'])).toBe(
       files['package.json'],
@@ -204,7 +296,11 @@ describe('file names', () => {
         { componentName: 'Page', fileName: '/user/list', children: [] },
       ],
     } as unknown as typeof project
-    const { files } = await generateProject(schema, { vue: 3, packages })
+    const { files } = await generateProject(schema, {
+      framework: 'vue',
+      vue: 3,
+      packages,
+    })
     expect(files['src/pages/index.vue']).toBeDefined()
     expect(files['src/pages/user-list.vue']).toBeDefined()
   })
@@ -238,6 +334,7 @@ describe('directives the designer canvas provides', () => {
 
   it('registers v-loading from Element UI (Vue 2.7)', async () => {
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 2,
       packages,
     })
@@ -258,6 +355,7 @@ describe('directives the designer canvas provides', () => {
 
   it('registers v-loading from Element Plus (Vue 3)', async () => {
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 3,
       packages,
     })
@@ -290,6 +388,7 @@ describe('without componentsMap', () => {
       ],
     } as unknown as typeof project
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 3,
       packages,
     })
@@ -322,6 +421,7 @@ describe('componentsMap entries without a package', () => {
       ],
     } as unknown as typeof project
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 3,
       packages,
     })
@@ -369,6 +469,7 @@ describe('sub-components in the manifests', () => {
       },
     ]
     const { files, warnings } = await generateProject(schema, {
+      framework: 'vue',
       vue: 2,
       packages: antd,
     })
@@ -378,4 +479,224 @@ describe('sub-components in the manifests', () => {
     expect(page).toContain('const ASelectOption = ASelect.Option')
     expect(page).toMatch(/components: \{[^}]*ASelectOption/)
   })
+})
+
+describe('Fragment', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [{ devMode: 'lowCode', componentName: 'span' }],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        state: { list: [1, 2] },
+        children: [
+          {
+            componentName: 'Fragment',
+            children: [{ componentName: 'span', children: 'a' }],
+          },
+          {
+            componentName: 'Fragment',
+            loop: { type: 'JSExpression', value: 'this.list' },
+            children: [{ componentName: 'span', children: 'b' }],
+          },
+        ],
+      },
+    ],
+  } as unknown as typeof project
+
+  it.each([2, 3] as const)(
+    'renders the children inline, with <template> for a loop (Vue %i)',
+    async (vue) => {
+      const { files, warnings } = await generateProject(schema, {
+        framework: 'vue',
+        vue,
+        packages,
+      })
+      const page = files['src/pages/index.vue']
+      expect(warnings).toEqual([])
+      expect(page).not.toContain('Fragment')
+      expect(page).toMatch(
+        vue === 3
+          ? /<template v-for="\(item, index\) in [^"]+" :key="index">/
+          : /<template v-for="\(item, index\) in [^"]+">/,
+      )
+      expect(compileErrors('src/pages/index.vue', page)).toEqual([])
+    },
+  )
+})
+
+describe('falsy literal loops', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [{ devMode: 'lowCode', componentName: 'span' }],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        children: [0, false, ''].map((loop) => ({
+          componentName: 'span',
+          loop,
+          children: 'once',
+        })),
+      },
+    ],
+  } as unknown as typeof project
+
+  it.each([{ framework: 'vue', vue: 3 }, { framework: 'react' }] as const)(
+    'render the node once, without a loop ($framework)',
+    async (options) => {
+      const { files, warnings } = await generateProject(schema, {
+        ...options,
+        packages,
+      })
+      expect(warnings).toEqual([])
+      const page = Object.entries(files).find(([path]) =>
+        path.startsWith('src/pages/'),
+      )![1]
+      expect(page).not.toMatch(/v-for|\.map\(/)
+      expect(page.match(/<span>once<\/span>/g)).toHaveLength(3)
+    },
+  )
+})
+
+describe('text whitespace', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [{ devMode: 'lowCode', componentName: 'span' }],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        state: { name: 'Ada' },
+        children: [
+          {
+            componentName: 'span',
+            children: [
+              'Hello ',
+              { type: 'JSExpression', value: 'this.name' },
+              ' <and> }} ',
+            ],
+          },
+        ],
+      },
+    ],
+  } as unknown as typeof project
+
+  it.each([false, true])(
+    'keeps significant whitespace (formatted: %s)',
+    async (format) => {
+      const { files, warnings } = await generateProject(schema, {
+        framework: 'vue',
+        vue: 3,
+        packages,
+        format,
+      })
+      const page = files['src/pages/index.vue']
+      expect(warnings).toEqual([])
+      expect(page.replace(/'/g, '"')).toContain(
+        '<span>{{ "Hello " }}{{ name }}{{ " \\u003cand> \\u007d\\u007d " }}</span>',
+      )
+      expect(compileErrors('src/pages/index.vue', page)).toEqual([])
+    },
+  )
+})
+
+describe('components named like reserved tags', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        children: [
+          { componentName: 'Text', props: { text: 'a' } },
+          { componentName: 'Text', children: 'b' },
+          { componentName: 'LcText' },
+          { componentName: 'div' },
+        ],
+      },
+    ],
+  } as unknown as typeof project
+  const lib = [
+    {
+      package: 'lib-materials',
+      codegen: {
+        exports: {
+          Text: { package: 'lib', exportName: 'Text' },
+          LcText: { package: 'lib', exportName: 'LcText' },
+        },
+        styles: [],
+        dependencies: { lib: '1.0.0' },
+      },
+    },
+  ]
+
+  it.each([2, 3] as const)(
+    'registers and uses an alias (Vue %s)',
+    async (vue) => {
+      const { files, warnings } = await generateProject(schema, {
+        framework: 'vue',
+        vue,
+        packages: lib,
+        format: false,
+      })
+      expect(warnings).toEqual([])
+      const page = files['src/pages/index.vue']
+      // `LcText` is another component of the file: the alias is numbered
+      expect(page).toContain('<LcText2 text="a" />')
+      expect(page).toContain('<LcText2>b</LcText2>')
+      expect(page).toContain('<LcText />')
+      expect(page).toContain('<div />')
+      expect(page).not.toMatch(/<Text\b/)
+      expect(page).toContain("import { Text as LcText2, LcText } from 'lib'")
+      expect(page).toContain('components: { LcText2, LcText }')
+      expect(compileErrors('src/pages/index.vue', page)).toEqual([])
+    },
+  )
+})
+
+describe('named slots next to text', () => {
+  const schema = {
+    version: '1.0.0',
+    componentsMap: [],
+    componentsTree: [
+      {
+        componentName: 'Page',
+        fileName: '/',
+        children: [
+          {
+            componentName: 'VanTabs',
+            props: {
+              title: {
+                type: 'JSSlot',
+                value: [{ componentName: 'span', children: 'a' }, 'b'],
+              },
+            },
+            children: 'c',
+          },
+        ],
+      },
+    ],
+  } as unknown as typeof project
+
+  it.each([false, true])(
+    'carries no whitespace around the slot text (formatted: %s)',
+    async (format) => {
+      const { files, warnings } = await generateProject(schema, {
+        framework: 'vue',
+        vue: 2,
+        packages,
+        format,
+      })
+      expect(warnings).toEqual([])
+      const page = files['src/pages/index.vue']
+      // prettier breaks lines inside the tags, never between text and slot
+      expect(page).toContain(
+        '>c<template #title><span>a</span>b</template></VanTabs',
+      )
+      expect(compileErrors('src/pages/index.vue', page)).toEqual([])
+    },
+  )
 })

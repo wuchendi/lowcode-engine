@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (barrage); see https://vant-ui.github.io/vant/#/zh-CN/barrage
 const meta = {
   componentName: 'VanBarrage',
-  title: '弹幕',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '弹幕',
+    'en-US': 'Barrage',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '实现观看视频时弹出的评论性字幕功能。请升级 vant 到 >= 4.4.0 版本来使用该组件。',
+    'en-US':
+      'To realize the critical subtitle function when watching the video. Please upgrade vant to >= v4.4.0 before using this component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/barrage',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹幕数据',
-            'en-US': 'v-model',
+            'en-US': 'Barrage data',
           },
-          tip: '弹幕数据',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹幕数据',
+            'en-US': 'Barrage data',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -31,7 +54,11 @@ const meta = {
             'zh-CN': '是否自动播放弹幕',
             'en-US': 'autoPlay',
           },
-          tip: '是否自动播放弹幕',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动播放弹幕',
+            'en-US': 'Whether to play the bullet screen automatically',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -45,7 +72,11 @@ const meta = {
             'zh-CN': '弹幕文字行数',
             'en-US': 'rows',
           },
-          tip: '弹幕文字行数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹幕文字行数',
+            'en-US': 'The number of lines of text',
+          },
         },
         setter: [
           {
@@ -66,7 +97,11 @@ const meta = {
             'zh-CN': '弹幕文字区域顶部间距',
             'en-US': 'top',
           },
-          tip: '弹幕文字区域顶部间距，单位 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹幕文字区域顶部间距，单位 px',
+            'en-US': 'Spacing between the top of the barrage area, unit px',
+          },
         },
         setter: [
           {
@@ -85,9 +120,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹幕文字滑过容器的时间',
-            'en-US': 'duration',
+            'en-US': 'Text animation duration',
           },
-          tip: '弹幕文字滑过容器的时间，单位 ms',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹幕文字滑过容器的时间，单位 ms',
+            'en-US': 'Text animation duration, unit ms',
+          },
         },
         setter: [
           {
@@ -106,9 +145,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹幕动画延时',
-            'en-US': 'delay',
+            'en-US': 'Barrage animation delay',
           },
-          tip: '弹幕动画延时，单位 ms',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹幕动画延时，单位 ms',
+            'en-US': 'Barrage animation delay, unit ms',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -128,7 +171,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '弹幕',
+      title: {
+        type: 'i18n',
+        'zh-CN': '弹幕',
+        'en-US': 'Barrage',
+      },
       screenshot: './screenshots/barrage.webp',
       schema: {
         componentName: 'VanBarrage',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (drawer); see https://antdv.com/components/drawer-cn
 const meta = {
   componentName: 'ADrawer',
-  title: '抽屉',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '抽屉',
+    'en-US': 'Drawer',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '屏幕边缘滑出的浮层面板。',
+    'en-US': 'A panel which slides in from the edge of the screen.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://antdv.com/components/drawer-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': 'autofocus',
             'en-US': 'autofocus',
           },
-          tip: '抽屉展开后是否将焦点切换至其 Dom 节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '抽屉展开后是否将焦点切换至其 Dom 节点',
+            'en-US': 'Whether Drawer should get focused after open',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': 'bodyStyle',
             'en-US': 'bodyStyle',
           },
-          tip: '可用于设置 Drawer 内容部分的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可用于设置 Drawer 内容部分的样式',
+            'en-US': 'Style of the drawer content part',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +68,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示左上角的关闭按钮',
-            'en-US': 'closable',
+            'en-US': 'Whether a close',
           },
-          tip: '是否显示左上角的关闭按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示左上角的关闭按钮',
+            'en-US':
+              'Whether a close (x) button is visible on top left of the Drawer dialog or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -57,17 +87,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义关闭图标',
-            'en-US': 'closeIcon',
+            'en-US': 'Custom close icon',
           },
-          tip: '自定义关闭图标',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义关闭图标',
+            'en-US': 'Custom close icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -78,7 +122,11 @@ const meta = {
             'zh-CN': 'contentWrapperStyle',
             'en-US': 'contentWrapperStyle',
           },
-          tip: '可用于设置 Drawer 包裹内容部分的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '可用于设置 Drawer 包裹内容部分的样式',
+            'en-US': 'Style of the drawer wrapper of content part',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -91,7 +139,12 @@ const meta = {
             'zh-CN': 'destroyOnClose',
             'en-US': 'destroyOnClose',
           },
-          tip: '关闭时销毁 Drawer 里的子元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭时销毁 Drawer 里的子元素',
+            'en-US':
+              'Whether to unmount child components on closing drawer or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -105,7 +158,11 @@ const meta = {
             'zh-CN': '抽屉右上角的操作区域',
             'en-US': 'extra',
           },
-          tip: '抽屉右上角的操作区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '抽屉右上角的操作区域',
+            'en-US': 'Extra actions area at corner',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -122,9 +179,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '抽屉的页脚',
-            'en-US': 'footer',
+            'en-US': 'The footer for Drawer',
           },
-          tip: '抽屉的页脚',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '抽屉的页脚',
+            'en-US': 'The footer for Drawer',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -143,7 +204,11 @@ const meta = {
             'zh-CN': '抽屉页脚部件的样式',
             'en-US': 'footerStyle',
           },
-          tip: '抽屉页脚部件的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '抽屉页脚部件的样式',
+            'en-US': 'Style of the drawer footer part',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -156,7 +221,11 @@ const meta = {
             'zh-CN': '预渲染 Drawer 内元素',
             'en-US': 'forceRender',
           },
-          tip: '预渲染 Drawer 内元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预渲染 Drawer 内元素',
+            'en-US': 'Prerender Drawer component forcely',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -170,7 +239,12 @@ const meta = {
             'zh-CN': 'getContainer',
             'en-US': 'getContainer',
           },
-          tip: '指定 Drawer 挂载的节点，**并在容器内展现** | () => HTMLElement | Selectors',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '指定 Drawer 挂载的节点，**并在容器内展现** | () => HTMLElement | Selectors',
+            'en-US': 'mounted node and display window for Drawer',
+          },
         },
         setter: [
           {
@@ -196,7 +270,11 @@ const meta = {
             'zh-CN': 'headerStyle',
             'en-US': 'headerStyle',
           },
-          tip: '用于设置 Drawer 头部的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于设置 Drawer 头部的样式',
+            'en-US': 'Style of the drawer header part',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -209,7 +287,11 @@ const meta = {
             'zh-CN': '高度',
             'en-US': 'height',
           },
-          tip: '高度, 在 placement 为 top 或 bottom 时使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '高度, 在 placement 为 top 或 bottom 时使用',
+            'en-US': 'Placement is top or bottom, height of the Drawer dialog',
+          },
         },
         setter: [
           {
@@ -230,7 +312,11 @@ const meta = {
             'zh-CN': '是否支持键盘 esc 关闭',
             'en-US': 'keyboard',
           },
-          tip: '是否支持键盘 esc 关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否支持键盘 esc 关闭',
+            'en-US': 'Whether support press esc to close',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -244,7 +330,11 @@ const meta = {
             'zh-CN': '是否展示遮罩',
             'en-US': 'mask',
           },
-          tip: '是否展示遮罩',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示遮罩',
+            'en-US': 'Whether to show mask or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -256,9 +346,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击蒙层是否允许关闭',
-            'en-US': 'maskClosable',
+            'en-US': 'Clicking on the mask',
           },
-          tip: '点击蒙层是否允许关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击蒙层是否允许关闭',
+            'en-US':
+              'Clicking on the mask (area outside the Drawer) to close the Drawer or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -272,7 +367,11 @@ const meta = {
             'zh-CN': '遮罩样式',
             'en-US': 'maskStyle',
           },
-          tip: '遮罩样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '遮罩样式',
+            'en-US': "Style for Drawer's mask element",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -285,7 +384,11 @@ const meta = {
             'zh-CN': '抽屉的方向',
             'en-US': 'placement',
           },
-          tip: '抽屉的方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '抽屉的方向',
+            'en-US': 'The placement of the Drawer',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -319,17 +422,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'push',
-            'en-US': 'push',
+            'en-US': 'Nested drawers push behavior',
           },
-          tip: '用于设置多层 Drawer 的推动行为',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于设置多层 Drawer 的推动行为',
+            'en-US': 'Nested drawers push behavior',
+          },
         },
         setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'NumberSetter',
-          },
           {
             componentName: 'BoolSetter',
           },
@@ -347,7 +448,11 @@ const meta = {
             'zh-CN': '对话框外层容器的类名',
             'en-US': 'rootClassName',
           },
-          tip: '对话框外层容器的类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '对话框外层容器的类名',
+            'en-US': 'The class name of the container of the Drawer dialog',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -360,7 +465,13 @@ const meta = {
             'zh-CN': 'rootStyle',
             'en-US': 'rootStyle',
           },
-          tip: '可用于设置 Drawer 最外层容器的样式，和 style 的区别是作用节点包括 mask',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '可用于设置 Drawer 最外层容器的样式，和 style 的区别是作用节点包括 mask',
+            'en-US':
+              'Style of wrapper element which **contains mask** compare to style',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -371,11 +482,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '预设抽屉宽度',
-            'en-US': 'size',
+            'en-US': 'Presetted size of drawer',
           },
-          tip: '预设抽屉宽度（或高度），default 378px 和 large 736px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预设抽屉宽度（或高度），default 378px 和 large 736px',
+            'en-US': 'presetted size of drawer, default 378px and large 736px',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'default',
+                value: 'default',
+              },
+              {
+                title: 'large',
+                value: 'large',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'default',
       },
@@ -385,9 +514,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'The title for Drawer',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'The title for Drawer',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -400,7 +533,11 @@ const meta = {
             'zh-CN': 'Drawer 是否可见',
             'en-US': 'v-model:open',
           },
-          tip: 'Drawer 是否可见',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Drawer 是否可见',
+            'en-US': 'Whether the Drawer dialog is visible or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -413,7 +550,11 @@ const meta = {
             'zh-CN': '宽度',
             'en-US': 'width',
           },
-          tip: '宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '宽度',
+            'en-US': 'Width of the Drawer dialog',
+          },
         },
         setter: [
           {
@@ -434,7 +575,11 @@ const meta = {
             'zh-CN': 'zIndex',
             'en-US': 'zIndex',
           },
-          tip: '设置 Drawer 的 z-index',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 Drawer 的 z-index',
+            'en-US': 'The z-index of the Drawer',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -447,27 +592,42 @@ const meta = {
       events: [
         {
           name: 'onAfterOpenChange',
-          description: '切换抽屉时动画结束后的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换抽屉时动画结束后的回调',
+            'en-US':
+              'Callback after the animation ends when switching drawers.',
+          },
           template:
-            "onAfterOpenChange(...args, extParams) {\n  // 切换抽屉时动画结束后的回调\n  console.log('onAfterOpenChange', ...args)\n}",
+            "onAfterOpenChange(...args, extParams) {\n  // Callback after the animation ends when switching drawers.\n  console.log('onAfterOpenChange', ...args)\n}",
         },
         {
           name: 'onClose',
-          description: '点击遮罩层或左上角叉或取消按钮的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击遮罩层或左上角叉或取消按钮的回调',
+            'en-US':
+              'Specify a callback that will be called when a user clicks mask, close button or Cancel button.',
+          },
           template:
-            "onClose(...args, extParams) {\n  // 点击遮罩层或左上角叉或取消按钮的回调\n  console.log('onClose', ...args)\n}",
+            "onClose(...args, extParams) {\n  // Specify a callback that will be called when a user clicks mask, close button or Cancel button.\n  console.log('onClose', ...args)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
     component: {
+      isContainer: true,
       isModal: true,
     },
   },
   snippets: [
     {
-      title: '抽屉',
+      title: {
+        type: 'i18n',
+        'zh-CN': '抽屉',
+        'en-US': 'Drawer',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ADrawer',

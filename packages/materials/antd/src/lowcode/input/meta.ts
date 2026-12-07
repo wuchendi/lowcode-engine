@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (input); see https://ant.design/components/input-cn
 const meta = {
   componentName: 'Input',
-  title: '输入框',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '输入框',
+    'en-US': 'Input',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '通过鼠标或键盘输入内容，是最基础的表单域的包装。',
+    'en-US':
+      'Through mouse or keyboard input content, it is the most basic form field wrapper.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/input-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,11 @@ const meta = {
             'zh-CN': '是否显示清除按钮',
             'en-US': 'allowClear',
           },
-          tip: '是否显示清除按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示清除按钮',
+            'en-US': 'Whether to show a clear button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -29,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '字符计数配置',
-            'en-US': 'count',
+            'en-US': 'Character count config',
           },
-          tip: '字符计数配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '字符计数配置',
+            'en-US': 'Character count config',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框默认内容',
-            'en-US': 'defaultValue',
+            'en-US': 'The initial input content',
           },
-          tip: '输入框默认内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框默认内容',
+            'en-US': 'The initial input content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +87,11 @@ const meta = {
             'zh-CN': '是否禁用状态',
             'en-US': 'disabled',
           },
-          tip: '是否禁用状态，默认为 false',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用状态，默认为 false',
+            'en-US': 'Whether the input is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,9 +103,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框的 id',
-            'en-US': 'id',
+            'en-US': 'The ID for input',
           },
-          tip: '输入框的 id',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框的 id',
+            'en-US': 'The ID for input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -84,7 +122,11 @@ const meta = {
             'zh-CN': '最大长度',
             'en-US': 'maxLength',
           },
-          tip: '最大长度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大长度',
+            'en-US': 'The maximum number of characters in Input',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -97,11 +139,20 @@ const meta = {
             'zh-CN': '带有前缀图标的 input',
             'en-US': 'prefix',
           },
-          tip: '带有前缀图标的 input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带有前缀图标的 input',
+            'en-US': 'The prefix icon for the Input',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -109,6 +160,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,
@@ -121,7 +175,11 @@ const meta = {
             'zh-CN': '是否展示字数',
             'en-US': 'showCount',
           },
-          tip: '是否展示字数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示字数',
+            'en-US': 'Whether to show character count',
+          },
         },
         setter: [
           {
@@ -140,9 +198,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '校验状态',
-            'en-US': 'status',
+            'en-US': 'Validation status',
           },
-          tip: '设置校验状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置校验状态',
+            'en-US': 'Set validation status',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -169,7 +231,12 @@ const meta = {
             'zh-CN': '控件大小',
             'en-US': 'size',
           },
-          tip: '控件大小。注：标准表单内的输入框大小限制为 medium',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控件大小。注：标准表单内的输入框大小限制为 medium',
+            'en-US':
+              'The size of the input box. Note: in the context of a form, the medium size is used',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -200,11 +267,20 @@ const meta = {
             'zh-CN': '带有后缀图标的 input',
             'en-US': 'suffix',
           },
-          tip: '带有后缀图标的 input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带有后缀图标的 input',
+            'en-US': 'The suffix icon for the Input',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -212,6 +288,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,
@@ -222,9 +301,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '声明 input 类型',
-            'en-US': 'type',
+            'en-US': 'The type of input',
           },
-          tip: '声明 input 类型，同原生 input 标签的 type 属性，见：MDN(请直接使用 Input.TextArea 代替 type="textarea")',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '声明 input 类型，同原生 input 标签的 type 属性，见：MDN(请直接使用 Input.TextArea 代替 type="textarea")',
+            'en-US':
+              'The type of input, see: MDN( use Input.TextArea instead of type="textarea")',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -236,9 +321,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框内容',
-            'en-US': 'value',
+            'en-US': 'The input content value',
           },
-          tip: '输入框内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框内容',
+            'en-US': 'The input content value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -249,9 +338,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '形态变体',
-            'en-US': 'variant',
+            'en-US': 'Variants of Input',
           },
-          tip: '形态变体',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '形态变体',
+            'en-US': 'Variants of Input',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -298,21 +391,34 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '输入框内容变化时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框内容变化时的回调',
+            'en-US': 'Callback when user input',
+          },
           template:
-            "onChange(...args) {\n  // 输入框内容变化时的回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback when user input\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onPressEnter',
-          description: '按下回车的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '按下回车的回调',
+            'en-US':
+              'The callback function that is triggered when Enter key is pressed',
+          },
           template:
-            "onPressEnter(...args) {\n  // 按下回车的回调\n  console.log('onPressEnter', ...args)\n}",
+            "onPressEnter(...args) {\n  // The callback function that is triggered when Enter key is pressed\n  console.log('onPressEnter', ...args)\n}",
         },
         {
           name: 'onClear',
-          description: '按下清除按钮的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '按下清除按钮的回调',
+            'en-US': 'Callback when click the clear button',
+          },
           template:
-            "onClear(...args) {\n  // 按下清除按钮的回调\n  console.log('onClear', ...args)\n}",
+            "onClear(...args) {\n  // Callback when click the clear button\n  console.log('onClear', ...args)\n}",
         },
       ],
       loop: true,
@@ -322,7 +428,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '输入框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '输入框',
+        'en-US': 'Input',
+      },
       screenshot: './screenshots/input.webp',
       schema: {
         componentName: 'Input',

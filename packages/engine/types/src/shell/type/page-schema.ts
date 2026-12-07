@@ -1,8 +1,7 @@
 import type { IPublicTypeContainerSchema } from './'
 
 /**
- * 页面容器
- * @see https://lowcode-engine.cn/lowcode
+ * Page container
  */
 export interface IPublicTypePageSchema extends IPublicTypeContainerSchema {
   componentName: 'Page'

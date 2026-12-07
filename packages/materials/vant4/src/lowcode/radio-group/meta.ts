@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (radio); see https://vant-ui.github.io/vant/#/zh-CN/radio
 const meta = {
   componentName: 'VanRadioGroup',
-  title: '单选框 RadioGroup',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框 RadioGroup',
+    'en-US': 'Radio RadioGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/radio',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前选中项的标识符',
-            'en-US': 'v-model',
+            'en-US': 'Name of checked radio',
           },
-          tip: '当前选中项的标识符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前选中项的标识符',
+            'en-US': 'Name of checked radio',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用所有单选框',
-            'en-US': 'disabled',
+            'en-US': 'Disable all radios',
           },
-          tip: '是否禁用所有单选框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用所有单选框',
+            'en-US': 'Disable all radios',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,9 +63,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '排列方向',
-            'en-US': 'direction',
+            'en-US': 'Direction',
           },
-          tip: '排列方向，可选值为 horizontal',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '排列方向，可选值为 horizontal',
+            'en-US': 'Direction, can be set to horizontal',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -59,7 +83,11 @@ const meta = {
             'zh-CN': '所有单选框的图标大小',
             'en-US': 'iconSize',
           },
-          tip: '所有单选框的图标大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '所有单选框的图标大小，默认单位为 px',
+            'en-US': 'Icon size of all radios',
+          },
         },
         setter: [
           {
@@ -80,7 +108,11 @@ const meta = {
             'zh-CN': '所有单选框的选中状态颜色',
             'en-US': 'checkedColor',
           },
-          tip: '所有单选框的选中状态颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '所有单选框的选中状态颜色',
+            'en-US': 'Checked color of all radios',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -94,7 +126,11 @@ const meta = {
             'zh-CN': '形状',
             'en-US': 'shape',
           },
-          tip: '形状，可选值为 square dot',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '形状，可选值为 square dot',
+            'en-US': 'Can be set to square dot',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -121,19 +157,29 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当绑定值变化时触发的事件',
+            'en-US': 'Emitted when value changed',
+          },
           template:
-            "onChange(extParams) {\n  // 当绑定值变化时触发的事件\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when value changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '单选框 RadioGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框 RadioGroup',
+        'en-US': 'Radio RadioGroup',
+      },
       screenshot: './screenshots/radio-group.webp',
       schema: {
         componentName: 'VanRadioGroup',

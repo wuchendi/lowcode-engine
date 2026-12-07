@@ -5,7 +5,7 @@ export default {
     package: '@ali/vc-other',
   },
   title: '容器',
-  docUrl: 'https://github.com/alibaba/lowcode-materials/tree/main/docs',
+  docUrl: 'https://example.com/docs',
   devMode: 'proCode',
   tags: ['布局'],
   configure: {
@@ -52,7 +52,7 @@ export default {
         title: {
           label: '样式设置',
           tip: '点击 ? 查看样式设置器用法指南',
-          docUrl: 'https://lark.alipay.com/legao/help/design-tool-style',
+          docUrl: 'https://example.com/docs/style',
         },
         extraProps: {
           display: 'accordion',
@@ -151,7 +151,7 @@ export default {
             title: {
               label: '动作设置',
               tip: '点击 ? 查看如何设置组件的事件响应动作',
-              docUrl: 'https://lark.alipay.com/legao/legao/events-call',
+              docUrl: 'https://example.com/docs/events',
             },
             extraProps: {
               display: 'accordion',
@@ -168,19 +168,19 @@ export default {
                     name: 'onClick',
                     title: '当点击时',
                     initialValue:
-                      "/**\n * 容器 当点击时\n */\nfunction onClick(event) {\n  console.log('onClick', event);\n}",
+                      "/**\n * Container: on click\n */\nfunction onClick(event) {\n  console.log('onClick', event);\n}",
                   },
                   {
                     name: 'onMouseEnter',
                     title: '当鼠标进入时',
                     initialValue:
-                      "/**\n * 容器 当鼠标进入时\n */\nfunction onMouseEnter(event) {\n  console.log('onMouseEnter', event);\n}",
+                      "/**\n * Container: on mouse enter\n */\nfunction onMouseEnter(event) {\n  console.log('onMouseEnter', event);\n}",
                   },
                   {
                     name: 'onMouseLeave',
                     title: '当鼠标离开时',
                     initialValue:
-                      "/**\n * 容器 当鼠标离开时\n */\nfunction onMouseLeave(event) {\n  console.log('onMouseLeave', event);\n}",
+                      "/**\n * Container: on mouse leave\n */\nfunction onMouseLeave(event) {\n  console.log('onMouseLeave', event);\n}",
                   },
                 ],
               },

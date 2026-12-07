@@ -1,12 +1,5 @@
-import {
-  createReadStream,
-  existsSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-  watch,
-} from 'node:fs'
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createReadStream, existsSync, statSync, watch } from 'node:fs'
+import { cp, mkdir, writeFile } from 'node:fs/promises'
 import type { ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
 import {
@@ -19,8 +12,11 @@ import {
   sep,
 } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+  globals,
+  PAGE_GLOBALS,
+} from '@cdlab996/lowcode-material-builder/globals'
 import type { Connect, Plugin } from 'vite'
-import { globals, PAGE_GLOBALS } from './globals'
 
 /** The `packages` directory of the workspace. */
 export const packages = resolve(
@@ -31,7 +27,7 @@ export const packages = resolve(
 /** A file of a package resolved from `from` (a file or directory URL / path). */
 export function packageFile(from: string, name: string, file: string) {
   // The package directory along Node's lookup paths: an `exports` map may
-  // hide `<name>/package.json` (monaco-editor's does)
+  // hide `<name>/package.json`
   const paths = createRequire(from).resolve.paths(name) ?? []
   const dir = paths
     .map((path) => join(path, name))
@@ -46,14 +42,13 @@ export const DESIGNER_GLOBALS: Record<string, string> = {
   antd: 'antd',
   '@ant-design/icons': 'icons',
   dayjs: 'dayjs',
-  '@cdlab996/lowcode-engine': 'AliLowCodeEngine',
-  '@cdlab996/lowcode-engine-ext-vue': 'AliLowCodeEngineExt',
+  '@cdlab996/lowcode-engine': 'LowCodeEngine',
+  '@cdlab996/lowcode-setters': 'LowCodeEngineExt',
 }
 
 /**
  * The runtime files the designer serves: the engine and its globals (React,
- * antd, dayjs, lodash), Monaco and engine-ext, resolved from the app at
- * `from`.
+ * antd, dayjs, lodash) and the setters, resolved from the app at `from`.
  */
 export function commonRuntimeFiles(from: string): Record<string, string> {
   const files: Record<string, string> = {}
@@ -61,7 +56,6 @@ export function commonRuntimeFiles(from: string): Record<string, string> {
     // React 19 ships no UMD builds: the engine package builds these globals
     'react.js': ['@cdlab996/lowcode-engine', 'dist/js/react.js'],
     'react-dom.js': ['@cdlab996/lowcode-engine', 'dist/js/react-dom.js'],
-    'prop-types.js': ['prop-types', 'prop-types.min.js'],
     'lodash.js': ['lodash', 'lodash.min.js'],
     'dayjs.js': ['dayjs', 'dayjs.min.js'],
     'antd.js': ['antd', 'dist/antd.min.js'],
@@ -72,59 +66,10 @@ export function commonRuntimeFiles(from: string): Record<string, string> {
   for (const [name, [pkg, file]] of Object.entries(vendor)) {
     files[`runtime/vendor/${name}`] = packageFile(from, pkg, file)
   }
-  files['runtime/monaco/vs'] = packageFile(from, 'monaco-editor', 'min/vs')
-  const ext = join(packages, 'plugins', 'engine-ext-vue', 'dist')
-  files['runtime/engine-ext/engine-ext.js'] = join(ext, 'engine-ext.js')
-  files['runtime/engine-ext/engine-ext.css'] = join(ext, 'engine-ext.css')
+  const setters = join(packages, 'plugins', 'setters', 'dist')
+  files['runtime/setters/setters.js'] = join(setters, 'setters.js')
+  files['runtime/setters/setters.css'] = join(setters, 'setters.css')
   return files
-}
-
-/**
- * Which files of Monaco's `min/vs` ship: Monaco loads languages and
- * translations on demand, only the used ones are kept. Language services
- * are `language/<name>/`; tokenizers are chunks `<id>-<hash>.js` that its
- * registry (`basic-languages/monaco.contribution.js`) loads by language id,
- * with the chunks they import (javascript imports typescript).
- */
-export function monacoPublishFilter(
-  vs: string,
-  languages: string[],
-  tokenizers: string[],
-) {
-  const registry = readFileSync(
-    join(vs, 'basic-languages/monaco.contribution.js'),
-    'utf8',
-  )
-  const chunks = new Map<string, string>()
-  for (const [, id, chunk] of registry.matchAll(
-    /id:"([\w-]+)"[^}]*?\(\["\.\.\/([\w-]+)"\]/g,
-  )) {
-    chunks.set(id, chunk)
-  }
-  const tokenizerChunks = new Set(chunks.values())
-  const kept = new Set<string>()
-  const keep = (chunk: string) => {
-    if (kept.has(chunk)) return
-    kept.add(chunk)
-    const source = readFileSync(join(vs, `${chunk}.js`), 'utf8')
-    const deps = source.match(/^define\("[^"]*",\[([^\]]*)\]/)?.[1] ?? ''
-    for (const [, dep] of deps.matchAll(/"\.\/([\w-]+)"/g)) {
-      if (tokenizerChunks.has(dep)) keep(dep)
-    }
-  }
-  for (const id of tokenizers) {
-    const chunk = chunks.get(id)
-    if (!chunk) throw new Error(`Monaco has no tokenizer for "${id}"`)
-    keep(chunk)
-  }
-  return (file: string) => {
-    if (file.startsWith('nls/lang/')) return false
-    const [dir, name] = file.split('/')
-    if (dir === 'language' && name) return languages.includes(name)
-    const chunk = file.replace(/\.js$/, '')
-    if (tokenizerChunks.has(chunk)) return kept.has(chunk)
-    return true
-  }
 }
 
 /** Content types of the runtime files that are not scripts. */
@@ -135,18 +80,6 @@ const CONTENT_TYPES: Record<string, string> = {
   '.webp': 'image/webp',
   '.png': 'image/png',
 }
-
-/**
- * The CDN Monaco of the code editors (`@monaco-editor/loader` configured by
- * `@cdlab996/lowcode-plugin-base-monaco-editor`): the self-hosted one instead,
- * loaded when an editor first opens. Absolute: the workers resolve it too.
- */
-const CDN_MONACO =
-  /(["'`])https:\/\/g\.alicdn\.com\/code\/lib\/monaco-editor\/[\d.]+\/min\/vs\1/g
-
-/** Runtime files with CDN URLs: the engine, its globals and engine-ext. */
-const isLocalized = (route: string) =>
-  /^runtime\/(vendor|engine-ext)\/.+\.(js|css)$/.test(route)
 
 const RELOAD_PATH = '/__designer_reload'
 
@@ -184,8 +117,7 @@ export interface DesignerRuntimeOptions {
 }
 
 /**
- * The plugins of a designer app: the page globals, CDN URLs localized and
- * the runtime files served by the dev server and, in development mode, by
+ * The plugins of a designer app: the page globals and the runtime files served by the dev server and, in development mode, by
  * the preview server (straight from the packages, with page reloads); copied
  * into the output by production builds.
  */
@@ -195,25 +127,8 @@ export function designerRuntime({
   isPublished,
   dev,
 }: DesignerRuntimeOptions): Plugin[] {
-  // The fonts, images and icon scripts the engine, its plugins and the
-  // setters load from alicdn are kept in `public/vendor`
-  const vendored = new Set(readdirSync(resolve(root, 'public/vendor')))
-  const localize = (code: string) =>
-    code
-      .replace(CDN_MONACO, '(location.origin + "/runtime/monaco/vs")')
-      .replace(
-        /(?:https?:)?\/\/[\w.-]*alicdn\.com\/[^\s"'`()]*?\/([^/\s"'`()?#]+)(?=[\s"'`()?#])/g,
-        (url, name: string) => (vendored.has(name) ? `/vendor/${name}` : url),
-      )
   // Written by a development build once its files are written
   const buildStamp = resolve(root, 'dist/.build-stamp')
-
-  const localizeModule = {
-    name: 'designer:localize',
-    transform(code: string) {
-      return code.includes('alicdn.com') ? localize(code) : null
-    },
-  }
 
   const lookup = (url: string) => {
     const path = decodeURIComponent(url.split('?')[0]).replace(/^\//, '')
@@ -232,25 +147,11 @@ export function designerRuntime({
       'Content-Type',
       CONTENT_TYPES[extname(file)] ?? 'text/javascript',
     )
-    const route = Object.keys(files).find(
-      (key) => file === files[key] || file.startsWith(`${files[key]}${sep}`),
-    )
-    if (route && isLocalized(route)) {
-      res.end(localize(readFileSync(file, 'utf8')))
-    } else {
-      createReadStream(file).pipe(res)
-    }
+    createReadStream(file).pipe(res)
   }
 
   return [
     globals(DESIGNER_GLOBALS, { prebundle: true }),
-    {
-      ...localizeModule,
-      // Also the pre-bundled dependencies
-      config: () => ({
-        optimizeDeps: { rolldownOptions: { plugins: [localizeModule] } },
-      }),
-    },
     {
       name: 'designer:runtime',
       configureServer(server) {
@@ -292,10 +193,6 @@ export function designerRuntime({
         for (const [route, source] of Object.entries(files)) {
           const target = join(outDir, route)
           await mkdir(dirname(target), { recursive: true })
-          if (isLocalized(route)) {
-            await writeFile(target, localize(await readFile(source, 'utf8')))
-            continue
-          }
           await cp(source, target, {
             recursive: true,
             filter: (path) =>

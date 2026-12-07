@@ -1,8 +1,8 @@
-import type { INode } from './node'
-import type { DocumentModel } from '../document-model'
-import type { IPublicModelModalNodesManager } from '@cdlab996/lowcode-types'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { IPublicModelModalNodesManager } from '@cdlab996/lowcode-types'
+import type { DocumentModel } from '../document-model'
+import type { INode } from './node'
 
 export function getModalNodes(node: INode) {
   if (!node) return []
@@ -123,6 +123,8 @@ export class ModalNodesManager implements IModalNodesManager {
   }
 
   setNodes() {
+    Object.values(this.nodeRemoveEvents).forEach((off: any) => off())
+    this.nodeRemoveEvents = {}
     const nodes = getModalNodes(this.page.rootNode!)
     this.modalNodes = nodes
     this.modalNodes.forEach((node: INode) => {

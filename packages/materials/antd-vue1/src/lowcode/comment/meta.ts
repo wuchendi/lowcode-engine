@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (comment); see https://1x.antdv.com/components/comment-cn/
 const meta = {
   componentName: 'AComment',
-  title: '评论',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '评论',
+    'en-US': 'Comment',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '对网站内容的反馈、评价和讨论。',
+    'en-US':
+      'A comment displays user feedback and discussion to website content.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/comment-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,11 @@ const meta = {
             'zh-CN': 'actions',
             'en-US': 'actions',
           },
-          tip: '在评论内容下面呈现的操作项列表',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在评论内容下面呈现的操作项列表',
+            'en-US': 'List of action items rendered below the comment content',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -31,7 +53,11 @@ const meta = {
             'zh-CN': '要显示为注释作者的元素',
             'en-US': 'author',
           },
-          tip: '要显示为注释作者的元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '要显示为注释作者的元素',
+            'en-US': 'The element to display as the comment author',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,7 +70,12 @@ const meta = {
             'zh-CN': 'avatar',
             'en-US': 'avatar',
           },
-          tip: '要显示为评论头像的元素 - 通常是 antd Avatar 或者 src',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '要显示为评论头像的元素 - 通常是 antd Avatar 或者 src',
+            'en-US':
+              'The element to display as the comment avatar - generally an antd Avatar or src',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +88,11 @@ const meta = {
             'zh-CN': '评论的主要内容',
             'en-US': 'content',
           },
-          tip: '评论的主要内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '评论的主要内容',
+            'en-US': 'The main content of the comment',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -70,7 +105,11 @@ const meta = {
             'zh-CN': '展示时间描述',
             'en-US': 'datetime',
           },
-          tip: '展示时间描述',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示时间描述',
+            'en-US': 'A datetime element containing the time to be displayed',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -83,15 +122,25 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '评论',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '评论',
+        'en-US': 'Comment',
+      },
+      screenshot: './screenshots/comment.webp',
       schema: {
         componentName: 'AComment',
-        props: {},
+        props: {
+          author: '张三',
+          content: '这是一条评论',
+          datetime: '刚刚',
+        },
       },
     },
   ],

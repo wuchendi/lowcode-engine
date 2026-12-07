@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (tag); see https://ant.design/components/tag-cn
 const meta = {
   componentName: 'Tag.CheckableTagGroup',
-  title: '标签 CheckableTagGroup',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签 CheckableTagGroup',
+    'en-US': 'Tag CheckableTagGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/tag-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '初始选中值',
-            'en-US': 'defaultValue',
+            'en-US': 'Initial value',
           },
-          tip: '初始选中值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始选中值',
+            'en-US': 'Initial value',
+          },
         },
         setter: [
           {
@@ -39,9 +55,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用选中',
-            'en-US': 'disabled',
+            'en-US': 'Disable check/uncheck',
           },
-          tip: '禁用选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用选中',
+            'en-US': 'Disable check/uncheck',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -52,9 +72,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '多选模式',
-            'en-US': 'multiple',
+            'en-US': 'Multiple select mode',
           },
-          tip: '多选模式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '多选模式',
+            'en-US': 'Multiple select mode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -65,11 +89,87 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项列表',
-            'en-US': 'options',
+            'en-US': 'Option list',
           },
-          tip: '选项列表。对象类型的选项支持为每一项单独设置 className 和 style',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '选项列表。对象类型的选项支持为每一项单独设置 className 和 style',
+            'en-US':
+              'Option list. Object options support per-item className and style.',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -78,9 +178,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中值',
-            'en-US': 'value',
+            'en-US': 'Value of checked tag',
           },
-          tip: '选中值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中值',
+            'en-US': 'Value of checked tag(s)',
+          },
         },
         setter: [
           {
@@ -102,9 +206,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '点击标签时触发的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击标签时触发的回调',
+            'en-US': 'Callback when Tag is checked/unchecked',
+          },
           template:
-            "onChange(...args) {\n  // 点击标签时触发的回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback when Tag is checked/unchecked\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -114,7 +222,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '标签 CheckableTagGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签 CheckableTagGroup',
+        'en-US': 'Tag CheckableTagGroup',
+      },
       screenshot: './screenshots/tag-checkable-tag-group.webp',
       schema: {
         componentName: 'Tag.CheckableTagGroup',

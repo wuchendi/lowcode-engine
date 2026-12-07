@@ -1,22 +1,21 @@
 // @ts-nocheck
 import '../../fixtures/window'
 import { Editor, Setters as InnerSetters } from '@cdlab996/lowcode-editor-core'
-import type { Setters } from '@cdlab996/lowcode-shell'
+import type { DocumentModel } from 'designer/src/document'
+import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
 import type { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
 import { Node } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import settingSchema from '../../fixtures/schema/setting'
 import buttonMeta from '../../fixtures/component-metadata/button'
-import type { DocumentModel } from 'designer/src/document'
+import settingSchema from '../../fixtures/schema/setting'
 import { delayObxTick } from '../../utils'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 
 const editor = new Editor()
 
-describe('setting-field 测试', () => {
+describe('SettingField', () => {
   let designer: Designer
   let doc: DocumentModel
-  let setters: Setters
+  let setters: InnerSetters
   beforeEach(() => {
     setters = new InnerSetters()
     editor.set('setters', setters)
@@ -31,7 +30,7 @@ describe('setting-field 测试', () => {
     doc = null
   })
 
-  describe('纯粹的 UnitTest', () => {
+  describe('standalone unit', () => {
     let mockNode: Node
     let mockTopEntry: SettingTopEntry
     beforeEach(() => {
@@ -57,8 +56,8 @@ describe('setting-field 测试', () => {
       mockTopEntry = null
     })
 
-    it('常规方法', () => {
-      // 普通 field
+    it('common methods', () => {
+      // Plain field
       const settingEntry = mockNode.settingEntry
       const field = settingEntry.get('behavior')
       expect(field.title).toBe('默认状态')
@@ -66,14 +65,7 @@ describe('setting-field 测试', () => {
       field.setExpanded(false)
       expect(field.expanded).toBeFalsy()
       expect(field.config).toMatchSnapshot()
-      expect(field.getConfig()).toMatchSnapshot()
-      expect(field.getConfig('extraProps')).toEqual({
-        display: 'inline',
-        defaultValue: 'NORMAL',
-      })
       expect(field.items).toHaveLength(0)
-      expect(field.getItems()).toHaveLength(0)
-      expect(field.getItems((x) => x)).toHaveLength(0)
 
       expect(field.setter.componentName).toBe('MixedSetter')
       field.purge()
@@ -89,53 +81,49 @@ describe('setting-field 测试', () => {
         mock: 'haha',
       })
       subField.setHotValue('heihei')
-      expect(subField.getHotValue('heihei'))
       expect(subField.getValue().mock).toBe('heihei')
 
-      // 不存在的 field
+      // Missing field
       const nonExistingField = mockNode.settingEntry.get('non-exsiting')
       expect(nonExistingField.setter).toBeNull()
 
-      // group 类型的 field
+      // Group field
       const groupField = settingEntry.get('groupkgzzeo41')
       expect(groupField.items).toEqual([])
 
-      // 有子节点的 field
+      // Field with child nodes
       const objField = settingEntry.get('obj')
       expect(objField.items).toHaveLength(3)
-      expect(objField.getItems()).toHaveLength(3)
-      expect(objField.getItems((x) => x.name === 'a')).toHaveLength(1)
       objField.purge()
       expect(objField.items).toHaveLength(0)
       const objAField = settingEntry.get('obj.a')
       expect(objAField.setter).toBe('StringSetter')
     })
 
-    it('setValue / getValue / setHotValue / getHotValue', () => {
-      // 获取已有的 prop
+    it('setValue / getValue / setHotValue', () => {
+      // Existing prop
       const settingEntry = mockNode.settingEntry as SettingTopEntry
       const field = settingEntry.get('behavior')
 
-      // 会读取 extraProps.defaultValue
-      expect(field.getHotValue()).toBe('NORMAL')
+      expect(field.getDefaultValue()).toBe('NORMAL')
 
       field.setValue('HIDDEN')
       expect(field.getValue()).toBe('HIDDEN')
-      expect(field.getHotValue()).toBe('HIDDEN')
+      expect(field.getValue()).toBe('HIDDEN')
 
       field.setHotValue('DISABLED')
-      expect(field.getHotValue()).toBe('DISABLED')
+      expect(field.getValue()).toBe('DISABLED')
 
       field.setHotValue('NORMAL', { fromSetHotValue: true })
-      expect(field.getHotValue()).toBe('NORMAL')
+      expect(field.getValue()).toBe('NORMAL')
 
       field.setValue('HIDDEN', true)
-      expect(field.getHotValue()).toBe('HIDDEN')
+      expect(field.getValue()).toBe('HIDDEN')
 
       // dirty fix list setter
       field.setHotValue([{ __sid__: 1 }])
 
-      // 数组的 field
+      // Array field
       const arrField = settingEntry.get('arr')
       const subArrField = arrField.createField({
         name: 0,
@@ -154,12 +142,12 @@ describe('setting-field 测试', () => {
       expect(subArrField02.path).toEqual(['arr', 1])
       subArrField02.setValue({ name: '2' })
       expect(subArrField.getValue()).toEqual({ name: '1' })
-      expect(arrField.getHotValue()).toEqual([{ name: '1' }, { name: '2' }])
+      expect(arrField.getValue()).toEqual([{ name: '1' }, { name: '2' }])
       subArrField.clearValue()
       expect(subArrField.getValue()).toBeUndefined()
-      expect(arrField.getHotValue()).toEqual([undefined, { name: '2' }])
+      expect(arrField.getValue()).toEqual([undefined, { name: '2' }])
       subArrField03.setValue({ name: '3' })
-      expect(arrField.getHotValue()).toEqual([
+      expect(arrField.getValue()).toEqual([
         undefined,
         { name: '2' },
         { name: '3' },
@@ -231,8 +219,8 @@ describe('setting-field 测试', () => {
       const mockFnObjSubField = vi.fn()
 
       arrField.setValue([{ objSub: 'subMock0.Index.0' }])
-      // 这里需要 setValue 两遍，触发 prop 的 purge 方法，使 purged 为 true，之后的 purge 方法不会正常执行，prop 才能正常缓存，autorun 才能正常执行
-      // TODO: 该机制后续得研究一下，再确定是否要修改
+      // setValue twice: the first call purges the prop (purged = true) so later purges are no-ops, the prop gets cached and the autorun runs
+      // TODO: revisit whether this mechanism should change
       arrField.setValue([{ objSub: 'subMock0.Index.0' }])
 
       arrField.onEffect(() => {

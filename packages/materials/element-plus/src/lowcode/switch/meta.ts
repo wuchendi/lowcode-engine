@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (switch); see https://element-plus.org/zh-CN/component/switch.html
 const meta = {
   componentName: 'ElSwitch',
-  title: '开关',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '开关',
+    'en-US': 'Switch',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '表示两种相互对立的状态间的切换，多用于触发「开/关」。',
+    'en-US': 'Switch is used for switching between two opposing states.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/switch.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值，必须等于 active-value 或 inactive-value，默认为 Boolean 类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '绑定值，必须等于 active-value 或 inactive-value，默认为 Boolean 类型',
+            'en-US':
+              "binding value, it should be equivalent to either active-value or inactive-value, by default it's boolean type",
+          },
         },
         setter: [
           {
@@ -32,7 +55,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'false',
       },
       {
         name: 'disabled',
@@ -40,9 +62,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether Switch is disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether Switch is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -56,7 +82,11 @@ const meta = {
             'zh-CN': '是否显示加载中',
             'en-US': 'loading',
           },
-          tip: '是否显示加载中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示加载中',
+            'en-US': 'whether Switch is in loading state',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -68,9 +98,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'switch 的大小',
-            'en-US': 'size',
+            'en-US': 'Size of Switch',
           },
-          tip: 'switch 的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'switch 的大小',
+            'en-US': 'size of Switch',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -99,9 +133,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'switch 的宽度',
-            'en-US': 'width',
+            'en-US': 'Width of Switch',
           },
-          tip: 'switch 的宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'switch 的宽度',
+            'en-US': 'width of Switch',
+          },
         },
         setter: [
           {
@@ -121,7 +159,12 @@ const meta = {
             'zh-CN': '无论图标或文本是否显示在点内',
             'en-US': 'inlinePrompt',
           },
-          tip: '无论图标或文本是否显示在点内，只会呈现文本的第一个字符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '无论图标或文本是否显示在点内，只会呈现文本的第一个字符',
+            'en-US':
+              'whether icon or text is displayed inside dot, only the first character will be rendered for text',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -135,7 +178,13 @@ const meta = {
             'zh-CN': 'activeIcon',
             'en-US': 'activeIcon',
           },
-          tip: 'switch 状态为 on 时所显示图标，设置此项会忽略 active-text',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'switch 状态为 on 时所显示图标，设置此项会忽略 active-text',
+            'en-US':
+              'component of the icon displayed when in on state, overrides active-text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -148,7 +197,13 @@ const meta = {
             'zh-CN': 'inactiveIcon',
             'en-US': 'inactiveIcon',
           },
-          tip: 'switch 状态为 off 时所显示图标，设置此项会忽略 inactive-text',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'switch 状态为 off 时所显示图标，设置此项会忽略 inactive-text',
+            'en-US':
+              'component of the icon displayed when in off state, overrides inactive-text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -158,10 +213,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'activeActionIcon',
+            'zh-CN': 'on状态下显示的图标组件',
             'en-US': 'activeActionIcon',
           },
-          tip: 'component of the icon displayed in action when in on state',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'on状态下显示的图标组件',
+            'en-US':
+              'component of the icon displayed in action when in on state',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -171,10 +231,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'inactiveActionIcon',
+            'zh-CN': 'off状态下显示的图标组件',
             'en-US': 'inactiveActionIcon',
           },
-          tip: 'component of the icon displayed in action when in off state',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'off状态下显示的图标组件',
+            'en-US':
+              'component of the icon displayed in action when in off state',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -187,7 +252,11 @@ const meta = {
             'zh-CN': 'activeText',
             'en-US': 'activeText',
           },
-          tip: 'switch 打开时的文字描述',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'switch 打开时的文字描述',
+            'en-US': 'text displayed when in on state',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -200,7 +269,11 @@ const meta = {
             'zh-CN': 'inactiveText',
             'en-US': 'inactiveText',
           },
-          tip: 'switch 的状态为 off 时的文字描述',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'switch 的状态为 off 时的文字描述',
+            'en-US': 'text displayed when in off state',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -213,7 +286,11 @@ const meta = {
             'zh-CN': 'activeValue',
             'en-US': 'activeValue',
           },
-          tip: 'switch 状态为 on 时的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'switch 状态为 on 时的值',
+            'en-US': 'switch value when in on state',
+          },
         },
         setter: [
           {
@@ -227,7 +304,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'true',
       },
       {
         name: 'inactiveValue',
@@ -237,7 +313,11 @@ const meta = {
             'zh-CN': 'inactiveValue',
             'en-US': 'inactiveValue',
           },
-          tip: 'switch的状态为 off 时的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'switch的状态为 off 时的值',
+            'en-US': 'switch value when in off state',
+          },
         },
         setter: [
           {
@@ -251,7 +331,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'false',
       },
       {
         name: 'name',
@@ -259,9 +338,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'name',
-            'en-US': 'name',
+            'en-US': 'Input name of Switch',
           },
-          tip: 'switch 对应的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'switch 对应的 name 属性',
+            'en-US': 'input name of Switch',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -274,7 +357,11 @@ const meta = {
             'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
-          tip: '是否触发表单验证',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否触发表单验证',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -288,7 +375,13 @@ const meta = {
             'zh-CN': 'beforeChange',
             'en-US': 'beforeChange',
           },
-          tip: 'switch 状态改变前的钩子，返回 false 或者返回 Promise 且被 reject 则停止切换',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'switch 状态改变前的钩子，返回 false 或者返回 Promise 且被 reject 则停止切换',
+            'en-US':
+              'before-change hook before the switch state changes. If false is returned or a Promise is returned and then is rejected, will stop switching',
+          },
         },
         setter: [
           {
@@ -306,9 +399,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'input 的 id',
-            'en-US': 'id',
+            'en-US': 'Id for input',
           },
-          tip: 'input 的 id',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'input 的 id',
+            'en-US': 'id for input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -319,9 +416,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tabindex',
-            'en-US': 'tabindex',
+            'en-US': 'Tabindex for input',
           },
-          tip: 'input 的 tabindex',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'input 的 tabindex',
+            'en-US': 'tabindex for input',
+          },
         },
         setter: [
           {
@@ -341,10 +442,146 @@ const meta = {
             'zh-CN': 'ariaLabel',
             'en-US': 'ariaLabel',
           },
-          tip: 'same as aria-label in native input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '等价于原生 input aria-label 属性',
+            'en-US': 'same as aria-label in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
+      },
+      {
+        name: 'active-action',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义 active 行为',
+            'en-US': 'Customize active action',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 active 行为',
+            'en-US': 'customize active action',
+          },
+        },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
+      },
+      {
+        name: 'inactive-action',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'inactive-action',
+            'en-US': 'Customize inactive action',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 inactive 行为',
+            'en-US': 'customize inactive action',
+          },
+        },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
+      },
+      {
+        name: 'active',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义 on 状态的内容',
+            'en-US': 'Customize active content',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 on 状态的内容',
+            'en-US': 'customize active content',
+          },
+        },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
+      },
+      {
+        name: 'inactive',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': '自定义 off 状态的内容',
+            'en-US': 'Customize inactive content',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 off 状态的内容',
+            'en-US': 'customize inactive content',
+          },
+        },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
     ],
     supports: {
@@ -353,7 +590,11 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: 'triggers when value changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'switch 状态发生变化时的回调函数',
+            'en-US': 'triggers when value changes',
+          },
           template:
             "onChange(...args, extParams) {\n  // triggers when value changes\n  console.log('onChange', ...args)\n}",
         },
@@ -365,7 +606,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '开关',
+      title: {
+        type: 'i18n',
+        'zh-CN': '开关',
+        'en-US': 'Switch',
+      },
       screenshot: './screenshots/switch.webp',
       schema: {
         componentName: 'ElSwitch',

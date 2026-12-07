@@ -1,4 +1,3 @@
-import type { ComponentType, ReactElement } from 'react'
 import type {
   IPublicTypePanelConfig,
   IPublicTypePanelConfigProps,
@@ -7,6 +6,7 @@ import type {
   IPublicTypeWidgetBaseConfig,
   IPublicTypeWidgetConfigArea,
 } from '@cdlab996/lowcode-types'
+import type { ComponentType, ReactElement } from 'react'
 import type { IWidget } from './widget/widget'
 
 export interface WidgetConfig extends IPublicTypeWidgetBaseConfig {
@@ -52,7 +52,7 @@ export function isDockConfig(obj: any): obj is DockConfig {
   return obj && /Dock$/.test(obj.type)
 }
 
-// 按钮弹窗扩展
+// Button popup extension
 export interface DialogDockConfig extends IDockBaseConfig {
   type: 'DialogDock'
   dialogProps?: {

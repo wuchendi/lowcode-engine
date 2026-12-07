@@ -1,10 +1,10 @@
 /**
- * 源码导入插件
- * @todo editor 关联 types，并提供详细的出错信息
+ * Source import plugin
+ * @todo link editor types and provide detailed error messages
  */
 
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import Ajv from 'ajv'
 import _isArray from 'lodash/isArray'
 import _isPlainObject from 'lodash/isPlainObject'
@@ -13,6 +13,7 @@ import React, { PureComponent } from 'react'
 import type { DataSourcePaneImportPluginComponentProps } from '../../types'
 
 import './index.css'
+import { intl } from '../../locale'
 
 export interface DataSourceImportProps
   extends DataSourcePaneImportPluginComponentProps {
@@ -55,9 +56,9 @@ export class DataSourceImport extends PureComponent<
     return new Promise((resolve, reject) => {
       const { isCodeValid, code } = this.state
 
-      if (!isCodeValid) reject(new Error('导入格式有误'))
+      if (!isCodeValid) reject(new Error(intl('InvalidImportFormat')))
 
-      // 只 resolve 通过 schema 校验的数据
+      // Resolve only the data that passes schema validation
       resolve(this.deriveValue(JSON.parse(code)))
     })
   }
@@ -82,7 +83,7 @@ export class DataSourceImport extends PureComponent<
 
     let result = value
     if (_isPlainObject(result)) {
-      // 如果是对象则转化成数组
+      // Convert an object into an array
       result = [result]
     } else if (!_isArray(result)) {
       return []
@@ -99,15 +100,15 @@ export class DataSourceImport extends PureComponent<
 
       if (!dataSourceType) return false
 
-      // 向下兼容
+      // Backward compatibility
       if (dataSourceType.schema) {
-        // 校验失败的数据源，给予用户提示
+        // Notify the user about data sources that failed validation
         const validate = ajv.compile(dataSourceType.schema)
         const valid = validate(dataSource)
         if (!valid) console.warn(validate.errors)
         return valid
       } else {
-        // 用户不传入 schema 校验规则，默认返回 true
+        // Without a user-supplied schema validator, default to true
         return true
       }
     })
@@ -137,7 +138,7 @@ export class DataSourceImport extends PureComponent<
     return (
       <div className="lowcode-plugin-datasource-import-plugin-code">
         <MonacoEditor
-          theme="vs-vision"
+          theme="vs"
           width={800}
           height={400}
           value={code}
@@ -145,7 +146,7 @@ export class DataSourceImport extends PureComponent<
           onChange={this.handleEditorChange}
           editorDidMount={this.handleEditorDidMount}
         />
-        {!isCodeValid && <p className="error-msg">格式有误</p>}
+        {!isCodeValid && <p className="error-msg">{intl('InvalidFormat')}</p>}
       </div>
     )
   }

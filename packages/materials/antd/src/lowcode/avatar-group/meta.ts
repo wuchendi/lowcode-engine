@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (avatar); see https://ant.design/components/avatar-cn
 const meta = {
   componentName: 'Avatar.Group',
-  title: '头像 Group',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '头像 Group',
+    'en-US': 'Avatar Group',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/avatar-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '最多显示相关配置',
             'en-US': 'max',
           },
-          tip: '设置最多显示相关配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置最多显示相关配置',
+            'en-US': 'Set maximum display related configurations',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -31,7 +47,11 @@ const meta = {
             'zh-CN': '头像的大小',
             'en-US': 'size',
           },
-          tip: '设置头像的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置头像的大小',
+            'en-US': 'The size of the avatar',
+          },
         },
         setter: [
           {
@@ -71,7 +91,11 @@ const meta = {
             'zh-CN': '头像的形状',
             'en-US': 'shape',
           },
-          tip: '设置头像的形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置头像的形状',
+            'en-US': 'The shape of the avatar',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -99,11 +123,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '头像 Group',
+      title: {
+        type: 'i18n',
+        'zh-CN': '头像 Group',
+        'en-US': 'Avatar Group',
+      },
       screenshot: './screenshots/avatar-group.webp',
       schema: {
         componentName: 'Avatar.Group',

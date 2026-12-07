@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (timeline); see https://ant.design/components/timeline-cn
 const meta = {
   componentName: 'Timeline',
-  title: '时间轴',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '时间轴',
+    'en-US': 'Timeline',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '垂直展示的时间流信息。',
+    'en-US': 'Vertical display timeline.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/timeline-cn',
   devMode: 'proCode',
   configure: {
@@ -16,11 +33,144 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项配置',
-            'en-US': 'items',
+            'en-US': 'Each node of timeline',
           },
-          tip: '选项配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项配置',
+            'en-US': 'Each node of timeline',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  content: '内容',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'content',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '内容',
+                          'en-US': 'Content',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'title',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '标题',
+                          'en-US': 'Title',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'color',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '颜色',
+                          'en-US': 'Color',
+                        },
+                        setter: 'ColorSetter',
+                      },
+                      {
+                        name: 'icon',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '图标',
+                          'en-US': 'Icon',
+                        },
+                        setter: [
+                          {
+                            componentName: 'CIconSetter',
+                            props: {
+                              library: 'antd',
+                              component: 'Icon',
+                              nameProp: 'type',
+                            },
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                      },
+                      {
+                        name: 'loading',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否加载中',
+                          'en-US': 'Loading',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                      {
+                        name: 'placement',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '位置',
+                          'en-US': 'Placement',
+                        },
+                        setter: {
+                          componentName: 'RadioGroupSetter',
+                          props: {
+                            options: [
+                              {
+                                title: 'start',
+                                value: 'start',
+                              },
+                              {
+                                title: 'end',
+                                value: 'end',
+                              },
+                            ],
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -31,7 +181,12 @@ const meta = {
             'zh-CN': 'mode',
             'en-US': 'mode',
           },
-          tip: '通过设置 mode 可以改变时间轴和内容的相对位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '通过设置 mode 可以改变时间轴和内容的相对位置',
+            'en-US':
+              'By sending alternate the timeline will distribute the nodes to the left and right',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -63,7 +218,11 @@ const meta = {
             'zh-CN': '时间轴的方向',
             'en-US': 'orientation',
           },
-          tip: '设置时间轴的方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置时间轴的方向',
+            'en-US': 'Set the direction of the timeline',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -91,7 +250,11 @@ const meta = {
             'zh-CN': '节点排序',
             'en-US': 'reverse',
           },
-          tip: '节点排序',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '节点排序',
+            'en-US': 'Whether reverse nodes or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -103,9 +266,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题占比空间',
-            'en-US': 'titleSpan',
+            'en-US': 'The title span space',
           },
-          tip: '设置标题占比空间，为到 dot 中心点距离',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置标题占比空间，为到 dot 中心点距离',
+            'en-US':
+              'Set the title span space. It is the distance to the center of the dot',
+          },
         },
         setter: [
           {
@@ -124,9 +292,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '样式变体',
-            'en-US': 'variant',
+            'en-US': 'Config style variant',
           },
-          tip: '设置样式变体',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置样式变体',
+            'en-US': 'Config style variant',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -158,7 +330,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '时间轴',
+      title: {
+        type: 'i18n',
+        'zh-CN': '时间轴',
+        'en-US': 'Timeline',
+      },
       screenshot: './screenshots/timeline.webp',
       schema: {
         componentName: 'Timeline',

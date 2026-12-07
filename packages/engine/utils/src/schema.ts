@@ -11,7 +11,7 @@ export function getNodeSchemaById(
     return schema
   }
   const { children, props } = schema
-  // 查找 children
+  // Find children
   if (Array.isArray(children)) {
     for (const child of children) {
       found = getNodeSchemaById(child as IPublicTypeNodeSchema, nodeId)
@@ -19,7 +19,7 @@ export function getNodeSchemaById(
     }
   }
   if (isPlainObject(props)) {
-    // 查找 props，主要是 slot 类型
+    // Find props, mainly the slot type
     found = getNodeSchemaFromPropsById(props, nodeId)
     if (found) return found
   }
@@ -32,14 +32,14 @@ function getNodeSchemaFromPropsById(
   let found: IPublicTypeNodeSchema | undefined
   for (const [_key, value] of Object.entries(props)) {
     if (isJSSlot(value)) {
-      // value 是数组类型 { type: 'JSSlot', value: IPublicTypeNodeSchema[] }
+      // value is an array { type: 'JSSlot', value: IPublicTypeNodeSchema[] }
       if (Array.isArray(value.value)) {
         for (const child of value.value) {
           found = getNodeSchemaById(child as IPublicTypeNodeSchema, nodeId)
           if (found) return found
         }
       }
-      // value 是对象类型 { type: 'JSSlot', value: IPublicTypeNodeSchema }
+      // value is an object { type: 'JSSlot', value: IPublicTypeNodeSchema }
       found = getNodeSchemaById(value.value as IPublicTypeNodeSchema, nodeId)
       if (found) return found
     } else if (isPlainObject(value)) {

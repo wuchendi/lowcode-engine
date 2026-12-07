@@ -9,7 +9,7 @@ import {
 } from '../../src/designer/location'
 import { getMockElement } from '../utils'
 
-describe('DropLocation 测试', () => {
+describe('DropLocation', () => {
   it('constructor', () => {
     const mockTarget = { document }
     const mockDetail = {}

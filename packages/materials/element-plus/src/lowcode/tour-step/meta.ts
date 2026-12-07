@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (tour); see https://element-plus.org/zh-CN/component/tour.html
 const meta = {
   componentName: 'ElTourStep',
-  title: '漫游式引导 TourStep',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '漫游式引导 TourStep',
+    'en-US': 'Tour TourStep',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/tour.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,13 @@ const meta = {
             'zh-CN': '获取引导卡片指向的元素',
             'en-US': 'target',
           },
-          tip: '获取引导卡片指向的元素，为空时居中于屏幕。自2.5.2以来支持字符串和函数类型。字符串类型是文档.querySelector的选择器。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '获取引导卡片指向的元素，为空时居中于屏幕。自2.5.2以来支持字符串和函数类型。字符串类型是文档.querySelector的选择器。',
+            'en-US':
+              'get the element the guide card points to. Empty makes it show in center of screen. the string and Function types are supported since ^(2.5.2). the string type is selectors of document.querySelector.',
+          },
         },
         setter: [
           {
@@ -38,7 +56,11 @@ const meta = {
             'zh-CN': '是否显示箭头',
             'en-US': 'showArrow',
           },
-          tip: '是否显示箭头',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示箭头',
+            'en-US': 'whether to show the arrow',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -49,9 +71,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'title',
+            'en-US': 'Title',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'title',
             'en-US': 'title',
           },
-          tip: 'title',
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -62,9 +88,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'description',
+            'en-US': 'Description',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'description',
             'en-US': 'description',
           },
-          tip: 'description',
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -77,7 +107,12 @@ const meta = {
             'zh-CN': '引导卡片相对于目标元素的位置',
             'en-US': 'placement',
           },
-          tip: '引导卡片相对于目标元素的位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '引导卡片相对于目标元素的位置',
+            'en-US':
+              'position of the guide card relative to the target element',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -143,9 +178,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '为content自定义样式',
-            'en-US': 'contentStyle',
+            'en-US': 'Custom style for content',
           },
-          tip: '为content自定义样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '为content自定义样式',
+            'en-US': 'custom style for content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -156,14 +195,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否启用蒙层',
-            'en-US': 'mask',
+            'en-US': 'Whether to enable masking',
           },
-          tip: '是否启用蒙层，也可传入配置改变蒙层样式和填充色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否启用蒙层，也可传入配置改变蒙层样式和填充色',
+            'en-US':
+              'whether to enable masking, change mask style and fill color by pass custom props',
+          },
         },
         setter: [
-          {
-            componentName: 'StringSetter',
-          },
           {
             componentName: 'BoolSetter',
           },
@@ -179,11 +220,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '类型',
-            'en-US': 'type',
+            'en-US': 'Type',
           },
-          tip: '类型，影响底色与文字颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型，影响底色与文字颜色',
+            'en-US': 'type, affects the background color and text color',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'default',
+                value: 'default',
+              },
+              {
+                title: 'primary',
+                value: 'primary',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'default',
       },
@@ -195,19 +254,13 @@ const meta = {
             'zh-CN': '“下一步”按钮的属性',
             'en-US': 'nextButtonProps',
           },
-          tip: '“下一步”按钮的属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '“下一步”按钮的属性',
+            'en-US': 'properties of the Next button',
+          },
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'FunctionSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {
@@ -218,19 +271,13 @@ const meta = {
             'zh-CN': '“上一步”按钮的属性',
             'en-US': 'prevButtonProps',
           },
-          tip: '“上一步”按钮的属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '“上一步”按钮的属性',
+            'en-US': 'properties of the previous button',
+          },
         },
-        setter: [
-          {
-            componentName: 'StringSetter',
-          },
-          {
-            componentName: 'JsonSetter',
-          },
-          {
-            componentName: 'FunctionSetter',
-          },
-        ],
+        setter: 'JsonSetter',
         supportVariable: true,
       },
       {
@@ -241,7 +288,13 @@ const meta = {
             'zh-CN': '是否支持当前元素滚动到视窗内',
             'en-US': 'scrollIntoViewOptions',
           },
-          tip: '是否支持当前元素滚动到视窗内，也可传入配置指定滚动视窗的相关参数，默认跟随 Tour 的 scrollIntoViewOptions 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否支持当前元素滚动到视窗内，也可传入配置指定滚动视窗的相关参数，默认跟随 Tour 的 scrollIntoViewOptions 属性',
+            'en-US':
+              'support pass custom scrollIntoView options, the default follows the scrollIntoViewOptions property of Tour',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -254,7 +307,11 @@ const meta = {
             'zh-CN': '是否显示关闭按钮',
             'en-US': 'showClose',
           },
-          tip: '是否显示关闭按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示关闭按钮',
+            'en-US': 'whether to show a close button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -265,9 +322,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义关闭图标',
-            'en-US': 'closeIcon',
+            'en-US': 'Custom close icon',
           },
-          tip: '自定义关闭图标，默认Close',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义关闭图标，默认Close',
+            'en-US': 'custom close icon, default is Close',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -278,9 +339,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 header 内容',
-            'en-US': 'header',
+            'en-US': 'Custom header content',
           },
-          tip: '自定义 header 内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 header 内容',
+            'en-US': 'custom header content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -297,9 +362,13 @@ const meta = {
       events: [
         {
           name: 'onClose',
-          description: '关闭引导时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭引导时的回调函数',
+            'en-US': 'callback function on shutdown',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭引导时的回调函数\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // callback function on shutdown\n  console.log('onClose', extParams)\n}",
         },
       ],
       loop: true,
@@ -307,6 +376,7 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
       nestingRule: {
         parentWhitelist: ['ElTour'],
       },
@@ -314,7 +384,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '漫游式引导 TourStep',
+      title: {
+        type: 'i18n',
+        'zh-CN': '漫游式引导 TourStep',
+        'en-US': 'Tour TourStep',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElTourStep',

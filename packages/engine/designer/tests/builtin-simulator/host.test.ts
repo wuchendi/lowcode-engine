@@ -1,32 +1,29 @@
 import type { IPublicTypePluginMeta } from './../../../../lib/packages/types/src/shell/type/plugin-meta.d'
 import '../fixtures/window'
+import type {
+  ILowCodePluginContextApiAssembler,
+  ILowCodePluginContextPrivate,
+} from '@cdlab996/lowcode-designer'
+import { LowCodePluginManager } from '@cdlab996/lowcode-designer'
 import {
   Editor,
   globalContext,
   Hotkey as InnerHotkey,
   Setters as InnerSetters,
 } from '@cdlab996/lowcode-editor-core'
-import { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
-import { AssetType } from '@cdlab996/lowcode-utils'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
-import type { Project } from '../../src/project/project'
-import pageMetadata from '../fixtures/component-metadata/page'
-import { Designer } from '../../src/designer/designer'
-import type { DocumentModel } from '../../src/document/document-model'
-import formSchema from '../fixtures/schema/form'
-import { getMockDocument, getMockEvent, getMockWindow } from '../utils'
-import { BuiltinSimulatorHost } from '../../src/builtin-simulator/host'
+import { AssetType } from '@cdlab996/lowcode-utils'
 import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
-import { Setters, Workspace } from '@cdlab996/lowcode-shell'
-import type {
-  ILowCodePluginContextApiAssembler,
-  ILowCodePluginContextPrivate,
-} from '@cdlab996/lowcode-designer'
-import { LowCodePluginManager } from '@cdlab996/lowcode-designer'
-import { Skeleton as InnerSkeleton } from '@cdlab996/lowcode-editor-skeleton'
+import { BuiltinSimulatorHost } from '../../src/builtin-simulator/host'
+import { Designer } from '../../src/designer/designer'
+import type { DocumentModel } from '../../src/document/document-model'
+import type { Project } from '../../src/project/project'
+import pageMetadata from '../fixtures/component-metadata/page'
+import formSchema from '../fixtures/schema/form'
+import { getMockDocument, getMockEvent, getMockWindow } from '../utils'
 
-describe('Host 测试', () => {
+describe('BuiltinSimulatorHost', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -44,20 +41,15 @@ describe('Host 测试', () => {
       ) => {
         context.project = project
         const eventPrefix = meta?.eventPrefix || 'common'
-        context.workspace = workspace
       },
     }
     const innerPlugins = new LowCodePluginManager(pluginContextApiAssembler)
-    const innerWorkspace = new InnerWorkspace(() => {}, {})
-    const workspace = new Workspace(innerWorkspace)
-    const innerSkeleton = new InnerSkeleton(editor)
-    editor.set('skeleton' as any, innerSkeleton)
+    // The host mounts the skeleton's focus tracker on the canvas window
+    editor.set('skeleton' as any, { focusTracker: { mount() {} } })
     editor.set('innerHotkey', new InnerHotkey())
-    editor.set('setters', new Setters(new InnerSetters()))
+    editor.set('setters', new InnerSetters())
     editor.set('innerPlugins' as any, innerPlugins)
     !globalContext.has(Editor) && globalContext.register(editor, Editor)
-    !globalContext.has('workspace') &&
-      globalContext.register(innerWorkspace, 'workspace')
   })
 
   beforeEach(() => {
@@ -79,7 +71,7 @@ describe('Host 测试', () => {
     host = null
   })
 
-  describe('基础方法测试', () => {
+  describe('basic methods', () => {
     it('setProps / get / set', async () => {
       expect(host.currentDocument).toBe(designer.project.currentDocument)
       expect(host.renderEnv).toBe('default')
@@ -87,7 +79,7 @@ describe('Host 测试', () => {
       expect(host.deviceClassName).toBeUndefined()
       expect(host.requestHandlersMap).toBeNull()
       host.setProps({
-        renderEnv: 'rax',
+        renderEnv: 'react',
         device: 'mobile',
         deviceClassName: 'mobile-rocks',
         componentsAsset: [
@@ -106,7 +98,7 @@ describe('Host 测试', () => {
         },
         requestHandlersMap: {},
       })
-      expect(host.renderEnv).toBe('rax')
+      expect(host.renderEnv).toBe('react')
       expect(host.device).toBe('mobile')
       expect(host.deviceClassName).toBe('mobile-rocks')
       expect(host.componentsAsset).toEqual([
@@ -215,6 +207,31 @@ describe('Host 测试', () => {
           globalY: 150,
         }),
       ).toBeFalsy()
+    })
+
+    it('isEnter: what floats over the canvas is not the canvas', () => {
+      document.body.innerHTML =
+        '<div class="lc-simulator-canvas-viewport"><b></b><iframe></iframe></div><div id="pane"><i></i></div>'
+      const viewport = document.querySelector<HTMLElement>(
+        '.lc-simulator-canvas-viewport',
+      )!
+      viewport.getBoundingClientRect = () => new DOMRect(10, 10, 90, 90)
+      host.mountViewport(viewport)
+      ;(host as any)._iframe = viewport.querySelector('iframe')
+      // jsdom has no layout
+      const elementFromPoint = vi.fn()
+      document.elementFromPoint = elementFromPoint
+      const enters = (selector: string) => {
+        elementFromPoint.mockReturnValue(document.querySelector(selector))
+        return host.isEnter({ globalX: 50, globalY: 60 } as any)
+      }
+      expect(enters('iframe')).toBe(true)
+      expect(elementFromPoint).toHaveBeenCalledWith(50, 60)
+      expect(enters('.lc-simulator-canvas-viewport > b')).toBe(true)
+      expect(enters('#pane')).toBe(false)
+      expect(enters('#pane > i')).toBe(false)
+      Reflect.deleteProperty(document, 'elementFromPoint')
+      document.body.innerHTML = ''
     })
 
     it('fixEvent', () => {
@@ -381,7 +398,7 @@ describe('Host 测试', () => {
     })
   })
 
-  describe('locate 方法', () => {
+  describe('locate', () => {
     beforeEach(() => {
       const mockBounds = {
         top: 10,
@@ -395,7 +412,7 @@ describe('Host 测试', () => {
         },
       })
     })
-    it('locate，没有 nodes', () => {
+    it('locate without nodes', () => {
       expect(
         host.locate({
           dragObject: {
@@ -405,7 +422,7 @@ describe('Host 测试', () => {
         }),
       ).toBeUndefined()
     })
-    it('locate，没有 document', () => {
+    it('locate without a document', () => {
       project.removeDocument(doc)
       expect(
         host.locate({
@@ -436,8 +453,38 @@ describe('Host 测试', () => {
     })
   })
 
-  describe('事件测试', () => {
-    it('setupDragAndClick', () => {})
+  describe('event setup', () => {
+    it('setupDragAndClick selects the clicked node', () => {
+      const contentDocument = document.implementation.createHTMLDocument()
+      ;(host as any)._contentDocument = contentDocument
+      const node = doc.getNode('node_k1ow3cbd')
+      host.getNodeInstanceFromElement = () => ({ node }) as any
+      const selectMockFn = vi.fn()
+      editor.eventBus.on('designer.builtinSimulator.select', selectMockFn)
+      host.setupDragAndClick()
+
+      const { body } = contentDocument
+      body.dispatchEvent(
+        new MouseEvent('mousedown', {
+          bubbles: true,
+          button: 0,
+          clientX: 10,
+          clientY: 10,
+        }),
+      )
+      body.dispatchEvent(
+        new MouseEvent('mouseup', {
+          bubbles: true,
+          button: 0,
+          clientX: 10,
+          clientY: 10,
+        }),
+      )
+
+      expect(doc.selection.selected).toEqual(['node_k1ow3cbd'])
+      expect(selectMockFn).toHaveBeenCalledWith({ selected: 'PageHeader' })
+      editor.eventBus.off('designer.builtinSimulator.select', selectMockFn)
+    })
     it('setupContextMenu', async () => {
       const mockDocument = getMockDocument()
       const mockWindow = getMockWindow(mockDocument)
@@ -481,7 +528,86 @@ describe('Host 测试', () => {
     })
   })
 
-  it('事件测试', async () => {
+  describe('a canvas frame that loses its document', () => {
+    /** A frame whose window dispatches its own events. */
+    const createFrame = () => {
+      const events = new EventTarget()
+      const contentDocument = getMockDocument()
+      const write = vi.spyOn(contentDocument, 'write')
+      const contentWindow = {
+        ...getMockWindow(contentDocument),
+        addEventListener: events.addEventListener.bind(events),
+        removeEventListener: events.removeEventListener.bind(events),
+        dispatchEvent: events.dispatchEvent.bind(events),
+      }
+      const frame: any = { contentWindow, contentDocument, dispatchEvent() {} }
+      return { frame, contentWindow, write }
+    }
+
+    beforeEach(() => {
+      host.componentsConsumer.consume(() => {})
+      host.injectionConsumer.consume(() => {})
+    })
+
+    it('is replaced, its renderer disposed', async () => {
+      const { frame, contentWindow } = createFrame()
+      await host.mountContentFrame(frame)
+      const dispose = vi.fn(() => {
+        contentWindow.SimulatorRenderer = null
+      })
+      contentWindow.addEventListener('beforeunload', dispose)
+      host.setInstance('doc', 'node', [{} as any])
+      const key = host.frameKey
+
+      contentWindow.dispatchEvent(new Event('pagehide'))
+      expect(dispose).toHaveBeenCalledTimes(1)
+      expect((host as any).instancesMap).toEqual({})
+      expect(host.frameKey).not.toBe(key)
+
+      const next = createFrame()
+      await host.mountContentFrame(next.frame)
+      expect(host.contentWindow).toBe(next.contentWindow)
+
+      // The view then removes the old frame: nothing to replace
+      const nextKey = host.frameKey
+      contentWindow.dispatchEvent(new Event('pagehide'))
+      expect(host.frameKey).toBe(nextKey)
+      expect(host.contentWindow).toBe(next.contentWindow)
+    })
+
+    it('does not dispose a renderer that did so itself', async () => {
+      const { frame, contentWindow } = createFrame()
+      await host.mountContentFrame(frame)
+      const dispose = vi.fn()
+      contentWindow.addEventListener('beforeunload', dispose)
+      contentWindow.SimulatorRenderer = null as any
+      contentWindow.dispatchEvent(new Event('pagehide'))
+      expect(dispose).not.toHaveBeenCalled()
+    })
+
+    it('the next one gets the environment set before the props change', async () => {
+      host.set('environment', ['vue.js'])
+      await host.mountContentFrame(createFrame().frame)
+      host.setProps({ device: 'phone' })
+      const { frame, write } = createFrame()
+      await host.mountContentFrame(frame)
+      expect(write.mock.calls[0][0]).toContain('src="vue.js"')
+    })
+
+    it('the next one loads the added libraries too', async () => {
+      host.set('library', [{ package: 'a', library: 'A', urls: ['a.js'] }])
+      await host.mountContentFrame(createFrame().frame)
+      await host.setupComponents([
+        { package: 'b', library: 'B', urls: ['b.js'] },
+      ])
+      const { frame, write } = createFrame()
+      await host.mountContentFrame(frame)
+      expect(write.mock.calls[0][0]).toContain('src="a.js"')
+      expect(write.mock.calls[0][0]).toContain('src="b.js"')
+    })
+  })
+
+  it('mountContentFrame and canvas events', async () => {
     const mockDocument = getMockDocument()
     const mockWindow = getMockWindow(mockDocument)
     const mockIframe = {
@@ -490,7 +616,7 @@ describe('Host 测试', () => {
       dispatchEvent() {},
     }
 
-    // 非法分支测试
+    // Invalid branches
     host.mountContentFrame()
     expect(host._iframe).toBeUndefined()
 

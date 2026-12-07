@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (link); see https://element-plus.org/zh-CN/component/link.html
 const meta = {
   componentName: 'ElLink',
-  title: '链接',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '链接',
+    'en-US': 'Link',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '文字超链接',
+    'en-US': 'Text hyperlink',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/link.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '类型',
+            'en-US': 'Type',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型',
             'en-US': 'type',
           },
-          tip: '类型',
         },
         setter: {
           componentName: 'SelectSetter',
@@ -60,9 +81,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '控制下划线是否出现',
-            'en-US': 'underline',
+            'en-US': 'When underlines should appear',
           },
-          tip: '控制下划线是否出现',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制下划线是否出现',
+            'en-US': 'when underlines should appear',
+          },
         },
         setter: [
           {
@@ -99,7 +124,11 @@ const meta = {
             'zh-CN': '是否禁用状态',
             'en-US': 'disabled',
           },
-          tip: '是否禁用状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用状态',
+            'en-US': 'whether the component is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -113,7 +142,11 @@ const meta = {
             'zh-CN': '原生 href 属性',
             'en-US': 'href',
           },
-          tip: '原生 href 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 href 属性',
+            'en-US': "same as native hyperlink's href",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -126,7 +159,11 @@ const meta = {
             'zh-CN': '同原生 target 属性',
             'en-US': 'target',
           },
-          tip: '同原生 target 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '同原生 target 属性',
+            'en-US': "same as native hyperlink's target",
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -159,11 +196,35 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标组件',
-            'en-US': 'icon',
+            'en-US': 'Icon component',
           },
-          tip: '图标组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标组件',
+            'en-US': 'icon component',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
     ],
@@ -173,7 +234,11 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
@@ -185,7 +250,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '链接',
+      title: {
+        type: 'i18n',
+        'zh-CN': '链接',
+        'en-US': 'Link',
+      },
       screenshot: './screenshots/link.webp',
       schema: {
         componentName: 'ElLink',

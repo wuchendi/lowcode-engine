@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Base > should be render NotFoundComponent 1`] = `
+<DocumentFragment>
+  <div
+    class="lce-page page_kvuu9hym"
+  >
+    <div
+      componentname="Div"
+    >
+      <div
+        componentname="Text"
+      >
+        Text Component Not Found
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Base > should be render Text 1`] = `
+<DocumentFragment>
+  <div
+    class="lce-page page_kvuu9hym"
+  >
+    <div
+      componentname="Div"
+    >
+      <div
+        __designmode="design"
+        __style__="[object Object]"
+        behavior="NORMAL"
+        componentid="node_ockvuu8u916"
+        fieldid="text_kvuu9gl2"
+        maxline="0"
+      >
+        我是一个简单的测试页面
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;

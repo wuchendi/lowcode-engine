@@ -1,12 +1,15 @@
 import type { Node } from '@cdlab996/lowcode-designer'
 import type {
+  BlockScope,
+  DataSourceRequestHandlers,
+  I18nMessages,
+} from '@cdlab996/lowcode-protocol'
+import type {
   IPublicTypeNodeSchema,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
 import type { PropType } from 'vue'
 import type { ComponentInstance, VueComponent } from '../adapter'
-import type { BlockScope, I18nMessages } from '../shared'
-import type { RequestHandlersMap } from './data-source'
 import type { RuntimeScope } from './scope'
 
 export const rendererProps = {
@@ -50,7 +53,7 @@ export const rendererProps = {
     required: true,
   },
   __requestHandlersMap: {
-    type: Object as PropType<RequestHandlersMap>,
+    type: Object as PropType<DataSourceRequestHandlers>,
     default: undefined,
   },
   __onRuntimeScope: {
@@ -71,7 +74,7 @@ export interface RendererProps {
     schema: IPublicTypeNodeSchema,
     instance: ComponentInstance | null,
   ) => void
-  __requestHandlersMap?: RequestHandlersMap
+  __requestHandlersMap?: DataSourceRequestHandlers
   __onRuntimeScope?: (scope: RuntimeScope) => void
 }
 

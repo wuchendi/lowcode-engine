@@ -1,12 +1,12 @@
-import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelDropLocation,
   IPublicModelLocateEvent,
   IPublicModelNode,
 } from '@cdlab996/lowcode-types'
+import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 
 /**
- * 停留检查计时器
+ * Dwell check timer
  */
 export default class DwellTimer {
   private timer: number | undefined

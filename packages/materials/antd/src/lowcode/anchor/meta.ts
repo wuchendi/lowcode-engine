@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (anchor); see https://ant.design/components/anchor-cn
 const meta = {
   componentName: 'Anchor',
-  title: '锚点',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '锚点',
+    'en-US': 'Anchor',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于跳转到页面指定位置。',
+    'en-US': 'Hyperlinks to scroll on one page.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://ant.design/components/anchor-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '固定模式',
-            'en-US': 'affix',
+            'en-US': 'Fixed mode of Anchor',
           },
-          tip: '固定模式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '固定模式',
+            'en-US': 'Fixed mode of Anchor',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': '锚点区域边界',
             'en-US': 'bounds',
           },
-          tip: '锚点区域边界',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '锚点区域边界',
+            'en-US': 'Bounding distance of anchor area',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -44,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定滚动的容器',
-            'en-US': 'getContainer',
+            'en-US': 'Scrolling container',
           },
-          tip: '指定滚动的容器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定滚动的容器',
+            'en-US': 'Scrolling container',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -57,9 +86,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义高亮的锚点',
-            'en-US': 'getCurrentAnchor',
+            'en-US': 'Customize the anchor highlight',
           },
-          tip: '自定义高亮的锚点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义高亮的锚点',
+            'en-US': 'Customize the anchor highlight',
+          },
         },
         setter: [
           {
@@ -79,7 +112,12 @@ const meta = {
             'zh-CN': 'offsetTop',
             'en-US': 'offsetTop',
           },
-          tip: '距离窗口顶部达到指定偏移量后触发',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '距离窗口顶部达到指定偏移量后触发',
+            'en-US':
+              'Pixels to offset from top when calculating position of scroll',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -93,7 +131,11 @@ const meta = {
             'zh-CN': 'showInkInFixed',
             'en-US': 'showInkInFixed',
           },
-          tip: 'affix={false} 时是否显示小方块',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'affix={false} 时是否显示小方块',
+            'en-US': 'Whether show ink-square when affix={false}',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -105,9 +147,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '锚点滚动偏移量',
-            'en-US': 'targetOffset',
+            'en-US': 'Anchor scroll offset',
           },
-          tip: '锚点滚动偏移量，默认与 offsetTop 相同，例子',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '锚点滚动偏移量，默认与 offsetTop 相同，例子',
+            'en-US': 'Anchor scroll offset, default as offsetTop, example',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -120,9 +166,88 @@ const meta = {
             'zh-CN': '数据化配置选项内容',
             'en-US': 'items',
           },
-          tip: '数据化配置选项内容，支持通过 children 嵌套',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数据化配置选项内容，支持通过 children 嵌套',
+            'en-US':
+              'Data configuration option content, support nesting through children',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"key":Math.random().toString(36).slice(2, 8),"href":"#","title":"链接"})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'key',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '唯一标识',
+                          'en-US': 'Key',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'href',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '地址',
+                          'en-US': 'URL',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'title',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '标题',
+                          'en-US': 'Title',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'target',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '打开方式',
+                          'en-US': 'Target',
+                        },
+                        setter: 'StringSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+              childrenKey: 'children',
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -131,9 +256,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '导航方向',
-            'en-US': 'direction',
+            'en-US': 'Anchor direction',
           },
-          tip: '设置导航方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置导航方向',
+            'en-US': 'Set Anchor direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -161,7 +290,12 @@ const meta = {
             'zh-CN': 'replace',
             'en-US': 'replace',
           },
-          tip: '替换浏览器历史记录中项目的 href 而不是推送它',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '替换浏览器历史记录中项目的 href 而不是推送它',
+            'en-US':
+              "Replace items' href in browser history instead of pushing it",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -174,15 +308,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '监听锚点链接改变',
+          description: {
+            type: 'i18n',
+            'zh-CN': '监听锚点链接改变',
+            'en-US': 'Listening for anchor link change',
+          },
           template:
-            "onChange(...args) {\n  // 监听锚点链接改变\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Listening for anchor link change\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onClick',
-          description: 'click 事件的 handler',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'click 事件的 handler',
+            'en-US': 'Set the handler to handle click event',
+          },
           template:
-            "onClick(...args) {\n  // click 事件的 handler\n  console.log('onClick', ...args)\n}",
+            "onClick(...args) {\n  // Set the handler to handle click event\n  console.log('onClick', ...args)\n}",
         },
       ],
       loop: true,
@@ -192,7 +334,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '锚点',
+      title: {
+        type: 'i18n',
+        'zh-CN': '锚点',
+        'en-US': 'Anchor',
+      },
       screenshot: './screenshots/anchor.webp',
       schema: {
         componentName: 'Anchor',

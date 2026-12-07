@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (typography); see https://ant.design/components/typography-cn
 const meta = {
   componentName: 'Typography.Paragraph',
-  title: '排版 Paragraph',
-  group: 'Ant Design 组件',
-  category: '通用',
+  title: {
+    type: 'i18n',
+    'zh-CN': '排版 Paragraph',
+    'en-US': 'Typography Paragraph',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '通用',
+    'en-US': 'General',
+  },
   docUrl: 'https://ant.design/components/typography-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '配置操作栏',
-            'en-US': 'actions',
+            'en-US': 'Configure the operation bar',
           },
-          tip: '配置操作栏',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '配置操作栏',
+            'en-US': 'Configure the operation bar',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '添加代码样式',
-            'en-US': 'code',
+            'en-US': 'Code style',
           },
-          tip: '添加代码样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '添加代码样式',
+            'en-US': 'Code style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,9 +63,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否可拷贝',
-            'en-US': 'copyable',
+            'en-US': 'Whether to be copyable',
           },
-          tip: '是否可拷贝，为对象时可进行各种自定义',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可拷贝，为对象时可进行各种自定义',
+            'en-US':
+              'Whether to be copyable, customize it via setting an object',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -57,9 +82,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '添加删除线样式',
-            'en-US': 'delete',
+            'en-US': 'Deleted line style',
           },
-          tip: '添加删除线样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '添加删除线样式',
+            'en-US': 'Deleted line style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用文本',
-            'en-US': 'disabled',
+            'en-US': 'Disabled content',
           },
-          tip: '禁用文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用文本',
+            'en-US': 'Disabled content',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -85,9 +118,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否可编辑',
-            'en-US': 'editable',
+            'en-US': 'If editable',
           },
-          tip: '是否可编辑，为对象时可对编辑进行控制',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可编辑，为对象时可对编辑进行控制',
+            'en-US': 'If editable. Can control edit state when is object',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -101,7 +138,13 @@ const meta = {
             'zh-CN': '自动溢出省略',
             'en-US': 'ellipsis',
           },
-          tip: '自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等',
+            'en-US':
+              "Display ellipsis when text overflows, can't configure expandable, rows and onExpand by using object. Diff with Typography.Paragraph, Text do not have 100% width style which means it will fix width on the first ellipsis. If you want to have responsive ellipsis, please set width manually",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -113,9 +156,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否斜体',
-            'en-US': 'italic',
+            'en-US': 'Italic style',
           },
-          tip: '是否斜体',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否斜体',
+            'en-US': 'Italic style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -127,9 +174,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '添加标记样式',
-            'en-US': 'mark',
+            'en-US': 'Marked style',
           },
-          tip: '添加标记样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '添加标记样式',
+            'en-US': 'Marked style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -141,9 +192,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '展示闪烁文字效果',
-            'en-US': 'shimmer',
+            'en-US': 'Show a shimmer effect',
           },
-          tip: '展示闪烁文字效果，为对象时可进行配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示闪烁文字效果，为对象时可进行配置',
+            'en-US': 'Show a shimmer effect, customizable via an object',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -155,9 +210,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否加粗',
-            'en-US': 'strong',
+            'en-US': 'Bold style',
           },
-          tip: '是否加粗',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否加粗',
+            'en-US': 'Bold style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -169,9 +228,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文本类型',
-            'en-US': 'type',
+            'en-US': 'Content type',
           },
-          tip: '文本类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本类型',
+            'en-US': 'Content type',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -204,9 +267,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '添加下划线样式',
-            'en-US': 'underline',
+            'en-US': 'Underlined style',
           },
-          tip: '添加下划线样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '添加下划线样式',
+            'en-US': 'Underlined style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -219,9 +286,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击 Paragraph 时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击 Paragraph 时的回调',
+            'en-US': 'Set the handler to handle click event',
+          },
           template:
-            "onClick(...args) {\n  // 点击 Paragraph 时的回调\n  console.log('onClick', ...args)\n}",
+            "onClick(...args) {\n  // Set the handler to handle click event\n  console.log('onClick', ...args)\n}",
         },
       ],
       loop: true,
@@ -231,7 +302,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '排版 Paragraph',
+      title: {
+        type: 'i18n',
+        'zh-CN': '排版 Paragraph',
+        'en-US': 'Typography Paragraph',
+      },
       screenshot: './screenshots/typography-paragraph.webp',
       schema: {
         componentName: 'Typography.Paragraph',

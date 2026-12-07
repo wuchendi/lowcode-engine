@@ -15,7 +15,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/engine/editor-core"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
@@ -40,24 +40,18 @@
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
     "classnames": "catalog:shared",
-    "debug": "catalog:shared",
-    "events": "catalog:shared",
     "intl-messageformat": "catalog:shared",
     "lodash": "catalog:shared",
     "mobx": "catalog:shared",
-    "mobx-react": "catalog:shared",
-    "power-di": "catalog:shared",
-    "store": "catalog:shared"
+    "mobx-react": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@tsdown/css": "catalog:dev",
-    "@types/debug": "catalog:shared",
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
-    "@types/store": "catalog:shared",
     "antd": "catalog:ui",
     "react": "catalog:react",
     "react-dom": "catalog:react",

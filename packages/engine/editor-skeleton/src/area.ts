@@ -4,11 +4,11 @@ import {
   makeObservable,
   observable,
 } from '@cdlab996/lowcode-editor-core'
-import { Logger } from '@cdlab996/lowcode-utils'
 import type { IPublicTypeWidgetBaseConfig } from '@cdlab996/lowcode-types'
-import type { WidgetContainer } from './widget/widget-container'
+import { Logger } from '@cdlab996/lowcode-utils'
 import type { ISkeleton } from './skeleton'
 import type { IWidget } from './widget/widget'
+import type { WidgetContainer } from './widget/widget-container'
 
 const logger = new Logger({ level: 'warn', bizName: 'skeleton:area' })
 export interface IArea<C, T> {

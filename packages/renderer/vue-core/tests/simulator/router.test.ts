@@ -58,7 +58,9 @@ describe('simulator router', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     await raw.push('/not-a-document').catch(() => {})
     expect(
-      warn.mock.calls.filter(([m]) => m === '编辑态不允许路由跳转'),
+      warn.mock.calls.filter(
+        ([m]) => m === 'Route navigation is not allowed in design mode',
+      ),
     ).toHaveLength(1)
   })
 
@@ -84,7 +86,9 @@ describe('simulator router', () => {
     const before = fullPath()
     await raw.push('/not-a-document').catch(() => {})
     expect(fullPath()).toBe(before)
-    expect(warn).toHaveBeenCalledWith('编辑态不允许路由跳转')
+    expect(warn).toHaveBeenCalledWith(
+      'Route navigation is not allowed in design mode',
+    )
   })
 
   it('removed documents no longer resolve to a route', () => {

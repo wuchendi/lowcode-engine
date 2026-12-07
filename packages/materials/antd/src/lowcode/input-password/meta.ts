@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (input); see https://ant.design/components/input-cn
 const meta = {
   componentName: 'Input.Password',
-  title: '输入框 Password',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '输入框 Password',
+    'en-US': 'Input Password',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/input-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义切换按钮',
-            'en-US': 'iconRender',
+            'en-US': 'Custom toggle button',
           },
-          tip: '自定义切换按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义切换按钮',
+            'en-US': 'Custom toggle button',
+          },
         },
         setter: [
           {
@@ -40,9 +56,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '形态变体',
-            'en-US': 'variant',
+            'en-US': 'Variants of Input',
           },
-          tip: '形态变体',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '形态变体',
+            'en-US': 'Variants of Input',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -78,7 +98,11 @@ const meta = {
             'zh-CN': 'visibilityToggle',
             'en-US': 'visibilityToggle',
           },
-          tip: '是否显示切换按钮或者控制密码显隐',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示切换按钮或者控制密码显隐',
+            'en-US': 'Whether show toggle button or control password visible',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -108,7 +132,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '输入框 Password',
+      title: {
+        type: 'i18n',
+        'zh-CN': '输入框 Password',
+        'en-US': 'Input Password',
+      },
       screenshot: './screenshots/input-password.webp',
       schema: {
         componentName: 'Input.Password',

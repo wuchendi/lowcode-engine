@@ -30,7 +30,7 @@ export class Prop implements IPublicModelProp {
   }
 
   /**
-   * key 值
+   * The key
    * get key of prop
    */
   get key(): string | number | undefined {
@@ -38,14 +38,14 @@ export class Prop implements IPublicModelProp {
   }
 
   /**
-   * 返回当前 prop 的路径
+   * Path of this prop
    */
   get path(): string[] {
     return this[propSymbol].path
   }
 
   /**
-   * 返回所属的节点实例
+   * The node this prop belongs to
    */
   get node(): IPublicModelNode | null {
     return ShellNode.create(this[propSymbol].getNode())
@@ -66,7 +66,7 @@ export class Prop implements IPublicModelProp {
   }
 
   /**
-   * 设置值
+   * Set the value
    * @param val
    */
   setValue(val: IPublicTypeCompositeValue): void {
@@ -74,7 +74,7 @@ export class Prop implements IPublicModelProp {
   }
 
   /**
-   * 获取值
+   * Get the value
    * @returns
    */
   getValue(): any {
@@ -82,14 +82,14 @@ export class Prop implements IPublicModelProp {
   }
 
   /**
-   * 移除值
+   * Remove the value
    */
   remove(): void {
     this[propSymbol].remove()
   }
 
   /**
-   * 导出值
+   * Export the value
    * @param stage
    * @returns
    */

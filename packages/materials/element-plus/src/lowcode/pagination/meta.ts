@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (pagination); see https://element-plus.org/zh-CN/component/pagination.html
 const meta = {
   componentName: 'ElPagination',
-  title: '分页',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分页',
+    'en-US': 'Pagination',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '当数据量过多时，使用分页分解数据。',
+    'en-US':
+      'If you have too much data to display in one page, use pagination.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/pagination.html',
   devMode: 'proCode',
   configure: {
@@ -15,10 +33,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
-            'en-US': 'size',
+            'zh-CN': '分页大小',
+            'en-US': 'Pagination size',
           },
-          tip: 'pagination size',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分页大小',
+            'en-US': 'pagination size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -47,10 +69,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'background',
+            'zh-CN': '是否为分页按钮添加背景色',
             'en-US': 'background',
           },
-          tip: 'whether the buttons have a background color',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为分页按钮添加背景色',
+            'en-US': 'whether the buttons have a background color',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -61,10 +87,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model:page-size',
+            'zh-CN': '每页显示条目个数',
             'en-US': 'v-model:page-size',
           },
-          tip: 'item count of each page',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每页显示条目个数',
+            'en-US': 'item count of each page',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -74,10 +104,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'defaultPageSize',
+            'zh-CN': '每页默认的条目个数',
             'en-US': 'defaultPageSize',
           },
-          tip: 'default initial value of page size, not setting is the same as setting 10',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每页默认的条目个数，不设置时默认为10',
+            'en-US':
+              'default initial value of page size, not setting is the same as setting 10',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -87,10 +122,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'total',
-            'en-US': 'total',
+            'zh-CN': '总条目数',
+            'en-US': 'Total item count',
           },
-          tip: 'total item count',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '总条目数',
+            'en-US': 'total item count',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -100,10 +139,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'pageCount',
-            'en-US': 'pageCount',
+            'zh-CN': '总页数',
+            'en-US': 'Total page count',
           },
-          tip: 'total page count. Set either total or page-count and pages will be displayed; if you need page-sizes, total is required',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '总页数， total 和 page-count 设置任意一个就可以达到显示页码的功能；如果要支持 page-sizes 的更改，则需要使用 total 属性',
+            'en-US':
+              'total page count. Set either total or page-count and pages will be displayed; if you need page-sizes, total is required',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -113,10 +158,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'pagerCount',
-            'en-US': 'pagerCount',
+            'zh-CN': '最大页码按钮数',
+            'en-US': 'Number of pagers',
           },
-          tip: 'number of pagers. Pagination collapses when the total page count exceeds this value',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '设置最大页码按钮数。页码按钮的数量，当总页数超过该值时会折叠',
+            'en-US':
+              'number of pagers. Pagination collapses when the total page count exceeds this value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -127,10 +178,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model:current-page',
-            'en-US': 'v-model:current-page',
+            'zh-CN': '当前页数',
+            'en-US': 'Current page number',
           },
-          tip: 'current page number',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前页数',
+            'en-US': 'current page number',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -140,10 +195,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'defaultCurrentPage',
+            'zh-CN': '当前页数的默认初始值',
             'en-US': 'defaultCurrentPage',
           },
-          tip: 'default initial value of current-page, not setting is the same as setting 1',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前页数的默认初始值，不设置时默认为 1',
+            'en-US':
+              'default initial value of current-page, not setting is the same as setting 1',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -153,10 +213,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'layout',
-            'en-US': 'layout',
+            'zh-CN': '组件布局',
+            'en-US': 'Layout of Pagination',
           },
-          tip: 'layout of Pagination, elements separated with a comma',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '组件布局，子组件名用逗号分隔',
+            'en-US': 'layout of Pagination, elements separated with a comma',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -166,14 +230,21 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'pageSizes',
+            'zh-CN': '每页显示个数选择器的选项设置',
             'en-US': 'pageSizes',
           },
-          tip: 'options of item count per page',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每页显示个数选择器的选项设置',
+            'en-US': 'options of item count per page',
+          },
         },
         setter: [
           {
-            componentName: 'NumberSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'NumberSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -189,7 +260,11 @@ const meta = {
             'zh-CN': 'appendSizeTo',
             'en-US': 'appendSizeTo',
           },
-          tip: 'which element the size dropdown appends to',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉框挂载到哪个 DOM 元素',
+            'en-US': 'which element the size dropdown appends to',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -202,7 +277,11 @@ const meta = {
             'zh-CN': 'popperClass',
             'en-US': 'popperClass',
           },
-          tip: "custom class name for the page size Select's dropdown",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每页显示个数选择器的下拉框类名',
+            'en-US': "custom class name for the page size Select's dropdown",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -215,7 +294,11 @@ const meta = {
             'zh-CN': 'popperStyle',
             'en-US': 'popperStyle',
           },
-          tip: "custom style for the page size Select's dropdown",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每页显示个数选择器的下拉框样式',
+            'en-US': "custom style for the page size Select's dropdown",
+          },
         },
         setter: [
           {
@@ -232,10 +315,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'prevText',
+            'zh-CN': '替代图标显示的上一页文字',
             'en-US': 'prevText',
           },
-          tip: 'text for the prev button',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '替代图标显示的上一页文字',
+            'en-US': 'text for the prev button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -245,24 +332,32 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'prevIcon',
+            'zh-CN': '上一页的图标',
             'en-US': 'prevIcon',
           },
-          tip: 'icon for the prev button, has a lower priority than prev-text',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '上一页的图标， 比 prev-text 优先级更高',
+            'en-US':
+              'icon for the prev button, has a lower priority than prev-text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'ArrowLeft',
       },
       {
         name: 'nextText',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'nextText',
+            'zh-CN': '替代图标显示的下一页文字',
             'en-US': 'nextText',
           },
-          tip: 'text for the next button',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '替代图标显示的下一页文字',
+            'en-US': 'text for the next button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -272,24 +367,32 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'nextIcon',
+            'zh-CN': '下一页的图标',
             'en-US': 'nextIcon',
           },
-          tip: 'icon for the next button, has a lower priority than next-text',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下一页的图标， 比 next-text 优先级更低',
+            'en-US':
+              'icon for the next button, has a lower priority than next-text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'ArrowRight',
       },
       {
         name: 'disabled',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'zh-CN': '是否禁用分页',
+            'en-US': 'Whether Pagination is disabled',
           },
-          tip: 'whether Pagination is disabled',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用分页',
+            'en-US': 'whether Pagination is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -303,7 +406,12 @@ const meta = {
             'zh-CN': 'teleported',
             'en-US': 'teleported',
           },
-          tip: 'whether Pagination select dropdown is teleported to the body',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将下拉菜单teleport至 body',
+            'en-US':
+              'whether Pagination select dropdown is teleported to the body',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -314,10 +422,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'hideOnSinglePage',
+            'zh-CN': '只有一页时是否隐藏',
             'en-US': 'hideOnSinglePage',
           },
-          tip: "whether to hide when there's only one page",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '只有一页时是否隐藏',
+            'en-US': "whether to hide when there's only one page",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -330,33 +442,53 @@ const meta = {
       events: [
         {
           name: 'onSizeChange',
-          description: 'triggers when page-size changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'page-size 改变时触发',
+            'en-US': 'triggers when page-size changes',
+          },
           template:
             "onSizeChange(...args, extParams) {\n  // triggers when page-size changes\n  console.log('onSizeChange', ...args)\n}",
         },
         {
           name: 'onCurrentChange',
-          description: 'triggers when current-page changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'current-page 改变时触发',
+            'en-US': 'triggers when current-page changes',
+          },
           template:
             "onCurrentChange(...args, extParams) {\n  // triggers when current-page changes\n  console.log('onCurrentChange', ...args)\n}",
         },
         {
           name: 'onChange',
-          description: 'triggers when current-page or page-size changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'current-page 或 page-size 更改时触发',
+            'en-US': 'triggers when current-page or page-size changes',
+          },
           template:
             "onChange(...args, extParams) {\n  // triggers when current-page or page-size changes\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onPrevClick',
-          description:
-            'triggers when the prev button is clicked and current page changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': '用户点击上一页按钮改变当前页时触发',
+            'en-US':
+              'triggers when the prev button is clicked and current page changes',
+          },
           template:
             "onPrevClick(...args, extParams) {\n  // triggers when the prev button is clicked and current page changes\n  console.log('onPrevClick', ...args)\n}",
         },
         {
           name: 'onNextClick',
-          description:
-            'triggers when the next button is clicked and current page changes',
+          description: {
+            type: 'i18n',
+            'zh-CN': '用户点击下一页按钮改变当前页时触发',
+            'en-US':
+              'triggers when the next button is clicked and current page changes',
+          },
           template:
             "onNextClick(...args, extParams) {\n  // triggers when the next button is clicked and current page changes\n  console.log('onNextClick', ...args)\n}",
         },
@@ -364,18 +496,21 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {
-      title: '分页',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分页',
+        'en-US': 'Pagination',
+      },
+      screenshot: './screenshots/pagination.webp',
       schema: {
         componentName: 'ElPagination',
-        props: {},
-        children: '分页',
+        props: {
+          total: 50,
+        },
       },
     },
   ],

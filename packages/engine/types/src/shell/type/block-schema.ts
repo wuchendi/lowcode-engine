@@ -1,8 +1,7 @@
 import type { IPublicTypeContainerSchema } from './'
 
 /**
- * 区块容器
- * @see https://lowcode-engine.cn/lowcode
+ * Block container
  */
 
 export interface IPublicTypeBlockSchema extends IPublicTypeContainerSchema {

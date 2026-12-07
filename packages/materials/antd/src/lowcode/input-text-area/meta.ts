@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (input); see https://ant.design/components/input-cn
 const meta = {
   componentName: 'Input.TextArea',
-  title: '输入框 TextArea',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '输入框 TextArea',
+    'en-US': 'Input TextArea',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/input-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自适应内容高度',
-            'en-US': 'autoSize',
+            'en-US': 'Height auto size feature',
           },
-          tip: '自适应内容高度，可设置为 true | false 或对象：{ minRows: 2, maxRows: 6 }',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自适应内容高度，可设置为 true | false 或对象：{ minRows: 2, maxRows: 6 }',
+            'en-US':
+              'Height auto size feature, can be set to true | false or an object { minRows: 2, maxRows: 6 }',
+          },
         },
         setter: [
           {
@@ -55,7 +73,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '输入框 TextArea',
+      title: {
+        type: 'i18n',
+        'zh-CN': '输入框 TextArea',
+        'en-US': 'Input TextArea',
+      },
       screenshot: './screenshots/input-text-area.webp',
       schema: {
         componentName: 'Input.TextArea',

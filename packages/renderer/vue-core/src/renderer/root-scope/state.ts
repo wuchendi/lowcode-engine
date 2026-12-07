@@ -1,6 +1,6 @@
+import { parseSchema } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
 import { reactive, toRefs } from 'vue'
-import { parseSchema } from '../../shared'
 
 /** Reactive page state: the schema `state` with `initData` merged over it. */
 export function useRootState(

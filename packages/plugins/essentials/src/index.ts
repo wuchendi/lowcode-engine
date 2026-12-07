@@ -1,0 +1,6 @@
+export { default as DirectiveLoadingPlugin } from './directive-loading'
+export { default as ManualPlugin } from './manual'
+export { default as SetDocUrlPlugin } from './set-doc-url'
+export { default as SetRefPropPlugin } from './set-ref-prop'
+export { default as SimulatorSelectPlugin } from './simulator-select'
+export { default as UndoRedoPlugin } from './undo-redo'

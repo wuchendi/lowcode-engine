@@ -1,15 +1,18 @@
-import type { ReactNode } from 'react'
-import { createElement } from 'react'
-import { makeObservable, observableRef } from '@cdlab996/lowcode-editor-core'
-import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
-import { getEvent } from '@cdlab996/lowcode-shell'
-import type { WidgetConfig } from '../types'
-import type { ISkeleton } from '../skeleton'
-import { WidgetView } from '../components/widget-views'
+import {
+  getEvent,
+  makeObservable,
+  observableRef,
+} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeTitleContent,
   IPublicTypeWidgetBaseConfig,
 } from '@cdlab996/lowcode-types'
+import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
+import type { ReactNode } from 'react'
+import { createElement } from 'react'
+import { WidgetView } from '../components/widget-views'
+import type { ISkeleton } from '../skeleton'
+import type { WidgetConfig } from '../types'
 
 export interface IWidget {
   readonly name: string

@@ -42,10 +42,7 @@ const folderOf = (name, prefix) =>
     deviceScaleFactor: 2,
   })
   await context.addInitScript(() =>
-    localStorage.setItem(
-      'ali-lowcode-config',
-      JSON.stringify({ locale: 'zh-CN' }),
-    ),
+    localStorage.setItem('lowcode-config', JSON.stringify({ locale: 'zh-CN' })),
   )
   const page = await context.newPage()
   let frame
@@ -83,7 +80,7 @@ const folderOf = (name, prefix) =>
         '.lc-borders, .lc-bem-tools, .lc-insertion, .lc-ghost-group { display: none !important; }',
     })
     await page.evaluate(() => {
-      const doc = window.AliLowCodeEngine.project.currentDocument
+      const doc = window.LowCodeEngine.project.currentDocument
       const list = []
       doc.root.children.forEach((c) => list.push(c))
       for (const c of list) c.remove()
@@ -94,22 +91,35 @@ const folderOf = (name, prefix) =>
   const metas = await page.evaluate(
     ([groups, only]) => {
       const out = []
-      for (const [
-        name,
-        meta,
-      ] of window.AliLowCodeEngine.material.getComponentMetasMap()) {
+      const all = window.LowCodeEngine.material.getComponentMetasMap()
+      // a child of one parent only: some throw outside of it
+      const inParent = (m) => {
+        const schema = m.snippets[0].schema
+        const [name] =
+          m.configure?.component?.nestingRule?.parentWhitelist ?? []
+        const parent = all.get(name)?.getMetadata()
+        return parent?.snippets?.length
+          ? {
+              componentName: name,
+              props: parent.snippets[0].schema.props ?? {},
+              children: [schema],
+            }
+          : schema
+      }
+      for (const [name, meta] of all) {
         const m = meta.getMetadata()
+        const group = m.group?.['zh-CN'] ?? m.group
         if (
-          !groups.includes(m.group) ||
+          !groups.includes(group) ||
           !m.snippets?.length ||
           (only && !only.split(',').includes(name))
         )
           continue
         out.push({
           name,
-          group: m.group,
+          group,
           modal: !!m.configure?.component?.isModal,
-          schema: m.snippets[0].schema,
+          schema: inParent(m),
         })
       }
       return out
@@ -148,7 +158,7 @@ const folderOf = (name, prefix) =>
           }
     const id = await page
       .evaluate((schema) => {
-        const d = window.AliLowCodeEngine.project.currentDocument
+        const d = window.LowCodeEngine.project.currentDocument
         return d.insertNode(d.root, schema, undefined, true)?.id
       }, boxed)
       .catch(() => null)
@@ -251,7 +261,7 @@ const folderOf = (name, prefix) =>
     await page
       .evaluate(
         (id) =>
-          window.AliLowCodeEngine.project.currentDocument
+          window.LowCodeEngine.project.currentDocument
             .getNodeById(id)
             ?.remove(),
         id,

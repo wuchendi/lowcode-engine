@@ -24,8 +24,8 @@ export class Detecting implements IDetecting {
   private _enable = true
 
   /**
-   * 控制大纲树 hover 时是否出现悬停效果
-   * TODO: 将该逻辑从设计器中抽离出来
+   * Whether hovering in the outline tree shows the hover effect
+   * TODO: extract this logic out of the designer
    */
   get enable() {
     return this._enable

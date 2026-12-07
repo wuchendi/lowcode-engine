@@ -1,23 +1,23 @@
 import type { IPublicTypePropType } from './'
 
 /**
- * 组件属性信息
+ * Component prop info
  */
 export interface IPublicTypePropConfig {
   /**
-   * 属性名称
+   * Prop name
    */
   name: string
   /**
-   * 属性类型
+   * Prop type
    */
   propType: IPublicTypePropType
   /**
-   * 属性描述
+   * Prop description
    */
   description?: string
   /**
-   * 属性默认值
+   * Prop default value
    */
   defaultValue?: any
 }

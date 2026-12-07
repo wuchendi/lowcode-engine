@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (radio); see https://ant.design/components/radio-cn
 const meta = {
   componentName: 'Radio',
-  title: '单选框',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框',
+    'en-US': 'Radio',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于在多个备选项中选中单个状态。',
+    'en-US': 'Used to select a single state from multiple options.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/radio-cn',
   devMode: 'proCode',
   configure: {
@@ -18,11 +35,14 @@ const meta = {
             'zh-CN': '指定当前是否选中',
             'en-US': 'checked',
           },
-          tip: '指定当前是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定当前是否选中',
+            'en-US': 'Specifies whether the radio is selected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'defaultChecked',
@@ -30,9 +50,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '初始是否选中',
-            'en-US': 'defaultChecked',
+            'en-US': 'Specifies the initial state',
           },
-          tip: '初始是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始是否选中',
+            'en-US':
+              'Specifies the initial state: whether or not the radio is selected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -44,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用 Radio',
-            'en-US': 'disabled',
+            'en-US': 'Disable radio',
           },
-          tip: '禁用 Radio',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用 Radio',
+            'en-US': 'Disable radio',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -60,7 +89,12 @@ const meta = {
             'zh-CN': '根据 value 进行比较',
             'en-US': 'value',
           },
-          tip: '根据 value 进行比较，判断是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '根据 value 进行比较，判断是否选中',
+            'en-US':
+              'According to value for comparison, to determine whether the selected',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -77,7 +111,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '单选框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框',
+        'en-US': 'Radio',
+      },
       screenshot: './screenshots/radio.webp',
       schema: {
         componentName: 'Radio',

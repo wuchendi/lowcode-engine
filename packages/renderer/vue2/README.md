@@ -1,7 +1,7 @@
 # @cdlab996/lowcode-vue2
 
 LowCode Engine renderer and designer simulator for **Vue 2.7**: the Vue 2.7
-adapter on top of [`@cdlab996/lowcode-vue-core`](../core), re-exporting the
+adapter on top of [`@cdlab996/lowcode-vue-core`](../vue-core), re-exporting the
 core API with the adapter installed. Same API as `@cdlab996/lowcode-vue3`;
 only the peer Vue and vue-router versions differ.
 
@@ -43,7 +43,8 @@ getAdapter().mount(
 ```
 
 `buildComponents` reads the libraries from `window`, so load the material
-scripts first (`AssetLoader` does it from the asset `urls`).
+scripts first (`AssetLoader` of `@cdlab996/lowcode-protocol` does it from
+the asset `urls`).
 [`apps/designer/src/preview/vue.ts`](../../../apps/designer/src/preview/vue.ts) is a
 complete preview page.
 
@@ -66,4 +67,4 @@ Renderer props: `schema`, `components`, `scope`, `designMode`, `device`,
 
 ## License
 
-[MIT](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)
+[AGPL-3.0](https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE)

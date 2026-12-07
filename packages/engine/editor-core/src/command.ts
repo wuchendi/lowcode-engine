@@ -3,10 +3,10 @@ import type {
   IPublicModelPluginContext,
   IPublicTypeCommand,
   IPublicTypeCommandHandlerArgs,
+  IPublicTypeDisposable,
   IPublicTypeListCommand,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
-import { checkPropTypes } from '@cdlab996/lowcode-utils'
 export interface ICommand extends Command {}
 
 export interface ICommandOptions {
@@ -48,11 +48,6 @@ export class Command
     if (!command) {
       throw new Error(`Command '${name}' is not registered.`)
     }
-    command.parameters?.forEach((d) => {
-      if (!checkPropTypes(args[d.name], d.name, d.propType, 'command')) {
-        throw new Error(`Command '${name}' arguments ${d.name} is invalid.`)
-      }
-    })
     try {
       command.handler(args)
     } catch (error) {
@@ -96,7 +91,15 @@ export class Command
     })
   }
 
-  onCommandError(callback: (name: string, error: Error) => void): void {
+  onCommandError(
+    callback: (name: string, error: Error) => void,
+  ): IPublicTypeDisposable {
     this.commandErrors.push(callback)
+    return () => {
+      const index = this.commandErrors.indexOf(callback)
+      if (index > -1) {
+        this.commandErrors.splice(index, 1)
+      }
+    }
   }
 }

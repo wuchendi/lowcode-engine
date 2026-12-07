@@ -1,5 +1,5 @@
-import { isDragAnyObject } from '../../../src/check-types/is-drag-any-object'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { isDragAnyObject } from '../../../src/check-types/is-drag-any-object'
 
 describe('isDragAnyObject', () => {
   it('should return false if obj is null', () => {

@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import type {
   IPublicApiSetters,
   IPublicModelSettingField,
@@ -6,46 +5,7 @@ import type {
   IPublicTypeRegisteredSetter,
 } from '@cdlab996/lowcode-types'
 import { createContent, isCustomView } from '@cdlab996/lowcode-utils'
-
-const settersMap = new Map<
-  string,
-  IPublicTypeRegisteredSetter & {
-    type: string
-  }
->()
-export function registerSetter(
-  typeOrMaps:
-    | string
-    | { [key: string]: IPublicTypeCustomView | IPublicTypeRegisteredSetter },
-  setter?: IPublicTypeCustomView | IPublicTypeRegisteredSetter,
-) {
-  if (typeof typeOrMaps === 'object') {
-    Object.keys(typeOrMaps).forEach((type) => {
-      registerSetter(type, typeOrMaps[type])
-    })
-    return
-  }
-  if (!setter) {
-    return
-  }
-  if (isCustomView(setter)) {
-    setter = {
-      component: setter,
-      // todo: intl
-      title:
-        (setter as any).displayName || (setter as any).name || 'CustomSetter',
-    }
-  }
-  if (!setter.initialValue) {
-    const initial = getInitialFromSetter(setter.component)
-    if (initial) {
-      setter.initialValue = (field: IPublicModelSettingField) => {
-        return initial.call(field, field.getValue())
-      }
-    }
-  }
-  settersMap.set(typeOrMaps, { type: typeOrMaps, ...setter })
-}
+import type { ReactNode } from 'react'
 
 function getInitialFromSetter(setter: any) {
   return (
@@ -129,7 +89,7 @@ export class Setters implements ISetters {
       setter = setter.component
     }
 
-    // Fusion 的表单组件都是通过 'value' in props 来判断是否使用 defaultValue
+    // Fusion form components decide whether to use defaultValue via `'value' in props`
     if ('value' in props && typeof props.value === 'undefined') {
       // biome-ignore lint/performance/noDelete: the key must be absent, not undefined
       delete props.value

@@ -1,10 +1,10 @@
-import { composeTitle } from '../../src/widget/utils'
 import * as React from 'react'
+import { composeTitle } from '../../src/widget/utils'
 
 const label = React.createElement('div')
 
-describe('composeTitle 测试', () => {
-  it('基础能力测试', () => {
+describe('composeTitle', () => {
+  it('composes a title', () => {
     expect(composeTitle(undefined)).toEqual({
       label: undefined,
     })

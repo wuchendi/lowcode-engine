@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (card); see https://antdv.com/components/card-cn
 const meta = {
   componentName: 'ACardMeta',
-  title: '卡片 CardMeta',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '卡片 CardMeta',
+    'en-US': 'Card CardMeta',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/card-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '头像/图标',
-            'en-US': 'avatar',
+            'en-US': 'Avatar or icon',
           },
-          tip: '头像/图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '头像/图标',
+            'en-US': 'avatar or icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -35,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '描述内容',
-            'en-US': 'description',
+            'en-US': 'Description content',
           },
-          tip: '描述内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '描述内容',
+            'en-US': 'description content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -48,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题内容',
-            'en-US': 'title',
+            'en-US': 'Title content',
           },
-          tip: '标题内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题内容',
+            'en-US': 'title content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -71,11 +95,18 @@ const meta = {
   },
   snippets: [
     {
-      title: '卡片 CardMeta',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '卡片 CardMeta',
+        'en-US': 'Card CardMeta',
+      },
+      screenshot: './screenshots/card-meta.webp',
       schema: {
         componentName: 'ACardMeta',
-        props: {},
+        props: {
+          title: '标题',
+          description: '描述',
+        },
       },
     },
   ],

@@ -1,50 +1,27 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
+import type { ISetters } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiSetters,
   IPublicTypeCustomView,
   IPublicTypeRegisteredSetter,
 } from '@cdlab996/lowcode-types'
-import type { ISetters } from '@cdlab996/lowcode-editor-core'
-import { globalContext, untracked } from '@cdlab996/lowcode-editor-core'
 import type { ReactNode } from 'react'
-import { getLogger } from '@cdlab996/lowcode-utils'
 
 const innerSettersSymbol = Symbol('setters')
 const settersSymbol = Symbol('setters')
-
-const logger = getLogger({ level: 'warn', bizName: 'shell-setters' })
 
 export class Setters implements IPublicApiSetters {
   readonly [innerSettersSymbol]: ISetters
 
   get [settersSymbol](): ISetters {
-    if (this.workspaceMode) {
-      return this[innerSettersSymbol]
-    }
-
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    if (workspace.isActive) {
-      return untracked(() => {
-        if (!workspace.window?.innerSetters) {
-          logger.error('setter api 调用时机出现问题，请检查')
-          return this[innerSettersSymbol]
-        }
-        return workspace.window.innerSetters
-      })
-    }
-
     return this[innerSettersSymbol]
   }
 
-  constructor(
-    innerSetters: ISetters,
-    readonly workspaceMode = false,
-  ) {
+  constructor(innerSetters: ISetters) {
     this[innerSettersSymbol] = innerSetters
   }
 
   /**
-   * 获取指定 setter
+   * Get the given setter
    * @param type
    * @returns
    */
@@ -53,7 +30,7 @@ export class Setters implements IPublicApiSetters {
   }
 
   /**
-   * 获取已注册的所有 settersMap
+   * Get the map of all registered setters
    * @returns
    */
   getSettersMap = (): Map<
@@ -66,7 +43,7 @@ export class Setters implements IPublicApiSetters {
   }
 
   /**
-   * 注册一个 setter
+   * Register a setter
    * @param typeOrMaps
    * @param setter
    * @returns

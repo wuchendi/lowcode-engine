@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (radio); see https://element-plus.org/zh-CN/component/radio.html
 const meta = {
   componentName: 'ElRadioGroup',
-  title: '单选框 RadioGroup',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框 RadioGroup',
+    'en-US': 'Radio RadioGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/radio.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
@@ -41,7 +57,11 @@ const meta = {
             'zh-CN': '单选框按钮或边框按钮的大小',
             'en-US': 'size',
           },
-          tip: '单选框按钮或边框按钮的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '单选框按钮或边框按钮的大小',
+            'en-US': 'the size of radio buttons or bordered radios',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -55,7 +75,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the nesting radios are disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,7 +93,11 @@ const meta = {
             'zh-CN': '输入时是否触发表单的校验',
             'en-US': 'validateEvent',
           },
-          tip: '输入时是否触发表单的校验',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入时是否触发表单的校验',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -83,7 +111,11 @@ const meta = {
             'zh-CN': 'textColor',
             'en-US': 'textColor',
           },
-          tip: '按钮形式的 Radio 激活时的文本颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮形式的 Radio 激活时的文本颜色',
+            'en-US': 'font color when button is active',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -97,9 +129,13 @@ const meta = {
             'zh-CN': 'fill',
             'en-US': 'fill',
           },
-          tip: '按钮形式的 Radio 激活时的填充色和边框色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮形式的 Radio 激活时的填充色和边框色',
+            'en-US': 'border and background color when button is active',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: '#409eff',
       },
@@ -111,7 +147,11 @@ const meta = {
             'zh-CN': 'ariaLabel',
             'en-US': 'ariaLabel',
           },
-          tip: 'same as aria-label in RadioGroup',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '与 RadioGroup 中的 aria-label 属性相同',
+            'en-US': 'same as aria-label in RadioGroup',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -122,9 +162,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '原生 name 属性',
-            'en-US': 'name',
+            'en-US': 'Native name attribute',
           },
-          tip: '原生 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 name 属性',
+            'en-US': 'native name attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -135,9 +179,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '原生 id 属性',
-            'en-US': 'id',
+            'en-US': 'Native id attribute',
           },
-          tip: '原生 id 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 id 属性',
+            'en-US': 'native id attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -147,27 +195,72 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'options',
-            'en-US': 'options',
+            'zh-CN': '选项的数据源',
+            'en-US': 'Data of the options',
           },
-          tip: 'data of the options, the key of value and label and disabled can be customize by props',
-        },
-        setter: 'JsonSetter',
-        supportVariable: true,
-      },
-      {
-        name: 'props',
-        title: {
-          label: {
+          tip: {
             type: 'i18n',
-            'zh-CN': 'props',
-            'en-US': 'props',
+            'zh-CN':
+              '选项的数据源， value 的 key 和 label 和  disabled可以通过 props自定义.',
+            'en-US':
+              'data of the options, the key of value and label and disabled can be customize by props',
           },
-          tip: 'configuration options',
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -176,14 +269,35 @@ const meta = {
         supportVariable: true,
       },
       {
+        name: 'props',
+        title: {
+          label: {
+            type: 'i18n',
+            'zh-CN': 'options 的配置',
+            'en-US': 'Configuration options',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'options 的配置',
+            'en-US': 'configuration options',
+          },
+        },
+        setter: 'JsonSetter',
+        supportVariable: true,
+      },
+      {
         name: 'type',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
+            'zh-CN': '用于渲染选项的组件类型',
             'en-US': 'type',
           },
-          tip: "component type to render options (e.g. 'button')",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于渲染选项的组件类型（例如 &#39;button&#39;）',
+            'en-US': "component type to render options (e.g. 'button')",
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -210,9 +324,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '绑定值变化时触发的事件',
+            'en-US': 'triggers when the bound value changes',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 绑定值变化时触发的事件\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // triggers when the bound value changes\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -220,11 +338,16 @@ const meta = {
     },
     component: {
       isContainer: true,
+      noPlaceholder: true,
     },
   },
   snippets: [
     {
-      title: '单选框 RadioGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框 RadioGroup',
+        'en-US': 'Radio RadioGroup',
+      },
       screenshot: './screenshots/radio-group.webp',
       schema: {
         componentName: 'ElRadioGroup',

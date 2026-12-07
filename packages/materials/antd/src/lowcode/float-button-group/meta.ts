@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (float-button); see https://ant.design/components/float-button-cn
 const meta = {
   componentName: 'FloatButton.Group',
-  title: '悬浮按钮 Group',
-  group: 'Ant Design 组件',
-  category: '通用',
+  title: {
+    type: 'i18n',
+    'zh-CN': '悬浮按钮 Group',
+    'en-US': 'FloatButton Group',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '通用',
+    'en-US': 'General',
+  },
   docUrl: 'https://ant.design/components/float-button-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'shape',
-            'en-US': 'shape',
+            'en-US': 'Button shape of children',
           },
-          tip: '设置包含的 FloatButton 按钮形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置包含的 FloatButton 按钮形状',
+            'en-US': 'Setting button shape of children',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -46,7 +62,11 @@ const meta = {
             'zh-CN': '触发方式',
             'en-US': 'trigger',
           },
-          tip: '触发方式（有触发方式为菜单模式）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发方式（有触发方式为菜单模式）',
+            'en-US': 'Which action can trigger menu open/close',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -73,7 +93,11 @@ const meta = {
             'zh-CN': '受控展开',
             'en-US': 'open',
           },
-          tip: '受控展开，需配合 trigger 一起使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '受控展开，需配合 trigger 一起使用',
+            'en-US': 'Whether the menu is visible or not, use it with trigger',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -84,13 +108,22 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义关闭按钮',
-            'en-US': 'closeIcon',
+            'en-US': 'Customize close button icon',
           },
-          tip: '自定义关闭按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义关闭按钮',
+            'en-US': 'Customize close button icon',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -98,6 +131,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,
@@ -110,7 +146,11 @@ const meta = {
             'zh-CN': '自定义菜单弹出位置',
             'en-US': 'placement',
           },
-          tip: '自定义菜单弹出位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义菜单弹出位置',
+            'en-US': 'Customize menu animation placement',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -145,28 +185,54 @@ const meta = {
       events: [
         {
           name: 'onOpenChange',
-          description: '展开收起时的回调，需配合 trigger 一起使用',
+          description: {
+            type: 'i18n',
+            'zh-CN': '展开收起时的回调，需配合 trigger 一起使用',
+            'en-US':
+              'Callback executed when active menu is changed, use it with trigger',
+          },
           template:
-            "onOpenChange(...args) {\n  // 展开收起时的回调，需配合 trigger 一起使用\n  console.log('onOpenChange', ...args)\n}",
+            "onOpenChange(...args) {\n  // Callback executed when active menu is changed, use it with trigger\n  console.log('onOpenChange', ...args)\n}",
         },
         {
           name: 'onClick',
-          description: '点击按钮时的回调（仅在菜单模式中有效）',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击按钮时的回调（仅在菜单模式中有效）',
+            'en-US':
+              'Set the handler to handle click event (only work in Menu mode)',
+          },
           template:
-            "onClick(...args) {\n  // 点击按钮时的回调（仅在菜单模式中有效）\n  console.log('onClick', ...args)\n}",
+            "onClick(...args) {\n  // Set the handler to handle click event (only work in Menu mode)\n  console.log('onClick', ...args)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '悬浮按钮 Group',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '悬浮按钮 Group',
+        'en-US': 'FloatButton Group',
+      },
+      screenshot: './screenshots/float-button-group.webp',
       schema: {
         componentName: 'FloatButton.Group',
+        children: [
+          {
+            componentName: 'FloatButton',
+            props: {},
+          },
+          {
+            componentName: 'FloatButton',
+            props: {},
+          },
+        ],
       },
     },
   ],

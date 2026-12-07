@@ -6,26 +6,26 @@ import type {
 } from './'
 
 /**
- * 资产包协议
+ * Assets protocol
  */
 
 export interface IPublicTypeAssetsJson {
   /**
-   * 资产包协议版本号
+   * Assets protocol version
    */
   version: string
   /**
-   * 大包列表，external 与 package 的概念相似，融合在一起
+   * Package list; external and package are similar concepts and are merged here
    */
   packages?: IPublicTypePackage[]
   /**
-   * 所有组件的描述协议列表所有组件的列表
+   * Description list of all components
    */
   components: Array<
     IPublicTypeComponentDescription | IPublicTypeRemoteComponentDescription
   >
   /**
-   * 用于描述组件面板中的 tab 和 category
+   * Describes the tabs and categories of the component panel
    */
   sort?: IPublicTypeComponentSort
 }

@@ -1,22 +1,20 @@
-/* eslint-disable react/no-unused-prop-types */
-
-import type { ErrorInfo, MouseEvent, ReactNode } from 'react'
-import { Component } from 'react'
-import { isObject } from 'lodash'
-import classNames from 'classnames'
-import { Title } from '@cdlab996/lowcode-editor-core'
+import { intl as intlData, Title } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelEditor,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
+import classNames from 'classnames'
+import { isObject } from 'lodash'
+import type { ErrorInfo, MouseEvent, ReactNode } from 'react'
+import { Component } from 'react'
 import type { PopupPipe } from '../popup'
 import { PopupContext } from '../popup'
 import './index.css'
-import InlineTip from './inlinetip'
-import { intl } from '../../locale'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons'
+import { isI18nData, Logger } from '@cdlab996/lowcode-utils'
 import { Collapse } from 'antd'
-import { Logger } from '@cdlab996/lowcode-utils'
+import { intl } from '../../locale'
+import InlineTip from './inlinetip'
 
 const logger = new Logger({ level: 'warn', bizName: 'skeleton:field' })
 
@@ -128,43 +126,25 @@ export class Field extends Component<FieldProps> {
   }
 
   getTipContent(propName: string, tip?: any): any {
-    let tipContent = (
+    const description = isI18nData(tip)
+      ? intlData(tip)
+      : isObject(tip)
+        ? intlData((tip as any).content)
+        : tip
+    return (
       <div>
         <div>
           {intl('Attribute: ')}
           {propName}
         </div>
+        {description ? (
+          <div>
+            {intl('Description: ')}
+            {description}
+          </div>
+        ) : null}
       </div>
     )
-
-    if (isObject(tip)) {
-      tipContent = (
-        <div>
-          <div>
-            {intl('Attribute: ')}
-            {propName}
-          </div>
-          <div>
-            {intl('Description: ')}
-            {(tip as any).content}
-          </div>
-        </div>
-      )
-    } else if (tip) {
-      tipContent = (
-        <div>
-          <div>
-            {intl('Attribute: ')}
-            {propName}
-          </div>
-          <div>
-            {intl('Description: ')}
-            {tip}
-          </div>
-        </div>
-      )
-    }
-    return tipContent
   }
 
   clickHandler(event?: MouseEvent) {
@@ -263,13 +243,13 @@ export class Field extends Component<FieldProps> {
 }
 
 /**
- * **交互专利点**
+ * **Interaction patent point**
  *
- * -1 多种值
- * 0 | null 无值
- * 1 类似值，比如数组长度一样
- * 2 单一植
- * 10 必填
+ * -1 multiple values
+ * 0 | null no value
+ * 1 similar values, e.g. arrays of the same length
+ * 2 single value
+ * 10 required
  *
  * TODO: turn number to enum
  */

@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (toast); see https://vant-ui.github.io/vant/#/zh-CN/toast
 const meta = {
   componentName: 'VanToast',
-  title: '轻提示',
-  group: 'Vant 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '轻提示',
+    'en-US': 'Toast',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '在页面中间弹出黑色半透明提示，用于消息通知、加载提示、操作结果提示等场景。',
+    'en-US':
+      'Black semi-transparent pop-up hint in the middle of the page, used for message notification, loading hint, operation result hint and other scenarios.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/toast',
   devMode: 'proCode',
   configure: {
@@ -18,7 +37,11 @@ const meta = {
             'zh-CN': '提示类型',
             'en-US': 'type',
           },
-          tip: '提示类型，可选值为 loading success fail html',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '提示类型，可选值为 loading success fail html',
+            'en-US': 'Can be set to loading success fail html',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -54,7 +77,11 @@ const meta = {
             'zh-CN': '位置',
             'en-US': 'position',
           },
-          tip: '位置，可选值为 top bottom',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '位置，可选值为 top bottom',
+            'en-US': 'Can be set to top middle bottom',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -80,9 +107,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文本内容',
-            'en-US': 'message',
+            'en-US': 'Message',
           },
-          tip: '文本内容，支持通过\\n换行',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本内容，支持通过\\n换行',
+            'en-US': 'Message',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -95,7 +126,11 @@ const meta = {
             'zh-CN': '文本内容的换行方式',
             'en-US': 'wordBreak',
           },
-          tip: '文本内容的换行方式，可选值为 normal break-all break-word',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本内容的换行方式，可选值为 normal break-all break-word',
+            'en-US': 'Can be set to normal break-all break-word',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -125,16 +160,26 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义图标',
-            'en-US': 'icon',
+            'en-US': 'Custom icon',
           },
-          tip: '自定义图标，支持传入图标名称或图片链接，等同于 Icon 组件的 name 属性',
-        },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自定义图标，支持传入图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Custom icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -143,9 +188,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标大小',
-            'en-US': 'iconSize',
+            'en-US': 'Custom icon size',
           },
-          tip: '图标大小，如 20px 2em，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标大小，如 20px 2em，默认单位为 px',
+            'en-US': 'Custom icon size',
+          },
         },
         setter: [
           {
@@ -164,9 +213,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类名前缀',
-            'en-US': 'iconPrefix',
+            'en-US': 'Icon className prefix',
           },
-          tip: '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+            'en-US': 'Icon className prefix',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -178,9 +231,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示背景遮罩层',
-            'en-US': 'overlay',
+            'en-US': 'Whether to show overlay',
           },
-          tip: '是否显示背景遮罩层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示背景遮罩层',
+            'en-US': 'Whether to show overlay',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -194,7 +251,11 @@ const meta = {
             'zh-CN': '是否禁止背景点击',
             'en-US': 'forbidClick',
           },
-          tip: '是否禁止背景点击',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁止背景点击',
+            'en-US': 'Whether to forbid click background',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -208,7 +269,11 @@ const meta = {
             'zh-CN': '是否在点击后关闭',
             'en-US': 'closeOnClick',
           },
-          tip: '是否在点击后关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击后关闭',
+            'en-US': 'Whether to close after clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -222,7 +287,11 @@ const meta = {
             'zh-CN': '是否在点击遮罩层后关闭',
             'en-US': 'closeOnClickOverlay',
           },
-          tip: '是否在点击遮罩层后关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击遮罩层后关闭',
+            'en-US': 'Whether to close when overlay is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -234,9 +303,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载图标类型',
-            'en-US': 'loadingType',
+            'en-US': 'Loading icon type',
           },
-          tip: '加载图标类型, 可选值为 spinner',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载图标类型, 可选值为 spinner',
+            'en-US': 'Loading icon type, can be set to spinner',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -248,9 +321,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '展示时长',
-            'en-US': 'duration',
+            'en-US': 'Toast duration',
           },
-          tip: '展示时长(ms)，值为 0 时，toast 不会消失',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示时长(ms)，值为 0 时，toast 不会消失',
+            'en-US': "Toast duration(ms), won't disappear if value is 0",
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -262,9 +339,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义类名',
-            'en-US': 'className',
+            'en-US': 'Custom className',
           },
-          tip: '自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义类名',
+            'en-US': 'Custom className',
+          },
         },
         setter: [
           {
@@ -282,9 +363,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义遮罩层类名',
-            'en-US': 'overlayClass',
+            'en-US': 'Custom overlay class',
           },
-          tip: '自定义遮罩层类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义遮罩层类名',
+            'en-US': 'Custom overlay class',
+          },
         },
         setter: [
           {
@@ -302,9 +387,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义遮罩层样式',
-            'en-US': 'overlayStyle',
+            'en-US': 'Custom overlay style',
           },
-          tip: '自定义遮罩层样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义遮罩层样式',
+            'en-US': 'Custom overlay style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -315,9 +404,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画类名',
-            'en-US': 'transition',
+            'en-US': 'Transition',
           },
-          tip: '动画类名，等价于 transition 的name属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画类名，等价于 transition 的name属性',
+            'en-US': 'Transition, equivalent to name prop of transition',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -331,7 +424,11 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'teleport',
           },
-          tip: '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+            'en-US': 'Specifies a target element where Toast will be mounted',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -345,7 +442,11 @@ const meta = {
             'zh-CN': 'zIndex',
             'en-US': 'zIndex',
           },
-          tip: '将组件的 z-index 层级设置为一个固定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将组件的 z-index 层级设置为一个固定值',
+            'en-US': 'Set the z-index to a fixed value',
+          },
         },
         setter: [
           {
@@ -364,15 +465,23 @@ const meta = {
       events: [
         {
           name: 'onClose',
-          description: '关闭时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭时的回调函数',
+            'en-US': 'Callback function after close',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭时的回调函数\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Callback function after close\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onOpened',
-          description: '完全展示后的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '完全展示后的回调函数',
+            'en-US': 'Callback function after opened',
+          },
           template:
-            "onOpened(extParams) {\n  // 完全展示后的回调函数\n  console.log('onOpened', extParams)\n}",
+            "onOpened(extParams) {\n  // Callback function after opened\n  console.log('onOpened', extParams)\n}",
         },
       ],
       loop: true,
@@ -382,7 +491,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '轻提示',
+      title: {
+        type: 'i18n',
+        'zh-CN': '轻提示',
+        'en-US': 'Toast',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanToast',

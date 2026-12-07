@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (space); see https://element-plus.org/zh-CN/component/space.html
 const meta = {
   componentName: 'ElSpace',
-  title: '间距',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '间距',
+    'en-US': 'Space',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '虽然我们拥有 Divider 组件，但很多时候我们需要不是一个被 Divider 组件 分割开的页面结构，因此我们会重复的使用很多的 Divider 组件，这在我们的开发效率上造成了一定的困扰。间距组件就是为了解决这种困扰应运而生的。',
+    'en-US':
+      'Even though we have Divider, but sometimes we need more than one Divider to split the elements apart, so we stack each elements upon Divider, but doing so not only makes our code ugly but also makes it difficult to maintain. Space is this kind of component provides us both productivity and elegance.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/space.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +37,11 @@ const meta = {
             'zh-CN': '对齐的方式',
             'en-US': 'alignment',
           },
-          tip: '对齐的方式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '对齐的方式',
+            'en-US': 'Controls the alignment of items',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -48,9 +71,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '排列的方向',
-            'en-US': 'direction',
+            'en-US': 'Placement direction',
           },
-          tip: '排列的方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '排列的方向',
+            'en-US': 'Placement direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -76,9 +103,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'prefixCls',
-            'en-US': 'prefixCls',
+            'en-US': 'Prefix for space-items',
           },
-          tip: '给 space-items 的类名前缀',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '给 space-items 的类名前缀',
+            'en-US': 'Prefix for space-items',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -89,9 +120,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间隔符',
-            'en-US': 'spacer',
+            'en-US': 'Spacer',
           },
-          tip: '间隔符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间隔符',
+            'en-US': 'Spacer',
+          },
         },
         setter: [
           {
@@ -109,9 +144,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '间隔大小',
-            'en-US': 'size',
+            'en-US': 'Spacing size',
           },
-          tip: '间隔大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '间隔大小',
+            'en-US': 'Spacing size',
+          },
         },
         setter: [
           {
@@ -148,10 +187,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置是否自动折行',
-            'en-US': 'wrap',
+            'zh-CN': '是否自动折行',
+            'en-US': 'Auto wrapping',
           },
-          tip: '设置是否自动折行',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置是否自动折行',
+            'en-US': 'Auto wrapping',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -165,7 +208,11 @@ const meta = {
             'zh-CN': '子元素是否填充父容器',
             'en-US': 'fill',
           },
-          tip: '子元素是否填充父容器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子元素是否填充父容器',
+            'en-US': 'Whether to fill the container',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -177,9 +224,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '填充父容器的比例',
-            'en-US': 'fillRatio',
+            'en-US': 'Ratio of fill',
           },
-          tip: '填充父容器的比例',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '填充父容器的比例',
+            'en-US': 'Ratio of fill',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -199,7 +250,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '间距',
+      title: {
+        type: 'i18n',
+        'zh-CN': '间距',
+        'en-US': 'Space',
+      },
       screenshot: './screenshots/space.webp',
       schema: {
         componentName: 'ElSpace',

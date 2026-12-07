@@ -1,8 +1,8 @@
-import { isLowCodeComponentType } from '../../../src/check-types/is-lowcode-component-type'
 import type {
   IPublicTypeLowCodeComponent,
   IPublicTypeProCodeComponent,
 } from '@cdlab996/lowcode-types'
+import { isLowCodeComponentType } from '../../../src/check-types/is-lowcode-component-type'
 
 describe('isLowCodeComponentType', () => {
   test('should return true for a low code component type', () => {

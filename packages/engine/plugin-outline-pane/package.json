@@ -15,7 +15,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/engine/plugin-outline-pane"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
@@ -39,12 +39,13 @@
   "dependencies": {
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
-    "classnames": "catalog:shared",
-    "events": "catalog:shared",
-    "ric-shim": "catalog:shared"
+    "classnames": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
+    "@cdlab996/lowcode-designer": "workspace:*",
+    "@cdlab996/lowcode-editor-core": "workspace:*",
+    "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@tsdown/css": "catalog:dev",
     "@types/react": "catalog:react",

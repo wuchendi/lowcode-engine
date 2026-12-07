@@ -1,6 +1,6 @@
 import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
 import { runInAction } from 'mobx'
-import EventEmitter from 'events'
+import { EventEmitter } from './event-emitter'
 
 class TransactionManager {
   emitter = new EventEmitter()

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (image); see https://ant.design/components/image-cn
 const meta = {
   componentName: 'Image.PreviewGroup',
-  title: '图片 PreviewGroup',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '图片 PreviewGroup',
+    'en-US': 'Image PreviewGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/image-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '加载失败容错地址',
             'en-US': 'fallback',
           },
-          tip: '加载失败容错地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载失败容错地址',
+            'en-US': 'Fallback URL for load error',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,13 +45,20 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '预览数组',
-            'en-US': 'items',
+            'en-US': 'Array of preview items',
           },
-          tip: '预览数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预览数组',
+            'en-US': 'Array of preview items',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -49,9 +72,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '预览参数',
-            'en-US': 'preview',
+            'en-US': 'Preview configuration',
           },
-          tip: '预览参数，为 false 时禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预览参数，为 false 时禁用',
+            'en-US': 'Preview configuration; disable by setting to false',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -65,11 +92,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '图片 PreviewGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '图片 PreviewGroup',
+        'en-US': 'Image PreviewGroup',
+      },
       screenshot: './screenshots/image-preview-group.webp',
       schema: {
         componentName: 'Image.PreviewGroup',

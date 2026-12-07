@@ -7,6 +7,20 @@ import {
   observable,
 } from '@cdlab996/lowcode-editor-core'
 import type {
+  EditorConfig,
+  IPublicApiSkeleton,
+  IPublicTypeConfigTransducer,
+  IPublicTypePanelConfig,
+  IPublicTypeSkeletonConfig,
+  IPublicTypeWidgetBaseConfig,
+  IPublicTypeWidgetConfigArea,
+  PluginClassSet,
+} from '@cdlab996/lowcode-types'
+import { isPlainObject, Logger, uniqueId } from '@cdlab996/lowcode-utils'
+import { Divider } from 'antd'
+import { createElement, isValidElement } from 'react'
+import { Area } from './area'
+import type {
   DialogDockConfig,
   DividerConfig,
   DockConfig,
@@ -19,28 +33,14 @@ import {
   isPanelConfig,
   isPanelDockConfig,
 } from './types'
-import { isPanel, Panel } from './widget/panel'
-import { WidgetContainer } from './widget/widget-container'
-import { Area } from './area'
-import type { IWidget } from './widget/widget'
-import { isWidget, Widget } from './widget/widget'
-import { PanelDock } from './widget/panel-dock'
 import { Dock } from './widget/dock'
+import { isPanel, Panel } from './widget/panel'
+import { PanelDock } from './widget/panel-dock'
 import type { StageConfig } from './widget/stage'
 import { Stage } from './widget/stage'
-import { createElement, isValidElement } from 'react'
-import { isPlainObject, Logger, uniqueId } from '@cdlab996/lowcode-utils'
-import { Divider } from 'antd'
-import type {
-  EditorConfig,
-  IPublicApiSkeleton,
-  IPublicTypeConfigTransducer,
-  IPublicTypePanelConfig,
-  IPublicTypeSkeletonConfig,
-  IPublicTypeWidgetBaseConfig,
-  IPublicTypeWidgetConfigArea,
-  PluginClassSet,
-} from '@cdlab996/lowcode-types'
+import type { IWidget } from './widget/widget'
+import { isWidget, Widget } from './widget/widget'
+import { WidgetContainer } from './widget/widget-container'
 
 const logger = new Logger({ level: 'warn', bizName: 'skeleton' })
 

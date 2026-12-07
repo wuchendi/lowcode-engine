@@ -2,12 +2,12 @@ import type { IPublicTypeJSExpression } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 
 /**
- * 为了避免把 { type: 'JSExpression', extType: 'function' } 误判为表达式，故增加如下逻辑。
+ * To avoid treating { type: 'JSExpression', extType: 'function' } as an expression, the following logic is added.
  *
- * 引擎中关于函数的表达：
- *  开源版本：{ type: 'JSFunction', source: '', value: '' }
- *  内部版本：{ type: 'JSExpression', source: '', value: '', extType: 'function' }
- *  能力是对标的，不过开源的 react-renderer 只认识第一种，而内部只识别第二种（包括 Java 代码、RE）。
+ * How the engine represents functions:
+ *  open-source version: { type: 'JSFunction', source: '', value: '' }
+ *  internal version: { type: 'JSExpression', source: '', value: '', extType: 'function' }
+ *  They are equivalent, but the open-source react-renderer only understands the first and the internal one only the second (including Java code and RE).
  * @param data
  * @returns
  */

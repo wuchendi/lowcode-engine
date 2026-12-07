@@ -1,8 +1,11 @@
+import type {
+  BlockScope,
+  DataSourceItem,
+  MaybeArray,
+} from '@cdlab996/lowcode-protocol'
+import { isObject } from '@cdlab996/lowcode-protocol'
 import { isProxy, reactive } from 'vue'
 import type { ComponentInstance } from '../adapter'
-import type { BlockScope, MaybeArray } from '../shared'
-import { isObject } from '../shared'
-import type { DataSourceItem } from './data-source'
 
 export type { BlockScope }
 

@@ -3,6 +3,7 @@ import type {
   DocumentModel,
   Node,
 } from '@cdlab996/lowcode-designer'
+import type { I18nMessages } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeComponentSchema,
   IPublicTypeRootSchema,
@@ -14,7 +15,7 @@ import type {
   VueComponent,
 } from '../adapter'
 import type { ComponentsMapItem, RendererConfig } from '../renderer'
-import type { I18nMessages } from '../shared'
+import type { CompRootData, NodeOwners } from './utils'
 
 export type { ComponentInstance }
 
@@ -59,6 +60,15 @@ export interface DocumentInstance {
   readonly schema: IPublicTypeRootSchema
   readonly messages: I18nMessages
   getComponentInstance(id: number): ComponentInstance | null
+  /** What the component instance of an id shows on the canvas. */
+  findDOMNodes(id: number): (Element | Text)[] | null
+  /** The node of a component instance. */
+  getRootData(instance: ComponentInstance): CompRootData | undefined
+  /**
+   * The nodes by the DOM nodes that the components have at the moment, in
+   * their place and elsewhere (teleported).
+   */
+  getOwners(): NodeOwners
   mountInstance(id: string, instance: ComponentInstance | null): void
   unmountInstance(id: string, instance: ComponentInstance): void
   rerender(): void

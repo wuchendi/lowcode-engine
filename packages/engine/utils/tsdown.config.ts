@@ -13,4 +13,6 @@ export default defineConfig({
   clean: true,
   // The package's styles, compiled into one stylesheet
   css: { fileName: 'index.css' },
+  // The icon font its `url()` points at, next to the stylesheet
+  copy: ['src/icon-font.woff2'],
 })

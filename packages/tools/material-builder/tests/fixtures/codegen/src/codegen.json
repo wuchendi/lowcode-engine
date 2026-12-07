@@ -1,0 +1,7 @@
+{
+  "XIcon": {
+    "package": "icons",
+    "exportProp": "type",
+    "exportNames": ["Star"]
+  }
+}

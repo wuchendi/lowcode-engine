@@ -1,4 +1,4 @@
-import { withGlobalDataHandler } from '@cdlab996/lowcode-vue-core/schema'
+import { withGlobalDataHandler } from '@cdlab996/lowcode-protocol'
 import MagicString from 'magic-string'
 import type { ResolvedComponent } from './components'
 import type { AstNode } from './expression'
@@ -148,28 +148,23 @@ export interface ScriptResult {
 }
 
 /** Data source configuration as code: expressions are evaluated on the instance. */
-function dataSourceCode(list: unknown[]) {
+export function dataSourceCode(list: unknown[]) {
   return toCode(list, {
     expression: (code) => `expression(function () {\n  return (${code})\n})`,
   })
 }
 
-export function pageScript(input: ScriptInput): ScriptResult {
-  const { root, vue, components, warn } = input
-  const origin = root.meta?.originCode
-  const source =
-    typeof origin === 'string' && /export\s+default/.test(origin)
-      ? origin
-      : optionsComponent(root, vue, warn)
-  const program = parseModule(source)
-  const s = new MagicString(source)
-  const options = findOptions(program)
-
-  // The global data handler applies to the items without their own
-  const globalHandler = root.dataSource?.dataHandler
+/**
+ * The data sources of a root, the global data handler applied to the items
+ * without their own; warns about relative URIs.
+ */
+export function pageDataSource(
+  root: RootSchema,
+  warn: (message: string) => void,
+) {
   const dataSource = withGlobalDataHandler(
     (root.dataSource?.list ?? []) as object[],
-    globalHandler,
+    root.dataSource?.dataHandler,
   )
   for (const item of dataSource as {
     id?: string
@@ -183,11 +178,11 @@ export function pageScript(input: ScriptInput): ScriptResult {
       )
     }
   }
-  const usesContext =
-    dataSource.length > 0 ||
-    input.templateUsesContext ||
-    CONTEXT_USE.test(source)
+  return dataSource
+}
 
+/** Imports of the components (grouped by library) and their sub-component constants. */
+export function componentImports(components: Map<string, ResolvedComponent>) {
   const imports: string[] = []
   const statements: string[] = []
   const byLibrary = new Map<string, string[]>()
@@ -211,6 +206,27 @@ export function pageScript(input: ScriptInput): ScriptResult {
       ([lib, names]) => `import { ${names.join(', ')} } from '${lib}'`,
     ),
   )
+  return { imports, statements }
+}
+
+export function pageScript(input: ScriptInput): ScriptResult {
+  const { root, vue, components, warn } = input
+  const origin = root.meta?.originCode
+  const source =
+    typeof origin === 'string' && /export\s+default/.test(origin)
+      ? origin
+      : optionsComponent(root, vue, warn)
+  const program = parseModule(source)
+  const s = new MagicString(source)
+  const options = findOptions(program)
+
+  const dataSource = pageDataSource(root, warn)
+  const usesContext =
+    dataSource.length > 0 ||
+    input.templateUsesContext ||
+    CONTEXT_USE.test(source)
+
+  const { imports, statements } = componentImports(components)
 
   if (!options) {
     warn(

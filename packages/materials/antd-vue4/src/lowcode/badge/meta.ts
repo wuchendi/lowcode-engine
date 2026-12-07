@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (badge); see https://antdv.com/components/badge-cn
 const meta = {
   componentName: 'ABadge',
-  title: '徽标数',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '徽标数',
+    'en-US': 'Badge',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '图标右上角的圆形徽标数字。',
+    'en-US': 'Small numerical value or status descriptor for UI elements.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/badge-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义小圆点的颜色',
-            'en-US': 'color',
+            'en-US': 'Customize Badge dot color',
           },
-          tip: '自定义小圆点的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义小圆点的颜色',
+            'en-US': 'Customize Badge dot color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -31,7 +52,12 @@ const meta = {
             'zh-CN': '展示的数字',
             'en-US': 'count',
           },
-          tip: '展示的数字，大于 overflowCount 时显示为 ${overflowCount}+，为 0 时隐藏',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '展示的数字，大于 overflowCount 时显示为 ${overflowCount}+，为 0 时隐藏',
+            'en-US': 'Number to show in badge',
+          },
         },
         setter: [
           {
@@ -51,7 +77,11 @@ const meta = {
             'zh-CN': '不展示数字',
             'en-US': 'dot',
           },
-          tip: '不展示数字，只有一个小红点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '不展示数字，只有一个小红点',
+            'en-US': 'Whether to display a red dot instead of count',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -62,10 +92,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置状态点的样式',
+            'zh-CN': '状态点的样式',
             'en-US': 'numberStyle',
           },
-          tip: '设置状态点的样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置状态点的样式',
+            'en-US': 'sets the display style of the status dot',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -75,10 +109,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置状态点的位置偏移',
+            'zh-CN': '状态点的位置偏移',
             'en-US': 'offset',
           },
-          tip: '设置状态点的位置偏移，格式为 [x, y]',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置状态点的位置偏移，格式为 [x, y]',
+            'en-US': 'set offset of the badge dot, like [x, y]',
+          },
         },
         setter: [
           {
@@ -96,9 +134,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '展示封顶的数字值',
-            'en-US': 'overflowCount',
+            'en-US': 'Max count to show',
           },
-          tip: '展示封顶的数字值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示封顶的数字值',
+            'en-US': 'Max count to show',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -112,7 +154,11 @@ const meta = {
             'zh-CN': '当数值为 0 时',
             'en-US': 'showZero',
           },
-          tip: '当数值为 0 时，是否展示 Badge',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当数值为 0 时，是否展示 Badge',
+            'en-US': 'Whether to show badge when count is zero',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -123,10 +169,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置 Badge 为状态点',
+            'zh-CN': 'Badge 为状态点',
             'en-US': 'status',
           },
-          tip: '设置 Badge 为状态点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置 Badge 为状态点',
+            'en-US': 'Set Badge as a status dot',
+          },
         },
         setter: [
           {
@@ -160,9 +210,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'text',
-            'en-US': 'text',
+            'en-US': 'If status is set',
           },
-          tip: '在设置了 status 的前提下有效，设置状态点的文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在设置了 status 的前提下有效，设置状态点的文本',
+            'en-US':
+              'If status is set, text sets the display text of the status dot',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -172,14 +227,17 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'title',
+            'zh-CN': '鼠标放在状态点上时显示的文字',
             'en-US': 'title',
           },
-          tip: '设置鼠标放在状态点上时显示的文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置鼠标放在状态点上时显示的文字',
+            'en-US': 'Text to show when hovering over the badge',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'count',
       },
     ],
     supports: {
@@ -189,11 +247,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '徽标数',
+      title: {
+        type: 'i18n',
+        'zh-CN': '徽标数',
+        'en-US': 'Badge',
+      },
       screenshot: './screenshots/badge.webp',
       schema: {
         componentName: 'ABadge',

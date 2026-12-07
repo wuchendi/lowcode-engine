@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (steps); see https://vant-ui.github.io/vant/#/zh-CN/steps
 const meta = {
   componentName: 'VanSteps',
-  title: '步骤条',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '步骤条',
+    'en-US': 'Steps',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '用于展示操作流程的各个环节，让用户了解当前的操作在整体流程中的位置。',
+    'en-US':
+      'Used to show the various parts of the action flow and let the user know where the current action fits into the overall flow.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/steps',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前步骤对应的索引值',
-            'en-US': 'active',
+            'en-US': 'Active step',
           },
-          tip: '当前步骤对应的索引值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前步骤对应的索引值',
+            'en-US': 'Active step',
+          },
         },
         setter: [
           {
@@ -39,7 +62,11 @@ const meta = {
             'zh-CN': '步骤条方向',
             'en-US': 'direction',
           },
-          tip: '步骤条方向，可选值为 vertical',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '步骤条方向，可选值为 vertical',
+            'en-US': 'Can be set to vertical',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -51,11 +78,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前步骤对应的底部图标',
-            'en-US': 'activeIcon',
+            'en-US': 'Active icon name',
           },
-          tip: '当前步骤对应的底部图标，可选值见 Icon 组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前步骤对应的底部图标，可选值见 Icon 组件',
+            'en-US': 'Active icon name',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'checked',
       },
@@ -65,11 +106,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '非当前步骤对应的底部图标',
-            'en-US': 'inactiveIcon',
+            'en-US': 'Inactive icon name',
           },
-          tip: '非当前步骤对应的底部图标，可选值见 Icon 组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '非当前步骤对应的底部图标，可选值见 Icon 组件',
+            'en-US': 'Inactive icon name',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -78,11 +133,26 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '已完成步骤对应的底部图标',
-            'en-US': 'finishIcon',
+            'en-US': 'Finish icon name',
           },
-          tip: '已完成步骤对应的底部图标，优先级高于 inactive-icon，可选值见 Icon 组件',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '已完成步骤对应的底部图标，优先级高于 inactive-icon，可选值见 Icon 组件',
+            'en-US': 'Finish icon name',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -91,9 +161,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前步骤和已完成步骤的颜色',
-            'en-US': 'activeColor',
+            'en-US': 'Active step color',
           },
-          tip: '当前步骤和已完成步骤的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前步骤和已完成步骤的颜色',
+            'en-US': 'Active step color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -105,9 +179,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '未激活步骤的颜色',
-            'en-US': 'inactiveColor',
+            'en-US': 'Inactive step color',
           },
-          tip: '未激活步骤的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '未激活步骤的颜色',
+            'en-US': 'Inactive step color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -119,9 +197,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类名前缀',
-            'en-US': 'iconPrefix',
+            'en-US': 'Icon className prefix',
           },
-          tip: '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+            'en-US': 'Icon className prefix',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -134,19 +216,29 @@ const meta = {
       events: [
         {
           name: 'onClickStep',
-          description: '点击步骤的标题或图标时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击步骤的标题或图标时触发',
+            'en-US': "Emitted when a step's title or icon is clicked",
+          },
           template:
-            "onClickStep(extParams) {\n  // 点击步骤的标题或图标时触发\n  console.log('onClickStep', extParams)\n}",
+            "onClickStep(extParams) {\n  // Emitted when a step's title or icon is clicked\n  console.log('onClickStep', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '步骤条',
+      title: {
+        type: 'i18n',
+        'zh-CN': '步骤条',
+        'en-US': 'Steps',
+      },
       screenshot: './screenshots/steps.webp',
       schema: {
         componentName: 'VanSteps',

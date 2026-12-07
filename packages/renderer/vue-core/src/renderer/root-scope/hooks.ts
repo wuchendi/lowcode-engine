@@ -1,6 +1,3 @@
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
-import type { Ref } from 'vue'
-import { computed, inject, provide, unref, watch } from 'vue'
 import {
   isFunction,
   isObject,
@@ -8,7 +5,10 @@ import {
   isPromise,
   isString,
   parseSchema,
-} from '../../shared'
+} from '@cdlab996/lowcode-protocol'
+import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import type { Ref } from 'vue'
+import { computed, inject, provide, unref, watch } from 'vue'
 import type { RuntimeScope } from '../scope'
 
 type Callback = (...args: any[]) => any

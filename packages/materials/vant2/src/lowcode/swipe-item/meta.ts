@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (swipe); see https://vant-ui.github.io/vant/v2/#/zh-CN/swipe
 const meta = {
   componentName: 'VanSwipeItem',
-  title: '轮播 SwipeItem',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '轮播 SwipeItem',
+    'en-US': 'Swipe SwipeItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/swipe',
   devMode: 'proCode',
   configure: {
@@ -16,15 +28,20 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Emitted when component is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when component is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['VanSwipe'],
       },
@@ -32,11 +49,26 @@ const meta = {
   },
   snippets: [
     {
-      title: '轮播 SwipeItem',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '轮播 SwipeItem',
+        'en-US': 'Swipe SwipeItem',
+      },
+      screenshot: './screenshots/swipe-item.webp',
       schema: {
         componentName: 'VanSwipeItem',
-        props: {},
+        children: [
+          {
+            componentName: 'div',
+            props: {
+              style: {
+                height: '150px',
+                background: '#99a9bf',
+              },
+            },
+            children: '1',
+          },
+        ],
       },
     },
   ],

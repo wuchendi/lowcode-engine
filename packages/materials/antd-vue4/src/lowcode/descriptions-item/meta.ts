@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (descriptions); see https://antdv.com/components/descriptions-cn
 const meta = {
   componentName: 'ADescriptionsItem',
-  title: '描述列表 DescriptionsItem',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '描述列表 DescriptionsItem',
+    'en-US': 'Descriptions DescriptionsItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/descriptions-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义内容样式',
-            'en-US': 'contentStyle',
+            'en-US': 'Customize content style',
           },
-          tip: '自定义内容样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义内容样式',
+            'en-US': 'Customize content style',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '内容的描述',
-            'en-US': 'label',
+            'en-US': 'Description of the content',
           },
-          tip: '内容的描述',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '内容的描述',
+            'en-US': 'description of the content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +62,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标签样式',
-            'en-US': 'labelStyle',
+            'en-US': 'Customize label style',
           },
-          tip: '自定义标签样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标签样式',
+            'en-US': 'Customize label style',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +81,11 @@ const meta = {
             'zh-CN': '包含列的数量',
             'en-US': 'span',
           },
-          tip: '包含列的数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '包含列的数量',
+            'en-US': 'The number of columns included',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -72,6 +100,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['ADescriptions'],
       },
@@ -79,11 +108,18 @@ const meta = {
   },
   snippets: [
     {
-      title: '描述列表 DescriptionsItem',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '描述列表 DescriptionsItem',
+        'en-US': 'Descriptions DescriptionsItem',
+      },
+      screenshot: './screenshots/descriptions-item.webp',
       schema: {
         componentName: 'ADescriptionsItem',
-        props: {},
+        props: {
+          label: '名称',
+        },
+        children: '内容',
       },
     },
   ],

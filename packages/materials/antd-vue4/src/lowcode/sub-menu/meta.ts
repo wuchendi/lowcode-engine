@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (menu); see https://antdv.com/components/menu-cn
 const meta = {
   componentName: 'ASubMenu',
-  title: '导航菜单 SubMenu',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '导航菜单 SubMenu',
+    'en-US': 'Menu SubMenu',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://antdv.com/components/menu-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether sub menu is disabled or not',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,17 +46,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'expandIcon',
-            'en-US': 'expandIcon',
+            'en-US': 'Customized expandIcon',
           },
-          tip: '自定义 Menu 展开收起图标',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 Menu 展开收起图标',
+            'en-US': 'Customized expandIcon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -51,15 +81,29 @@ const meta = {
             'zh-CN': '菜单图标',
             'en-US': 'icon',
           },
-          tip: '菜单图标',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单图标',
+            'en-US': 'The icon of the menu item',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -68,9 +112,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '子菜单样式',
-            'en-US': 'popupClassName',
+            'en-US': 'Sub-menu class name',
           },
-          tip: '子菜单样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子菜单样式',
+            'en-US': 'Sub-menu class name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -81,9 +129,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '子菜单偏移量',
-            'en-US': 'popupOffset',
+            'en-US': 'Sub-menu offset',
           },
-          tip: '子菜单偏移量，mode="inline" 时无效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子菜单偏移量，mode="inline" 时无效',
+            'en-US': 'Sub-menu offset, not working when mode="inline"',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -96,7 +148,11 @@ const meta = {
             'zh-CN': '子菜单项值',
             'en-US': 'title',
           },
-          tip: '子菜单项值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子菜单项值',
+            'en-US': 'title of the sub menu',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -108,15 +164,20 @@ const meta = {
       events: [
         {
           name: 'onTitleClick',
-          description: '点击子菜单标题',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击子菜单标题',
+            'en-US': 'callback executed when the sub menu title is clicked',
+          },
           template:
-            "onTitleClick(extParams) {\n  // 点击子菜单标题\n  console.log('onTitleClick', extParams)\n}",
+            "onTitleClick(extParams) {\n  // callback executed when the sub menu title is clicked\n  console.log('onTitleClick', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['AMenu', 'AMenuItemGroup'],
       },
@@ -124,7 +185,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '导航菜单 SubMenu',
+      title: {
+        type: 'i18n',
+        'zh-CN': '导航菜单 SubMenu',
+        'en-US': 'Menu SubMenu',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ASubMenu',

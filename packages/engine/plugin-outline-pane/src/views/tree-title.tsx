@@ -1,9 +1,3 @@
-import type { FocusEvent, KeyboardEvent } from 'react'
-import { Fragment, PureComponent } from 'react'
-import classNames from 'classnames'
-import { createIcon } from '@cdlab996/lowcode-utils'
-import type { IPublicApiEvent } from '@cdlab996/lowcode-types'
-import type TreeNode from '../controllers/tree-node'
 import {
   BranchesOutlined,
   CheckCircleFilled,
@@ -16,7 +10,13 @@ import {
   SettingOutlined,
   UnlockOutlined,
 } from '@ant-design/icons'
+import type { IPublicApiEvent } from '@cdlab996/lowcode-types'
+import { createIcon } from '@cdlab996/lowcode-utils'
 import { Input, Tooltip } from 'antd'
+import classNames from 'classnames'
+import type { FocusEvent, KeyboardEvent } from 'react'
+import { Fragment, PureComponent } from 'react'
+import type TreeNode from '../controllers/tree-node'
 
 export function emitOutlineEvent(
   event: IPublicApiEvent,

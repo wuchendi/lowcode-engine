@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (dropdown-menu); see https://vant-ui.github.io/vant/v2/#/zh-CN/dropdown-menu
 const meta = {
   componentName: 'VanDropdownMenu',
-  title: '下拉菜单',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '下拉菜单',
+    'en-US': 'DropdownMenu',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '向下弹出的菜单列表。',
+    'en-US': 'DropdownMenu',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/dropdown-menu',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '菜单标题和选项的选中态颜色',
             'en-US': 'activeColor',
           },
-          tip: '菜单标题和选项的选中态颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单标题和选项的选中态颜色',
+            'en-US': 'Active color of title and option',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单展开方向',
-            'en-US': 'direction',
+            'en-US': 'Expand direction',
           },
-          tip: '菜单展开方向，可选值为up',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单展开方向，可选值为up',
+            'en-US': 'Expand direction, can be set to up',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '菜单栏 z-index 层级',
-            'en-US': 'zIndex',
+            'en-US': 'Z-index of menu item',
           },
-          tip: '菜单栏 z-index 层级',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '菜单栏 z-index 层级',
+            'en-US': 'z-index of menu item',
+          },
         },
         setter: [
           {
@@ -65,9 +94,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画时长',
-            'en-US': 'duration',
+            'en-US': 'Transition duration',
           },
-          tip: '动画时长，单位秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画时长，单位秒',
+            'en-US': 'Transition duration, unit second',
+          },
         },
         setter: [
           {
@@ -86,9 +119,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示遮罩层',
-            'en-US': 'overlay',
+            'en-US': 'Whether to show overlay',
           },
-          tip: '是否显示遮罩层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示遮罩层',
+            'en-US': 'Whether to show overlay',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -102,7 +139,11 @@ const meta = {
             'zh-CN': '是否在点击遮罩层后关闭菜单',
             'en-US': 'closeOnClickOverlay',
           },
-          tip: '是否在点击遮罩层后关闭菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击遮罩层后关闭菜单',
+            'en-US': 'Whether to close when overlay is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -116,7 +157,11 @@ const meta = {
             'zh-CN': '是否在点击外部元素后关闭菜单',
             'en-US': 'closeOnClickOutside',
           },
-          tip: '是否在点击外部元素后关闭菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击外部元素后关闭菜单',
+            'en-US': 'Whether to close when outside is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -130,11 +175,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '下拉菜单',
+      title: {
+        type: 'i18n',
+        'zh-CN': '下拉菜单',
+        'en-US': 'DropdownMenu',
+      },
       screenshot: './screenshots/dropdown-menu.webp',
       schema: {
         componentName: 'VanDropdownMenu',

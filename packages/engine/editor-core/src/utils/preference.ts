@@ -1,9 +1,42 @@
-import store from 'store'
-import { getLogger } from './logger'
 import type { IPublicModelPreference } from '@cdlab996/lowcode-types'
+import { getLogger } from './logger'
 
 const logger = getLogger({ level: 'warn', bizName: 'Preference' })
 const STORAGE_KEY_PREFIX = 'ale'
+
+// Fallback when localStorage is unavailable (private mode, quota, sandbox)
+const memoryStorage = new Map<string, string>()
+
+function readStorage(key: string): any {
+  let raw: string | null | undefined
+  try {
+    raw = localStorage.getItem(key)
+  } catch {
+    raw = memoryStorage.get(key)
+  }
+  if (raw === null || raw === undefined) return undefined
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return raw
+  }
+}
+
+function writeStorage(key: string, value: any): void {
+  try {
+    if (value === undefined) {
+      localStorage.removeItem(key)
+    } else {
+      localStorage.setItem(key, JSON.stringify(value))
+    }
+  } catch {
+    if (value === undefined) {
+      memoryStorage.delete(key)
+    } else {
+      memoryStorage.set(key, JSON.stringify(value))
+    }
+  }
+}
 
 /**
  * used to store user preferences, such as pinned status of a pannel.
@@ -22,7 +55,7 @@ export default class Preference implements IPublicModelPreference {
     }
     const storageKey = this.getStorageKey(key, module)
     logger.debug('storageKey:', storageKey, 'set with value:', value)
-    store.set(storageKey, value)
+    writeStorage(storageKey, value)
   }
 
   get(key: string, module: string): any {
@@ -31,7 +64,7 @@ export default class Preference implements IPublicModelPreference {
       return
     }
     const storageKey = this.getStorageKey(key, module)
-    const result = store.get(storageKey)
+    const result = readStorage(storageKey)
     logger.debug('storageKey:', storageKey, 'get with result:', result)
     return result
   }
@@ -48,7 +81,7 @@ export default class Preference implements IPublicModelPreference {
       return false
     }
     const storageKey = this.getStorageKey(key, module)
-    const result = store.get(storageKey)
+    const result = readStorage(storageKey)
 
     return !(result === undefined || result === null)
   }

@@ -15,7 +15,7 @@ export function createLogoPlugin(logo: { src: string; href?: string }) {
               className="logo tw:block tw:h-[26px] tw:w-[139px] tw:cursor-pointer tw:bg-contain tw:bg-center tw:bg-no-repeat"
               target="_blank"
               rel="noreferrer"
-              href={logo.href ?? 'https://lowcode-engine.cn'}
+              href={logo.href}
               style={{ backgroundImage: `url(${logo.src})` }}
             />
           </div>

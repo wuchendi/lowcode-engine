@@ -15,7 +15,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/engine/types"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
@@ -36,9 +36,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@cdlab996/lowcode-datasource-types": "workspace:*",
-    "events": "catalog:shared",
-    "strict-event-emitter-types": "catalog:shared"
+    "@cdlab996/lowcode-protocol": "workspace:*"
   },
   "devDependencies": {
     "@cdlab996/lowcode-tsconfig": "workspace:*",

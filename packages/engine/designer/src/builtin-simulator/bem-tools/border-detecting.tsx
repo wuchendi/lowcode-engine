@@ -1,13 +1,13 @@
-import { Component, Fragment, PureComponent } from 'react'
-import classNames from 'classnames'
 import {
   computed,
+  makeObservable,
   observer,
   Title,
-  makeObservable,
 } from '@cdlab996/lowcode-editor-core'
 import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
 import { getClosestNode } from '@cdlab996/lowcode-utils'
+import classNames from 'classnames'
+import { Component, Fragment, PureComponent } from 'react'
 import { intl } from '../../locale'
 import type { BuiltinSimulatorHost } from '../host'
 
@@ -127,11 +127,11 @@ export class BorderDetecting extends Component<{ host: BuiltinSimulatorHost }> {
     }
 
     const lockedNode = getClosestNode(current, (n) => {
-      // 假如当前节点就是 locked 状态，要从当前节点的父节点开始查找
+      // If the current node itself is locked, start searching from its parent
       return !!(current?.isLocked ? n.parent?.isLocked : n.isLocked)
     })
     if (lockedNode && lockedNode.getId() !== current.getId()) {
-      // 选中父节锁定的节点
+      // Select the locked ancestor node
       return (
         <BorderDetectingInstance
           key="line-h"

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (loading); see https://vant-ui.github.io/vant/v2/#/zh-CN/loading
 const meta = {
   componentName: 'VanLoading',
-  title: '加载',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '加载',
+    'en-US': 'Loading',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '加载图标，用于表示加载中的过渡状态。',
+    'en-US': 'Loading',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/loading',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '颜色',
-            'en-US': 'color',
+            'en-US': 'Loading color',
           },
-          tip: '颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '颜色',
+            'en-US': 'Loading color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': '类型',
             'en-US': 'type',
           },
-          tip: '类型，可选值为 spinner',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型，可选值为 spinner',
+            'en-US': 'Can be set to spinner',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,9 +69,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载图标大小',
-            'en-US': 'size',
+            'en-US': 'Icon size',
           },
-          tip: '加载图标大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载图标大小，默认单位为 px',
+            'en-US': 'Icon size',
+          },
         },
         setter: [
           {
@@ -65,9 +94,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文字大小',
-            'en-US': 'textSize',
+            'en-US': 'Text font size',
           },
-          tip: '文字大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文字大小，默认单位为 px',
+            'en-US': 'Text font size',
+          },
         },
         setter: [
           {
@@ -86,9 +119,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文字颜色',
-            'en-US': 'textColor',
+            'en-US': 'Text color',
           },
-          tip: '文字颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文字颜色',
+            'en-US': 'Text color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -102,7 +139,11 @@ const meta = {
             'zh-CN': '是否垂直排列图标和文字内容',
             'en-US': 'vertical',
           },
-          tip: '是否垂直排列图标和文字内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否垂直排列图标和文字内容',
+            'en-US': 'Whether to arrange icons and text content vertically',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -116,13 +157,15 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {
-      title: '加载',
+      title: {
+        type: 'i18n',
+        'zh-CN': '加载',
+        'en-US': 'Loading',
+      },
       screenshot: './screenshots/loading.webp',
       schema: {
         componentName: 'VanLoading',

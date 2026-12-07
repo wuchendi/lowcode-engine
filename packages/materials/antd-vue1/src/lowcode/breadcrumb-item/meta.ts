@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (breadcrumb); see https://1x.antdv.com/components/breadcrumb-cn/
 const meta = {
   componentName: 'ABreadcrumbItem',
-  title: '面包屑 Item',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '面包屑 Item',
+    'en-US': 'Breadcrumb Item',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://1x.antdv.com/components/breadcrumb-cn/',
   devMode: 'proCode',
   configure: {
@@ -41,9 +53,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '单击事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '单击事件',
+            'en-US': 'click',
+          },
           template:
-            "onClick(extParams) {\n  // 单击事件\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // click\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -57,7 +73,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '面包屑 Item',
+      title: {
+        type: 'i18n',
+        'zh-CN': '面包屑 Item',
+        'en-US': 'Breadcrumb Item',
+      },
       screenshot: './screenshots/breadcrumb-item.webp',
       schema: {
         componentName: 'ABreadcrumbItem',

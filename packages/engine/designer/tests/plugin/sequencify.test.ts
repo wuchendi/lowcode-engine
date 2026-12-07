@@ -1,3 +1,4 @@
+// @vitest-environment node
 import sequencify, { sequence } from '../../src/plugin/sequencify'
 
 describe('sequence', () => {

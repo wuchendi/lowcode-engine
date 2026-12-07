@@ -1,12 +1,12 @@
-import type React from 'react'
-import { PureComponent } from 'react'
-import type { Editor } from '@cdlab996/lowcode-editor-core'
-import { engineConfig } from '@cdlab996/lowcode-editor-core'
 import type { Designer } from '@cdlab996/lowcode-designer'
 import { DesignerView } from '@cdlab996/lowcode-designer'
+import type { Editor } from '@cdlab996/lowcode-editor-core'
+import { engineConfig } from '@cdlab996/lowcode-editor-core'
 import type { IPublicModelEngineConfig } from '@cdlab996/lowcode-types'
 import type { Asset } from '@cdlab996/lowcode-utils'
 import { getLogger } from '@cdlab996/lowcode-utils'
+import type React from 'react'
+import { PureComponent } from 'react'
 import './index.css'
 
 const logger = getLogger({ level: 'warn', bizName: 'plugin:plugin-designer' })
@@ -27,7 +27,7 @@ interface DesignerPluginState {
   designMode?: string
   deviceClassName?: string
   simulatorUrl: Asset | null
-  // @TODO 类型定义
+  // @TODO type definitions
   requestHandlersMap: any
 }
 
@@ -70,7 +70,7 @@ export default class DesignerPlugin extends PureComponent<
         engineConfig.get('deviceClassName') || editor.get('deviceClassName')
       const simulatorUrl =
         engineConfig.get('simulatorUrl') || editor.get('simulatorUrl')
-      // @TODO setupAssets 里设置 requestHandlersMap 不太合适
+      // @TODO setting requestHandlersMap inside setupAssets is not ideal
       const requestHandlersMap =
         engineConfig.get('requestHandlersMap') ||
         editor.get('requestHandlersMap')

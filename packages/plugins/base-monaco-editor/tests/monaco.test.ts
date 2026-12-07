@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-const init = vi.fn()
+const imported = vi.fn()
 
-vi.mock('@monaco-editor/loader', () => ({
-  default: { config: vi.fn(), init: () => init() },
-}))
+vi.mock('monaco-editor', () => {
+  imported()
+  return { editor: { bundled: true } }
+})
 
 /** A fresh copy of the module, like the one bundled in another script. */
 async function copy() {
@@ -14,36 +15,39 @@ async function copy() {
 }
 
 afterEach(() => {
-  init.mockReset()
-  Reflect.deleteProperty(window, 'monaco')
+  imported.mockReset()
+  Reflect.deleteProperty(window, '__lowcodeMonacoLoader')
   Reflect.deleteProperty(window, '__lowcodeMonacoLoading')
 })
 
 describe('getMonaco', () => {
-  it('loads Monaco once for every copy of the package', async () => {
-    let resolve!: (monaco: unknown) => void
-    init.mockReturnValue(new Promise((r) => (resolve = r)))
-    const a = (await copy()).getCommonMonaco(undefined)
-    const b = (await copy()).getCommonMonaco(undefined)
-    resolve({ editor: {} })
-    expect(await a).toEqual({ editor: {} })
-    expect(await b).toEqual({ editor: {} })
-    expect(init).toHaveBeenCalledTimes(1)
+  it('imports monaco-editor when the page registers no loader', async () => {
+    const monaco = await (await copy()).getMonaco()
+    expect(monaco.editor).toEqual({ bundled: true })
+    expect(imported).toHaveBeenCalledTimes(1)
   })
 
-  it('uses a Monaco already on the page', async () => {
-    ;(window as unknown as Record<string, unknown>).monaco = { page: true }
-    expect(await (await copy()).getCommonMonaco(undefined)).toEqual({
-      page: true,
-    })
-    expect(init).not.toHaveBeenCalled()
+  it('uses the loader the page registers, for every copy of the package', async () => {
+    let resolve!: (monaco: unknown) => void
+    const load = vi.fn(() => new Promise((r) => (resolve = r)))
+    ;(await copy()).setMonacoLoader(load as never)
+    const a = (await copy()).getMonaco()
+    const b = (await copy()).getMonaco()
+    resolve({ page: true })
+    expect(await a).toEqual({ page: true })
+    expect(await b).toEqual({ page: true })
+    expect(load).toHaveBeenCalledTimes(1)
+    expect(imported).not.toHaveBeenCalled()
   })
 
   it('tries again after a failed load', async () => {
-    init.mockRejectedValueOnce(new Error('offline'))
-    const { getCommonMonaco } = await copy()
-    await expect(getCommonMonaco(undefined)).rejects.toThrow('offline')
-    init.mockResolvedValueOnce({ ok: true })
-    expect(await getCommonMonaco(undefined)).toEqual({ ok: true })
+    const load = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce({ ok: true })
+    const { getMonaco, setMonacoLoader } = await copy()
+    setMonacoLoader(load)
+    await expect(getMonaco()).rejects.toThrow('offline')
+    expect(await getMonaco()).toEqual({ ok: true })
   })
 })

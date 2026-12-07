@@ -1,12 +1,12 @@
 import '../fixtures/window'
 import { Editor } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../src/project/project'
-import { DocumentModel } from '../../src/document/document-model'
-import { Designer } from '../../src/designer/designer'
-import formSchema from '../fixtures/schema/form'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../src/designer/designer'
+import { DocumentModel } from '../../src/document/document-model'
+import type { Project } from '../../src/project/project'
+import formSchema from '../fixtures/schema/form'
 
-describe('Project 方法测试', () => {
+describe('Project methods', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -60,7 +60,7 @@ describe('Project 方法测试', () => {
     expect(project.currentDocument?.fileName).toBe('f1')
   })
 
-  it.skip('setSchema', () => {
+  it('setSchema', () => {
     project.load(
       {
         componentsTree: [

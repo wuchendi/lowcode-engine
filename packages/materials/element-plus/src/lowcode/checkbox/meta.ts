@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (checkbox); see https://element-plus.org/zh-CN/component/checkbox.html
 const meta = {
   componentName: 'ElCheckbox',
-  title: '多选框',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '多选框',
+    'en-US': 'Checkbox',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '在一组备选项中进行多选。',
+    'en-US': 'A group of options for multiple choices.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/checkbox.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中项绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '选中项绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
@@ -38,10 +59,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'value',
+            'zh-CN': '选中状态的值',
             'en-US': 'value',
           },
-          tip: 'value of the Checkbox when used inside a checkbox-group',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '选中状态的值（只有在checkbox-group或者绑定对象类型为array时有效）',
+            'en-US': 'value of the Checkbox when used inside a checkbox-group',
+          },
         },
         setter: [
           {
@@ -67,7 +93,13 @@ const meta = {
             'zh-CN': '选中状态的值',
             'en-US': 'label',
           },
-          tip: '选中状态的值，只有在绑定对象类型为 array 时有效。如果没有 value， label则作为value使用',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '选中状态的值，只有在绑定对象类型为 array 时有效。如果没有 value， label则作为value使用',
+            'en-US':
+              "label of the Checkbox when used inside a checkbox-group. If there's no value, label will act as value",
+          },
         },
         setter: [
           {
@@ -90,10 +122,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'trueValue',
+            'zh-CN': '选中时的值',
             'en-US': 'trueValue',
           },
-          tip: "value of the Checkbox if it's checked",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中时的值',
+            'en-US': "value of the Checkbox if it's checked",
+          },
         },
         setter: [
           {
@@ -110,10 +146,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'falseValue',
+            'zh-CN': '没有选中时的值',
             'en-US': 'falseValue',
           },
-          tip: "value of the Checkbox if it's not checked",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '没有选中时的值',
+            'en-US': "value of the Checkbox if it's not checked",
+          },
         },
         setter: [
           {
@@ -133,7 +173,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the Checkbox is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -147,7 +191,11 @@ const meta = {
             'zh-CN': '是否显示边框',
             'en-US': 'border',
           },
-          tip: '是否显示边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示边框',
+            'en-US': 'whether to add a border around Checkbox',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -159,9 +207,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'Checkbox 的尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of the Checkbox',
           },
-          tip: 'Checkbox 的尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Checkbox 的尺寸',
+            'en-US': 'size of the Checkbox',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -190,9 +242,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '原生 name 属性',
-            'en-US': 'name',
+            'en-US': "Native 'name' attribute",
           },
-          tip: '原生 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 name 属性',
+            'en-US': "native 'name' attribute",
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -205,21 +261,29 @@ const meta = {
             'zh-CN': '当前是否勾选',
             'en-US': 'checked',
           },
-          tip: '当前是否勾选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前是否勾选',
+            'en-US': 'if the Checkbox is checked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'indeterminate',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置不确定状态',
-            'en-US': 'indeterminate',
+            'zh-CN': '不确定状态',
+            'en-US': 'Indeterminate state',
           },
-          tip: '设置不确定状态，仅负责样式控制',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置不确定状态，仅负责样式控制',
+            'en-US':
+              'Set indeterminate state, only responsible for style control',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -233,7 +297,11 @@ const meta = {
             'zh-CN': '输入时是否触发表单的校验',
             'en-US': 'validateEvent',
           },
-          tip: '输入时是否触发表单的校验',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入时是否触发表单的校验',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -245,9 +313,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框的 tabindex',
-            'en-US': 'tabindex',
+            'en-US': 'Input tabindex',
           },
-          tip: '输入框的 tabindex',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框的 tabindex',
+            'en-US': 'input tabindex',
+          },
         },
         setter: [
           {
@@ -265,9 +337,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'id',
-            'en-US': 'id',
+            'en-US': 'Input id',
           },
-          tip: 'input id',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'input id',
+            'en-US': 'input id',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -278,9 +354,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaControls',
-            'en-US': 'ariaControls',
+            'en-US': 'Same as aria-controls',
           },
-          tip: 'same as aria-controls, takes effect when indeterminate is true',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '与 aria-control一致, 当 indeterminate为 true时生效',
+            'en-US':
+              'same as aria-controls, takes effect when indeterminate is true',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -291,9 +372,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaLabel',
-            'en-US': 'ariaLabel',
+            'en-US': 'Native aria-label attribute',
           },
-          tip: 'native aria-label attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 aria-label属性',
+            'en-US': 'native aria-label attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -305,9 +390,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '当绑定值变化时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当绑定值变化时触发的事件',
+            'en-US': 'triggers when the binding value changes',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 当绑定值变化时触发的事件\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // triggers when the binding value changes\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -317,7 +406,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '多选框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '多选框',
+        'en-US': 'Checkbox',
+      },
       screenshot: './screenshots/checkbox.webp',
       schema: {
         componentName: 'ElCheckbox',

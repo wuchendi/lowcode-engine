@@ -6,7 +6,7 @@ const ComponentPanelPlugin = (ctx: IPublicModelPluginContext) => {
   return {
     async init() {
       const { skeleton, project } = ctx
-      // 注册组件面板
+      // Register the components pane
       const componentsPane = skeleton.add({
         area: 'leftArea',
         type: 'PanelDock',

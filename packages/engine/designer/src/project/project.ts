@@ -8,9 +8,6 @@ import {
   observableRef,
   observableShallow,
 } from '@cdlab996/lowcode-editor-core'
-import type { IDesigner } from '../designer'
-import type { IDocumentModel } from '../document'
-import { DocumentModel, isDocumentModel } from '../document'
 import type {
   IBaseApiProject,
   IPublicTypeComponentsMap,
@@ -23,6 +20,9 @@ import {
   isLowCodeComponentType,
   isProCodeComponentType,
 } from '@cdlab996/lowcode-utils'
+import type { IDesigner } from '../designer'
+import type { IDocumentModel } from '../document'
+import { DocumentModel, isDocumentModel } from '../document'
 import type { ISimulatorHost } from '../simulator'
 
 export interface IProject
@@ -84,7 +84,7 @@ export interface IProject
   onRendererReady(fn: () => void): () => void
 
   /**
-   * 分字段设置储存数据，不记录操作记录
+   * Set stored data per field without recording history
    */
   set<T extends keyof IPublicTypeProjectSchema>(
     key: T,
@@ -93,7 +93,7 @@ export interface IProject
   set(key: string, value: unknown): void
 
   /**
-   * 分字段获取储存数据
+   * Get stored data per field
    */
   get<T extends keyof IPublicTypeProjectSchema>(
     key: T,
@@ -123,7 +123,7 @@ export class Project implements IProject {
   private isRendererReady: boolean = false
 
   /**
-   * 模拟器
+   * Simulator
    */
   get simulator(): ISimulatorHost | null {
     return this._simulator || null
@@ -206,7 +206,7 @@ export class Project implements IProject {
   }
 
   /**
-   * 获取项目整体 schema
+   * Get the whole project schema
    */
   getSchema(
     stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
@@ -222,20 +222,20 @@ export class Project implements IProject {
   }
 
   /**
-   * 替换当前 document 的 schema，并触发渲染器的 render
+   * Replace the schema of the current document and trigger the renderer's render
    * @param schema
    */
   setSchema(schema?: IPublicTypeProjectSchema) {
-    // FIXME: 这里的行为和 getSchema 并不对等，感觉不太对
+    // FIXME: this does not mirror getSchema, which seems wrong
     const doc = this.documents.find((doc) => doc.active)
     doc && schema?.componentsTree[0] && doc.import(schema?.componentsTree[0])
     this.simulator?.rerender()
   }
 
   /**
-   * 整体设置项目 schema
+   * Set the whole project schema
    *
-   * @param autoOpen true 自动打开文档 string 指定打开的文件
+   * @param autoOpen true opens a document automatically; a string names the file to open
    */
   load(schema?: IPublicTypeProjectSchema, autoOpen?: boolean | string) {
     this.unload()
@@ -257,9 +257,9 @@ export class Project implements IProject {
         const documentInstances = this.data.componentsTree.map((data) =>
           this.createDocument(data),
         )
-        // TODO: 暂时先读 config tabBar 里的值，后面看整个 layout 结构是否能作为引擎规范
+        // TODO: read the value from config tabBar for now; later consider whether the whole layout structure can become an engine spec
         if (this.config?.layout?.props?.tabBar?.items?.length > 0) {
-          // slice(1) 这个贼不雅，默认任务 fileName 是类'/fileName'的形式
+          // slice(1) is ugly; fileName is assumed to look like '/fileName'
           documentInstances
             .find(
               (i) =>
@@ -278,7 +278,7 @@ export class Project implements IProject {
   }
 
   /**
-   * 卸载当前项目数据
+   * Unload the current project data
    */
   unload() {
     if (this.documents.length < 1) {
@@ -299,7 +299,7 @@ export class Project implements IProject {
   }
 
   /**
-   * 分字段设置储存数据，不记录操作记录
+   * Set stored data per field without recording history
    */
   set<T extends keyof IPublicTypeProjectSchema>(
     key: T,
@@ -317,7 +317,7 @@ export class Project implements IProject {
   }
 
   /**
-   * 分字段设置储存数据
+   * Set stored data per field
    */
   get<T extends keyof IPublicTypeRootSchema>(key: T): IPublicTypeRootSchema[T]
   get<T>(key: string): T
@@ -333,7 +333,7 @@ export class Project implements IProject {
   }
 
   getDocument(id: string): IDocumentModel | null {
-    // 此处不能使用 this.documentsMap.get(id)，因为在乐高 rollback 场景，document.id 会被改成其他值
+    // Cannot use this.documentsMap.get(id) here, because in the Lego rollback scenario document.id is changed to another value
     return this.documents.find((doc) => doc.id === id) || null
   }
 
@@ -381,7 +381,7 @@ export class Project implements IProject {
       return doc.open()
     }
     //  else if (isPageSchema(doc)) {
-    // 暂时注释掉，影响了 diff 功能
+    // Commented out for now; it breaks the diff feature
     // const foundDoc = this.documents.find(curDoc => curDoc?.rootNode?.id && curDoc?.rootNode?.id === doc?.id);
     // if (foundDoc) {
     //   foundDoc.remove();
@@ -410,7 +410,7 @@ export class Project implements IProject {
   }
 
   mountSimulator(simulator: ISimulatorHost) {
-    // TODO: 多设备 simulator 支持
+    // TODO: multi-device simulator support
     this._simulator = simulator
     this.emitter.emit('lowcode_engine_simulator_ready', simulator)
   }

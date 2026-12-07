@@ -7,33 +7,31 @@ import type {
 import type { IPublicTypeDynamicProps } from './dynamic-props'
 
 /**
- * 设置器配置
+ * Setter config
  */
 export interface IPublicTypeSetterConfig {
   // if *string* passed must be a registered Setter Name
   /**
-   * 配置设置器用哪一个 setter
+   * Which setter to use
    */
   componentName: string | IPublicTypeCustomView
 
   /**
-   * 传递给 setter 的属性
-   *
    * the props pass to Setter Component
    */
   props?: Record<string, unknown> | IPublicTypeDynamicProps
 
   /**
-   * 是否必填？
+   * Required?
    *
-   * ArraySetter 里有个快捷预览，可以在不打开面板的情况下直接编辑
+   * ArraySetter has a quick preview that allows editing without opening the panel
    */
   isRequired?: boolean
 
   /**
-   * Setter 的初始值
+   * Initial value of the setter
    *
-   * @todo initialValue 可能要和 defaultValue 二选一
+   * @todo initialValue and defaultValue may need to be mutually exclusive
    */
   initialValue?: any | ((target: IPublicModelSettingField) => any)
 
@@ -41,23 +39,23 @@ export interface IPublicTypeSetterConfig {
 
   // for MixedSetter
   /**
-   * 给 MixedSetter 时切换 Setter 展示用的
+   * Used by MixedSetter to display the setter when switching
    */
   title?: IPublicTypeTitleContent
 
   // for MixedSetter check this is available
   /**
-   * 给 MixedSetter 用于判断优先选中哪个
+   * Used by MixedSetter to decide which one to select first
    */
   condition?: (target: IPublicModelSettingField) => boolean
 
   /**
-   * 给 MixedSetter，切换值时声明类型
+   * Used by MixedSetter to declare the type when switching values
    *
-   * @todo 物料协议推进
+   * @todo push forward in the material spec
    */
   valueType?: IPublicTypeCompositeValue[]
 
-  // 标识是否为动态 setter，默认为 true
+  // whether this is a dynamic setter, defaults to true
   isDynamic?: boolean
 }

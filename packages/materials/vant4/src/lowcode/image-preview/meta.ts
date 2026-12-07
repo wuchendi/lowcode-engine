@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (image-preview); see https://vant-ui.github.io/vant/#/zh-CN/image-preview
 const meta = {
   componentName: 'VanImagePreview',
-  title: '图片预览',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '图片预览',
+    'en-US': 'ImagePreview',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '图片放大预览，支持组件调用和函数调用两种方式。',
+    'en-US':
+      'Used to zoom in and preview the picture, and it supports two methods: function call and component call.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/image-preview',
   devMode: 'proCode',
   configure: {
@@ -16,13 +34,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示图片预览',
-            'en-US': 'v-model:show',
+            'en-US': 'Whether to show ImagePreview',
           },
-          tip: '是否展示图片预览',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示图片预览',
+            'en-US': 'Whether to show ImagePreview',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'images',
@@ -30,13 +51,20 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '需要预览的图片 URL 数组',
-            'en-US': 'images',
+            'en-US': 'Images URL list',
           },
-          tip: '需要预览的图片 URL 数组',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '需要预览的图片 URL 数组',
+            'en-US': 'Images URL list',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -50,9 +78,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片预览起始位置索引',
-            'en-US': 'startPosition',
+            'en-US': 'Start position',
           },
-          tip: '图片预览起始位置索引',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片预览起始位置索引',
+            'en-US': 'Start position',
+          },
         },
         setter: [
           {
@@ -71,9 +103,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画时长',
-            'en-US': 'swipeDuration',
+            'en-US': 'Animation duration',
           },
-          tip: '动画时长，单位为 ms',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画时长，单位为 ms',
+            'en-US': 'Animation duration (ms)',
+          },
         },
         setter: [
           {
@@ -92,9 +128,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示页码',
-            'en-US': 'showIndex',
+            'en-US': 'Whether to show index',
           },
-          tip: '是否显示页码',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示页码',
+            'en-US': 'Whether to show index',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -106,9 +146,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示轮播指示器',
-            'en-US': 'showIndicators',
+            'en-US': 'Whether to show indicators',
           },
-          tip: '是否显示轮播指示器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示轮播指示器',
+            'en-US': 'Whether to show indicators',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -120,9 +164,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否开启循环播放',
-            'en-US': 'loop',
+            'en-US': 'Whether to enable loop',
           },
-          tip: '是否开启循环播放',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启循环播放',
+            'en-US': 'Whether to enable loop',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -136,7 +184,12 @@ const meta = {
             'zh-CN': '是否启用双击缩放手势',
             'en-US': 'doubleScale',
           },
-          tip: '是否启用双击缩放手势，禁用后，点击时会立即关闭图片预览',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否启用双击缩放手势，禁用后，点击时会立即关闭图片预览',
+            'en-US':
+              'Whether to enable double tap zoom gesture. When disabled, the image preview will be closed immediately upon clicking',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -148,9 +201,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭前的回调函数',
-            'en-US': 'beforeClose',
+            'en-US': 'Callback function before close',
           },
-          tip: '关闭前的回调函数，返回 false 可阻止关闭，支持返回 Promise',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '关闭前的回调函数，返回 false 可阻止关闭，支持返回 Promise',
+            'en-US': 'Callback function before close',
+          },
         },
         setter: [
           {
@@ -173,7 +231,11 @@ const meta = {
             'zh-CN': '是否在页面回退时自动关闭',
             'en-US': 'closeOnPopstate',
           },
-          tip: '是否在页面回退时自动关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在页面回退时自动关闭',
+            'en-US': 'Whether to close when popstate',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -187,7 +249,11 @@ const meta = {
             'zh-CN': '是否在点击图片后关闭图片预览',
             'en-US': 'closeOnClickImage',
           },
-          tip: '是否在点击图片后关闭图片预览',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击图片后关闭图片预览',
+            'en-US': 'Whether to close when image is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -201,7 +267,11 @@ const meta = {
             'zh-CN': 'closeOnClickOverlay',
             'en-US': 'closeOnClickOverlay',
           },
-          tip: '是否在点击遮罩层后关闭图片预览',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在点击遮罩层后关闭图片预览',
+            'en-US': 'Whether to close when overlay is clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -215,7 +285,11 @@ const meta = {
             'zh-CN': '是否开启纵向手势滑动',
             'en-US': 'vertical',
           },
-          tip: '是否开启纵向手势滑动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启纵向手势滑动',
+            'en-US': 'Whether to enable vertical gesture sliding',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -227,9 +301,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义类名',
-            'en-US': 'className',
+            'en-US': 'Custom className',
           },
-          tip: '自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义类名',
+            'en-US': 'Custom className (apply to Popup in image preview)',
+          },
         },
         setter: [
           {
@@ -247,9 +325,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '手势缩放时',
-            'en-US': 'maxZoom',
+            'en-US': 'Max zoom',
           },
-          tip: '手势缩放时，最大缩放比例',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '手势缩放时，最大缩放比例',
+            'en-US': 'Max zoom',
+          },
         },
         setter: [
           {
@@ -268,9 +350,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '手势缩放时',
-            'en-US': 'minZoom',
+            'en-US': 'Min zoom',
           },
-          tip: '手势缩放时，最小缩放比例',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '手势缩放时，最小缩放比例',
+            'en-US': 'Min zoom',
+          },
         },
         setter: [
           {
@@ -290,7 +376,11 @@ const meta = {
             'zh-CN': '是否显示关闭图标',
             'en-US': 'closeable',
           },
-          tip: '是否显示关闭图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示关闭图标',
+            'en-US': 'Whether to show close icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -302,11 +392,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭图标名称或图片链接',
-            'en-US': 'closeIcon',
+            'en-US': 'Close icon name',
           },
-          tip: '关闭图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭图标名称或图片链接',
+            'en-US': 'Close icon name',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'clear',
       },
@@ -316,9 +420,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '关闭图标位置',
-            'en-US': 'closeIconPosition',
+            'en-US': 'Close icon position',
           },
-          tip: '关闭图标位置，可选值为 top-leftbottom-left bottom-right',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭图标位置，可选值为 top-leftbottom-left bottom-right',
+            'en-US':
+              'Close icon position, can be set to top-left bottom-left bottom-right',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -348,9 +457,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画类名',
-            'en-US': 'transition',
+            'en-US': 'Transition',
           },
-          tip: '动画类名，等价于 transition 的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画类名，等价于 transition 的 name 属性',
+            'en-US': 'Transition, equivalent to name prop of transition',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -362,9 +475,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义遮罩层类名',
-            'en-US': 'overlayClass',
+            'en-US': 'Custom overlay class',
           },
-          tip: '自定义遮罩层类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义遮罩层类名',
+            'en-US': 'Custom overlay class',
+          },
         },
         setter: [
           {
@@ -382,9 +499,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义遮罩层样式',
-            'en-US': 'overlayStyle',
+            'en-US': 'Custom overlay style',
           },
-          tip: '自定义遮罩层样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义遮罩层样式',
+            'en-US': 'Custom overlay style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -397,7 +518,12 @@ const meta = {
             'zh-CN': '指定挂载的节点',
             'en-US': 'teleport',
           },
-          tip: '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定挂载的节点，等同于 Teleport 组件的 to 属性',
+            'en-US':
+              'Specifies a target element where ImagePreview will be mounted',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -408,9 +534,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义页码内容',
-            'en-US': 'index',
+            'en-US': 'Custom index',
           },
-          tip: '自定义页码内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义页码内容',
+            'en-US': 'Custom index',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -428,7 +558,11 @@ const meta = {
             'zh-CN': 'cover',
             'en-US': 'cover',
           },
-          tip: '自定义覆盖在图片预览上方的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义覆盖在图片预览上方的内容',
+            'en-US': 'Custom content that covers the image preview',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -444,9 +578,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义图片内容',
-            'en-US': 'image',
+            'en-US': 'Custom image content',
           },
-          tip: '自定义图片内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义图片内容',
+            'en-US': 'Custom image content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -463,33 +601,53 @@ const meta = {
       events: [
         {
           name: 'onClose',
-          description: '关闭时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭时触发',
+            'en-US': 'Emitted when closing ImagePreview',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭时触发\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Emitted when closing ImagePreview\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onClosed',
-          description: '关闭且且动画结束后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭且且动画结束后触发',
+            'en-US': 'Emitted when ImagePreview is closed',
+          },
           template:
-            "onClosed(extParams) {\n  // 关闭且且动画结束后触发\n  console.log('onClosed', extParams)\n}",
+            "onClosed(extParams) {\n  // Emitted when ImagePreview is closed\n  console.log('onClosed', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '切换当前图片时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换当前图片时触发',
+            'en-US': 'Emitted when current image changed',
+          },
           template:
-            "onChange(extParams) {\n  // 切换当前图片时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when current image changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onScale',
-          description: '缩放当前图片时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '缩放当前图片时触发',
+            'en-US': 'Emitted when scaling current image',
+          },
           template:
-            "onScale(extParams) {\n  // 缩放当前图片时触发\n  console.log('onScale', extParams)\n}",
+            "onScale(extParams) {\n  // Emitted when scaling current image\n  console.log('onScale', extParams)\n}",
         },
         {
           name: 'onLongPress',
-          description: '长按当前图片时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '长按当前图片时触发',
+            'en-US': 'Emitted when long press current image',
+          },
           template:
-            "onLongPress(extParams) {\n  // 长按当前图片时触发\n  console.log('onLongPress', extParams)\n}",
+            "onLongPress(extParams) {\n  // Emitted when long press current image\n  console.log('onLongPress', extParams)\n}",
         },
       ],
       loop: true,
@@ -501,7 +659,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '图片预览',
+      title: {
+        type: 'i18n',
+        'zh-CN': '图片预览',
+        'en-US': 'ImagePreview',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanImagePreview',

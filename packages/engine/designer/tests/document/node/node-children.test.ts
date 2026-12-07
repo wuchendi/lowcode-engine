@@ -1,14 +1,14 @@
 import '../../fixtures/window'
 import { Editor } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../../src/project/project'
+import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
 import { DocumentModel } from '../../../src/document/document-model'
 import { Node } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import formSchema from '../../fixtures/schema/form'
+import type { Project } from '../../../src/project/project'
 import divMetadata from '../../fixtures/component-metadata/div'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import formSchema from '../../fixtures/schema/form'
 
-describe('NodeChildren 方法测试', () => {
+describe('NodeChildren methods', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -75,7 +75,7 @@ describe('NodeChildren 方法测试', () => {
     expect(children.export().length).toBe(2)
   })
 
-  it('delete - 插入已有的节点', () => {
+  it('delete - insert an existing node', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
     firstBtn.parent!.insertBefore(firstBtn, firstBtn)
     const { children } = firstBtn.parent!

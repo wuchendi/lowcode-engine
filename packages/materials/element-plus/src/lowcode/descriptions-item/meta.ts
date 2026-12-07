@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (descriptions); see https://element-plus.org/zh-CN/component/descriptions.html
 const meta = {
   componentName: 'ElDescriptionsItem',
-  title: '描述列表 DescriptionsItem',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '描述列表 DescriptionsItem',
+    'en-US': 'Descriptions DescriptionsItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/descriptions.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签文本',
-            'en-US': 'label',
+            'en-US': 'Label text',
           },
-          tip: '标签文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签文本',
+            'en-US': 'label text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列的数量',
-            'en-US': 'span',
+            'en-US': 'Colspan of column',
           },
-          tip: '列的数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列的数量',
+            'en-US': 'colspan of column',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -42,10 +62,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'rowspan',
+            'zh-CN': '单元格应该跨越的行数',
             'en-US': 'rowspan',
           },
-          tip: 'the number of rows a cell should span',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '单元格应该跨越的行数',
+            'en-US': 'the number of rows a cell should span',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -57,9 +81,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列的宽度',
-            'en-US': 'width',
+            'en-US': 'Column width',
           },
-          tip: '列的宽度，不同行相同列的宽度按最大值设定（如无 border ，宽度包含标签与内容）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '列的宽度，不同行相同列的宽度按最大值设定（如无 border ，宽度包含标签与内容）',
+            'en-US':
+              'column width, the width of the same column in different rows is set by the max value (If no border, width contains label and content)',
+          },
         },
         setter: [
           {
@@ -77,9 +107,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列的最小宽度',
-            'en-US': 'minWidth',
+            'en-US': 'Column minimum width',
           },
-          tip: '列的最小宽度，与 width 的区别是 width 是固定的，min-width 会把剩余宽度按比例分配给设置了 min-width 的列（如无 border，宽度包含标签与内容）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '列的最小宽度，与 width 的区别是 width 是固定的，min-width 会把剩余宽度按比例分配给设置了 min-width 的列（如无 border，宽度包含标签与内容）',
+            'en-US':
+              'column minimum width, columns with width has a fixed width, while columns with min-width has a width that is distributed in proportion (If noborder, width contains label and content)',
+          },
         },
         setter: [
           {
@@ -96,10 +132,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'labelWidth',
-            'en-US': 'labelWidth',
+            'zh-CN': '列标签宽',
+            'en-US': 'Column label width',
           },
-          tip: 'column label width, if not set, it will be the same as the width of the column. Higher priority than the label-width of Descriptions',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '列标签宽，如果未设置，它将与列宽度相同。比 Descriptions 的 label-width 优先级高',
+            'en-US':
+              'column label width, if not set, it will be the same as the width of the column. Higher priority than the label-width of Descriptions',
+          },
         },
         setter: [
           {
@@ -117,9 +159,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列的内容对齐方式',
-            'en-US': 'align',
+            'en-US': 'Column content alignment',
           },
-          tip: '列的内容对齐方式（如无 border，对标签和内容均生效）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列的内容对齐方式（如无 border，对标签和内容均生效）',
+            'en-US':
+              'column content alignment (If no border, effective for both label and content)',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -149,9 +196,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列的标签对齐方式',
-            'en-US': 'labelAlign',
+            'en-US': 'Column label alignment',
           },
-          tip: '列的标签对齐方式，若不设置该项，则使用内容的对齐方式（如无 border，请使用 align 参数）',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '列的标签对齐方式，若不设置该项，则使用内容的对齐方式（如无 border，请使用 align 参数）',
+            'en-US':
+              'column label alignment, if omitted, the value of the above align attribute will be applied (If no border, please use align attribute)',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -182,7 +235,11 @@ const meta = {
             'zh-CN': '列的内容自定义类名',
             'en-US': 'className',
           },
-          tip: '列的内容自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列的内容自定义类名',
+            'en-US': 'column content custom class name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -195,7 +252,11 @@ const meta = {
             'zh-CN': 'labelClassName',
             'en-US': 'labelClassName',
           },
-          tip: 'column label custom class name',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'column label custom class name',
+            'en-US': 'column label custom class name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -217,12 +278,18 @@ const meta = {
   },
   snippets: [
     {
-      title: '描述列表 DescriptionsItem',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '描述列表 DescriptionsItem',
+        'en-US': 'Descriptions DescriptionsItem',
+      },
+      screenshot: './screenshots/descriptions-item.webp',
       schema: {
         componentName: 'ElDescriptionsItem',
-        props: {},
-        children: '描述列表',
+        props: {
+          label: '名称',
+        },
+        children: '内容',
       },
     },
   ],

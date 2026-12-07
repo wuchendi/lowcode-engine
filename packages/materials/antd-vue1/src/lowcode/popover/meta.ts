@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (popover); see https://1x.antdv.com/components/popover-cn/
 const meta = {
   componentName: 'APopover',
-  title: '气泡卡片',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '气泡卡片',
+    'en-US': 'Popover',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '点击/鼠标移入元素，弹出气泡式的卡片浮层。',
+    'en-US': 'The floating card popped by clicking or hovering.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://1x.antdv.com/components/popover-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '卡片内容',
-            'en-US': 'content',
+            'en-US': 'Content of the card',
           },
-          tip: '卡片内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片内容',
+            'en-US': 'Content of the card',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '卡片标题',
-            'en-US': 'title',
+            'en-US': 'Title of the card',
           },
-          tip: '卡片标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片标题',
+            'en-US': 'Title of the card',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,11 +69,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '气泡卡片',
+      title: {
+        type: 'i18n',
+        'zh-CN': '气泡卡片',
+        'en-US': 'Popover',
+      },
       screenshot: './screenshots/popover.webp',
       schema: {
         componentName: 'APopover',

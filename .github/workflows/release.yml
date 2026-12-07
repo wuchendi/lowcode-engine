@@ -33,7 +33,7 @@ jobs:
       - name: Check the package versions
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          for manifest in packages/*/*/package.json; do
+          for manifest in packages/*/package.json packages/*/*/package.json; do
             [ "$(node -p "require('./$manifest').private || false")" = true ] && continue
             version="$(node -p "require('./$manifest').version")"
             if [ "$version" != "$tag" ]; then

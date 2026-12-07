@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
+import type { BuiltinSimulatorHost } from '../../builtin-simulator/host'
 import type { Designer } from '../../designer'
 import { invariant } from '../../utils'
-import type { BuiltinSimulatorHost } from '../../builtin-simulator/host'
 
 export type BemToolsData = {
   name: string

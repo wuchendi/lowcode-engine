@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (calendar); see https://element.eleme.cn/#/zh-CN/component/calendar
 const meta = {
   componentName: 'ElCalendar',
-  title: '日历',
-  group: 'Element 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '日历',
+    'en-US': 'Calendar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '显示日期',
+    'en-US': 'Display date.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Others',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/calendar',
   devMode: 'proCode',
   configure: {
@@ -16,11 +33,21 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
+          {
+            componentName: 'DateSetter',
+            props: {
+              format: 'YYYY-MM-DD',
+            },
+          },
           {
             componentName: 'StringSetter',
           },
@@ -36,9 +63,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '时间范围',
-            'en-US': 'range',
+            'en-US': 'Time range',
           },
-          tip: '时间范围，包括开始时间与结束时间。开始时间必须是周一，结束时间必须是周日，且时间跨度不能超过两个月。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '时间范围，包括开始时间与结束时间。开始时间必须是周一，结束时间必须是周日，且时间跨度不能超过两个月。',
+            'en-US':
+              'time range, including start time and end time. Start time must be start day of week, end time must be end day of week, the time span cannot exceed two months.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -49,9 +82,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '周起始日',
-            'en-US': 'firstDayOfWeek',
+            'en-US': 'First day of week',
           },
-          tip: '周起始日',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '周起始日',
+            'en-US': 'first day of week',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -69,7 +106,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '日历',
+      title: {
+        type: 'i18n',
+        'zh-CN': '日历',
+        'en-US': 'Calendar',
+      },
       screenshot: './screenshots/calendar.webp',
       schema: {
         componentName: 'ElCalendar',

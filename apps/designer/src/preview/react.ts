@@ -13,7 +13,7 @@ import { createRoot } from 'react-dom/client'
 
 declare global {
   interface Window {
-    AliLowCodeReactRenderer: { default: ComponentType<any> }
+    LowCodeReactRenderer: { default: ComponentType<any> }
   }
 }
 
@@ -52,7 +52,7 @@ void (async () => {
   const locales = LOCALES.filter(({ value }) => value in messages)
   renderPreviewNav(pages, page, locales, locale, params)
 
-  const Renderer = window.AliLowCodeReactRenderer.default
+  const Renderer = window.LowCodeReactRenderer.default
   const map: Record<string, unknown> = {}
   for (const item of componentsMap) {
     // The map also lists the root names (Page, Component)

@@ -1,0 +1,80 @@
+import { Select } from 'antd'
+import React, { PureComponent } from 'react'
+import { intl } from '../../locale'
+
+interface SelectSetterProps {
+  onChange: (value: unknown) => void
+  value?: any
+  mode?: 'single' | 'multiple' | 'tag'
+  defaultValue?: any
+  options: any[]
+  /**
+   * Whether the dropdown is searchable
+   */
+  showSearch?: boolean
+  // Whether the value can be cleared
+  hasClear?: boolean
+}
+
+interface SelectSetterState {
+  setterValue: string | null
+}
+
+const formateOptions = (options: any[]) => {
+  return options.map((item: any) => {
+    if (item.children) {
+      const children = item.children.map((child: any) => {
+        return {
+          label: child.title || child.label || '-',
+          value: child.value,
+          disabled: child.disabled || false,
+        }
+      })
+      return {
+        label: item.title || item.label || '-',
+        children,
+      }
+    } else {
+      return {
+        label: item.title || item.label || '-',
+        value: item.value,
+        disabled: item.disabled || false,
+      }
+    }
+  })
+}
+
+export default class SelectSetter extends PureComponent<
+  SelectSetterProps,
+  SelectSetterState
+> {
+  static defaultProps = {
+    placeholder: intl('SelectPlaceholder'),
+    options: [{ label: '-', value: '' }],
+    defaultValue: null as any,
+    onChange: () => undefined as any,
+  }
+
+  static displayName = 'SelectSetter'
+
+  state: SelectSetterState = {
+    setterValue: null,
+  }
+
+  render() {
+    const { options, onChange, mode, value, showSearch, hasClear } = this.props
+    return (
+      <Select
+        value={value}
+        options={formateOptions(options)}
+        mode={mode === 'single' ? undefined : mode === 'tag' ? 'tags' : mode}
+        onChange={(val) => {
+          onChange && onChange(val)
+        }}
+        style={{ width: '100%' }}
+        showSearch={showSearch}
+        allowClear={hasClear}
+      />
+    )
+  }
+}

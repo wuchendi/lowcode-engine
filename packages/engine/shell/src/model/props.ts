@@ -34,22 +34,22 @@ export class Props implements IPublicModelProps {
   }
 
   /**
-   * 返回当前 props 的路径
+   * Path of these props
    */
   get path(): string[] {
     return this[propsSymbol].path
   }
 
   /**
-   * 返回所属的 node 实例
+   * The node these props belong to
    */
   get node(): IPublicModelNode | null {
     return ShellNode.create(this[propsSymbol].getNode())
   }
 
   /**
-   * 获取指定 path 的属性模型实例
-   * @param path 属性路径，支持 a / a.b / a.0 等格式
+   * Get the prop instance at the given path
+   * @param path prop path, e.g. a / a.b / a.0
    * @returns
    */
   getProp(path: string): IPublicModelProp | null {
@@ -57,8 +57,8 @@ export class Props implements IPublicModelProps {
   }
 
   /**
-   * 获取指定 path 的属性模型实例值
-   * @param path 属性路径，支持 a / a.b / a.0 等格式
+   * Get the value of the prop at the given path
+   * @param path prop path, e.g. a / a.b / a.0
    * @returns
    */
   getPropValue(path: string): any {
@@ -66,9 +66,9 @@ export class Props implements IPublicModelProps {
   }
 
   /**
-   * 获取指定 path 的属性模型实例，
-   *  注：导出时，不同于普通属性，该属性并不挂载在 props 之下，而是与 props 同级
-   * @param path 属性路径，支持 a / a.b / a.0 等格式
+   * Get the extra prop instance at the given path.
+   *  Note: on export, unlike regular props, it sits next to props instead of under it
+   * @param path prop path, e.g. a / a.b / a.0
    * @returns
    */
   getExtraProp(path: string): IPublicModelProp | null {
@@ -78,9 +78,9 @@ export class Props implements IPublicModelProps {
   }
 
   /**
-   * 获取指定 path 的属性模型实例值
-   *  注：导出时，不同于普通属性，该属性并不挂载在 props 之下，而是与 props 同级
-   * @param path 属性路径，支持 a / a.b / a.0 等格式
+   * Get the value of the extra prop at the given path
+   *  Note: on export, unlike regular props, it sits next to props instead of under it
+   * @param path prop path, e.g. a / a.b / a.0
    * @returns
    */
   getExtraPropValue(path: string): any {
@@ -88,9 +88,9 @@ export class Props implements IPublicModelProps {
   }
 
   /**
-   * 设置指定 path 的属性模型实例值
-   * @param path 属性路径，支持 a / a.b / a.0 等格式
-   * @param value 值
+   * Set the value of the prop at the given path
+   * @param path prop path, e.g. a / a.b / a.0
+   * @param value value
    * @returns
    */
   setPropValue(path: string, value: IPublicTypeCompositeValue): void {
@@ -98,9 +98,9 @@ export class Props implements IPublicModelProps {
   }
 
   /**
-   * 设置指定 path 的属性模型实例值
-   * @param path 属性路径，支持 a / a.b / a.0 等格式
-   * @param value 值
+   * Set the value of the extra prop at the given path
+   * @param path prop path, e.g. a / a.b / a.0
+   * @param value value
    * @returns
    */
   setExtraPropValue(path: string, value: IPublicTypeCompositeValue): void {

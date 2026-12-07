@@ -2,7 +2,7 @@ import type { IPublicTypeNodeData } from './node-data'
 import type { IPublicTypeNodeSchema } from './node-schema'
 
 /**
- * Slot schema 描述
+ * Slot schema
  */
 export interface IPublicTypeSlotSchema extends IPublicTypeNodeSchema {
   componentName: 'Slot'

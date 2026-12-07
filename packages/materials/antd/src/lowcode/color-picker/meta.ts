@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (color-picker); see https://ant.design/components/color-picker-cn
 const meta = {
   componentName: 'ColorPicker',
-  title: '颜色选择器',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '颜色选择器',
+    'en-US': 'ColorPicker',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于选择颜色。',
+    'en-US': 'Used for color selection.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/color-picker-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '允许清除选择的颜色',
-            'en-US': 'allowClear',
+            'en-US': 'Allow clearing color selected',
           },
-          tip: '允许清除选择的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '允许清除选择的颜色',
+            'en-US': 'Allow clearing color selected',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '配置弹出的箭头',
-            'en-US': 'arrow',
+            'en-US': 'Configuration for popup arrow',
           },
-          tip: '配置弹出的箭头',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '配置弹出的箭头',
+            'en-US': 'Configuration for popup arrow',
+          },
         },
         setter: [
           {
@@ -51,11 +76,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '颜色默认的值',
-            'en-US': 'defaultValue',
+            'en-US': 'Default value of color',
           },
-          tip: '颜色默认的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '颜色默认的值',
+            'en-US': 'Default value of color',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
       {
@@ -64,9 +93,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '颜色格式默认的值',
-            'en-US': 'defaultFormat',
+            'en-US': 'Default format of color',
           },
-          tip: '颜色格式默认的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '颜色格式默认的值',
+            'en-US': 'Default format of color',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -96,9 +129,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用颜色选择器',
-            'en-US': 'disabled',
+            'en-US': 'Disable ColorPicker',
           },
-          tip: '禁用颜色选择器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用颜色选择器',
+            'en-US': 'Disable ColorPicker',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -109,9 +146,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用透明度',
-            'en-US': 'disabledAlpha',
+            'en-US': 'Disable Alpha',
           },
-          tip: '禁用透明度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用透明度',
+            'en-US': 'Disable Alpha',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -122,9 +163,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用选择颜色格式',
-            'en-US': 'disabledFormat',
+            'en-US': 'Disable format of color',
           },
-          tip: '禁用选择颜色格式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用选择颜色格式',
+            'en-US': 'Disable format of color',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -137,7 +182,11 @@ const meta = {
             'zh-CN': '关闭后是否销毁弹窗',
             'en-US': 'destroyOnHidden',
           },
-          tip: '关闭后是否销毁弹窗',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '关闭后是否销毁弹窗',
+            'en-US': 'Whether destroy dom when close',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -149,9 +198,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '颜色格式',
-            'en-US': 'format',
+            'en-US': 'Format of color',
           },
-          tip: '颜色格式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '颜色格式',
+            'en-US': 'Format of color',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -182,11 +235,14 @@ const meta = {
             'zh-CN': '选择器模式',
             'en-US': 'mode',
           },
-          tip: '选择器模式，用于配置单色与渐变',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选择器模式，用于配置单色与渐变',
+            'en-US': 'Configure single or gradient color',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
-        defaultValue: 'single',
       },
       {
         name: 'open',
@@ -194,9 +250,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示弹出窗口',
-            'en-US': 'open',
+            'en-US': 'Whether to show popup',
           },
-          tip: '是否显示弹出窗口',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示弹出窗口',
+            'en-US': 'Whether to show popup',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -207,11 +267,87 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '预设的颜色',
-            'en-US': 'presets',
+            'en-US': 'Preset colors',
           },
-          tip: '预设的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预设的颜色',
+            'en-US': 'Preset colors',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  label: '预设',
+                  colors: ['#1677ff', '#52c41a'],
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'SlotSetter',
+                            initialValue: {
+                              type: 'JSSlot',
+                              value: [],
+                            },
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'colors',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '颜色',
+                          'en-US': 'Colors',
+                        },
+                        setter: [
+                          {
+                            componentName: 'ArraySetter',
+                            props: {
+                              itemSetter: 'ColorSetter',
+                            },
+                          },
+                          {
+                            componentName: 'JsonSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'defaultOpen',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '默认展开',
+                          'en-US': 'Default open',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -220,9 +356,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹出窗口的位置',
-            'en-US': 'placement',
+            'en-US': 'Placement of popup',
           },
-          tip: '弹出窗口的位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹出窗口的位置',
+            'en-US': 'Placement of popup',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -234,9 +374,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义渲染面板',
-            'en-US': 'panelRender',
+            'en-US': 'Custom Render Panel',
           },
-          tip: '自定义渲染面板',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义渲染面板',
+            'en-US': 'Custom Render Panel',
+          },
         },
         setter: [
           {
@@ -261,9 +405,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示颜色文本',
-            'en-US': 'showText',
+            'en-US': 'Show color text',
           },
-          tip: '显示颜色文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示颜色文本',
+            'en-US': 'Show color text',
+          },
         },
         setter: [
           {
@@ -288,9 +436,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '触发器大小',
-            'en-US': 'size',
+            'en-US': 'The trigger size',
           },
-          tip: '设置触发器大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置触发器大小',
+            'en-US': 'Setting the trigger size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -320,9 +472,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '颜色选择器的触发模式',
-            'en-US': 'trigger',
+            'en-US': 'ColorPicker trigger mode',
           },
-          tip: '颜色选择器的触发模式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '颜色选择器的触发模式',
+            'en-US': 'ColorPicker trigger mode',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -348,11 +504,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '颜色的值',
-            'en-US': 'value',
+            'en-US': 'Value of color',
           },
-          tip: '颜色的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '颜色的值',
+            'en-US': 'Value of color',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
     ],
@@ -362,34 +522,55 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '颜色变化的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '颜色变化的回调',
+            'en-US': 'Callback when value is changed',
+          },
           template:
-            "onChange(...args) {\n  // 颜色变化的回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback when value is changed\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onChangeComplete',
-          description:
-            '颜色选择完成的回调，通过 onChangeComplete 对 value 受控时拖拽不会改变展示颜色',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              '颜色选择完成的回调，通过 onChangeComplete 对 value 受控时拖拽不会改变展示颜色',
+            'en-US':
+              'Called when color pick ends. Will not change the display color when value controlled by onChangeComplete',
+          },
           template:
-            "onChangeComplete(...args) {\n  // 颜色选择完成的回调，通过 onChangeComplete 对 value 受控时拖拽不会改变展示颜色\n  console.log('onChangeComplete', ...args)\n}",
+            "onChangeComplete(...args) {\n  // Called when color pick ends. Will not change the display color when value controlled by onChangeComplete\n  console.log('onChangeComplete', ...args)\n}",
         },
         {
           name: 'onFormatChange',
-          description: '颜色格式变化的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '颜色格式变化的回调',
+            'en-US': 'Callback when format is changed',
+          },
           template:
-            "onFormatChange(...args) {\n  // 颜色格式变化的回调\n  console.log('onFormatChange', ...args)\n}",
+            "onFormatChange(...args) {\n  // Callback when format is changed\n  console.log('onFormatChange', ...args)\n}",
         },
         {
           name: 'onOpenChange',
-          description: '当 open 被改变时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当 open 被改变时的回调',
+            'en-US': 'Callback when open is changed',
+          },
           template:
-            "onOpenChange(...args) {\n  // 当 open 被改变时的回调\n  console.log('onOpenChange', ...args)\n}",
+            "onOpenChange(...args) {\n  // Callback when open is changed\n  console.log('onOpenChange', ...args)\n}",
         },
         {
           name: 'onClear',
-          description: '清除的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '清除的回调',
+            'en-US': 'Called when clear',
+          },
           template:
-            "onClear(...args) {\n  // 清除的回调\n  console.log('onClear', ...args)\n}",
+            "onClear(...args) {\n  // Called when clear\n  console.log('onClear', ...args)\n}",
         },
       ],
       loop: true,
@@ -399,7 +580,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '颜色选择器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '颜色选择器',
+        'en-US': 'ColorPicker',
+      },
       screenshot: './screenshots/color-picker.webp',
       schema: {
         componentName: 'ColorPicker',

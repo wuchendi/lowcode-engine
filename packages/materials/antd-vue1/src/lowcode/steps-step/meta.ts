@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (steps); see https://1x.antdv.com/components/steps-cn/
 const meta = {
   componentName: 'AStepsStep',
-  title: '步骤条 Step',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '步骤条 Step',
+    'en-US': 'Steps Step',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://1x.antdv.com/components/steps-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '步骤的详情描述',
-            'en-US': 'description',
+            'en-US': 'Description of the step',
           },
-          tip: '步骤的详情描述，可选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '步骤的详情描述，可选',
+            'en-US': 'description of the step, optional property',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,11 +45,34 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '步骤图标的类型',
-            'en-US': 'icon',
+            'en-US': 'Icon of the step',
           },
-          tip: '步骤图标的类型，可选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '步骤图标的类型，可选',
+            'en-US': 'icon of the step, optional property',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd3',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -42,13 +81,18 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定状态',
-            'en-US': 'status',
+            'en-US': 'To specify the status',
           },
-          tip: '指定状态。当不配置该属性时，会使用 Steps 的 current 来自动指定状态。可选：wait process finish error',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '指定状态。当不配置该属性时，会使用 Steps 的 current 来自动指定状态。可选：wait process finish error',
+            'en-US':
+              'to specify the status. It will be automatically set by current of Steps if not configured. Optional values are: wait process finish error',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'wait',
       },
       {
         name: 'title',
@@ -56,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题',
-            'en-US': 'title',
+            'en-US': 'Title of the step',
           },
-          tip: '标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题',
+            'en-US': 'title of the step',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -69,9 +117,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '子标题',
-            'en-US': 'subTitle',
+            'en-US': 'Subtitle of the step',
           },
-          tip: '子标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '子标题',
+            'en-US': 'Subtitle of the step',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -82,9 +134,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用点击',
-            'en-US': 'disabled',
+            'en-US': 'Disable click',
           },
-          tip: '禁用点击',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用点击',
+            'en-US': 'Disable click',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -106,11 +162,17 @@ const meta = {
   },
   snippets: [
     {
-      title: '步骤条 Step',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '步骤条 Step',
+        'en-US': 'Steps Step',
+      },
+      screenshot: './screenshots/steps-step.webp',
       schema: {
         componentName: 'AStepsStep',
-        props: {},
+        props: {
+          title: '步骤',
+        },
       },
     },
   ],

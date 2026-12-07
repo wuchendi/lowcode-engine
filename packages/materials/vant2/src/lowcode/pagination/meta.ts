@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (pagination); see https://vant-ui.github.io/vant/v2/#/zh-CN/pagination
 const meta = {
   componentName: 'VanPagination',
-  title: '分页',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分页',
+    'en-US': 'Pagination',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/pagination',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前页码',
-            'en-US': 'v-model',
+            'en-US': 'Current page number',
           },
-          tip: '当前页码',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前页码',
+            'en-US': 'Current page number',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '显示模式',
-            'en-US': 'mode',
+            'en-US': 'Mode',
           },
-          tip: '显示模式，可选值为 simple',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示模式，可选值为 simple',
+            'en-US': 'Mode, can be set to simple multi',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +63,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '上一页按钮文字',
-            'en-US': 'prevText',
+            'en-US': 'Previous text',
           },
-          tip: '上一页按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '上一页按钮文字',
+            'en-US': 'Previous text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -56,9 +80,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '下一页按钮文字',
-            'en-US': 'nextText',
+            'en-US': 'Next text',
           },
-          tip: '下一页按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下一页按钮文字',
+            'en-US': 'Next text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -71,7 +99,12 @@ const meta = {
             'zh-CN': '总页数',
             'en-US': 'pageCount',
           },
-          tip: '总页数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '总页数',
+            'en-US':
+              'The total number of pages, if not set, will be calculated based on total-items and items-per-page',
+          },
         },
         setter: [
           {
@@ -89,9 +122,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '总记录数',
-            'en-US': 'totalItems',
+            'en-US': 'Total items',
           },
-          tip: '总记录数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '总记录数',
+            'en-US': 'Total items',
+          },
         },
         setter: [
           {
@@ -110,9 +147,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '每页记录数',
-            'en-US': 'itemsPerPage',
+            'en-US': 'Item number per page',
           },
-          tip: '每页记录数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '每页记录数',
+            'en-US': 'Item number per page',
+          },
         },
         setter: [
           {
@@ -133,7 +174,11 @@ const meta = {
             'zh-CN': '显示的页码个数',
             'en-US': 'showPageSize',
           },
-          tip: '显示的页码个数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示的页码个数',
+            'en-US': 'Count of page size to show',
+          },
         },
         setter: [
           {
@@ -152,23 +197,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示省略号',
-            'en-US': 'forceEllipses',
+            'en-US': 'Whether to show ellipses',
           },
-          tip: '是否显示省略号',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示省略号',
+            'en-US': 'Whether to show ellipses',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
         defaultValue: false,
       },
       {
-        name: 'pagev',
+        name: 'page',
         title: {
           label: {
             type: 'i18n',
             'zh-CN': '自定义页码',
-            'en-US': 'pagev',
+            'en-US': 'Custom pagination item',
           },
-          tip: '自定义页码',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义页码',
+            'en-US': 'Custom pagination item',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -179,14 +232,18 @@ const meta = {
         },
       },
       {
-        name: 'prev-textv',
+        name: 'prev-text',
         title: {
           label: {
             type: 'i18n',
             'zh-CN': '自定义上一页按钮文字',
-            'en-US': 'prev-textv',
+            'en-US': 'Custom prev text',
           },
-          tip: '自定义上一页按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义上一页按钮文字',
+            'en-US': 'Custom prev text',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -197,14 +254,18 @@ const meta = {
         },
       },
       {
-        name: 'next-textv',
+        name: 'next-text',
         title: {
           label: {
             type: 'i18n',
             'zh-CN': '自定义下一页按钮文字',
-            'en-US': 'next-textv',
+            'en-US': 'Custom next text',
           },
-          tip: '自定义下一页按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义下一页按钮文字',
+            'en-US': 'Custom next text',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -221,9 +282,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '页码改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '页码改变时触发',
+            'en-US': 'Emitted when current page changed',
+          },
           template:
-            "onChange(extParams) {\n  // 页码改变时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when current page changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
@@ -233,7 +298,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '分页',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分页',
+        'en-US': 'Pagination',
+      },
       screenshot: './screenshots/pagination.webp',
       schema: {
         componentName: 'VanPagination',

@@ -1,3 +1,4 @@
+import { common } from '@cdlab996/lowcode-engine'
 import React from 'react'
 
 interface I18nString {
@@ -47,7 +48,7 @@ export interface IgnoreComponents {
   [key: string]: string[]
 }
 
-export default function transform(raw: any, t: (input: Text) => string) {
+export default function transform(raw: any) {
   let groupList: Text[] = []
   let categoryList: Text[] = []
   let ignoreComponents: IgnoreComponents = {}
@@ -56,7 +57,7 @@ export default function transform(raw: any, t: (input: Text) => string) {
   if (raw?.groupList?.length) {
     groupList = raw.groupList
   } else {
-    groupList = [createI18n('组件', 'Components')]
+    groupList = [i18n('组件', 'Components')]
   }
   if (raw?.ignoreComponents) {
     ignoreComponents = raw.ignoreComponents
@@ -64,11 +65,14 @@ export default function transform(raw: any, t: (input: Text) => string) {
 
   const snippets: SnippetMeta[] = []
   const groups: SortedGroups[] = []
-  // 如果 assets 有 sort 属性，则表示为符合新协议规范的 assets
+  // If assets has a sort property, it follows the new protocol spec
   if (raw?.sort?.groupList && raw?.sort?.categoryList) {
     const map = {} as any
     groupList = raw.sort.groupList
     categoryList = raw.sort.categoryList
+    // Sort entries may be distinct i18n objects: compare resolved texts
+    const groupTexts = groupList.map(t)
+    const categoryTexts = categoryList.map(t)
     componentList = raw.components
       ?.filter((component) => {
         const ignore =
@@ -80,22 +84,23 @@ export default function transform(raw: any, t: (input: Text) => string) {
         return !ignore
       })
       .map((component: StandardComponentMeta) => {
-        component.snippets.forEach((snippet) => {
-          snippet.id = `${t(component.group)}_${t(component.category)}_${component.componentName}_${snippet.title}`
+        component.snippets?.forEach((snippet, index) => {
+          snippet.id = `${component.componentName}_${index}`
           snippets.push(snippet)
         })
         const {
-          group = createI18n('默认分组', 'DefaultGroup'),
+          group = i18n('默认分组', 'DefaultGroup'),
           category,
           priority: componentPriority = 0,
         } = component
         component.group = group
         component.priority = componentPriority
-        const indexOfCategory = categoryList.indexOf(category)
+        const indexOfCategory =
+          category === undefined ? -1 : categoryTexts.indexOf(t(category))
         const categoryPriority =
           indexOfCategory === -1 ? -1 : categoryList.length - indexOfCategory
         if (!map[t(group)]) {
-          const groupIndex = groupList.indexOf(group)
+          const groupIndex = groupTexts.indexOf(t(group))
           const groupPriority =
             groupIndex === -1 ? -1 : groupList.length - groupIndex
           const obj = {
@@ -125,7 +130,7 @@ export default function transform(raw: any, t: (input: Text) => string) {
       })
   }
   groups.sort((a, b) => {
-    return b.priority - a.priority
+    return (b.priority ?? 0) - (a.priority ?? 0)
   })
   groups.forEach((group) => {
     if (!group.categories || !group.categories.length) {
@@ -150,22 +155,13 @@ export default function transform(raw: any, t: (input: Text) => string) {
   }
 }
 
-export function getTextReader(lang: string) {
-  return (input: Text): string => {
-    if (typeof input === 'string') {
-      return input
-    }
-    if (typeof input === 'object' && input.type === 'i18n') {
-      return input[lang]
-    }
-    return ''
-  }
+/** `input` in the current designer language. */
+export function t(input?: Text): string {
+  const text = common.utils.intl(input as never)
+  return typeof text === 'string' ? text : ''
 }
 
-export function createI18n(zh_CN, en_US): Text {
-  return {
-    zh_CN,
-    en_US,
-    type: 'i18n',
-  }
+/** A text of the pane itself. */
+export function i18n(zh: string, en: string): Text {
+  return { type: 'i18n', 'zh-CN': zh, 'en-US': en }
 }

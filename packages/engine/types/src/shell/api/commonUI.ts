@@ -1,17 +1,3 @@
-import type React from 'react'
-import type { ReactElement, ReactNode } from 'react'
-import type {
-  IPublicModelSettingField,
-  IPublicModelSettingTopEntry,
-} from '../model'
-import type {
-  IPublicTypeContextMenuAction,
-  IPublicTypeCustomView,
-  IPublicTypeHelpTipConfig,
-  IPublicTypeIconConfig,
-  IPublicTypeTipConfig,
-  IPublicTypeTitleContent,
-} from '../type'
 import type {
   Breadcrumb,
   Button,
@@ -24,6 +10,7 @@ import type {
   Input,
   InputNumber,
   Modal,
+  message,
   Pagination,
   Popover,
   Radio,
@@ -38,14 +25,29 @@ import type {
   Tree,
   TreeSelect,
   Upload,
-  message,
 } from 'antd'
+import type React from 'react'
+import type { ReactElement, ReactNode } from 'react'
+import type {
+  IPublicModelSettingField,
+  IPublicModelSettingTopEntry,
+} from '../model'
+import type {
+  IPublicTypeContextMenuAction,
+  IPublicTypeCustomView,
+  IPublicTypeHelpTipConfig,
+  IPublicTypeIconConfig,
+  IPublicTypeTipConfig,
+  IPublicTypeTitleContent,
+} from '../type'
 
 /** Opens content next to the settings pane (`commonUI.PopupContext`). */
 export interface IPublicTypeSettingsPopup {
   create(props?: { width?: number; canCloseByOutSideClick?: boolean }): {
     send(content: ReactNode, title: ReactNode): void
     show(target: Element, actionKey?: string): void
+    /** Closes the popup if it shows this content. */
+    close(): void
   }
 }
 
@@ -88,26 +90,26 @@ export interface IPublicApiCommonUI {
   Icon: React.FC<IPublicTypeIconConfig>
 
   /**
-   * HelpTip 组件
+   * HelpTip component
    */
   get HelpTip(): React.FC<{
     help: IPublicTypeHelpTipConfig
 
     /**
-     * 方向
+     * Direction
      * @default 'top'
      */
     direction: IPublicTypeTipConfig['direction']
 
     /**
-     * 大小
+     * Size
      * @default 'small'
      */
     size: IPublicTypeIconConfig['size']
   }>
 
   /**
-   * Title 组件：标题，`tip` 以 antd Tooltip 展示
+   * Title component: a title whose `tip` is shown with an antd Tooltip
    */
   get Title(): React.ComponentClass<{
     title: IPublicTypeTitleContent | undefined

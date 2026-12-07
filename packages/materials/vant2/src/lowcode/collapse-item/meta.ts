@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (collapse); see https://vant-ui.github.io/vant/v2/#/zh-CN/collapse
 const meta = {
   componentName: 'VanCollapseItem',
-  title: '折叠面板 CollapseItem',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '折叠面板 CollapseItem',
+    'en-US': 'Collapse CollapseItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/collapse',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '唯一标识符',
-            'en-US': 'name',
+            'en-US': 'Name',
           },
-          tip: '唯一标识符，默认为索引值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '唯一标识符，默认为索引值',
+            'en-US': 'Name',
+          },
         },
         setter: [
           {
@@ -29,7 +45,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'index',
       },
       {
         name: 'icon',
@@ -37,16 +52,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题栏左侧图标名称或图片链接',
-            'en-US': 'icon',
+            'en-US': 'Left Icon',
           },
-          tip: '标题栏左侧图标名称或图片链接',
-        },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题栏左侧图标名称或图片链接',
+            'en-US': 'Left Icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -57,7 +81,11 @@ const meta = {
             'zh-CN': '标题栏大小',
             'en-US': 'size',
           },
-          tip: '标题栏大小，可选值为 large',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题栏大小，可选值为 large',
+            'en-US': 'Title size，can be set to large',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -68,9 +96,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题栏左侧内容',
-            'en-US': 'title',
+            'en-US': 'Title',
           },
-          tip: '标题栏左侧内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题栏左侧内容',
+            'en-US': 'Title',
+          },
         },
         setter: [
           {
@@ -88,9 +120,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题栏右侧内容',
-            'en-US': 'value',
+            'en-US': 'Right text',
           },
-          tip: '标题栏右侧内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题栏右侧内容',
+            'en-US': 'Right text',
+          },
         },
         setter: [
           {
@@ -108,9 +144,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标题栏描述信息',
-            'en-US': 'label',
+            'en-US': 'Description below the title',
           },
-          tip: '标题栏描述信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标题栏描述信息',
+            'en-US': 'Description below the title',
+          },
         },
         setter: [
           {
@@ -130,7 +170,11 @@ const meta = {
             'zh-CN': '是否显示内边框',
             'en-US': 'border',
           },
-          tip: '是否显示内边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示内边框',
+            'en-US': 'Whether to show inner border',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -144,7 +188,11 @@ const meta = {
             'zh-CN': 'isLink',
             'en-US': 'isLink',
           },
-          tip: '是否展示标题栏右侧箭头并开启点击反馈',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示标题栏右侧箭头并开启点击反馈',
+            'en-US': 'Whether to show link icon',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -156,9 +204,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用面板',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disabled collapse',
           },
-          tip: '是否禁用面板',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用面板',
+            'en-US': 'Whether to disabled collapse',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -172,7 +224,11 @@ const meta = {
             'zh-CN': 'lazyRender',
             'en-US': 'lazyRender',
           },
-          tip: '是否在首次展开时才渲染面板内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在首次展开时才渲染面板内容',
+            'en-US': 'Whether to lazy render util opened',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -184,9 +240,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧标题额外类名',
-            'en-US': 'titleClass',
+            'en-US': 'Title className',
           },
-          tip: '左侧标题额外类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧标题额外类名',
+            'en-US': 'Title className',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -197,9 +257,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '右侧内容额外类名',
-            'en-US': 'valueClass',
+            'en-US': 'Value className',
           },
-          tip: '右侧内容额外类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '右侧内容额外类名',
+            'en-US': 'Value className',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -210,9 +274,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '描述信息额外类名',
-            'en-US': 'labelClass',
+            'en-US': 'Label className',
           },
-          tip: '描述信息额外类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '描述信息额外类名',
+            'en-US': 'Label className',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -223,17 +291,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义右侧按钮',
-            'en-US': 'right-icon',
+            'en-US': 'Custom right icon',
           },
-          tip: '自定义右侧按钮，默认是 arrow',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义右侧按钮，默认是 arrow',
+            'en-US': 'Custom right icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+              component: 'VanIcon',
+              nameProp: 'name',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
     ],
     supports: {
@@ -252,7 +334,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '折叠面板 CollapseItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '折叠面板 CollapseItem',
+        'en-US': 'Collapse CollapseItem',
+      },
       screenshot: './screenshots/collapse-item.webp',
       schema: {
         componentName: 'VanCollapseItem',

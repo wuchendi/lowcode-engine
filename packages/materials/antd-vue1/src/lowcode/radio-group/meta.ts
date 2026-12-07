@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (radio); see https://1x.antdv.com/components/radio-cn/
 const meta = {
   componentName: 'ARadioGroup',
-  title: '单选框 Group',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框 Group',
+    'en-US': 'Radio Group',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/radio-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认选中的值',
-            'en-US': 'defaultValue',
+            'en-US': 'Default selected value',
           },
-          tip: '默认选中的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认选中的值',
+            'en-US': 'Default selected value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁选所有子单选器',
-            'en-US': 'disabled',
+            'en-US': 'Disable all radio buttons',
           },
-          tip: '禁选所有子单选器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁选所有子单选器',
+            'en-US': 'Disable all radio buttons',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -45,7 +65,11 @@ const meta = {
             'zh-CN': 'name',
             'en-US': 'name',
           },
-          tip: 'RadioGroup 下所有 input[type="radio"] 的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'RadioGroup 下所有 input[type="radio"] 的 name 属性',
+            'en-US': 'The name property of all input[type="radio"] children',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -56,13 +80,69 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '以配置形式设置子元素',
-            'en-US': 'options',
+            'en-US': 'Children optional',
           },
-          tip: '以配置形式设置子元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '以配置形式设置子元素',
+            'en-US': 'set children optional',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -78,7 +158,11 @@ const meta = {
             'zh-CN': '大小',
             'en-US': 'size',
           },
-          tip: '大小，只对按钮样式生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '大小，只对按钮样式生效',
+            'en-US': 'size for radio button style',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -92,7 +176,11 @@ const meta = {
             'zh-CN': '用于设置当前选中的值',
             'en-US': 'v-model',
           },
-          tip: '用于设置当前选中的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '用于设置当前选中的值',
+            'en-US': 'Used for setting the currently selected value.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -105,7 +193,11 @@ const meta = {
             'zh-CN': 'buttonStyle',
             'en-US': 'buttonStyle',
           },
-          tip: 'RadioButton 的风格样式，目前有描边和填色两种风格',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'RadioButton 的风格样式，目前有描边和填色两种风格',
+            'en-US': 'style type of radio button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -118,19 +210,30 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '选项变化时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选项变化时的回调函数',
+            'en-US':
+              'The callback function that is triggered when the state changes.',
+          },
           template:
-            "onChange(extParams) {\n  // 选项变化时的回调函数\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // The callback function that is triggered when the state changes.\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '单选框 Group',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框 Group',
+        'en-US': 'Radio Group',
+      },
       screenshot: './screenshots/radio-group.webp',
       schema: {
         componentName: 'ARadioGroup',

@@ -7,7 +7,6 @@ export default defineConfig({
   entry: {
     index: './src/index.ts',
     runtime: './src/runtime.ts',
-    schema: './src/shared/schema.ts',
     designer: './src/shared/designer-environment.ts',
   },
   format: ['esm'],

@@ -1,13 +1,5 @@
 import type { IPublicTypeTransformedComponentMetadata as Metadata } from '@cdlab996/lowcode-types'
 
-export function legacyIssues(metadata: Metadata): Metadata {
-  const { devMode } = metadata
-  return {
-    ...metadata,
-    devMode: devMode?.replace(/(low|pro)code/, '$1Code') as Metadata['devMode'],
-  }
-}
-
 export function componentDefaults(metadata: Metadata): Metadata {
   const { configure, componentName } = metadata
   const { component = {} } = configure

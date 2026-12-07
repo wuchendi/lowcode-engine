@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (affix); see https://ant.design/components/affix-cn
 const meta = {
   componentName: 'Affix',
-  title: '固钉',
-  group: 'Ant Design 组件',
-  category: '其他',
+  title: {
+    type: 'i18n',
+    'zh-CN': '固钉',
+    'en-US': 'Affix',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '将页面元素钉在可视范围。',
+    'en-US': 'Stick an element to the viewport.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '其他',
+    'en-US': 'Other',
+  },
   docUrl: 'https://ant.design/components/affix-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': 'offsetBottom',
             'en-US': 'offsetBottom',
           },
-          tip: '距离窗口底部达到指定偏移量后触发',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '距离窗口底部达到指定偏移量后触发',
+            'en-US': 'Offset from the bottom of the viewport (in pixels)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': 'offsetTop',
             'en-US': 'offsetTop',
           },
-          tip: '距离窗口顶部达到指定偏移量后触发',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '距离窗口顶部达到指定偏移量后触发',
+            'en-US': 'Offset from the top of the viewport (in pixels)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -45,7 +70,12 @@ const meta = {
             'zh-CN': 'target',
             'en-US': 'target',
           },
-          tip: '设置 Affix 需要监听其滚动事件的元素，值为一个返回对应 DOM 元素的函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '设置 Affix 需要监听其滚动事件的元素，值为一个返回对应 DOM 元素的函数',
+            'en-US': 'Specifies the scrollable area DOM node',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -57,9 +87,13 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '固定状态改变时触发的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '固定状态改变时触发的回调函数',
+            'en-US': 'Callback for when Affix state is changed',
+          },
           template:
-            "onChange(...args) {\n  // 固定状态改变时触发的回调函数\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback for when Affix state is changed\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
@@ -71,7 +105,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '固钉',
+      title: {
+        type: 'i18n',
+        'zh-CN': '固钉',
+        'en-US': 'Affix',
+      },
       screenshot: './screenshots/affix.webp',
       schema: {
         componentName: 'Affix',

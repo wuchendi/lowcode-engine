@@ -5,10 +5,7 @@
  */
 @font-face {
   font-family: lc-icon;
-  src:
-    url("https://at.alicdn.com/t/font_2896606_40w0asgq16c.woff2")
-    format("woff2"),
-    url("https://at.alicdn.com/t/font_2896606_40w0asgq16c.woff") format("woff");
+  src: url("./icon-font.woff2") format("woff2");
 }
 
 .lc-icon {

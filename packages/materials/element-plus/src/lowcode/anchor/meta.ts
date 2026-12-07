@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (anchor); see https://element-plus.org/zh-CN/component/anchor.html
 const meta = {
   componentName: 'ElAnchor',
-  title: '锚点',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '锚点',
+    'en-US': 'Anchor',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '通过锚点，您可以很快找到当前页面上信息内容的位置。',
+    'en-US':
+      'Through the anchor point, you can quickly find the position of the information content on the current page.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/anchor.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'container',
-            'en-US': 'container',
+            'en-US': 'Scroll container',
           },
-          tip: 'Scroll container.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Scroll container.',
+            'en-US': 'Scroll container.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +53,11 @@ const meta = {
             'zh-CN': 'offset',
             'en-US': 'offset',
           },
-          tip: 'Set the offset of the anchor scroll.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Set the offset of the anchor scroll.',
+            'en-US': 'Set the offset of the anchor scroll.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -45,7 +71,13 @@ const meta = {
             'zh-CN': 'bound',
             'en-US': 'bound',
           },
-          tip: 'The offset of the element starting to trigger the anchor.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'The offset of the element starting to trigger the anchor.',
+            'en-US':
+              'The offset of the element starting to trigger the anchor.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -59,7 +91,13 @@ const meta = {
             'zh-CN': 'duration',
             'en-US': 'duration',
           },
-          tip: 'Set the scroll duration of the container, in milliseconds.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'Set the scroll duration of the container, in milliseconds.',
+            'en-US':
+              'Set the scroll duration of the container, in milliseconds.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -73,7 +111,11 @@ const meta = {
             'zh-CN': 'marker',
             'en-US': 'marker',
           },
-          tip: 'Whether to show the marker.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Whether to show the marker.',
+            'en-US': 'Whether to show the marker.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -85,9 +127,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'type',
-            'en-US': 'type',
+            'en-US': 'Anchor type',
           },
-          tip: 'Set Anchor type.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Set Anchor type.',
+            'en-US': 'Set Anchor type.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -113,9 +159,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'direction',
-            'en-US': 'direction',
+            'en-US': 'Anchor direction',
           },
-          tip: 'Set Anchor direction.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Set Anchor direction.',
+            'en-US': 'Set Anchor direction.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -143,7 +193,11 @@ const meta = {
             'zh-CN': 'selectScrollTop',
             'en-US': 'selectScrollTop',
           },
-          tip: 'Scroll whether link is selected at the top',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Scroll whether link is selected at the top',
+            'en-US': 'Scroll whether link is selected at the top',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -156,15 +210,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: 'step 改变时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': 'step 改变时的回调',
+            'en-US': 'Callback when the step changes',
+          },
           template:
-            "onChange(...args, extParams) {\n  // step 改变时的回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // Callback when the step changes\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onClick',
-          description: '当用户点击链接时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当用户点击链接时触发',
+            'en-US': 'Triggered when the user clicks on the link',
+          },
           template:
-            "onClick(...args, extParams) {\n  // 当用户点击链接时触发\n  console.log('onClick', ...args)\n}",
+            "onClick(...args, extParams) {\n  // Triggered when the user clicks on the link\n  console.log('onClick', ...args)\n}",
         },
       ],
       loop: true,
@@ -176,7 +238,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '锚点',
+      title: {
+        type: 'i18n',
+        'zh-CN': '锚点',
+        'en-US': 'Anchor',
+      },
       screenshot: './screenshots/anchor.webp',
       schema: {
         componentName: 'ElAnchor',

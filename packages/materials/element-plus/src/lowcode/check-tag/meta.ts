@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (tag); see https://element-plus.org/zh-CN/component/tag.html
 const meta = {
   componentName: 'ElCheckTag',
-  title: '标签 CheckTag',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签 CheckTag',
+    'en-US': 'Tag CheckTag',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/tag.html',
   devMode: 'proCode',
   configure: {
@@ -16,23 +28,30 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否选中',
-            'en-US': 'v-model:checked',
+            'en-US': 'Is checked',
           },
-          tip: '是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否选中',
+            'en-US': 'is checked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'disabled',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: 'whether the check-tag is disabled',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the check-tag is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -43,10 +62,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'type',
-            'en-US': 'type',
+            'zh-CN': 'CheckTag 类型',
+            'en-US': 'Type of CheckTag',
           },
-          tip: 'type of CheckTag',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'CheckTag 类型',
+            'en-US': 'type of CheckTag',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -85,27 +108,37 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
         {
           name: 'onChange',
-          description: '点击 Check Tag 时触发的事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击 Check Tag 时触发的事件',
+            'en-US': 'triggers when Check Tag is clicked',
+          },
           template:
-            "onChange(...args, extParams) {\n  // 点击 Check Tag 时触发的事件\n  console.log('onChange', ...args)\n}",
+            "onChange(...args, extParams) {\n  // triggers when Check Tag is clicked\n  console.log('onChange', ...args)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {
-      title: '标签 CheckTag',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签 CheckTag',
+        'en-US': 'Tag CheckTag',
+      },
       screenshot: './screenshots/check-tag.webp',
       schema: {
         componentName: 'ElCheckTag',

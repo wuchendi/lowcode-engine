@@ -23,6 +23,4 @@ describe('isProjectSchema', () => {
     expect(isProjectSchema(null)).toBe(false)
     expect(isProjectSchema(undefined)).toBe(false)
   })
-
-  // 更多的测试用例...
 })

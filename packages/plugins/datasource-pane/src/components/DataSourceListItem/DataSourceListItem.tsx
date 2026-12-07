@@ -1,4 +1,4 @@
-// TODO 抽离 renderItem
+// TODO extract renderItem
 
 import {
   CopyOutlined,
@@ -7,7 +7,7 @@ import {
   EyeOutlined,
   HolderOutlined,
 } from '@ant-design/icons'
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import { Button, Checkbox, Tag, Tooltip } from 'antd'
 import cn from 'classnames'
 import _uniqueId from 'lodash/uniqueId'
@@ -97,7 +97,6 @@ export class DataSourceListItem extends Component<DataSourceListItemProps> {
       this.props.onStartDrag?.(this.props.dataSource.id)
     }
     if (prevProps.isOver !== this.props.isOver && this.props.isOver) {
-      // console.log('is over 2', this.props.dataSource.id);
       this.props.onDragOver?.(this.props.dataSource.id)
     }
   }
@@ -123,9 +122,9 @@ export class DataSourceListItem extends Component<DataSourceListItemProps> {
       renderInfoTags = defaultRenderInfoTags,
     } = this.props
 
-    // 拖拽中，需要向右偏移 8p，避免覆盖
+    // While dragging, shift right by 8px to avoid overlapping
     const offsetStyle =
-      mode === DataSourcePanelMode.SORTING ? { marginLeft: '8px' } : null
+      mode === DataSourcePanelMode.SORTING ? { marginLeft: '8px' } : undefined
 
     return this.props?.connectDropTarget?.(
       this.props?.connectDragPreview?.(
@@ -169,7 +168,7 @@ export class DataSourceListItem extends Component<DataSourceListItemProps> {
             {
               <div className={generateClassName('list-item-operations')}>
                 {operations?.map((operation) => {
-                  // TODO 获取不到 dataSourceTypes
+                  // TODO dataSourceTypes is unavailable here
                   // if (!this.context.dataSourceTypes?.find((i: any) => i.type === dataSource.type) && operation.type !== 'remove') return null;
                   return (
                     operation.visible && (
@@ -228,7 +227,7 @@ interface DataSourceListItemOperationProps {
   title: string
   icon?: string
   type: string
-  onOperationClick: (operationType: string, dataSourceId: string) => void
+  onOperationClick?: (operationType: string, dataSourceId: string) => void
 }
 
 export class DataSourceListItemOperation extends PureComponent<DataSourceListItemOperationProps> {

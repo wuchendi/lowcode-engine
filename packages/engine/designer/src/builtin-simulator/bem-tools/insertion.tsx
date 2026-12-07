@@ -1,10 +1,10 @@
-import { Component } from 'react'
 import { observer } from '@cdlab996/lowcode-editor-core'
-import type { BuiltinSimulatorHost } from '../host'
+import { Component } from 'react'
 import type { IDropLocation } from '../../designer'
 import { isVertical } from '../../designer'
-import type { ISimulatorHost } from '../../simulator'
 import type { INode } from '../../document'
+import type { ISimulatorHost } from '../../simulator'
+import type { BuiltinSimulatorHost } from '../host'
 import './insertion.css'
 import type {
   IPublicTypeLocationChildrenDetail,
@@ -22,7 +22,7 @@ interface InsertionData {
 }
 
 /**
- * 处理拖拽子节点(INode)情况
+ * Handle the case of dragging child nodes (INode)
  */
 function processChildrenDetail(
   sim: ISimulatorHost,
@@ -104,7 +104,7 @@ function processChildrenDetail(
 }
 
 /**
- * 将 detail 信息转换为页面"坐标"信息
+ * Convert the detail info into page "coordinate" info
  */
 function processDetail({
   target,
@@ -138,7 +138,7 @@ export class InsertionView extends Component<{ host: BuiltinSimulatorHost }> {
     if (!loc) {
       return null
     }
-    // 如果是个绝对定位容器，不需要渲染插入标记
+    // An absolutely positioned container needs no insertion marker
     if (loc.target?.componentMeta?.advanced.isAbsoluteLayoutContainer) {
       return null
     }

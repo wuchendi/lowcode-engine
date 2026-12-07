@@ -1,11 +1,22 @@
 export type VueVersion = 2 | 3
 
+/** A component of a library. */
+export interface LibraryExport {
+  package: string
+  exportName: string
+  subName?: string
+}
+
+/** A component standing for the exports of a library that `exportProp` names. */
+export interface NamedExport {
+  package: string
+  exportProp: string
+  exportNames: string[]
+}
+
 /** How generated code imports the components of a material (see the material builder). */
 export interface CodegenManifest {
-  exports: Record<
-    string,
-    { package: string; exportName: string; subName?: string }
-  >
+  exports: Record<string, LibraryExport | NamedExport>
   styles: string[]
   dependencies: Record<string, string>
 }
@@ -16,8 +27,12 @@ export interface MaterialPackage {
   codegen?: CodegenManifest
 }
 
-export interface GenerateOptions {
-  vue: VueVersion
+/** Framework of the generated project: Vue (2.7 or 3) or React. */
+export type FrameworkOptions =
+  | { framework: 'vue'; vue: VueVersion }
+  | { framework: 'react' }
+
+export type GenerateOptions = FrameworkOptions & {
   /** Material packages: their manifests map components to library imports. */
   packages: MaterialPackage[]
   /** Name of the generated package. */

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (select); see https://element.eleme.cn/#/zh-CN/component/select
 const meta = {
   componentName: 'ElOption',
-  title: '选择器 Option',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '选择器 Option',
+    'en-US': 'Select Option',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/select',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项的值',
-            'en-US': 'value',
+            'en-US': 'Value of option',
           },
-          tip: '选项的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项的值',
+            'en-US': 'value of option',
+          },
         },
         setter: [
           {
@@ -39,9 +55,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项的标签',
-            'en-US': 'label',
+            'en-US': 'Label of option',
           },
-          tip: '选项的标签，若不设置则默认与 value 相同',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项的标签，若不设置则默认与 value 相同',
+            'en-US': 'label of option, same as value if omitted',
+          },
         },
         setter: [
           {
@@ -59,9 +79,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用该选项',
-            'en-US': 'disabled',
+            'en-US': 'Whether option is disabled',
           },
-          tip: '是否禁用该选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用该选项',
+            'en-US': 'whether option is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -83,8 +107,12 @@ const meta = {
   },
   snippets: [
     {
-      title: '选择器 Option',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '选择器 Option',
+        'en-US': 'Select Option',
+      },
+      screenshot: './screenshots/option.webp',
       schema: {
         componentName: 'ElOption',
         props: {

@@ -1,7 +1,7 @@
 import '../fixtures/window'
 import { ActiveTracker } from '../../src/designer/active-tracker'
 
-it('ActiveTracker 测试，Node', () => {
+it('ActiveTracker tracks a node', () => {
   const tracker = new ActiveTracker()
 
   const mockFn = vi.fn()
@@ -19,7 +19,7 @@ it('ActiveTracker 测试，Node', () => {
   expect(mockFn).not.toHaveBeenCalled()
 })
 
-it('ActiveTracker 测试，ActiveTarget', () => {
+it('ActiveTracker tracks an ActiveTarget', () => {
   const tracker = new ActiveTracker()
 
   const mockFn = vi.fn()

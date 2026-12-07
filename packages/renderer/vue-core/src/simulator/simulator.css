@@ -87,6 +87,36 @@ html.lc-cursor-copy * {
   background: #eccfcf;
 }
 
+/* An iframe in the canvas: the box of an iframe, which the node's class and
+   style override (its size that of the iframe by default); the iframe inside leaves the mouse events to it. */
+:where(.lc-frame) {
+  display: inline-block;
+  width: max-content;
+  overflow: hidden;
+  border: 2px inset;
+}
+.lc-frame > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+/* Nor do the controls of audio and video elements, which stop those events. */
+::-webkit-media-controls {
+  pointer-events: none;
+}
+
+/* An empty container without a placeholder: it may have no size of its own */
+.lc-container-empty {
+  min-width: 140px;
+  min-height: 32px;
+}
+.lc-container-empty:empty {
+  outline: 1px dashed rgb(31 56 88 / 20%);
+  outline-offset: -1px;
+}
+
 body.engine-document::after,
 body.engine-document::before {
   display: table;

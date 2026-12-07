@@ -76,6 +76,14 @@ describe('toVNodeData', () => {
     expect(data.attrs).toEqual({})
   })
 
+  it('skips an undefined onXxx value, writing neither a listener nor an attr', () => {
+    const a = () => {}
+    const data = toVNodeData('div', { onClick: undefined, onFocus: a })
+    expect(data.on).toEqual({ focus: a })
+    expect('click' in (data.on as object)).toBe(false)
+    expect(data.attrs).toEqual({})
+  })
+
   it('maps v-xxx keys to directives and not to attrs', () => {
     const data = toVNodeData('div', { 'v-focus': true })
     expect(data.directives).toHaveLength(1)
@@ -85,6 +93,19 @@ describe('toVNodeData', () => {
       value: true,
     })
     expect(data.attrs).toEqual({})
+  })
+
+  it('maps a v-xxx key with argument and modifiers to a Vue 2 directive', () => {
+    const data = toVNodeData('div', { 'v-name:arg.mod.other': 1 })
+    expect(data.directives).toEqual([
+      {
+        name: 'name',
+        rawName: 'v-name:arg.mod.other',
+        value: 1,
+        arg: 'arg',
+        modifiers: { mod: true, other: true },
+      },
+    ])
   })
 
   it('merges an explicit attrs object, which wins over undeclared primitives', () => {

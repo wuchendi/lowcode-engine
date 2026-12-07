@@ -1,0 +1,40 @@
+import type { IBaseRenderComponent, IBaseRendererProps } from '../types'
+import baseRendererFactory from './base'
+
+export default function blockRendererFactory(): IBaseRenderComponent {
+  const BaseRenderer = baseRendererFactory()
+  return class BlockRenderer extends BaseRenderer {
+    static displayName = 'BlockRenderer'
+
+    __namespace = 'block'
+
+    __afterInit(props: IBaseRendererProps) {
+      this.__generateCtx({})
+      const schema = props.__schema || {}
+      this.state = this.__parseData(schema.state || {})
+      this.__initDataSource(props)
+      this.__executeLifeCycleMethod('constructor', [...arguments])
+    }
+
+    render() {
+      const { __schema, __components } = this.props
+
+      if (this.__checkSchema(__schema, 'Div')) {
+        return 'Invalid block schema structure'
+      }
+
+      this.__debug(
+        `${BlockRenderer.displayName} render - ${__schema?.fileName}`,
+      )
+      this.__generateCtx({})
+      this.__render()
+
+      const { Block } = __components
+      if (Block) {
+        return this.__renderComp(Block, {})
+      }
+
+      return this.__renderContent(this.__renderContextProvider())
+    }
+  }
+}

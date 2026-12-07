@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (skeleton); see https://vant-ui.github.io/vant/#/zh-CN/skeleton
 const meta = {
   componentName: 'VanSkeletonParagraph',
-  title: '骨架屏 SkeletonParagraph',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '骨架屏 SkeletonParagraph',
+    'en-US': 'Skeleton SkeletonParagraph',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/skeleton',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '是否将段落显示为圆角风格',
             'en-US': 'round',
           },
-          tip: '是否将段落显示为圆角风格',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将段落显示为圆角风格',
+            'en-US': 'Whether to show round title and paragraph',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +46,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '段落占位图宽度',
-            'en-US': 'rowWidth',
+            'en-US': 'Row width',
           },
-          tip: '段落占位图宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '段落占位图宽度',
+            'en-US': 'Row width, can be array',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -50,7 +70,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '骨架屏 SkeletonParagraph',
+      title: {
+        type: 'i18n',
+        'zh-CN': '骨架屏 SkeletonParagraph',
+        'en-US': 'Skeleton SkeletonParagraph',
+      },
       screenshot: './screenshots/skeleton-paragraph.webp',
       schema: {
         componentName: 'VanSkeletonParagraph',

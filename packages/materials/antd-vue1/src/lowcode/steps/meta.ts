@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (steps); see https://1x.antdv.com/components/steps-cn/
 const meta = {
   componentName: 'ASteps',
-  title: '步骤条',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '步骤条',
+    'en-US': 'Steps',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '引导用户按照流程完成任务的导航条。',
+    'en-US':
+      '‘Steps’ is a navigation bar that guides users through the steps of a task.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://1x.antdv.com/components/steps-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +34,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '步骤条类型',
-            'en-US': 'type',
+            'en-US': 'Type of steps',
           },
-          tip: '步骤条类型，有 default 和 navigation 两种',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '步骤条类型，有 default 和 navigation 两种',
+            'en-US':
+              'Type of steps, can be set to one of the following values: default, navigation',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -32,11 +55,16 @@ const meta = {
             'zh-CN': '指定当前步骤',
             'en-US': 'v-model',
           },
-          tip: '指定当前步骤，从 0 开始记数。在子 Step 元素中，可以通过 status 属性覆盖状态, 1.5.0 后支持 v-model',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '指定当前步骤，从 0 开始记数。在子 Step 元素中，可以通过 status 属性覆盖状态, 1.5.0 后支持 v-model',
+            'en-US':
+              'to set the current step, counting from 0. You can overwrite this state by using status of Step, support v-model after 1.5.0',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'direction',
@@ -46,7 +74,13 @@ const meta = {
             'zh-CN': '指定步骤条方向',
             'en-US': 'direction',
           },
-          tip: '指定步骤条方向。目前支持水平（horizontal）和竖直（vertical）两种方向',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '指定步骤条方向。目前支持水平（horizontal）和竖直（vertical）两种方向',
+            'en-US':
+              'to specify the direction of the step bar, horizontal and vertical are currently supported',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -60,7 +94,12 @@ const meta = {
             'zh-CN': '指定标签放置位置',
             'en-US': 'labelPlacement',
           },
-          tip: '指定标签放置位置，默认水平放图标右侧，可选vertical放图标下方',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '指定标签放置位置，默认水平放图标右侧，可选vertical放图标下方',
+            'en-US': 'support vertial title and description',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -74,7 +113,13 @@ const meta = {
             'zh-CN': '点状步骤条',
             'en-US': 'progressDot',
           },
-          tip: '点状步骤条，可以设置为一个 作用域插槽,labelPlacement 将强制为vertical',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '点状步骤条，可以设置为一个 作用域插槽,labelPlacement 将强制为vertical',
+            'en-US':
+              'Steps with progress dot style, customize the progress dot by setting a scoped slot. labelPlacement will be vertical',
+          },
         },
         setter: [
           {
@@ -95,7 +140,12 @@ const meta = {
             'zh-CN': '指定大小',
             'en-US': 'size',
           },
-          tip: '指定大小，目前支持普通（default）和迷你（small）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定大小，目前支持普通（default）和迷你（small）',
+            'en-US':
+              'to specify the size of the step bar, default and small are currently supported',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -109,7 +159,12 @@ const meta = {
             'zh-CN': '指定当前步骤的状态',
             'en-US': 'status',
           },
-          tip: '指定当前步骤的状态，可选 wait process finish error',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定当前步骤的状态，可选 wait process finish error',
+            'en-US':
+              'to specify the status of current step, can be set to one of the following values: wait process finish error',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -121,9 +176,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '起始序号',
-            'en-US': 'initial',
+            'en-US': 'The initial step',
           },
-          tip: '起始序号，从 0 开始记数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '起始序号，从 0 开始记数',
+            'en-US': 'set the initial step, counting from 0',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -136,20 +195,30 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '点击切换步骤时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击切换步骤时触发',
+            'en-US': 'Trigger when Step is changed',
+          },
           template:
-            "onChange(extParams) {\n  // 点击切换步骤时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Trigger when Step is changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '步骤条',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '步骤条',
+        'en-US': 'Steps',
+      },
+      screenshot: './screenshots/steps.webp',
       schema: {
         componentName: 'ASteps',
         props: {

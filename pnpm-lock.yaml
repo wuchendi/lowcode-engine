@@ -210,9 +210,6 @@ catalogs:
     '@types/node':
       specifier: ^26.6.11
       version: 26.6.11
-    '@types/sinon':
-      specifier: ^22.0.2
-      version: 22.0.2
     '@vitejs/plugin-react':
       specifier: ^6.3.0
       version: 6.3.1
@@ -231,15 +228,15 @@ catalogs:
     publint:
       specifier: ^0.3.25
       version: 0.3.25
-    sinon:
-      specifier: ^22.1.0
-      version: 22.1.0
     tailwindcss:
       specifier: ^4.3.5
       version: 4.3.5
     tsdown:
       specifier: ^0.23.8
       version: 0.23.8
+    turbo:
+      specifier: ^2.11.13
+      version: 2.11.13
     typescript:
       specifier: ^7.0.2
       version: 7.0.2
@@ -266,54 +263,27 @@ catalogs:
     react-dom:
       specifier: ^19.3.1
       version: 19.3.1
-    react-is:
-      specifier: ^19.3.1
-      version: 19.3.1
   react-renderer:
-    '@types/react-test-renderer':
-      specifier: ^19.3.1
-      version: 19.3.1
-    fetch-jsonp:
-      specifier: ^1.4.0
-      version: 1.4.0
     history:
       specifier: ^5.3.0
       version: 5.3.0
     react-router:
       specifier: ^8.5.3
       version: 8.5.3
-    react-test-renderer:
-      specifier: ^19.3.1
-      version: 19.3.1
-    whatwg-fetch:
-      specifier: ^3.6.20
-      version: 3.6.20
   renderer:
     intl-messageformat:
       specifier: ^12.2.1
       version: 12.2.1
   shared:
-    '@types/debug':
-      specifier: ^4.1.13
-      version: 4.1.13
     '@types/lodash':
       specifier: ^4.17.28
       version: 4.17.28
     '@types/semver':
       specifier: ^7.8.0
       version: 7.8.0
-    '@types/store':
-      specifier: ^2.0.5
-      version: 2.0.5
     classnames:
       specifier: ^2.5.1
       version: 2.5.1
-    debug:
-      specifier: ^4.4.3
-      version: 4.4.3
-    events:
-      specifier: ^3.3.0
-      version: 3.3.0
     intl-messageformat:
       specifier: ^12.2.1
       version: 12.2.1
@@ -326,24 +296,9 @@ catalogs:
     mobx-react:
       specifier: ^10.0.4
       version: 10.0.4
-    power-di:
-      specifier: ^2.4.57
-      version: 2.4.57
-    prop-types:
-      specifier: ^15.8.1
-      version: 15.8.1
-    ric-shim:
-      specifier: ^1.0.1
-      version: 1.0.1
     semver:
       specifier: ^7.8.6
       version: 7.8.6
-    store:
-      specifier: ^2.0.12
-      version: 2.0.12
-    strict-event-emitter-types:
-      specifier: ^2.0.0
-      version: 2.0.0
   ui:
     '@ant-design/icons':
       specifier: ^6.3.4
@@ -369,6 +324,9 @@ catalogs:
       specifier: 5.6.1
       version: 5.6.1
 
+overrides:
+  dompurify: ^3.5.0
+
 importers:
 
   .:
@@ -376,6 +334,9 @@ importers:
       '@biomejs/biome':
         specifier: catalog:dev
         version: 2.6.10
+      '@cdlab996/lowcode-material-builder':
+        specifier: workspace:*
+        version: link:packages/tools/material-builder
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:packages/tsconfig
@@ -403,6 +364,9 @@ importers:
       publint:
         specifier: catalog:dev
         version: 0.3.25
+      turbo:
+        specifier: catalog:dev
+        version: 2.11.13
       typescript:
         specifier: catalog:dev
         version: 7.0.2
@@ -415,6 +379,9 @@ importers:
 
   apps/designer:
     dependencies:
+      '@cdlab996/lowcode-plugin-base-monaco-editor':
+        specifier: workspace:*
+        version: link:../../packages/plugins/base-monaco-editor
       '@cdlab996/lowcode-plugin-code-editor':
         specifier: workspace:*
         version: link:../../packages/plugins/code-editor
@@ -427,36 +394,24 @@ importers:
       '@cdlab996/lowcode-plugin-datasource-pane':
         specifier: workspace:*
         version: link:../../packages/plugins/datasource-pane
-      '@cdlab996/lowcode-plugin-directive-loading':
+      '@cdlab996/lowcode-plugin-essentials':
         specifier: workspace:*
-        version: link:../../packages/plugins/directive-loading
+        version: link:../../packages/plugins/essentials
       '@cdlab996/lowcode-plugin-inject':
         specifier: workspace:*
         version: link:../../packages/plugins/inject
-      '@cdlab996/lowcode-plugin-manual':
-        specifier: workspace:*
-        version: link:../../packages/plugins/manual
       '@cdlab996/lowcode-plugin-project':
         specifier: workspace:*
         version: link:../../packages/plugins/project
       '@cdlab996/lowcode-plugin-schema':
         specifier: workspace:*
         version: link:../../packages/plugins/schema
-      '@cdlab996/lowcode-plugin-set-doc-url':
-        specifier: workspace:*
-        version: link:../../packages/plugins/set-doc-url
-      '@cdlab996/lowcode-plugin-set-ref-prop':
-        specifier: workspace:*
-        version: link:../../packages/plugins/set-ref-prop
-      '@cdlab996/lowcode-plugin-simulator-select':
-        specifier: workspace:*
-        version: link:../../packages/plugins/simulator-select
-      '@cdlab996/lowcode-plugin-undo-redo':
-        specifier: workspace:*
-        version: link:../../packages/plugins/undo-redo
       '@cdlab996/lowcode-plugin-zh-en':
         specifier: workspace:*
         version: link:../../packages/plugins/zh-en
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../packages/engine/types
@@ -470,9 +425,6 @@ importers:
       '@cdlab996/lowcode-engine':
         specifier: workspace:*
         version: link:../../packages/engine/engine
-      '@cdlab996/lowcode-engine-ext-vue':
-        specifier: workspace:*
-        version: link:../../packages/plugins/engine-ext-vue
       '@cdlab996/lowcode-materials-antd':
         specifier: workspace:*
         version: link:../../packages/materials/antd
@@ -497,9 +449,9 @@ importers:
       '@cdlab996/lowcode-react-renderer':
         specifier: workspace:*
         version: link:../../packages/renderer/react
-      '@cdlab996/lowcode-react-simulator-renderer':
+      '@cdlab996/lowcode-setters':
         specifier: workspace:*
-        version: link:../../packages/renderer/react-simulator
+        version: link:../../packages/plugins/setters
       '@cdlab996/lowcode-style':
         specifier: workspace:*
         version: link:../../packages/style
@@ -515,9 +467,6 @@ importers:
       '@tailwindcss/vite':
         specifier: catalog:dev
         version: 4.3.5(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
-      '@types/prop-types':
-        specifier: ^15.7.15
-        version: 15.7.15
       '@types/react':
         specifier: catalog:react
         version: 19.3.3
@@ -530,18 +479,12 @@ importers:
       dayjs:
         specifier: catalog:ui
         version: 1.11.23
-      events:
-        specifier: ^3.3.0
-        version: 3.3.0
       lodash:
         specifier: catalog:materials
         version: 4.18.1
       monaco-editor:
         specifier: 0.58.0
         version: 0.58.0
-      prop-types:
-        specifier: ^15.8.1
-        version: 15.8.1
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -554,43 +497,6 @@ importers:
       vite:
         specifier: catalog:dev
         version: 8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
-
-  packages/engine/datasource-engine:
-    dependencies:
-      '@cdlab996/lowcode-datasource-types':
-        specifier: workspace:*
-        version: link:../datasource-types
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../types
-      lodash:
-        specifier: catalog:shared
-        version: 4.18.1
-    devDependencies:
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@types/lodash':
-        specifier: catalog:shared
-        version: 4.17.28
-      '@types/sinon':
-        specifier: catalog:dev
-        version: 22.0.2
-      sinon:
-        specifier: catalog:dev
-        version: 22.1.0
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
-
-  packages/engine/datasource-types:
-    devDependencies:
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
 
   packages/engine/designer:
     dependencies:
@@ -609,12 +515,6 @@ importers:
       lodash:
         specifier: catalog:shared
         version: 4.18.1
-      prop-types:
-        specifier: catalog:shared
-        version: 15.8.1
-      ric-shim:
-        specifier: catalog:shared
-        version: 1.0.1
       semver:
         specifier: catalog:shared
         version: 7.8.6
@@ -622,18 +522,9 @@ importers:
       '@ant-design/icons':
         specifier: catalog:ui
         version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@cdlab996/lowcode-editor-skeleton':
-        specifier: workspace:*
-        version: link:../editor-skeleton
-      '@cdlab996/lowcode-shell':
-        specifier: workspace:*
-        version: link:../shell
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
-      '@cdlab996/lowcode-workspace':
-        specifier: workspace:*
-        version: link:../workspace
       '@tsdown/css':
         specifier: catalog:dev
         version: 0.23.8(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.34))(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
@@ -667,12 +558,6 @@ importers:
       classnames:
         specifier: catalog:shared
         version: 2.5.1
-      debug:
-        specifier: catalog:shared
-        version: 4.4.3
-      events:
-        specifier: catalog:shared
-        version: 3.3.0
       intl-messageformat:
         specifier: catalog:shared
         version: 12.2.1
@@ -685,12 +570,6 @@ importers:
       mobx-react:
         specifier: catalog:shared
         version: 10.0.4(mobx@7.1.8)(react@19.3.1)
-      power-di:
-        specifier: catalog:shared
-        version: 2.4.57(reflect-metadata@0.2.2)
-      store:
-        specifier: catalog:shared
-        version: 2.0.12
     devDependencies:
       '@ant-design/icons':
         specifier: catalog:ui
@@ -701,9 +580,6 @@ importers:
       '@tsdown/css':
         specifier: catalog:dev
         version: 0.23.8(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.34))(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
-      '@types/debug':
-        specifier: catalog:shared
-        version: 4.1.13
       '@types/lodash':
         specifier: catalog:shared
         version: 4.17.28
@@ -713,9 +589,6 @@ importers:
       '@types/react-dom':
         specifier: catalog:react
         version: 19.3.0(@types/react@19.3.3)
-      '@types/store':
-        specifier: catalog:shared
-        version: 2.0.5
       antd:
         specifier: catalog:ui
         version: 6.7.2(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -737,9 +610,6 @@ importers:
       '@cdlab996/lowcode-editor-core':
         specifier: workspace:*
         version: link:../editor-core
-      '@cdlab996/lowcode-shell':
-        specifier: workspace:*
-        version: link:../shell
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
@@ -813,10 +683,10 @@ importers:
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../utils
-      '@cdlab996/lowcode-workspace':
-        specifier: workspace:*
-        version: link:../workspace
     devDependencies:
+      '@cdlab996/lowcode-material-builder':
+        specifier: workspace:*
+        version: link:../../tools/material-builder
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
@@ -851,6 +721,15 @@ importers:
         specifier: workspace:*
         version: link:../utils
     devDependencies:
+      '@cdlab996/lowcode-designer':
+        specifier: workspace:*
+        version: link:../designer
+      '@cdlab996/lowcode-editor-core':
+        specifier: workspace:*
+        version: link:../editor-core
+      '@cdlab996/lowcode-shell':
+        specifier: workspace:*
+        version: link:../shell
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
@@ -900,16 +779,19 @@ importers:
       classnames:
         specifier: catalog:shared
         version: 2.5.1
-      events:
-        specifier: catalog:shared
-        version: 3.3.0
-      ric-shim:
-        specifier: catalog:shared
-        version: 1.0.1
     devDependencies:
       '@ant-design/icons':
         specifier: catalog:ui
         version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@cdlab996/lowcode-designer':
+        specifier: workspace:*
+        version: link:../designer
+      '@cdlab996/lowcode-editor-core':
+        specifier: workspace:*
+        version: link:../editor-core
+      '@cdlab996/lowcode-shell':
+        specifier: workspace:*
+        version: link:../shell
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
@@ -946,9 +828,6 @@ importers:
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../utils
-      '@cdlab996/lowcode-workspace':
-        specifier: workspace:*
-        version: link:../workspace
     devDependencies:
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
@@ -968,15 +847,9 @@ importers:
 
   packages/engine/types:
     dependencies:
-      '@cdlab996/lowcode-datasource-types':
+      '@cdlab996/lowcode-protocol':
         specifier: workspace:*
-        version: link:../datasource-types
-      events:
-        specifier: catalog:shared
-        version: 3.3.0
-      strict-event-emitter-types:
-        specifier: catalog:shared
-        version: 2.0.0
+        version: link:../../protocol
     devDependencies:
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
@@ -1002,21 +875,12 @@ importers:
       classnames:
         specifier: catalog:shared
         version: 2.5.1
-      events:
-        specifier: catalog:shared
-        version: 3.3.0
       lodash:
         specifier: catalog:shared
         version: 4.18.1
       mobx:
         specifier: catalog:shared
         version: 7.1.8
-      prop-types:
-        specifier: catalog:shared
-        version: 15.8.1
-      react-is:
-        specifier: catalog:react
-        version: 19.3.1
     devDependencies:
       '@ant-design/icons':
         specifier: catalog:ui
@@ -1046,51 +910,11 @@ importers:
         specifier: catalog:dev
         version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
 
-  packages/engine/workspace:
-    dependencies:
-      '@cdlab996/lowcode-designer':
-        specifier: workspace:*
-        version: link:../designer
-      '@cdlab996/lowcode-editor-core':
-        specifier: workspace:*
-        version: link:../editor-core
-      '@cdlab996/lowcode-editor-skeleton':
-        specifier: workspace:*
-        version: link:../editor-skeleton
-      '@cdlab996/lowcode-shell':
-        specifier: workspace:*
-        version: link:../shell
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../utils
-      classnames:
-        specifier: catalog:shared
-        version: 2.5.1
-      mobx:
-        specifier: catalog:shared
-        version: 7.1.8
-    devDependencies:
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@tsdown/css':
-        specifier: catalog:dev
-        version: 0.23.8(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.34))(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
-
   packages/materials/antd:
     dependencies:
+      '@ant-design/icons':
+        specifier: 6.3.4
+        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       antd:
         specifier: 6.7.2
         version: 6.7.2(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1141,6 +965,9 @@ importers:
 
   packages/materials/antd-vue4:
     dependencies:
+      '@ant-design/icons-vue':
+        specifier: 7.0.1
+        version: 7.0.1(vue@3.5.47(typescript@7.0.2))
       ant-design-vue:
         specifier: 4.2.6
         version: 4.2.6(vue@3.5.47(typescript@7.0.2))
@@ -1163,6 +990,9 @@ importers:
 
   packages/materials/element-plus:
     dependencies:
+      '@element-plus/icons-vue':
+        specifier: 2.3.2
+        version: 2.3.2(vue@3.5.47(typescript@7.0.2))
       element-plus:
         specifier: 2.14.9
         version: 2.14.9(vue@3.5.47(typescript@7.0.2))
@@ -1251,9 +1081,6 @@ importers:
 
   packages/plugins/base-monaco-editor:
     dependencies:
-      '@monaco-editor/loader':
-        specifier: ^1.7.0
-        version: 1.7.0
       classnames:
         specifier: catalog:shared
         version: 2.5.1
@@ -1285,6 +1112,9 @@ importers:
 
   packages/plugins/code-editor:
     dependencies:
+      '@cdlab996/lowcode-code-generator':
+        specifier: workspace:*
+        version: link:../../tools/code-generator
       '@cdlab996/lowcode-plugin-base-monaco-editor':
         specifier: workspace:*
         version: link:../base-monaco-editor
@@ -1297,9 +1127,6 @@ importers:
       magic-string:
         specifier: ^1.4.5
         version: 1.4.5
-      prop-types:
-        specifier: ^15.8.1
-        version: 15.8.1
       short-uuid:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1316,15 +1143,9 @@ importers:
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
-      '@monaco-editor/loader':
-        specifier: ^1.3.3
-        version: 1.7.0
       '@tailwindcss/vite':
         specifier: catalog:dev
         version: 4.3.5(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
-      '@types/prop-types':
-        specifier: ^15.7.15
-        version: 15.7.15
       '@types/react':
         specifier: catalog:react
         version: 19.3.3
@@ -1456,9 +1277,6 @@ importers:
       lodash:
         specifier: catalog:shared
         version: 4.18.1
-      prop-types:
-        specifier: catalog:shared
-        version: 15.8.1
       react-copy-to-clipboard:
         specifier: ^5.1.1
         version: 5.1.1(react@19.3.1)
@@ -1484,12 +1302,12 @@ importers:
       '@ant-design/icons':
         specifier: catalog:ui
         version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@cdlab996/lowcode-datasource-types':
-        specifier: workspace:*
-        version: link:../../engine/datasource-types
       '@cdlab996/lowcode-engine':
         specifier: workspace:*
         version: link:../../engine/engine
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
@@ -1536,8 +1354,11 @@ importers:
         specifier: catalog:dev
         version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
 
-  packages/plugins/directive-loading:
+  packages/plugins/essentials:
     devDependencies:
+      '@ant-design/icons':
+        specifier: catalog:ui
+        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@cdlab996/lowcode-engine':
         specifier: workspace:*
         version: link:../../engine/engine
@@ -1547,9 +1368,15 @@ importers:
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
+      '@tsdown/css':
+        specifier: catalog:dev
+        version: 0.23.8(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.34))(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
       '@types/react':
         specifier: catalog:react
         version: 19.3.3
+      antd:
+        specifier: catalog:ui
+        version: 6.7.2(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -1557,71 +1384,14 @@ importers:
         specifier: catalog:dev
         version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
 
-  packages/plugins/engine-ext-vue:
-    devDependencies:
-      '@ant-design/icons':
-        specifier: catalog:ui
-        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@cdlab996/lowcode-engine':
-        specifier: workspace:*
-        version: link:../../engine/engine
-      '@cdlab996/lowcode-plugin-base-monaco-editor':
-        specifier: workspace:*
-        version: link:../base-monaco-editor
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../../engine/types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../../engine/utils
-      '@types/js-beautify':
-        specifier: ^1.14.3
-        version: 1.14.3
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      antd:
-        specifier: catalog:ui
-        version: 6.7.2(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      classnames:
-        specifier: ^2.5.1
-        version: 2.5.1
-      cssjson:
-        specifier: ^2.1.3
-        version: 2.1.3
-      dayjs:
-        specifier: catalog:ui
-        version: 1.11.23
-      events:
-        specifier: ^3.3.0
-        version: 3.3.0
-      js-beautify:
-        specifier: ^2.0.3
-        version: 2.0.3
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      react-dom:
-        specifier: catalog:react
-        version: 19.3.1(react@19.3.1)
-      vite:
-        specifier: catalog:dev
-        version: 8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
-
   packages/plugins/inject:
     dependencies:
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       case:
         specifier: ^1.6.3
         version: 1.6.3
-      events:
-        specifier: catalog:shared
-        version: 3.3.0
-      fetch-jsonp:
-        specifier: catalog:react-renderer
-        version: 1.4.0
       lodash:
         specifier: catalog:shared
         version: 4.18.1
@@ -1629,9 +1399,6 @@ importers:
         specifier: ^10.0.0
         version: 10.0.0
     devDependencies:
-      '@ant-design/icons':
-        specifier: catalog:ui
-        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@cdlab996/lowcode-engine':
         specifier: workspace:*
         version: link:../../engine/engine
@@ -1644,9 +1411,6 @@ importers:
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../../engine/utils
-      '@tsdown/css':
-        specifier: catalog:dev
-        version: 0.23.8(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.34))(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
       '@types/lodash':
         specifier: catalog:shared
         version: 4.17.28
@@ -1656,27 +1420,6 @@ importers:
       antd:
         specifier: catalog:ui
         version: 6.7.2(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
-
-  packages/plugins/manual:
-    devDependencies:
-      '@ant-design/icons':
-        specifier: catalog:ui
-        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../../engine/types
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -1764,80 +1507,7 @@ importers:
         specifier: catalog:dev
         version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
 
-  packages/plugins/set-doc-url:
-    devDependencies:
-      '@cdlab996/lowcode-engine':
-        specifier: workspace:*
-        version: link:../../engine/engine
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../../engine/types
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
-
-  packages/plugins/set-ref-prop:
-    dependencies:
-      uuid:
-        specifier: ^14.0.3
-        version: 14.0.3
-    devDependencies:
-      '@cdlab996/lowcode-engine':
-        specifier: workspace:*
-        version: link:../../engine/engine
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../../engine/types
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
-
-  packages/plugins/simulator-select:
-    devDependencies:
-      '@ant-design/icons':
-        specifier: catalog:ui
-        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../../engine/types
-      '@tsdown/css':
-        specifier: catalog:dev
-        version: 0.23.8(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.34))(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      antd:
-        specifier: catalog:ui
-        version: 6.7.2(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
-
-  packages/plugins/undo-redo:
+  packages/plugins/setters:
     devDependencies:
       '@ant-design/icons':
         specifier: catalog:ui
@@ -1845,24 +1515,45 @@ importers:
       '@cdlab996/lowcode-engine':
         specifier: workspace:*
         version: link:../../engine/engine
+      '@cdlab996/lowcode-material-builder':
+        specifier: workspace:*
+        version: link:../../tools/material-builder
+      '@cdlab996/lowcode-plugin-base-monaco-editor':
+        specifier: workspace:*
+        version: link:../base-monaco-editor
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
+      '@cdlab996/lowcode-utils':
+        specifier: workspace:*
+        version: link:../../engine/utils
       '@types/react':
         specifier: catalog:react
         version: 19.3.3
       antd:
         specifier: catalog:ui
         version: 6.7.2(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      classnames:
+        specifier: ^2.5.1
+        version: 2.5.1
+      cssjson:
+        specifier: ^2.1.3
+        version: 2.1.3
+      dayjs:
+        specifier: catalog:ui
+        version: 1.11.23
       react:
         specifier: catalog:react
         version: 19.3.1
-      tsdown:
+      react-dom:
+        specifier: catalog:react
+        version: 19.3.1(react@19.3.1)
+      vite:
         specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
+        version: 8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
 
   packages/plugins/zh-en:
     devDependencies:
@@ -1894,127 +1585,23 @@ importers:
         specifier: catalog:dev
         version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
 
+  packages/protocol:
+    devDependencies:
+      '@cdlab996/lowcode-tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      tsdown:
+        specifier: catalog:dev
+        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
+
   packages/renderer/react:
     dependencies:
-      '@cdlab996/lowcode-renderer-core':
-        specifier: workspace:*
-        version: link:../react-core
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../../engine/utils
-    devDependencies:
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
-      '@types/react-test-renderer':
-        specifier: catalog:react-renderer
-        version: 19.3.1
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      react-dom:
-        specifier: catalog:react
-        version: 19.3.1(react@19.3.1)
-      react-test-renderer:
-        specifier: catalog:react-renderer
-        version: 19.3.1(react@19.3.1)
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
-      vite:
-        specifier: catalog:dev
-        version: 8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
-
-  packages/renderer/react-core:
-    dependencies:
-      '@cdlab996/lowcode-datasource-engine':
-        specifier: workspace:*
-        version: link:../../engine/datasource-engine
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../../engine/types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../../engine/utils
-      classnames:
-        specifier: catalog:shared
-        version: 2.5.1
-      debug:
-        specifier: catalog:shared
-        version: 4.4.3
-      fetch-jsonp:
-        specifier: catalog:react-renderer
-        version: 1.4.0
-      intl-messageformat:
-        specifier: catalog:shared
-        version: 12.2.1
-      lodash:
-        specifier: catalog:shared
-        version: 4.18.1
-      prop-types:
-        specifier: catalog:shared
-        version: 15.8.1
-      react-is:
-        specifier: catalog:react
-        version: 19.3.1
-      whatwg-fetch:
-        specifier: catalog:react-renderer
-        version: 3.6.20
-    devDependencies:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../../engine/designer
-      '@cdlab996/lowcode-tsconfig':
+      '@cdlab996/lowcode-protocol':
         specifier: workspace:*
-        version: link:../../tsconfig
-      '@testing-library/react':
-        specifier: catalog:dev
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tsdown/css':
-        specifier: catalog:dev
-        version: 0.23.8(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.34))(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
-      '@types/debug':
-        specifier: catalog:shared
-        version: 4.1.13
-      '@types/lodash':
-        specifier: catalog:shared
-        version: 4.17.28
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
-      '@types/react-test-renderer':
-        specifier: catalog:react-renderer
-        version: 19.3.1
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      react-dom:
-        specifier: catalog:react
-        version: 19.3.1(react@19.3.1)
-      react-test-renderer:
-        specifier: catalog:react-renderer
-        version: 19.3.1(react@19.3.1)
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
-
-  packages/renderer/react-simulator:
-    dependencies:
-      '@cdlab996/lowcode-designer':
-        specifier: workspace:*
-        version: link:../../engine/designer
-      '@cdlab996/lowcode-react-renderer':
-        specifier: workspace:*
-        version: link:../react
+        version: link:../../protocol
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
@@ -2027,6 +1614,9 @@ importers:
       history:
         specifier: catalog:react-renderer
         version: 5.3.0
+      intl-messageformat:
+        specifier: catalog:shared
+        version: 12.2.1
       lodash:
         specifier: catalog:shared
         version: 4.18.1
@@ -2040,9 +1630,15 @@ importers:
         specifier: catalog:react-renderer
         version: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
+      '@cdlab996/lowcode-material-builder':
+        specifier: workspace:*
+        version: link:../../tools/material-builder
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
+      '@testing-library/react':
+        specifier: catalog:dev
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tsdown/css':
         specifier: catalog:dev
         version: 0.23.8(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.34))(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
@@ -2055,17 +1651,11 @@ importers:
       '@types/react-dom':
         specifier: catalog:react
         version: 19.3.0(@types/react@19.3.3)
-      '@types/react-test-renderer':
-        specifier: catalog:react-renderer
-        version: 19.3.1
       react:
         specifier: catalog:react
         version: 19.3.1
       react-dom:
         specifier: catalog:react
-        version: 19.3.1(react@19.3.1)
-      react-test-renderer:
-        specifier: catalog:react-renderer
         version: 19.3.1(react@19.3.1)
       tsdown:
         specifier: catalog:dev
@@ -2076,6 +1666,9 @@ importers:
 
   packages/renderer/vue-core:
     dependencies:
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
@@ -2098,6 +1691,9 @@ importers:
 
   packages/renderer/vue2:
     dependencies:
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-vue-core':
         specifier: workspace:*
         version: link:../vue-core
@@ -2148,12 +1744,12 @@ importers:
 
   packages/tools/code-generator:
     dependencies:
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
-      '@cdlab996/lowcode-vue-core':
-        specifier: workspace:*
-        version: link:../../renderer/vue-core
       acorn:
         specifier: ^8.19.0
         version: 8.19.0
@@ -2173,6 +1769,18 @@ importers:
       '@types/node':
         specifier: catalog:dev
         version: 26.6.11
+      '@types/react':
+        specifier: catalog:react
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: catalog:react
+        version: 19.3.0(@types/react@19.3.3)
+      react:
+        specifier: catalog:react
+        version: 19.3.1
+      react-dom:
+        specifier: catalog:react
+        version: 19.3.1(react@19.3.1)
       tsdown:
         specifier: catalog:dev
         version: 0.23.8(@tsdown/css@0.23.8)(publint@0.3.25)(typescript@7.0.2)
@@ -2458,12 +2066,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
-
-  '@monaco-editor/loader@1.7.0':
-    resolution: {integrity: sha512-gIwR1HrJrrx+vfyOhYmCZ0/JcWqG5kbfG7+d3f/C1LXk2EvzAbHSg3MQ5lO2sMlo9izoAZ04shohfKLVT6crVA==}
-
-  '@one-ini/wasm@0.2.1':
-    resolution: {integrity: sha512-TUqERXGNTifZ9y2g3wPxQrw3HpHv/02DsW3D90T9x0hhonrL1ZqpSmNrU2XkoIq0fP1N6gZfVQzy2Fw1ZvGBNg==}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -2885,15 +2487,6 @@ packages:
   '@simonwep/pickr@1.8.2':
     resolution: {integrity: sha512-/l5w8BIkrpP6n1xsetx9MWPWlU6OblN5YgZZphxan0Tq4BByTCETL6lyIeY8lagalS2Nbt4F2W034KHLIiunKA==}
 
-  '@sinonjs/commons@3.0.1':
-    resolution: {integrity: sha512-K3mCHKQ9sVh8o1C9cxkwxaOmXoAMlDxC1mYyHrjqOWEcBjYr76t96zL2zlj5dUGZ3HSw240X1qgH3Mjf1yJWpQ==}
-
-  '@sinonjs/fake-timers@15.5.0':
-    resolution: {integrity: sha512-i7HpIYIsUmdSTQbtBjs2b3VqMgDsVDWfzVPV3MuUrXVqJNZmzFB8YJeM9SPms2bGg5zg7HvKH31sPS1WoLLRFg==}
-
-  '@sinonjs/samsam@10.0.2':
-    resolution: {integrity: sha512-8lVwD1Df1BmzoaOLhMcGGcz/Jyr5QY2KSB75/YK1QgKzoabTeLdIVyhXNZK9ojfSKSdirbXqdbsXXqP9/Ve8+A==}
-
   '@sxzz/popperjs-es@2.11.8':
     resolution: {integrity: sha512-wOwESXvvED3S8xBmcPWHs2dUuzrE4XiZeFu7e1hROIJkm02a49N120pmOXxY33sBb6hArItm5W5tcg1cBtV+HQ==}
 
@@ -3044,23 +2637,47 @@ packages:
       sass-embedded:
         optional: true
 
+  '@turbo/darwin-64@2.11.13':
+    resolution: {integrity: sha512-5IT29i4j55E5O66+la7L8Y46ut7dFaNZqrgUIYYNtcpMt9Ql7aYnSQb/6tZ+prE2AfX1RBCAtRJE41txS2rG3w==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@turbo/darwin-arm64@2.11.13':
+    resolution: {integrity: sha512-YFJPayVNlhSPRIZSeERiZYGKKqPs6N6qGhim8J3GtBdv5ZjUNF1ixfnAAyCVTqFEnMSkn1W7F0Y07kca8EjWsg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@turbo/linux-64@2.11.13':
+    resolution: {integrity: sha512-R5RIQflV4ffBDNuUwjmtmzIr6Y2UeyeeHTtultYF7cnFn3tG1RZ4GRBlpjUhHB6JxuR7l1B450hlbzdtlD3ghg==}
+    cpu: [x64]
+    os: [android, linux]
+
+  '@turbo/linux-arm64@2.11.13':
+    resolution: {integrity: sha512-AwV8pVO/cH/lwx1B7SGfzUA/3e6vmPaygFp9NOSRESs6t3Wr63zrBuXlluDogAOIxIMlHDB2ZbBueDsBnQxh2Q==}
+    cpu: [arm64]
+    os: [android, linux]
+
+  '@turbo/windows-64@2.11.13':
+    resolution: {integrity: sha512-PGXYTaFaN3FZloe4RffNGJmfB+TIWlqQgKK1PVyKwPN+PUzxGa+byxHBWFHredMaVbnUc6L/F6/QR4iHyM/wug==}
+    cpu: [x64]
+    os: [win32]
+
+  '@turbo/windows-arm64@2.11.13':
+    resolution: {integrity: sha512-YdRHWstBUHWt/eChOEM4f9LT0dPiWK5SNgtV77bLCr3JNke9M5E7metqelNYj+tXe36dH0BZrk2CMnFlWqHKng==}
+    cpu: [arm64]
+    os: [win32]
+
   '@types/aria-query@5.0.4':
     resolution: {integrity: sha512-rfT93uj5s0PRL7EzccGMs3brplhcrghnDoV26NqKhCAS1hVo+WdNsPvE/yb6ilfr5hi2MEk6d5EWJTKdxg8jVw==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
-  '@types/debug@4.1.13':
-    resolution: {integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==}
-
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
-
-  '@types/js-beautify@1.14.3':
-    resolution: {integrity: sha512-FMbQHz+qd9DoGvgLHxeqqVPaNRffpIu5ZjozwV8hf9JAGpIOzuAf4wGbRSo8LNITHqGjmmVjaMggTT5P4v4IHg==}
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
@@ -3074,14 +2691,8 @@ packages:
   '@types/lodash@4.17.28':
     resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
-  '@types/ms@2.1.0':
-    resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
-
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
-
-  '@types/prop-types@15.7.15':
-    resolution: {integrity: sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==}
 
   '@types/react-copy-to-clipboard@5.0.7':
     resolution: {integrity: sha512-Gft19D+as4M+9Whq1oglhmK49vqPhcLzk8WfvfLvaYMIPYanyfLy0+CwFucMJfdKoSFyySPmkkWn8/E6voQXjQ==}
@@ -3091,20 +2702,11 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react-test-renderer@19.3.1':
-    resolution: {integrity: sha512-9AwMfeBOcXsN5kC4oAauNTOKEwqLHtc69tkJC2CihQ5fCELDwzfQvookvtyaxm6i+vc5LLD0V5OLB8arzY8Smw==}
-
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
   '@types/semver@7.8.0':
     resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
-
-  '@types/sinon@22.0.2':
-    resolution: {integrity: sha512-2qLRFlluKkn6mci189eKhlOsHcdFpsn/9+29S4VmwKCpfb+vseKrZSSOSy5259yzIpP/y4gLfqQfIIR/lZn4Ng==}
-
-  '@types/store@2.0.5':
-    resolution: {integrity: sha512-5NmTKe3GWdOaykzq7no+Ahf6mafJu0oLc9JNhJ3E26+0oFvd6GnksnZQpMXcH526mfG4xDYjFiKzyDL51PzeWQ==}
 
   '@types/traverse@0.6.37':
     resolution: {integrity: sha512-c90MVeDiUI1FhOZ6rLQ3kDWr50YE8+paDpM+5zbHjbmsqEp2DlMYkqnZnwbK9oI+NvDe8yRajup4jFwnVX6xsA==}
@@ -3376,10 +2978,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  abbrev@5.0.0:
-    resolution: {integrity: sha512-/XrFJgzQQQHpti1raDJC6m4ws6aNktmjBlhk8Fdlk7LwCEuDoieEJJY9OFHjfiFJFFRM2tK+Ky/IsfbbmlMu1w==}
-    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
-
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
     engines: {node: '>=0.4.0'}
@@ -3480,10 +3078,6 @@ packages:
   babel-runtime@6.26.0:
     resolution: {integrity: sha512-ITKNuq2wKlW1fJg9sSW52eepoYgZBggvOAHC0u/CYu/qxQ9EVzThCgR69BnSXLHjy2f7SY5zaQ4yt7H9ZVxY2g==}
 
-  balanced-match@4.0.4:
-    resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
-    engines: {node: 18 || 20 || >=22}
-
   bcp-47-match@2.0.3:
     resolution: {integrity: sha512-JtTezzbAibu8G0R9op9zb3vcWZd9JF6M0xOYGPn0fNCd7wOpRB1mU2mH9T8gaBGbAAyIIVgB2G7xG0GP98zMAQ==}
 
@@ -3492,10 +3086,6 @@ packages:
 
   birpc@2.9.0:
     resolution: {integrity: sha512-KrayHS5pBi69Xi9JmvoqrIgYGDkD6mcSe/i6YKi3w5kekCLzrX4+nawcXqrj2tIp50Kw/mT/s3p+GVK0A0sKxw==}
-
-  brace-expansion@5.1.2:
-    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
-    engines: {node: 20 || >=22}
 
   bumpp@12.3.0:
     resolution: {integrity: sha512-YgW09sgbIGQmAD/Jk7FEGP0tm0PeDz+Zgk+IAk+MOHhb/98pj/l3CgkxSjd7C1O99JPxTNwS+bPOTNaHuNh6lQ==}
@@ -3537,10 +3127,6 @@ packages:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
 
-  commander@14.0.3:
-    resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
-    engines: {node: '>=20'}
-
   component-classes@1.2.6:
     resolution: {integrity: sha512-hPFGULxdwugu1QWW3SvVOCUHLzO34+a2J6Wqy0c5ASQkfi9/8nZcBB0ZohaEbXOQlCflMAEMmEWk7u7BVs4koA==}
 
@@ -3558,9 +3144,6 @@ packages:
 
   confbox@0.3.2:
     resolution: {integrity: sha512-ZUAKhKlkCOrIGKc8cj7zek9s9z1mveHif/25nUshI2BzCRzF7KH7KHa+Lnh2ubq+e1tIlaFuP763mzW4qVoehg==}
-
-  config-chain@1.1.13:
-    resolution: {integrity: sha512-qj+f8APARXHrM0hraqXYb2/bOVSV4PvJQlNZ/DVj0QrmNM2q2euizkeuVckQ57J+W0mRH6Hvi+k50M4Jul2VRQ==}
 
   cookie-es@3.1.1:
     resolution: {integrity: sha512-UaXxwISYJPTr9hwQxMFYZ7kNhSXboMXP+Z3TRX6f1/NyaGPfuNUZOWP1pUEb75B2HjfklIYLVRfWiFZJyC6Npg==}
@@ -3606,15 +3189,6 @@ packages:
   de-indent@1.0.2:
     resolution: {integrity: sha512-e/1zu3xH5MQryN2zdVaF0OrdNLUbvWxzMbi+iNA6Bky7l1RoP8a2fIbRocyHclXt/arDrrR6lL3TqFD9pMQTsg==}
 
-  debug@4.4.3:
-    resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
-    engines: {node: '>=6.0'}
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
-
   decimal.js@10.6.0:
     resolution: {integrity: sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==}
 
@@ -3641,10 +3215,6 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  diff@9.0.0:
-    resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
-    engines: {node: '>=0.3.1'}
-
   dnd-core@16.0.1:
     resolution: {integrity: sha512-HK294sl7tbw6F6IeuK16YSBUoorvHpY8RHO+9yFfaJyCDVb6n7PRcezrOEOa2SBCqiYpemh5Jx20ZcjKdFAVng==}
 
@@ -3666,8 +3236,8 @@ packages:
   dom-scroll-into-view@2.0.1:
     resolution: {integrity: sha512-bvVTQe1lfaUr1oFzZX80ce9KLDlZ3iU+XGNE/bz9HnGdklTieqsbmsLHe+rT2XWqopvL0PckkYqN7ksmm5pe3w==}
 
-  dompurify@3.4.17:
-    resolution: {integrity: sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==}
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
@@ -3681,11 +3251,6 @@ packages:
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
-
-  editorconfig@3.0.2:
-    resolution: {integrity: sha512-T0ix8GhtxyKVfUFEcvdNDt3YGqlwkFHbD4/5bgFUDgFmxhI/cSRAeJ87/Sz//Cq8Eam6JX/e23RkoFO71P7aAA==}
-    engines: {node: '>=20'}
-    hasBin: true
 
   element-plus@2.14.9:
     resolution: {integrity: sha512-ugBD9sxCQNLNhqzQLB2xdtkqGAE395pJ/p8ck8wzKS490lAf6OfANOuZN3+n97fFA7DfTgn/8W+p74e9IIMUYQ==}
@@ -3753,10 +3318,6 @@ packages:
   estree-walker@3.0.3:
     resolution: {integrity: sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g==}
 
-  events@3.3.0:
-    resolution: {integrity: sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==}
-    engines: {node: '>=0.8.x'}
-
   expect-type@1.4.0:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
@@ -3778,9 +3339,6 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
-
-  fetch-jsonp@1.4.0:
-    resolution: {integrity: sha512-SmOI6UshTUzQ1O+1CJDg31AE4VUIfAO4xfVAy/sH03h4Obml3BnuhTopdFaJMI21T94RfRvfTgTIvV0X8GnJ2A==}
 
   fflate@0.8.3:
     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
@@ -3827,10 +3385,6 @@ packages:
   get-tsconfig@5.0.0-beta.6:
     resolution: {integrity: sha512-X6fBC0pmImC70gvX2zm56go9hx0MyoGVdG0tUCkg/D+Xnh5TJsOZ7iDbOdI3PvmtrDxnu1YdDufpK2QJX1Meqw==}
     engines: {node: '>=20.20.0'}
-
-  glob@13.0.7:
-    resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
-    engines: {node: 18 || 20 || >=22}
 
   globalthis@1.0.4:
     resolution: {integrity: sha512-DpLKbNU4WylpxJykQujfCcwYWiV/Jhm50Goo0wrVILAv5jOr9d+H+UR3PhSCD2rCCEIg0uc+G+muBTwD54JhDQ==}
@@ -3893,9 +3447,6 @@ packages:
   indent-string@4.0.0:
     resolution: {integrity: sha512-EdDDZu4A2OyIK7Lr/2zG+w5jmbuk1DVBnEwREQvBzspBJkCEbRa8GxU1lghYcaGJCnRWibjDXlq779X1/y5xwg==}
     engines: {node: '>=8'}
-
-  ini@1.3.8:
-    resolution: {integrity: sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==}
 
   internal-slot@1.1.0:
     resolution: {integrity: sha512-4gd7VpWNQNB4UKKCFFVcp1AVv+FMOgs9NKzjHKusc8jTMhd5eL1NqQqOpE0KzMds804/yHlglp3uxgluOqAPLw==}
@@ -4030,14 +3581,6 @@ packages:
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
-
-  js-beautify@2.0.3:
-    resolution: {integrity: sha512-cyFbh3tkPhknnTD/0bLf0T0yy2ZIbqL05mttzbt4y1Zfr7NxqXQZ62dkBLKs3oHH/lpjmDRAnciJiSUyOy8XwQ==}
-    engines: {node: '>=14'}
-    hasBin: true
-
-  js-cookie@3.0.8:
-    resolution: {integrity: sha512-yeJd4aNAdYZQjaon2bpD/Gb0B/omw7HQOsynXXcOiWVCacbBcPlgn8S/d1X6blFSaHao7ozqtW7NZW19xpCtIw==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -4200,14 +3743,6 @@ packages:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
 
-  minimatch@10.2.6:
-    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
-    engines: {node: 18 || 20 || >=22}
-
-  minipass@7.1.3:
-    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
-    engines: {node: '>=16 || 14 >=14.17'}
-
   mlly@1.8.2:
     resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
 
@@ -4236,9 +3771,6 @@ packages:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
     engines: {node: '>=4'}
 
-  ms@2.1.3:
-    resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
-
   muggle-string@1.0.6:
     resolution: {integrity: sha512-kB/+YLCZXJP3ippQ1c3NG376og/Qz+pfojyYHKFQYf+2b43HJwGDy9tEY3HQfeAcrwqiuYg/Oe1ICQeNSviDTw==}
     engines: {node: '>=12'}
@@ -4262,11 +3794,6 @@ packages:
 
   node-emoji@1.11.0:
     resolution: {integrity: sha512-wo2DpQkQp7Sjm2A0cq+sN7EHKO6Sl0ctXeBdFZrL9T9+UywORbufTcTZxom8YqpLQt/FqNMUkOpkZrJVYSKD3A==}
-
-  nopt@10.0.1:
-    resolution: {integrity: sha512-df3sBr/6ax9hSGuC3CspvLlbnX8cP5L5nZwXF8cGN8l0zSWR6BvzmQ6jPUKjvo6+/xdpkNvEcucBNUdBeeV13g==}
-    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
-    hasBin: true
 
   normalize-wheel-es@1.2.0:
     resolution: {integrity: sha512-Wj7+EJQ8mSuXr2iWfnujrimU35R2W4FAErEyTmJoJ7ucwTn2hOUSsRehMb5RSYkxXGTM7Y9QpvPmp++w5ftoJw==}
@@ -4315,10 +3842,6 @@ packages:
 
   path-parse@1.0.7:
     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
-
-  path-scurry@2.0.2:
-    resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
-    engines: {node: 18 || 20 || >=22}
 
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
@@ -4387,11 +3910,6 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  power-di@2.4.57:
-    resolution: {integrity: sha512-cKdMJWPVIdOVqdg4AgSlV7rvLvl5DtGsYucKpHBI9vl/Q65qUrEArtw3aa8c1KPYhQI04EgluCE8b3TrzpSo5Q==}
-    peerDependencies:
-      reflect-metadata: '>=0.1.12'
-
   prettier@2.8.8:
     resolution: {integrity: sha512-tdN8qQGvNjw4CHbY+XXk0JgCXn9QiF21a55rBe5LJAU+kDyC4WQn4+awm2Xfk2lQMk5fKup9XgzTZtGkjBdP9Q==}
     engines: {node: '>=10.13.0'}
@@ -4408,9 +3926,6 @@ packages:
 
   prop-types@15.8.1:
     resolution: {integrity: sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==}
-
-  proto-list@1.2.4:
-    resolution: {integrity: sha512-vtK/94akxsTMhe0/cbfpR+syPuszcuwhqVjJq26CuNDgFGj682oRBXOP5MJpv2r7JtE8MsiepGIqvvOTBwn2vA==}
 
   publint@0.3.25:
     resolution: {integrity: sha512-WMMbn/d7JqRlfXQL/JUI4n5skC8cJ5WVr8/wT5mmiYWkUdENkZr1I5rgs2+dQPVRgoJd+JRYtB46MTsuDylw9g==}
@@ -4496,11 +4011,6 @@ packages:
       react-dom:
         optional: true
 
-  react-test-renderer@19.3.1:
-    resolution: {integrity: sha512-YcNewwmnZMd0wTb2nkb4hQ58NmX/u1hW2OJsNpen8CnV+jNkmEjYd1R6wJrOMSgb8bIF5HAJv4iL+S3PwNptOA==}
-    peerDependencies:
-      react: ^19.3.1
-
   react@19.3.1:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
@@ -4518,9 +4028,6 @@ packages:
 
   redux@4.2.1:
     resolution: {integrity: sha512-LAUYz4lc+Do8/g7aeRa8JkyDErK6ekstQaqWQrNRW//MY1TvCEpMtpTWvlQ+FPbWCx+Xixu/6SHt5N0HR+SB4w==}
-
-  reflect-metadata@0.2.2:
-    resolution: {integrity: sha512-urBwgfrvVP/eAyXx4hluJivBKzuEbSQs9rKWCrCkbSxNv8mxPcUZKeuoF3Uy4mJl3Lwprp6yy5/39VWigZ4K6Q==}
 
   reflect.getprototypeof@1.0.10:
     resolution: {integrity: sha512-00o4I+DVrefhv+nX0ulyi3biSHCPDe+yLv5o/p6d/UVlirijB8E16FtfwSAi4g3tcqrQ4lRAqQSoFEZJehYEcw==}
@@ -4547,9 +4054,6 @@ packages:
     resolution: {integrity: sha512-1ZjYvR9sbkiwC5+9QHetqW5HmA2pHRMaoupD01t2HlYnV/vydC2zPwLixhsMieSWVZt0JJRg5LVIk0Ow1D/TrA==}
     engines: {node: '>= 0.4'}
     hasBin: true
-
-  ric-shim@1.0.1:
-    resolution: {integrity: sha512-0OXRLoGE+vy5V+Fota4dqPgZ6J/tR0PbxjyGYauDSxkq8uT9fxc//bfhrsG0N6pb5OdCBv/AmD+58FJBg4tPqA==}
 
   rolldown-plugin-dts@0.30.4:
     resolution: {integrity: sha512-JCZj34O8DiDeudF/S+XQsXYW0/02CFR7FpEu12i6tezDZY/6/Nog6XiZp8zKWl+Ux7Z6CtR0Aw6bBAUoTRYURw==}
@@ -4653,9 +4157,6 @@ packages:
     resolution: {integrity: sha512-6x6dK6zJdpTzF4sQeNYxwtvBzf6Eg4GtlesS94HOvTudUeyK2WXAaIfmDgsyslYrRBeFIlsi54AYsFGUuhmvrQ==}
     engines: {node: '>= 0.4'}
 
-  sinon@22.1.0:
-    resolution: {integrity: sha512-n1ajF2rBWMTtEwbKcw4UdFg4nCnDdq/U6RDoxtOd7oapOlRoJ5ynwFx60owROyhDpA9QhMZi0pCO/xtmwFjG7w==}
-
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
@@ -4668,21 +4169,12 @@ packages:
     resolution: {integrity: sha512-pyrgNqiEBHA9KlEtg9quYGagtrlTyukL3ryQ+RmjRn9SYmcNQmfa+sWIsI+hlcL4WrmFdrt7IfM6o8ktBAooDQ==}
     engines: {node: '>=20'}
 
-  state-local@1.0.7:
-    resolution: {integrity: sha512-HTEHMNieakEnoe33shBYcZ7NX83ACUjCu8c40iOGEZsngj9zRnkqS9j1pqQPXwobB0ZcVTk27REb7COQ0UR59w==}
-
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
   stop-iteration-iterator@1.1.0:
     resolution: {integrity: sha512-eLoXW/DHyl62zxY4SCaIgnRhuMr6ri4juEYARS8E6sCEqzKpOiE521Ucofdx+KnDZl5xmvGYaaKCk5FEOxJCoQ==}
     engines: {node: '>= 0.4'}
-
-  store@2.0.12:
-    resolution: {integrity: sha512-eO9xlzDpXLiMr9W1nQ3Nfp9EzZieIQc10zPPMP5jsVV7bLOziSFFBP0XoDXACEIFtdI+rIz0NwWVA/QVJ8zJtw==}
-
-  strict-event-emitter-types@2.0.0:
-    resolution: {integrity: sha512-Nk/brWYpD85WlOgzw5h173aci0Teyv8YdIAEtV+N88nDB0dLlazZyJMIsN6eo1/AR61l+p6CJTG1JIyFaoNEEA==}
 
   string-convert@0.2.1:
     resolution: {integrity: sha512-u/1tdPl4yQnPBjnVrmdLo9gtuLvELKsAoRapekWggdiQNvvvum+jYF329d84NAa660KQw7pB2n36KrIKVoXa3A==}
@@ -4799,13 +4291,9 @@ packages:
       unrun:
         optional: true
 
-  type-detect@4.0.8:
-    resolution: {integrity: sha512-0fr/mIH1dlO+x7TlcMy+bIDqKPsw/70tVyeHW787goQjhmqaZe10uwLujubK9q9Lg6Fiho1KUKDYz0Z7k7g5/g==}
-    engines: {node: '>=4'}
-
-  type-detect@4.1.0:
-    resolution: {integrity: sha512-Acylog8/luQ8L7il+geoSxhEkazvkslg7PSNKOX59mbB9cOveP5aq9h74Y7YU8yDpJwetzQQrfIwtf4Wp4LKcw==}
-    engines: {node: '>=4'}
+  turbo@2.11.13:
+    resolution: {integrity: sha512-2EZ8StW6tqaj71HGF60oUOmJrPQHidmZ5dcwv2VORofya9JthVrfZhxbzRMx/QxjPwYi754i2h5RFsZSDzpnaQ==}
+    hasBin: true
 
   typed-array-buffer@1.0.3:
     resolution: {integrity: sha512-nAYYwfY3qnzX30IkA6AQZjVbtK6duGontcQm1WSG1MD94YLqK0515GNApXkoxKOWMusVssAHWLh9SeaoefYFGw==}
@@ -4891,10 +4379,6 @@ packages:
         optional: true
       webpack:
         optional: true
-
-  uuid@14.0.3:
-    resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
-    hasBin: true
 
   vant@2.13.9:
     resolution: {integrity: sha512-AIDYTUKOlqEolrTs18vZanLX9Mq6IftzwOnbozaNFmx9+xMrCeJIqRKefbGUPZ7irQvO6t397+VwRXqCSHnedQ==}
@@ -5064,9 +4548,6 @@ packages:
 
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
-
-  whatwg-fetch@3.6.20:
-    resolution: {integrity: sha512-EqhiFU6daOA8kpjOWTL0olhVOF3i7OrFzSYiGsEMB8GcXS+RrzauAERX65xMeNWVqxA6HXH2m69Z9LaKKdisfg==}
 
   whatwg-mimetype@5.0.0:
     resolution: {integrity: sha512-sXcNcHOC51uPGF0P/D4NVtrkjSU2fNsm9iog4ZvZJsL3rjoDAzXZhkm2MWt1y+PUdggKAYVoMAIYcs78wJ51Cw==}
@@ -5334,12 +4815,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
-
-  '@monaco-editor/loader@1.7.0':
-    dependencies:
-      state-local: 1.0.7
-
-  '@one-ini/wasm@0.2.1': {}
 
   '@oxc-project/types@0.160.0': {}
 
@@ -5774,19 +5249,6 @@ snapshots:
       core-js: 3.51.0
       nanopop: 2.4.2
 
-  '@sinonjs/commons@3.0.1':
-    dependencies:
-      type-detect: 4.0.8
-
-  '@sinonjs/fake-timers@15.5.0':
-    dependencies:
-      '@sinonjs/commons': 3.0.1
-
-  '@sinonjs/samsam@10.0.2':
-    dependencies:
-      '@sinonjs/commons': 3.0.1
-      type-detect: 4.1.0
-
   '@sxzz/popperjs-es@2.11.8': {}
 
   '@tailwindcss/node@4.3.5':
@@ -5912,6 +5374,24 @@ snapshots:
       - tsx
       - yaml
 
+  '@turbo/darwin-64@2.11.13':
+    optional: true
+
+  '@turbo/darwin-arm64@2.11.13':
+    optional: true
+
+  '@turbo/linux-64@2.11.13':
+    optional: true
+
+  '@turbo/linux-arm64@2.11.13':
+    optional: true
+
+  '@turbo/windows-64@2.11.13':
+    optional: true
+
+  '@turbo/windows-arm64@2.11.13':
+    optional: true
+
   '@types/aria-query@5.0.4': {}
 
   '@types/chai@5.2.3':
@@ -5919,15 +5399,9 @@ snapshots:
       '@types/deep-eql': 4.0.2
       assertion-error: 2.0.1
 
-  '@types/debug@4.1.13':
-    dependencies:
-      '@types/ms': 2.1.0
-
   '@types/deep-eql@4.0.2': {}
 
   '@types/estree@1.0.11': {}
-
-  '@types/js-beautify@1.14.3': {}
 
   '@types/json-schema@7.0.15': {}
 
@@ -5941,13 +5415,9 @@ snapshots:
 
   '@types/lodash@4.17.28': {}
 
-  '@types/ms@2.1.0': {}
-
   '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
-
-  '@types/prop-types@15.7.15': {}
 
   '@types/react-copy-to-clipboard@5.0.7':
     dependencies:
@@ -5957,21 +5427,11 @@ snapshots:
     dependencies:
       '@types/react': 19.3.3
 
-  '@types/react-test-renderer@19.3.1':
-    dependencies:
-      '@types/react': 19.3.3
-
   '@types/react@19.3.3':
     dependencies:
       csstype: 3.2.4
 
   '@types/semver@7.8.0': {}
-
-  '@types/sinon@22.0.2':
-    dependencies:
-      '@sinonjs/fake-timers': 15.5.0
-
-  '@types/store@2.0.5': {}
 
   '@types/traverse@0.6.37': {}
 
@@ -6184,8 +5644,6 @@ snapshots:
   '@yuku-toolchain/win32-x64@0.30.0':
     optional: true
 
-  abbrev@5.0.0: {}
-
   acorn@8.19.0: {}
 
   add-dom-event-listener@1.1.0:
@@ -6388,8 +5846,6 @@ snapshots:
       core-js: 2.6.12
       regenerator-runtime: 0.11.1
 
-  balanced-match@4.0.4: {}
-
   bcp-47-match@2.0.3: {}
 
   bcp-47@2.1.2:
@@ -6399,10 +5855,6 @@ snapshots:
       is-decimal: 2.0.1
 
   birpc@2.9.0: {}
-
-  brace-expansion@5.1.2:
-    dependencies:
-      balanced-match: 4.0.4
 
   bumpp@12.3.0:
     dependencies:
@@ -6447,8 +5899,6 @@ snapshots:
 
   clsx@2.1.1: {}
 
-  commander@14.0.3: {}
-
   component-classes@1.2.6:
     dependencies:
       component-indexof: 0.0.3
@@ -6462,11 +5912,6 @@ snapshots:
   confbox@0.1.8: {}
 
   confbox@0.3.2: {}
-
-  config-chain@1.1.13:
-    dependencies:
-      ini: 1.3.8
-      proto-list: 1.2.4
 
   cookie-es@3.1.1: {}
 
@@ -6513,10 +5958,6 @@ snapshots:
 
   de-indent@1.0.2: {}
 
-  debug@4.4.3:
-    dependencies:
-      ms: 2.1.3
-
   decimal.js@10.6.0: {}
 
   deepmerge@1.5.2: {}
@@ -6539,8 +5980,6 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  diff@9.0.0: {}
-
   dnd-core@16.0.1:
     dependencies:
       '@react-dnd/asap': 5.0.2
@@ -6561,7 +6000,7 @@ snapshots:
 
   dom-scroll-into-view@2.0.1: {}
 
-  dompurify@3.4.17:
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -6572,13 +6011,6 @@ snapshots:
       call-bind-apply-helpers: 1.0.2
       es-errors: 1.3.0
       gopd: 1.2.0
-
-  editorconfig@3.0.2:
-    dependencies:
-      '@one-ini/wasm': 0.2.1
-      commander: 14.0.3
-      minimatch: 10.2.6
-      semver: 7.8.6
 
   element-plus@2.14.9(vue@3.5.47(typescript@7.0.2)):
     dependencies:
@@ -6718,8 +6150,6 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.11
 
-  events@3.3.0: {}
-
   expect-type@1.4.0: {}
 
   exsolve@1.2.0: {}
@@ -6731,8 +6161,6 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
-
-  fetch-jsonp@1.4.0: {}
 
   fflate@0.8.3: {}
 
@@ -6791,12 +6219,6 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  glob@13.0.7:
-    dependencies:
-      minimatch: 10.2.6
-      minipass: 7.1.3
-      path-scurry: 2.0.2
-
   globalthis@1.0.4:
     dependencies:
       define-properties: 1.2.1
@@ -6849,8 +6271,6 @@ snapshots:
   import-without-cache@0.4.1: {}
 
   indent-string@4.0.0: {}
-
-  ini@1.3.8: {}
 
   internal-slot@1.1.0:
     dependencies:
@@ -6992,16 +6412,6 @@ snapshots:
 
   jiti@2.7.0: {}
 
-  js-beautify@2.0.3:
-    dependencies:
-      config-chain: 1.1.13
-      editorconfig: 3.0.2
-      glob: 13.0.7
-      js-cookie: 3.0.8
-      nopt: 10.0.1
-
-  js-cookie@3.0.8: {}
-
   js-tokens@4.0.0: {}
 
   jsdom@31.0.1:
@@ -7138,12 +6548,6 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  minimatch@10.2.6:
-    dependencies:
-      brace-expansion: 5.1.2
-
-  minipass@7.1.3: {}
-
   mlly@1.8.2:
     dependencies:
       acorn: 8.19.0
@@ -7169,12 +6573,10 @@ snapshots:
   monaco-editor@0.58.0:
     dependencies:
       '@vscode/diff': 0.0.2-145
-      dompurify: 3.4.17
+      dompurify: 3.5.1
       marked: 14.0.0
 
   mri@1.2.0: {}
-
-  ms@2.1.3: {}
 
   muggle-string@1.0.6: {}
 
@@ -7190,10 +6592,6 @@ snapshots:
   node-emoji@1.11.0:
     dependencies:
       lodash: 4.18.1
-
-  nopt@10.0.1:
-    dependencies:
-      abbrev: 5.0.0
 
   normalize-wheel-es@1.2.0: {}
 
@@ -7240,11 +6638,6 @@ snapshots:
       entities: 9.0.0
 
   path-parse@1.0.7: {}
-
-  path-scurry@2.0.2:
-    dependencies:
-      lru-cache: 11.5.4
-      minipass: 7.1.3
 
   pathe@2.0.3: {}
 
@@ -7299,10 +6692,6 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  power-di@2.4.57(reflect-metadata@0.2.2):
-    dependencies:
-      reflect-metadata: 0.2.2
-
   prettier@2.8.8:
     optional: true
 
@@ -7319,8 +6708,6 @@ snapshots:
       loose-envify: 1.4.0
       object-assign: 4.1.1
       react-is: 16.13.1
-
-  proto-list@1.2.4: {}
 
   publint@0.3.25:
     dependencies:
@@ -7393,12 +6780,6 @@ snapshots:
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
       react-dom: 19.3.1(react@19.3.1)
 
-  react-test-renderer@19.3.1(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-is: 19.3.1
-      scheduler: 0.28.0
-
   react@19.3.1: {}
 
   read-cache@1.0.2: {}
@@ -7413,8 +6794,6 @@ snapshots:
   redux@4.2.1:
     dependencies:
       '@babel/runtime': 7.29.17
-
-  reflect-metadata@0.2.2: {}
 
   reflect.getprototypeof@1.0.10:
     dependencies:
@@ -7450,8 +6829,6 @@ snapshots:
       is-core-module: 2.18.0
       path-parse: 1.0.7
       supports-preserve-symlinks-flag: 1.0.0
-
-  ric-shim@1.0.1: {}
 
   rolldown-plugin-dts@0.30.4(rolldown@1.3.4)(typescript@7.0.2):
     dependencies:
@@ -7587,20 +6964,11 @@ snapshots:
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
-  sinon@22.1.0:
-    dependencies:
-      '@sinonjs/commons': 3.0.1
-      '@sinonjs/fake-timers': 15.5.0
-      '@sinonjs/samsam': 10.0.2
-      diff: 9.0.0
-
   source-map-js@1.3.0: {}
 
   source-map@0.6.1: {}
 
   split-on-first@4.0.0: {}
-
-  state-local@1.0.7: {}
 
   std-env@4.3.0: {}
 
@@ -7608,10 +6976,6 @@ snapshots:
     dependencies:
       es-errors: 1.3.0
       internal-slot: 1.1.0
-
-  store@2.0.12: {}
-
-  strict-event-emitter-types@2.0.0: {}
 
   string-convert@0.2.1: {}
 
@@ -7720,9 +7084,14 @@ snapshots:
       - tsrs
       - vue-tsc
 
-  type-detect@4.0.8: {}
-
-  type-detect@4.1.0: {}
+  turbo@2.11.13:
+    optionalDependencies:
+      '@turbo/darwin-64': 2.11.13
+      '@turbo/darwin-arm64': 2.11.13
+      '@turbo/linux-64': 2.11.13
+      '@turbo/linux-arm64': 2.11.13
+      '@turbo/windows-64': 2.11.13
+      '@turbo/windows-arm64': 2.11.13
 
   typed-array-buffer@1.0.3:
     dependencies:
@@ -7830,8 +7199,6 @@ snapshots:
     optionalDependencies:
       rolldown: 1.3.4
       vite: 8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
-
-  uuid@14.0.3: {}
 
   vant@2.13.9(vue@2.7.16):
     dependencies:
@@ -7972,8 +7339,6 @@ snapshots:
   webidl-conversions@8.0.1: {}
 
   webpack-virtual-modules@0.6.2: {}
-
-  whatwg-fetch@3.6.20: {}
 
   whatwg-mimetype@5.0.0: {}
 

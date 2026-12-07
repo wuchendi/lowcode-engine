@@ -1,4 +1,5 @@
 import { join } from 'node:path'
+import * as icons from '@ant-design/icons'
 import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 import * as library from 'antd'
 import { describe, expect, it } from 'vitest'
@@ -16,6 +17,7 @@ describe('antd metas', () => {
         dir: join(import.meta.dirname, '..'),
         metas,
         library: library as Record<string, unknown>,
+        named: { '@ant-design/icons': { library: icons } },
         docs: 'https://ant.design/components/',
       }),
     ).toEqual([])

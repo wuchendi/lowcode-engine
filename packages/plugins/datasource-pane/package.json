@@ -16,7 +16,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/plugins/datasource-pane"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
@@ -41,7 +41,6 @@
     "ajv": "^8.20.0",
     "classnames": "catalog:shared",
     "lodash": "catalog:shared",
-    "prop-types": "catalog:shared",
     "react-copy-to-clipboard": "^5.1.1",
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
@@ -52,8 +51,8 @@
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
-    "@cdlab996/lowcode-datasource-types": "workspace:*",
     "@cdlab996/lowcode-engine": "workspace:*",
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
@@ -72,8 +71,8 @@
   },
   "peerDependencies": {
     "@ant-design/icons": "^6.3.4",
-    "@cdlab996/lowcode-datasource-types": "workspace:^",
     "@cdlab996/lowcode-engine": "workspace:^",
+    "@cdlab996/lowcode-protocol": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
     "@cdlab996/lowcode-utils": "workspace:^",
     "antd": "^6.7.2",

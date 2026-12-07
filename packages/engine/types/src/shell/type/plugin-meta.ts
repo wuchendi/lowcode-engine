@@ -29,7 +29,7 @@ export interface IPublicTypePluginMeta {
   eventPrefix?: string
 
   /**
-   * 如果要使用 command 注册命令，需要在插件 meta 中定义 commandScope
+   * Required in the plugin meta to register commands through command
    */
   commandScope?: string
 }

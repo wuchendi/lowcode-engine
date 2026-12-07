@@ -1,17 +1,17 @@
 import '../../fixtures/window'
 import { Editor, Setters as InnerSetters } from '@cdlab996/lowcode-editor-core'
-import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
-import { SettingPropEntry } from '../../../src/designer/setting/setting-prop-entry'
-import { Node } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import settingSchema from '../../fixtures/schema/setting'
-import divMeta from '../../fixtures/component-metadata/div'
 import type { DocumentModel } from 'designer/src/document'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
+import { SettingPropEntry } from '../../../src/designer/setting/setting-prop-entry'
+import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
+import { Node } from '../../../src/document/node/node'
+import divMeta from '../../fixtures/component-metadata/div'
+import settingSchema from '../../fixtures/schema/setting'
 
 const editor = new Editor()
 
-describe('setting-prop-entry 测试', () => {
+describe('SettingPropEntry', () => {
   let designer: Designer
   let doc: DocumentModel
   let setters: any
@@ -29,7 +29,7 @@ describe('setting-prop-entry 测试', () => {
     doc = null
   })
 
-  describe('纯粹的 UnitTest', () => {
+  describe('standalone unit', () => {
     let mockNode: Node
     let mockTopEntry: SettingTopEntry
     beforeEach(() => {
@@ -55,8 +55,8 @@ describe('setting-prop-entry 测试', () => {
       mockTopEntry = null
     })
 
-    it('常规方法', () => {
-      // type: group 类型
+    it('group entries ignore setKey and remove', () => {
+      // type: group
       const prop = new SettingPropEntry(mockTopEntry, 'xGroup', 'group')
       expect(prop.setKey('xxx')).toBeUndefined()
       expect(prop.remove()).toBeUndefined()
@@ -64,16 +64,14 @@ describe('setting-prop-entry 测试', () => {
       const prop2 = new SettingPropEntry(mockTopEntry, '#xGroup')
       expect(prop2.setKey('xxx')).toBeUndefined()
       expect(prop2.remove()).toBeUndefined()
-
-      expect(prop.getVariableValue()).toBe('')
     })
 
     it('setValue / getValue / onValueChange', () => {
-      // 获取已有的 prop
+      // Existing prop
       const prop1 = mockTopEntry.getProp('a')
       prop1.extraProps = {
         getValue: (prop, val) => `prefix ${val}`,
-        // prop 是 shell prop entry
+        // prop is a shell prop entry
         setValue: (prop, val) => {
           prop.setValue(`modified ${val}`, { disableMutator: true })
         },
@@ -126,14 +124,12 @@ describe('setting-prop-entry 测试', () => {
       expect(mockFn).toHaveBeenCalled()
     })
 
-    it('getVariableValue/ setUseVariable / isUseVariable / getMockOrValue', () => {
+    it('setUseVariable / isUseVariable / getMockOrValue', () => {
       const prop1 = mockTopEntry.getProp('jse')
 
       expect(prop1.isUseVariable()).toBeTruthy()
-      expect(prop1.useVariable).toBeTruthy()
 
       expect(prop1.getMockOrValue()).toEqual(111)
-      expect(prop1.getVariableValue()).toEqual('state.a')
 
       prop1.setUseVariable(false)
       expect(prop1.getValue()).toEqual(111)
@@ -147,17 +143,15 @@ describe('setting-prop-entry 测试', () => {
     })
   })
 
-  describe('node 构造函数生成 settingEntry', () => {
-    it('常规方法测试', () => {
+  describe('settingEntry created by a node', () => {
+    it('common methods', () => {
       const divNode = doc?.getNode('div')
 
       const { settingEntry } = divNode!
       const behaviorProp = settingEntry.getProp('behavior')
       expect(behaviorProp.getProps()).toBe(settingEntry)
       expect(behaviorProp.props).toBe(settingEntry)
-      expect(behaviorProp.getName()).toBe('behavior')
       expect(behaviorProp.getKey()).toBe('behavior')
-      expect(behaviorProp.isIgnore()).toBeFalsy()
       behaviorProp.setKey('behavior2')
       expect(behaviorProp.getKey()).toBe('behavior2')
       behaviorProp.setKey('behavior')
@@ -200,9 +194,30 @@ describe('setting-prop-entry 测试', () => {
       expect(divNode?.getProp('behavior').getValue()).toBeUndefined()
     })
 
-    it.skip('type: group 场景测试', () => {})
+    it('a group entry passes its path through to its fields', () => {
+      const divNode = doc?.getNode('div')
 
-    it('JSExpression 类型的 prop', () => {
+      const { settingEntry } = divNode!
+      const group = settingEntry.items.find(
+        (item: any) => item.name === 'groupkgzzeo41',
+      ) as any
+      expect(group.isGroup).toBeTruthy()
+      expect(group.type).toBe('group')
+      expect(group.path).toEqual([])
+
+      const fieldIdProp = group.items.find(
+        (item: any) => item.name === 'fieldId',
+      )
+      expect(fieldIdProp.isGroup).toBeFalsy()
+      expect(fieldIdProp.path).toEqual(['fieldId'])
+      expect(fieldIdProp.getValue()).toBe('div_k1ow3h1o')
+      expect(settingEntry.get('fieldId')).toBe(fieldIdProp)
+
+      fieldIdProp.setValue('div_k1ow3h1o_new')
+      expect(divNode?.getPropValue('fieldId')).toBe('div_k1ow3h1o_new')
+    })
+
+    it('a JSExpression prop', () => {
       designer.createComponentMeta(divMeta)
       designer.project.open(settingSchema)
       const { currentDocument } = designer.project
@@ -211,16 +226,12 @@ describe('setting-prop-entry 测试', () => {
       const { settingEntry } = divNode!
       const customClassNameProp = settingEntry.getProp('customClassName')
       expect(customClassNameProp.isUseVariable()).toBeTruthy()
-      expect(customClassNameProp.useVariable).toBeTruthy()
 
       expect(customClassNameProp.getValue()).toEqual({
         type: 'JSExpression',
         value: 'getFromSomewhere()',
       })
       expect(customClassNameProp.getMockOrValue()).toBeUndefined()
-      expect(customClassNameProp.getVariableValue()).toBe('getFromSomewhere()')
-      customClassNameProp.setVariableValue('xxx')
-      expect(customClassNameProp.getVariableValue()).toBe('xxx')
 
       const customClassName2Prop = settingEntry.getProp('customClassName2')
       expect(customClassName2Prop.getMockOrValue()).toEqual({

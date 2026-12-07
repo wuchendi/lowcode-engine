@@ -1,10 +1,3 @@
-import type {
-  IPublicModelNode,
-  IPublicTypeComponentAction,
-  IPublicTypeMetadataTransducer,
-} from '@cdlab996/lowcode-types'
-import { engineConfig } from '@cdlab996/lowcode-editor-core'
-import { intlNode } from './locale'
 import {
   CopyOutlined,
   DeleteOutlined,
@@ -12,7 +5,14 @@ import {
   LockOutlined,
   UnlockOutlined,
 } from '@ant-design/icons'
-import { componentDefaults, legacyIssues } from './transducers'
+import { engineConfig } from '@cdlab996/lowcode-editor-core'
+import type {
+  IPublicModelNode,
+  IPublicTypeComponentAction,
+  IPublicTypeMetadataTransducer,
+} from '@cdlab996/lowcode-types'
+import { intlNode } from './locale'
+import { componentDefaults } from './transducers'
 
 function deduplicateRef(node: IPublicModelNode | null | undefined) {
   const currentRef = node?.getPropValue('ref')
@@ -77,7 +77,7 @@ export class ComponentActions {
             newNode?.select()
             const { isRGL, rglNode } = node?.getRGL()
             if (isRGL) {
-              // 复制 layout 信息
+              // Copy the layout info
               const layout: any = rglNode?.getPropValue('layout') || []
               const curLayout = layout.filter(
                 (item: any) => item.i === node.getPropValue('fieldId'),
@@ -88,7 +88,7 @@ export class ComponentActions {
                   i: newNode?.getPropValue('fieldId'),
                 })
                 rglNode?.setPropValue('layout', layout)
-                // 如果是磁贴块复制，则需要滚动到影响位置
+                // When copying a tile block, scroll to the affected position
                 setTimeout(
                   () =>
                     newNode?.document?.project?.simulatorHost?.scrollToNode(
@@ -106,7 +106,7 @@ export class ComponentActions {
     {
       name: 'lock',
       content: {
-        icon: LockOutlined, // 锁定 icon
+        icon: LockOutlined, // lock icon
         title: intlNode('lock'),
         /* istanbul ignore next */
         action(node: IPublicModelNode) {
@@ -126,7 +126,7 @@ export class ComponentActions {
     {
       name: 'unlock',
       content: {
-        icon: UnlockOutlined, // 解锁 icon
+        icon: UnlockOutlined, // unlock icon
         title: intlNode('unlock'),
         /* istanbul ignore next */
         action(node: IPublicModelNode) {
@@ -146,7 +146,6 @@ export class ComponentActions {
   ]
 
   constructor() {
-    this.registerMetadataTransducer(legacyIssues, 2, 'legacy-issues') // should use a high level priority, eg: 2
     this.registerMetadataTransducer(
       componentDefaults,
       100,

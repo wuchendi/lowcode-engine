@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (overlay); see https://vant-ui.github.io/vant/v2/#/zh-CN/overlay
 const meta = {
   componentName: 'VanOverlay',
-  title: '遮罩层',
-  group: 'Vant 组件',
-  category: '反馈组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '遮罩层',
+    'en-US': 'Overlay',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '创建一个遮罩层，用于强调特定的页面元素，并阻止用户进行其他操作。',
+    'en-US': 'Overlay',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈组件',
+    'en-US': 'Action Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/overlay',
   devMode: 'proCode',
   configure: {
@@ -16,13 +33,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示遮罩层',
-            'en-US': 'show',
+            'en-US': 'Whether to show overlay',
           },
-          tip: '是否展示遮罩层',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示遮罩层',
+            'en-US': 'Whether to show overlay',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'zIndex',
@@ -30,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'z-index 层级',
-            'en-US': 'zIndex',
+            'en-US': 'Z-index',
           },
-          tip: 'z-index 层级',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'z-index 层级',
+            'en-US': 'z-index',
+          },
         },
         setter: [
           {
@@ -51,9 +75,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画时长',
-            'en-US': 'duration',
+            'en-US': 'Animation duration',
           },
-          tip: '动画时长，单位秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画时长，单位秒',
+            'en-US': 'Animation duration',
+          },
         },
         setter: [
           {
@@ -72,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义类名',
-            'en-US': 'className',
+            'en-US': 'ClassName',
           },
-          tip: '自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义类名',
+            'en-US': 'ClassName',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -87,7 +119,11 @@ const meta = {
             'zh-CN': '自定义样式',
             'en-US': 'customStyle',
           },
-          tip: '自定义样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义样式',
+            'en-US': 'customStyle',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -100,7 +136,11 @@ const meta = {
             'zh-CN': '是否锁定背景滚动',
             'en-US': 'lockScroll',
           },
-          tip: '是否锁定背景滚动，锁定时蒙层里的内容也将无法滚动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否锁定背景滚动，锁定时蒙层里的内容也将无法滚动',
+            'en-US': 'Whether to lock background scroll',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -113,9 +153,13 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Emitted when component is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when component is clicked\n  console.log('onClick', extParams)\n}",
         },
       ],
       loop: true,
@@ -128,7 +172,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '遮罩层',
+      title: {
+        type: 'i18n',
+        'zh-CN': '遮罩层',
+        'en-US': 'Overlay',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanOverlay',

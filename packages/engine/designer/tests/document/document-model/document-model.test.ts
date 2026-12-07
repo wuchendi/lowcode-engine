@@ -1,20 +1,20 @@
 import '../../fixtures/window'
+import { Editor } from '@cdlab996/lowcode-editor-core'
+import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
 import {
   DocumentModel,
   isDocumentModel,
   isPageSchema,
 } from '../../../src/document/document-model'
-import { Editor } from '@cdlab996/lowcode-editor-core'
 import type { Project } from '../../../src/project/project'
-import { Designer } from '../../../src/designer/designer'
-import formSchema from '../../fixtures/schema/form'
 import divMeta from '../../fixtures/component-metadata/div'
 import formMeta from '../../fixtures/component-metadata/form'
 import otherMeta from '../../fixtures/component-metadata/other'
 import pageMeta from '../../fixtures/component-metadata/page'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import formSchema from '../../fixtures/schema/form'
 
-describe('document-model 测试', () => {
+describe('DocumentModel', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -46,7 +46,7 @@ describe('document-model 测试', () => {
     })
   })
 
-  it('各种方法测试', () => {
+  it('miscellaneous methods', () => {
     const doc = new DocumentModel(project, formSchema)
     const mockNode = { id: 1 }
     doc.addWillPurge(mockNode)
@@ -54,7 +54,7 @@ describe('document-model 测试', () => {
     doc.removeWillPurge(mockNode)
     expect(doc.willPurgeSpace).toHaveLength(0)
 
-    // 测试插入已存在的 id，id 将会被重置
+    // Inserting an existing id resets the id
     const formParentNode = doc.getNode('form').parent
     doc.insertNode(formParentNode, { id: 'form', componentName: 'Form' })
     expect(

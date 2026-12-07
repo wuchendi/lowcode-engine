@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (typography); see https://antdv.com/components/typography-cn
 const meta = {
   componentName: 'ATypographyParagraph',
-  title: '排版 TypographyParagraph',
-  group: 'Ant Design 组件',
-  category: '通用',
+  title: {
+    type: 'i18n',
+    'zh-CN': '排版 TypographyParagraph',
+    'en-US': 'Typography TypographyParagraph',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '通用',
+    'en-US': 'General',
+  },
   docUrl: 'https://antdv.com/components/typography-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '添加代码样式',
-            'en-US': 'code',
+            'en-US': 'Code style',
           },
-          tip: '添加代码样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '添加代码样式',
+            'en-US': 'Code style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +48,13 @@ const meta = {
             'zh-CN': 'v-model:content',
             'en-US': 'v-model:content',
           },
-          tip: '当使用 ellipsis 或 editable 时，使用 content 代替 children',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '当使用 ellipsis 或 editable 时，使用 content 代替 children',
+            'en-US':
+              'When using ellipsis or editable, use content instead of children',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +65,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否可拷贝',
-            'en-US': 'copyable',
+            'en-US': 'Whether to be copyable',
           },
-          tip: '是否可拷贝，为对象时可进行各种自定义',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可拷贝，为对象时可进行各种自定义',
+            'en-US':
+              'Whether to be copyable, customize it via setting an object',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -57,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '添加删除线样式',
-            'en-US': 'delete',
+            'en-US': 'Deleted line style',
           },
-          tip: '添加删除线样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '添加删除线样式',
+            'en-US': 'Deleted line style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,9 +102,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用文本',
-            'en-US': 'disabled',
+            'en-US': 'Disabled content',
           },
-          tip: '禁用文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用文本',
+            'en-US': 'Disabled content',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -85,9 +120,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否可编辑',
-            'en-US': 'editable',
+            'en-US': 'If editable',
           },
-          tip: '是否可编辑，为对象时可对编辑进行控制',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否可编辑，为对象时可对编辑进行控制',
+            'en-US': 'If editable. Can control edit state when is object',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -101,7 +140,12 @@ const meta = {
             'zh-CN': '自动溢出省略',
             'en-US': 'ellipsis',
           },
-          tip: '自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等',
+            'en-US': 'Display ellipsis when text overflows',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -113,9 +157,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '添加标记样式',
-            'en-US': 'mark',
+            'en-US': 'Marked style',
           },
-          tip: '添加标记样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '添加标记样式',
+            'en-US': 'Marked style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -127,9 +175,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否加粗',
-            'en-US': 'strong',
+            'en-US': 'Bold style',
           },
-          tip: '是否加粗',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否加粗',
+            'en-US': 'Bold style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -141,11 +193,37 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文本类型',
-            'en-US': 'type',
+            'en-US': 'Content type',
           },
-          tip: '文本类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本类型',
+            'en-US': 'Content type',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'secondary',
+                value: 'secondary',
+              },
+              {
+                title: 'success',
+                value: 'success',
+              },
+              {
+                title: 'warning',
+                value: 'warning',
+              },
+              {
+                title: 'danger',
+                value: 'danger',
+              },
+            ],
+          },
+        },
         supportVariable: true,
       },
       {
@@ -154,9 +232,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '添加下划线样式',
-            'en-US': 'underline',
+            'en-US': 'Underlined style',
           },
-          tip: '添加下划线样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '添加下划线样式',
+            'en-US': 'Underlined style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -168,17 +250,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义拷贝图标',
-            'en-US': 'copyableIcon',
+            'en-US': 'Custom copy icon',
           },
-          tip: '自定义拷贝图标',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义拷贝图标',
+            'en-US': 'Custom copy icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'copyableTooltip',
@@ -186,9 +282,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义提示文案',
-            'en-US': 'copyableTooltip',
+            'en-US': 'Custom tooltip text',
           },
-          tip: '自定义提示文案，当 copyable.tooltip = false 时关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义提示文案，当 copyable.tooltip = false 时关闭',
+            'en-US': 'Custom tooltip text, hide when copyable.tooltip = false',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -204,17 +304,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义编辑图标',
-            'en-US': 'editableIcon',
+            'en-US': 'Custom editable icon',
           },
-          tip: '自定义编辑图标',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义编辑图标',
+            'en-US': 'Custom editable icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
       {
         name: 'editableTooltip',
@@ -222,9 +336,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义提示文本',
-            'en-US': 'editableTooltip',
+            'en-US': 'Custom tooltip text',
           },
-          tip: '自定义提示文本，当 editable.tooltip = false 时关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义提示文本，当 editable.tooltip = false 时关闭',
+            'en-US': 'Custom tooltip text, hide when editable.tooltip = false',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -240,9 +358,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义展开描述文案',
-            'en-US': 'ellipsisSymbol',
+            'en-US': 'Custom description of ellipsis',
           },
-          tip: '自定义展开描述文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义展开描述文案',
+            'en-US': 'Custom description of ellipsis',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -258,9 +380,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '省略时',
-            'en-US': 'ellipsisTooltip',
+            'en-US': 'Show tooltip when ellipsis',
           },
-          tip: '省略时，展示提示信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '省略时，展示提示信息',
+            'en-US': 'Show tooltip when ellipsis',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -278,7 +404,11 @@ const meta = {
             'zh-CN': 'enterEnterIcon',
             'en-US': 'enterEnterIcon',
           },
-          tip: '在编辑段中自定义“enter”图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在编辑段中自定义“enter”图标',
+            'en-US': 'enterEnterIcon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -300,7 +430,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '排版 TypographyParagraph',
+      title: {
+        type: 'i18n',
+        'zh-CN': '排版 TypographyParagraph',
+        'en-US': 'Typography TypographyParagraph',
+      },
       screenshot: './screenshots/typography-paragraph.webp',
       schema: {
         componentName: 'ATypographyParagraph',

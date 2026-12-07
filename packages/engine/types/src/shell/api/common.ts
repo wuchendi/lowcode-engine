@@ -1,10 +1,9 @@
 import type { ReactElement, ReactNode } from 'react'
-import type { IPublicTypeI18nData, IPublicTypeNodeSchema } from '../type'
 import type { IPublicEnumTransitionType } from '../enum'
+import type { IPublicTypeI18nData, IPublicTypeNodeSchema } from '../type'
 
 export interface IPublicApiCommonUtils {
   /**
-   * 是否为合法的 schema 结构
    * check if data is valid NodeSchema
    *
    * @param {*} data
@@ -13,7 +12,6 @@ export interface IPublicApiCommonUtils {
   isNodeSchema(data: any): boolean
 
   /**
-   * 是否为表单事件类型
    * check if e is a form event
    * @param {(KeyboardEvent | MouseEvent)} e
    * @returns {boolean}
@@ -21,7 +19,6 @@ export interface IPublicApiCommonUtils {
   isFormEvent(e: KeyboardEvent | MouseEvent): boolean
 
   /**
-   * 从 schema 结构中查找指定 id 节点
    * get node schema from a larger schema with node id
    * @param {IPublicTypeNodeSchema} schema
    * @param {string} nodeId
@@ -39,7 +36,6 @@ export interface IPublicApiCommonUtils {
   getOriginalExtraKey(key: string): string
 
   /**
-   * 批处理事务，用于优化特定场景的性能
    * excute something in a transaction for performence
    *
    * @param {() => void} fn
@@ -49,7 +45,6 @@ export interface IPublicApiCommonUtils {
   executeTransaction(fn: () => void, type: IPublicEnumTransitionType): void
 
   /**
-   * i18n 相关工具
    * i18n tools
    *
    * @param {(string | object)} instance
@@ -69,7 +64,7 @@ export interface IPublicApiCommonUtils {
   }
 
   /**
-   * i18n 转换方法
+   * i18n conversion method
    */
   intl(
     data: IPublicTypeI18nData | string | undefined | ReactElement,

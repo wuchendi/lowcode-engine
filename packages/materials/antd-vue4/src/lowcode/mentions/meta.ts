@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (mentions); see https://antdv.com/components/mentions-cn
 const meta = {
   componentName: 'AMentions',
-  title: '提及',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '提及',
+    'en-US': 'Mentions',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '提及组件。',
+    'en-US': 'Mention component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://antdv.com/components/mentions-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '自动获得焦点',
             'en-US': 'autofocus',
           },
-          tip: '自动获得焦点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动获得焦点',
+            'en-US': 'Auto get focus when component mounted',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,9 +51,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认值',
-            'en-US': 'defaultValue',
+            'en-US': 'Default value',
           },
-          tip: '默认值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认值',
+            'en-US': 'Default value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -43,9 +68,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义过滤逻辑',
-            'en-US': 'filterOption',
+            'en-US': 'Customize filter option logic',
           },
-          tip: '自定义过滤逻辑',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义过滤逻辑',
+            'en-US': 'Customize filter option logic',
+          },
         },
         setter: [
           {
@@ -68,7 +97,11 @@ const meta = {
             'zh-CN': 'getPopupContainer',
             'en-US': 'getPopupContainer',
           },
-          tip: '指定建议框挂载的 HTML 节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定建议框挂载的 HTML 节点',
+            'en-US': 'Set the mount HTML node for suggestions',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -81,11 +114,14 @@ const meta = {
             'zh-CN': '当下拉列表为空时显示的内容',
             'en-US': 'notFoundContent',
           },
-          tip: '当下拉列表为空时显示的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当下拉列表为空时显示的内容',
+            'en-US': 'Set mentions content when not match',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'Not Found',
       },
       {
         name: 'placement',
@@ -93,11 +129,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '弹出层展示位置',
-            'en-US': 'placement',
+            'en-US': 'Popup placement',
           },
-          tip: '弹出层展示位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '弹出层展示位置',
+            'en-US': 'Set popup placement',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'top',
+                value: 'top',
+              },
+              {
+                title: 'bottom',
+                value: 'bottom',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'bottom',
       },
@@ -106,10 +160,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置触发关键字',
-            'en-US': 'prefix',
+            'zh-CN': '触发关键字',
+            'en-US': 'Trigger prefix keyword',
           },
-          tip: '设置触发关键字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置触发关键字',
+            'en-US': 'Set trigger prefix keyword',
+          },
         },
         setter: [
           {
@@ -126,10 +184,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置选中项前后分隔符',
+            'zh-CN': '选中项前后分隔符',
             'en-US': 'split',
           },
-          tip: '设置选中项前后分隔符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置选中项前后分隔符',
+            'en-US': 'Set split string before and after selected mention',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -140,10 +202,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置校验状态',
-            'en-US': 'status',
+            'zh-CN': '校验状态',
+            'en-US': 'Validation status',
           },
-          tip: '设置校验状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置校验状态',
+            'en-US': 'Set validation status',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -168,9 +234,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义触发验证逻辑',
-            'en-US': 'validateSearch',
+            'en-US': 'Customize trigger search logic',
           },
-          tip: '自定义触发验证逻辑',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义触发验证逻辑',
+            'en-US': 'Customize trigger search logic',
+          },
         },
         setter: [
           {
@@ -187,10 +257,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置值',
-            'en-US': 'v-model:value',
+            'zh-CN': '值',
+            'en-US': 'Value of mentions',
           },
-          tip: '设置值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置值',
+            'en-US': 'Set value of mentions',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -201,11 +275,74 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选项配置',
-            'en-US': 'options',
+            'en-US': 'Option Configuration',
           },
-          tip: '选项配置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项配置',
+            'en-US': 'Option Configuration',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -214,9 +351,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '通过 option 插槽',
-            'en-US': 'option',
+            'en-US': 'Custom option label',
           },
-          tip: '通过 option 插槽，自定义节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '通过 option 插槽，自定义节点',
+            'en-US': 'custom option label',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -233,43 +374,69 @@ const meta = {
       events: [
         {
           name: 'onBlur',
-          description: '失去焦点的时回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '失去焦点的时回调',
+            'en-US': 'remove focus',
+          },
           template:
-            "onBlur(extParams) {\n  // 失去焦点的时回调\n  console.log('onBlur', extParams)\n}",
+            "onBlur(extParams) {\n  // remove focus\n  console.log('onBlur', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '值改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '值改变时触发',
+            'en-US': 'Trigger when value changed',
+          },
           template:
-            "onChange(extParams) {\n  // 值改变时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Trigger when value changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onFocus',
-          description: '获得焦点时回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '获得焦点时回调',
+            'en-US': 'get focus',
+          },
           template:
-            "onFocus(extParams) {\n  // 获得焦点时回调\n  console.log('onFocus', extParams)\n}",
+            "onFocus(extParams) {\n  // get focus\n  console.log('onFocus', extParams)\n}",
         },
         {
           name: 'onSearch',
-          description: '文本框值变化时回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '文本框值变化时回调',
+            'en-US': 'Trigger when prefix hit',
+          },
           template:
-            "onSearch(extParams) {\n  // 文本框值变化时回调\n  console.log('onSearch', extParams)\n}",
+            "onSearch(extParams) {\n  // Trigger when prefix hit\n  console.log('onSearch', extParams)\n}",
         },
         {
           name: 'onSelect',
-          description: '选择选项时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选择选项时触发',
+            'en-US': 'Trigger when user select the option',
+          },
           template:
-            "onSelect(extParams) {\n  // 选择选项时触发\n  console.log('onSelect', extParams)\n}",
+            "onSelect(extParams) {\n  // Trigger when user select the option\n  console.log('onSelect', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '提及',
+      title: {
+        type: 'i18n',
+        'zh-CN': '提及',
+        'en-US': 'Mentions',
+      },
       screenshot: './screenshots/mentions.webp',
       schema: {
         componentName: 'AMentions',

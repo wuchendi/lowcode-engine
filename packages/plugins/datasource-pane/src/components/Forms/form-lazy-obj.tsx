@@ -3,6 +3,7 @@ import { isJSFunction } from '@cdlab996/lowcode-utils'
 import { Button, Dropdown, Form } from 'antd'
 import _cloneDeep from 'lodash/cloneDeep'
 import React, { useState } from 'react'
+import { intl } from '../../locale'
 import type { FieldDesc } from '../../utils/form-schema'
 import { generateClassName } from '../../utils/misc'
 import { RemoveBtn } from './form-lazy-obj-remove-btn'
@@ -20,7 +21,7 @@ export interface FormLazyObjProps {
 export function FormLazyObj({
   fields,
   title,
-  addText = '选择添加',
+  addText = intl('SelectToAdd'),
   disabled,
 }: FormLazyObjProps) {
   const form = Form.useFormInstance()

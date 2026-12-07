@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (select); see https://1x.antdv.com/components/select-cn/
 const meta = {
   componentName: 'ASelectOptGroup',
-  title: '选择器 OptGroup',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '选择器 OptGroup',
+    'en-US': 'Select OptGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/select-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '组名',
-            'en-US': 'label',
+            'en-US': 'Group label',
           },
-          tip: '组名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '组名',
+            'en-US': 'Group label',
+          },
         },
         setter: [
           {
@@ -39,6 +55,8 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
+      noPlaceholder: true,
       nestingRule: {
         parentWhitelist: ['ASelect'],
       },
@@ -46,7 +64,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '选择器 OptGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '选择器 OptGroup',
+        'en-US': 'Select OptGroup',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ASelectOptGroup',

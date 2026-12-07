@@ -1,9 +1,7 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
 import type {
   BuiltinSimulatorHost,
   IProject as InnerProject,
 } from '@cdlab996/lowcode-designer'
-import { globalContext } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiProject,
   IPublicApiSimulatorHost,
@@ -17,34 +15,19 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { DocumentModel as ShellDocumentModel } from '../model'
-import { SimulatorHost } from './simulator-host'
 import {
   documentSymbol,
   editorSymbol,
   projectSymbol,
   simulatorHostSymbol,
 } from '../symbols'
-import { getLogger } from '@cdlab996/lowcode-utils'
-
-const logger = getLogger({ level: 'warn', bizName: 'shell-project' })
+import { SimulatorHost } from './simulator-host'
 
 const innerProjectSymbol = Symbol('innerProject')
 export class Project implements IPublicApiProject {
   private readonly [innerProjectSymbol]: InnerProject
   private [simulatorHostSymbol]: BuiltinSimulatorHost
   get [projectSymbol](): InnerProject {
-    if (this.workspaceMode) {
-      return this[innerProjectSymbol]
-    }
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    if (workspace.isActive) {
-      if (!workspace.window?.innerProject) {
-        logger.error('project api 调用时机出现问题，请检查')
-        return this[innerProjectSymbol]
-      }
-      return workspace.window.innerProject
-    }
-
     return this[innerProjectSymbol]
   }
 
@@ -52,19 +35,16 @@ export class Project implements IPublicApiProject {
     return this[projectSymbol]?.designer.editor
   }
 
-  constructor(
-    project: InnerProject,
-    public workspaceMode: boolean = false,
-  ) {
+  constructor(project: InnerProject) {
     this[innerProjectSymbol] = project
   }
 
-  static create(project: InnerProject, workspaceMode: boolean = false) {
-    return new Project(project, workspaceMode)
+  static create(project: InnerProject) {
+    return new Project(project)
   }
 
   /**
-   * 获取当前的 document
+   * Get the current document
    * @returns
    */
   get currentDocument(): IPublicModelDocumentModel | null {
@@ -72,7 +52,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 获取当前 project 下所有 documents
+   * Get all documents of the current project
    * @returns
    */
   get documents(): IPublicModelDocumentModel[] {
@@ -82,7 +62,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 获取模拟器的 host
+   * Get the simulator host
    */
   get simulatorHost(): IPublicApiSimulatorHost | null {
     return SimulatorHost.create(
@@ -91,7 +71,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 打开一个 document
+   * Open a document
    * @param doc
    * @returns
    */
@@ -104,7 +84,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 创建一个 document
+   * Create a document
    * @param data
    * @returns
    */
@@ -116,15 +96,15 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 删除一个 document
+   * Remove a document
    * @param doc
    */
   removeDocument(doc: IPublicModelDocumentModel) {
-    this[projectSymbol].removeDocument((doc as any)[documentSymbol])
+    ;(doc as any)[documentSymbol].remove()
   }
 
   /**
-   * 根据 fileName 获取 document
+   * Get a document by fileName
    * @param fileName
    * @returns
    */
@@ -135,7 +115,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 根据 id 获取 document
+   * Get a document by id
    * @param id
    * @returns
    */
@@ -144,7 +124,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 导出 project
+   * Export the project
    * @returns
    */
   exportSchema(
@@ -154,15 +134,15 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 导入 project
-   * @param schema 待导入的 project 数据
+   * Import a project
+   * @param schema the project data to import
    */
   importSchema(schema?: IPublicTypeProjectSchema): void {
     this[projectSymbol].load(schema, true)
   }
 
   /**
-   * 获取当前的 document
+   * Get the current document
    * @returns
    */
   getCurrentDocument(): IPublicModelDocumentModel | null {
@@ -170,7 +150,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 增加一个属性的管道处理函数
+   * Add a pipeline function for a property
    * @param transducer
    * @param stage
    */
@@ -182,7 +162,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 绑定删除文档事件
+   * Bind the document removal event
    * @param fn
    * @returns
    */
@@ -194,7 +174,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 当前 project 内的 document 变更事件
+   * Document change event of the current project
    */
   onChangeDocument(
     fn: (doc: IPublicModelDocumentModel) => void,
@@ -209,7 +189,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 当前 project 的模拟器 ready 事件
+   * Simulator ready event of the current project
    */
   onSimulatorHostReady(
     fn: (host: IPublicApiSimulatorHost) => void,
@@ -221,7 +201,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 当前 project 的渲染器 ready 事件
+   * Renderer ready event of the current project
    */
   onSimulatorRendererReady(fn: () => void): IPublicTypeDisposable {
     const offFn = this[projectSymbol].onRendererReady(() => {
@@ -231,8 +211,9 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 设置多语言语料
-   * 数据格式参考 https://github.com/alibaba/lowcode-engine/blob/main/specs/lowcode-spec.md#2434%E5%9B%BD%E9%99%85%E5%8C%96%E5%A4%9A%E8%AF%AD%E8%A8%80%E7%B1%BB%E5%9E%8Baa
+   * Set the i18n messages
+   * Data shape: { [locale]: { [key]: message } },
+   * e.g. { 'zh-CN': { hello: '你好' }, 'en-US': { hello: 'Hello' } }
    * @param value object
    * @returns
    */
@@ -241,7 +222,7 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * 设置项目配置
+   * Set the project config
    * @param value object
    * @returns
    */

@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (rolling-text); see https://vant-ui.github.io/vant/#/zh-CN/rolling-text
 const meta = {
   componentName: 'VanRollingText',
-  title: '翻滚文本',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '翻滚文本',
+    'en-US': 'RollingText',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '文本翻滚动效，可以翻滚数字和其他类型文本。请升级 vant 到 >= 4.6.0 版本来使用该组件。',
+    'en-US':
+      'Rolling text animation, which can roll numbers and other types of text. Please upgrade vant to >= v4.6.0 before using this component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/rolling-text',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '起始数值',
-            'en-US': 'startNum',
+            'en-US': 'Start number',
           },
-          tip: '起始数值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '起始数值',
+            'en-US': 'Start number',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -30,9 +53,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '目标数值',
-            'en-US': 'targetNum',
+            'en-US': 'Target number',
           },
-          tip: '目标数值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '目标数值',
+            'en-US': 'Target number',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -43,13 +70,20 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '内容数组',
-            'en-US': 'textList',
+            'en-US': 'Text array',
           },
-          tip: '内容数组，用于翻转非数字内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '内容数组，用于翻转非数字内容',
+            'en-US': 'Text array',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -63,9 +97,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画时长',
-            'en-US': 'duration',
+            'en-US': 'Duration of the animation',
           },
-          tip: '动画时长，单位为秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画时长，单位为秒',
+            'en-US': 'Duration of the animation, in seconds',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -79,7 +117,12 @@ const meta = {
             'zh-CN': '文本翻滚方向',
             'en-US': 'direction',
           },
-          tip: '文本翻滚方向，值为 down 和 up',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文本翻滚方向，值为 down 和 up',
+            'en-US':
+              'Rolling direction of the text, with down and up as the values',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -93,7 +136,11 @@ const meta = {
             'zh-CN': '是否自动开始动画',
             'en-US': 'autoStart',
           },
-          tip: '是否自动开始动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动开始动画',
+            'en-US': 'Whether to start the animation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -107,7 +154,12 @@ const meta = {
             'zh-CN': '各个数位动画停止先后顺序',
             'en-US': 'stopOrder',
           },
-          tip: '各个数位动画停止先后顺序，值为 ltr 和 rtl',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '各个数位动画停止先后顺序，值为 ltr 和 rtl',
+            'en-US':
+              'Order of stopping the animation of each digit, with ltr and rtl as the values',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -119,9 +171,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数字高度',
-            'en-US': 'height',
+            'en-US': 'Height of digit',
           },
-          tip: '数字高度，单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数字高度，单位为 px',
+            'en-US': 'Height of digit, px as unit',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -139,7 +195,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '翻滚文本',
+      title: {
+        type: 'i18n',
+        'zh-CN': '翻滚文本',
+        'en-US': 'RollingText',
+      },
       screenshot: './screenshots/rolling-text.webp',
       schema: {
         componentName: 'VanRollingText',

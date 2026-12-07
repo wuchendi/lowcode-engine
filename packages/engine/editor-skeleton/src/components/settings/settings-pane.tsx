@@ -1,35 +1,34 @@
-import type { MouseEvent, ReactNode } from 'react'
-import { Component, Fragment } from 'react'
-import {
-  engineConfig,
-  observer,
-  runInAction,
-  shallowIntl,
-  makeObservable,
-  observable,
-} from '@cdlab996/lowcode-editor-core'
-import {
-  createContent,
-  isJSSlot,
-  isSetterConfig,
-  isSettingField,
-  shouldUseVariableSetter,
-} from '@cdlab996/lowcode-utils'
-import type { Skeleton, Stage } from '@cdlab996/lowcode-editor-skeleton'
-import type {
-  IPublicApiSetters,
-  IPublicTypeCustomView,
-} from '@cdlab996/lowcode-types'
 import type {
   IComponentMeta,
   ISettingEntry,
   ISettingField,
   ISettingTopEntry,
 } from '@cdlab996/lowcode-designer'
-import { createField } from '../field'
-import PopupService, { PopupPipe } from '../popup'
+import {
+  engineConfig,
+  makeObservable,
+  observable,
+  observer,
+  runInAction,
+  shallowIntl,
+} from '@cdlab996/lowcode-editor-core'
+import type { Skeleton, Stage } from '@cdlab996/lowcode-editor-skeleton'
+import type {
+  IPublicApiSetters,
+  IPublicTypeCustomView,
+} from '@cdlab996/lowcode-types'
+import {
+  createContent,
+  isSetterConfig,
+  isSettingField,
+  shouldUseVariableSetter,
+} from '@cdlab996/lowcode-utils'
+import type { MouseEvent, ReactNode } from 'react'
+import { Component, Fragment } from 'react'
 import { SkeletonContext } from '../../context'
 import { intl } from '../../locale'
+import { createField } from '../field'
+import PopupService, { PopupPipe } from '../popup'
 
 function isStandardComponent(componentMeta: IComponentMeta | null | undefined) {
   if (!componentMeta) return false
@@ -37,31 +36,9 @@ function isStandardComponent(componentMeta: IComponentMeta | null | undefined) {
   return prototype == null
 }
 
-/**
- * 判断 initialValue 是否为非空，非空条件：
- *  1. 当为 slot 结构时，value 为有长度的数组且 visible 不为 false
- *  2. 不为 slot 结构，为非 undefined / null 值
- * @param initialValue
- * @returns
- */
-function isInitialValueNotEmpty(initialValue: any) {
-  if (isJSSlot(initialValue)) {
-    return (
-      initialValue.visible !== false &&
-      Array.isArray(initialValue.value) &&
-      initialValue.value.length > 0
-    )
-  }
-  return initialValue !== undefined && initialValue !== null
-}
-
 type SettingFieldViewProps = { field: ISettingField }
-type SettingFieldViewState = { fromOnChange: boolean; value: any }
 
-class SettingFieldView extends Component<
-  SettingFieldViewProps,
-  SettingFieldViewState
-> {
+class SettingFieldView extends Component<SettingFieldViewProps> {
   static contextType = SkeletonContext
 
   stageName: string | undefined
@@ -83,7 +60,7 @@ class SettingFieldView extends Component<
     if (display === 'entry') {
       runInAction(() => {
         stageName = `${field.getNode().id}_${field.name?.toString()}`
-        // 清除原 stage，不然 content 引用的一直是老的 field，导致数据无法得到更新
+        // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
         stages.container.remove(stageName)
         stages.add({
           type: 'Widget',
@@ -122,21 +99,6 @@ class SettingFieldView extends Component<
     return true
   }
 
-  get ignoreDefaultValue(): boolean {
-    const { extraProps } = this.field
-    const { ignoreDefaultValue } = extraProps
-    try {
-      if (typeof ignoreDefaultValue === 'function') {
-        return ignoreDefaultValue(this.field.internalToShellField())
-      }
-      return false
-    } catch (error) {
-      console.error('exception when ignoreDefaultValue is excuted', error)
-    }
-
-    return false
-  }
-
   get setterInfo(): {
     setterProps: any
     initialValue: any
@@ -159,9 +121,11 @@ class SettingFieldView extends Component<
     } else if (isSetterConfig(setter)) {
       setterType = setter.componentName
       if (setter.props) {
-        setterProps = setter.props
-        if (typeof setterProps === 'function') {
-          setterProps = setterProps(this.field.internalToShellField())
+        // a copy: the props belong to the meta
+        setterProps = {
+          ...(typeof setter.props === 'function'
+            ? setter.props(this.field.internalToShellField())
+            : setter.props),
         }
       }
       if (setter.initialValue != null) {
@@ -185,9 +149,9 @@ class SettingFieldView extends Component<
       }
     }
 
-    // 根据是否支持变量配置做相应的更改
+    // Adjust depending on whether variable binding is supported
     const supportVariable = this.field.extraProps?.supportVariable
-    // supportVariableGlobally 只对标准组件生效，vc 需要单独配置
+    // supportVariableGlobally only applies to standard components; vc must be configured separately
     const supportVariableGlobally =
       engineConfig.get('supportVariableGlobally', false) &&
       isStandardComponent(componentMeta)
@@ -204,12 +168,12 @@ class SettingFieldView extends Component<
     }
 
     if (setterType === 'MixedSetter') {
-      // VariableSetter 不单独使用
+      // VariableSetter is not used on its own
       if (
         Array.isArray(setterProps.setters) &&
         !setterProps.setters.includes('VariableSetter')
       ) {
-        setterProps.setters.push('VariableSetter')
+        setterProps.setters = [...setterProps.setters, 'VariableSetter']
       }
     } else {
       setterType = 'MixedSetter'
@@ -224,31 +188,11 @@ class SettingFieldView extends Component<
     }
   }
 
+  /** What the setter shows: the default while there is no value. */
   get value() {
-    return this.field.valueState === -1 ? null : this.field.getValue()
-  }
-
-  initDefaultValue() {
-    const { initialValue } = this.setterInfo
-    if (
-      this.state?.fromOnChange ||
-      !isInitialValueNotEmpty(initialValue) ||
-      this.ignoreDefaultValue ||
-      this.value !== undefined
-    ) {
-      return
-    }
-    // 当前 field 没有 value 值时，将 initialValue 写入 field
-    // 之所以用 initialValue，而不是 defaultValue 是为了保持跟 props.onInitial 的逻辑一致
-    const _initialValue =
-      typeof initialValue === 'function'
-        ? initialValue(this.field.internalToShellField())
-        : initialValue
-    this.field.setValue(_initialValue)
-  }
-
-  componentDidMount() {
-    this.initDefaultValue()
+    if (this.field.valueState === -1) return null
+    const value = this.field.getValue()
+    return value === undefined ? this.field.getDefaultValue() : value
   }
 
   render() {
@@ -294,18 +238,12 @@ class SettingFieldView extends Component<
           forceInline: extraProps.forceInline,
           key: field.id,
           // === injection
-          prop: field.internalToShellField(), // for compatible vision
           selected: field.top?.getNode()?.internalToShellNode(),
           field: field.internalToShellField(),
           // === IO
           value, // reaction point
           initialValue,
           onChange: (value: any) => {
-            this.setState({
-              fromOnChange: true,
-              // eslint-disable-next-line react/no-unused-state
-              value,
-            })
             field.setValue(value, true)
             if (onChangeAPI) onChangeAPI(value, field.internalToShellField())
           },
@@ -317,10 +255,6 @@ class SettingFieldView extends Component<
               typeof initialValue === 'function'
                 ? initialValue(field.internalToShellField())
                 : initialValue
-            this.setState({
-              // eslint-disable-next-line react/no-unused-state
-              value,
-            })
             field.setValue(value, true)
           },
 
@@ -355,7 +289,7 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
     if (display === 'entry') {
       runInAction(() => {
         stageName = `${field.getNode().id}_${field.name?.toString()}`
-        // 清除原 stage，不然 content 引用的一直是老的 field，导致数据无法得到更新
+        // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
         stages.container.remove(stageName)
         stages.add({
           type: 'Widget',
@@ -449,8 +383,7 @@ export class SettingsPane extends Component<SettingsPaneProps> {
   private pipe = this.popupPipe.create()
 
   private handleClick = (e: MouseEvent) => {
-    // compatiable vision stageBox
-    // TODO: optimize these codes
+    // open the stage of a clicked `data-stage-target` element
     const { usePopup = true } = this.props
     if (!usePopup) return
     const pane = e.currentTarget as HTMLDivElement

@@ -146,6 +146,7 @@ export default class TreeView extends Component<{ tree: Tree }> {
   }
 
   private onMouseDown = (e: ReactMouseEvent) => {
+    this.boostEvent = undefined
     if (isFormEvent(e.nativeEvent)) return
     if ((e.target as Element).closest('.ant-tree-switcher')) return
     const treeNode = this.getTreeNodeFromEvent(e)

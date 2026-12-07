@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (input); see https://antdv.com/components/input-cn
 const meta = {
   componentName: 'AInputPassword',
-  title: '输入框 InputPassword',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '输入框 InputPassword',
+    'en-US': 'Input InputPassword',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://antdv.com/components/input-cn',
   devMode: 'proCode',
   configure: {
@@ -16,13 +28,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '密码是否可见',
-            'en-US': 'v-model:visible',
+            'en-US': 'Password visibility',
           },
-          tip: '密码是否可见',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '密码是否可见',
+            'en-US': 'password visibility',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'iconRender',
@@ -30,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义切换按钮',
-            'en-US': 'iconRender',
+            'en-US': 'Custom toggle button',
           },
-          tip: '自定义切换按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义切换按钮',
+            'en-US': 'Custom toggle button',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -51,7 +70,11 @@ const meta = {
             'zh-CN': 'visibilityToggle',
             'en-US': 'visibilityToggle',
           },
-          tip: '是否显示切换按钮或者控制密码显隐',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示切换按钮或者控制密码显隐',
+            'en-US': 'Whether show toggle button or control password visible',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,7 +92,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '输入框 InputPassword',
+      title: {
+        type: 'i18n',
+        'zh-CN': '输入框 InputPassword',
+        'en-US': 'Input InputPassword',
+      },
       screenshot: './screenshots/input-password.webp',
       schema: {
         componentName: 'AInputPassword',

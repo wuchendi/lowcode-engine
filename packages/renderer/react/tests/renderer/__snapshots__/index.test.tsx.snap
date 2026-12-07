@@ -1,0 +1,294 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`React Renderer > render basic case 1`] = `
+<DocumentFragment>
+  <div
+    class="lce-page lce-test"
+    style="padding: 0px 5px;"
+  >
+    <div
+      __id="node_dockcy8n9xed"
+      __inner__="[object Object]"
+      data-component="Box"
+      style="background-color: rgba(31, 56, 88, 0.1); padding: 12px;"
+    >
+      <div
+        __id="node_dockcy8n9xee"
+        __inner__="[object Object]"
+        data-component="Box"
+        style="padding: 12px; background-color: rgb(255, 255, 255);"
+      >
+        <div
+          __id="node_dockcy8n9xef"
+          __inner__="[object Object]"
+          component="nav"
+          data-component="Breadcrumb"
+          maxnode="100"
+          prefix="next-"
+        >
+          <div
+            __id="node_dockcy8n9xeg"
+            __inner__="[object Object]"
+            data-component="Breadcrumb.Item"
+            prefix="next-"
+          >
+            首页
+          </div>
+          <div
+            __id="node_dockcy8n9xei"
+            __inner__="[object Object]"
+            data-component="Breadcrumb.Item"
+            prefix="next-"
+          >
+            品质中台
+          </div>
+          <div
+            __id="node_dockcy8n9xek"
+            __inner__="[object Object]"
+            data-component="Breadcrumb.Item"
+            prefix="next-"
+          >
+            商家品质页面管理
+          </div>
+          <div
+            __id="node_dockcy8n9xem"
+            __inner__="[object Object]"
+            data-component="Breadcrumb.Item"
+            prefix="next-"
+          >
+            质检知识条配置
+          </div>
+        </div>
+      </div>
+      <div
+        __id="node_dockcy8n9xeo"
+        __inner__="[object Object]"
+        data-component="Box"
+        style="margin-top: 12px; background-color: rgb(255, 255, 255);"
+      >
+        <div
+          __id="node_dockcy8n9xep"
+          __inner__="[object Object]"
+          data-component="Form"
+          style="margin-top: 12px; margin-right: 12px; margin-left: 12px;"
+        >
+          <div
+            __id="node_dockcy8n9xeq"
+            __inner__="[object Object]"
+            data-component="Form.Item"
+            label="类目名："
+            style="margin-bottom: 0px;"
+          >
+            <div
+              __id="node_dockcy8n9xer"
+              __inner__="[object Object]"
+              data-component="Select"
+              mode="single"
+              style="width: 150px;"
+            />
+          </div>
+          <div
+            __id="node_dockcy8n9xes"
+            __inner__="[object Object]"
+            data-component="Form.Item"
+            label="项目类型："
+            style="margin-bottom: 0px;"
+          >
+            <div
+              __id="node_dockcy8n9xet"
+              __inner__="[object Object]"
+              data-component="Select"
+              mode="single"
+              style="width: 200px;"
+            />
+          </div>
+          <div
+            __id="node_dockcy8n9xeu"
+            __inner__="[object Object]"
+            data-component="Form.Item"
+            label="项目 ID："
+            style="margin-bottom: 0px;"
+          >
+            <input
+              __id="node_dockcy8n9xev"
+              __inner__="[object Object]"
+              autocomplete="off"
+              data-component="Input"
+              readonly=""
+              style="width: 200px;"
+            />
+          </div>
+          <div
+            __id="node_dockcy8n9xew"
+            __inner__="[object Object]"
+            data-component="Button.Group"
+          >
+            <button
+              __id="node_dockcy8n9xex"
+              __inner__="[object Object]"
+              data-component="Button"
+              htmltype="submit"
+              style="margin: 0px 5px;"
+              type="primary"
+            >
+              搜索
+            </button>
+            <button
+              __id="node_dockcy8n9xe10"
+              __inner__="[object Object]"
+              data-component="Button"
+              htmltype="reset"
+              style="margin: 0px 5px;"
+              type="normal"
+            >
+              清空
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+        __id="node_dockcy8n9xe1f"
+        __inner__="[object Object]"
+        data-component="Box"
+        style="background-color: rgb(255, 255, 255); padding-bottom: 24px; display: flex; flex-direction: row; justify-content: flex-end;"
+      >
+        <button
+          __id="node_dockd5nrh9p4"
+          __inner__="[object Object]"
+          component="button"
+          data-component="Button"
+          htmltype="button"
+          type="primary"
+        >
+          新建配置
+        </button>
+      </div>
+      <div
+        __id="node_dockd5nrh9p5"
+        __inner__="[object Object]"
+        data-component="Box"
+      >
+        <div
+          __id="node_dockjielosj1"
+          __inner__="[object Object]"
+          actionbar="[object Object],[object Object]"
+          actioncolumn="[object Object],[object Object]"
+          actionfixed="right"
+          actiontitle="操作"
+          actiontype="link"
+          actionwidth="180"
+          columns="[object Object],[object Object],[object Object]"
+          data="[object Object],[object Object],[object Object]"
+          data-component="Table"
+          maxwebshownactioncount="2"
+        />
+        <div
+          __id="node_dockd5nrh9pg"
+          __inner__="[object Object]"
+          data-component="Box"
+          style="display: flex; flex-direction: row; justify-content: flex-end;"
+        >
+          <div
+            __id="node_dockd5nrh9pf"
+            __inner__="[object Object]"
+            data-component="Pagination"
+            defaultcurrent="1"
+            pageshowcount="5"
+            pagesize="10"
+            pagesizeposition="start"
+            prefix="next-"
+            shape="normal"
+            total="100"
+            type="normal"
+          />
+        </div>
+      </div>
+    </div>
+    <div
+      __id="node_dockcy8n9xe1h"
+      __inner__="[object Object]"
+      align="cc cc"
+      closeable="esc,close"
+      data-component="Dialog"
+      events=""
+      footeractions="ok,cancel"
+      footeralign="right"
+      minmargin="40"
+      prefix="next-"
+      title="标题"
+    >
+      <div
+        __id="node_dockd5nrh9pi"
+        __inner__="[object Object]"
+        data-component="Form"
+        labelalign="top"
+        labeltextalign="right"
+      >
+        <div
+          __id="node_dockd5nrh9pj"
+          __inner__="[object Object]"
+          data-component="Form.Item"
+          label="商品类目"
+          style="margin-bottom: 0px; min-size: 200px 28px;"
+        >
+          <div
+            __id="node_dockd5nrh9pk"
+            __inner__="[object Object]"
+            data-component="Select"
+            mode="single"
+          />
+        </div>
+        <div
+          __id="node_dockd5nrh9pl"
+          __inner__="[object Object]"
+          data-component="Form.Item"
+          label="商品类目"
+          style="margin-bottom: 0px; min-size: 200px 28px;"
+        >
+          <div
+            __id="node_dockd5nrh9pm"
+            __inner__="[object Object]"
+            data-component="Select"
+            mode="single"
+          />
+        </div>
+        <div
+          __id="node_dockd5nrh9pn"
+          __inner__="[object Object]"
+          data-component="Form.Item"
+          label="商品类目"
+          style="margin-bottom: 0px; min-size: 200px 28px;"
+        >
+          <div
+            __id="node_dockd5nrh9po"
+            __inner__="[object Object]"
+            data-component="Select"
+            mode="single"
+          />
+        </div>
+        <div
+          __id="node_dockd5nrh9pp"
+          __inner__="[object Object]"
+          data-component="Form.Item"
+          label="商品类目"
+          style="margin-bottom: 0px; min-size: 200px 28px;"
+        >
+          <input
+            __id="node_dockd5nrh9pr"
+            __inner__="[object Object]"
+            autocomplete="off"
+            data-component="Input"
+            readonly=""
+          />
+        </div>
+      </div>
+    </div>
+    <div
+      componentid="node_dockd5nrh9pr"
+      componentname="ErrorComponent"
+    >
+      ErrorComponent Component Not Found
+    </div>
+  </div>
+</DocumentFragment>
+`;

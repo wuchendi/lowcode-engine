@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (slider); see https://element-plus.org/zh-CN/component/slider.html
 const meta = {
   componentName: 'ElSlider',
-  title: '滑块',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '滑块',
+    'en-US': 'Slider',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '通过拖动滑块在一个固定区间内进行选择',
+    'en-US': 'Drag the slider within a fixed range.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/slider.html',
   devMode: 'proCode',
   configure: {
@@ -15,10 +32,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
-            'en-US': 'v-model',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'Binding value',
           },
-          tip: 'binding value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
@@ -29,17 +50,20 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'min',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'min',
-            'en-US': 'min',
+            'zh-CN': '最小值',
+            'en-US': 'Minimum value',
           },
-          tip: 'minimum value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最小值',
+            'en-US': 'minimum value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -50,10 +74,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'max',
-            'en-US': 'max',
+            'zh-CN': '最大值',
+            'en-US': 'Maximum value',
           },
-          tip: 'maximum value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大值',
+            'en-US': 'maximum value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -64,10 +92,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'zh-CN': '是否禁用',
+            'en-US': 'Whether Slider is disabled',
           },
-          tip: 'whether Slider is disabled',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether Slider is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -78,10 +110,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'step',
-            'en-US': 'step',
+            'zh-CN': '步长',
+            'en-US': 'Step size',
           },
-          tip: "step size, can be a number or 'mark' ^(2.13.6) to restrict values to marks. When set to 'mark', the marks attribute must be set",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '步长，可以是数字或 &#39;mark&#39; 2.13.6，用于将值限制为刻度。 当设置为 &#39;mark&#39; 时，必须设置 marks 属性。',
+            'en-US':
+              "step size, can be a number or 'mark' ^(2.13.6) to restrict values to marks. When set to 'mark', the marks attribute must be set",
+          },
         },
         setter: [
           {
@@ -99,10 +137,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showInput',
+            'zh-CN': '是否显示输入框',
             'en-US': 'showInput',
           },
-          tip: "whether to display an input box, works when range is false and step is not 'mark'",
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否显示输入框，仅在 range 为 false 且 step 不为 &#39;mark&#39; 时生效。',
+            'en-US':
+              "whether to display an input box, works when range is false and step is not 'mark'",
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -113,10 +157,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showInputControls',
+            'zh-CN': '在显示输入框的情况下',
             'en-US': 'showInputControls',
           },
-          tip: 'whether to display control buttons when show-input is true',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '在显示输入框的情况下，是否显示输入框的控制按钮',
+            'en-US':
+              'whether to display control buttons when show-input is true',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -127,10 +176,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
+            'zh-CN': 'slider 包装器的大小',
             'en-US': 'size',
           },
-          tip: 'size of the slider wrapper, will not work in vertical mode',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'slider 包装器的大小，垂直模式下该属性不可用',
+            'en-US':
+              'size of the slider wrapper, will not work in vertical mode',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -159,10 +213,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'inputSize',
+            'zh-CN': '输入框的大小',
             'en-US': 'inputSize',
           },
-          tip: 'size of the input box, when set size, the default is the value of size',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框的大小，如果设置了 size 属性，默认值自动取 size',
+            'en-US':
+              'size of the input box, when set size, the default is the value of size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -191,10 +250,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showStops',
-            'en-US': 'showStops',
+            'zh-CN': '是否显示间断点',
+            'en-US': 'Whether to display breakpoints',
           },
-          tip: 'whether to display breakpoints',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示间断点',
+            'en-US': 'whether to display breakpoints',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -205,10 +268,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showTooltip',
+            'zh-CN': '是否显示提示信息',
             'en-US': 'showTooltip',
           },
-          tip: 'whether to display tooltip value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示提示信息',
+            'en-US': 'whether to display tooltip value',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -219,10 +286,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'formatTooltip',
+            'zh-CN': '格式化提示信息',
             'en-US': 'formatTooltip',
           },
-          tip: 'format to display tooltip value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '格式化提示信息',
+            'en-US': 'format to display tooltip value',
+          },
         },
         setter: [
           {
@@ -242,10 +313,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'range',
+            'zh-CN': '是否开启选择范围',
             'en-US': 'range',
           },
-          tip: 'whether to select a range',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启选择范围',
+            'en-US': 'whether to select a range',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -256,10 +331,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'vertical',
-            'en-US': 'vertical',
+            'zh-CN': '垂直模式',
+            'en-US': 'Vertical mode',
           },
-          tip: 'vertical mode',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '垂直模式',
+            'en-US': 'vertical mode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -270,10 +349,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'height',
-            'en-US': 'height',
+            'zh-CN': '滑块高度',
+            'en-US': 'Slider height',
           },
-          tip: 'slider height, required in vertical mode',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滑块高度，垂直模式必填',
+            'en-US': 'slider height, required in vertical mode',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -284,9 +367,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaLabel',
-            'en-US': 'ariaLabel',
+            'en-US': 'Native aria-label attribute',
           },
-          tip: 'native aria-label attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 aria-label属性',
+            'en-US': 'native aria-label attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -296,10 +383,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'rangeStartLabel',
-            'en-US': 'rangeStartLabel',
+            'zh-CN': '当 range 为true时',
+            'en-US': 'When range is true',
           },
-          tip: 'when range is true, screen reader label for the start of the range',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当 range 为true时，屏幕阅读器标签开始的标记',
+            'en-US':
+              'when range is true, screen reader label for the start of the range',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -309,10 +401,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'rangeEndLabel',
-            'en-US': 'rangeEndLabel',
+            'zh-CN': '当 range 为true时',
+            'en-US': 'When range is true',
           },
-          tip: 'when range is true, screen reader label for the end of the range',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当 range 为true时，屏幕阅读器标签结尾的标记',
+            'en-US':
+              'when range is true, screen reader label for the end of the range',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -325,7 +422,12 @@ const meta = {
             'zh-CN': 'formatValueText',
             'en-US': 'formatValueText',
           },
-          tip: 'format to display the aria-valuenow attribute for screen readers',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '显示屏幕阅读器的 aria-valuenow 属性的格式',
+            'en-US':
+              'format to display the aria-valuenow attribute for screen readers',
+          },
         },
         setter: [
           {
@@ -345,10 +447,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tooltipClass',
+            'zh-CN': 'tooltip 的自定义类名',
             'en-US': 'tooltipClass',
           },
-          tip: 'custom class name for the tooltip',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tooltip 的自定义类名',
+            'en-US': 'custom class name for the tooltip',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -358,10 +464,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'placement',
-            'en-US': 'placement',
+            'zh-CN': 'Tooltip 出现的位置',
+            'en-US': 'Position of Tooltip',
           },
-          tip: 'position of Tooltip',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'Tooltip 出现的位置',
+            'en-US': 'position of Tooltip',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -426,10 +536,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'marks',
-            'en-US': 'marks',
+            'zh-CN': '标记',
+            'en-US': 'Marks',
           },
-          tip: 'marks, type of key must be number and must in closed interval [min, max], each mark can custom style',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '标记， key 的类型必须为 number 且取值在闭区间 [min, max] 内，每个标记可以单独设置样式',
+            'en-US':
+              'marks, type of key must be number and must in closed interval [min, max], each mark can custom style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -439,10 +555,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validateEvent',
+            'zh-CN': '输入时是否触发表单的校验',
             'en-US': 'validateEvent',
           },
-          tip: 'whether to trigger form validation',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入时是否触发表单的校验',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -456,7 +576,13 @@ const meta = {
             'zh-CN': 'persistent',
             'en-US': 'persistent',
           },
-          tip: 'when slider tooltip inactive and persistent is false , tooltip will be destroyed. persistent always be false when show-tooltip  is false',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '当 slider 的 tooltip 处于非活动状态且 persistent 为 false 时，tooltip 将被销毁。当 show-tooltip 为 false 时，persistent 将始终为 false。',
+            'en-US':
+              'when slider tooltip inactive and persistent is false , tooltip will be destroyed. persistent always be false when show-tooltip  is false',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -469,15 +595,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description:
-            'triggers when the value changes (if the mouse is being dragged, this event only fires when the mouse is released)',
+          description: {
+            type: 'i18n',
+            'zh-CN': '值改变时触发（使用鼠标拖曳时，只在松开鼠标后触发）',
+            'en-US':
+              'triggers when the value changes (if the mouse is being dragged, this event only fires when the mouse is released)',
+          },
           template:
             "onChange(...args, extParams) {\n  // triggers when the value changes (if the mouse is being dragged, this event only fires when the mouse is released)\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onInput',
-          description:
-            "triggers when the data changes (It'll be emitted in real time during sliding)",
+          description: {
+            type: 'i18n',
+            'zh-CN': '数据改变时触发（使用鼠标拖曳时，活动过程实时触发）',
+            'en-US':
+              "triggers when the data changes (It'll be emitted in real time during sliding)",
+          },
           template:
             "onInput(...args, extParams) {\n  // triggers when the data changes (It'll be emitted in real time during sliding)\n  console.log('onInput', ...args)\n}",
         },
@@ -489,7 +623,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '滑块',
+      title: {
+        type: 'i18n',
+        'zh-CN': '滑块',
+        'en-US': 'Slider',
+      },
       screenshot: './screenshots/slider.webp',
       schema: {
         componentName: 'ElSlider',

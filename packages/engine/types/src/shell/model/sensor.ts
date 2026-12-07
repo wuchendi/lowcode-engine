@@ -1,44 +1,44 @@
-import type { IPublicTypeNodeInstance } from '../type/node-instance'
 import type {
   IPublicModelDropLocation,
   IPublicModelLocateEvent,
   IPublicModelNode,
   IPublicTypeComponentInstance,
 } from '..'
+import type { IPublicTypeNodeInstance } from '../type/node-instance'
 
 /**
- * 拖拽敏感板
+ * Drag-sensitive area
  */
 export interface IPublicModelSensor<Node = IPublicModelNode> {
   /**
-   * 是否可响应，比如面板被隐藏，可设置该值 false
+   * Whether it responds; set to false when e.g. the panel is hidden
    */
   readonly sensorAvailable: boolean
 
   /**
-   * 给事件打补丁
+   * Patch the event
    */
   fixEvent(e: IPublicModelLocateEvent): IPublicModelLocateEvent
 
   /**
-   * 定位并激活
+   * Locate and activate
    */
   locate(
     e: IPublicModelLocateEvent,
   ): IPublicModelDropLocation | undefined | null
 
   /**
-   * 是否进入敏感板区域
+   * Whether the event is inside the sensitive area
    */
   isEnter(e: IPublicModelLocateEvent): boolean
 
   /**
-   * 取消激活
+   * Deactivate
    */
   deactiveSensor(): void
 
   /**
-   * 获取节点实例
+   * Get the node instance
    */
   getNodeInstanceFromElement?: (
     e: Element | null,

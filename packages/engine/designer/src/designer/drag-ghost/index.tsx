@@ -1,16 +1,16 @@
-import type { ReactElement } from 'react'
-import { Component } from 'react'
 import {
   makeObservable,
-  observer,
-  Title,
   observable,
   observableRef,
+  observer,
+  Title,
 } from '@cdlab996/lowcode-editor-core'
-import type { Designer } from '../designer'
 import { isDragNodeObject } from '@cdlab996/lowcode-utils'
+import type { ReactElement } from 'react'
+import { Component } from 'react'
 import type { INode } from '../../document'
 import { isSimulatorHost } from '../../simulator'
+import type { Designer } from '../designer'
 import './ghost.css'
 import type {
   IPublicModelDragObject,

@@ -1,5 +1,10 @@
 import type { Node } from '@cdlab996/lowcode-designer'
 import type {
+  BlockScope,
+  DataSourceRequestHandlers,
+  I18nMessages,
+} from '@cdlab996/lowcode-protocol'
+import type {
   IPublicTypeNodeSchema,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
@@ -7,10 +12,8 @@ import type { PropType } from 'vue'
 import { computed, defineComponent } from 'vue'
 import type { ComponentInstance, VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
-import type { BlockScope, I18nMessages } from '../shared'
 import type { RendererComponent } from './base'
 import { rendererConfig } from './config'
-import type { RequestHandlersMap } from './data-source'
 import { RENDERER_COMPS } from './renderers'
 import { listenersAsProps, schemaComponent } from './schema-component'
 import type { RuntimeScope } from './scope'
@@ -31,7 +34,7 @@ export interface RendererProps {
     schema: IPublicTypeNodeSchema,
     instance: ComponentInstance | null,
   ) => void
-  requestHandlersMap?: RequestHandlersMap
+  requestHandlersMap?: DataSourceRequestHandlers
   /** Receives the runtime scope (`this`) of the rendered schema. */
   onRuntimeScope?: (scope: RuntimeScope) => void
 }
@@ -66,7 +69,7 @@ const props = {
     default: undefined,
   },
   requestHandlersMap: {
-    type: Object as PropType<RequestHandlersMap>,
+    type: Object as PropType<DataSourceRequestHandlers>,
     default: undefined,
   },
   onRuntimeScope: {
@@ -101,7 +104,7 @@ export const Renderer = defineComponent({
       for (const [name, comp] of Object.entries(props.components)) {
         components[name] = adapter.normalizeComponent(comp)
       }
-      return components
+      return Object.assign(components, rendererConfig.getBuiltins())
     })
 
     const renderContent = () => {

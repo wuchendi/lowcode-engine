@@ -1,19 +1,10 @@
+import { jsonp } from '@cdlab996/lowcode-protocol'
+import type { IPublicTypePackage } from '@cdlab996/lowcode-types'
 import { buildComponents } from '@cdlab996/lowcode-utils'
-import { notification } from 'antd'
 import { pascal } from 'case'
-import fetchJsonp from 'fetch-jsonp'
 import queryString from 'query-string'
-import * as React from 'react'
-
-const typeMap = {
-  vc: ['prototype', 'view'],
-  vs: ['setter'],
-  vp: ['plugin'],
-  ve: ['pane'],
-  vu: ['utils'],
-  plugin: ['designerPlugin'],
-  component: ['meta', 'view'],
-}
+import { matchesInjectedResource, matchesInjectUrl } from './filter'
+import { notifyInjected } from './notify'
 
 const debugFlag = 'debug'
 const arrayFlag = '__components'
@@ -29,44 +20,45 @@ window[jsonpFlag] = function addComponents(component) {
 let injectServerHost = '127.0.0.1'
 
 const searchParams = new URLSearchParams(window.location.search)
-// 是否需要开启 inject 逻辑
+// Whether injection is enabled
 
 export const needInject =
   searchParams.has('debug') || (window as any).injectConfig
 
-let urlCache = null
+let urlCache: any[] | null = null
 
 export function setInjectServerHost(finalInjectServerHost) {
   injectServerHost = finalInjectServerHost
-  console.log('inject server host', injectServerHost)
 }
 
 export interface InjectOptions {
   filter?: (url: string) => boolean
 }
 
-// 获取 inject 资源的 url，格式：['url1', 'url2']
+// A resource registered by an injected script through the jsonp callback
+export interface InjectedResource {
+  name: string
+  type?: string
+  module: any
+}
+
+// Get the inject resource urls, format: ['url1', 'url2']
 function getInjectUrls(
   resourceType,
   type = 'url',
   injectOptions?: InjectOptions,
 ): Promise<any> {
   const filter = (_urls) => {
-    if (injectOptions?.filter) {
-      _urls = _urls.filter((url) => injectOptions.filter(url))
+    const urlFilter = injectOptions?.filter
+    if (urlFilter) {
+      _urls = _urls.filter((url) => urlFilter(url))
     }
     if (!resourceType) {
       return type === 'url' ? _urls.map((item) => item.url || item) : _urls
     }
-    const filteredUrls = _urls.filter((item) => {
-      if (typeof item === 'string') {
-        return item.indexOf(`name=@ali/${resourceType}-`) >= 0
-      }
-      if (item.type) {
-        return typeMap[resourceType].indexOf(item.type) >= 0
-      }
-      return false
-    })
+    const filteredUrls = _urls.filter((item) =>
+      matchesInjectUrl(item, resourceType),
+    )
     return type === 'url'
       ? filteredUrls.map((item) => item.url || item)
       : filteredUrls
@@ -79,9 +71,11 @@ function getInjectUrls(
 
       const { type, injects } = window.injectConfig || {}
       if (type === 'auto' || urlParams[debugFlag] !== undefined) {
-        fetchJsonp(`http://${injectServerHost}:8899/apis/injectInfo`)
-          .then((res) => res.json())
-          .then((data) => {
+        jsonp({
+          uri: `http://${injectServerHost}:8899/apis/injectInfo`,
+          timeout: 5000,
+        })
+          .then(({ data }: any) => {
             urls = envFilter(data.content)
             urlCache = urls
             resolve(filter(urlCache))
@@ -142,28 +136,15 @@ function loadComponentFromSources(sources) {
   return Promise.all(sources.map((url) => promiseLoadScript(url)))
 }
 
-// 获取 inject 的资源，格式 [{name, module, pluginType}]
-export async function getInjectedResource(type, injectOptions?: InjectOptions) {
+// Get the inject resources, format: [{name, module, pluginType}]
+export async function getInjectedResource(
+  type,
+  injectOptions?: InjectOptions,
+): Promise<InjectedResource[]> {
   const urls = await getInjectUrls(type, undefined, injectOptions)
   await loadComponentFromSources(urls)
   return window[arrayFlag]
-    .filter((item) => {
-      const _item = item.default || item
-      if (!type) {
-        return true
-      }
-      if (_item.type && typeMap[type].indexOf(_item.type) < 0) {
-        return false
-      }
-      if (
-        !_item.type &&
-        _item.name &&
-        _item.name.indexOf(`@ali/${type}-`) < 0
-      ) {
-        return false
-      }
-      return true
-    })
+    .filter((item) => matchesInjectedResource(item.default || item, type))
     .map((item) => {
       const _item = item.default || item
       _item.module = getModule(_item.module)
@@ -185,8 +166,7 @@ function envFilter(injects) {
 
   const urlParams = queryString.parse(window.location.search)
 
-  const env =
-    window.injectEnv || (window.AliLowCodeEngine ? 'design' : 'preview')
+  const env = window.injectEnv || (window.LowCodeEngine ? 'design' : 'preview')
 
   let device =
     urlParams[injectDeviceFlag] ||
@@ -194,7 +174,7 @@ function envFilter(injects) {
     (window.pageConfig && window.pageConfig.device) ||
     'web'
   if (device === 'both') {
-    // 乐高有双端的能力，开启后 device 是 both
+    // Lego supports both platforms; when enabled, device is both
     device = /Mobile/.test(window.navigator.userAgent) ? 'mobile' : 'web'
   }
 
@@ -207,17 +187,17 @@ function envFilter(injects) {
 
   return injects.filter((item) => {
     if (env === 'design') {
-      // 设计器不需要注入组件的 view 和 vu
+      // The designer does not need to inject the view and vu of components
       if (['utils'].indexOf(item.type) >= 0) {
         return false
       }
-      // 注入指定的 prototype
+      // Inject the specified prototype
       if (item.type === 'prototype') {
         if (item.subType && item.subType !== prototypeKey) {
           return false
         }
         if (!item.subType && prototypeKey) {
-          // 看有没有对应的 prototype.js 如果没有则用默认的
+          // Use the matching prototype.js if present, otherwise the default one
           const proto = injects.find(
             (item2) =>
               item2.packageName === item.packageName &&
@@ -231,11 +211,11 @@ function envFilter(injects) {
       }
     }
     if (env === 'preview') {
-      // 预览不需要注入 prototype、vp、setter、pane
+      // Preview does not need to inject prototype, vp, setter or pane
       if (['prototype', 'plugin', 'setter', 'pane'].indexOf(item.type) >= 0) {
         return false
       }
-      // PC 端应用不需要加载 view.mobile
+      // PC apps do not need to load view.mobile
       if (
         device === 'web' &&
         item.type === 'view' &&
@@ -243,13 +223,13 @@ function envFilter(injects) {
       ) {
         return false
       }
-      // 移动端应用如果有 view.mobile 则不需要加载 view，否则还是加载 view
+      // Mobile apps load view.mobile instead of view when available, otherwise view
       if (
         device === 'mobile' &&
         item.type === 'view' &&
         item.subType !== 'mobile'
       ) {
-        // 看当前组件有没有 view.mobile
+        // Check whether the current component has view.mobile
         const viewMobile = injects.find(
           (item2) =>
             item2.packageName === item.packageName &&
@@ -303,18 +283,10 @@ export async function injectAssets(assets, injectOptions?: InjectOptions) {
       })
     })
     if (Object.keys(components).length > 0) {
-      notification.success({
-        title: '成功注入以下组件',
-        description: (
-          <div>
-            {Object.keys(components).map((name) => (
-              <p>
-                组件：<b>{name}</b>
-              </p>
-            ))}
-          </div>
-        ),
-      })
+      notifyInjected(
+        'injectedComponents',
+        Object.keys(components).map((name) => ['component', name]),
+      )
     }
   } catch (err) {}
   return assets
@@ -341,33 +313,26 @@ export async function injectComponents(
   const injectedComponentsForRenderer = await buildComponents(
     libraryMap,
     componentsMap,
-    undefined,
+    // componentsMap only holds npm infos, so no schema component is created
+    () => null,
   )
   if (Object.keys(injectedComponents).length > 0) {
-    notification.success({
-      title: '成功注入以下组件',
-      description: (
-        <div>
-          {Object.keys(injectedComponents).map((name) => (
-            <p>
-              组件：<b>{name}</b>
-            </p>
-          ))}
-        </div>
-      ),
-    })
+    notifyInjected(
+      'injectedComponents',
+      Object.keys(injectedComponents).map((name) => ['component', name]),
+    )
   }
   return { ...components, ...injectedComponentsForRenderer }
 }
 
 export async function filterPackages(
-  packages = [],
+  packages: IPublicTypePackage[] = [],
   injectOptions?: InjectOptions,
 ) {
   if (!needInject) return packages
   const injectUrls = await getInjectUrls('component', 'item', injectOptions)
   const injectedComponents = getComponentFromUrlItems(injectUrls)
   return packages.filter((item) => {
-    return !(item.package in injectedComponents)
+    return !(item.package && item.package in injectedComponents)
   })
 }

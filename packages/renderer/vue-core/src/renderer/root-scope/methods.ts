@@ -1,12 +1,12 @@
+import { parseSchema } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
-import { parseSchema } from '../../shared'
 import type { RuntimeScope } from '../scope'
 
 export function useRootMethods(
   methodsSchema: IPublicTypeRootSchema['methods'],
   scope: RuntimeScope,
 ) {
-  // 处理 methods
+  // Handle methods
   const methods = parseSchema(methodsSchema, scope) ?? {}
   Object.assign(scope, methods)
 }

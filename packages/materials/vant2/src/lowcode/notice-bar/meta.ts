@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (notice-bar); see https://vant-ui.github.io/vant/v2/#/zh-CN/notice-bar
 const meta = {
   componentName: 'VanNoticeBar',
-  title: '通知栏',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '通知栏',
+    'en-US': 'NoticeBar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于循环播放展示一组消息通知。',
+    'en-US': 'NoticeBar',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/notice-bar',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '通知栏模式',
-            'en-US': 'mode',
+            'en-US': 'Mode',
           },
-          tip: '通知栏模式，可选值为 closeable link',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '通知栏模式，可选值为 closeable link',
+            'en-US': 'Mode, can be set to closeable link',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -43,9 +64,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '通知文本内容',
-            'en-US': 'text',
+            'en-US': 'Notice text content',
           },
-          tip: '通知文本内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '通知文本内容',
+            'en-US': 'Notice text content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -56,9 +81,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '通知文本颜色',
-            'en-US': 'color',
+            'en-US': 'Text color',
           },
-          tip: '通知文本颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '通知文本颜色',
+            'en-US': 'Text color',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -70,11 +99,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '滚动条背景',
-            'en-US': 'background',
+            'en-US': 'Background color',
           },
-          tip: '滚动条背景',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动条背景',
+            'en-US': 'Background color',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: '#fff7cc',
       },
@@ -84,11 +117,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧图标名称或图片链接',
-            'en-US': 'leftIcon',
+            'en-US': 'Left Icon',
           },
-          tip: '左侧图标名称或图片链接',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧图标名称或图片链接',
+            'en-US': 'Left Icon',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -97,9 +144,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '动画延迟时间',
-            'en-US': 'delay',
+            'en-US': 'Animation delay',
           },
-          tip: '动画延迟时间 (s)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '动画延迟时间 (s)',
+            'en-US': 'Animation delay (s)',
+          },
         },
         setter: [
           {
@@ -118,9 +169,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '滚动速率',
-            'en-US': 'speed',
+            'en-US': 'Scroll speed',
           },
-          tip: '滚动速率 (px/s)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动速率 (px/s)',
+            'en-US': 'Scroll speed (px/s)',
+          },
         },
         setter: [
           {
@@ -139,9 +194,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否开启滚动播放',
-            'en-US': 'scrollable',
+            'en-US': 'Whether to scroll content',
           },
-          tip: '是否开启滚动播放，内容长度溢出时默认开启',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启滚动播放，内容长度溢出时默认开启',
+            'en-US': 'Whether to scroll content',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -154,7 +213,11 @@ const meta = {
             'zh-CN': '是否开启文本换行',
             'en-US': 'wrapable',
           },
-          tip: '是否开启文本换行，只在禁用滚动时生效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启文本换行，只在禁用滚动时生效',
+            'en-US': 'Whether to enable text wrap',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -166,7 +229,12 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'left-icon',
-            'en-US': 'left-icon',
+            'en-US': 'Custom left icon',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'left-icon',
+            'en-US': 'Custom left icon',
           },
         },
         setter: {
@@ -183,16 +251,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'right-icon',
-            'en-US': 'right-icon',
+            'en-US': 'Custom right icon',
+          },
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'right-icon',
+            'en-US': 'Custom right icon',
           },
         },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+              component: 'VanIcon',
+              nameProp: 'name',
+            },
           },
-        },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
       },
     ],
     supports: {
@@ -201,21 +284,33 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击通知栏时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击通知栏时触发',
+            'en-US': 'Emitted when NoticeBar is clicked',
+          },
           template:
-            "onClick(extParams) {\n  // 点击通知栏时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when NoticeBar is clicked\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭通知栏时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭通知栏时触发',
+            'en-US': 'Emitted when NoticeBar is closed',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭通知栏时触发\n  console.log('onClose', extParams)\n}",
+            "onClose(extParams) {\n  // Emitted when NoticeBar is closed\n  console.log('onClose', extParams)\n}",
         },
         {
           name: 'onReplay',
-          description: '每当滚动栏重新开始滚动时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '每当滚动栏重新开始滚动时触发',
+            'en-US': 'Emitted when NoticeBar is replayed',
+          },
           template:
-            "onReplay(extParams) {\n  // 每当滚动栏重新开始滚动时触发\n  console.log('onReplay', extParams)\n}",
+            "onReplay(extParams) {\n  // Emitted when NoticeBar is replayed\n  console.log('onReplay', extParams)\n}",
         },
       ],
       loop: true,
@@ -225,7 +320,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '通知栏',
+      title: {
+        type: 'i18n',
+        'zh-CN': '通知栏',
+        'en-US': 'NoticeBar',
+      },
       screenshot: './screenshots/notice-bar.webp',
       schema: {
         componentName: 'VanNoticeBar',

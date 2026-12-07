@@ -1,7 +1,7 @@
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import type { DataSourceType } from './DataSourceType'
 
-// 导入插件
+// Import plugin
 export interface DataSourcePaneImportPlugin {
   name: string
   title: string

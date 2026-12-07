@@ -2,18 +2,18 @@ import { Editor } from '@cdlab996/lowcode-editor-core'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { isPlainObject } from '@cdlab996/lowcode-utils'
 import '../fixtures/window'
+import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
 import { DocumentModel } from '../../src/document/document-model'
 import type { Project } from '../../src/project/project'
 import formSchema from '../fixtures/schema/form'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 
 /**
- * bug 背景：
- * Prop 在每次 setValue 时都会调用 dispose 方法用于重新计算子 Prop，我认为在 Node 未完成初始化之前的 dispose 都是
- * 无意义的，所以增加了判断条件来调用 dispose，结果导致了 variable 结果没有正确转成 JSExpression 结构。
+ * Bug background:
+ * Prop calls dispose on every setValue to rebuild its child props. Skipping dispose while the Node was
+ * still initializing looked harmless, but it left variable values unconverted to the JSExpression shape.
  *
- * 因为 propsReducer 的 Init / Upgrade 阶段依然可以更改 props，且此时的 Node 也未完成初始化，不调用 dispose 则导致新的 Prop 结构无法生效
+ * propsReducer can still change props in the Init / Upgrade stages, before the Node finishes initializing; without dispose the new Prop structure never takes effect.
  */
 
 function upgradePropsReducer(props: any): any {
@@ -38,13 +38,13 @@ function upgradePropsReducer(props: any): any {
   return newProps
 }
 
-describe('Node 方法测试', () => {
+describe('Variable prop to JSExpression', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
   let doc: DocumentModel
 
-  it('原始 prop 值是 variable 结构，通过一个 propsReducer 转成了 JSExpression 结构', () => {
+  it('a propsReducer turns a variable prop value into a JSExpression', () => {
     editor = new Editor()
     designer = new Designer({ editor, shellModelFactory })
     designer.addPropsReducer(

@@ -1,0 +1,64 @@
+{
+  "name": "@cdlab996/lowcode-protocol",
+  "version": "2.0.0",
+  "description": "Framework-agnostic schema helpers of the LowCode Engine protocol: guards, schema reading, data source types, expressions, i18n and asset loading.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/protocol",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/protocol"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./data-source": {
+      "source": "./src/data-source/index.ts",
+      "default": "./dist/data-source.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "tsdown": "catalog:dev"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./data-source": {
+        "types": "./dist/data-source.d.mts",
+        "default": "./dist/data-source.mjs"
+      },
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

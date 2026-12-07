@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (menu); see https://antdv.com/components/menu-cn
 const meta = {
   componentName: 'AMenuDivider',
-  title: '导航菜单 MenuDivider',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '导航菜单 MenuDivider',
+    'en-US': 'Menu MenuDivider',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://antdv.com/components/menu-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否虚线',
-            'en-US': 'dashed',
+            'en-US': 'Whether line is dashed',
           },
-          tip: '是否虚线',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否虚线',
+            'en-US': 'Whether line is dashed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -40,7 +56,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '导航菜单 MenuDivider',
+      title: {
+        type: 'i18n',
+        'zh-CN': '导航菜单 MenuDivider',
+        'en-US': 'Menu MenuDivider',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AMenuDivider',

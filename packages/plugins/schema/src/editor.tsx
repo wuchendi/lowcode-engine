@@ -22,7 +22,7 @@ export type SchemaPluginContext = IPublicModelPluginContext & {
 
 interface PluginCodeDiffProps {
   pluginContext: SchemaPluginContext
-  // 是否显示项目级 schema
+  // Whether to show the project-level schema
   showProjectSchema: boolean
 }
 
@@ -56,7 +56,7 @@ export default function PluginSchema({
   useLayoutEffect(() => {
     const cancelListenShowPanel = skeleton.onShowPanel(
       (pluginName?: string) => {
-        if (pluginName == 'LowcodePluginAliLowcodePluginSchema') {
+        if (pluginName == 'LowcodePluginSchema') {
           setSchemaValue(getSchemaStr())
         }
       },
@@ -74,7 +74,7 @@ export default function PluginSchema({
 
   const onSave = () => {
     Modal.confirm({
-      content: 'Are you 100% sure? Lowcode editor may crash.',
+      content: pluginContext.intl('Confirm Save Schema'),
       centered: true,
       onOk: () => {
         let json: any
@@ -85,7 +85,11 @@ export default function PluginSchema({
             | undefined
           json = JSON.parse(codeEditor?.getValue() ?? schemaValue)
         } catch (err) {
-          message.error('Cannot save schema. Schema Parse Error.' + err.message)
+          message.error(
+            pluginContext.intl('Schema Parse Error', {
+              error: err instanceof Error ? err.message : String(err),
+            }),
+          )
           return
         }
         if (showProjectSchema) {
@@ -94,8 +98,8 @@ export default function PluginSchema({
           project.currentDocument?.importSchema(json)
           project.simulatorHost?.renderer?.rerender()
         }
-        message.success('Schema Saved!')
-        skeleton.hidePanel('LowcodePluginAliLowcodePluginSchema')
+        message.success(pluginContext.intl('Schema Saved'))
+        skeleton.hidePanel('LowcodePluginSchema')
       },
     })
   }
@@ -125,8 +129,7 @@ export default function PluginSchema({
           monacoEditorRef.current = monacoEditor
           monacoEditor.addAction({
             id: 'my-unique-id',
-            label: 'Save Schema',
-            keybindingContext: null,
+            label: pluginContext.intl('Save Schema'),
             contextMenuGroupId: 'navigation',
             contextMenuOrder: 1.5,
             run: onSave,

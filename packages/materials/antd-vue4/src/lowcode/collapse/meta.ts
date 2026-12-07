@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (collapse); see https://antdv.com/components/collapse-cn
 const meta = {
   componentName: 'ACollapse',
-  title: '折叠面板',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '折叠面板',
+    'en-US': 'Collapse',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '可以折叠/展开的内容区域。',
+    'en-US': 'A content area which can be collapsed and expanded.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/collapse-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '手风琴模式',
-            'en-US': 'accordion',
+            'en-US': 'If true',
           },
-          tip: '手风琴模式，始终只有一个面板处在激活状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '手风琴模式，始终只有一个面板处在激活状态',
+            'en-US': 'If true, Collapse renders as Accordion',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': 'v-model:activeKey',
             'en-US': 'v-model:activeKey',
           },
-          tip: '当前激活 tab 面板的 key',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前激活 tab 面板的 key',
+            'en-US': 'Key of the active panel',
+          },
         },
         setter: [
           {
@@ -55,7 +80,12 @@ const meta = {
             'zh-CN': '带边框风格的折叠面板',
             'en-US': 'bordered',
           },
-          tip: '带边框风格的折叠面板',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '带边框风格的折叠面板',
+            'en-US':
+              'Toggles rendering of the border around the collapse block',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,9 +99,32 @@ const meta = {
             'zh-CN': 'collapsible',
             'en-US': 'collapsible',
           },
-          tip: '所有子面板是否可折叠或指定可折叠触发区域',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '所有子面板是否可折叠或指定可折叠触发区域',
+            'en-US':
+              'Specify whether the panels of children be collapsible or the trigger area of collapsible',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'header',
+                value: 'header',
+              },
+              {
+                title: 'icon',
+                value: 'icon',
+              },
+              {
+                title: 'disabled',
+                value: 'disabled',
+              },
+            ],
+          },
+        },
         supportVariable: true,
       },
       {
@@ -80,9 +133,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '销毁折叠隐藏的面板',
-            'en-US': 'destroyInactivePanel',
+            'en-US': 'Destroy Inactive Panel',
           },
-          tip: '销毁折叠隐藏的面板',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '销毁折叠隐藏的面板',
+            'en-US': 'Destroy Inactive Panel',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -96,7 +153,11 @@ const meta = {
             'zh-CN': '自定义切换图标',
             'en-US': 'expandIcon',
           },
-          tip: '自定义切换图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义切换图标',
+            'en-US': 'allow to customize collapse icon',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -106,12 +167,30 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置图标位置',
-            'en-US': 'expandIconPosition',
+            'zh-CN': '图标位置',
+            'en-US': 'Expand icon position',
           },
-          tip: '设置图标位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置图标位置',
+            'en-US': 'Set expand icon position',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'start',
+                value: 'start',
+              },
+              {
+                title: 'end',
+                value: 'end',
+              },
+            ],
+          },
+        },
         supportVariable: true,
       },
       {
@@ -122,7 +201,12 @@ const meta = {
             'zh-CN': '使折叠面板透明且无边框',
             'en-US': 'ghost',
           },
-          tip: '使折叠面板透明且无边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '使折叠面板透明且无边框',
+            'en-US':
+              'Make the collapse borderless and its background transparent',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -135,19 +219,29 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '切换面板的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换面板的回调',
+            'en-US': 'Callback function executed when active panel is changed',
+          },
           template:
-            "onChange(extParams) {\n  // 切换面板的回调\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Callback function executed when active panel is changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '折叠面板',
+      title: {
+        type: 'i18n',
+        'zh-CN': '折叠面板',
+        'en-US': 'Collapse',
+      },
       screenshot: './screenshots/collapse.webp',
       schema: {
         componentName: 'ACollapse',

@@ -1,12 +1,11 @@
-import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+import type { Plugin } from 'vite'
 import { defineConfig } from 'vite'
 import {
   commonRuntimeFiles,
   designerRuntime,
-  monacoPublishFilter,
   packageFile,
   packages,
 } from '../../scripts/vite/designer'
@@ -40,23 +39,22 @@ function runtimeFiles(dev: boolean): Record<string, string> {
       ? join(packages, 'renderer/vue-core/src/simulator/simulator.css')
       : join(dist, 'simulator.css')
   }
-  const reactSimulator = packageFile(
+  const reactRenderer = packageFile(
     import.meta.url,
-    '@cdlab996/lowcode-react-simulator-renderer',
+    '@cdlab996/lowcode-react-renderer',
     'dist',
   )
   files['runtime/react/simulator.js'] = join(
-    reactSimulator,
+    reactRenderer,
     'js/react-simulator-renderer.js',
   )
   files['runtime/react/simulator.css'] = join(
-    reactSimulator,
+    reactRenderer,
     'css/react-simulator-renderer.css',
   )
-  files['runtime/react/renderer.js'] = packageFile(
-    import.meta.url,
-    '@cdlab996/lowcode-react-renderer',
-    'dist/js/react-renderer.js',
+  files['runtime/react/renderer.js'] = join(
+    reactRenderer,
+    'js/react-renderer.js',
   )
   for (const material of [
     'antd',
@@ -78,21 +76,12 @@ function runtimeFiles(dev: boolean): Record<string, string> {
 }
 
 /**
- * Whether a file of a runtime directory is served and copied. Monaco:
- * javascript / typescript / json / css in the setters and the source panel;
- * html (`.vue`), markdown and yaml in the code generator preview. A
- * material: `index.js`, `index.css`, `meta.js`, `assets.json` (the code
- * generator reads the imports, `codegen`, from it) and the screenshots (not
- * its `.min` copies).
+ * Whether a file of a runtime directory is served and copied. A material:
+ * `index.js`, `index.css`, `meta.js`, `assets.json` (the code generator reads
+ * the imports, `codegen`, from it) and the screenshots (not its `.min`
+ * copies).
  */
-const isMonacoPublished = monacoPublishFilter(
-  packageFile(import.meta.url, 'monaco-editor', 'min/vs'),
-  ['typescript', 'json', 'css', 'html'],
-  ['javascript', 'typescript', 'css', 'html', 'markdown', 'yaml'],
-)
-
 function isPublished(route: string, file: string) {
-  if (route === 'runtime/monaco/vs') return isMonacoPublished(file)
   if (route.startsWith('materials/')) {
     return /^(index\.(js|css)|meta\.js|assets\.json|screenshots(\/.*)?)$/.test(
       file,
@@ -101,17 +90,36 @@ function isPublished(route: string, file: string) {
   return true
 }
 
+/**
+ * Monaco's editor worker: Monaco points at its entry with
+ * `new URL(<file>, import.meta.url)`, which Vite copies as a plain asset with
+ * its imports unresolved; bundle it as a worker instead.
+ */
+const monacoEditorWorker: Plugin = {
+  name: 'designer:monaco-editor-worker',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!id.endsWith('/editor/browser/services/editorWorkerService.js')) return
+    const entry = "'../../common/services/editorWebWorkerMain.js'"
+    const reference = `new URL(${entry}, import.meta.url)`
+    if (!code.includes(reference)) {
+      throw new Error(`Monaco's editor worker is no longer ${reference}`)
+    }
+    return `import editorWorkerUrl from ${entry.slice(0, -1)}?worker&url';\n${code.replace(
+      reference,
+      'new URL(editorWorkerUrl, import.meta.url)',
+    )}`
+  },
+}
+
 export default defineConfig(({ mode }) => ({
   resolve: {
     alias: [
       { find: '@', replacement: resolve(here, 'src') },
       // Webpack-era styles of the official plugins import packages as `~pkg`
       { find: /^~(?=[@\w])/, replacement: '' },
-      // lowcode-utils (ours and the official plugins' copy) needs Node's events
-      {
-        find: /^events$/,
-        replacement: createRequire(import.meta.url).resolve('events/'),
-      },
+      // The code editors import Monaco: the languages they use (src/monaco.ts)
+      { find: /^monaco-editor$/, replacement: resolve(here, 'src/monaco.ts') },
     ],
   },
   // Some dependencies of the official plugins read Node's `global`
@@ -120,6 +128,7 @@ export default defineConfig(({ mode }) => ({
   oxc: { jsx: { runtime: 'classic' } },
   plugins: [
     tailwindcss(),
+    monacoEditorWorker,
     designerRuntime({
       root: here,
       files: runtimeFiles(mode === 'development'),
@@ -127,6 +136,8 @@ export default defineConfig(({ mode }) => ({
       dev: mode === 'development',
     }),
   ],
+  // Monaco's language workers import their chunks
+  worker: { format: 'es' },
   build: {
     // `pnpm dev` builds in development mode
     minify: mode !== 'development',

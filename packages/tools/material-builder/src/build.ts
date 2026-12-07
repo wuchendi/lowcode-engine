@@ -1,12 +1,13 @@
 import { existsSync } from 'node:fs'
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
-import type { InlineConfig, Plugin, PluginOption, Rolldown } from 'vite'
+import type { InlineConfig, PluginOption, Rolldown } from 'vite'
 import { build, loadConfigFromFile, preview } from 'vite'
 import { createAssets } from './assets'
 import type { CodegenManifest } from './codegen'
-import { readCodegenManifest } from './codegen'
+import { materialManifest } from './codegen'
 import { writeMetaEntry } from './entries'
+import { globals } from './globals'
 import type {
   LowcodeAssetsConfig,
   LowcodeMaterialOptions,
@@ -83,7 +84,7 @@ async function createContext(
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
 
   const entry = resolve(root, options.entry ?? 'src/index.ts')
-  const manifest = readCodegenManifest(await readFile(entry, 'utf8'), pkg)
+  const manifest = materialManifest(entry, pkg)
   return {
     root,
     mode: resolvedMode,
@@ -101,40 +102,12 @@ async function createContext(
     },
     globals: { ...DEFAULT_EXTERNALS, ...options.externals },
     assetsConfig: {
-      baseUrl: 'https://unpkg.com/{name}@{version}',
       groups: [],
       categories: [],
       builtinAssets: {},
       ...options.assetsConfig,
     },
     codegen: Object.keys(manifest.exports).length > 0 ? manifest : undefined,
-  }
-}
-
-const GLOBAL_PREFIX = '\0lowcode-global:'
-
-/**
- * Resolves each external to a CommonJS module that reads the global variable,
- * so both `import` and the `require()` calls inside CommonJS dependencies
- * (Element UI, Ant Design Vue 1, ...) end up on the page globals.
- */
-function globalsPlugin(globals: Record<string, string>): Plugin {
-  return {
-    name: 'lowcode-material:globals',
-    enforce: 'pre',
-    resolveId(id) {
-      return Object.prototype.hasOwnProperty.call(globals, id)
-        ? GLOBAL_PREFIX + id
-        : null
-    },
-    load(id) {
-      if (!id.startsWith(GLOBAL_PREFIX)) return null
-      const path = globals[id.slice(GLOBAL_PREFIX.length)]
-        .split('.')
-        .map((key) => `[${JSON.stringify(key)}]`)
-        .join('')
-      return `module.exports = (typeof globalThis !== 'undefined' ? globalThis : self)${path}`
-    },
   }
 }
 
@@ -163,7 +136,7 @@ function createConfig(
     configFile: ctx.configFile,
     publicDir: false,
     logLevel: 'warn',
-    plugins: [globalsPlugin(ctx.globals)],
+    plugins: [globals(ctx.globals)],
     resolve: {
       // Webpack-era styles import packages as `~pkg/...`.
       alias: [{ find: /^~(?=[@\w])/, replacement: '' }],

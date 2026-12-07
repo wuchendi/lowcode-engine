@@ -16,14 +16,13 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/plugins/inject"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
     ".": {
       "default": "./dist/index.mjs"
     },
-    "./index.css": "./dist/index.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -37,19 +36,16 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "case": "^1.6.3",
-    "events": "catalog:shared",
-    "fetch-jsonp": "catalog:react-renderer",
     "lodash": "catalog:shared",
     "query-string": "^10.0.0"
   },
   "devDependencies": {
-    "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-engine": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
-    "@tsdown/css": "catalog:dev",
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "antd": "catalog:ui",
@@ -57,7 +53,6 @@
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "@ant-design/icons": "^6.3.4",
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
     "@cdlab996/lowcode-utils": "workspace:^",
@@ -71,7 +66,6 @@
         "types": "./dist/index.d.mts",
         "default": "./dist/index.mjs"
       },
-      "./index.css": "./dist/index.css",
       "./package.json": "./package.json"
     },
     "main": "./dist/index.mjs",

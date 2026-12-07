@@ -1,15 +1,15 @@
 import '../../fixtures/window'
 import { Editor, reaction, Setters } from '@cdlab996/lowcode-editor-core'
-import type { Node } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import settingSchema from '../../fixtures/schema/setting'
-import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
-import divMeta from '../../fixtures/component-metadata/div'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
+import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
+import type { Node } from '../../../src/document/node/node'
+import divMeta from '../../fixtures/component-metadata/div'
+import settingSchema from '../../fixtures/schema/setting'
 
 const editor = new Editor()
 
-describe('setting-top-entry 测试', () => {
+describe('SettingTopEntry', () => {
   let designer: Designer
   beforeEach(() => {
     editor.set('setters', new Setters())
@@ -20,8 +20,8 @@ describe('setting-top-entry 测试', () => {
     designer = null
   })
 
-  describe('node 构造函数生成 settingEntry', () => {
-    it('常规方法测试', () => {
+  describe('settingEntry created by a node', () => {
+    it('common methods', () => {
       designer.createComponentMeta(divMeta)
       designer.project.open(settingSchema)
       const { currentDocument } = designer.project
@@ -86,20 +86,36 @@ describe('setting-top-entry 测试', () => {
       expect(mockFn).toHaveBeenCalled()
     })
 
-    it.skip('setupItems - customView', () => {
-      designer.createComponentMeta(divMeta)
+    it('keeps custom views among the setting items', () => {
+      const TopView = () => null
+      const GroupView = () => null
+      const [behavior, style, group, ...rest] = divMeta.configure.props
+      designer.createComponentMeta({
+        ...divMeta,
+        configure: {
+          ...divMeta.configure,
+          props: [
+            TopView,
+            behavior,
+            style,
+            { ...group, items: [GroupView, ...group.items] },
+            ...rest,
+          ],
+        },
+      })
       designer.project.open(settingSchema)
-      const { currentDocument } = designer.project
-      const divNode = currentDocument?.getNode('div') as Node
+      const divNode = designer.project.currentDocument?.getNode('div') as Node
 
       const { settingEntry } = divNode
-      // 模拟将第一个配置变成 react funcional component
-      settingEntry.componentMeta.getMetadata().combined[0].items[0] = (props) =>
-        props.xx
-      settingEntry.setupItems()
+      expect(settingEntry.items[0]).toBe(TopView)
+      expect(settingEntry.items[1].name).toBe('behavior')
+      const groupField = settingEntry.items[3] as any
+      expect(groupField.isGroup).toBeTruthy()
+      expect(groupField.items[0]).toBe(GroupView)
+      expect(groupField.items[1].name).toBe('fieldId')
     })
 
-    it('清理方法测试', () => {
+    it('purge clears the items', () => {
       designer.createComponentMeta(divMeta)
       designer.project.open(settingSchema)
       const { currentDocument } = designer.project
@@ -111,49 +127,25 @@ describe('setting-top-entry 测试', () => {
       expect(settingEntry.items).toHaveLength(0)
     })
 
-    it('should notify when _first is set to null', (done) => {
-      // 创建一个简单的INode数组用于初始化SettingTopEntry实例
+    it('should notify when _first is set to null', () => {
       const nodes = [
         { id: '1', propsData: {} },
         { id: '2', propsData: {} },
       ]
       const entry = new SettingTopEntry(editor as any, nodes as any)
 
-      // 使用MobX的reaction来观察_first属性的变化
-      const dispose = reaction(
-        () => entry.first,
-        (first) => {
-          if (first === null) {
-            dispose() // 清理reaction监听
-            done() // 结束测试
-          }
-        },
-      )
+      const mockFn = vi.fn()
+      const dispose = reaction(() => entry.first, mockFn)
 
-      // 执行purge方法，期望_first被设置为null，触发reaction回调
+      // purge sets _first to null, which the reaction observes
       entry.purge()
+      dispose()
+
+      expect(mockFn).toHaveBeenCalledTimes(1)
+      expect(mockFn.mock.calls[0][0]).toBeNull()
     })
 
-    it('vision 兼容测试', () => {
-      designer.createComponentMeta(divMeta)
-      designer.project.open(settingSchema)
-      const { currentDocument } = designer.project
-      const divNode = currentDocument?.getNode('div')
-
-      // console.log(divNode?.getPropValue('behavior'));
-      const { settingEntry } = divNode!
-
-      expect(typeof settingEntry.getChildren).toBe('function')
-      expect(typeof settingEntry.getDOMNode).toBe('function')
-      expect(typeof settingEntry.getStatus).toBe('function')
-      expect(typeof settingEntry.setStatus).toBe('function')
-      settingEntry.getStatus()
-      settingEntry.setStatus()
-      settingEntry.getChildren()
-      settingEntry.getDOMNode()
-    })
-
-    it('没有 node', () => {
+    it('throws without nodes', () => {
       const create1 = designer.createSettingEntry.bind(designer)
       const create2 = designer.createSettingEntry.bind(designer, [])
       expect(create1).toThrowError('nodes should not be empty')
@@ -161,8 +153,8 @@ describe('setting-top-entry 测试', () => {
     })
   })
 
-  describe('designer.createSettingEntry 生成 settingEntry（多 node 场景）', () => {
-    it('相同类型的 node', () => {
+  describe('designer.createSettingEntry with several nodes', () => {
+    it('nodes of the same component', () => {
       designer.project.open(settingSchema)
       const { currentDocument } = designer.project
       const divNode = currentDocument?.getNode('div')
@@ -178,19 +170,19 @@ describe('setting-top-entry 测试', () => {
       settingEntry.setPropValue('behavior', 'LARGE')
       expect(settingEntry.getPropValue('behavior')).toBe('LARGE')
       expect(settingEntry.get('behavior').getValue()).toBe('LARGE')
-      // 多个 node 都被成功设值
+      // Every node received the value
       expect(divNode?.getPropValue('behavior')).toBe('LARGE')
       expect(divNode2?.getPropValue('behavior')).toBe('LARGE')
 
       settingEntry.getProp('behavior').setValue('SMALL')
       expect(settingEntry.getPropValue('behavior')).toBe('SMALL')
-      // 多个 node 都被成功设值
+      // Every node received the value
       expect(divNode?.getPropValue('behavior')).toBe('SMALL')
       expect(divNode2?.getPropValue('behavior')).toBe('SMALL')
 
       settingEntry.clearPropValue('behavior')
       expect(settingEntry.getPropValue('behavior')).toBeUndefined()
-      // 多个 node 都被成功设值
+      // Every node received the value
       expect(divNode?.getPropValue('behavior')).toBeUndefined()
       expect(divNode2?.getPropValue('behavior')).toBeUndefined()
 
@@ -203,7 +195,7 @@ describe('setting-top-entry 测试', () => {
       expect(settingEntry.getExtraPropValue('extraPropA')).toBe('haha2')
     })
 
-    it('不同类型的 node', () => {
+    it('nodes of different components', () => {
       designer.project.open(settingSchema)
       const { currentDocument } = designer.project
       const divNode = currentDocument?.getNode('div')
@@ -214,8 +206,8 @@ describe('setting-top-entry 测试', () => {
       expect(settingEntry.isSameComponent).toBeFalsy()
       expect(settingEntry.isSingle).toBeFalsy()
 
-      // 不同类型的 node 场景下，理论上从页面上已没有修改属性的方法调用，所以此处不再断言各设值方法
-      // 思考：假如以后面向其他场景，比如用户用 API 强行调用，是否需要做健壮性保护？
+      // With nodes of different types the UI no longer exposes these setters, so they are not asserted here
+      // Open question: should they be guarded against direct API calls?
     })
   })
 })

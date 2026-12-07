@@ -1,10 +1,11 @@
+import { reactInitialCode } from '@cdlab996/lowcode-code-generator/source'
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
-import { isJSExpression, isJSFunction } from '@cdlab996/lowcode-utils'
 import { parse } from 'acorn'
 import MagicString from 'magic-string'
 import type { FunctionEventParams } from '../components/JsEditor/insert'
 import { parseObjectExpression } from '../components/JsEditor/parse'
-import type { Framework, SourceResult } from './types'
+import { importName, indentLines, indentOf, parseModule } from './source'
+import type { BlockCode, Framework, SourceResult } from './types'
 
 const NEW_PAGE_STATE = { text: 'Hello LowCode' }
 
@@ -64,6 +65,16 @@ function pageFunction(program: any) {
     }
   }
   return null
+}
+
+function requirePage(program: any) {
+  const page = pageFunction(program)
+  if (!page) {
+    throw new Error(
+      'The source must be `export default function Page(props) { ... }`',
+    )
+  }
+  return page
 }
 
 const isFunction = (node: any) =>
@@ -206,17 +217,9 @@ function functionValue(s: MagicString, node: any) {
   return `${node.async ? 'async ' : ''}function (${params}) ${body}`
 }
 
-const indentOf = (code: string, pos: number) =>
-  code.slice(code.lastIndexOf('\n', pos - 1) + 1, pos).match(/^\s*/)![0]
-
 function transform(_id: string, code: string): SourceResult {
   const program = parseProgram(code)
-  const page = pageFunction(program)
-  if (!page) {
-    throw new Error(
-      'The source must be `export default function Page(props) { ... }`',
-    )
-  }
+  const page = requirePage(program)
   for (const node of program.body as any[]) {
     if (node.type === 'ExportDefaultDeclaration') continue
     const from = String(node.source?.value)
@@ -379,101 +382,6 @@ function transform(_id: string, code: string): SourceResult {
   return result
 }
 
-/** Indents the lines after the first by `indent`, keeping their nesting. */
-function reindent(code: string, indent: string) {
-  const [first, ...rest] = code.split('\n')
-  const depths = rest
-    .filter((line) => line.trim())
-    .map((line) => line.length - line.trimStart().length)
-  const depth = depths.length ? Math.min(...depths) : 0
-  return [
-    first,
-    ...rest.map((line) => (line.trim() ? indent + line.slice(depth) : '')),
-  ].join('\n')
-}
-
-/** `this.<name>` of saved code as the names of the page function. */
-function fromThis(code: string, used: Set<string>) {
-  return code.replace(/\bthis\.([A-Za-z_$][\w$]*)/g, (_, name: string) => {
-    used.add(name)
-    return name
-  })
-}
-
-/** The statements of a saved function body, indented by `indent`. */
-function bodyOf(value: string, indent: string) {
-  const inner = value.slice(value.indexOf('{') + 1, value.lastIndexOf('}'))
-  const lines = inner
-    .split('\n')
-    .filter((line, i, all) => line.trim() || (i > 0 && i < all.length - 1))
-  const depths = lines
-    .filter((l) => l.trim())
-    .map((l) => l.length - l.trimStart().length)
-  const depth = depths.length ? Math.min(...depths) : 0
-  return lines
-    .map((line) => (line.trim() ? indent + line.slice(depth) : ''))
-    .join('\n')
-}
-
-function valueCode(value: unknown): string {
-  if (isJSExpression(value) || isJSFunction(value)) return value.value
-  return JSON.stringify(value, null, 2) ?? 'undefined'
-}
-
-const CONTEXT_EXCLUDED = new Set(['state', 'setState', 'props'])
-
-function initialCode(schema: IPublicTypeRootSchema) {
-  const used = new Set<string>()
-  const state = schema.state ?? (schema.methods ? {} : NEW_PAGE_STATE)
-  const stateLines = Object.entries(state).map(
-    ([key, value]) =>
-      `    ${/^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key)}: ${reindent(valueCode(value), '    ')},`,
-  )
-  const members: string[] = []
-
-  const { componentDidMount: mount, componentWillUnmount: unmount } =
-    (schema.lifeCycles ?? {}) as Record<string, unknown>
-  if (isJSFunction(mount) || isJSFunction(unmount)) {
-    const lines = ['  useEffect(() => {']
-    if (isJSFunction(mount))
-      lines.push(fromThis(bodyOf(mount.value, '    '), used))
-    if (isJSFunction(unmount)) {
-      lines.push(
-        `    return () => {\n${fromThis(bodyOf(unmount.value, '      '), used)}\n    };`,
-      )
-    }
-    lines.push('  }, []);')
-    members.push(lines.filter(Boolean).join('\n'))
-  }
-
-  const methodNames = Object.keys(schema.methods ?? {})
-  for (const [name, value] of Object.entries(schema.methods ?? {})) {
-    if (!isJSFunction(value)) continue
-    const match = value.value.match(/^\s*(async\s+)?function\s*\*?\s*[\w$]*\s*/)
-    const rest = match ? value.value.slice(match[0].length) : value.value
-    members.push(
-      `  ${reindent(fromThis(`${match?.[1] ?? ''}function ${name}${rest}`, used), '  ')}`,
-    )
-  }
-
-  const context = [...used]
-    .filter(
-      (name) => !CONTEXT_EXCLUDED.has(name) && !methodNames.includes(name),
-    )
-    .sort()
-  const head = [
-    `  const [state, setState] = useState({\n${stateLines.join('\n')}\n  });`,
-    ...(context.length
-      ? [`  const { ${context.join(', ')} } = usePage();`]
-      : []),
-  ]
-  const imports = [
-    `import { ${members.some((m) => m.startsWith('  useEffect')) ? 'useEffect, ' : ''}useState } from 'react';`,
-    ...(context.length ? ["import { usePage } from 'lowcode';"] : []),
-  ]
-  return `${imports.join('\n')}\n\nexport default function Page(props) {\n${[head.join('\n'), ...members].join('\n\n')}\n}\n`
-}
-
 function insertFunction(code: string, params: FunctionEventParams) {
   const { functionName: name, template } = params
   const page = pageFunction(parseProgram(code))
@@ -500,10 +408,184 @@ function insertFunction(code: string, params: FunctionEventParams) {
   return s.toString()
 }
 
+/**
+ * Renames the free names of a block function (`names`: from -> to). Its own
+ * local names that would capture a new name get the block's prefix.
+ */
+function renameFree(
+  source: string,
+  prefix: string,
+  names: Map<string, string>,
+) {
+  if (names.size === 0) return source
+  const s = new MagicString(source)
+  const taken = new Set(names.values())
+  const isFn = (node: any) =>
+    isFunction(node) || node.type === 'FunctionDeclaration'
+
+  const visitFunction = (fn: any, outer: Map<string, string>) => {
+    const scope = new Map(outer)
+    for (const local of declaredIn(fn)) {
+      if (taken.has(local)) scope.set(local, `${prefix}${local}`)
+      else scope.delete(local)
+    }
+    const visit = (node: any): void => {
+      if (!node || typeof node.type !== 'string') return
+      if (node !== fn && isFn(node)) {
+        if (node.type === 'FunctionDeclaration') visit(node.id)
+        visitFunction(node, scope)
+        return
+      }
+      switch (node.type) {
+        case 'Identifier': {
+          const to = scope.get(node.name)
+          if (to) s.overwrite(node.start, node.end, to)
+          return
+        }
+        case 'MemberExpression':
+          visit(node.object)
+          if (node.computed) visit(node.property)
+          return
+        case 'Property':
+        case 'MethodDefinition':
+        case 'PropertyDefinition':
+          if (node.computed) visit(node.key)
+          if (node.shorthand) {
+            const id =
+              node.value.type === 'AssignmentPattern'
+                ? node.value.left
+                : node.value
+            const to = scope.get(id.name)
+            if (to) s.overwrite(id.start, id.end, `${id.name}: ${to}`)
+            visit(node.value.right)
+            return
+          }
+          visit(node.value)
+          return
+        case 'LabeledStatement':
+          visit(node.body)
+          return
+        case 'BreakStatement':
+        case 'ContinueStatement':
+          return
+      }
+      for (const child of Object.values(node)) {
+        if (Array.isArray(child)) child.forEach(visit)
+        else visit(child)
+      }
+    }
+    fn.params.forEach(visit)
+    visit(fn.body)
+  }
+  for (const fn of parseModule(source).body) visitFunction(fn, names)
+  return s.toString()
+}
+
+function insertBlock(code: string, name: string, block: BlockCode) {
+  const program = parseProgram(code)
+  const page = requirePage(program)
+  const s = new MagicString(code)
+  const statements: any[] = page.body.body
+  const base = indentOf(code, page.body.start)
+  const indent =
+    statements.length > 0 &&
+    code.slice(page.body.start, statements[0].start).includes('\n')
+      ? indentOf(code, statements[0].start)
+      : `${base}  `
+  const deeper = indent + (indent.startsWith('\t') ? '\t' : '  ')
+
+  // Names of the page: the state's are not to collide with them
+  const pageNames = declaredIn(page)
+  const free = (id: string, other: string) =>
+    pageNames.has(id) ? `${name}${other}` : id
+  const entry = (indent: string) =>
+    `${name}: ${indentLines(block.state, indent)}`
+  const object = `{\n${deeper}${entry(deeper)},\n${indent}}`
+
+  // The page's state is the one `transform` reads: the last
+  const states = statements
+    .filter(
+      (stmt) =>
+        stmt.type === 'VariableDeclaration' &&
+        stmt.declarations.length === 1 &&
+        callOf(stmt.declarations[0].init, 'useState') &&
+        stmt.declarations[0].id.type === 'ArrayPattern',
+    )
+    .map((stmt) => stmt.declarations[0])
+  const state =
+    [...states].reverse().find((d) => d.init.arguments.length > 0) ?? states[0]
+
+  let stateName: string
+  let setterName: string
+  if (state) {
+    const { id, init } = state
+    const initial = init.arguments[0]
+    if (initial && initial.type !== 'ObjectExpression') {
+      fail('`useState` takes the state object', code, initial)
+    }
+    const [stateId, setterId] = id.elements
+    for (const element of [stateId, setterId]) {
+      if (element && element.type !== 'Identifier') {
+        fail('Name the values of `useState` to add a block', code, element)
+      }
+    }
+    stateName = stateId?.name ?? free('state', 'State')
+    setterName = setterId?.name ?? free('setState', 'SetState')
+    if (!stateId || !setterId) {
+      s.overwrite(id.start, id.end, `[${stateName}, ${setterName}]`)
+    }
+    if (!initial) {
+      s.appendLeft(init.end - 1, object)
+    } else if (initial.properties.length === 0) {
+      s.appendLeft(initial.start + 1, `\n${deeper}${entry(deeper)},\n${indent}`)
+    } else {
+      const last = initial.properties[initial.properties.length - 1]
+      const own = indentOf(code, last.start)
+      s.appendLeft(
+        last.end,
+        code.slice(initial.start, last.start).includes('\n')
+          ? `,\n${own}${entry(own)}`
+          : `, ${entry(own)}`,
+      )
+    }
+  } else {
+    stateName = free('state', 'State')
+    setterName = free('setState', 'SetState')
+    importName(s, program, 'react', 'useState')
+    s.appendLeft(
+      page.body.start + 1,
+      `\n${indent}const [${stateName}, ${setterName}] = useState(${object});${
+        code[page.body.start + 1] === '\n' && statements.length > 0 ? '\n' : ''
+      }`,
+    )
+  }
+
+  const names = new Map(
+    [
+      ['state', stateName],
+      ['setState', setterName],
+    ].filter(([from, to]) => from !== to) as [string, string][],
+  )
+  for (const source of block.functions) {
+    const fn = renameFree(source.trim(), name, names)
+    s.appendLeft(page.body.end - 1, `\n${indent}${indentLines(fn, indent)}\n`)
+  }
+  return s.toString()
+}
+
+/** A new page starts with a state to edit. */
+const initialCode = (schema: IPublicTypeRootSchema) =>
+  reactInitialCode(
+    schema.state || schema.methods
+      ? schema
+      : { ...schema, state: NEW_PAGE_STATE },
+  )
+
 export const react: Framework = {
   initialCode,
   transform,
   insertFunction,
+  insertBlock,
   loadTypes: async () => [
     { path: 'file:///node_modules/@types/react/index.d.ts', content: TYPES },
   ],

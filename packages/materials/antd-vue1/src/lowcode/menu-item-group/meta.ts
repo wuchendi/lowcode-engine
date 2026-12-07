@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (menu); see https://1x.antdv.com/components/menu-cn/
 const meta = {
   componentName: 'AMenuItemGroup',
-  title: '导航菜单 ItemGroup',
-  group: 'Ant Design 组件',
-  category: '导航',
+  title: {
+    type: 'i18n',
+    'zh-CN': '导航菜单 ItemGroup',
+    'en-US': 'Menu ItemGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://1x.antdv.com/components/menu-cn/',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '分组标题',
             'en-US': 'title',
           },
-          tip: '分组标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分组标题',
+            'en-US': 'set display title for collapsed item',
+          },
         },
         setter: [
           {
@@ -39,6 +55,8 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
+      noPlaceholder: true,
       nestingRule: {
         parentWhitelist: ['AMenu', 'AMenuSubMenu'],
       },
@@ -46,7 +64,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '导航菜单 ItemGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '导航菜单 ItemGroup',
+        'en-US': 'Menu ItemGroup',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AMenuItemGroup',

@@ -1,17 +1,17 @@
+import { BlockOutlined } from '@ant-design/icons'
+import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelSettingField,
   IPublicTypeFieldConfig,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
-import { BlockOutlined } from '@ant-design/icons'
-import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
+import { intl } from '../locale'
 
 export default function (
   metadata: IPublicTypeTransformedComponentMetadata,
 ): IPublicTypeTransformedComponentMetadata {
   const { componentName, configure = {} } = metadata
 
-  // 如果已经处理过，不再重新执行一遍
+  // Skip if already processed
   if (configure.combined) {
     return metadata
   }
@@ -57,32 +57,11 @@ export default function (
   const isRoot: boolean =
     componentName === 'Page' || componentName === 'Component'
   const eventsDefinition: any[] = []
-  const supportedLifecycles =
-    supports.lifecycles ||
-    (isRoot
-      ? /* [
-          {
-            description: '初始化时',
-            name: 'constructor',
-          },
-          {
-            description: '装载后',
-            name: 'componentDidMount',
-          },
-          {
-            description: '更新时',
-            name: 'componentDidUpdate',
-          },
-          {
-            description: '卸载时',
-            name: 'componentWillUnmount',
-          },
-        ] */ null
-      : null)
+  const supportedLifecycles = supports.lifecycles
   if (supportedLifecycles) {
     eventsDefinition.push({
       type: 'lifeCycleEvent',
-      title: '生命周期',
+      title: intl('Lifecycle'),
       list: supportedLifecycles.map((event: any) =>
         typeof event === 'string' ? { name: event } : event,
       ),
@@ -91,13 +70,13 @@ export default function (
   if (supports.events) {
     eventsDefinition.push({
       type: 'events',
-      title: '事件',
+      title: intl('Events'),
       list: (supports.events || []).map((event: any) =>
         typeof event === 'string' ? { name: event } : event,
       ),
     })
   }
-  //  通用设置
+  //  General settings
   let propsGroup = props ? [...props] : []
   const basicInfo: any = {}
   if (componentName === 'Slot') {
@@ -118,47 +97,16 @@ export default function (
           'zh-CN': '插槽标题',
         },
         setter: 'StringSetter',
-        defaultValue: '插槽容器',
+        defaultValue: intl('Slot Container'),
       },
     ]
   }
-  // propsGroup.push({
-  //   name: '#generals',
-  //   title: { type: 'i18n', 'zh-CN': '通用', 'en-US': 'General' },
-  //   items: [
-  //     {
-  //       name: 'id',
-  //       title: 'ID',
-  //       setter: 'StringSetter',
-  //     },
-  //     {
-  //       name: 'key',
-  //       title: 'Key',
-  //       // todo: use Mixin
-  //       setter: 'StringSetter',
-  //     },
-  //     {
-  //       name: 'ref',
-  //       title: 'Ref',
-  //       setter: 'StringSetter',
-  //     },
-  //     {
-  //       name: '!more',
-  //       title: '更多',
-  //       setter: 'PropertiesSetter',
-  //     },
-  //   ],
-  // });
   const stylesGroup: IPublicTypeFieldConfig[] = []
   const advancedGroup: IPublicTypeFieldConfig[] = []
   if (propsGroup) {
     let l = propsGroup.length
     while (l-- > 0) {
       const item = propsGroup[l]
-      // if (item.type === 'group' && (item.title === '高级' || item.title?.label === '高级')) {
-      //   advancedGroup = item.items || [];
-      //   propsGroup.splice(l, 1);
-      // }
       if (
         item.name === '__style__' ||
         item.name === 'style' ||
@@ -214,38 +162,15 @@ export default function (
       title: { type: 'i18n', 'zh-CN': '事件', 'en-US': 'Events' },
       items: [
         {
-          name: '__events',
+          // A virtual prop (`!` prefix, never exported): the events setter
+          // reads and writes the event props of the node itself
+          name: '!events',
           title: { type: 'i18n', 'zh-CN': '事件设置', 'en-US': 'Events' },
           setter: {
             componentName: 'EventsSetter',
             props: {
               definition: eventsDefinition,
             },
-          },
-          getValue(field: IPublicModelSettingField, val?: any[]) {
-            return val
-          },
-
-          setValue(field: IPublicModelSettingField, eventData) {
-            const { eventDataList, eventList } = eventData
-            Array.isArray(eventList) &&
-              eventList.map((item) => {
-                field.parent.clearPropValue(item.name)
-                return item
-              })
-            Array.isArray(eventDataList) &&
-              eventDataList.map((item) => {
-                field.parent.setPropValue(item.name, {
-                  type: 'JSFunction',
-                  // 需要传下入参
-                  value: `function(){return this.${
-                    item.relatedEventName
-                  }.apply(this,Array.prototype.slice.call(arguments).concat([${
-                    item.paramStr ? item.paramStr : ''
-                  }])) }`,
-                })
-                return item
-              })
           },
         },
       ],
@@ -363,11 +288,10 @@ export default function (
           tip: {
             type: 'i18n',
             'zh-CN':
-              '搭配「条件渲染」或「循环渲染」时使用，和 react 组件中的 key 原理相同，点击查看帮助',
+              '搭配「条件渲染」或「循环渲染」时使用，和 react 组件中的 key 原理相同',
             'en-US':
-              'Used with 「Conditional Rendering」or「Cycle Rendering」, the same principle as the key in the react component, click to view the help',
+              'Used with "Condition" or "Loop" rendering; works like the key of a React component.',
           },
-          docUrl: 'https://www.yuque.com/lce/doc/qm75w3',
         },
         setter: [
           {

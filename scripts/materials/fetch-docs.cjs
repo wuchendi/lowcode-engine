@@ -1,6 +1,7 @@
 // node scripts/materials/fetch-docs.cjs [lib...]
 // Downloads the docs of the library versions the materials install into
-// .cache/material-docs/<lib> (set GITHUB_TOKEN to raise the API rate limit).
+// .cache/material-docs/<lib>, the English docs into <lib>/en (set
+// GITHUB_TOKEN to raise the API rate limit).
 // ant-design-vue 1.x is read from its site by scrape-antd1.cjs instead.
 const {
   existsSync,
@@ -11,13 +12,17 @@ const {
 const { join } = require('node:path')
 const { DOCS, LIBS, MATERIALS } = require('./paths.cjs')
 
-/** Repository, tag, docs pattern and extra files of each library. */
+/**
+ * Repository, tag, (Chinese) docs pattern, English doc of a page and extra
+ * files of each library.
+ */
 const SOURCES = {
   'element-ui': {
     pkg: 'element-ui',
     repo: 'ElemeFE/element',
     tag: (v) => `v${v}`,
     docs: /^examples\/docs\/zh-CN\/([^/]+)\.md$/,
+    en: (page) => `examples/docs/en-US/${page}.md`,
     files: { 'nav.config.json': 'examples/nav.config.json' },
   },
   vant2: {
@@ -25,6 +30,7 @@ const SOURCES = {
     repo: 'youzan/vant',
     tag: (v) => `v${v}`,
     docs: /^src\/([^/]+)\/README\.zh-CN\.md$/,
+    en: (page) => `src/${page}/README.md`,
     files: { 'vant.config.js': 'vant.config.js' },
   },
   vant4: {
@@ -32,6 +38,7 @@ const SOURCES = {
     repo: 'youzan/vant',
     tag: (v) => `v${v}`,
     docs: /^packages\/vant\/src\/([^/]+)\/README\.zh-CN\.md$/,
+    en: (page) => `packages/vant/src/${page}/README.md`,
     files: { 'vant.config.mjs': 'packages/vant/vant.config.mjs' },
   },
   antd4: {
@@ -39,6 +46,11 @@ const SOURCES = {
     repo: 'vueComponent/ant-design-vue',
     tag: (v) => v,
     docs: /^components\/([^/]+)\/index\.zh-CN\.md$/,
+    // badge: index.en_US.md
+    en: (page) => [
+      `components/${page}/index.en-US.md`,
+      `components/${page}/index.en_US.md`,
+    ],
     files: {},
   },
   antd6: {
@@ -46,6 +58,7 @@ const SOURCES = {
     repo: 'ant-design/ant-design',
     tag: (v) => v,
     docs: /^components\/([^/]+)\/index\.zh-CN\.md$/,
+    en: (page) => `components/${page}/index.en-US.md`,
     files: {},
   },
   'element-plus': {
@@ -96,19 +109,38 @@ async function fetchLibrary(lib) {
   const pages = tree.tree
     .map((entry) => [entry.path, entry.path.match(source.docs)?.[1]])
     .filter(([, page]) => page)
+  const paths = new Set(tree.tree.map((entry) => entry.path))
+  const en = source.en
+    ? pages.map(([, page]) => [
+        page,
+        [source.en(page)].flat().find((path) => paths.has(path)),
+      ])
+    : []
   const files = [
     ...pages.map(([path, page]) => [`${page}.md`, raw(path)]),
+    ...en
+      .filter(([, path]) => path)
+      .map(([page, path]) => [`en/${page}.md`, raw(path)]),
     ...Object.entries(source.files).map(([name, path]) => [name, raw(path)]),
     ...(source.zh
       ? pages.map(([, page]) => [`zh/${page}.html`, source.zh(page)])
       : []),
   ]
   if (source.zh) mkdirSync(join(out, 'zh'), { recursive: true })
+  if (source.en) mkdirSync(join(out, 'en'), { recursive: true })
   for (const [name, url] of files) {
     const target = join(out, name)
     if (!existsSync(target)) writeFileSync(target, await get(url))
   }
-  console.log(lib, ref, `${pages.length} pages`)
+  const noEn = en.filter(([, path]) => !path).map(([page]) => page)
+  // The pages generate.cjs accepts without an English doc
+  writeFileSync(join(out, 'no-en.json'), JSON.stringify(noEn))
+  console.log(
+    lib,
+    ref,
+    `${pages.length} pages`,
+    ...(noEn.length ? ['no English:', noEn.join(' ')] : []),
+  )
 }
 
 ;(async () => {

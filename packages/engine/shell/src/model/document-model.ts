@@ -23,15 +23,15 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { isDragNodeObject } from '@cdlab996/lowcode-utils'
-import { Node as ShellNode } from './node'
-import { Selection as ShellSelection } from './selection'
-import { Detecting as ShellDetecting } from './detecting'
-import { History as ShellHistory } from './history'
-import { DropLocation as ShellDropLocation } from './drop-location'
 import { Project as ShellProject } from '../api'
-import { Prop as ShellProp } from './prop'
-import { ModalNodesManager } from './modal-nodes-manager'
 import { documentSymbol, editorSymbol, nodeSymbol } from '../symbols'
+import { Detecting as ShellDetecting } from './detecting'
+import { DropLocation as ShellDropLocation } from './drop-location'
+import { History as ShellHistory } from './history'
+import { ModalNodesManager } from './modal-nodes-manager'
+import { Node as ShellNode } from './node'
+import { Prop as ShellProp } from './prop'
+import { Selection as ShellSelection } from './selection'
 
 const shellDocSymbol = Symbol('shellDocSymbol')
 
@@ -79,15 +79,15 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 获取当前文档所属的 project
+   * Get the project this document belongs to
    * @returns
    */
   get project(): IPublicApiProject {
-    return ShellProject.create(this[documentSymbol].project, true)
+    return ShellProject.create(this[documentSymbol].project)
   }
 
   /**
-   * 获取文档的根节点
+   * Get the root node of the document
    * root node of this documentModel
    * @returns
    */
@@ -108,7 +108,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 获取文档下所有节点 Map, key 为 nodeId
+   * Get a Map of all nodes in the document, keyed by nodeId
    * get map of all nodes , using node.id as key
    */
   get nodesMap(): Map<string, IPublicModelNode> {
@@ -120,7 +120,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 模态节点管理
+   * Modal node manager
    */
   get modalNodesManager(): IPublicModelModalNodesManager | null {
     return ModalNodesManager.create(this[documentSymbol].modalNodesManager)
@@ -135,7 +135,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 根据 nodeId 返回 Node 实例
+   * Get the Node instance by nodeId
    * get node instance by nodeId
    * @param {string} nodeId
    */
@@ -144,16 +144,19 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 导入 schema
+   * Import a schema
    * @param schema
    */
   importSchema(schema: IPublicTypeRootSchema): void {
     this[documentSymbol].import(schema)
-    this[editorSymbol].eventBus.emit('shell.document.importSchema', schema)
+    this[editorSymbol].eventBus.emit('shell.document.importSchema', {
+      document: this,
+      schema,
+    })
   }
 
   /**
-   * 导出 schema
+   * Export the schema
    * @param stage
    * @returns
    */
@@ -164,7 +167,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 插入节点
+   * Insert a node
    * @param parent
    * @param thing
    * @param at
@@ -187,7 +190,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 创建一个节点
+   * Create a node
    * @param data
    * @returns
    */
@@ -200,7 +203,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 移除指定节点/节点id
+   * Remove the given node / node id
    * @param idOrNode
    */
   removeNode(idOrNode: string | IPublicModelNode): void {
@@ -217,10 +220,10 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 检查拖拽放置的目标节点是否可以放置该拖拽对象
-   * @param dropTarget 拖拽放置的目标节点
-   * @param dragObject 拖拽的对象
-   * @returns boolean 是否可以放置
+   * Check whether the drop target can accept the dragged object
+   * @param dropTarget the drop target node
+   * @param dragObject the dragged object
+   * @returns boolean whether it can be dropped
    */
   checkNesting(
     dropTarget: IPublicModelNode,
@@ -239,7 +242,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 当前 document 新增节点事件
+   * Node added event of the current document
    */
   onAddNode(fn: (node: IPublicModelNode) => void): IPublicTypeDisposable {
     return this[documentSymbol].onNodeCreate((node: InnerNode) => {
@@ -248,7 +251,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 当前 document 新增节点事件，此时节点已经挂载到 document 上
+   * Node added event of the current document, fired after the node is mounted on the document
    */
   onMountNode(
     fn: (payload: { node: IPublicModelNode }) => void,
@@ -259,7 +262,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 当前 document 删除节点事件
+   * Node removed event of the current document
    */
   onRemoveNode(fn: (node: IPublicModelNode) => void): IPublicTypeDisposable {
     return this[documentSymbol].onNodeDestroy((node: InnerNode) => {
@@ -268,7 +271,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 当前 document 的 hover 变更事件
+   * Hover change event of the current document
    */
   onChangeDetecting(
     fn: (node: IPublicModelNode) => void,
@@ -281,7 +284,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 当前 document 的选中变更事件
+   * Selection change event of the current document
    */
   onChangeSelection(fn: (ids: string[]) => void): IPublicTypeDisposable {
     return this[documentSymbol].selection.onSelectionChange((ids: string[]) => {
@@ -290,7 +293,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 当前 document 的节点显隐状态变更事件
+   * Node visibility change event of the current document
    * @param fn
    */
   onChangeNodeVisible(
@@ -304,7 +307,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 当前 document 的节点 children 变更事件
+   * Node children change event of the current document
    * @param fn
    */
   onChangeNodeChildren(
@@ -324,13 +327,14 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * 当前 document 节点属性修改事件
+   * Node prop change event of the current document
    * @param fn
    */
   onChangeNodeProp(
     fn: (info: IPublicTypePropChangeOptions) => void,
   ): IPublicTypeDisposable {
     const callback = (info: GlobalEvent.Node.Prop.ChangeOptions) => {
+      if ((info.node as any)?.document !== this[documentSymbol]) return
       fn({
         key: info.key,
         oldValue: info.oldValue,
@@ -355,7 +359,10 @@ export class DocumentModel implements IPublicModelDocumentModel {
   ): IPublicTypeDisposable {
     return this[editorSymbol].eventBus.on(
       'shell.document.importSchema',
-      fn as any,
+      (payload) => {
+        const { document, schema } = payload
+        if (document === this) fn(schema)
+      },
     )
   }
 
@@ -388,7 +395,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
       'document.dropLocation.changed',
       (payload) => {
         const { document } = payload
-        fn(document)
+        fn(DocumentModel.create(document)!)
       },
     )
   }

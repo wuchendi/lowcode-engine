@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (avatar); see https://ant.design/components/avatar-cn
 const meta = {
   componentName: 'Avatar',
-  title: '头像',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '头像',
+    'en-US': 'Avatar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用来代表用户或事物，支持图片、图标或字符展示。',
+    'en-US':
+      'Used to represent users or things, supporting the display of images, icons, or characters.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://ant.design/components/avatar-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,12 @@ const meta = {
             'zh-CN': '图像无法显示时的替代文本',
             'en-US': 'alt',
           },
-          tip: '图像无法显示时的替代文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图像无法显示时的替代文本',
+            'en-US':
+              'This attribute defines the alternative text describing the image',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +54,11 @@ const meta = {
             'zh-CN': 'gap',
             'en-US': 'gap',
           },
-          tip: '字符类型距离左右两侧边界单位像素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '字符类型距离左右两侧边界单位像素',
+            'en-US': 'Letter type unit distance between left and right sides',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -45,11 +72,20 @@ const meta = {
             'zh-CN': '头像的自定义图标',
             'en-US': 'icon',
           },
-          tip: '设置头像的自定义图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置头像的自定义图标',
+            'en-US': 'Custom icon type for an icon avatar',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -57,6 +93,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,
@@ -67,9 +106,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定头像的形状',
-            'en-US': 'shape',
+            'en-US': 'The shape of avatar',
           },
-          tip: '指定头像的形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定头像的形状',
+            'en-US': 'The shape of avatar',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -97,7 +140,11 @@ const meta = {
             'zh-CN': '头像的大小',
             'en-US': 'size',
           },
-          tip: '设置头像的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置头像的大小',
+            'en-US': 'The size of the avatar',
+          },
         },
         setter: [
           {
@@ -137,7 +184,12 @@ const meta = {
             'zh-CN': 'src',
             'en-US': 'src',
           },
-          tip: '图片类头像的资源地址或者图片元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片类头像的资源地址或者图片元素',
+            'en-US':
+              'The address of the image for an image avatar or image element',
+          },
         },
         setter: [
           {
@@ -161,7 +213,12 @@ const meta = {
             'zh-CN': '图片类头像响应式资源地址',
             'en-US': 'srcSet',
           },
-          tip: '设置图片类头像响应式资源地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置图片类头像响应式资源地址',
+            'en-US':
+              'A list of sources to use for different screen resolutions',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -174,7 +231,11 @@ const meta = {
             'zh-CN': '图片是否允许拖动',
             'en-US': 'draggable',
           },
-          tip: '图片是否允许拖动',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片是否允许拖动',
+            'en-US': 'Whether the picture is allowed to be dragged',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -186,11 +247,29 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'CORS 属性设置',
-            'en-US': 'crossOrigin',
+            'en-US': 'CORS settings attributes',
           },
-          tip: 'CORS 属性设置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'CORS 属性设置',
+            'en-US': 'CORS settings attributes',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'anonymous',
+                value: 'anonymous',
+              },
+              {
+                title: 'use-credentials',
+                value: 'use-credentials',
+              },
+            ],
+          },
+        },
         supportVariable: true,
       },
     ],
@@ -200,10 +279,15 @@ const meta = {
       events: [
         {
           name: 'onError',
-          description:
-            '图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为',
+          description: {
+            type: 'i18n',
+            'zh-CN':
+              '图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为',
+            'en-US':
+              'Handler when img load error, return false to prevent default fallback behavior',
+          },
           template:
-            "onError(...args) {\n  // 图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为\n  console.log('onError', ...args)\n}",
+            "onError(...args) {\n  // Handler when img load error, return false to prevent default fallback behavior\n  console.log('onError', ...args)\n}",
         },
       ],
       loop: true,
@@ -213,7 +297,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '头像',
+      title: {
+        type: 'i18n',
+        'zh-CN': '头像',
+        'en-US': 'Avatar',
+      },
       screenshot: './screenshots/avatar.webp',
       schema: {
         componentName: 'Avatar',

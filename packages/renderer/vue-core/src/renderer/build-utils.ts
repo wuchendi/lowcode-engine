@@ -1,5 +1,6 @@
-import type { IPublicTypeNpmInfo, JSFunction } from '@cdlab996/lowcode-types'
-import { isJSFunction } from '../shared'
+import type { JSFunction } from '@cdlab996/lowcode-protocol'
+import { isJSFunction } from '@cdlab996/lowcode-protocol'
+import type { IPublicTypeNpmInfo } from '@cdlab996/lowcode-types'
 import { accessLibrary } from './build-components'
 
 export interface UtilsNpmMetadata {

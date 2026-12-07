@@ -14,15 +14,36 @@ work on them.
   (`## <date> <time> [progress|decision|pitfall]`). Read the pitfalls before
   touching an area; add one when something cost time to find.
 - `docs/architecture.md` and `docs/design/` describe the architecture; update
-  them when a change alters it.
+  them when a change alters it. `docs/audit/` holds repository audits.
 - Code, comments, docs and commit messages are in English. User-facing texts
   live in locale files (`locale/zh-CN.json` and `locale/en-US.json`, kept in
   sync; checked by `apps/designer/tests/locale.test.ts`).
 - Conventional Commits (`feat(renderer): ...`, `fix(designer): ...`).
   Breaking changes are allowed (product-development stage): redesign freely,
   no compatibility shims, but mark them (`!`, `BREAKING CHANGE:`).
-- `tmp/lowcode-engine` is a checkout of the official repository, kept for
-  reference and ignored by git. Do not edit it.
+- Biome (`biome.json`) lints and formats; it sorts imports and
+  `package.json` keys. Run `pnpm format` rather than formatting by hand.
+
+## Layout
+
+```
+packages/
+  engine/       designer engine (React): engine, designer, editor-core,
+                editor-skeleton, shell, types, utils, plugin-command,
+                plugin-designer, plugin-outline-pane
+  plugins/      designer plugins and setters
+  renderer/     react/ (renderer + React canvas), vue-core/ vue2/ vue3/
+  materials/    antd (React), antd-vue1 element-ui vant2 (Vue 2.7),
+                antd-vue4 element-plus vant4 (Vue 3)
+  tools/        code-generator, create-lowcode, material-builder
+  protocol/     schema helpers and the data source core
+  style/        shared Tailwind entry (private)
+  tsconfig/     shared tsconfig presets (private)
+apps/designer/  the designer, `?runtime=vue2|vue3|react`
+e2e/            Playwright checks of the designer build
+scripts/        clean.sh, materials/ (meta generator), vite/designer.ts
+docs/           architecture, design notes, audits, tasks and plans
+```
 
 ## Commands
 
@@ -31,11 +52,11 @@ pnpm install            # Node >= 24.15, pnpm 12; also builds every package ("pr
 pnpm dev                # the designer at http://lowcode.localhost:<port> (needs nsl)
 pnpm lint               # Biome (formatting is part of the check)
 pnpm lint:type          # build, then type-check every package, root configs and e2e/
-pnpm test               # Vitest: engine-* projects (engine, React renderers), vue2, vue3,
-                        # plugins, designer, materials, tools
+pnpm test               # Vitest: engine-* projects (engine packages, React renderer),
+                        # protocol, vue2, vue3, plugins, designer, materials, tools
 pnpm build:designer     # apps/designer/dist
-pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL);
-                        # --project vue|react
+pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL),
+                        # every runtime; --project=vue2|vue3|react for one
 pnpm check:publint      # packed manifests
 pnpm clean              # remove node_modules and build outputs
 ```
@@ -46,21 +67,39 @@ materials or the code generator change. Browsers for E2E: `pnpm exec
 playwright install chromium`, or the
 `mcr.microsoft.com/playwright:v1.65.2-noble` image.
 
+## Architecture rules
+
+- No package cycles: the manifests (dev and peer dependencies included)
+  form a DAG. Packages depend on each other with `workspace:*` (peers
+  `workspace:^`); nothing is inlined from another package except in the
+  browser bundles.
+- `@cdlab996/lowcode-protocol` owns the framework-agnostic schema helpers
+  (guards, schema reading, expressions, i18n, asset loading) and the one
+  data source core (`./data-source` export, `src/data-source/`). The
+  renderers, the code generator and the plugins use it; do not copy its
+  logic into them. It has no dependencies.
+- One designer, `apps/designer`, for Vue 2.7, Vue 3 and React. A new runtime
+  feature goes into the shared app, keyed by `runtime` (`src/runtime.ts`).
+- Assets are self-hosted: no third-party CDN, no remote fonts or images.
+  The E2E checks fail on any third-party request.
+- React 19 everywhere (engine, React renderer, plugins).
+
 ## Rules by area
 
 ### Engine (`packages/engine`)
 
 - The runtime contract of the browser bundle is fixed: global
-  `window.AliLowCodeEngine` (plugins use its public API only: `common`,
-  `commonUI`, `setters`, ...; no engine internals), page globals `React`,
-  `ReactDOM`, `PropTypes`, `antd`, `icons` (`@ant-design/icons`), `dayjs`,
-  `_`, and setters from `window.AliLowCodeEngineExt`.
-  The designers, the plugins and the simulator renderers depend on it.
-- Import order is significant: packages import their own entry
-  (`@cdlab996/lowcode-utils` inside utils, ...) and each other in cycles, so
-  the order of `export *` in barrels decides initialization. Biome's import
-  sorting is off for `packages/engine/**` and the React renderers; do not
-  reorder imports or exports in bulk.
+  `window.LowCodeEngine` (`dist/js/engine-core.js`; plugins use its public
+  API only: `common`, `commonUI`, `setters`, ...; no engine internals), page
+  globals `React`, `ReactDOM`, `antd`, `icons` (`@ant-design/icons`),
+  `dayjs`, `_` (lodash), and setters from `window.LowCodeEngineExt` (set by
+  `@cdlab996/lowcode-setters`). The designer, the plugins and the simulator
+  renderers depend on it. React 19 ships no UMD build, so the engine also
+  builds `dist/js/react.js` and `dist/js/react-dom.js`
+  (`vite.globals.config.ts`).
+- Biome sorts imports everywhere, so initialization must not depend on
+  import order: a package never imports its own entry at runtime (type-only
+  self imports are fine) and runtime imports inside a package stay acyclic.
 - mobx models declare their annotations without decorators:
   `makeObservable(this, { field: observable, getter: computed, method: action })`
   in the constructor (`observableRef` / `observableShallow` for references and
@@ -71,7 +110,7 @@ playwright install chromium`, or the
   declared field exists before the constructor body runs.
 - Inside the repository an engine package resolves to its sources under the
   `source` export condition (engine packages, their tests, the engine's UMD
-  build, the React renderers) and to its `dist` otherwise (plugins, Vue
+  build, the React renderer) and to its `dist` otherwise (plugins, Vue
   packages, apps, like any consumer). Keep `exports` and
   `publishConfig.exports` in sync.
 - The engine UI is antd 6 (`window.antd`, themed and localized by the
@@ -80,17 +119,14 @@ playwright install chromium`, or the
   (`utils/src/icon-font.css`).
 - Styles are plain CSS (and Tailwind for new UI); no Less or Sass in the
   repository.
-- React 18; our code avoids what React 19 removes: no `findDOMNode` (use `findDOMNode` from
-  `@cdlab996/lowcode-utils`, a fiber lookup), `createRoot` instead of
-  `render`, no `defaultProps` on function components.
-- No `@alilc/*` or Fusion (`@alifd/*`) package is a dependency.
+- Our code avoids what React 19 removes: no `findDOMNode` from `react-dom`
+  (use `findDOMNode` from `@cdlab996/lowcode-utils`, a fiber lookup),
+  `createRoot` instead of `render`, no `defaultProps` on function components.
 
 ### Designer plugins (`packages/plugins`)
 
-- The official plugins (components pane, data source pane, schema, undo /
-  redo, zh-en, simulator select, set ref prop, inject, base Monaco editor)
-  were written without `strictNullChecks`; four of them keep `strict: false`
-  in their tsconfig. They consume the built engine (`customConditions: []`).
+- Plugins consume the built engine: the ones on the `engine.json` preset set
+  `customConditions: []`.
 - Plugins never import Vue; the ones that depend on it take it as an option.
 - Plugin UI is antd 6 (`window.antd` on the designer pages) and Tailwind
   (`tw:` utilities from `@cdlab996/lowcode-style`) or plain CSS; no Less,
@@ -99,13 +135,21 @@ playwright install chromium`, or the
   through `transformer: 'postcss'` and `@tailwindcss/postcss`. Style antd
   components through props and tokens: their runtime styles are unlayered.
 
-### React renderer (`packages/renderer/react*`)
+### React renderer (`packages/renderer/react`)
 
-- `react-core` is the renderer core (adapter over a React-like runtime),
-  `react` binds it to React, `react-simulator` renders the canvas.
-  The two browser bundles (`react-renderer.js`, `react-simulator-renderer.js`)
-  read React and lodash from page globals; the canvas gets antd from the
-  materials (`@cdlab996/lowcode-materials-antd`, which bundles it).
+- One package, `@cdlab996/lowcode-react-renderer`: `src/core` is the
+  renderer core (adapter over a React-like runtime), `src/index.ts` binds it
+  to React, `src/simulator` (the `./simulator` entry) renders the canvas
+  (`window.SimulatorRenderer`). The two browser bundles
+  (`dist/js/react-renderer.js`, global `LowCodeReactRenderer`, and
+  `dist/js/react-simulator-renderer.js`) read React and lodash from page
+  globals; the canvas gets antd from the materials
+  (`@cdlab996/lowcode-materials-antd`, which bundles it).
+- The renderer reads node schemas (children and the `children` slot or
+  prop, loops, node validity, the root class names, i18n params) through
+  `@cdlab996/lowcode-protocol`, like the React code generator. Extend
+  `react/tests/core/conformance` when adding a schema feature: it compares
+  the renderer with the generated page components.
 
 ### Vue renderer (`packages/renderer/vue*`)
 
@@ -118,48 +162,73 @@ playwright install chromium`, or the
   empty slot objects): a new function or a slots object makes Vue update the
   child on every parent render.
 - How a schema is read (props / slots / children, events, `v-model`, loops,
-  data source handlers) lives in `vue-core/src/shared/schema.ts` and is shared
-  with the code generator. Change it there, and extend
+  data source handlers) lives in `@cdlab996/lowcode-protocol`
+  (`packages/protocol/src/schema.ts`) and is shared with the code generator.
+  Change it there, and extend
   `vue-core/tests/conformance` when adding a schema feature: it compares the
   renderer with the generated code.
+- The browser bundles (`dist/renderer.umd.js`, `dist/simulator.umd.js`)
+  expose `window.LCVueRenderer`; the simulator bundle also installs
+  `window.SimulatorRenderer`.
 - `inject` does not see a `provide` of the same component: pass values
   explicitly inside one setup.
 
 ### Code generator (`packages/tools/code-generator`)
 
-- Output must render like the renderer (the conformance suite) and compile
-  with Vue's SFC compiler (`tests/generate.test.ts`).
-- `src/runtime.ts` is emitted as a string into generated projects
-  (`src/lowcode/index.js`); keep it plain JavaScript.
+- `framework: 'vue' | 'react'` selects the output (`{ framework: 'vue', vue:
+  2 | 3 }` or `{ framework: 'react' }`; CLI `lowcode-codegen --framework`);
+  the designer plugin (`@cdlab996/lowcode-plugin-code-generator`) takes the
+  same options, and the designer passes its runtime.
+- Vue output must render like the renderer (the conformance suite) and
+  compile with Vue's SFC compiler (`tests/generate.test.ts`).
+- React output (`src/react/`): Vite + React 19, `src/main.jsx`, pages as
+  function components with JSX in `src/pages/*.jsx` (blocks in
+  `src/components/*.jsx`), routes with `react-router` 8 (there is no
+  `react-router-dom` 8). It must render like the React renderer:
+  `packages/renderer/react/tests/core/conformance` renders fixture pages
+  with the renderer and with the generated page modules and compares their
+  DOM and behaviour.
+- Generated projects get the data source core as the protocol package builds
+  it (`dist/data-source.mjs`, inlined by a `?raw` import in `src/runtime.ts`)
+  as `src/lowcode/data-source.js`, and the page context `src/lowcode/index.js`
+  as written in `src/lowcode/index.js` (React: `src/react/lowcode/index.js`);
+  keep those files plain JavaScript.
+- E2E: `e2e/codegen.spec.ts` (dialog, zip, every runtime);
+  `e2e/codegen-app.sh <vue2|vue3|react> [npm|pnpm]` with
+  `e2e/codegen-app.spec.ts` (in the Playwright image, with npm access)
+  installs, builds and runs the generated project of the sample and the
+  preset blocks. What else its page gets goes into `ADDITIONS`
+  (`e2e/codegen-app.ts`), with its checks.
 
 ### Designer (`apps/designer`)
 
-- One app for three runtimes, `?runtime=vue2|vue3|react` (`src/runtime.ts`):
-  the simulator, the materials, the preview
+- One app for three runtimes, `?runtime=vue2|vue3|react` (`src/runtime.ts`,
+  default `react`): the simulator, the materials, the preview
   (`src/preview/`) and the runtime-only plugins (`src/plugins/registry.ts`)
   follow it. The sample (`src/sample.ts`, one schema for every runtime,
   mapped to its materials) and its messages (`src/assets/i18n.json`) are
   shared. The top bar switch saves the project and reloads.
-
-- No third-party CDN: the engine (`@cdlab996/lowcode-engine`'s UMD bundle),
-  React, antd, dayjs, lodash and Monaco are served from packages (`vite.config.mts`, `runtimeFiles`, on the
-  shared `scripts/vite/designer.ts`); fonts, images and icon
-  scripts the packages load from alicdn are kept in `public/vendor` and their URLs rewritten
-  by file name. A new URL must be added there; the E2E checks fail on any
-  third-party request.
-- Monaco loads on the first editor and only the languages listed in
-  `vite.config.mts` (`isPublished`) ship: add one when an editor uses a new
+- Everything the pages load is served from packages under `/runtime/`
+  (`vite.config.mts`, `runtimeFiles`, on the shared
+  `scripts/vite/designer.ts`): the engine bundle, React, ReactDOM, antd,
+  `@ant-design/icons`, dayjs, lodash, the setters, the renderer and
+  simulator bundles and the materials. Fonts, images and icon sprites live
+  in the package that uses them, referenced relatively so its build bundles
+  them.
+- Monaco is bundled as ESM (`src/monaco.ts`, registered with
+  `setMonacoLoader` in `src/editor.ts`) and loads on the first editor; only
+  the languages imported there ship: add one when an editor uses a new
   language.
-- Browser bundles read page globals through `scripts/vite/globals.ts`
-  (`globals`, `PAGE_GLOBALS`); `material-builder` keeps its own copy (it is
-  published).
+- Browser bundles read page globals through
+  `@cdlab996/lowcode-material-builder/globals` (`globals`, `PAGE_GLOBALS`),
+  the one copy, shared with the material builds.
 - Pages, low-code components, blocks, materials, the canvas locale, save /
   export / import / reset / preview and project storage are one package,
   `@cdlab996/lowcode-plugin-project` (`createProjectPlugins`, per runtime),
   configured in `src/project.ts`; a feature of the project belongs there,
   not in the app.
-- Development uses the designer build (`pnpm dev` = build in watch mode +
-  preview), not the Vite dev server.
+- Development uses the designer build (`pnpm dev` = `turbo watch`: package
+  rebuilds, designer build in watch mode + preview), not the Vite dev server.
 
 ### Materials (`packages/materials`)
 
@@ -173,11 +242,10 @@ playwright install chromium`, or the
 
 ### Release
 
-- One version for every public package: `pnpm release` (bumpp) bumps it and
-  tags `v<version>`; the tag publishes all packages to npm through trusted
-  publishing. Do not bump one package on its own.
-- Packages depend on each other with `workspace:*` (peers `workspace:^`);
-  nothing is inlined from another package except in the UMD bundles.
+- One version for every public package: `pnpm release` (bumpp,
+  `bump.config.ts`) bumps it and tags `v<version>`; the tag publishes all
+  packages to npm through trusted publishing. Do not bump one package on its
+  own.
 - `@cdlab996/lowcode-vue-core` exports its sources inside the repository
   (tests, type-checks and `pnpm dev` use them); `publishConfig` points the
   published package at `dist`. Keep both export maps in sync.

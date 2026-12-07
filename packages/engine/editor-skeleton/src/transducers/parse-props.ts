@@ -3,6 +3,7 @@ import type {
   IPublicModelSettingField,
   IPublicTypeArrayOf,
   IPublicTypeFieldConfig,
+  IPublicTypeI18nData,
   IPublicTypeObjectOf,
   IPublicTypeOneOf,
   IPublicTypeOneOfType,
@@ -11,18 +12,36 @@ import type {
   IPublicTypeSetterType,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
+import { isI18nData } from '@cdlab996/lowcode-utils'
 
 function propConfigToFieldConfig(
   propConfig: IPublicTypePropConfig,
 ): IPublicTypeFieldConfig {
-  const { name, description } = propConfig
+  const { name } = propConfig
+  // Generated metas describe props in every locale
+  const description = propConfig.description as
+    | string
+    | IPublicTypeI18nData
+    | undefined
+  const zhDescription = isI18nData(description)
+    ? description['zh-CN']
+    : description
+  let tip: string | IPublicTypeI18nData | undefined
+  if (isI18nData(description)) {
+    tip = { type: 'i18n' }
+    for (const [locale, text] of Object.entries(description)) {
+      if (locale !== 'type') tip[locale] = `${name} | ${text}`
+    }
+  } else if (description) {
+    tip = `${name} | ${description}`
+  }
   const title = {
     label: {
       type: 'i18n' as const,
       'en-US': name,
-      'zh-CN': description?.slice(0, 10) || name,
+      'zh-CN': zhDescription?.slice(0, 10) || name,
     },
-    tip: description ? `${name} | ${description}` : undefined,
+    tip,
   }
   return {
     title,
@@ -201,14 +220,14 @@ export default function (
   metadata: IPublicTypeTransformedComponentMetadata,
 ): IPublicTypeTransformedComponentMetadata {
   const { configure = {} } = metadata
-  // TODO types后续补充
+  // TODO: add types later
   let extendsProps: any = null
   if (configure.props) {
     if (Array.isArray(configure.props)) {
       return metadata
     }
     const { isExtends, override = [] } = configure.props
-    // 不开启继承时，直接返回configure配置
+    // Without inheritance, return the configure config directly
     if (!isExtends) {
       return {
         ...metadata,
@@ -220,7 +239,7 @@ export default function (
     }
 
     extendsProps = {}
-    // 开启继承后，缓存重写内容的配置
+    // With inheritance, cache the overriding config
     override.forEach((prop: any) => {
       extendsProps[prop.name] = prop
     })
@@ -282,7 +301,7 @@ export default function (
       return
     }
 
-    // 存在覆盖配置时
+    // When an override config exists
     if (extendsProps) {
       if (name in extendsProps) {
         prop = extendsProps[name]

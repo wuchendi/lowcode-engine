@@ -1,8 +1,8 @@
-import type { Component } from '../simulator'
 import type {
   IPublicTypeComponentInstance,
   IPublicTypeSimulatorRenderer,
 } from '@cdlab996/lowcode-types'
+import type { Component } from '../simulator'
 
 export type BuiltinSimulatorRenderer = IPublicTypeSimulatorRenderer<
   Component,

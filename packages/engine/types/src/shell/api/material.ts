@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react'
+import type { IPublicModelComponentMeta } from '../model'
 import type {
   IPublicTypeAssetsJson,
   IPublicTypeComponentAction,
@@ -7,12 +9,9 @@ import type {
   IPublicTypeMetadataTransducer,
   IPublicTypeNpmInfo,
 } from '../type'
-import type { IPublicModelComponentMeta } from '../model'
-import type { ComponentType } from 'react'
 
 export interface IPublicApiMaterial {
   /**
-   * 获取组件 map 结构
    * get map of components
    */
   get componentsMap(): {
@@ -20,21 +19,18 @@ export interface IPublicApiMaterial {
   }
 
   /**
-   * 设置「资产包」结构
    * set data for Assets
    * @returns void
    */
   setAssets(assets: IPublicTypeAssetsJson): Promise<void>
 
   /**
-   * 获取「资产包」结构
    * get AssetsJson data
    * @returns IPublicTypeAssetsJson
    */
   getAssets(): IPublicTypeAssetsJson | undefined
 
   /**
-   * 加载增量的「资产包」结构，该增量包会与原有的合并
    * load Assets incrementally, and will merge this with exiting assets
    * @param incrementalAssets
    * @returns
@@ -42,7 +38,6 @@ export interface IPublicApiMaterial {
   loadIncrementalAssets(incrementalAssets: IPublicTypeAssetsJson): void
 
   /**
-   * 注册物料元数据管道函数，在物料信息初始化时执行。
    * register transducer to process component meta, which will be
    * excuted during component meta`s initialization
    * @param transducer
@@ -56,14 +51,12 @@ export interface IPublicApiMaterial {
   ): void
 
   /**
-   * 获取所有物料元数据管道函数
    * get all registered metadata transducers
    * @returns {IPublicTypeMetadataTransducer[]}
    */
   getRegisteredMetadataTransducers(): IPublicTypeMetadataTransducer[]
 
   /**
-   * 获取指定名称的物料元数据
    * get component meta by component name
    * @param componentName
    * @returns
@@ -78,14 +71,11 @@ export interface IPublicApiMaterial {
   isComponentMeta(obj: any): boolean
 
   /**
-   * 获取所有已注册的物料元数据
    * get map of all component metas
    */
   getComponentMetasMap(): Map<string, IPublicModelComponentMeta>
 
   /**
-   * 在设计器辅助层增加一个扩展 action
-   *
    * add an action button in canvas context menu area
    * @param action
    * @example
@@ -108,14 +98,12 @@ export interface IPublicApiMaterial {
   addBuiltinComponentAction(action: IPublicTypeComponentAction): void
 
   /**
-   * 移除设计器辅助层的指定 action
    * remove a builtin action button from canvas context menu area
    * @param name
    */
   removeBuiltinComponentAction(name: string): void
 
   /**
-   * 修改已有的设计器辅助层的指定 action
    * modify a builtin action button in canvas context menu area
    * @param actionName
    * @param handle
@@ -126,32 +114,31 @@ export interface IPublicApiMaterial {
   ): void
 
   /**
-   * 监听 assets 变化的事件
    * add callback for assets changed event
    * @param fn
    */
   onChangeAssets(fn: () => void): IPublicTypeDisposable
 
   /**
-   * 刷新 componentMetasMap，可触发模拟器里的 components 重新构建
+   * Refresh componentMetasMap, which rebuilds the components in the simulator
    * @since v1.1.7
    */
   refreshComponentMetasMap(): void
 
   /**
-   * 添加右键菜单项
+   * Add a context menu item
    * @param action
    */
   addContextMenuOption(action: IPublicTypeContextMenuAction): void
 
   /**
-   * 删除特定右键菜单项
+   * Remove a specific context menu item
    * @param name
    */
   removeContextMenuOption(name: string): void
 
   /**
-   * 调整右键菜单项布局
+   * Adjust the context menu layout
    * @param actions
    */
   adjustContextMenuLayout(

@@ -21,6 +21,7 @@ export interface Serialization<K = IPublicTypeNodeSchema, T = string> {
 
 export interface IHistory extends IPublicModelHistory {
   onStateChange(func: () => any): IPublicTypeDisposable
+  destroy(): void
 }
 
 export class History<T = IPublicTypeNodeSchema> implements IHistory {
@@ -49,6 +50,8 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
 
   private timeGap: number = 1000
 
+  private disposeReaction: () => void
+
   constructor(
     dataFn: () => T | null,
     private redoer: (data: T) => void,
@@ -57,7 +60,7 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
     this.session = new Session(0, null, this.timeGap)
     this.records = [this.session]
 
-    reaction(
+    this.disposeReaction = reaction(
       (): any => {
         return dataFn()
       },
@@ -199,7 +202,7 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
   }
 
   /**
-   * 监听 state 变更事件
+   * Listen for state change events
    * @param func
    * @returns
    */
@@ -215,7 +218,7 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
   }
 
   /**
-   * 监听历史记录游标位置变更事件
+   * Listen for history cursor position change events
    * @param func
    * @returns
    */
@@ -231,6 +234,7 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
   }
 
   destroy() {
+    this.disposeReaction()
     this.emitter.removeAllListeners()
     this.records = []
   }

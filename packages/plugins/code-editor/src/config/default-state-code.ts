@@ -1,2 +1,2 @@
 export const defaultStateCode = `
-    hello: "Hello AliLowCode",`
+    hello: "Hello LowCode",`

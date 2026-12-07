@@ -1,17 +1,17 @@
-import { Component } from 'react'
 import { observer } from '@cdlab996/lowcode-editor-core'
+import { Component } from 'react'
+import type { Project } from '../project'
+import { BemTools } from './bem-tools'
 import type { BuiltinSimulatorProps } from './host'
 import { BuiltinSimulatorHost } from './host'
-import { BemTools } from './bem-tools'
-import type { Project } from '../project'
 import './host.css'
 
 /*
-  Simulator 模拟器，可替换部件，有协议约束，包含画布的容器，使用场景：当 Canvas 大小变化时，用来居中处理 或 定位 Canvas
-  Canvas(DeviceShell) 设备壳层，通过背景图片来模拟，通过设备预设样式改变宽度、高度及定位 CanvasViewport
-  CanvasViewport 页面编排场景中宽高不可溢出 Canvas 区
-  Content(Shell) 内容外层，宽高紧贴 CanvasViewport，禁用边框，禁用 margin
-  BemTools 辅助显示层，初始相对 Content 位置 0,0，紧贴 Canvas, 根据 Content 滚动位置，改变相对位置
+  Simulator: replaceable part constrained by a protocol; the container holding the canvas. Used to center or position the Canvas when its size changes
+  Canvas(DeviceShell): device shell simulated by a background image; device preset styles set its width, height and the CanvasViewport position
+  CanvasViewport: in page layout scenarios its width and height cannot overflow the Canvas area
+  Content(Shell): content wrapper, sized tightly to CanvasViewport, no border, no margin
+  BemTools: auxiliary overlay, initially at 0,0 relative to Content, tight to Canvas; its relative position follows the Content scroll position
 */
 
 type SimulatorHostProps = BuiltinSimulatorProps & {
@@ -124,6 +124,7 @@ class Content extends Component<{ host: BuiltinSimulatorHost }> {
     return (
       <div className="lc-simulator-content">
         <iframe
+          key={sim.frameKey}
           name={`${viewName}-SimulatorRenderer`}
           className="lc-simulator-content-frame"
           style={frameStyle}

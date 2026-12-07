@@ -4,13 +4,13 @@ import {
   observable,
   observableShallow,
 } from '@cdlab996/lowcode-editor-core'
-import { uniqueId } from '@cdlab996/lowcode-utils'
 import type {
   IPublicModelExclusiveGroup,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
-import type { INode } from './node'
+import { uniqueId } from '@cdlab996/lowcode-utils'
 import { intl } from '../../locale'
+import type { INode } from './node'
 
 export interface IExclusiveGroup extends IPublicModelExclusiveGroup<INode> {
   readonly name: string

@@ -1,13 +1,13 @@
 import '../../fixtures/window'
 import { Editor } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../../src/project/project'
-import { DocumentModel } from '../../../src/document/document-model'
-import { Node } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import formSchema from '../../fixtures/schema/form-with-modal'
-import dlgMetadata from '../../fixtures/component-metadata/dialog'
-import { getModalNodes } from '../../../src/document/node/modal-nodes-manager'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
+import { DocumentModel } from '../../../src/document/document-model'
+import { getModalNodes } from '../../../src/document/node/modal-nodes-manager'
+import { Node } from '../../../src/document/node/node'
+import type { Project } from '../../../src/project/project'
+import dlgMetadata from '../../fixtures/component-metadata/dialog'
+import formSchema from '../../fixtures/schema/form-with-modal'
 
 let editor: Editor
 let designer: Designer
@@ -30,7 +30,7 @@ afterEach(() => {
   project = null
 })
 
-describe('ModalNodesManager 方法测试', () => {
+describe('ModalNodesManager methods', () => {
   it('getModalNodes / getVisibleModalNode', () => {
     const mgr = doc.modalNodesManager
     const nodes = mgr.getModalNodes()
@@ -100,7 +100,7 @@ describe('ModalNodesManager 方法测试', () => {
   })
 })
 
-describe('其他方法', () => {
+describe('other methods', () => {
   it('getModalNodes - null', () => {
     expect(getModalNodes()).toEqual([])
   })

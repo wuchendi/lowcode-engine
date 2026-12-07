@@ -1,7 +1,7 @@
+import { Logger } from '@cdlab996/lowcode-utils'
 import type { IEventBus } from '../event-bus'
 import { createModuleEventBus } from '../event-bus'
 import { computed, makeObservable, observableRef } from '../utils/obx'
-import { Logger } from '@cdlab996/lowcode-utils'
 
 const logger = new Logger({ level: 'warn', bizName: 'globalLocale' })
 
@@ -31,7 +31,7 @@ const languageMap: { [key: string]: string } = {
   tl: 'tl-PH',
 }
 
-const LowcodeConfigKey = 'ali-lowcode-config'
+const LowcodeConfigKey = 'lowcode-config'
 
 class GlobalLocale {
   private emitter: IEventBus = createModuleEventBus('GlobalLocale')

@@ -6,7 +6,6 @@ describe('isDragNodeDataObject', () => {
   test('should return true for valid IPublicTypeDragNodeDataObject', () => {
     const obj: IPublicTypeDragNodeDataObject = {
       type: IPublicEnumDragObjectType.NodeData,
-      // 其他属性...
     }
 
     expect(isDragNodeDataObject(obj)).toBe(true)
@@ -15,7 +14,6 @@ describe('isDragNodeDataObject', () => {
   test('should return false for invalid IPublicTypeDragNodeDataObject', () => {
     const obj: any = {
       type: 'InvalidType',
-      // 其他属性...
     }
 
     expect(isDragNodeDataObject(obj)).toBe(false)
@@ -25,6 +23,4 @@ describe('isDragNodeDataObject', () => {
     expect(isDragNodeDataObject(null)).toBe(false)
     expect(isDragNodeDataObject(undefined)).toBe(false)
   })
-
-  // 可以添加更多测试用例...
 })

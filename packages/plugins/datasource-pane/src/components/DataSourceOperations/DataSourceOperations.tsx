@@ -1,8 +1,9 @@
 import { DownOutlined } from '@ant-design/icons'
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import { Button, Dropdown } from 'antd'
 import _isArray from 'lodash/isArray'
 import React, { PureComponent } from 'react'
+import { intl } from '../../locale'
 import type { DataSourcePaneImportPlugin, DataSourceType } from '../../types'
 import { DataSourcePanelMode } from '../../types'
 import { generateClassName } from '../../utils/misc'
@@ -41,7 +42,7 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
   }
 
   handleImportDataSourceMenuBtnClick = (importPluginName: string) => {
-    // TODO: 这个是什么
+    // TODO: what is this
     // @ts-expect-error
     this.props.onImport?.({
       name: importPluginName,
@@ -55,10 +56,10 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
     if (mode === DataSourcePanelMode.SORTING) {
       return [
         <Button key="finish-sort" onClick={this.props.onFinishSort}>
-          完成
+          {intl('Done')}
         </Button>,
         <Button type="text" key="cancel-sort" onClick={this.props.onCancelSort}>
-          取消
+          {intl('Cancel')}
         </Button>,
       ]
     }
@@ -69,14 +70,14 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
           key="do-export"
           onClick={this.props.onFinishExport}
         >
-          导出 {selectedList.length} 项
+          {intl('ExportCount', { count: selectedList.length })}
         </Button>,
         <Button
           type="text"
           key="finish-export"
           onClick={this.props.onCancelExport}
         >
-          取消
+          {intl('Cancel')}
         </Button>,
       ]
     }
@@ -94,7 +95,7 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
           }}
         >
           <Button type="primary">
-            新建 <DownOutlined />
+            {intl('New')} <DownOutlined />
           </Button>
         </Dropdown>
       ) : _isArray(dataSourceTypes) && dataSourceTypes.length === 1 ? (
@@ -106,12 +107,12 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
             dataSourceTypes[0].type,
           )}
         >
-          新建
+          {intl('New')}
         </Button>
       ) : null,
       !empty ? (
         <Button key="sort" onClick={this.props.onStartSort}>
-          排序
+          {intl('Sort')}
         </Button>
       ) : null,
       _isArray(importPlugins) && importPlugins.length > 1 ? (
@@ -126,7 +127,7 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
           }}
         >
           <Button>
-            导入 <DownOutlined />
+            {intl('Import')} <DownOutlined />
           </Button>
         </Dropdown>
       ) : _isArray(importPlugins) && importPlugins.length === 1 ? (
@@ -137,12 +138,12 @@ export class DataSourceOperations extends PureComponent<DataSourceOperationsProp
             importPlugins[0].name,
           )}
         >
-          导入
+          {intl('Import')}
         </Button>
       ) : null,
       !empty ? (
         <Button key="export" onClick={this.props.onStartExport}>
-          导出
+          {intl('Export')}
         </Button>
       ) : null,
     ]

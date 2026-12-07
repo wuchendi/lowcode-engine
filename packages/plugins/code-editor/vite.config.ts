@@ -20,6 +20,7 @@ export default defineConfig({
         ...Object.keys(dependencies),
         ...Object.keys(peerDependencies),
         /^@cdlab996\/lowcode-plugin-base-monaco-editor\//,
+        /^@cdlab996\/lowcode-code-generator\//,
         /style\.css$/,
       ],
     },

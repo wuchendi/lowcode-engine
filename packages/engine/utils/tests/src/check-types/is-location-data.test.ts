@@ -1,5 +1,5 @@
-import { isLocationData } from '../../../src/check-types/is-location-data'
 import type { IPublicTypeLocationData } from '@cdlab996/lowcode-types'
+import { isLocationData } from '../../../src/check-types/is-location-data'
 
 describe('isLocationData', () => {
   it('should return true when obj is valid location data', () => {

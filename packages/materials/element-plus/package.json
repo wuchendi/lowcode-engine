@@ -11,11 +11,10 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/materials/element-plus"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "main": "./dist/index.js",
-  "unpkg": "./dist/index.js",
   "files": [
     "dist",
     "README.md"
@@ -27,6 +26,7 @@
     "start": "lowcode-material dev"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "2.3.2",
     "element-plus": "2.14.9"
   },
   "devDependencies": {

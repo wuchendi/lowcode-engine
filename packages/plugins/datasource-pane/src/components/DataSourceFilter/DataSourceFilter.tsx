@@ -1,5 +1,6 @@
 import { Input, Select, Space } from 'antd'
 import React, { PureComponent } from 'react'
+import { intl } from '../../locale'
 import type { DataSourceType } from '../../types'
 import { generateClassName } from '../../utils/misc'
 
@@ -45,7 +46,7 @@ export class DataSourceFilter extends PureComponent<
           className={generateClassName('filters-type')}
           value={selectedDataSourceType}
           onChange={this.handleTypeChange}
-          options={[{ label: '全部', value: '' }].concat(
+          options={[{ label: intl('All'), value: '' }].concat(
             dataSourceTypes.map((type) => ({
               label: type?.type,
               value: type?.type,
@@ -54,7 +55,7 @@ export class DataSourceFilter extends PureComponent<
         />
         <Input.Search
           allowClear
-          placeholder="请输入"
+          placeholder={intl('PleaseEnter')}
           onSearch={this.handleSearch}
         />
       </Space.Compact>

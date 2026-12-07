@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (auto-complete); see https://antdv.com/components/auto-complete-cn
 const meta = {
   componentName: 'AAutoComplete',
-  title: '自动完成',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '自动完成',
+    'en-US': 'AutoComplete',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '输入框自动完成功能。',
+    'en-US': 'Autocomplete function of input field.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://antdv.com/components/auto-complete-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '支持清除',
-            'en-US': 'allowClear',
+            'en-US': 'Show clear button',
           },
-          tip: '支持清除, 单选模式有效',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持清除, 单选模式有效',
+            'en-US': 'Show clear button, effective in multiple mode only.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': '自动获取焦点',
             'en-US': 'autofocus',
           },
-          tip: '自动获取焦点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动获取焦点',
+            'en-US': 'get focus when component mounted',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,7 +71,11 @@ const meta = {
             'zh-CN': 'backfill',
             'en-US': 'backfill',
           },
-          tip: '使用键盘选择选项的时候把选中项回填到输入框中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '使用键盘选择选项的时候把选中项回填到输入框中',
+            'en-US': 'backfill selected item the input when using keyboard',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -58,9 +87,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否有边框',
-            'en-US': 'bordered',
+            'en-US': 'Whether has border style',
           },
-          tip: '是否有边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否有边框',
+            'en-US': 'Whether has border style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -74,15 +107,29 @@ const meta = {
             'zh-CN': '使用插槽自定义清除按钮',
             'en-US': 'clearIcon',
           },
-          tip: '使用插槽自定义清除按钮',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '使用插槽自定义清除按钮',
+            'en-US': 'Use slot custom clear icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -93,7 +140,11 @@ const meta = {
             'zh-CN': '是否默认高亮第一个选项',
             'en-US': 'defaultActiveFirstOption',
           },
-          tip: '是否默认高亮第一个选项。',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否默认高亮第一个选项。',
+            'en-US': 'Whether active first option by default',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -107,7 +158,11 @@ const meta = {
             'zh-CN': '是否默认展开下拉菜单',
             'en-US': 'defaultOpen',
           },
-          tip: '是否默认展开下拉菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否默认展开下拉菜单',
+            'en-US': 'Initial open state of dropdown',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -118,9 +173,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Whether disabled select',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Whether disabled select',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -134,7 +193,11 @@ const meta = {
             'zh-CN': 'popupClassName',
             'en-US': 'popupClassName',
           },
-          tip: '下拉菜单的 className 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下拉菜单的 className 属性',
+            'en-US': 'The className of dropdown menu',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -147,7 +210,13 @@ const meta = {
             'zh-CN': '下拉菜单和选择器同宽',
             'en-US': 'dropdownMatchSelectWidth',
           },
-          tip: '下拉菜单和选择器同宽。默认将设置 min-width，当值小于选择框宽度时会被忽略。false 时会关闭虚拟滚动',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '下拉菜单和选择器同宽。默认将设置 min-width，当值小于选择框宽度时会被忽略。false 时会关闭虚拟滚动',
+            'en-US':
+              'Determine whether the dropdown menu and the select input are the same width. Default set min-width same as input. Will ignore when value less than select width. false will disable virtual scroll',
+          },
         },
         setter: [
           {
@@ -167,7 +236,11 @@ const meta = {
             'zh-CN': 'dropdownMenuStyle',
             'en-US': 'dropdownMenuStyle',
           },
-          tip: 'dropdown 菜单自定义样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'dropdown 菜单自定义样式',
+            'en-US': 'additional style applied to dropdown menu',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -178,9 +251,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否根据输入项进行筛选',
-            'en-US': 'filterOption',
+            'en-US': 'If true',
           },
-          tip: '是否根据输入项进行筛选。当其为一个函数时，会接收 inputValue option 两个参数，当 option 符合筛选条件时，应返回 true，反之则返回 false。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否根据输入项进行筛选。当其为一个函数时，会接收 inputValue option 两个参数，当 option 符合筛选条件时，应返回 true，反之则返回 false。',
+            'en-US':
+              'If true, filter options by input, if function, filter options against it. The function will receive two arguments, inputValue and option, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded.',
+          },
         },
         setter: [
           {
@@ -201,7 +280,11 @@ const meta = {
             'zh-CN': '是否展开下拉菜单',
             'en-US': 'open',
           },
-          tip: '是否展开下拉菜单',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展开下拉菜单',
+            'en-US': 'Controlled open state of dropdown',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -214,7 +297,11 @@ const meta = {
             'zh-CN': '通过 option 插槽',
             'en-US': 'option',
           },
-          tip: '通过 option 插槽，自定义节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '通过 option 插槽，自定义节点',
+            'en-US': 'custom render option by slot',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -230,11 +317,74 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自动完成的数据源',
-            'en-US': 'options',
+            'en-US': 'Data source for autocomplete',
           },
-          tip: '自动完成的数据源',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动完成的数据源',
+            'en-US': 'Data source for autocomplete',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -243,9 +393,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框提示',
-            'en-US': 'placeholder',
+            'en-US': 'Placeholder of input',
           },
-          tip: '输入框提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框提示',
+            'en-US': 'placeholder of input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -255,10 +409,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置校验状态',
-            'en-US': 'status',
+            'zh-CN': '校验状态',
+            'en-US': 'Validation status',
           },
-          tip: '设置校验状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置校验状态',
+            'en-US': 'Set validation status',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -283,9 +441,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定当前选中的条目',
-            'en-US': 'v-model:value',
+            'en-US': 'Selected option',
           },
-          tip: '指定当前选中的条目',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定当前选中的条目',
+            'en-US': 'selected option',
+          },
         },
         setter: [
           {
@@ -304,45 +466,75 @@ const meta = {
       events: [
         {
           name: 'onBlur',
-          description: '失去焦点时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '失去焦点时的回调',
+            'en-US': 'Called when leaving the component.',
+          },
           template:
-            "onBlur(extParams) {\n  // 失去焦点时的回调\n  console.log('onBlur', extParams)\n}",
+            "onBlur(extParams) {\n  // Called when leaving the component.\n  console.log('onBlur', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '选中 option，或 input 的 value 变化时，调用此函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选中 option，或 input 的 value 变化时，调用此函数',
+            'en-US':
+              'Called when select an option or input value change, or value of input is changed',
+          },
           template:
-            "onChange(extParams) {\n  // 选中 option，或 input 的 value 变化时，调用此函数\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Called when select an option or input value change, or value of input is changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onDropdownVisibleChange',
-          description: '展开下拉菜单的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '展开下拉菜单的回调',
+            'en-US': 'Call when dropdown open',
+          },
           template:
-            "onDropdownVisibleChange(extParams) {\n  // 展开下拉菜单的回调\n  console.log('onDropdownVisibleChange', extParams)\n}",
+            "onDropdownVisibleChange(extParams) {\n  // Call when dropdown open\n  console.log('onDropdownVisibleChange', extParams)\n}",
         },
         {
           name: 'onFocus',
-          description: '获得焦点时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '获得焦点时的回调',
+            'en-US': 'Called when entering the component',
+          },
           template:
-            "onFocus(extParams) {\n  // 获得焦点时的回调\n  console.log('onFocus', extParams)\n}",
+            "onFocus(extParams) {\n  // Called when entering the component\n  console.log('onFocus', extParams)\n}",
         },
         {
           name: 'onSearch',
-          description: '搜索补全项的时候调用',
+          description: {
+            type: 'i18n',
+            'zh-CN': '搜索补全项的时候调用',
+            'en-US': 'Called when searching items.',
+          },
           template:
-            "onSearch(extParams) {\n  // 搜索补全项的时候调用\n  console.log('onSearch', extParams)\n}",
+            "onSearch(extParams) {\n  // Called when searching items.\n  console.log('onSearch', extParams)\n}",
         },
         {
           name: 'onSelect',
-          description: '被选中时调用，参数为选中项的 value 值',
+          description: {
+            type: 'i18n',
+            'zh-CN': '被选中时调用，参数为选中项的 value 值',
+            'en-US':
+              "Called when a option is selected. param is option's value and option instance.",
+          },
           template:
-            "onSelect(extParams) {\n  // 被选中时调用，参数为选中项的 value 值\n  console.log('onSelect', extParams)\n}",
+            "onSelect(extParams) {\n  // Called when a option is selected. param is option's value and option instance.\n  console.log('onSelect', extParams)\n}",
         },
         {
           name: 'onClear',
-          description: '清除内容时回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '清除内容时回调',
+            'en-US': 'Called when clear',
+          },
           template:
-            "onClear(extParams) {\n  // 清除内容时回调\n  console.log('onClear', extParams)\n}",
+            "onClear(extParams) {\n  // Called when clear\n  console.log('onClear', extParams)\n}",
         },
       ],
       loop: true,
@@ -352,7 +544,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '自动完成',
+      title: {
+        type: 'i18n',
+        'zh-CN': '自动完成',
+        'en-US': 'AutoComplete',
+      },
       screenshot: './screenshots/auto-complete.webp',
       schema: {
         componentName: 'AAutoComplete',

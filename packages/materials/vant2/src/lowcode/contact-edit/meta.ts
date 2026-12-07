@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (contact-edit); see https://vant-ui.github.io/vant/v2/#/zh-CN/contact-edit
 const meta = {
   componentName: 'VanContactEdit',
-  title: '联系人编辑',
-  group: 'Vant 组件',
-  category: '业务组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '联系人编辑',
+    'en-US': 'ContactEdit',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '编辑并保存联系人信息。',
+    'en-US': 'ContactEdit',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '业务组件',
+    'en-US': 'Business Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/contact-edit',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '联系人信息',
-            'en-US': 'contactInfo',
+            'en-US': 'Contact Info',
           },
-          tip: '联系人信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '联系人信息',
+            'en-US': 'Contact Info',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为编辑联系人',
-            'en-US': 'isEdit',
+            'en-US': 'Whether is editing',
           },
-          tip: '是否为编辑联系人',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为编辑联系人',
+            'en-US': 'Whether is editing',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -45,7 +70,11 @@ const meta = {
             'zh-CN': '是否显示保存按钮加载动画',
             'en-US': 'isSaving',
           },
-          tip: '是否显示保存按钮加载动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示保存按钮加载动画',
+            'en-US': 'Whether to show save button loading status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -59,7 +88,11 @@ const meta = {
             'zh-CN': '是否显示删除按钮加载动画',
             'en-US': 'isDeleting',
           },
-          tip: '是否显示删除按钮加载动画',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示删除按钮加载动画',
+            'en-US': 'Whether to show delete button loading status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -73,7 +106,11 @@ const meta = {
             'zh-CN': '手机号格式校验函数',
             'en-US': 'telValidator',
           },
-          tip: '手机号格式校验函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '手机号格式校验函数',
+            'en-US': 'The method to validate tel',
+          },
         },
         setter: [
           {
@@ -96,7 +133,11 @@ const meta = {
             'zh-CN': '是否显示默认联系人栏',
             'en-US': 'showSetDefault',
           },
-          tip: '是否显示默认联系人栏',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示默认联系人栏',
+            'en-US': 'Whether to show default contact switch',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -108,9 +149,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认联系人栏文案',
-            'en-US': 'setDefaultLabel',
+            'en-US': 'Default contact switch label',
           },
-          tip: '默认联系人栏文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认联系人栏文案',
+            'en-US': 'default contact switch label',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -122,15 +167,23 @@ const meta = {
       events: [
         {
           name: 'onSave',
-          description: '点击保存按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击保存按钮时触发',
+            'en-US': 'Emitted when the save button is clicked',
+          },
           template:
-            "onSave(extParams) {\n  // 点击保存按钮时触发\n  console.log('onSave', extParams)\n}",
+            "onSave(extParams) {\n  // Emitted when the save button is clicked\n  console.log('onSave', extParams)\n}",
         },
         {
           name: 'onDelete',
-          description: '点击删除按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击删除按钮时触发',
+            'en-US': 'Emitted when the delete button is clicked',
+          },
           template:
-            "onDelete(extParams) {\n  // 点击删除按钮时触发\n  console.log('onDelete', extParams)\n}",
+            "onDelete(extParams) {\n  // Emitted when the delete button is clicked\n  console.log('onDelete', extParams)\n}",
         },
       ],
       loop: true,
@@ -140,7 +193,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '联系人编辑',
+      title: {
+        type: 'i18n',
+        'zh-CN': '联系人编辑',
+        'en-US': 'ContactEdit',
+      },
       screenshot: './screenshots/contact-edit.webp',
       schema: {
         componentName: 'VanContactEdit',

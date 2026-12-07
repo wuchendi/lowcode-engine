@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (scrollbar); see https://element-plus.org/zh-CN/component/scrollbar.html
 const meta = {
   componentName: 'ElScrollbar',
-  title: '滚动条',
-  group: 'Element 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '滚动条',
+    'en-US': 'Scrollbar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于替换浏览器原生滚动条。',
+    'en-US': "Used to replace the browser's native scrollbar.",
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/scrollbar.html',
   devMode: 'proCode',
   configure: {
@@ -15,10 +32,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'height',
-            'en-US': 'height',
+            'zh-CN': '滚动条高度',
+            'en-US': 'Height of scrollbar',
           },
-          tip: 'height of scrollbar',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动条高度',
+            'en-US': 'height of scrollbar',
+          },
         },
         setter: [
           {
@@ -35,10 +56,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'maxHeight',
-            'en-US': 'maxHeight',
+            'zh-CN': '滚动条最大高度',
+            'en-US': 'Max height of scrollbar',
           },
-          tip: 'max height of scrollbar',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动条最大高度',
+            'en-US': 'max height of scrollbar',
+          },
         },
         setter: [
           {
@@ -55,10 +80,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'native',
+            'zh-CN': '是否使用原生滚动条样式',
             'en-US': 'native',
           },
-          tip: 'whether to use the native scrollbar style',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否使用原生滚动条样式',
+            'en-US': 'whether to use the native scrollbar style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -69,10 +98,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'wrapStyle',
-            'en-US': 'wrapStyle',
+            'zh-CN': '包裹容器的自定义样式',
+            'en-US': 'Style of wrap container',
           },
-          tip: 'style of wrap container',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '包裹容器的自定义样式',
+            'en-US': 'style of wrap container',
+          },
         },
         setter: [
           {
@@ -89,10 +122,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'wrapClass',
-            'en-US': 'wrapClass',
+            'zh-CN': '包裹容器的自定义类名',
+            'en-US': 'Class of wrap container',
           },
-          tip: 'class of wrap container',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '包裹容器的自定义类名',
+            'en-US': 'class of wrap container',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -102,10 +139,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'viewStyle',
-            'en-US': 'viewStyle',
+            'zh-CN': '视图的自定义样式',
+            'en-US': 'Style of view',
           },
-          tip: 'style of view',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '视图的自定义样式',
+            'en-US': 'style of view',
+          },
         },
         setter: [
           {
@@ -122,10 +163,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'viewClass',
-            'en-US': 'viewClass',
+            'zh-CN': '视图的自定义类名',
+            'en-US': 'Class of view',
           },
-          tip: 'class of view',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '视图的自定义类名',
+            'en-US': 'class of view',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -135,10 +180,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'noresize',
+            'zh-CN': '不响应容器尺寸变化',
             'en-US': 'noresize',
           },
-          tip: 'do not respond to container size changes, if the container size does not change, it is better to set it to optimize performance',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '不响应容器尺寸变化，如果容器尺寸不会发生变化，最好设置它可以优化性能',
+            'en-US':
+              'do not respond to container size changes, if the container size does not change, it is better to set it to optimize performance',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -149,10 +200,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tag',
+            'zh-CN': '视图的元素标签',
             'en-US': 'tag',
           },
-          tip: 'element tag of the view',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '视图的元素标签',
+            'en-US': 'element tag of the view',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -163,10 +218,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'always',
-            'en-US': 'always',
+            'zh-CN': '滚动条总是显示',
+            'en-US': 'Always show scrollbar',
           },
-          tip: 'always show scrollbar',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动条总是显示',
+            'en-US': 'always show scrollbar',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -178,9 +237,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'mask',
-            'en-US': 'mask',
+            'en-US': 'Gradient masks',
           },
-          tip: 'Gradient masks: true for all edges, a direction for one edge, and false to disable',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'Gradient masks: true for all edges, a direction for one edge, and false to disable',
+            'en-US':
+              'Gradient masks: true for all edges, a direction for one edge, and false to disable',
+          },
         },
         setter: [
           {
@@ -211,17 +276,20 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: 'false',
       },
       {
         name: 'minSize',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'minSize',
-            'en-US': 'minSize',
+            'zh-CN': '滚动条最小尺寸',
+            'en-US': 'Minimum size of scrollbar',
           },
-          tip: 'minimum size of scrollbar',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动条最小尺寸',
+            'en-US': 'minimum size of scrollbar',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -232,10 +300,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'id',
-            'en-US': 'id',
+            'zh-CN': '视图ID',
+            'en-US': 'Id of view',
           },
-          tip: 'id of view',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '视图ID',
+            'en-US': 'id of view',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -245,10 +317,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'role',
-            'en-US': 'role',
+            'zh-CN': '视图的角色',
+            'en-US': 'Role of view',
           },
-          tip: 'role of view',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '视图的角色',
+            'en-US': 'role of view',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -258,10 +334,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'ariaLabel',
-            'en-US': 'ariaLabel',
+            'zh-CN': '视图的 aria-label',
+            'en-US': 'Aria-label of view',
           },
-          tip: 'aria-label of view',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '视图的 aria-label',
+            'en-US': 'aria-label of view',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -272,9 +352,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaOrientation',
-            'en-US': 'ariaOrientation',
+            'en-US': 'Aria-orientation of view',
           },
-          tip: 'aria-orientation of view',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '视图的 aria-orientation',
+            'en-US': 'aria-orientation of view',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -298,10 +382,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tabindex',
-            'en-US': 'tabindex',
+            'zh-CN': '容器的tabindex',
+            'en-US': 'Tabindex of wrap container',
           },
-          tip: 'tabindex of wrap container',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '容器的tabindex',
+            'en-US': 'tabindex of wrap container',
+          },
         },
         setter: [
           {
@@ -318,10 +406,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'distance',
+            'zh-CN': '触发到达底部事件的距离',
             'en-US': 'distance',
           },
-          tip: 'trigger end-reached event distance(px)',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发到达底部事件的距离（像素）',
+            'en-US': 'trigger end-reached event distance(px)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -334,13 +426,21 @@ const meta = {
       events: [
         {
           name: 'onScroll',
-          description: '当触发滚动事件时，返回滚动的距离',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当触发滚动事件时，返回滚动的距离',
+            'en-US': 'triggers when scrolling, return distance of scrolling',
+          },
           template:
-            "onScroll(...args, extParams) {\n  // 当触发滚动事件时，返回滚动的距离\n  console.log('onScroll', ...args)\n}",
+            "onScroll(...args, extParams) {\n  // triggers when scrolling, return distance of scrolling\n  console.log('onScroll', ...args)\n}",
         },
         {
           name: 'onEndReached',
-          description: 'triggers when the end of a scroll is triggered',
+          description: {
+            type: 'i18n',
+            'zh-CN': '触发滚动结束时的触发器',
+            'en-US': 'triggers when the end of a scroll is triggered',
+          },
           template:
             "onEndReached(...args, extParams) {\n  // triggers when the end of a scroll is triggered\n  console.log('onEndReached', ...args)\n}",
         },
@@ -354,7 +454,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '滚动条',
+      title: {
+        type: 'i18n',
+        'zh-CN': '滚动条',
+        'en-US': 'Scrollbar',
+      },
       screenshot: './screenshots/scrollbar.webp',
       schema: {
         componentName: 'ElScrollbar',

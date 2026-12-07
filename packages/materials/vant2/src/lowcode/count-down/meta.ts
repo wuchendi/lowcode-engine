@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (count-down); see https://vant-ui.github.io/vant/v2/#/zh-CN/count-down
 const meta = {
   componentName: 'VanCountDown',
-  title: '倒计时',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '倒计时',
+    'en-US': 'CountDown',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于实时展示倒计时数值，支持毫秒精度。',
+    'en-US': 'CountDown',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/count-down',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '倒计时时长',
-            'en-US': 'time',
+            'en-US': 'Total time',
           },
-          tip: '倒计时时长，单位毫秒',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '倒计时时长，单位毫秒',
+            'en-US': 'Total time',
+          },
         },
         setter: [
           {
@@ -37,9 +58,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '时间格式',
-            'en-US': 'format',
+            'en-US': 'Time format',
           },
-          tip: '时间格式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '时间格式',
+            'en-US': 'Time format',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -52,7 +77,11 @@ const meta = {
             'zh-CN': '是否自动开始倒计时',
             'en-US': 'autoStart',
           },
-          tip: '是否自动开始倒计时',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动开始倒计时',
+            'en-US': 'Whether to auto start count down',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -66,7 +95,11 @@ const meta = {
             'zh-CN': '是否开启毫秒级渲染',
             'en-US': 'millisecond',
           },
-          tip: '是否开启毫秒级渲染',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启毫秒级渲染',
+            'en-US': 'Whether to enable millisecond render',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -79,27 +112,37 @@ const meta = {
       events: [
         {
           name: 'onFinish',
-          description: '倒计时结束时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '倒计时结束时触发',
+            'en-US': 'Emitted when count down finished',
+          },
           template:
-            "onFinish(extParams) {\n  // 倒计时结束时触发\n  console.log('onFinish', extParams)\n}",
+            "onFinish(extParams) {\n  // Emitted when count down finished\n  console.log('onFinish', extParams)\n}",
         },
         {
           name: 'onChange',
-          description: '倒计时变化时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '倒计时变化时触发',
+            'en-US': 'Emitted when count down changed',
+          },
           template:
-            "onChange(extParams) {\n  // 倒计时变化时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when count down changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {
-      isContainer: true,
-    },
+    component: {},
   },
   snippets: [
     {
-      title: '倒计时',
+      title: {
+        type: 'i18n',
+        'zh-CN': '倒计时',
+        'en-US': 'CountDown',
+      },
       screenshot: './screenshots/count-down.webp',
       schema: {
         componentName: 'VanCountDown',

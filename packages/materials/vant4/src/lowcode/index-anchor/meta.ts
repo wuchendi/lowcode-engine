@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (index-bar); see https://vant-ui.github.io/vant/#/zh-CN/index-bar
 const meta = {
   componentName: 'VanIndexAnchor',
-  title: '索引栏 IndexAnchor',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '索引栏 IndexAnchor',
+    'en-US': 'IndexBar IndexAnchor',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/index-bar',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '索引字符',
-            'en-US': 'index',
+            'en-US': 'Index',
           },
-          tip: '索引字符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '索引字符',
+            'en-US': 'Index',
+          },
         },
         setter: [
           {
@@ -39,7 +55,6 @@ const meta = {
       condition: true,
     },
     component: {
-      isContainer: true,
       nestingRule: {
         parentWhitelist: ['VanIndexBar'],
       },
@@ -47,7 +62,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '索引栏 IndexAnchor',
+      title: {
+        type: 'i18n',
+        'zh-CN': '索引栏 IndexAnchor',
+        'en-US': 'IndexBar IndexAnchor',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'VanIndexAnchor',

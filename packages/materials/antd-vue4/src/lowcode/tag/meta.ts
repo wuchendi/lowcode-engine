@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (tag); see https://antdv.com/components/tag-cn
 const meta = {
   componentName: 'ATag',
-  title: '标签',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '标签',
+    'en-US': 'Tag',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '进行标记和分类的小标签。',
+    'en-US': 'Tag for categorizing or markup.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/tag-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '标签是否可以关闭',
             'en-US': 'closable',
           },
-          tip: '标签是否可以关闭',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签是否可以关闭',
+            'en-US': 'Whether the Tag can be closed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -30,17 +51,31 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义关闭按钮',
-            'en-US': 'closeIcon',
+            'en-US': 'Custom close icon',
           },
-          tip: '自定义关闭按钮',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义关闭按钮',
+            'en-US': 'Custom close icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -49,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签色',
-            'en-US': 'color',
+            'en-US': 'Color of the Tag',
           },
-          tip: '标签色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签色',
+            'en-US': 'Color of the Tag',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -61,18 +100,32 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
+            'zh-CN': '图标',
+            'en-US': 'The icon of tag',
+          },
+          tip: {
+            type: 'i18n',
             'zh-CN': '设置图标',
-            'en-US': 'icon',
-          },
-          tip: '设置图标',
-        },
-        setter: {
-          componentName: 'SlotSetter',
-          initialValue: {
-            type: 'JSSlot',
-            value: [],
+            'en-US': 'Set the icon of tag',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'AIcon',
+              nameProp: 'type',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -81,9 +134,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否有边框',
-            'en-US': 'bordered',
+            'en-US': 'Whether has border style',
           },
-          tip: '是否有边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否有边框',
+            'en-US': 'Whether has border style',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -96,21 +153,23 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
         {
           name: 'onClose',
-          description: '关闭时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '关闭时的回调',
+            'en-US': 'Callback executed when tag is closed',
+          },
           template:
-            "onClose(extParams) {\n  // 关闭时的回调\n  console.log('onClose', extParams)\n}",
-        },
-        {
-          name: 'onChange',
-          description: '点击标签时触发的回调',
-          template:
-            "onChange(extParams) {\n  // 点击标签时触发的回调\n  console.log('onChange', extParams)\n}",
+            "onClose(extParams) {\n  // Callback executed when tag is closed\n  console.log('onClose', extParams)\n}",
         },
       ],
       loop: true,
@@ -120,7 +179,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '标签',
+      title: {
+        type: 'i18n',
+        'zh-CN': '标签',
+        'en-US': 'Tag',
+      },
       screenshot: './screenshots/tag.webp',
       schema: {
         componentName: 'ATag',

@@ -3,9 +3,28 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (watermark); see https://vant-ui.github.io/vant/#/zh-CN/watermark
 const meta = {
   componentName: 'VanWatermark',
-  title: '水印',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '水印',
+    'en-US': 'Watermark',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '在页面上添加特定的文字或图案作为水印，可用于防止信息盗用。请升级 vant 到 >= 4.2.0 版本来使用该组件。',
+    'en-US':
+      'Add specific text or patterns on the page as watermarks, which can be used to prevent information theft. Please upgrade vant to >= v4.2.0 before using this component.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/watermark',
   devMode: 'proCode',
   configure: {
@@ -16,9 +35,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '水印宽度',
-            'en-US': 'width',
+            'en-US': 'Watermark width',
           },
-          tip: '水印宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '水印宽度',
+            'en-US': 'Watermark width',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -30,9 +53,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '水印高度',
-            'en-US': 'height',
+            'en-US': 'Watermark height',
           },
-          tip: '水印高度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '水印高度',
+            'en-US': 'Watermark height',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -44,9 +71,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '水印的 z-index',
-            'en-US': 'zIndex',
+            'en-US': "Watermark's z-index",
           },
-          tip: '水印的 z-index',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '水印的 z-index',
+            'en-US': "Watermark's z-index",
+          },
         },
         setter: [
           {
@@ -65,9 +96,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文字水印的内容',
-            'en-US': 'content',
+            'en-US': 'Text watermark content',
           },
-          tip: '文字水印的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文字水印的内容',
+            'en-US': 'Text watermark content',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -78,9 +113,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片水印的内容',
-            'en-US': 'image',
+            'en-US': 'Image watermark content',
           },
-          tip: '图片水印的内容，如果与 content 同时传入，优先使用图片水印',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '图片水印的内容，如果与 content 同时传入，优先使用图片水印',
+            'en-US':
+              'Image watermark content. If content and image are passed at the same time, use the image watermark first',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -91,9 +132,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '水印的旋转角度',
-            'en-US': 'rotate',
+            'en-US': 'Watermark rotation angle',
           },
-          tip: '水印的旋转角度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '水印的旋转角度',
+            'en-US': 'Watermark rotation angle',
+          },
         },
         setter: [
           {
@@ -114,7 +159,11 @@ const meta = {
             'zh-CN': '水印是否全屏显示',
             'en-US': 'fullPage',
           },
-          tip: '水印是否全屏显示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '水印是否全屏显示',
+            'en-US': 'Whether to display the watermark in full screen',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -128,7 +177,11 @@ const meta = {
             'zh-CN': '水印之间的水平间隔',
             'en-US': 'gapX',
           },
-          tip: '水印之间的水平间隔',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '水印之间的水平间隔',
+            'en-US': 'Horizontal spacing between watermarks',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -142,7 +195,11 @@ const meta = {
             'zh-CN': '水印之间的垂直间隔',
             'en-US': 'gapY',
           },
-          tip: '水印之间的垂直间隔',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '水印之间的垂直间隔',
+            'en-US': 'Vertical spacing between watermarks',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -154,9 +211,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '文字水印的颜色',
-            'en-US': 'textColor',
+            'en-US': 'Color of text watermark',
           },
-          tip: '文字水印的颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文字水印的颜色',
+            'en-US': 'Color of text watermark',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -168,9 +229,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '水印的透明度',
-            'en-US': 'opacity',
+            'en-US': 'Opacity of watermark',
           },
-          tip: '水印的透明度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '水印的透明度',
+            'en-US': 'Opacity of watermark',
+          },
         },
         setter: [
           {
@@ -194,7 +259,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '水印',
+      title: {
+        type: 'i18n',
+        'zh-CN': '水印',
+        'en-US': 'Watermark',
+      },
       screenshot: './screenshots/watermark.webp',
       schema: {
         componentName: 'VanWatermark',

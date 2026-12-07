@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (upload); see https://element-plus.org/zh-CN/component/upload.html
 const meta = {
   componentName: 'ElUpload',
-  title: '上传',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '上传',
+    'en-US': 'Upload',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '通过点击或者拖拽上传文件。',
+    'en-US': 'Upload files by clicking or drag-and-drop.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/upload.html',
   devMode: 'proCode',
   configure: {
@@ -15,10 +32,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'action',
-            'en-US': 'action',
+            'zh-CN': '请求 URL',
+            'en-US': 'Request URL',
           },
-          tip: 'request URL.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '请求 URL',
+            'en-US': 'request URL.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,10 +50,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'headers',
-            'en-US': 'headers',
+            'zh-CN': '上传的请求头部',
+            'en-US': 'Request headers',
           },
-          tip: 'request headers.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置上传的请求头部',
+            'en-US': 'request headers.',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -42,10 +67,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'method',
-            'en-US': 'method',
+            'zh-CN': '上传请求方法',
+            'en-US': 'Upload request method',
           },
-          tip: 'set upload request method.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置上传请求方法',
+            'en-US': 'set upload request method.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -56,10 +85,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'multiple',
+            'zh-CN': '是否支持多选文件',
             'en-US': 'multiple',
           },
-          tip: 'whether uploading multiple files is permitted.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否支持多选文件',
+            'en-US': 'whether uploading multiple files is permitted.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,9 +104,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'data',
-            'en-US': 'data',
+            'en-US': 'Additions options of request',
           },
-          tip: 'additions options of request. support Awaitable data and Function since v2.3.13.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '上传时附带的额外参数从 v2.3.13 支持 Awaitable 数据，和 Function',
+            'en-US':
+              'additions options of request. support Awaitable data and Function since v2.3.13.',
+          },
         },
         setter: [
           {
@@ -90,10 +129,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'name',
+            'zh-CN': '上传的文件字段名',
             'en-US': 'name',
           },
-          tip: 'key name for uploaded file.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '上传的文件字段名',
+            'en-US': 'key name for uploaded file.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -105,9 +148,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'withCredentials',
-            'en-US': 'withCredentials',
+            'en-US': 'Whether cookies are sent',
           },
-          tip: 'whether cookies are sent.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持发送 cookie 凭证信息',
+            'en-US': 'whether cookies are sent.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -118,10 +165,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showFileList',
+            'zh-CN': '是否显示已上传文件列表',
             'en-US': 'showFileList',
           },
-          tip: 'whether to show the uploaded file list.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示已上传文件列表',
+            'en-US': 'whether to show the uploaded file list.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -132,10 +183,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'drag',
+            'zh-CN': '是否启用拖拽上传',
             'en-US': 'drag',
           },
-          tip: 'whether to activate drag and drop mode.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否启用拖拽上传',
+            'en-US': 'whether to activate drag and drop mode.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -146,10 +201,15 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'accept',
-            'en-US': 'accept',
+            'zh-CN': '接受上传的文件类型',
+            'en-US': 'Accepted file types',
           },
-          tip: 'accepted file types, will not work when thumbnail-mode === true.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '接受上传的文件类型（thumbnail-mode 模式下此参数无效）',
+            'en-US':
+              'accepted file types, will not work when thumbnail-mode === true.',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -160,9 +220,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'crossorigin',
-            'en-US': 'crossorigin',
+            'en-US': 'Native attribute crossorigin',
           },
-          tip: 'native attribute crossorigin.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生属性 crossorigin',
+            'en-US': 'native attribute crossorigin.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -189,7 +253,11 @@ const meta = {
             'zh-CN': 'onPreview',
             'en-US': 'onPreview',
           },
-          tip: 'hook function when clicking the uploaded files.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击文件列表中已上传的文件时的钩子',
+            'en-US': 'hook function when clicking the uploaded files.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -199,10 +267,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onRemove',
+            'zh-CN': '文件列表移除文件时的钩子',
             'en-US': 'onRemove',
           },
-          tip: 'hook function when files are removed.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文件列表移除文件时的钩子',
+            'en-US': 'hook function when files are removed.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -212,10 +284,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onSuccess',
+            'zh-CN': '文件上传成功时的钩子',
             'en-US': 'onSuccess',
           },
-          tip: 'hook function when uploaded successfully.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文件上传成功时的钩子',
+            'en-US': 'hook function when uploaded successfully.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -225,10 +301,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onError',
+            'zh-CN': '文件上传失败时的钩子',
             'en-US': 'onError',
           },
-          tip: 'hook function when some errors occurs.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文件上传失败时的钩子',
+            'en-US': 'hook function when some errors occurs.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -238,10 +318,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onProgress',
+            'zh-CN': '文件上传时的钩子',
             'en-US': 'onProgress',
           },
-          tip: 'hook function when some progress occurs.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文件上传时的钩子',
+            'en-US': 'hook function when some progress occurs.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -251,10 +335,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onChange',
+            'zh-CN': '文件状态改变时的钩子',
             'en-US': 'onChange',
           },
-          tip: 'hook function when select file or upload file success or upload file fail.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '文件状态改变时的钩子，添加文件、上传成功和上传失败时都会被调用',
+            'en-US':
+              'hook function when select file or upload file success or upload file fail.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -264,10 +354,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'onExceed',
+            'zh-CN': '当超出限制时',
             'en-US': 'onExceed',
           },
-          tip: 'hook function when limit is exceeded.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当超出限制时，执行的钩子函数',
+            'en-US': 'hook function when limit is exceeded.',
+          },
         },
         setter: [
           {
@@ -284,10 +378,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'beforeUpload',
+            'zh-CN': '上传文件之前的钩子',
             'en-US': 'beforeUpload',
           },
-          tip: 'hook function before uploading with the file to be uploaded as its parameter. If false is returned or a Promise is returned and then is rejected, uploading will be aborted.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '上传文件之前的钩子，参数为上传的文件，若返回false或者返回 Promise 且被 reject，则停止上传。',
+            'en-US':
+              'hook function before uploading with the file to be uploaded as its parameter. If false is returned or a Promise is returned and then is rejected, uploading will be aborted.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -297,10 +397,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'beforeRemove',
+            'zh-CN': '删除文件之前的钩子',
             'en-US': 'beforeRemove',
           },
-          tip: 'hook function before removing a file with the file and file list as its parameters. If false is returned or a Promise is returned and then is rejected, removing will be aborted.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '删除文件之前的钩子，参数为上传的文件和文件列表，若返回 false 或者返回 Promise 且被 reject，则停止删除。',
+            'en-US':
+              'hook function before removing a file with the file and file list as its parameters. If false is returned or a Promise is returned and then is rejected, removing will be aborted.',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -310,12 +416,58 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model:file-list',
-            'en-US': 'v-model:file-list',
+            'zh-CN': '默认上传文件',
+            'en-US': 'Default uploaded files',
           },
-          tip: 'default uploaded files.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认上传文件',
+            'en-US': 'default uploaded files.',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  name: 'food.jpg',
+                  url: '#',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'name',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文件名',
+                          'en-US': 'Name',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'url',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '地址',
+                          'en-US': 'URL',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -323,10 +475,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'listType',
-            'en-US': 'listType',
+            'zh-CN': '文件列表的类型',
+            'en-US': 'Type of file list',
           },
-          tip: 'type of file list.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '文件列表的类型',
+            'en-US': 'type of file list.',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -355,10 +511,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'autoUpload',
+            'zh-CN': '是否自动上传文件',
             'en-US': 'autoUpload',
           },
-          tip: 'whether to auto upload file.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动上传文件',
+            'en-US': 'whether to auto upload file.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -369,24 +529,32 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'httpRequest',
-            'en-US': 'httpRequest',
+            'zh-CN': '覆盖默认的 Xhr 行为',
+            'en-US': 'Override default xhr behavior',
           },
-          tip: "override default xhr behavior, allowing you to implement your own upload-file's request.",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '覆盖默认的 Xhr 行为，允许自行实现上传文件的请求',
+            'en-US':
+              "override default xhr behavior, allowing you to implement your own upload-file's request.",
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
-        defaultValue: 'ajaxUpload see',
       },
       {
         name: 'disabled',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'zh-CN': '是否禁用上传',
+            'en-US': 'Whether to disable upload',
           },
-          tip: 'whether to disable upload.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用上传',
+            'en-US': 'whether to disable upload.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -397,10 +565,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'limit',
+            'zh-CN': '允许上传文件的最大数量',
             'en-US': 'limit',
           },
-          tip: 'maximum number of uploads allowed.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '允许上传文件的最大数量',
+            'en-US': 'maximum number of uploads allowed.',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -410,10 +582,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'directory',
+            'zh-CN': '是否支持上传文件夹',
             'en-US': 'directory',
           },
-          tip: 'whether to support uploading directory. After enabling it, only folders can be selected, and after selecting a folder, the files within the folder will be flattened.',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否支持上传文件夹。启用后，只能选择文件夹；选择文件夹后，文件夹内的文件将被扁平化处理。',
+            'en-US':
+              'whether to support uploading directory. After enabling it, only folders can be selected, and after selecting a folder, the files within the folder will be flattened.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -424,10 +602,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'trigger',
+            'zh-CN': '触发文件选择框的内容',
             'en-US': 'trigger',
           },
-          tip: 'content which triggers file dialog.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '触发文件选择框的内容',
+            'en-US': 'content which triggers file dialog.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -442,10 +624,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'tip',
-            'en-US': 'tip',
+            'zh-CN': '提示说明文字',
+            'en-US': 'Content of tips',
           },
-          tip: 'content of tips.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '提示说明文字',
+            'en-US': 'content of tips.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -460,10 +646,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'file',
-            'en-US': 'file',
+            'zh-CN': '缩略图模板的内容',
+            'en-US': 'Content of thumbnail template',
           },
-          tip: 'content of thumbnail template.',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '缩略图模板的内容',
+            'en-US': 'content of thumbnail template.',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -487,12 +677,21 @@ const meta = {
   },
   snippets: [
     {
-      title: '上传',
+      title: {
+        type: 'i18n',
+        'zh-CN': '上传',
+        'en-US': 'Upload',
+      },
       screenshot: './screenshots/upload.webp',
       schema: {
         componentName: 'ElUpload',
-        props: {},
-        children: '上传',
+        children: [
+          {
+            componentName: 'ElButton',
+            props: {},
+            children: '点击上传',
+          },
+        ],
       },
     },
   ],

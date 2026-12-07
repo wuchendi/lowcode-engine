@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (descriptions); see https://element.eleme.cn/#/zh-CN/component/descriptions
 const meta = {
   componentName: 'ElDescriptionsItem',
-  title: '描述列表 DescriptionsItem',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '描述列表 DescriptionsItem',
+    'en-US': 'Descriptions DescriptionsItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/descriptions',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '标签文本',
-            'en-US': 'label',
+            'en-US': 'Label text',
           },
-          tip: '标签文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '标签文本',
+            'en-US': 'label text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +45,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '列的数量',
-            'en-US': 'span',
+            'en-US': 'Colspan of column',
           },
-          tip: '列的数量',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '列的数量',
+            'en-US': 'colspan of column',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -43,9 +63,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标签类名',
-            'en-US': 'labelClassName',
+            'en-US': 'Custom label class name',
           },
-          tip: '自定义标签类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标签类名',
+            'en-US': 'custom label class name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -56,9 +80,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义内容类名',
-            'en-US': 'contentClassName',
+            'en-US': 'Custom content class name',
           },
-          tip: '自定义内容类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义内容类名',
+            'en-US': 'custom content class name',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -69,9 +97,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义标签样式',
-            'en-US': 'labelStyle',
+            'en-US': 'Custom label style',
           },
-          tip: '自定义标签样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义标签样式',
+            'en-US': 'custom label style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -82,9 +114,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义内容样式',
-            'en-US': 'contentStyle',
+            'en-US': 'Custom content style',
           },
-          tip: '自定义内容样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义内容样式',
+            'en-US': 'custom content style',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -98,6 +134,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['ElDescriptions'],
       },
@@ -105,11 +142,18 @@ const meta = {
   },
   snippets: [
     {
-      title: '描述列表 DescriptionsItem',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '描述列表 DescriptionsItem',
+        'en-US': 'Descriptions DescriptionsItem',
+      },
+      screenshot: './screenshots/descriptions-item.webp',
       schema: {
         componentName: 'ElDescriptionsItem',
-        props: {},
+        props: {
+          label: '名称',
+        },
+        children: '内容',
       },
     },
   ],

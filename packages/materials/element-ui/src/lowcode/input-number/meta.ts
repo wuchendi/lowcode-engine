@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (input-number); see https://element.eleme.cn/#/zh-CN/component/input-number
 const meta = {
   componentName: 'ElInputNumber',
-  title: '计数器',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '计数器',
+    'en-US': 'InputNumber',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '仅允许输入标准的数字值，可定义范围',
+    'en-US': 'Input numerical values with a customizable range.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/input-number',
   devMode: 'proCode',
   configure: {
@@ -16,23 +33,30 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'min',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置计数器允许的最小值',
-            'en-US': 'min',
+            'zh-CN': '计数器允许的最小值',
+            'en-US': 'The minimum allowed value',
           },
-          tip: '设置计数器允许的最小值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置计数器允许的最小值',
+            'en-US': 'the minimum allowed value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -42,10 +66,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置计数器允许的最大值',
-            'en-US': 'max',
+            'zh-CN': '计数器允许的最大值',
+            'en-US': 'The maximum allowed value',
           },
-          tip: '设置计数器允许的最大值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置计数器允许的最大值',
+            'en-US': 'the maximum allowed value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -56,9 +84,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '计数器步长',
-            'en-US': 'step',
+            'en-US': 'Incremental step',
           },
-          tip: '计数器步长',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '计数器步长',
+            'en-US': 'incremental step',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -72,7 +104,11 @@ const meta = {
             'zh-CN': 'stepStrictly',
             'en-US': 'stepStrictly',
           },
-          tip: '是否只能输入 step 的倍数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否只能输入 step 的倍数',
+            'en-US': 'whether input value can only be multiple of step',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -84,9 +120,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '数值精度',
-            'en-US': 'precision',
+            'en-US': 'Precision of input value',
           },
-          tip: '数值精度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '数值精度',
+            'en-US': 'precision of input value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -97,9 +137,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '计数器尺寸',
-            'en-US': 'size',
+            'en-US': 'Size of the component',
           },
-          tip: '计数器尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '计数器尺寸',
+            'en-US': 'size of the component',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -126,7 +170,11 @@ const meta = {
             'zh-CN': '是否禁用计数器',
             'en-US': 'disabled',
           },
-          tip: '是否禁用计数器',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用计数器',
+            'en-US': 'whether the component is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -140,7 +188,11 @@ const meta = {
             'zh-CN': '是否使用控制按钮',
             'en-US': 'controls',
           },
-          tip: '是否使用控制按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否使用控制按钮',
+            'en-US': 'whether to enable the control buttons',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -154,7 +206,11 @@ const meta = {
             'zh-CN': '控制按钮位置',
             'en-US': 'controlsPosition',
           },
-          tip: '控制按钮位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制按钮位置',
+            'en-US': 'position of the control buttons',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -167,7 +223,11 @@ const meta = {
             'zh-CN': '原生属性',
             'en-US': 'name',
           },
-          tip: '原生属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生属性',
+            'en-US': 'same as name in native input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -178,9 +238,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框关联的label文字',
-            'en-US': 'label',
+            'en-US': 'Label text',
           },
-          tip: '输入框关联的label文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框关联的label文字',
+            'en-US': 'label text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -191,9 +255,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'placeholder',
-            'en-US': 'placeholder',
+            'en-US': 'Placeholder in input',
           },
-          tip: '输入框默认 placeholder',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框默认 placeholder',
+            'en-US': 'placeholder in input',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -205,21 +273,33 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '绑定值被改变时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '绑定值被改变时触发',
+            'en-US': 'triggers when the value changes',
+          },
           template:
-            "onChange(extParams) {\n  // 绑定值被改变时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // triggers when the value changes\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onBlur',
-          description: '在组件 Input 失去焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在组件 Input 失去焦点时触发',
+            'en-US': 'triggers when Input blurs',
+          },
           template:
-            "onBlur(extParams) {\n  // 在组件 Input 失去焦点时触发\n  console.log('onBlur', extParams)\n}",
+            "onBlur(extParams) {\n  // triggers when Input blurs\n  console.log('onBlur', extParams)\n}",
         },
         {
           name: 'onFocus',
-          description: '在组件 Input 获得焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '在组件 Input 获得焦点时触发',
+            'en-US': 'triggers when Input focuses',
+          },
           template:
-            "onFocus(extParams) {\n  // 在组件 Input 获得焦点时触发\n  console.log('onFocus', extParams)\n}",
+            "onFocus(extParams) {\n  // triggers when Input focuses\n  console.log('onFocus', extParams)\n}",
         },
       ],
       loop: true,
@@ -229,7 +309,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '计数器',
+      title: {
+        type: 'i18n',
+        'zh-CN': '计数器',
+        'en-US': 'InputNumber',
+      },
       screenshot: './screenshots/input-number.webp',
       schema: {
         componentName: 'ElInputNumber',

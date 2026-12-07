@@ -1,12 +1,13 @@
+import type { ICommand, ICommandOptions } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiCommand,
   IPublicModelPluginContext,
   IPublicTypeCommand,
   IPublicTypeCommandHandlerArgs,
+  IPublicTypeDisposable,
   IPublicTypeListCommand,
 } from '@cdlab996/lowcode-types'
 import { commandSymbol, pluginContextSymbol } from '../symbols'
-import type { ICommand, ICommandOptions } from '@cdlab996/lowcode-editor-core'
 
 const optionsSymbol = Symbol('options')
 const commandScopeSet = new Set<string>()
@@ -55,7 +56,9 @@ export class Command implements IPublicApiCommand {
     this[commandSymbol].unregisterCommand(name)
   }
 
-  onCommandError(callback: (name: string, error: Error) => void): void {
-    this[commandSymbol].onCommandError(callback)
+  onCommandError(
+    callback: (name: string, error: Error) => void,
+  ): IPublicTypeDisposable {
+    return this[commandSymbol].onCommandError(callback)
   }
 }

@@ -1,15 +1,13 @@
+import type { I18nMessages } from '@cdlab996/lowcode-protocol'
+import { getI18nMessage } from '@cdlab996/lowcode-protocol'
 import IntlMessageFormat from 'intl-messageformat'
 
-export type I18nMessages = {
-  [locale: string]: Record<string, string>
-}
-
 /**
- * 用于处理国际化字符串
- * @param key - 语料标识
- * @param values -  字符串模版变量
- * @param locale - 国际化标识，例如 zh-CN、en-US
- * @param messages - 国际化语言包
+ * Formats an i18n message (ICU message syntax).
+ * @param key - message key
+ * @param values - values of the message placeholders
+ * @param locale - locale, e.g. zh-CN, en-US
+ * @param messages - messages per locale
  */
 export function getI18n(
   key: string,
@@ -17,9 +15,9 @@ export function getI18n(
   locale = 'zh-CN',
   messages: I18nMessages = {},
 ) {
-  if (!messages || !messages[locale] || !messages[locale][key]) {
+  const message = getI18nMessage(messages, locale, key)
+  if (!message) {
     return ''
   }
-  const formater = new IntlMessageFormat(messages[locale][key], locale)
-  return formater.format(values)
+  return new IntlMessageFormat(message, locale).format(values)
 }

@@ -7,5 +7,6 @@
   "Condition Group": "条件组",
   "No opened document": "没有打开的页面，请选择页面打开编辑",
   "locked": "已锁定",
-  "Item": "项目"
+  "Item": "项目",
+  "Drop into {title}": "将放入到此{title}"
 }

@@ -1,5 +1,5 @@
-import type { IPublicTypeNodeSchema } from './'
 import type { IPublicEnumDragObjectType } from '../enum'
+import type { IPublicTypeNodeSchema } from './'
 
 export interface IPublicTypeDragNodeDataObject {
   type: IPublicEnumDragObjectType.NodeData

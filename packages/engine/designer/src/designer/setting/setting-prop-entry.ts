@@ -3,8 +3,8 @@ import {
   computed,
   createModuleEventBus,
   makeObservable,
-  runInAction,
   observableRef,
+  runInAction,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiSetters,
@@ -19,12 +19,12 @@ import {
   isSettingField,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
-import type { ISettingEntry } from './setting-entry-type'
-import type { INode } from '../../document'
 import type { IComponentMeta } from '../../component-meta'
+import type { INode } from '../../document'
 import type { IDesigner } from '../designer'
-import type { ISettingTopEntry } from './setting-top-entry'
+import type { ISettingEntry } from './setting-entry-type'
 import type { ISettingField } from './setting-field'
+import type { ISettingTopEntry } from './setting-top-entry'
 
 export interface ISettingPropEntry extends ISettingEntry {
   readonly isGroup: boolean
@@ -173,14 +173,14 @@ export class SettingPropEntry implements ISettingPropEntry {
     }
   }
 
-  // ====== 当前属性读写 =====
+  // ====== Current prop read/write =====
 
   /**
-   * 判断当前属性值是否一致
-   * -1 多种值
-   * 0 无值
-   * 1 类似值，比如数组长度一样
-   * 2 单一植
+   * Check whether the current prop values are consistent
+   * -1 mixed values
+   * 0 no value
+   * 1 similar values, e.g. arrays of the same length
+   * 2 single value
    */
   /* istanbul ignore next */
   get valueState(): number {
@@ -197,12 +197,12 @@ export class SettingPropEntry implements ISettingPropEntry {
         return 2
       }
       const propName = this.path.join('.')
-      const first = this.nodes[0].getProp(propName)!
+      const first = this.nodes[0].getProp(propName, false)
       let l = this.nodes.length
       let state = 2
       while (--l > 0) {
         const next = this.nodes[l].getProp(propName, false)
-        const s = first.compare(next)
+        const s = first ? first.compare(next) : !next || next.isUnset() ? 0 : 2
         if (s > 1) {
           return -1
         }
@@ -210,7 +210,7 @@ export class SettingPropEntry implements ISettingPropEntry {
           state = 1
         }
       }
-      if (state === 2 && first.isUnset()) {
+      if (state === 2 && (!first || first.isUnset())) {
         return 0
       }
       return state
@@ -218,7 +218,7 @@ export class SettingPropEntry implements ISettingPropEntry {
   }
 
   /**
-   * 获取当前属性值
+   * Get the current prop value
    */
   getValue(): any {
     let val: any
@@ -235,7 +235,7 @@ export class SettingPropEntry implements ISettingPropEntry {
   }
 
   /**
-   * 设置当前属性值
+   * Set the current prop value
    */
   setValue(
     val: any,
@@ -258,14 +258,14 @@ export class SettingPropEntry implements ISettingPropEntry {
       }
     }
     this.notifyValueChange(oldValue, val)
-    // 如果 fromSetHotValue，那么在 setHotValue 中已经调用过 valueChange 了
+    // With fromSetHotValue, valueChange was already called in setHotValue
     if (!extraOptions?.fromSetHotValue) {
       this.valueChange(extraOptions)
     }
   }
 
   /**
-   * 清除已设置的值
+   * Clear the set value
    */
   clearValue() {
     if (this.type === 'field') {
@@ -283,7 +283,7 @@ export class SettingPropEntry implements ISettingPropEntry {
   }
 
   /**
-   * 获取子项
+   * Get a child item
    */
   get(propName: string | number) {
     const path = this.path.concat(propName).join('.')
@@ -291,7 +291,7 @@ export class SettingPropEntry implements ISettingPropEntry {
   }
 
   /**
-   * 设置子级属性值
+   * Set a child prop value
    */
   setPropValue(propName: string | number, value: any) {
     const path = this.path.concat(propName).join('.')
@@ -299,7 +299,7 @@ export class SettingPropEntry implements ISettingPropEntry {
   }
 
   /**
-   * 清除已设置值
+   * Clear a set value
    */
   clearPropValue(propName: string | number) {
     const path = this.path.concat(propName).join('.')
@@ -307,33 +307,28 @@ export class SettingPropEntry implements ISettingPropEntry {
   }
 
   /**
-   * 获取子级属性值
+   * Get a child prop value
    */
   getPropValue(propName: string | number): any {
     return this.top.getPropValue(this.path.concat(propName).join('.'))
   }
 
   /**
-   * 获取顶层附属属性值
+   * Get a top-level extra prop value
    */
   getExtraPropValue(propName: string) {
     return this.top.getExtraPropValue(propName)
   }
 
   /**
-   * 设置顶层附属属性值
+   * Set a top-level extra prop value
    */
   setExtraPropValue(propName: string, value: any) {
     this.top.setExtraPropValue(propName, value)
   }
 
-  // ======= compatibles for vision ======
   getNode() {
     return this.nodes[0]
-  }
-
-  getName(): string {
-    return this.path.join('.')
   }
 
   getProps() {
@@ -374,27 +369,6 @@ export class SettingPropEntry implements ISettingPropEntry {
     return this.extraProps.defaultValue
   }
 
-  isIgnore() {
-    return false
-  }
-
-  getVariableValue() {
-    const v = this.getValue()
-    if (isJSExpression(v)) {
-      return v.value
-    }
-    return ''
-  }
-
-  setVariableValue(value: string) {
-    const v = this.getValue()
-    this.setValue({
-      type: 'JSExpression',
-      value,
-      mock: isJSExpression(v) ? v.mock : v,
-    })
-  }
-
   setUseVariable(flag: boolean) {
     if (this.isUseVariable() === flag) {
       return
@@ -413,10 +387,6 @@ export class SettingPropEntry implements ISettingPropEntry {
 
   isUseVariable() {
     return isJSExpression(this.getValue())
-  }
-
-  get useVariable() {
-    return this.isUseVariable()
   }
 
   getMockOrValue() {

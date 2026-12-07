@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (mentions); see https://1x.antdv.com/components/mentions-cn/
 const meta = {
   componentName: 'AMentionsOption',
-  title: '提及 Option',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '提及 Option',
+    'en-US': 'Mentions Option',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/mentions-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选择时填充的值',
-            'en-US': 'value',
+            'en-US': 'Value of suggestion',
           },
-          tip: '选择时填充的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选择时填充的值',
+            'en-US':
+              'value of suggestion, the value will insert into input filed while selected',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -39,7 +56,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '提及 Option',
+      title: {
+        type: 'i18n',
+        'zh-CN': '提及 Option',
+        'en-US': 'Mentions Option',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'AMentionsOption',

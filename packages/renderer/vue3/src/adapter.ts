@@ -21,8 +21,10 @@ import {
   defineComponent,
   Fragment,
   isVNode,
+  markRaw,
   onBeforeMount,
   resolveDirective,
+  Teleport,
   withDirectives,
 } from 'vue'
 
@@ -111,6 +113,34 @@ function internal(instance: ComponentInstance): ComponentInternalInstance {
   return (instance as unknown as ComponentPublicInstance).$
 }
 
+const functionalInstances = new WeakMap<
+  ComponentInternalInstance,
+  ComponentInstance
+>()
+
+/** What stands for the public instance a functional component does not have. */
+function functionalInstance(
+  component: ComponentInternalInstance,
+): ComponentInstance {
+  let instance = functionalInstances.get(component)
+  if (!instance) {
+    instance = markRaw({
+      $: component,
+      $refs: {},
+      get $el() {
+        return component.vnode.el as Node | null
+      },
+      get $parent() {
+        let { parent } = component
+        while (parent && !parent.proxy) parent = parent.parent
+        return (parent?.proxy ?? null) as ComponentInstance | null
+      },
+    })
+    functionalInstances.set(component, instance)
+  }
+  return instance
+}
+
 // DOM lookup for multi-root (fragment) components: walk the rendered tree.
 function isUsableNode(node: unknown): node is Element | Text {
   if (!node || typeof node !== 'object' || !('nodeType' in node)) return false
@@ -128,6 +158,30 @@ function collectFromVNode(vnode: VNode, target: (Element | Text)[]): void {
     }
   } else if (isUsableNode(vnode.el)) {
     target.push(vnode.el)
+  }
+}
+
+/** What the teleports below a vnode render, in their target or in place. */
+function collectPortals(
+  vnode: VNode,
+  isOther: (id: number) => boolean,
+  target: (Element | Text)[],
+): void {
+  const { component, suspense, children, type } = vnode
+  if (component) {
+    if (component.subTree && !isOther(component.uid)) {
+      collectPortals(component.subTree, isOther, target)
+    }
+    return
+  }
+  if (suspense?.activeBranch) {
+    collectPortals(suspense.activeBranch, isOther, target)
+  }
+  if (!Array.isArray(children)) return
+  for (const child of children) {
+    if (!isVNode(child)) continue
+    if (type === Teleport) collectFromVNode(child, target)
+    collectPortals(child, isOther, target)
   }
 }
 
@@ -154,7 +208,25 @@ export const vue3Adapter: VueAdapter = {
     registeredDirectives.set(name, directive as Directive)
   },
   modelOf: () => ({ prop: 'modelValue', event: 'update:modelValue' }),
-  unmountedHook: (callback) => ({ onVnodeUnmounted: callback }),
+  instanceProps(mounted, unmounted) {
+    let current: ComponentInstance | null = null
+    // The ref of a functional component is its element, not an instance
+    const functional = ({ component }: VNode) => {
+      if (component && !component.proxy) mounted(functionalInstance(component))
+    }
+    return {
+      ref: (instance: ComponentInstance | Element | null) => {
+        current = instance && '$' in instance ? instance : null
+        if (current) mounted(current)
+      },
+      onVnodeMounted: functional,
+      onVnodeUpdated: (vnode: VNode) => {
+        if (current) mounted(current)
+        else functional(vnode)
+      },
+      onVnodeUnmounted: unmounted,
+    }
+  },
   refsOf(instance) {
     // A fresh instance shares a frozen empty object; give it its own
     const inst = internal(instance) as { refs: Record<string, unknown> }
@@ -168,6 +240,11 @@ export const vue3Adapter: VueAdapter = {
     const nodes: (Element | Text)[] = []
     collectFromVNode(internal(instance).subTree, nodes)
     return nodes.length ? nodes : null
+  },
+  portalsOf(instance, isOther) {
+    const nodes: (Element | Text)[] = []
+    collectPortals(internal(instance).subTree, isOther, nodes)
+    return nodes
   },
   mount(root, props, el, router) {
     const app = createApp(root as Component, props)

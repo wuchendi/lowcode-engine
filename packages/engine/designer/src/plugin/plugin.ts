@@ -1,14 +1,14 @@
-import type { Logger } from '@cdlab996/lowcode-utils'
-import { getLogger } from '@cdlab996/lowcode-utils'
-import type {
-  ILowCodePluginManager,
-  ILowCodePluginRuntime,
-} from './plugin-types'
 import type {
   IPublicTypePluginConfig,
   IPublicTypePluginMeta,
 } from '@cdlab996/lowcode-types'
+import type { Logger } from '@cdlab996/lowcode-utils'
+import { getLogger } from '@cdlab996/lowcode-utils'
 import { invariant } from '../utils'
+import type {
+  ILowCodePluginManager,
+  ILowCodePluginRuntime,
+} from './plugin-types'
 
 export class LowCodePluginRuntime implements ILowCodePluginRuntime {
   config: IPublicTypePluginConfig
@@ -24,7 +24,7 @@ export class LowCodePluginRuntime implements ILowCodePluginRuntime {
   meta: IPublicTypePluginMeta
 
   /**
-   * 标识插件状态，是否被 disabled
+   * Plugin state flag: whether it is disabled
    */
   private _disabled: boolean
 
@@ -49,12 +49,7 @@ export class LowCodePluginRuntime implements ILowCodePluginRuntime {
     if (typeof this.meta.dependencies === 'string') {
       return [this.meta.dependencies]
     }
-    // compat legacy way to declare dependencies
-    const legacyDepValue = (this.config as any).dep
-    if (typeof legacyDepValue === 'string') {
-      return [legacyDepValue]
-    }
-    return this.meta.dependencies || legacyDepValue || []
+    return this.meta.dependencies || []
   }
 
   get disabled() {

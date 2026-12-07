@@ -1,6 +1,6 @@
-import type { Stage as StageWidget } from '../../widget/stage'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { Stage as StageWidget } from '../../widget/stage'
 
 export default class StageChain {
   private emitter: IEventBus
@@ -29,7 +29,7 @@ export default class StageChain {
   }
 
   /**
-   * 回到最开始
+   * Go back to the beginning
    */
   stageBackToRoot() {
     let rootStage = this.stage.getPrevious()

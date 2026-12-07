@@ -1,3 +1,6 @@
 {
-  "Save Schema": "Save Schema"
+  "Save Schema": "Save Schema",
+  "Confirm Save Schema": "Are you 100% sure? Lowcode editor may crash.",
+  "Schema Parse Error": "Cannot save schema. Schema Parse Error. {error}",
+  "Schema Saved": "Schema Saved!"
 }

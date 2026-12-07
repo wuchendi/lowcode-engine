@@ -48,13 +48,13 @@ class ZhEn extends PureComponent<PluginProps> {
 
 const plugin = (ctx: IPublicModelPluginContext) => {
   return {
-    // 插件名，注册环境下唯一
+    // Plugin name, unique within the registry
     name: 'PluginZhEn',
-    // 依赖的插件（插件名数组）
+    // Plugin dependencies (array of plugin names)
     dep: [],
-    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    // Plugin init function, called right after the engine initializes
     init() {
-      // 往引擎增加面板
+      // Add a panel to the engine
       ctx.skeleton.add({
         area: 'leftArea',
         type: 'Widget',

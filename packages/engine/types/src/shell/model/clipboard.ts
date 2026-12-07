@@ -1,6 +1,5 @@
 export interface IPublicModelClipboard {
   /**
-   * 给剪贴板赋值
    * set data to clipboard
    *
    * @param {*} data
@@ -9,7 +8,6 @@ export interface IPublicModelClipboard {
   setData(data: any): void
 
   /**
-   * 设置剪贴板数据设置的回调
    * set callback for clipboard provide paste data
    *
    * @param {KeyboardEvent} keyboardEvent

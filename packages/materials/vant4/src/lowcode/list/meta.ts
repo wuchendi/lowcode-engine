@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (list); see https://vant-ui.github.io/vant/#/zh-CN/list
 const meta = {
   componentName: 'VanList',
-  title: '列表',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '列表',
+    'en-US': 'List',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN':
+      '瀑布流滚动加载，用于展示长列表，当列表即将滚动到底部时，会触发事件并加载更多列表项。',
+    'en-US': 'A list component to show items and control loading status.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/list',
   devMode: 'proCode',
   configure: {
@@ -18,11 +36,15 @@ const meta = {
             'zh-CN': '是否处于加载状态',
             'en-US': 'v-model:loading',
           },
-          tip: '是否处于加载状态，加载过程中不触发 load 事件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否处于加载状态，加载过程中不触发 load 事件',
+            'en-US':
+              'Whether to show loading info, the load event will not be Emitted when loading',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'v-model:error',
@@ -30,13 +52,18 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否加载失败',
-            'en-US': 'v-model:error',
+            'en-US': 'Whether loading is error',
           },
-          tip: '是否加载失败，加载失败后点击错误提示可以重新触发 load 事件',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否加载失败，加载失败后点击错误提示可以重新触发 load 事件',
+            'en-US':
+              'Whether loading is error, the load event will be Emitted only when error text clicked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'finished',
@@ -44,9 +71,14 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否已加载完成',
-            'en-US': 'finished',
+            'en-US': 'Whether loading is finished',
           },
-          tip: '是否已加载完成，加载完成后不再触发 load 事件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否已加载完成，加载完成后不再触发 load 事件',
+            'en-US':
+              'Whether loading is finished, the load event will not be Emitted when finished',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -60,7 +92,12 @@ const meta = {
             'zh-CN': 'offset',
             'en-US': 'offset',
           },
-          tip: '滚动条与底部距离小于 offset 时触发 load 事件',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动条与底部距离小于 offset 时触发 load 事件',
+            'en-US':
+              'The load event will be Emitted when the distance between the scrollbar and the bottom is less than offset',
+          },
         },
         setter: [
           {
@@ -79,9 +116,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载过程中的提示文案',
-            'en-US': 'loadingText',
+            'en-US': 'Loading text',
           },
-          tip: '加载过程中的提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载过程中的提示文案',
+            'en-US': 'Loading text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -92,9 +133,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载完成后的提示文案',
-            'en-US': 'finishedText',
+            'en-US': 'Finished text',
           },
-          tip: '加载完成后的提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载完成后的提示文案',
+            'en-US': 'Finished text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -105,9 +150,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载失败后的提示文案',
-            'en-US': 'errorText',
+            'en-US': 'Error loaded text',
           },
-          tip: '加载失败后的提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载失败后的提示文案',
+            'en-US': 'Error loaded text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -120,7 +169,12 @@ const meta = {
             'zh-CN': 'immediateCheck',
             'en-US': 'immediateCheck',
           },
-          tip: '是否在初始化时立即执行滚动位置检查',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在初始化时立即执行滚动位置检查',
+            'en-US':
+              'Whether to check loading position immediately after mounted',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -134,7 +188,11 @@ const meta = {
             'zh-CN': '是否禁用滚动加载',
             'en-US': 'disabled',
           },
-          tip: '是否禁用滚动加载',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用滚动加载',
+            'en-US': 'Whether to disable the load event',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -146,9 +204,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '滚动触发加载的方向',
-            'en-US': 'direction',
+            'en-US': 'Scroll direction',
           },
-          tip: '滚动触发加载的方向，可选值为 up',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滚动触发加载的方向，可选值为 up',
+            'en-US': 'Scroll direction, can be set to up',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -162,7 +224,12 @@ const meta = {
             'zh-CN': '指定需要监听滚动事件的节点',
             'en-US': 'scroller',
           },
-          tip: '指定需要监听滚动事件的节点，默认为最近的父级滚动节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定需要监听滚动事件的节点，默认为最近的父级滚动节点',
+            'en-US':
+              'Specifies the node that needs to listen for scroll events, defaults to the nearest parent scroll node',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -173,9 +240,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义底部加载中提示',
-            'en-US': 'loading',
+            'en-US': 'Custom loading tips',
           },
-          tip: '自定义底部加载中提示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义底部加载中提示',
+            'en-US': 'Custom loading tips',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -191,9 +262,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义加载失败后的提示文案',
-            'en-US': 'error',
+            'en-US': 'Custom error tips',
           },
-          tip: '自定义加载失败后的提示文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义加载失败后的提示文案',
+            'en-US': 'Custom error tips',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -210,9 +285,14 @@ const meta = {
       events: [
         {
           name: 'onLoad',
-          description: '滚动条与底部距离小于 offset 时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '滚动条与底部距离小于 offset 时触发',
+            'en-US':
+              'Emitted when the distance between the scrollbar and the bottom is less than offset',
+          },
           template:
-            "onLoad(extParams) {\n  // 滚动条与底部距离小于 offset 时触发\n  console.log('onLoad', extParams)\n}",
+            "onLoad(extParams) {\n  // Emitted when the distance between the scrollbar and the bottom is less than offset\n  console.log('onLoad', extParams)\n}",
         },
       ],
       loop: true,
@@ -224,7 +304,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '列表',
+      title: {
+        type: 'i18n',
+        'zh-CN': '列表',
+        'en-US': 'List',
+      },
       screenshot: './screenshots/list.webp',
       schema: {
         componentName: 'VanList',

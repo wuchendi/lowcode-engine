@@ -1,9 +1,6 @@
 /* eslint-disable no-console */
 /* eslint-disable max-len */
 
-import { EventEmitter } from 'events'
-import type { IEventBus } from './event-bus'
-import { EventBus } from './event-bus'
 import type {
   EditorConfig,
   HookConfig,
@@ -14,14 +11,14 @@ import type {
   IPublicTypeRemoteComponentDescription,
   PluginClassSet,
 } from '@cdlab996/lowcode-types'
+import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
+import { AssetLoader, EventEmitter } from '@cdlab996/lowcode-utils'
 import { engineConfig } from './config'
+import type { IEventBus } from './event-bus'
+import { EventBus } from './event-bus'
 import { globalLocale } from './intl'
 import { makeObservable, observableShallow } from './utils'
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
-import { AssetLoader } from '@cdlab996/lowcode-utils'
 import { assetsTransform } from './utils/assets-transform'
-
-EventEmitter.defaultMaxListeners = 100
 
 // inner instance keys which should not be stored in config
 const keyBlacklist = [
@@ -78,10 +75,7 @@ export class Editor extends EventEmitter implements IEditor {
     }>
   >()
 
-  constructor(
-    readonly viewName: string = 'global',
-    readonly workspaceMode: boolean = false,
-  ) {
+  constructor(readonly viewName: string = 'global') {
     // eslint-disable-next-line constructor-super
     super()
     makeObservable<this, 'context'>(this, {
@@ -132,7 +126,7 @@ export class Editor extends EventEmitter implements IEditor {
       })
       assets.components = componentDescriptions
 
-      // 如果有远程组件描述协议，则自动加载并补充到资产包中，同时出发 designer.incrementalAssetsReady 通知组件面板更新数据
+      // If there are remote component descriptions, load them into the assets and fire designer.incrementalAssetsReady so the component panel refreshes
       if (remoteComponentDescriptions && remoteComponentDescriptions.length) {
         await Promise.all(
           remoteComponentDescriptions.map(
@@ -265,8 +259,8 @@ export class Editor extends EventEmitter implements IEditor {
 
     try {
       await init(this)
-      // 注册快捷键
-      // 注册 hooks
+      // Register hotkeys
+      // Register hooks
       this.registerHooks(hooks)
       this.emit('editor.afterInit')
 
@@ -296,7 +290,7 @@ export class Editor extends EventEmitter implements IEditor {
   initHooks = (hooks: HookConfig[]) => {
     this.hooks = hooks.map((hook) => ({
       ...hook,
-      // 指定第一个参数为 editor
+      // The first argument is the editor
       handler: hook.handler.bind(this, this),
     }))
 

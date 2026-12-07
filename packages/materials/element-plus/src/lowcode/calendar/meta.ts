@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (calendar); see https://element-plus.org/zh-CN/component/calendar.html
 const meta = {
   componentName: 'ElCalendar',
-  title: '日历',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '日历',
+    'en-US': 'Calendar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '显示日期',
+    'en-US': 'Display date.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/calendar.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '选中项绑定值',
-            'en-US': 'v-model',
+            'en-US': 'Binding value',
           },
-          tip: '选中项绑定值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中项绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '时间范围',
-            'en-US': 'range',
+            'en-US': 'Time range',
           },
-          tip: '时间范围，包括开始时间与结束时间。开始时间必须是周起始日，结束时间必须是周结束日，且时间跨度不能超过两个月。',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '时间范围，包括开始时间与结束时间。开始时间必须是周起始日，结束时间必须是周结束日，且时间跨度不能超过两个月。',
+            'en-US':
+              'time range, including start time and end time. Start time must be start day of week, end time must be end day of week, the time span cannot exceed two months.',
+          },
         },
         setter: [
           {
@@ -48,10 +75,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'controllerType',
+            'zh-CN': '日历头部的控制器类型',
             'en-US': 'controllerType',
           },
-          tip: 'type of the controller for Calendar header',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '日历头部的控制器类型',
+            'en-US': 'type of the controller for Calendar header',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -79,7 +110,11 @@ const meta = {
             'zh-CN': 'formatter',
             'en-US': 'formatter',
           },
-          tip: "format label when controller-type is 'select'",
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当 controller-type 为“select”时的格式标签',
+            'en-US': "format label when controller-type is 'select'",
+          },
         },
         setter: [
           {
@@ -114,7 +149,13 @@ const meta = {
             'zh-CN': 'date-cell',
             'en-US': 'date-cell',
           },
-          tip: 'type 表示该日期的所属月份，可选值有 prev-month、current-month 和 next-month；isSelected 标明该日期是否被选中；day 是格式化的日期，格式为 yyyy-MM-dd；date 是单元格的日期',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              'type 表示该日期的所属月份，可选值有 prev-month、current-month 和 next-month；isSelected 标明该日期是否被选中；day 是格式化的日期，格式为 yyyy-MM-dd；date 是单元格的日期',
+            'en-US':
+              'type indicates which month the date belongs, optional values are prev-month, current-month, next-month; isSelected indicates whether the date is selected; day is the formatted date in the format YYYY-MM-DD; date is date the cell represents',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -132,7 +173,11 @@ const meta = {
             'zh-CN': '卡片标题内容',
             'en-US': 'header',
           },
-          tip: '卡片标题内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片标题内容',
+            'en-US': 'content of the Calendar header',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -154,7 +199,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '日历',
+      title: {
+        type: 'i18n',
+        'zh-CN': '日历',
+        'en-US': 'Calendar',
+      },
       screenshot: './screenshots/calendar.webp',
       schema: {
         componentName: 'ElCalendar',

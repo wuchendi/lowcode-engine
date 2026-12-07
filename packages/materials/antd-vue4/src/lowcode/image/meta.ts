@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (image); see https://antdv.com/components/image-cn
 const meta = {
   componentName: 'AImage',
-  title: '图片',
-  group: 'Ant Design 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '图片',
+    'en-US': 'Image',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '可预览的图片。',
+    'en-US': 'Previewable image.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data Display',
+  },
   docUrl: 'https://antdv.com/components/image-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图像描述',
-            'en-US': 'alt',
+            'en-US': 'Image description',
           },
-          tip: '图像描述',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图像描述',
+            'en-US': 'Image description',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': '加载失败容错地址',
             'en-US': 'fallback',
           },
-          tip: '加载失败容错地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载失败容错地址',
+            'en-US': 'Load failure fault-tolerant src',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -42,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图像高度',
-            'en-US': 'height',
+            'en-US': 'Image height',
           },
-          tip: '图像高度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图像高度',
+            'en-US': 'Image height',
+          },
         },
         setter: [
           {
@@ -62,9 +91,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载占位',
-            'en-US': 'placeholder',
+            'en-US': 'Load placeholder',
           },
-          tip: '加载占位, 为 true 时使用默认占位',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载占位, 为 true 时使用默认占位',
+            'en-US': 'Load placeholder, use default placeholder when set true',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -75,9 +108,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '预览参数',
-            'en-US': 'preview',
+            'en-US': 'Preview config',
           },
-          tip: '预览参数，为 false 时禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预览参数，为 false 时禁用',
+            'en-US': 'preview config, disabled when false',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -89,9 +126,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片地址',
-            'en-US': 'src',
+            'en-US': 'Image path',
           },
-          tip: '图片地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片地址',
+            'en-US': 'Image path',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -102,9 +143,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义 mask',
-            'en-US': 'previewMask',
+            'en-US': 'Custom mask',
           },
-          tip: '自定义 mask',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义 mask',
+            'en-US': 'custom mask',
+          },
         },
         setter: 'FunctionSetter',
         supportVariable: true,
@@ -115,9 +160,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图像宽度',
-            'en-US': 'width',
+            'en-US': 'Image width',
           },
-          tip: '图像宽度',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图像宽度',
+            'en-US': 'Image width',
+          },
         },
         setter: [
           {
@@ -136,9 +185,13 @@ const meta = {
       events: [
         {
           name: 'onError',
-          description: '加载错误回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '加载错误回调',
+            'en-US': 'Load failed callback',
+          },
           template:
-            "onError(extParams) {\n  // 加载错误回调\n  console.log('onError', extParams)\n}",
+            "onError(extParams) {\n  // Load failed callback\n  console.log('onError', extParams)\n}",
         },
       ],
       loop: true,
@@ -148,7 +201,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '图片',
+      title: {
+        type: 'i18n',
+        'zh-CN': '图片',
+        'en-US': 'Image',
+      },
       screenshot: './screenshots/image.webp',
       schema: {
         componentName: 'AImage',

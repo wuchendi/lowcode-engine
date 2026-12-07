@@ -8,6 +8,6 @@
     "./bump.config.ts",
     "./packages/engine/engine/vite.config.ts",
     "./packages/renderer/react/vite.config.ts",
-    "./packages/renderer/react-simulator/vite.config.ts"
+    "./tests/**/*.ts"
   ]
 }

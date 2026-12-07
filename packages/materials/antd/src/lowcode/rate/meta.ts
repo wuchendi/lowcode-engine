@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (rate); see https://ant.design/components/rate-cn
 const meta = {
   componentName: 'Rate',
-  title: '评分',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '评分',
+    'en-US': 'Rate',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于对事物进行评分操作。',
+    'en-US': 'Used for rating operation on something.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/rate-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,11 @@ const meta = {
             'zh-CN': '是否允许再次点击后清除',
             'en-US': 'allowClear',
           },
-          tip: '是否允许再次点击后清除',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许再次点击后清除',
+            'en-US': 'Whether to allow clear when click again',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +53,11 @@ const meta = {
             'zh-CN': '是否允许半选',
             'en-US': 'allowHalf',
           },
-          tip: '是否允许半选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否允许半选',
+            'en-US': 'Whether to allow semi selection',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,7 +71,11 @@ const meta = {
             'zh-CN': '自定义字符',
             'en-US': 'character',
           },
-          tip: '自定义字符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义字符',
+            'en-US': 'The custom character of rate',
+          },
         },
         setter: [
           {
@@ -68,9 +97,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'star 总数',
-            'en-US': 'count',
+            'en-US': 'Star count',
           },
-          tip: 'star 总数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'star 总数',
+            'en-US': 'Star count',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -82,9 +115,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '默认值',
-            'en-US': 'defaultValue',
+            'en-US': 'The default value',
           },
-          tip: '默认值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认值',
+            'en-US': 'The default value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -96,9 +133,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '只读',
-            'en-US': 'disabled',
+            'en-US': 'If read only',
           },
-          tip: '只读，无法进行交互',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '只读，无法进行交互',
+            'en-US': 'If read only, unable to interact',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -110,9 +151,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '支持使用键盘操作',
-            'en-US': 'keyboard',
+            'en-US': 'Support keyboard operation',
           },
-          tip: '支持使用键盘操作',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '支持使用键盘操作',
+            'en-US': 'Support keyboard operation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -124,9 +169,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '星星尺寸',
-            'en-US': 'size',
+            'en-US': 'Star size',
           },
-          tip: '星星尺寸',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '星星尺寸',
+            'en-US': 'Star size',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -158,11 +207,18 @@ const meta = {
             'zh-CN': '自定义每项的提示信息',
             'en-US': 'tooltips',
           },
-          tip: '自定义每项的提示信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义每项的提示信息',
+            'en-US': 'Customize tooltip by each character',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -176,9 +232,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前数',
-            'en-US': 'value',
+            'en-US': 'The current value',
           },
-          tip: '当前数，受控值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前数，受控值',
+            'en-US': 'The current value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -190,33 +250,53 @@ const meta = {
       events: [
         {
           name: 'onBlur',
-          description: '失去焦点时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '失去焦点时的回调',
+            'en-US': 'Callback when component lose focus',
+          },
           template:
-            "onBlur(...args) {\n  // 失去焦点时的回调\n  console.log('onBlur', ...args)\n}",
+            "onBlur(...args) {\n  // Callback when component lose focus\n  console.log('onBlur', ...args)\n}",
         },
         {
           name: 'onChange',
-          description: '选择时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '选择时的回调',
+            'en-US': 'Callback when select value',
+          },
           template:
-            "onChange(...args) {\n  // 选择时的回调\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Callback when select value\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onFocus',
-          description: '获取焦点时的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '获取焦点时的回调',
+            'en-US': 'Callback when component get focus',
+          },
           template:
-            "onFocus(...args) {\n  // 获取焦点时的回调\n  console.log('onFocus', ...args)\n}",
+            "onFocus(...args) {\n  // Callback when component get focus\n  console.log('onFocus', ...args)\n}",
         },
         {
           name: 'onHoverChange',
-          description: '鼠标经过时数值变化的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '鼠标经过时数值变化的回调',
+            'en-US': 'Callback when hover item',
+          },
           template:
-            "onHoverChange(...args) {\n  // 鼠标经过时数值变化的回调\n  console.log('onHoverChange', ...args)\n}",
+            "onHoverChange(...args) {\n  // Callback when hover item\n  console.log('onHoverChange', ...args)\n}",
         },
         {
           name: 'onKeyDown',
-          description: '按键回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '按键回调',
+            'en-US': 'Callback when keydown on component',
+          },
           template:
-            "onKeyDown(...args) {\n  // 按键回调\n  console.log('onKeyDown', ...args)\n}",
+            "onKeyDown(...args) {\n  // Callback when keydown on component\n  console.log('onKeyDown', ...args)\n}",
         },
       ],
       loop: true,
@@ -226,7 +306,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '评分',
+      title: {
+        type: 'i18n',
+        'zh-CN': '评分',
+        'en-US': 'Rate',
+      },
       screenshot: './screenshots/rate.webp',
       schema: {
         componentName: 'Rate',

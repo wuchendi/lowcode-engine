@@ -1,3 +1,4 @@
+// @vitest-environment node
 // @ts-nocheck
 import { invariant } from '../../src/utils/invariant'
 

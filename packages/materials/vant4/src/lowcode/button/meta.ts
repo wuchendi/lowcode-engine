@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (button); see https://vant-ui.github.io/vant/#/zh-CN/button
 const meta = {
   componentName: 'VanButton',
-  title: '按钮',
-  group: 'Vant 组件',
-  category: '基础组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '按钮',
+    'en-US': 'Button',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '按钮用于触发一个操作，如提交表单。',
+    'en-US':
+      'Buttons are used to trigger an action, such as submitting a form.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/button',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,11 @@ const meta = {
             'zh-CN': '类型',
             'en-US': 'type',
           },
-          tip: '类型，可选值为 primary success warning danger',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类型，可选值为 primary success warning danger',
+            'en-US': 'Can be set to primary success warning danger',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -54,7 +76,11 @@ const meta = {
             'zh-CN': '尺寸',
             'en-US': 'size',
           },
-          tip: '尺寸，可选值为 large small mini',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '尺寸，可选值为 large small mini',
+            'en-US': 'Can be set to large small mini',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -84,9 +110,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮文字',
-            'en-US': 'text',
+            'en-US': 'Text',
           },
-          tip: '按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮文字',
+            'en-US': 'Text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -97,9 +127,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮颜色',
-            'en-US': 'color',
+            'en-US': 'Color',
           },
-          tip: '按钮颜色，支持传入 linear-gradient 渐变色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮颜色，支持传入 linear-gradient 渐变色',
+            'en-US': 'Color, support linear-gradient',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -110,16 +144,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '左侧图标名称或图片链接',
-            'en-US': 'icon',
+            'en-US': 'Left Icon',
           },
-          tip: '左侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
-        },
-        setter: {
-          componentName: 'CIconSetter',
-          props: {
-            library: 'vant',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '左侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Left Icon',
           },
         },
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -128,9 +171,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标类名前缀',
-            'en-US': 'iconPrefix',
+            'en-US': 'Icon className prefix',
           },
-          tip: '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标类名前缀，等同于 Icon 组件的 class-prefix 属性',
+            'en-US': 'Icon className prefix',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -142,9 +189,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图标展示位置',
-            'en-US': 'iconPosition',
+            'en-US': 'Icon position',
           },
-          tip: '图标展示位置，可选值为 right',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图标展示位置，可选值为 right',
+            'en-US': 'Icon position, can be set to right',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -156,9 +207,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮根节点的 HTML 标签',
-            'en-US': 'tag',
+            'en-US': 'HTML Tag',
           },
-          tip: '按钮根节点的 HTML 标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '按钮根节点的 HTML 标签',
+            'en-US': 'HTML Tag',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -170,9 +225,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'nativeType',
-            'en-US': 'nativeType',
+            'en-US': 'Native Type Attribute',
           },
-          tip: '原生 button 标签的 type 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 button 标签的 type 属性',
+            'en-US': 'Native Type Attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -186,7 +245,11 @@ const meta = {
             'zh-CN': '是否为块级元素',
             'en-US': 'block',
           },
-          tip: '是否为块级元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为块级元素',
+            'en-US': 'Whether to set display block',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -200,7 +263,11 @@ const meta = {
             'zh-CN': '是否为朴素按钮',
             'en-US': 'plain',
           },
-          tip: '是否为朴素按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为朴素按钮',
+            'en-US': 'Whether to be plain button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -214,7 +281,11 @@ const meta = {
             'zh-CN': '是否为方形按钮',
             'en-US': 'square',
           },
-          tip: '是否为方形按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为方形按钮',
+            'en-US': 'Whether to be square button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -228,7 +299,11 @@ const meta = {
             'zh-CN': '是否为圆形按钮',
             'en-US': 'round',
           },
-          tip: '是否为圆形按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为圆形按钮',
+            'en-US': 'Whether to be round button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -240,9 +315,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用按钮',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable button',
           },
-          tip: '是否禁用按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用按钮',
+            'en-US': 'Whether to disable button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -256,7 +335,11 @@ const meta = {
             'zh-CN': '是否使用 0.5px 边框',
             'en-US': 'hairline',
           },
-          tip: '是否使用 0.5px 边框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否使用 0.5px 边框',
+            'en-US': 'hairline',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -270,7 +353,11 @@ const meta = {
             'zh-CN': '是否显示为加载状态',
             'en-US': 'loading',
           },
-          tip: '是否显示为加载状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示为加载状态',
+            'en-US': 'Whether to show loading status',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -282,9 +369,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载状态提示文字',
-            'en-US': 'loadingText',
+            'en-US': 'Loading text',
           },
-          tip: '加载状态提示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载状态提示文字',
+            'en-US': 'Loading text',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -295,9 +386,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载图标类型',
-            'en-US': 'loadingType',
+            'en-US': 'Loading type',
           },
-          tip: '加载图标类型，可选值为 spinner',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载图标类型，可选值为 spinner',
+            'en-US': 'Loading type, can be set to spinner',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -309,9 +404,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载图标大小',
-            'en-US': 'loadingSize',
+            'en-US': 'Loading icon size',
           },
-          tip: '加载图标大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载图标大小，默认单位为 px',
+            'en-US': 'Loading icon size',
+          },
         },
         setter: [
           {
@@ -330,9 +429,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '点击后跳转的链接地址',
-            'en-US': 'url',
+            'en-US': 'Link URL',
           },
-          tip: '点击后跳转的链接地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的链接地址',
+            'en-US': 'Link URL',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -345,7 +448,12 @@ const meta = {
             'zh-CN': '点击后跳转的目标路由对象',
             'en-US': 'to',
           },
-          tip: '点击后跳转的目标路由对象，等同于 Vue Router 的 to 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '点击后跳转的目标路由对象，等同于 Vue Router 的 to 属性',
+            'en-US':
+              'The target route should navigate to when clicked on, same as the to prop of Vue Router',
+          },
         },
         setter: [
           {
@@ -363,9 +471,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否在跳转时替换当前页面历史',
-            'en-US': 'replace',
+            'en-US': 'If true',
           },
-          tip: '是否在跳转时替换当前页面历史',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在跳转时替换当前页面历史',
+            'en-US': 'If true, the navigation will not leave a history record',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -378,15 +490,24 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击按钮，且按钮状态不为加载或禁用时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击按钮，且按钮状态不为加载或禁用时触发',
+            'en-US':
+              'Emitted when button is clicked and not disabled or loading',
+          },
           template:
-            "onClick(extParams) {\n  // 点击按钮，且按钮状态不为加载或禁用时触发\n  console.log('onClick', extParams)\n}",
+            "onClick(extParams) {\n  // Emitted when button is clicked and not disabled or loading\n  console.log('onClick', extParams)\n}",
         },
         {
           name: 'onTouchstart',
-          description: '开始触摸按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '开始触摸按钮时触发',
+            'en-US': 'Emitted when button is touched',
+          },
           template:
-            "onTouchstart(extParams) {\n  // 开始触摸按钮时触发\n  console.log('onTouchstart', extParams)\n}",
+            "onTouchstart(extParams) {\n  // Emitted when button is touched\n  console.log('onTouchstart', extParams)\n}",
         },
       ],
       loop: true,
@@ -396,7 +517,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '按钮',
+      title: {
+        type: 'i18n',
+        'zh-CN': '按钮',
+        'en-US': 'Button',
+      },
       screenshot: './screenshots/button.webp',
       schema: {
         componentName: 'VanButton',

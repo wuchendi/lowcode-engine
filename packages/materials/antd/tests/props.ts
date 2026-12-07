@@ -78,6 +78,7 @@ import type {
   Upload,
   Watermark,
 } from 'antd'
+import type { Icon } from '../src/icon'
 export const c0: Keys<typeof Affix>[] = [
   'offsetBottom',
   'offsetTop',
@@ -280,7 +281,24 @@ export const c16: Keys<typeof Cascader>[] = [
   'onClear',
   'onOpenChange',
 ]
-export const c17: Keys<typeof Checkbox>[] = [
+export const c17: Keys<typeof Cascader.Panel>[] = [
+  'changeOnSelect',
+  'defaultValue',
+  'disabled',
+  'expandIcon',
+  'expandTrigger',
+  'fieldNames',
+  'loadData',
+  'loadingIcon',
+  'notFoundContent',
+  'options',
+  'value',
+  'multiple',
+  'showCheckedStrategy',
+  'optionRender',
+  'onChange',
+]
+export const c18: Keys<typeof Checkbox>[] = [
   'checked',
   'defaultChecked',
   'disabled',
@@ -289,7 +307,7 @@ export const c17: Keys<typeof Checkbox>[] = [
   'onBlur',
   'onFocus',
 ]
-export const c18: Keys<typeof Checkbox.Group>[] = [
+export const c19: Keys<typeof Checkbox.Group>[] = [
   'defaultValue',
   'disabled',
   'name',
@@ -297,7 +315,7 @@ export const c18: Keys<typeof Checkbox.Group>[] = [
   'value',
   'onChange',
 ]
-export const c19: Keys<typeof Col>[] = [
+export const c20: Keys<typeof Col>[] = [
   'flex',
   'offset',
   'order',
@@ -312,7 +330,7 @@ export const c19: Keys<typeof Col>[] = [
   'xxl',
   'xxxl',
 ]
-export const c20: Keys<typeof Collapse>[] = [
+export const c21: Keys<typeof Collapse>[] = [
   'accordion',
   'activeKey',
   'bordered',
@@ -326,7 +344,7 @@ export const c20: Keys<typeof Collapse>[] = [
   'items',
   'onChange',
 ]
-export const c21: Keys<typeof ColorPicker>[] = [
+export const c22: Keys<typeof ColorPicker>[] = [
   'allowClear',
   'arrow',
   'defaultValue',
@@ -351,7 +369,7 @@ export const c21: Keys<typeof ColorPicker>[] = [
   'onOpenChange',
   'onClear',
 ]
-export const c22: Keys<typeof DatePicker>[] = [
+export const c23: Keys<typeof DatePicker>[] = [
   'allowClear',
   'components',
   'defaultOpen',
@@ -390,7 +408,7 @@ export const c22: Keys<typeof DatePicker>[] = [
   'onPanelChange',
   'onOk',
 ]
-export const c23: Keys<typeof DatePicker.RangePicker>[] = [
+export const c24: Keys<typeof DatePicker.RangePicker>[] = [
   'allowEmpty',
   'disabled',
   'format',
@@ -401,7 +419,7 @@ export const c23: Keys<typeof DatePicker.RangePicker>[] = [
   'onFocus',
   'onBlur',
 ]
-export const c24: Keys<typeof Descriptions>[] = [
+export const c25: Keys<typeof Descriptions>[] = [
   'bordered',
   'colon',
   'column',
@@ -411,7 +429,7 @@ export const c24: Keys<typeof Descriptions>[] = [
   'size',
   'title',
 ]
-export const c25: Keys<typeof Divider>[] = [
+export const c26: Keys<typeof Divider>[] = [
   'dashed',
   'orientation',
   'plain',
@@ -420,7 +438,7 @@ export const c25: Keys<typeof Divider>[] = [
   'variant',
   'vertical',
 ]
-export const c26: Keys<typeof Drawer>[] = [
+export const c27: Keys<typeof Drawer>[] = [
   'afterOpenChange',
   'closable',
   'destroyOnHidden',
@@ -444,7 +462,7 @@ export const c26: Keys<typeof Drawer>[] = [
   'drawerRender',
   'onClose',
 ]
-export const c27: Keys<typeof Dropdown>[] = [
+export const c28: Keys<typeof Dropdown>[] = [
   'arrow',
   'autoAdjustOverflow',
   'disabled',
@@ -457,8 +475,8 @@ export const c27: Keys<typeof Dropdown>[] = [
   'open',
   'onOpenChange',
 ]
-export const c28: Keys<typeof Empty>[] = ['description', 'image']
-export const c29: Keys<typeof Flex>[] = [
+export const c29: Keys<typeof Empty>[] = ['description', 'image']
+export const c30: Keys<typeof Flex>[] = [
   'vertical',
   'wrap',
   'justify',
@@ -468,7 +486,7 @@ export const c29: Keys<typeof Flex>[] = [
   'component',
   'orientation',
 ]
-export const c30: Keys<typeof FloatButton>[] = [
+export const c31: Keys<typeof FloatButton>[] = [
   'icon',
   'content',
   'tooltip',
@@ -481,14 +499,14 @@ export const c30: Keys<typeof FloatButton>[] = [
   'disabled',
   'onClick',
 ]
-export const c31: Keys<typeof FloatButton.BackTop>[] = [
+export const c32: Keys<typeof FloatButton.BackTop>[] = [
   'duration',
   'showProgress',
   'target',
   'visibilityHeight',
   'onClick',
 ]
-export const c32: Keys<typeof FloatButton.Group>[] = [
+export const c33: Keys<typeof FloatButton.Group>[] = [
   'shape',
   'trigger',
   'open',
@@ -497,7 +515,7 @@ export const c32: Keys<typeof FloatButton.Group>[] = [
   'onOpenChange',
   'onClick',
 ]
-export const c33: Keys<typeof Form>[] = [
+export const c34: Keys<typeof Form>[] = [
   'colon',
   'disabled',
   'component',
@@ -525,7 +543,7 @@ export const c33: Keys<typeof Form>[] = [
   'onFinishFailed',
   'onValuesChange',
 ]
-export const c34: Keys<typeof Form.Item>[] = [
+export const c35: Keys<typeof Form.Item>[] = [
   'colon',
   'dependencies',
   'extra',
@@ -557,7 +575,14 @@ export const c34: Keys<typeof Form.Item>[] = [
   'wrapperCol',
   'layout',
 ]
-export const c35: Keys<typeof Image>[] = [
+export const c36: Keys<typeof Icon>[] = [
+  'type',
+  'rotate',
+  'spin',
+  'twoToneColor',
+  'onClick',
+]
+export const c37: Keys<typeof Image>[] = [
   'alt',
   'fallback',
   'height',
@@ -567,12 +592,12 @@ export const c35: Keys<typeof Image>[] = [
   'width',
   'onError',
 ]
-export const c36: Keys<typeof Image.PreviewGroup>[] = [
+export const c38: Keys<typeof Image.PreviewGroup>[] = [
   'fallback',
   'items',
   'preview',
 ]
-export const c37: Keys<typeof Input>[] = [
+export const c39: Keys<typeof Input>[] = [
   'allowClear',
   'count',
   'defaultValue',
@@ -592,7 +617,7 @@ export const c37: Keys<typeof Input>[] = [
   'onPressEnter',
   'onClear',
 ]
-export const c38: Keys<typeof Input.OTP>[] = [
+export const c40: Keys<typeof Input.OTP>[] = [
   'autoComplete',
   'defaultValue',
   'disabled',
@@ -607,13 +632,13 @@ export const c38: Keys<typeof Input.OTP>[] = [
   'onChange',
   'onInput',
 ]
-export const c39: Keys<typeof Input.Password>[] = [
+export const c41: Keys<typeof Input.Password>[] = [
   'iconRender',
   'variant',
   'visibilityToggle',
   'placeholder',
 ]
-export const c40: Keys<typeof Input.Search>[] = [
+export const c42: Keys<typeof Input.Search>[] = [
   'enterButton',
   'loading',
   'searchIcon',
@@ -621,8 +646,8 @@ export const c40: Keys<typeof Input.Search>[] = [
   'placeholder',
   'onSearch',
 ]
-export const c41: Keys<typeof Input.TextArea>[] = ['autoSize', 'placeholder']
-export const c42: Keys<typeof InputNumber>[] = [
+export const c43: Keys<typeof Input.TextArea>[] = ['autoSize', 'placeholder']
+export const c44: Keys<typeof InputNumber>[] = [
   'allowClear',
   'changeOnBlur',
   'changeOnWheel',
@@ -652,11 +677,11 @@ export const c42: Keys<typeof InputNumber>[] = [
   'onPressEnter',
   'onStep',
 ]
-export const c43: Keys<typeof Layout>[] = ['hasSider']
-export const c44: Keys<typeof Layout.Content>[] = []
-export const c45: Keys<typeof Layout.Footer>[] = []
-export const c46: Keys<typeof Layout.Header>[] = []
-export const c47: Keys<typeof Layout.Sider>[] = [
+export const c45: Keys<typeof Layout>[] = ['hasSider']
+export const c46: Keys<typeof Layout.Content>[] = []
+export const c47: Keys<typeof Layout.Footer>[] = []
+export const c48: Keys<typeof Layout.Header>[] = []
+export const c49: Keys<typeof Layout.Sider>[] = [
   'breakpoint',
   'collapsed',
   'collapsedWidth',
@@ -670,7 +695,7 @@ export const c47: Keys<typeof Layout.Sider>[] = [
   'onBreakpoint',
   'onCollapse',
 ]
-export const c48: Keys<typeof Listy>[] = [
+export const c50: Keys<typeof Listy>[] = [
   'group',
   'height',
   'itemRender',
@@ -682,7 +707,7 @@ export const c48: Keys<typeof Listy>[] = [
   'virtual',
   'onScroll',
 ]
-export const c49: Keys<typeof Masonry>[] = [
+export const c51: Keys<typeof Masonry>[] = [
   'columns',
   'fresh',
   'gutter',
@@ -690,7 +715,7 @@ export const c49: Keys<typeof Masonry>[] = [
   'itemRender',
   'onLayoutChange',
 ]
-export const c50: Keys<typeof Mentions>[] = [
+export const c52: Keys<typeof Mentions>[] = [
   'allowClear',
   'autoSize',
   'defaultValue',
@@ -718,7 +743,7 @@ export const c50: Keys<typeof Mentions>[] = [
   'onSelect',
   'onPopupScroll',
 ]
-export const c51: Keys<typeof Menu>[] = [
+export const c53: Keys<typeof Menu>[] = [
   'defaultOpenKeys',
   'defaultSelectedKeys',
   'expandIcon',
@@ -743,7 +768,7 @@ export const c51: Keys<typeof Menu>[] = [
   'onOpenChange',
   'onSelect',
 ]
-export const c52: Keys<typeof Modal>[] = [
+export const c54: Keys<typeof Modal>[] = [
   'afterClose',
   'cancelButtonProps',
   'cancelText',
@@ -773,7 +798,7 @@ export const c52: Keys<typeof Modal>[] = [
   'onCancel',
   'onOk',
 ]
-export const c53: Keys<typeof Pagination>[] = [
+export const c55: Keys<typeof Pagination>[] = [
   'align',
   'components',
   'current',
@@ -797,7 +822,7 @@ export const c53: Keys<typeof Pagination>[] = [
   'onChange',
   'onShowSizeChange',
 ]
-export const c54: Keys<typeof Popconfirm>[] = [
+export const c56: Keys<typeof Popconfirm>[] = [
   'cancelButtonProps',
   'cancelText',
   'disabled',
@@ -812,8 +837,8 @@ export const c54: Keys<typeof Popconfirm>[] = [
   'onConfirm',
   'onPopupClick',
 ]
-export const c55: Keys<typeof Popover>[] = ['content', 'title']
-export const c56: Keys<typeof Progress>[] = [
+export const c57: Keys<typeof Popover>[] = ['content', 'title']
+export const c58: Keys<typeof Progress>[] = [
   'format',
   'percent',
   'railColor',
@@ -824,8 +849,14 @@ export const c56: Keys<typeof Progress>[] = [
   'success',
   'type',
   'size',
+  'steps',
+  'rounding',
+  'percentPosition',
+  'strokeWidth',
+  'gapDegree',
+  'gapPlacement',
 ]
-export const c57: Keys<typeof QRCode>[] = [
+export const c59: Keys<typeof QRCode>[] = [
   'value',
   'type',
   'icon',
@@ -840,19 +871,19 @@ export const c57: Keys<typeof QRCode>[] = [
   'status',
   'statusRender',
 ]
-export const c58: Keys<typeof Radio>[] = [
+export const c60: Keys<typeof Radio>[] = [
   'checked',
   'defaultChecked',
   'disabled',
   'value',
 ]
-export const c59: Keys<typeof Radio.Button>[] = [
+export const c61: Keys<typeof Radio.Button>[] = [
   'checked',
   'defaultChecked',
   'disabled',
   'value',
 ]
-export const c60: Keys<typeof Radio.Group>[] = [
+export const c62: Keys<typeof Radio.Group>[] = [
   'block',
   'buttonStyle',
   'defaultValue',
@@ -866,7 +897,7 @@ export const c60: Keys<typeof Radio.Group>[] = [
   'vertical',
   'onChange',
 ]
-export const c61: Keys<typeof Rate>[] = [
+export const c63: Keys<typeof Rate>[] = [
   'allowClear',
   'allowHalf',
   'character',
@@ -883,15 +914,15 @@ export const c61: Keys<typeof Rate>[] = [
   'onHoverChange',
   'onKeyDown',
 ]
-export const c62: Keys<typeof Result>[] = [
+export const c64: Keys<typeof Result>[] = [
   'extra',
   'icon',
   'status',
   'subTitle',
   'title',
 ]
-export const c63: Keys<typeof Row>[] = ['align', 'gutter', 'justify', 'wrap']
-export const c64: Keys<typeof Segmented>[] = [
+export const c65: Keys<typeof Row>[] = ['align', 'gutter', 'justify', 'wrap']
+export const c66: Keys<typeof Segmented>[] = [
   'block',
   'defaultValue',
   'disabled',
@@ -904,7 +935,7 @@ export const c64: Keys<typeof Segmented>[] = [
   'name',
   'onChange',
 ]
-export const c65: Keys<typeof Select>[] = [
+export const c67: Keys<typeof Select>[] = [
   'allowClear',
   'autoComplete',
   'defaultActiveFirstOption',
@@ -955,7 +986,7 @@ export const c65: Keys<typeof Select>[] = [
   'onPopupScroll',
   'onSelect',
 ]
-export const c66: Keys<typeof Skeleton>[] = [
+export const c68: Keys<typeof Skeleton>[] = [
   'active',
   'avatar',
   'loading',
@@ -963,15 +994,17 @@ export const c66: Keys<typeof Skeleton>[] = [
   'round',
   'title',
 ]
-export const c67: Keys<typeof Skeleton.Avatar>[] = ['active', 'shape', 'size']
-export const c68: Keys<typeof Skeleton.Button>[] = [
+export const c69: Keys<typeof Skeleton.Avatar>[] = ['active', 'shape', 'size']
+export const c70: Keys<typeof Skeleton.Button>[] = [
   'active',
   'block',
   'shape',
   'size',
 ]
-export const c69: Keys<typeof Skeleton.Input>[] = ['active', 'size']
-export const c70: Keys<typeof Slider>[] = [
+export const c71: Keys<typeof Skeleton.Image>[] = ['active']
+export const c72: Keys<typeof Skeleton.Input>[] = ['active', 'size']
+export const c73: Keys<typeof Skeleton.Node>[] = ['active']
+export const c74: Keys<typeof Slider>[] = [
   'defaultValue',
   'disabled',
   'keyboard',
@@ -990,7 +1023,7 @@ export const c70: Keys<typeof Slider>[] = [
   'onChangeComplete',
   'onChange',
 ]
-export const c71: Keys<typeof Space>[] = [
+export const c75: Keys<typeof Space>[] = [
   'align',
   'orientation',
   'size',
@@ -998,14 +1031,14 @@ export const c71: Keys<typeof Space>[] = [
   'vertical',
   'wrap',
 ]
-export const c72: Keys<typeof Space.Addon>[] = []
-export const c73: Keys<typeof Space.Compact>[] = [
+export const c76: Keys<typeof Space.Addon>[] = []
+export const c77: Keys<typeof Space.Compact>[] = [
   'block',
   'orientation',
   'size',
   'vertical',
 ]
-export const c74: Keys<typeof Spin>[] = [
+export const c78: Keys<typeof Spin>[] = [
   'delay',
   'description',
   'fullscreen',
@@ -1014,7 +1047,7 @@ export const c74: Keys<typeof Spin>[] = [
   'size',
   'spinning',
 ]
-export const c75: Keys<typeof Splitter>[] = [
+export const c79: Keys<typeof Splitter>[] = [
   'collapsible',
   'destroyOnHidden',
   'draggerIcon',
@@ -1027,7 +1060,7 @@ export const c75: Keys<typeof Splitter>[] = [
   'onResizeEnd',
   'onResizeStart',
 ]
-export const c76: Keys<typeof Splitter.Panel>[] = [
+export const c80: Keys<typeof Splitter.Panel>[] = [
   'collapsible',
   'defaultSize',
   'destroyOnHidden',
@@ -1036,7 +1069,7 @@ export const c76: Keys<typeof Splitter.Panel>[] = [
   'resizable',
   'size',
 ]
-export const c77: Keys<typeof Statistic>[] = [
+export const c81: Keys<typeof Statistic>[] = [
   'decimalSeparator',
   'formatter',
   'groupSeparator',
@@ -1047,7 +1080,7 @@ export const c77: Keys<typeof Statistic>[] = [
   'title',
   'value',
 ]
-export const c78: Keys<typeof Statistic.Timer>[] = [
+export const c82: Keys<typeof Statistic.Timer>[] = [
   'type',
   'format',
   'prefix',
@@ -1058,7 +1091,7 @@ export const c78: Keys<typeof Statistic.Timer>[] = [
   'onFinish',
   'onChange',
 ]
-export const c79: Keys<typeof Steps>[] = [
+export const c83: Keys<typeof Steps>[] = [
   'current',
   'iconRender',
   'initial',
@@ -1074,7 +1107,7 @@ export const c79: Keys<typeof Steps>[] = [
   'items',
   'onChange',
 ]
-export const c80: Keys<typeof Switch>[] = [
+export const c84: Keys<typeof Switch>[] = [
   'checked',
   'checkedChildren',
   'defaultChecked',
@@ -1087,7 +1120,7 @@ export const c80: Keys<typeof Switch>[] = [
   'onChange',
   'onClick',
 ]
-export const c81: Keys<typeof Table>[] = [
+export const c85: Keys<typeof Table>[] = [
   'bordered',
   'column',
   'columns',
@@ -1118,7 +1151,7 @@ export const c81: Keys<typeof Table>[] = [
   'onRow',
   'onScroll',
 ]
-export const c82: Keys<typeof Table.Column>[] = [
+export const c86: Keys<typeof Table.Column>[] = [
   'align',
   'colSpan',
   'dataIndex',
@@ -1154,8 +1187,8 @@ export const c82: Keys<typeof Table.Column>[] = [
   'onFilter',
   'onHeaderCell',
 ]
-export const c83: Keys<typeof Table.ColumnGroup>[] = ['title']
-export const c84: Keys<typeof Tabs>[] = [
+export const c87: Keys<typeof Table.ColumnGroup>[] = ['title']
+export const c88: Keys<typeof Tabs>[] = [
   'activeKey',
   'addIcon',
   'animated',
@@ -1179,7 +1212,7 @@ export const c84: Keys<typeof Tabs>[] = [
   'onTabClick',
   'onTabScroll',
 ]
-export const c85: Keys<typeof Tag>[] = [
+export const c89: Keys<typeof Tag>[] = [
   'closable',
   'closeIcon',
   'color',
@@ -1190,12 +1223,12 @@ export const c85: Keys<typeof Tag>[] = [
   'variant',
   'onClose',
 ]
-export const c86: Keys<typeof Tag.CheckableTag>[] = [
+export const c90: Keys<typeof Tag.CheckableTag>[] = [
   'checked',
   'icon',
   'onChange',
 ]
-export const c87: Keys<typeof Tag.CheckableTagGroup>[] = [
+export const c91: Keys<typeof Tag.CheckableTagGroup>[] = [
   'defaultValue',
   'disabled',
   'multiple',
@@ -1203,7 +1236,7 @@ export const c87: Keys<typeof Tag.CheckableTagGroup>[] = [
   'value',
   'onChange',
 ]
-export const c88: Keys<typeof Timeline>[] = [
+export const c92: Keys<typeof Timeline>[] = [
   'items',
   'mode',
   'orientation',
@@ -1211,7 +1244,7 @@ export const c88: Keys<typeof Timeline>[] = [
   'titleSpan',
   'variant',
 ]
-export const c89: Keys<typeof TimePicker>[] = [
+export const c93: Keys<typeof TimePicker>[] = [
   'allowClear',
   'changeOnScroll',
   'components',
@@ -1240,12 +1273,12 @@ export const c89: Keys<typeof TimePicker>[] = [
   'onClear',
   'onOpenChange',
 ]
-export const c90: Keys<typeof TimePicker.RangePicker>[] = [
+export const c94: Keys<typeof TimePicker.RangePicker>[] = [
   'disabledTime',
   'order',
 ]
-export const c91: Keys<typeof Tooltip>[] = ['title', 'color']
-export const c92: Keys<typeof Tour>[] = [
+export const c95: Keys<typeof Tooltip>[] = ['title', 'color']
+export const c96: Keys<typeof Tour>[] = [
   'arrow',
   'closeIcon',
   'disabledInteraction',
@@ -1265,7 +1298,7 @@ export const c92: Keys<typeof Tour>[] = [
   'onFinish',
   'onChange',
 ]
-export const c93: Keys<typeof Transfer>[] = [
+export const c97: Keys<typeof Transfer>[] = [
   'actions',
   'dataSource',
   'disabled',
@@ -1288,7 +1321,7 @@ export const c93: Keys<typeof Transfer>[] = [
   'onSearch',
   'onSelectChange',
 ]
-export const c94: Keys<typeof Tree>[] = [
+export const c98: Keys<typeof Tree>[] = [
   'allowDrop',
   'autoExpandParent',
   'blockNode',
@@ -1333,8 +1366,8 @@ export const c94: Keys<typeof Tree>[] = [
   'onRightClick',
   'onSelect',
 ]
-export const c95: Keys<typeof Tree.DirectoryTree>[] = ['expandAction']
-export const c96: Keys<typeof TreeSelect>[] = [
+export const c99: Keys<typeof Tree.DirectoryTree>[] = ['expandAction']
+export const c100: Keys<typeof TreeSelect>[] = [
   'allowClear',
   'defaultOpen',
   'defaultValue',
@@ -1386,7 +1419,26 @@ export const c96: Keys<typeof TreeSelect>[] = [
   'onSelect',
   'onTreeExpand',
 ]
-export const c97: Keys<typeof Typography.Paragraph>[] = [
+export const c101: Keys<typeof Typography.Link>[] = [
+  'href',
+  'target',
+  'ellipsis',
+  'actions',
+  'code',
+  'copyable',
+  'delete',
+  'disabled',
+  'editable',
+  'italic',
+  'keyboard',
+  'mark',
+  'shimmer',
+  'strong',
+  'type',
+  'underline',
+  'onClick',
+]
+export const c102: Keys<typeof Typography.Paragraph>[] = [
   'actions',
   'code',
   'copyable',
@@ -1402,7 +1454,7 @@ export const c97: Keys<typeof Typography.Paragraph>[] = [
   'underline',
   'onClick',
 ]
-export const c98: Keys<typeof Typography.Text>[] = [
+export const c103: Keys<typeof Typography.Text>[] = [
   'actions',
   'code',
   'copyable',
@@ -1419,7 +1471,7 @@ export const c98: Keys<typeof Typography.Text>[] = [
   'underline',
   'onClick',
 ]
-export const c99: Keys<typeof Typography.Title>[] = [
+export const c104: Keys<typeof Typography.Title>[] = [
   'actions',
   'code',
   'copyable',
@@ -1435,7 +1487,7 @@ export const c99: Keys<typeof Typography.Title>[] = [
   'underline',
   'onClick',
 ]
-export const c100: Keys<typeof Upload>[] = [
+export const c105: Keys<typeof Upload>[] = [
   'accept',
   'action',
   'beforeUpload',
@@ -1467,7 +1519,40 @@ export const c100: Keys<typeof Upload>[] = [
   'onPreview',
   'onRemove',
 ]
-export const c101: Keys<typeof Watermark>[] = [
+export const c106: Keys<typeof Upload.Dragger>[] = [
+  'height',
+  'accept',
+  'action',
+  'beforeUpload',
+  'customRequest',
+  'data',
+  'defaultFileList',
+  'directory',
+  'disabled',
+  'fileList',
+  'headers',
+  'iconRender',
+  'isImageUrl',
+  'itemRender',
+  'listType',
+  'maxCount',
+  'method',
+  'multiple',
+  'name',
+  'openFileDialogOnClick',
+  'pastable',
+  'previewFile',
+  'progress',
+  'showUploadList',
+  'withCredentials',
+  'onChange',
+  'onDrop',
+  'onDownload',
+  'onFocus',
+  'onPreview',
+  'onRemove',
+]
+export const c107: Keys<typeof Watermark>[] = [
   'width',
   'height',
   'inherit',

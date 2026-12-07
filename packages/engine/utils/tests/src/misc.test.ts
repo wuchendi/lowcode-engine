@@ -172,7 +172,15 @@ describe('arrShallowEquals', () => {
 })
 
 describe('executePendingFn', () => {
-  it('should execute the provided function after the specified timeout', async () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('should execute the provided function after the specified timeout', () => {
     // Mock the function to execute
     const fn = vi.fn()
 
@@ -183,13 +191,13 @@ describe('executePendingFn', () => {
     expect(fn).not.toHaveBeenCalled()
 
     // Wait for the specified timeout
-    await new Promise((resolve) => setTimeout(resolve, 100))
+    vi.advanceTimersByTime(100)
 
     // Ensure the function has been called after the timeout
     expect(fn).toHaveBeenCalled()
   })
 
-  it('should execute the provided function with a default timeout if not specified', async () => {
+  it('should execute the provided function with a default timeout if not specified', () => {
     // Mock the function to execute
     const fn = vi.fn()
 
@@ -200,7 +208,7 @@ describe('executePendingFn', () => {
     expect(fn).not.toHaveBeenCalled()
 
     // Wait for the default timeout (2000 milliseconds)
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    vi.advanceTimersByTime(2000)
 
     // Ensure the function has been called after the default timeout
     expect(fn).toHaveBeenCalled()

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (empty); see https://element-plus.org/zh-CN/component/empty.html
 const meta = {
   componentName: 'ElEmpty',
-  title: '空状态',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '空状态',
+    'en-US': 'Empty',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '空状态时的占位提示。',
+    'en-US': 'Placeholder hints for empty states.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/empty.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'empty 组件的图像地址',
-            'en-US': 'image',
+            'en-US': 'Image URL of empty',
           },
-          tip: 'empty 组件的图像地址',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'empty 组件的图像地址',
+            'en-US': 'image URL of empty',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -29,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'empty 组件的图像尺寸',
-            'en-US': 'imageSize',
+            'en-US': 'Image size',
           },
-          tip: 'empty 组件的图像尺寸（宽度）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'empty 组件的图像尺寸（宽度）',
+            'en-US': 'image size (width) of empty',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -42,9 +67,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'empty 组件的描述信息',
-            'en-US': 'description',
+            'en-US': 'Description of empty',
           },
-          tip: 'empty 组件的描述信息',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'empty 组件的描述信息',
+            'en-US': 'description of empty',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -63,7 +92,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '空状态',
+      title: {
+        type: 'i18n',
+        'zh-CN': '空状态',
+        'en-US': 'Empty',
+      },
       screenshot: './screenshots/empty.webp',
       schema: {
         componentName: 'ElEmpty',

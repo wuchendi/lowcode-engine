@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (radio); see https://antdv.com/components/radio-cn
 const meta = {
   componentName: 'ARadioButton',
-  title: '单选框 RadioButton',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '单选框 RadioButton',
+    'en-US': 'Radio RadioButton',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://antdv.com/components/radio-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '自动获取焦点',
             'en-US': 'autofocus',
           },
-          tip: '自动获取焦点',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自动获取焦点',
+            'en-US': 'get focus when component mounted',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,11 +48,14 @@ const meta = {
             'zh-CN': '指定当前是否选中',
             'en-US': 'v-model:checked',
           },
-          tip: '指定当前是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定当前是否选中',
+            'en-US': 'Specifies whether the radio is selected.',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'disabled',
@@ -44,9 +63,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '禁用 Radio',
-            'en-US': 'disabled',
+            'en-US': 'Disable radio',
           },
-          tip: '禁用 Radio',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '禁用 Radio',
+            'en-US': 'Disable radio',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -60,7 +83,12 @@ const meta = {
             'zh-CN': '根据 value 进行比较',
             'en-US': 'value',
           },
-          tip: '根据 value 进行比较，判断是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '根据 value 进行比较，判断是否选中',
+            'en-US':
+              'According to value for comparison, to determine whether the selected',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -72,7 +100,11 @@ const meta = {
       events: [
         {
           name: 'onClick',
-          description: '点击时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时触发',
+            'en-US': 'Triggered on click',
+          },
           template:
             "onClick(event, extParams) {\n  console.log('onClick', event)\n}",
         },
@@ -82,13 +114,17 @@ const meta = {
     },
     component: {
       nestingRule: {
-        parentWhitelist: ['ARadio', 'ARadioGroup'],
+        parentWhitelist: ['ARadioGroup'],
       },
     },
   },
   snippets: [
     {
-      title: '单选框 RadioButton',
+      title: {
+        type: 'i18n',
+        'zh-CN': '单选框 RadioButton',
+        'en-US': 'Radio RadioButton',
+      },
       screenshot: './screenshots/radio-button.webp',
       schema: {
         componentName: 'ARadioButton',

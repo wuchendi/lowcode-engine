@@ -1,11 +1,11 @@
-// @todo 改成 hooks
+// @todo convert to hooks
 
+import { CloseOutlined, LeftOutlined } from '@ant-design/icons'
+import { isTitleConfig } from '@cdlab996/lowcode-utils'
+import classNames from 'classnames'
 import type { ReactNode } from 'react'
 import { Component } from 'react'
-import classNames from 'classnames'
-import { CloseOutlined, LeftOutlined } from '@ant-design/icons'
 import type { Stage as StageWidget } from '../../widget/stage'
-import { isTitleConfig } from '@cdlab996/lowcode-utils'
 
 export const StageDefaultProps = {
   current: false,

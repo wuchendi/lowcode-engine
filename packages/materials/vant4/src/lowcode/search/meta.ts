@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (search); see https://vant-ui.github.io/vant/#/zh-CN/search
 const meta = {
   componentName: 'VanSearch',
-  title: '搜索',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '搜索',
+    'en-US': 'Search',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于搜索场景的输入框组件。',
+    'en-US': 'Input box component for search scenarios.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/search',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前输入的值',
-            'en-US': 'v-model',
+            'en-US': 'Input value',
           },
-          tip: '当前输入的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前输入的值',
+            'en-US': 'Input value',
+          },
         },
         setter: [
           {
@@ -36,9 +57,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '搜索框左侧文本',
-            'en-US': 'label',
+            'en-US': 'Left side label',
           },
-          tip: '搜索框左侧文本',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '搜索框左侧文本',
+            'en-US': 'Left side label',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -51,7 +76,11 @@ const meta = {
             'zh-CN': '名称',
             'en-US': 'name',
           },
-          tip: '名称，作为提交表单时的标识符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '名称，作为提交表单时的标识符',
+            'en-US': 'As the identifier when submitting the form',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -62,9 +91,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '搜索框形状',
-            'en-US': 'shape',
+            'en-US': 'Shape of field',
           },
-          tip: '搜索框形状，可选值为 round',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '搜索框形状，可选值为 round',
+            'en-US': 'Shape of field, can be set to round',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -76,13 +109,17 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '搜索框 id',
-            'en-US': 'id',
+            'en-US': 'Input id',
           },
-          tip: '搜索框 id，同时会设置 label 的 for 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '搜索框 id，同时会设置 label 的 for 属性',
+            'en-US':
+              'Input id, the for attribute of the label also will be set',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
-        defaultValue: 'van-search-n-input',
       },
       {
         name: 'background',
@@ -90,11 +127,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '搜索框外部背景色',
-            'en-US': 'background',
+            'en-US': 'Background color of field',
           },
-          tip: '搜索框外部背景色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '搜索框外部背景色',
+            'en-US': 'Background color of field',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
         defaultValue: '#f2f2f2',
       },
@@ -104,9 +145,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入的最大字符数',
-            'en-US': 'maxlength',
+            'en-US': 'Max length of value',
           },
-          tip: '输入的最大字符数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入的最大字符数',
+            'en-US': 'Max length of value',
+          },
         },
         setter: [
           {
@@ -124,9 +169,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '占位提示文字',
-            'en-US': 'placeholder',
+            'en-US': 'Placeholder',
           },
-          tip: '占位提示文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '占位提示文字',
+            'en-US': 'Placeholder',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -137,9 +186,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否启用清除图标',
-            'en-US': 'clearable',
+            'en-US': 'Whether to be clearable',
           },
-          tip: '是否启用清除图标，点击清除图标后会清空输入框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否启用清除图标，点击清除图标后会清空输入框',
+            'en-US': 'Whether to be clearable',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -151,11 +204,25 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '清除图标名称或图片链接',
-            'en-US': 'clearIcon',
+            'en-US': 'Clear icon name',
           },
-          tip: '清除图标名称或图片链接，等同于 Icon 组件的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '清除图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Clear icon name',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'clear',
       },
@@ -167,7 +234,13 @@ const meta = {
             'zh-CN': '显示清除图标的时机',
             'en-US': 'clearTrigger',
           },
-          tip: '显示清除图标的时机，always 表示输入框不为空时展示，focus 表示输入框聚焦且不为空时展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '显示清除图标的时机，always 表示输入框不为空时展示，focus 表示输入框聚焦且不为空时展示',
+            'en-US':
+              'When to display the clear icon, always means to display the icon when value is not empty, focus means to display the icon when input is focused',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -179,9 +252,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否自动聚焦',
-            'en-US': 'autofocus',
+            'en-US': 'Whether to auto focus',
           },
-          tip: '是否自动聚焦，iOS 系统不支持该属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否自动聚焦，iOS 系统不支持该属性',
+            'en-US': 'Whether to auto focus, unsupported in iOS',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -195,7 +272,11 @@ const meta = {
             'zh-CN': '是否在搜索框右侧显示取消按钮',
             'en-US': 'showAction',
           },
-          tip: '是否在搜索框右侧显示取消按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在搜索框右侧显示取消按钮',
+            'en-US': 'Whether to show right action button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -207,9 +288,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '取消按钮文字',
-            'en-US': 'actionText',
+            'en-US': 'Text of action button',
           },
-          tip: '取消按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮文字',
+            'en-US': 'Text of action button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -220,9 +305,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用输入框',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable field',
           },
-          tip: '是否禁用输入框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用输入框',
+            'en-US': 'Whether to disable field',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -234,9 +323,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否将输入框设为只读状态',
-            'en-US': 'readonly',
+            'en-US': 'Whether to be readonly',
           },
-          tip: '是否将输入框设为只读状态，只读状态下无法输入内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将输入框设为只读状态，只读状态下无法输入内容',
+            'en-US': 'Whether to be readonly',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -250,7 +343,11 @@ const meta = {
             'zh-CN': '是否将输入内容标红',
             'en-US': 'error',
           },
-          tip: '是否将输入内容标红',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将输入内容标红',
+            'en-US': 'Whether to mark the input content in red',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -262,9 +359,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '底部错误提示文案',
-            'en-US': 'errorMessage',
+            'en-US': 'Error message',
           },
-          tip: '底部错误提示文案，为空时不展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '底部错误提示文案，为空时不展示',
+            'en-US': 'Error message',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -275,9 +376,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入内容格式化函数',
-            'en-US': 'formatter',
+            'en-US': 'Input value formatter',
           },
-          tip: '输入内容格式化函数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入内容格式化函数',
+            'en-US': 'Input value formatter',
+          },
         },
         setter: [
           {
@@ -295,9 +400,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '格式化函数触发的时机',
-            'en-US': 'formatTrigger',
+            'en-US': 'When to format value',
           },
-          tip: '格式化函数触发的时机，可选值为 onBlur',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '格式化函数触发的时机，可选值为 onBlur',
+            'en-US': 'When to format value, can be set to onBlur',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -309,9 +418,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框内容对齐方式',
-            'en-US': 'inputAlign',
+            'en-US': 'Text align of field',
           },
-          tip: '输入框内容对齐方式，可选值为 center right',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框内容对齐方式，可选值为 center right',
+            'en-US': 'Text align of field, can be set to center right',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -337,11 +450,26 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框左侧图标名称或图片链接',
-            'en-US': 'leftIcon',
+            'en-US': 'Left icon name',
           },
-          tip: '输入框左侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '输入框左侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Left icon name',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
         defaultValue: 'search',
       },
@@ -351,11 +479,26 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '输入框右侧图标名称或图片链接',
-            'en-US': 'rightIcon',
+            'en-US': 'Right icon name',
           },
-          tip: '输入框右侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '输入框右侧图标名称或图片链接，等同于 Icon 组件的 name 属性',
+            'en-US': 'Right icon name',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'vant',
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -366,7 +509,11 @@ const meta = {
             'zh-CN': 'autocomplete',
             'en-US': 'autocomplete',
           },
-          tip: 'input 标签原生的自动完成属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'input 标签原生的自动完成属性',
+            'en-US': 'autocomplete attribute of native input element',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -377,9 +524,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义左侧内容',
-            'en-US': 'left',
+            'en-US': 'Custom left side content',
           },
-          tip: '自定义左侧内容（搜索框外）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义左侧内容（搜索框外）',
+            'en-US': 'Custom left side content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -395,9 +546,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义右侧内容',
-            'en-US': 'action',
+            'en-US': 'Custom right button',
           },
-          tip: '自定义右侧内容（搜索框外），设置 show-action 属性后展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义右侧内容（搜索框外），设置 show-action 属性后展示',
+            'en-US': 'Custom right button, displayed when show-action is true',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -413,9 +568,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义左侧图标',
-            'en-US': 'left-icon',
+            'en-US': 'Custom left icon',
           },
-          tip: '自定义左侧图标（搜索框内）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义左侧图标（搜索框内）',
+            'en-US': 'Custom left icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -431,9 +590,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义右侧图标',
-            'en-US': 'right-icon',
+            'en-US': 'Custom right icon',
           },
-          tip: '自定义右侧图标（搜索框内）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义右侧图标（搜索框内）',
+            'en-US': 'Custom right icon',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -450,51 +613,83 @@ const meta = {
       events: [
         {
           name: 'onSearch',
-          description: '确定搜索时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '确定搜索时触发',
+            'en-US': 'Emitted when confirming search',
+          },
           template:
-            "onSearch(extParams) {\n  // 确定搜索时触发\n  console.log('onSearch', extParams)\n}",
+            "onSearch(extParams) {\n  // Emitted when confirming search\n  console.log('onSearch', extParams)\n}",
         },
         {
           name: 'onFocus',
-          description: '输入框获得焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框获得焦点时触发',
+            'en-US': 'Emitted when input is focused',
+          },
           template:
-            "onFocus(extParams) {\n  // 输入框获得焦点时触发\n  console.log('onFocus', extParams)\n}",
+            "onFocus(extParams) {\n  // Emitted when input is focused\n  console.log('onFocus', extParams)\n}",
         },
         {
           name: 'onBlur',
-          description: '输入框失去焦点时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '输入框失去焦点时触发',
+            'en-US': 'Emitted when input is blurred',
+          },
           template:
-            "onBlur(extParams) {\n  // 输入框失去焦点时触发\n  console.log('onBlur', extParams)\n}",
+            "onBlur(extParams) {\n  // Emitted when input is blurred\n  console.log('onBlur', extParams)\n}",
         },
         {
           name: 'onClickInput',
-          description: '点击输入区域时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击输入区域时触发',
+            'en-US': 'Emitted when the input is clicked',
+          },
           template:
-            "onClickInput(extParams) {\n  // 点击输入区域时触发\n  console.log('onClickInput', extParams)\n}",
+            "onClickInput(extParams) {\n  // Emitted when the input is clicked\n  console.log('onClickInput', extParams)\n}",
         },
         {
           name: 'onClickLeftIcon',
-          description: '点击左侧图标时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击左侧图标时触发',
+            'en-US': 'Emitted when the left icon is clicked',
+          },
           template:
-            "onClickLeftIcon(extParams) {\n  // 点击左侧图标时触发\n  console.log('onClickLeftIcon', extParams)\n}",
+            "onClickLeftIcon(extParams) {\n  // Emitted when the left icon is clicked\n  console.log('onClickLeftIcon', extParams)\n}",
         },
         {
           name: 'onClickRightIcon',
-          description: '点击右侧图标时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击右侧图标时触发',
+            'en-US': 'Emitted when the right icon is clicked',
+          },
           template:
-            "onClickRightIcon(extParams) {\n  // 点击右侧图标时触发\n  console.log('onClickRightIcon', extParams)\n}",
+            "onClickRightIcon(extParams) {\n  // Emitted when the right icon is clicked\n  console.log('onClickRightIcon', extParams)\n}",
         },
         {
           name: 'onClear',
-          description: '点击清除按钮后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击清除按钮后触发',
+            'en-US': 'Emitted when the clear icon is clicked',
+          },
           template:
-            "onClear(extParams) {\n  // 点击清除按钮后触发\n  console.log('onClear', extParams)\n}",
+            "onClear(extParams) {\n  // Emitted when the clear icon is clicked\n  console.log('onClear', extParams)\n}",
         },
         {
           name: 'onCancel',
-          description: '点击取消按钮时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击取消按钮时触发',
+            'en-US': 'Emitted when the cancel button is clicked',
+          },
           template:
-            "onCancel(extParams) {\n  // 点击取消按钮时触发\n  console.log('onCancel', extParams)\n}",
+            "onCancel(extParams) {\n  // Emitted when the cancel button is clicked\n  console.log('onCancel', extParams)\n}",
         },
       ],
       loop: true,
@@ -504,7 +699,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '搜索',
+      title: {
+        type: 'i18n',
+        'zh-CN': '搜索',
+        'en-US': 'Search',
+      },
       screenshot: './screenshots/search.webp',
       schema: {
         componentName: 'VanSearch',

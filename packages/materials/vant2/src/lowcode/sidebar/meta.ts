@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (sidebar); see https://vant-ui.github.io/vant/v2/#/zh-CN/sidebar
 const meta = {
   componentName: 'VanSidebar',
-  title: '侧边导航',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '侧边导航',
+    'en-US': 'Sidebar',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/v2/#/zh-CN/sidebar',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前导航项的索引',
-            'en-US': 'v-model',
+            'en-US': 'Index of chosen item',
           },
-          tip: '当前导航项的索引',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前导航项的索引',
+            'en-US': 'Index of chosen item',
+          },
         },
         setter: [
           {
@@ -29,7 +45,6 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: '0',
       },
     ],
     supports: {
@@ -38,19 +53,29 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '切换导航项时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '切换导航项时触发',
+            'en-US': 'Emitted when chosen item changed',
+          },
           template:
-            "onChange(extParams) {\n  // 切换导航项时触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted when chosen item changed\n  console.log('onChange', extParams)\n}",
         },
       ],
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '侧边导航',
+      title: {
+        type: 'i18n',
+        'zh-CN': '侧边导航',
+        'en-US': 'Sidebar',
+      },
       screenshot: './screenshots/sidebar.webp',
       schema: {
         componentName: 'VanSidebar',

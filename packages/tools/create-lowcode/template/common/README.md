@@ -1,7 +1,8 @@
 # LowCode materials
 
-Vue components and their [LowCode Engine](https://github.com/alibaba/lowcode-engine)
-metas, built with `@cdlab996/lowcode-material-builder`.
+Vue components and their metas for the
+[lowcode-engine](https://github.com/wuchendi/lowcode-engine) designer, built
+with `@cdlab996/lowcode-material-builder`.
 
 ## Scripts
 

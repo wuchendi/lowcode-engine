@@ -1,58 +1,38 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
 import type {
   IDragon,
   INode,
   ILocateEvent as InnerLocateEvent,
 } from '@cdlab996/lowcode-designer'
-import { dragonSymbol, nodeSymbol } from '../symbols'
-import LocateEvent from './locate-event'
-import { DragObject } from './drag-object'
-import { globalContext } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelDragObject,
   IPublicModelDragon,
-  IPublicModelEditor,
   IPublicModelLocateEvent,
   IPublicModelNode,
   IPublicTypeDragNodeDataObject,
   IPublicTypeDragObject,
 } from '@cdlab996/lowcode-types'
+import { dragonSymbol, nodeSymbol } from '../symbols'
+import { DragObject } from './drag-object'
+import LocateEvent from './locate-event'
 
 export const innerDragonSymbol = Symbol('innerDragonSymbol')
 
 export class Dragon implements IPublicModelDragon {
   private readonly [innerDragonSymbol]: IDragon
 
-  constructor(
-    innerDragon: IDragon,
-    readonly workspaceMode: boolean,
-  ) {
+  constructor(innerDragon: IDragon) {
     this[innerDragonSymbol] = innerDragon
   }
 
   get [dragonSymbol](): IDragon {
-    if (this.workspaceMode) {
-      return this[innerDragonSymbol]
-    }
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    let editor = globalContext.get<IPublicModelEditor>('editor')
-
-    if (workspace.isActive) {
-      editor = workspace.window.editor!
-    }
-
-    const designer = editor.get('designer')
-    return designer.dragon
+    return this[innerDragonSymbol]
   }
 
-  static create(
-    dragon: IDragon | null,
-    workspaceMode: boolean,
-  ): IPublicModelDragon | null {
+  static create(dragon: IDragon | null): IPublicModelDragon | null {
     if (!dragon) {
       return null
     }
-    return new Dragon(dragon, workspaceMode)
+    return new Dragon(dragon)
   }
 
   /**
@@ -63,7 +43,7 @@ export class Dragon implements IPublicModelDragon {
   }
 
   /**
-   * 绑定 dragstart 事件
+   * Bind the dragstart event
    * @param func
    * @returns
    */
@@ -74,7 +54,7 @@ export class Dragon implements IPublicModelDragon {
   }
 
   /**
-   * 绑定 drag 事件
+   * Bind the drag event
    * @param func
    * @returns
    */
@@ -85,7 +65,7 @@ export class Dragon implements IPublicModelDragon {
   }
 
   /**
-   * 绑定 dragend 事件
+   * Bind the dragend event
    * @param func
    * @returns
    */
@@ -102,9 +82,9 @@ export class Dragon implements IPublicModelDragon {
   }
 
   /**
-   * 设置拖拽监听的区域 shell，以及自定义拖拽转换函数 boost
-   * @param shell 拖拽监听的区域
-   * @param boost 拖拽转换函数
+   * Set the drag-listening area shell and a custom drag transform function boost
+   * @param shell the drag-listening area
+   * @param boost the drag transform function
    */
   from(
     shell: Element,
@@ -114,10 +94,10 @@ export class Dragon implements IPublicModelDragon {
   }
 
   /**
-   * boost your dragObject for dragging(flying) 发射拖拽对象
+   * boost your dragObject for dragging(flying)
    *
-   * @param dragObject 拖拽对象
-   * @param boostEvent 拖拽初始时事件
+   * @param dragObject the dragged object
+   * @param boostEvent the event that starts the drag
    */
   boost(
     dragObject: IPublicTypeDragObject,
@@ -137,14 +117,14 @@ export class Dragon implements IPublicModelDragon {
   }
 
   /**
-   * 添加投放感应区
+   * Add a drop sensor
    */
   addSensor(sensor: any): void {
     return this[dragonSymbol].addSensor(sensor)
   }
 
   /**
-   * 移除投放感应
+   * Remove a drop sensor
    */
   removeSensor(sensor: any): void {
     return this[dragonSymbol].removeSensor(sensor)

@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (picker-group); see https://vant-ui.github.io/vant/#/zh-CN/picker-group
 const meta = {
   componentName: 'VanPickerGroup',
-  title: '选择器组',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '选择器组',
+    'en-US': 'PickerGroup',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于结合多个 Picker 选择器组件，在一次交互中完成多个值的选择。',
+    'en-US':
+      'Used to combine multiple Picker components, allow users to select multiple value.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/picker-group',
   devMode: 'proCode',
   configure: {
@@ -15,10 +33,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置当前选中的标签',
-            'en-US': 'v-model:active-tab',
+            'zh-CN': '当前选中的标签',
+            'en-US': 'Index of active tab',
           },
-          tip: '设置当前选中的标签',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置当前选中的标签',
+            'en-US': 'Set index of active tab',
+          },
         },
         setter: [
           {
@@ -29,21 +51,27 @@ const meta = {
           },
         ],
         supportVariable: true,
-        defaultValue: '0',
       },
       {
         name: 'tabs',
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': '设置标签页的标题',
-            'en-US': 'tabs',
+            'zh-CN': '标签页的标题',
+            'en-US': 'Titles of tabs',
           },
-          tip: '设置标签页的标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置标签页的标题',
+            'en-US': 'Titles of tabs',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'StringSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -57,9 +85,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '顶部栏标题',
-            'en-US': 'title',
+            'en-US': 'Toolbar title',
           },
-          tip: '顶部栏标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '顶部栏标题',
+            'en-US': 'Toolbar title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -70,9 +102,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示顶部栏',
-            'en-US': 'showToolbar',
+            'en-US': 'Whether to show toolbar',
           },
-          tip: '是否显示顶部栏',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示顶部栏',
+            'en-US': 'Whether to show toolbar',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -86,7 +122,11 @@ const meta = {
             'zh-CN': '下一步按钮的文字',
             'en-US': 'nextStepText',
           },
-          tip: '下一步按钮的文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '下一步按钮的文字',
+            'en-US': 'Text of next step button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -97,9 +137,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '确认按钮的文字',
-            'en-US': 'confirmButtonText',
+            'en-US': 'Text of confirm button',
           },
-          tip: '确认按钮的文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮的文字',
+            'en-US': 'Text of confirm button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -110,9 +154,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '取消按钮的文字',
-            'en-US': 'cancelButtonText',
+            'en-US': 'Text of cancel button',
           },
-          tip: '取消按钮的文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮的文字',
+            'en-US': 'Text of cancel button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -123,9 +171,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义整个顶部栏的内容',
-            'en-US': 'toolbar',
+            'en-US': 'Custom toolbar content',
           },
-          tip: '自定义整个顶部栏的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义整个顶部栏的内容',
+            'en-US': 'Custom toolbar content',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -141,9 +193,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义确认按钮内容',
-            'en-US': 'confirm',
+            'en-US': 'Custom confirm button text',
           },
-          tip: '自定义确认按钮内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义确认按钮内容',
+            'en-US': 'Custom confirm button text',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -159,9 +215,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义取消按钮内容',
-            'en-US': 'cancel',
+            'en-US': 'Custom cancel button text',
           },
-          tip: '自定义取消按钮内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义取消按钮内容',
+            'en-US': 'Custom cancel button text',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -179,11 +239,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '选择器组',
+      title: {
+        type: 'i18n',
+        'zh-CN': '选择器组',
+        'en-US': 'PickerGroup',
+      },
       screenshot: './screenshots/picker-group.webp',
       schema: {
         componentName: 'VanPickerGroup',

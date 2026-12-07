@@ -1,5 +1,15 @@
 import '../../fixtures/window'
+import {
+  buildFilter,
+  ComponentMeta,
+  ensureAList,
+  isComponentMeta,
+} from '../../../src/component-meta'
 import { Designer } from '../../../src/designer/designer'
+import abcgroup from '../../fixtures/component-metadata/abcgroup'
+import abcitem from '../../fixtures/component-metadata/abcitem'
+import abcnode from '../../fixtures/component-metadata/abcnode'
+import abcoption from '../../fixtures/component-metadata/abcoption'
 import divMeta from '../../fixtures/component-metadata/div'
 import div2Meta from '../../fixtures/component-metadata/div2'
 import div3Meta from '../../fixtures/component-metadata/div3'
@@ -9,17 +19,7 @@ import div7Meta from '../../fixtures/component-metadata/div7'
 import div8Meta from '../../fixtures/component-metadata/div8'
 import div9Meta from '../../fixtures/component-metadata/div9'
 import div10Meta from '../../fixtures/component-metadata/div10'
-import abcgroup from '../../fixtures/component-metadata/abcgroup'
-import abcitem from '../../fixtures/component-metadata/abcitem'
-import abcnode from '../../fixtures/component-metadata/abcnode'
-import abcoption from '../../fixtures/component-metadata/abcoption'
 import page2Meta from '../../fixtures/component-metadata/page2'
-import {
-  buildFilter,
-  ComponentMeta,
-  ensureAList,
-  isComponentMeta,
-} from '../../../src/component-meta'
 
 vi.mock('../../../src/designer/designer', async () => {
   const { ComponentActions } = await import('../../../src/component-actions')
@@ -38,8 +38,8 @@ beforeAll(() => {
   designer = new Designer({} as any)
 })
 
-describe('组件元数据处理', () => {
-  it('构造函数', () => {
+describe('ComponentMeta', () => {
+  it('constructor', () => {
     const meta = new ComponentMeta(designer, divMeta)
     expect(meta.isContainer).toBeTruthy()
     expect(isComponentMeta(meta)).toBeTruthy()
@@ -69,37 +69,37 @@ describe('组件元数据处理', () => {
     expect(mockFn).toHaveBeenCalledTimes(1)
     offFn()
     meta.setMetadata(divMeta)
-    // 不会再触发函数
+    // The function is not called again
     expect(mockFn).toHaveBeenCalledTimes(1)
   })
 
-  it('构造函数 - 兼容场景（title 是个普通对象）', () => {
+  it('constructor: title as a plain object', () => {
     const meta = new ComponentMeta(designer, div2Meta)
     expect(meta.title).toEqual('容器')
   })
 
-  it('构造函数 - 兼容场景（title fallback 到 componentName）', () => {
+  it('constructor: title falls back to componentName', () => {
     const meta = new ComponentMeta(designer, div3Meta)
     expect(meta.title).toEqual('Div')
   })
 
-  it('构造函数 - 兼容场景（configure 是个数组）', () => {
+  it('constructor: configure as an array', () => {
     const meta = new ComponentMeta(designer, div4Meta)
     expect(meta.configure).toEqual(div4Meta.configure)
   })
 
-  it('构造函数 - 兼容场景（没有 configure.component）', () => {
+  it('constructor: no configure.component', () => {
     const meta = new ComponentMeta(designer, div7Meta)
     expect(meta.isContainer).toBeFalsy()
     expect(meta.isModal).toBeFalsy()
   })
 
-  it('构造函数 - 兼容场景（没有 configure）', () => {
+  it('constructor: no configure', () => {
     const meta = new ComponentMeta(designer, div8Meta)
     expect(meta.configure).toEqual([])
   })
 
-  it('构造函数 - 兼容场景（没有 npm）', () => {
+  it('constructor: no npm', () => {
     const meta = new ComponentMeta(designer, div9Meta)
     expect(meta.npm).toBeUndefined()
 
@@ -158,7 +158,7 @@ describe('组件元数据处理', () => {
     const mockNodeDiv = mockNode('Div')
     it('checkNestingUp', () => {
       const meta1 = new ComponentMeta(designer, divMeta)
-      // 没有配置 parentWhitelist，判断默认为 true
+      // Without parentWhitelist the check defaults to true
       expect(meta1.checkNestingUp(mockNodeDiv, mockNodeDiv)).toBeTruthy()
 
       const meta2 = new ComponentMeta(designer, div10Meta)
@@ -168,7 +168,7 @@ describe('组件元数据处理', () => {
 
     it('checkNestingDown', () => {
       const meta1 = new ComponentMeta(designer, divMeta)
-      // 没有配置 childWhitelist，判断默认为 true
+      // Without childWhitelist the check defaults to true
       expect(meta1.checkNestingDown(mockNodeDiv, mockNodeDiv)).toBeTruthy()
 
       const meta2 = new ComponentMeta(designer, div10Meta)
@@ -178,19 +178,7 @@ describe('组件元数据处理', () => {
   })
 })
 
-describe('组件元数据 transducers', () => {
-  it('legacyIssues', () => {
-    const legacyMeta: any = {
-      ...divMeta,
-      devMode: 'procode',
-    }
-    const meta = new ComponentMeta(designer, legacyMeta)
-    const metadata = meta.getMetadata()
-    expect(metadata.devMode).toBe('proCode')
-  })
-})
-
-describe('帮助函数', () => {
+describe('helpers', () => {
   it('ensureAList', () => {
     expect(ensureAList()).toBeNull()
     expect(ensureAList(1)).toBeNull()
@@ -217,8 +205,7 @@ describe('帮助函数', () => {
   it('registerMetadataTransducer', () => {
     expect(
       designer.componentActions.getRegisteredMetadataTransducers(),
-    ).toHaveLength(2)
-    // 插入到 legacy-issues 和 component-defaults 的中间
+    ).toHaveLength(1)
     designer.componentActions.registerMetadataTransducer(
       (metadata) => metadata,
       3,
@@ -226,12 +213,12 @@ describe('帮助函数', () => {
     )
     expect(
       designer.componentActions.getRegisteredMetadataTransducers(),
-    ).toHaveLength(3)
+    ).toHaveLength(2)
 
     designer.componentActions.registerMetadataTransducer((metadata) => metadata)
     expect(
       designer.componentActions.getRegisteredMetadataTransducers(),
-    ).toHaveLength(4)
+    ).toHaveLength(3)
   })
 
   it('modifyBuiltinComponentAction', () => {

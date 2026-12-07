@@ -1,10 +1,10 @@
+import { isESModule, isObject } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeComponentSchema,
   IPublicTypeNpmInfo,
 } from '@cdlab996/lowcode-types'
 import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
-import { isESModule, isObject } from '../shared'
 
 export type ComponentsMapItem =
   | IPublicTypeNpmInfo
@@ -35,13 +35,26 @@ export function componentSchemaOf(
 /** A lower-case name without a library is a native tag. */
 const NATIVE_TAG = /^[a-z][a-z0-9-]*$/
 
+const nativeTags = new Map<string, VueComponent>()
+
+/** The component of a native tag, `undefined` for other names. */
+export function nativeTag(name: string): VueComponent | undefined {
+  if (!NATIVE_TAG.test(name)) return undefined
+  let component = nativeTags.get(name)
+  if (!component) {
+    component = getAdapter().wrapTag(name)
+    nativeTags.set(name, component)
+  }
+  return component
+}
+
 export function accessLibrary(library: string | Record<string, unknown>) {
   if (typeof library !== 'string') {
     return library
   }
   const found = (window as unknown as Record<string, unknown>)[library]
   if (found) return found
-  return NATIVE_TAG.test(library) ? getAdapter().wrapTag(library) : undefined
+  return nativeTag(library)
 }
 
 export function getSubComponent(library: any, paths: string[]) {

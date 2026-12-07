@@ -1,34 +1,21 @@
-import type { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
 import type { Hotkey as InnerHotkey } from '@cdlab996/lowcode-editor-core'
-import { globalContext } from '@cdlab996/lowcode-editor-core'
-import { hotkeySymbol } from '../symbols'
 import type {
   IPublicApiHotkey,
   IPublicTypeDisposable,
   IPublicTypeHotkeyCallback,
   IPublicTypeHotkeyCallbacks,
 } from '@cdlab996/lowcode-types'
+import { hotkeySymbol } from '../symbols'
 
 const innerHotkeySymbol = Symbol('innerHotkey')
 
 export class Hotkey implements IPublicApiHotkey {
   private readonly [innerHotkeySymbol]: InnerHotkey
   get [hotkeySymbol](): InnerHotkey {
-    if (this.workspaceMode) {
-      return this[innerHotkeySymbol]
-    }
-    const workspace = globalContext.get<InnerWorkspace>('workspace')
-    if (workspace.isActive) {
-      return workspace.window.innerHotkey!
-    }
-
     return this[innerHotkeySymbol]
   }
 
-  constructor(
-    hotkey: InnerHotkey,
-    readonly workspaceMode: boolean = false,
-  ) {
+  constructor(hotkey: InnerHotkey) {
     this[innerHotkeySymbol] = hotkey
   }
 
@@ -37,9 +24,9 @@ export class Hotkey implements IPublicApiHotkey {
   }
 
   /**
-   * 绑定快捷键
-   * @param combos 快捷键，格式如：['command + s'] 、['ctrl + shift + s'] 等
-   * @param callback 回调函数
+   * Bind a hotkey
+   * @param combos hotkeys, e.g. ['command + s'], ['ctrl + shift + s']
+   * @param callback callback
    * @param action
    * @returns
    */
@@ -55,8 +42,8 @@ export class Hotkey implements IPublicApiHotkey {
   }
 
   /**
-   * 给指定窗口绑定快捷键
-   * @param window 窗口的 window 对象
+   * Bind hotkeys on the given window
+   * @param window the window object
    */
   mount(window: Window) {
     return this[hotkeySymbol].mount(window)

@@ -1,5 +1,5 @@
 import { DownOutlined, SwapOutlined } from '@ant-design/icons'
-import type { JSExpression } from '@cdlab996/lowcode-types'
+import type { JSExpression } from '@cdlab996/lowcode-protocol'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 import {
   Button,
@@ -20,6 +20,7 @@ import { EditorContext } from '../../utils/editor-context'
 import { generateClassName, safeParse } from '../../utils/misc'
 import { JSONComp } from './json'
 import './param-value.css'
+import { intl } from '../../locale'
 
 enum ParamValueEnum {
   STRING = 'string',
@@ -43,7 +44,8 @@ export interface ParamValueProps {
   style?: React.CSSProperties
   value?: any
   onChange?: (value: any) => void
-  types?: ParamValueType[]
+  /** Optional for callers: filled in by `defaultProps`. */
+  types: ParamValueType[]
 }
 
 export interface ParamValueState {
@@ -56,22 +58,30 @@ function isBoolean(val: boolean | string) {
 }
 
 const TYPE_LABEL_MAP = {
-  string: '字符串',
-  number: '数字',
-  boolean: '布尔',
-  expression: '表达式',
-  jsonstring: '对象字符串',
-  json: '对象',
+  string: intl('TypeString'),
+  number: intl('TypeNumber'),
+  boolean: intl('TypeBoolean'),
+  expression: intl('TypeExpression'),
+  jsonstring: intl('TypeJsonString'),
+  json: intl('TypeJson'),
 }
 
 class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
   static displayName = 'ParamValue'
 
-  static defaultProps = {
-    types: ['string', 'boolean', 'number', 'expression', 'jsonstring', 'json'],
-    className: '',
-    style: {},
-  }
+  static defaultProps: Pick<ParamValueProps, 'types' | 'className' | 'style'> =
+    {
+      types: [
+        'string',
+        'boolean',
+        'number',
+        'expression',
+        'jsonstring',
+        'json',
+      ],
+      className: '',
+      style: {},
+    }
 
   state: ParamValueState = {
     type: 'string',
@@ -96,7 +106,7 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
     return 'string'
   }
 
-  // @todo 需要再 bind 一次？
+  // @todo does this need another bind?
   handleChange = (value: any) => {
     const { type } = this.state
     if (type === 'json') {
@@ -281,7 +291,7 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
             <EditorContext.Consumer>
               {({ setters }) => {
                 const ExpressionSetter = setters?.getSetter('ExpressionSetter')
-                  .component as React.ComponentType<any>
+                  ?.component as React.ComponentType<any>
                 if (!ExpressionSetter) return null
                 return (
                   <ExpressionSetter

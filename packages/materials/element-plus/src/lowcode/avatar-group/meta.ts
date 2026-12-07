@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (avatar); see https://element-plus.org/zh-CN/component/avatar.html
 const meta = {
   componentName: 'ElAvatarGroup',
-  title: '头像 AvatarGroup',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '头像 AvatarGroup',
+    'en-US': 'Avatar AvatarGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/avatar.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,11 @@ const meta = {
             'zh-CN': '控制头像组中的头像大小',
             'en-US': 'size',
           },
-          tip: '控制头像组中的头像大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制头像组中的头像大小',
+            'en-US': 'control the size of avatars in this avatar-group',
+          },
         },
         setter: [
           {
@@ -54,7 +70,11 @@ const meta = {
             'zh-CN': '控制头像组中的头像形状',
             'en-US': 'shape',
           },
-          tip: '控制头像组中的头像形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '控制头像组中的头像形状',
+            'en-US': 'control the shape of avatars in this avatar-group',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -79,9 +99,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否折叠头像',
-            'en-US': 'collapseAvatars',
+            'en-US': 'Whether to collapse avatars',
           },
-          tip: '是否折叠头像',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否折叠头像',
+            'en-US': 'whether to collapse avatars',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -95,7 +119,13 @@ const meta = {
             'zh-CN': 'collapseAvatarsTooltip',
             'en-US': 'collapseAvatarsTooltip',
           },
-          tip: '是否在鼠标悬停折叠头像的文字时显示所有折叠头像。若要使用此功能， collapse-avatars 必须为 true',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '是否在鼠标悬停折叠头像的文字时显示所有折叠头像。若要使用此功能， collapse-avatars 必须为 true',
+            'en-US':
+              'whether show all collapsed avatars when mouse hover text of the collapse-avatar. To use this, collapse-avatars must be true',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -109,7 +139,13 @@ const meta = {
             'zh-CN': 'maxCollapseAvatars',
             'en-US': 'maxCollapseAvatars',
           },
-          tip: '需要显示的头像的最大数量若要使用此功能， collapse-avatars 必须为 true',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '需要显示的头像的最大数量若要使用此功能， collapse-avatars 必须为 true',
+            'en-US':
+              'the max avatars number to be shown. To use this, collapse-avatars must be true',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -121,9 +157,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tooltip 主题',
-            'en-US': 'effect',
+            'en-US': 'Tooltip theme',
           },
-          tip: 'tooltip 主题，内置了 dark / light 两种',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tooltip 主题，内置了 dark / light 两种',
+            'en-US': 'tooltip theme, built-in theme: dark / light',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -149,9 +189,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tooltip 的位置',
-            'en-US': 'placement',
+            'en-US': 'Placement of tooltip',
           },
-          tip: 'tooltip 的位置',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tooltip 的位置',
+            'en-US': 'placement of tooltip',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -219,7 +263,11 @@ const meta = {
             'zh-CN': 'tooltip 的自定义类名',
             'en-US': 'popperClass',
           },
-          tip: 'tooltip 的自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tooltip 的自定义类名',
+            'en-US': 'custom class name for tooltip',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -230,9 +278,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'tooltip 的自定义样式',
-            'en-US': 'popperStyle',
+            'en-US': 'Custom style for tooltip',
           },
-          tip: 'tooltip 的自定义样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'tooltip 的自定义样式',
+            'en-US': 'custom style for tooltip',
+          },
         },
         setter: [
           {
@@ -252,7 +304,11 @@ const meta = {
             'zh-CN': 'collapseClass',
             'en-US': 'collapseClass',
           },
-          tip: 'collapse-avatar 的自定义类名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'collapse-avatar 的自定义类名',
+            'en-US': 'custom class name for the collapse-avatar',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -265,7 +321,11 @@ const meta = {
             'zh-CN': 'collapseStyle',
             'en-US': 'collapseStyle',
           },
-          tip: 'collapse-avatar 的自定义样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'collapse-avatar 的自定义样式',
+            'en-US': 'custom style for the collapse-avatar',
+          },
         },
         setter: [
           {
@@ -285,15 +345,33 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+      noPlaceholder: true,
+    },
   },
   snippets: [
     {
-      title: '头像 AvatarGroup',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '头像 AvatarGroup',
+        'en-US': 'Avatar AvatarGroup',
+      },
+      screenshot: './screenshots/avatar-group.webp',
       schema: {
         componentName: 'ElAvatarGroup',
-        props: {},
+        children: [
+          {
+            componentName: 'ElAvatar',
+            props: {},
+            children: 'A',
+          },
+          {
+            componentName: 'ElAvatar',
+            props: {},
+            children: 'B',
+          },
+        ],
       },
     },
   ],

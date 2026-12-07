@@ -5,8 +5,9 @@ import {
   globalContext,
   Setters as InnerSetters,
 } from '@cdlab996/lowcode-editor-core'
-import type { Project } from '../../../src/project/project'
-import { Workspace as InnerWorkspace } from '@cdlab996/lowcode-workspace'
+import { isNode } from '@cdlab996/lowcode-utils'
+import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { Designer } from '../../../src/designer/designer'
 import { DocumentModel } from '../../../src/document/document-model'
 import {
   comparePosition,
@@ -15,16 +16,13 @@ import {
   Node,
   PositionNO,
 } from '../../../src/document/node/node'
-import { Designer } from '../../../src/designer/designer'
-import formSchema from '../../fixtures/schema/form'
-import divMetadata from '../../fixtures/component-metadata/div'
+import type { Project } from '../../../src/project/project'
 import btnMetadata from '../../fixtures/component-metadata/button'
+import divMetadata from '../../fixtures/component-metadata/div'
 import formMetadata from '../../fixtures/component-metadata/form'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
-import { isNode } from '@cdlab996/lowcode-utils'
-import { Setters } from '@cdlab996/lowcode-shell'
+import formSchema from '../../fixtures/schema/form'
 
-describe('Node 方法测试', () => {
+describe('Node methods', () => {
   let editor: Editor
   let designer: Designer
   let project: Project
@@ -35,10 +33,8 @@ describe('Node 方法测试', () => {
     designer = new Designer({ editor, shellModelFactory })
     project = designer.project
     doc = new DocumentModel(project, formSchema)
-    editor.set('setters', new Setters(new InnerSetters()))
+    editor.set('setters', new InnerSetters())
     !globalContext.has(Editor) && globalContext.register(editor, Editor)
-    !globalContext.has('workspace') &&
-      globalContext.register(new InnerWorkspace(), 'workspace')
   })
 
   afterEach(() => {
@@ -53,7 +49,6 @@ describe('Node 方法测试', () => {
   test('initialChildren returns result of initialChildren function when children is null ', () => {
     const node = new Node(doc, { componentName: 'Button', props: { a: 1 } })
     const result = node.initialChildren(null)
-    // 预期结果是一个空数组
     expect(result).toEqual([])
   })
 
@@ -61,7 +56,6 @@ describe('Node 方法测试', () => {
   test('initialChildren returns result of initialChildren function when children is null ', () => {
     const node = new Node(doc, { componentName: 'Button', props: { a: 1 } })
     const result = node.initialChildren(undefined)
-    // 预期结果是一个空数组
     expect(result).toEqual([])
   })
 
@@ -73,7 +67,6 @@ describe('Node 方法测试', () => {
       { id: 2, name: 'Child 2' },
     ]
     const result = node.initialChildren(childrenArray)
-    // 预期结果是一个数组
     expect(result).toEqual(childrenArray)
   })
 
@@ -82,7 +75,6 @@ describe('Node 方法测试', () => {
     const node = new Node(doc, { componentName: 'Button', props: { a: 1 } })
     const childObject = { id: 1, name: 'Child 1' }
     const result = node.initialChildren(childObject)
-    // 预期结果是一个数组
     expect(result).toEqual([childObject])
   })
 
@@ -91,7 +83,6 @@ describe('Node 方法测试', () => {
     const node = new Node(doc, { componentName: 'Button', props: { a: 1 } })
     const childObject = 0
     const result = node.initialChildren(childObject)
-    // 预期结果是一个数组
     expect(result).toEqual([0])
   })
 
@@ -100,11 +91,38 @@ describe('Node 方法测试', () => {
     const node = new Node(doc, { componentName: 'Button', props: { a: 1 } })
     const childObject = false
     const result = node.initialChildren(childObject)
-    // 预期结果是一个数组
     expect(result).toEqual([false])
   })
 
-  it('condition group', () => {})
+  it('condition group', () => {
+    const firstBtn = doc.getNode('node_k1ow3cbn')!
+    const secondBtn = doc.getNode('node_k1ow3cbp')!
+    expect(firstBtn.conditionGroup).toBeNull()
+
+    firstBtn.setConditionGroup('grp')
+    const group = firstBtn.conditionGroup
+    expect(group?.name).toBe('grp')
+    expect(firstBtn.getExtraProp('conditionGroup', false)?.getValue()).toBe(
+      'grp',
+    )
+
+    // a sibling joining by name reuses the existing group
+    secondBtn.setConditionGroup('grp')
+    expect(secondBtn.conditionGroup).toBe(group)
+    expect(group?.children).toEqual([firstBtn, secondBtn])
+
+    expect(firstBtn.isConditionalVisible()).toBe(true)
+    expect(secondBtn.isConditionalVisible()).toBe(false)
+    secondBtn.setConditionalVisible()
+    expect(firstBtn.isConditionalVisible()).toBe(false)
+    expect(secondBtn.isConditionalVisible()).toBe(true)
+
+    firstBtn.setConditionGroup(null)
+    expect(firstBtn.conditionGroup).toBeNull()
+    expect(firstBtn.isConditionalVisible()).toBeUndefined()
+    expect(group?.children).toEqual([secondBtn])
+    expect(secondBtn.isConditionalVisible()).toBe(true)
+  })
 
   it('getExtraProp / setExtraProp', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
@@ -159,7 +177,7 @@ describe('Node 方法测试', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
     expect(firstBtn.hasLoop()).toBeFalsy()
 
-    // 这里必须用 add，因为 hasLoop 实现的跳过了 stash
+    // Must use add, because hasLoop skips the stash
     firstBtn.props.add([1, 2], '___loop___')
     expect(firstBtn.hasLoop()).toBeTruthy()
 
@@ -176,7 +194,7 @@ describe('Node 方法测试', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
     const form = doc.getNode('node_k1ow3cbo')
 
-    // 不符合条件的节点直接返回
+    // Ineligible nodes return early
     expect(
       firstBtn.replaceChild(form, { componentName: 'Button', props: { x: 1 } }),
     ).toBe(form)
@@ -205,7 +223,7 @@ describe('Node 方法测试', () => {
     expect(firstBtn.getPropValue('size')).toBe('large')
   })
 
-  describe('插入相关方法', () => {
+  describe('insertion methods', () => {
     it('insertBefore / onChildrenChange', () => {
       const firstBtn = doc.getNode('node_k1ow3cbn')!
       const secondBtn = doc.getNode('node_k1ow3cbp')!
@@ -213,7 +231,7 @@ describe('Node 方法测试', () => {
       const mockFn = vi.fn()
       const off = btnParent.onChildrenChange(mockFn)
 
-      // Node 实例
+      // Node instance
       btnParent.insertBefore(
         new Node(doc, { componentName: 'Button', props: { a: 1 } }),
         firstBtn,
@@ -223,7 +241,7 @@ describe('Node 方法测试', () => {
       })
       expect(mockFn).toHaveBeenCalledTimes(1)
 
-      // TODO: 暂时不支持，后面补上
+      // TODO: not supported yet
       // // NodeSchema
       // btnParent.insertBefore({ componentName: 'Button', props: { b: 1 } }, firstBtn);
       // expect(btnParent.children.get(0)?.getProps().export().props).toEqual({ b: 1 });
@@ -242,7 +260,7 @@ describe('Node 方法测试', () => {
       const mockFn = vi.fn()
       const off = btnParent.onChildrenChange(mockFn)
 
-      // Node 实例
+      // Node instance
       btnParent.insertAfter(
         new Node(doc, { componentName: 'Button', props: { a: 1 } }),
         firstBtn,
@@ -319,7 +337,39 @@ describe('Node 方法测试', () => {
     expect(mockFn).not.toHaveBeenCalled()
   })
 
-  it('addSlot / unlinkSlot / removeSlot', () => {})
+  it('addSlot / unlinkSlot / removeSlot', () => {
+    const firstBtn = doc.getNode('node_k1ow3cbn')!
+    const createSlot = (name: string) => {
+      const slot = doc.createNode({ componentName: 'Slot' })
+      slot.setExtraProp('name', name)
+      return slot
+    }
+    expect(firstBtn.hasSlots()).toBeFalsy()
+
+    const slot1 = createSlot('header')
+    firstBtn.addSlot(slot1)
+    expect(firstBtn.slots).toEqual([slot1])
+    expect(firstBtn.hasSlots()).toBeTruthy()
+    expect(slot1.parent).toBe(firstBtn)
+
+    // a slot with the same name replaces the existing one
+    const slot2 = createSlot('header')
+    firstBtn.addSlot(slot2)
+    expect(firstBtn.slots).toEqual([slot2])
+
+    const slot3 = createSlot('footer')
+    firstBtn.addSlot(slot3)
+    expect(firstBtn.slots).toEqual([slot2, slot3])
+
+    firstBtn.unlinkSlot(slot2)
+    expect(firstBtn.slots).toEqual([slot3])
+    expect(firstBtn.unlinkSlot(slot2)).toBe(false)
+
+    expect(firstBtn.removeSlot(slot3)).toBe(true)
+    expect(firstBtn.slots).toEqual([])
+    expect(firstBtn.hasSlots()).toBeFalsy()
+    expect(firstBtn.removeSlot(slot3)).toBe(false)
+  })
 
   it('setProps', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
@@ -338,18 +388,18 @@ describe('Node 方法测试', () => {
   it('title', () => {
     designer.createComponentMeta(btnMetadata)
     const btn = doc.getNode('node_k1ow3cbn')
-    // 从 componentMeta 中获取到 title 值
+    // title from componentMeta
     expect(btn.title).toEqual({
       type: 'i18n',
       'zh-CN': '按钮',
       'en-US': 'Button',
     })
-    // 从 extraProp 中获取值
+    // value from extraProp
     btn.setExtraProp('title', 'hello button')
     expect(btn.title).toBe('hello button')
 
     // btn.props.deleteKey('___title___');
-    // 从 componentMeta descriptor 指向的 key 获取 title
+    // title from the key the componentMeta descriptor points to
     // btn.setPropValue('xTitle', 'title from descriptor')
     // expect(btn.title).toBe('title from descriptor');
   })
@@ -490,7 +540,18 @@ describe('Node 方法测试', () => {
     expect(comparePosition(firstBtn, firstCard)).toBe(PositionNO.BeforeOrAfter)
   })
 
-  it('getZLevelTop', () => {})
+  it('getZLevelTop', () => {
+    // Page > RootContent > Form > Div > Button
+    const firstBtn = doc.getNode('node_k1ow3cbn')!
+    expect(firstBtn.zLevel).toBe(4)
+    expect(firstBtn.getZLevelTop(4)).toBe(firstBtn)
+    expect(firstBtn.getZLevelTop(3)).toBe(doc.getNode('node_k1ow3cbo'))
+    expect(firstBtn.getZLevelTop(2)).toBe(doc.getNode('form'))
+    expect(firstBtn.getZLevelTop(0)).toBe(doc.getNode('page'))
+    expect(firstBtn.getZLevelTop(5)).toBeNull()
+    expect(firstBtn.getZLevelTop(-1)).toBeNull()
+  })
+
   it('propsData', () => {
     expect(new Node(doc, { componentName: 'Leaf' }).propsData).toBeNull()
     expect(new Node(doc, { componentName: 'Fragment' }).propsData).toBeNull()

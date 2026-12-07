@@ -39,7 +39,11 @@ export function createInitPlugin(
           : options.sample.roots
       ) as IPublicTypeRootSchema[]
 
+      let opened = false
       project.onSimulatorRendererReady(() => {
+        // A canvas that reloads shows the open pages, as edited
+        if (opened) return
+        opened = true
         const docs = roots.map((root) => project.openDocument(root))
         const first =
           docs[roots.findIndex((root) => root.componentName !== 'Component')]

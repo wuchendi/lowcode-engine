@@ -1,21 +1,22 @@
-import type { ReactElement } from 'react'
-import { Component, Fragment, PureComponent } from 'react'
-import classNames from 'classnames'
 import {
   computed,
-  globalLocale,
+  intl as intlData,
+  makeObservable,
   observer,
   Title,
-  makeObservable,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeI18nData,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
 import { isI18nData } from '@cdlab996/lowcode-utils'
-import type { DropLocation } from '../../designer'
+import classNames from 'classnames'
+import type { ReactElement } from 'react'
+import { Component, Fragment, PureComponent } from 'react'
 import type { BuiltinSimulatorHost } from '../../builtin-simulator/host'
+import type { DropLocation } from '../../designer'
 import type { INode } from '../../document/node'
+import { intl } from '../../locale'
 
 export class BorderContainerInstance extends PureComponent<{
   title: IPublicTypeTitleContent
@@ -46,11 +47,10 @@ export class BorderContainerInstance extends PureComponent<{
   }
 }
 
-function getTitle(title: string | IPublicTypeI18nData | ReactElement) {
+export function getTitle(title: string | IPublicTypeI18nData | ReactElement) {
   if (typeof title === 'string') return title
   if (isI18nData(title)) {
-    const locale = globalLocale.getLocale() || 'zh-CN'
-    return `将放入到此${title[locale]}`
+    return intl('Drop into {title}', { title: intlData(title) })
   }
   return ''
 }

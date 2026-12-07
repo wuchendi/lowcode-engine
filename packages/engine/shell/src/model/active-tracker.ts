@@ -1,14 +1,14 @@
 import type {
+  ActiveTarget,
+  IActiveTracker as InnerActiveTracker,
+} from '@cdlab996/lowcode-designer'
+import type {
   IPublicModelActiveTracker,
   IPublicModelNode,
   IPublicTypeActiveTarget,
 } from '@cdlab996/lowcode-types'
-import type {
-  ActiveTarget,
-  IActiveTracker as InnerActiveTracker,
-} from '@cdlab996/lowcode-designer'
-import { Node as ShellNode } from './node'
 import { nodeSymbol } from '../symbols'
+import { Node as ShellNode } from './node'
 
 const activeTrackerSymbol = Symbol('activeTracker')
 

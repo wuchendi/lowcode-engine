@@ -25,103 +25,6 @@
   ],
   "components": [
     {
-      "title": "区块",
-      "group": "基础组件",
-      "category": "原生组件",
-      "priority": 902,
-      "componentName": "div",
-      "props": [],
-      "configure": {
-        "supports": {
-          "style": true,
-          "loop": true
-        },
-        "component": {
-          "isContainer": true
-        }
-      },
-      "snippets": [
-        {
-          "screenshot": "/vendor/card.png",
-          "title": "区块",
-          "schema": {
-            "componentName": "div",
-            "children": []
-          }
-        }
-      ]
-    },
-    {
-      "title": "正文",
-      "group": "基础组件",
-      "category": "原生组件",
-      "priority": 901,
-      "componentName": "span",
-      "props": [
-        {
-          "name": "children",
-          "title": "内容",
-          "propType": "string"
-        }
-      ],
-      "configure": {
-        "supports": {
-          "style": true,
-          "loop": false
-        }
-      },
-      "snippets": [
-        {
-          "screenshot": "https://img.alicdn.com/imgextra/i3/O1CN01n5wpxc1bi862KuXFz_!!6000000003498-55-tps-50-50.svg",
-          "title": "正文",
-          "schema": {
-            "componentName": "span",
-            "props": {
-              "children": "文本内容"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "title": "图片",
-      "group": "基础组件",
-      "category": "原生组件",
-      "priority": 900,
-      "componentName": "img",
-      "props": [
-        {
-          "name": "src",
-          "propType": "string",
-          "description": "描述"
-        },
-        {
-          "name": "alt",
-          "propType": "string",
-          "description": "描述"
-        }
-      ],
-      "configure": {
-        "supports": {
-          "style": true,
-          "loop": true
-        }
-      },
-      "snippets": [
-        {
-          "title": "图片",
-          "screenshot": "https://img.alicdn.com/imgextra/i3/O1CN01tnhXhk1GUIFhsXwzA_!!6000000000625-55-tps-56-56.svg",
-          "schema": {
-            "componentName": "img",
-            "props": {
-              "src": "https://img.alicdn.com/imgextra/i2/O1CN01uv6vu822RBCSYLro2_!!6000000007116-55-tps-139-26.svg",
-              "alt": "图片"
-            }
-          }
-        }
-      ]
-    },
-    {
       "title": "页面",
       "componentName": "Page",
       "props": [
@@ -177,7 +80,119 @@
     }
   ],
   "sort": {
-    "groupList": [],
-    "categoryList": []
+    "groupList": [
+      {
+        "type": "i18n",
+        "zh-CN": "Ant Design 组件",
+        "en-US": "Ant Design Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "Element 组件",
+        "en-US": "Element Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "Vant 组件",
+        "en-US": "Vant Components"
+      }
+    ],
+    "categoryList": [
+      {
+        "type": "i18n",
+        "zh-CN": "通用",
+        "en-US": "General"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "基础组件",
+        "en-US": "Basic"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "基础组件",
+        "en-US": "Basic Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "布局",
+        "en-US": "Layout"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "导航",
+        "en-US": "Navigation"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "导航组件",
+        "en-US": "Navigation"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "导航组件",
+        "en-US": "Navigation Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "数据录入",
+        "en-US": "Data Entry"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "表单组件",
+        "en-US": "Form"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "表单组件",
+        "en-US": "Form Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "数据展示",
+        "en-US": "Data Display"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "数据展示",
+        "en-US": "Data"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "展示组件",
+        "en-US": "Display Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "反馈",
+        "en-US": "Feedback"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "反馈组件",
+        "en-US": "Feedback"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "反馈组件",
+        "en-US": "Action Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "业务组件",
+        "en-US": "Business Components"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "其他",
+        "en-US": "Other"
+      },
+      {
+        "type": "i18n",
+        "zh-CN": "其他",
+        "en-US": "Others"
+      }
+    ]
   }
 }

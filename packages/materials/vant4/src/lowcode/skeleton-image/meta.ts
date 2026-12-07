@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (skeleton); see https://vant-ui.github.io/vant/#/zh-CN/skeleton
 const meta = {
   componentName: 'VanSkeletonImage',
-  title: '骨架屏 SkeletonImage',
-  group: 'Vant 组件',
-  category: '展示组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '骨架屏 SkeletonImage',
+    'en-US': 'Skeleton SkeletonImage',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '展示组件',
+    'en-US': 'Display Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/skeleton',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片占位图大小',
-            'en-US': 'imageSize',
+            'en-US': 'Size of image placeholder',
           },
-          tip: '图片占位图大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片占位图大小',
+            'en-US': 'Size of image placeholder',
+          },
         },
         setter: [
           {
@@ -37,9 +53,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '图片占位图形状',
-            'en-US': 'imageShape',
+            'en-US': 'Shape of image placeholder',
           },
-          tip: '图片占位图形状，可选值为 square',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '图片占位图形状，可选值为 square',
+            'en-US': 'Shape of image placeholder, can be set to square',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -57,7 +77,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '骨架屏 SkeletonImage',
+      title: {
+        type: 'i18n',
+        'zh-CN': '骨架屏 SkeletonImage',
+        'en-US': 'Skeleton SkeletonImage',
+      },
       screenshot: './screenshots/skeleton-image.webp',
       schema: {
         componentName: 'VanSkeletonImage',

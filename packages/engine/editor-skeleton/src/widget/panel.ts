@@ -1,30 +1,30 @@
-import type { ComponentType, ReactNode } from 'react'
-import { createElement } from 'react'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
   computed,
   createModuleEventBus,
+  getEvent,
   makeObservable,
   observableRef,
 } from '@cdlab996/lowcode-editor-core'
-import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
 import type {
   IPublicTypeHelpTipConfig,
   IPublicTypePanelConfig,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
-import type { WidgetContainer } from './widget-container'
-import { getEvent } from '@cdlab996/lowcode-shell'
+import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
+import type { ComponentType, ReactNode } from 'react'
+import { createElement } from 'react'
 import {
   PanelView,
   TabsPanelView,
   TitledPanelView,
 } from '../components/widget-views'
 import type { ISkeleton } from '../skeleton'
-import { composeTitle } from './utils'
-import type { IWidget } from './widget'
 import type { PanelDock } from './panel-dock'
 import { isPanelDock } from './panel-dock'
+import { composeTitle } from './utils'
+import type { IWidget } from './widget'
+import type { WidgetContainer } from './widget-container'
 
 export class Panel implements IWidget {
   readonly isWidget = true
@@ -200,11 +200,11 @@ export class Panel implements IWidget {
 
   setActive(flag: boolean) {
     if (flag === this._actived) {
-      // TODO: 如果移动到另外一个 container，会有问题
+      // TODO: moving into another container breaks this
       return
     }
     if (flag) {
-      // 对于 Area 的直接 Child，要专门处理 Float & Fixed 分组切换, 其他情况不需要
+      // Direct children of an Area need special handling for Float & Fixed group switching; nothing else does
       if (this.isChildOfFloatArea()) {
         this.skeleton.leftFixedArea.container.unactiveAll()
       } else if (this.isChildOfFixedArea()) {

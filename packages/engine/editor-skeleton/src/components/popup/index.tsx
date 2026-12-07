@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
-import { Component, createContext, PureComponent } from 'react'
-import { Button, ConfigProvider, Flex, Popover } from 'antd'
 import { CloseOutlined } from '@ant-design/icons'
-import { uniqueId } from '@cdlab996/lowcode-utils'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import { uniqueId } from '@cdlab996/lowcode-utils'
+import { Button, ConfigProvider, Flex, Popover } from 'antd'
+import type { ReactNode } from 'react'
+import { Component, createContext, PureComponent } from 'react'
+import { createPortal } from 'react-dom'
 import './style.css'
 
 export interface PopupExtProps {
@@ -29,7 +30,8 @@ export class PopupPipe {
 
   create(props?: PopupExtProps): {
     send: (content: ReactNode, title: ReactNode) => void
-    show: (target: Element) => void
+    show: (target: Element, actionKey?: string) => void
+    close: () => void
   } {
     let sendContent: ReactNode = null
     let sendTitle: ReactNode = null
@@ -58,13 +60,34 @@ export class PopupPipe {
           target,
         )
       },
+      close: () => {
+        if (this.currentId === id) {
+          this.closed()
+          this.emitter.emit('popupclose')
+        }
+      },
     }
   }
 
+  /** The popup closed: content sent from now on waits for the next `show`. */
+  closed() {
+    this.currentId = undefined
+  }
+
   private popup(props: PopupProps, target?: Element) {
+    const id = this.currentId
     Promise.resolve().then(() => {
-      this.emitter.emit('popupchange', props, target)
+      if (this.currentId === id) {
+        this.emitter.emit('popupchange', props, target)
+      }
     })
+  }
+
+  onPopupClose(fn: () => void): () => void {
+    this.emitter.on('popupclose', fn)
+    return () => {
+      this.emitter.removeListener('popupclose', fn)
+    }
   }
 
   onPopupChange(fn: (props: PopupProps, target?: Element) => void): () => void {
@@ -127,6 +150,9 @@ export class PopupContent extends PureComponent<{
   private dispose = (this.context as PopupPipe).onPopupChange(
     (props, target) => {
       const state: StateType = {
+        // Not the options of the content shown before
+        width: undefined,
+        canCloseByOutSideClick: undefined,
         ...props,
         visible: true,
       }
@@ -144,11 +170,18 @@ export class PopupContent extends PureComponent<{
     },
   )
 
+  private disposeClose = (this.context as PopupPipe).onPopupClose(() =>
+    this.setState({ visible: false }),
+  )
+
   componentWillUnmount() {
     this.dispose()
+    this.disposeClose()
+    ;(this.context as PopupPipe).closed()
   }
 
   onClose = () => {
+    ;(this.context as PopupPipe).closed()
     this.setState({
       visible: false,
     })
@@ -180,7 +213,9 @@ export class PopupContent extends PureComponent<{
         document.getElementById(this.props.popupContainer)) ||
       document.body
 
-    return (
+    // Not inside the popup it is opened in, relative to which the browser would
+    // place the fixed placeholder
+    return createPortal(
       <Popover
         open={visible}
         trigger="click"
@@ -233,7 +268,8 @@ export class PopupContent extends PureComponent<{
           className="lc-popup-placeholder"
           style={{ top: pos?.top, left: pos?.left, height: pos?.height }}
         />
-      </Popover>
+      </Popover>,
+      document.body,
     )
   }
 }

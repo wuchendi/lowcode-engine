@@ -1,7 +1,7 @@
 {
   "name": "@cdlab996/lowcode-engine",
   "version": "2.0.0",
-  "description": "LowCode Engine: the public API and the `window.AliLowCodeEngine` bundle.",
+  "description": "LowCode Engine: the public API and the `window.LowCodeEngine` bundle.",
   "keywords": [
     "lowcode",
     "lowcode-engine"
@@ -15,7 +15,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/engine/engine"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
@@ -26,7 +26,6 @@
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
-  "unpkg": "./dist/js/engine-core.js",
   "files": [
     "dist",
     "README.md",
@@ -46,10 +45,10 @@
     "@cdlab996/lowcode-plugin-outline-pane": "workspace:*",
     "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
-    "@cdlab996/lowcode-utils": "workspace:*",
-    "@cdlab996/lowcode-workspace": "workspace:*"
+    "@cdlab996/lowcode-utils": "workspace:*"
   },
   "devDependencies": {
+    "@cdlab996/lowcode-material-builder": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",

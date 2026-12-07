@@ -15,7 +15,7 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/engine/editor-skeleton"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
@@ -39,7 +39,6 @@
   "dependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",
     "@cdlab996/lowcode-editor-core": "workspace:*",
-    "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
     "classnames": "catalog:shared",

@@ -1,8 +1,12 @@
-import type { IPublicTypeComponentAction, IPublicTypePropType } from './'
 import type { IPublicModelNode } from '../model'
+import type {
+  IPublicTypeComponentAction,
+  IPublicTypeI18nData,
+  IPublicTypePropType,
+} from './'
 
 /**
- * 嵌套控制函数
+ * Nesting rule function
  */
 export type IPublicTypeNestingFilter = (
   testNode: any,
@@ -10,111 +14,116 @@ export type IPublicTypeNestingFilter = (
 ) => boolean
 
 /**
- * 嵌套控制
- * 防止错误的节点嵌套，比如 a 嵌套 a, FormField 只能在 Form 容器下，Column 只能在 Table 下等
+ * Nesting rules
+ * Prevent invalid nesting, e.g. a inside a, FormField only inside Form, Column only inside Table
  */
 export interface IPublicTypeNestingRule {
   /**
-   * 子级白名单
+   * Allowed children
    */
   childWhitelist?: string[] | string | RegExp | IPublicTypeNestingFilter
 
   /**
-   * 父级白名单
+   * Allowed parents
    */
   parentWhitelist?: string[] | string | RegExp | IPublicTypeNestingFilter
 
   /**
-   * 后裔白名单
+   * Allowed descendants
    */
   descendantWhitelist?: string[] | string | RegExp | IPublicTypeNestingFilter
 
   /**
-   * 后裔黑名单
+   * Disallowed descendants
    */
   descendantBlacklist?: string[] | string | RegExp | IPublicTypeNestingFilter
 
   /**
-   * 祖先白名单 可用来做区域高亮
+   * Allowed ancestors; can be used for area highlighting
    */
   ancestorWhitelist?: string[] | string | RegExp | IPublicTypeNestingFilter
 }
 
 /**
- * 组件能力配置
+ * Component capability config
  */
 export interface IPublicTypeComponentConfigure {
   /**
-   * 是否容器组件
+   * Whether this is a container component
    */
   isContainer?: boolean
 
   /**
-   * 组件是否带浮层，浮层组件拖入设计器时会遮挡画布区域，此时应当辅助一些交互以防止阻挡
+   * A container the Vue canvas renders no placeholder into when it is empty: the component reads every child as data, or shows something else without children
+   */
+  noPlaceholder?: boolean
+
+  /**
+   * Whether the component has an overlay; an overlay dropped into the designer covers the canvas, so extra interaction is needed to avoid blocking it
    */
   isModal?: boolean
 
   /**
-   * 是否存在渲染的根节点
+   * Whether a rendered root node exists
    */
   isNullNode?: boolean
 
   /**
-   * 组件树描述信息
+   * Component tree description
    */
   descriptor?: string
 
   /**
-   * 嵌套控制：防止错误的节点嵌套
-   * 比如 a 嵌套 a, FormField 只能在 Form 容器下，Column 只能在 Table 下等
+   * Nesting rules: prevent invalid nesting
+   * e.g. a inside a, FormField only inside Form, Column only inside Table
    */
   nestingRule?: IPublicTypeNestingRule
 
   /**
-   * 是否是最小渲染单元
-   * 最小渲染单元下的组件渲染和更新都从单元的根节点开始渲染和更新。如果嵌套了多层最小渲染单元，渲染会从最外层的最小渲染单元开始渲染。
+   * Whether this is a minimal render unit
+   * Components inside a minimal render unit render and update from the unit's root node. With nested units, rendering starts from the outermost one.
    */
   isMinimalRenderUnit?: boolean
 
   /**
-   * 组件选中框的 cssSelector
+   * cssSelector of the component selection box
    */
   rootSelector?: string
 
   /**
-   * 禁用的行为，可以为 `'copy'`, `'move'`, `'remove'` 或它们组成的数组
+   * Disabled behaviors: `'copy'`, `'move'`, `'remove'`, or an array of them
    */
   disableBehaviors?: string[] | string
 
   /**
-   * 用于详细配置上述操作项的内容
+   * Detailed config for the actions above
    */
   actions?: IPublicTypeComponentAction[]
 }
 
 // thinkof Array
 /**
- * Live Text Editing（如果 children 内容是纯文本，支持双击直接编辑）的可配置项目
+ * Config for Live Text Editing (when children is plain text, double-click to edit it in place)
  */
 export interface IPublicTypeLiveTextEditingConfig {
   /**
-   * @todo 待补充文档
+   * @todo add docs
    */
   propTarget: string
 
   /**
-   * @todo 待补充文档
+   * @todo add docs
    */
   selector?: string
 
   /**
-   * 编辑模式 纯文本 | 段落编辑 | 文章编辑（默认纯文本，无跟随工具条）
+   * Edit mode: plain text | paragraph | article (defaults to plain text, without a floating toolbar)
    * @default 'plaintext'
    */
   mode?: 'plaintext' | 'paragraph' | 'article'
 
   /**
-   * 从 contentEditable 获取内容并设置到属性
+   * Read content from contentEditable and set it to the prop
    */
   onSaveContent?: (content: string, prop: any) => any
 }
@@ -124,42 +133,42 @@ export type ConfigureSupportEvent = string | ConfigureSupportEventConfig
 export interface ConfigureSupportEventConfig {
   name: string
   propType?: IPublicTypePropType
-  description?: string
+  description?: string | IPublicTypeI18nData
   template?: string
 }
 
 /**
- * 通用扩展面板支持性配置
+ * Common extension panel support config
  */
 export interface ConfigureSupport {
   /**
-   * 支持事件列表
+   * Supported events
    */
   events?: ConfigureSupportEvent[]
 
   /**
-   * 支持 className 设置
+   * Supports className
    */
   className?: boolean
 
   /**
-   * 支持样式设置
+   * Supports style
    */
   style?: boolean
 
   /**
-   * 支持生命周期设置
+   * Supports lifecycles
    */
   lifecycles?: any[]
 
   // general?: boolean;
   /**
-   * 支持循环设置
+   * Supports loops
    */
   loop?: boolean
 
   /**
-   * 支持条件式渲染设置
+   * Supports conditional rendering
    */
   condition?: boolean
 }
@@ -169,7 +178,7 @@ export interface ConfigureSupport {
  */
 
 /**
- * 配置 callbacks 可捕获引擎抛出的一些事件，例如 onNodeAdd、onResize 等
+ * Callbacks that capture events emitted by the engine, e.g. onNodeAdd, onResize
  */
 export interface IPublicTypeCallbacks {
   // hooks
@@ -179,10 +188,10 @@ export interface IPublicTypeCallbacks {
   // onLocateHook?: (e: any, currentNode: any) => any;
   // onAcceptHook?: (currentNode: any, locationData: any) => any;
   onMoveHook?: (currentNode: IPublicModelNode) => boolean
-  // thinkof 限制性拖拽
+  // thinkof restricted dragging
   onHoverHook?: (currentNode: IPublicModelNode) => boolean
 
-  /** 选中 hook，如果返回值是 false，可以控制组件不可被选中 */
+  /** Select hook; return false to make the component unselectable */
   onSelectHook?: (currentNode: IPublicModelNode) => boolean
   onChildMoveHook?: (
     childNode: IPublicModelNode,

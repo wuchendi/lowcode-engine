@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (select); see https://1x.antdv.com/components/select-cn/
 const meta = {
   componentName: 'ASelectOption',
-  title: '选择器 Option',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '选择器 Option',
+    'en-US': 'Select Option',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://1x.antdv.com/components/select-cn/',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disable this option',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Disable this option',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +48,11 @@ const meta = {
             'zh-CN': '选中该 Option 后',
             'en-US': 'title',
           },
-          tip: '选中该 Option 后，Select 的 title',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中该 Option 后，Select 的 title',
+            'en-US': 'title of Select after select this Option',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -45,7 +65,11 @@ const meta = {
             'zh-CN': '默认根据此属性值进行筛选',
             'en-US': 'value',
           },
-          tip: '默认根据此属性值进行筛选',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '默认根据此属性值进行筛选',
+            'en-US': 'default to filter with this property',
+          },
         },
         setter: [
           {
@@ -73,7 +97,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '选择器 Option',
+      title: {
+        type: 'i18n',
+        'zh-CN': '选择器 Option',
+        'en-US': 'Select Option',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ASelectOption',

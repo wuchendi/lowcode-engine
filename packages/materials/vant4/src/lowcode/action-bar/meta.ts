@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (action-bar); see https://vant-ui.github.io/vant/#/zh-CN/action-bar
 const meta = {
   componentName: 'VanActionBar',
-  title: '动作栏',
-  group: 'Vant 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '动作栏',
+    'en-US': 'ActionBar',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于为页面相关操作提供便捷交互。',
+    'en-US':
+      'Used to provide convenient interaction for page-related operations.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/action-bar',
   devMode: 'proCode',
   configure: {
@@ -18,7 +36,11 @@ const meta = {
             'zh-CN': '是否开启底部安全区适配',
             'en-US': 'safeAreaInsetBottom',
           },
-          tip: '是否开启底部安全区适配',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启底部安全区适配',
+            'en-US': 'Whether to enable bottom safe area adaptation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +54,11 @@ const meta = {
             'zh-CN': 'placeholder',
             'en-US': 'placeholder',
           },
-          tip: '是否在标签位置生成一个等高的占位元素',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否在标签位置生成一个等高的占位元素',
+            'en-US': 'Whether to generate a placeholder element',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -46,11 +72,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '动作栏',
+      title: {
+        type: 'i18n',
+        'zh-CN': '动作栏',
+        'en-US': 'ActionBar',
+      },
       screenshot: './screenshots/action-bar.webp',
       schema: {
         componentName: 'VanActionBar',

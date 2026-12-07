@@ -14,6 +14,7 @@ import './index.css'
 
 export type { ProjectOptions } from './options'
 export * from './runtime'
+export type { BlockCode, BlocksOptions, PresetBlock } from './utils/presets'
 
 /**
  * The project plugins of a designer, to register in this order (the top bar
@@ -45,7 +46,7 @@ export function createProjectPlugins(options: ProjectOptions): ProjectPlugins {
     logo: options.logo ? createLogoPlugin(options.logo) : undefined,
     pages: PagesPlugin,
     lowCodeComponents: LowCodeComponentsPlugin,
-    blocks: createBlocksPlugin(options.runtime),
+    blocks: createBlocksPlugin(options.runtime, options.blocks),
     materials: MaterialsPlugin,
     canvasLocale: CanvasLocalePlugin,
     actions: createActionsPlugin(options, storage),

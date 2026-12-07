@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (color-picker-panel); see https://element-plus.org/zh-CN/component/color-picker-panel.html
 const meta = {
   componentName: 'ElColorPickerPanel',
-  title: '颜色选择器面板 beta',
-  group: 'Element 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '颜色选择器面板 beta',
+    'en-US': 'ColorPickerPanel',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': 'ColorPickerPanel是ColorPicker的核心组件。',
+    'en-US': 'ColorPickerPanel is the core component of ColorPicker.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/color-picker-panel.html',
   devMode: 'proCode',
   configure: {
@@ -15,12 +32,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
-            'en-US': 'v-model',
+            'zh-CN': '绑定值',
+            'en-US': 'Binding value',
           },
-          tip: 'binding value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
-        setter: 'StringSetter',
+        setter: 'ColorSetter',
         supportVariable: true,
       },
       {
@@ -28,10 +49,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'border',
+            'zh-CN': '颜色选择器面板是否有边框',
             'en-US': 'border',
           },
-          tip: 'whether the color picker panel is bordered',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '颜色选择器面板是否有边框',
+            'en-US': 'whether the color picker panel is bordered',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -42,10 +67,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
+            'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: 'whether to disable the color picker',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether to disable the color picker',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -56,10 +85,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'showAlpha',
+            'zh-CN': '是否显示 alpha 滑块',
             'en-US': 'showAlpha',
           },
-          tip: 'whether to display the alpha slider',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示 alpha 滑块',
+            'en-US': 'whether to display the alpha slider',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -71,9 +104,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'colorFormat',
-            'en-US': 'colorFormat',
+            'en-US': 'Color format of v-model',
           },
-          tip: 'color format of v-model',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '写入 v-model 的颜色的格式',
+            'en-US': 'color format of v-model',
+          },
         },
         setter: {
           componentName: 'SelectSetter',
@@ -129,14 +166,21 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'predefine',
-            'en-US': 'predefine',
+            'zh-CN': '预定义颜色',
+            'en-US': 'Predefined color options',
           },
-          tip: 'predefined color options',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '预定义颜色',
+            'en-US': 'predefined color options',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: 'ColorSetter',
+            },
           },
           {
             componentName: 'JsonSetter',
@@ -149,10 +193,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validateEvent',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
-          tip: 'whether to trigger form validation',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否触发表单验证',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -166,7 +214,11 @@ const meta = {
             'zh-CN': 'hueSliderClass',
             'en-US': 'hueSliderClass',
           },
-          tip: 'class names will be passed to hue-slider',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '类名将会传递给 hue-slider',
+            'en-US': 'class names will be passed to hue-slider',
+          },
         },
         setter: [
           {
@@ -186,7 +238,11 @@ const meta = {
             'zh-CN': 'hueSliderStyle',
             'en-US': 'hueSliderStyle',
           },
-          tip: 'styles will be passed to hue-slider',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '样式将会传递给 hue-slider',
+            'en-US': 'styles will be passed to hue-slider',
+          },
         },
         setter: [
           {
@@ -203,10 +259,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footer',
+            'zh-CN': '输入框之后要附加的内容',
             'en-US': 'footer',
           },
-          tip: 'content to append after the Input',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '输入框之后要附加的内容',
+            'en-US': 'content to append after the Input',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -228,7 +288,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '颜色选择器面板 beta',
+      title: {
+        type: 'i18n',
+        'zh-CN': '颜色选择器面板 beta',
+        'en-US': 'ColorPickerPanel',
+      },
       screenshot: './screenshots/color-picker-panel.webp',
       schema: {
         componentName: 'ElColorPickerPanel',

@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (switch); see https://ant.design/components/switch-cn
 const meta = {
   componentName: 'Switch',
-  title: '开关',
-  group: 'Ant Design 组件',
-  category: '数据录入',
+  title: {
+    type: 'i18n',
+    'zh-CN': '开关',
+    'en-US': 'Switch',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '使用开关切换两种状态之间。',
+    'en-US': 'Used to toggle between two states.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据录入',
+    'en-US': 'Data Entry',
+  },
   docUrl: 'https://ant.design/components/switch-cn',
   devMode: 'proCode',
   configure: {
@@ -18,11 +35,14 @@ const meta = {
             'zh-CN': '指定当前是否选中',
             'en-US': 'checked',
           },
-          tip: '指定当前是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定当前是否选中',
+            'en-US': 'Determine whether the Switch is checked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
-        defaultValue: false,
       },
       {
         name: 'checkedChildren',
@@ -32,7 +52,11 @@ const meta = {
             'zh-CN': '选中时的内容',
             'en-US': 'checkedChildren',
           },
-          tip: '选中时的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选中时的内容',
+            'en-US': 'The content to be shown when the state is checked',
+          },
         },
         setter: [
           {
@@ -56,7 +80,11 @@ const meta = {
             'zh-CN': '初始是否选中',
             'en-US': 'defaultChecked',
           },
-          tip: '初始是否选中',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '初始是否选中',
+            'en-US': 'Whether to set the initial state',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -68,9 +96,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'defaultValue',
-            'en-US': 'defaultValue',
+            'en-US': 'Alias for defaultChecked',
           },
-          tip: 'defaultChecked 的别名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'defaultChecked 的别名',
+            'en-US': 'Alias for defaultChecked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -81,9 +113,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用',
-            'en-US': 'disabled',
+            'en-US': 'Disable switch',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'Disable switch',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -95,9 +131,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '加载中的开关',
-            'en-US': 'loading',
+            'en-US': 'Loading state of switch',
           },
-          tip: '加载中的开关',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载中的开关',
+            'en-US': 'Loading state of switch',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -111,9 +151,27 @@ const meta = {
             'zh-CN': '开关大小',
             'en-US': 'size',
           },
-          tip: '开关大小，可选值：medium small',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '开关大小，可选值：medium small',
+            'en-US': 'The size of the Switch, options: medium small',
+          },
         },
-        setter: 'StringSetter',
+        setter: {
+          componentName: 'RadioGroupSetter',
+          props: {
+            options: [
+              {
+                title: 'medium',
+                value: 'medium',
+              },
+              {
+                title: 'small',
+                value: 'small',
+              },
+            ],
+          },
+        },
         supportVariable: true,
         defaultValue: 'medium',
       },
@@ -125,7 +183,11 @@ const meta = {
             'zh-CN': '非选中时的内容',
             'en-US': 'unCheckedChildren',
           },
-          tip: '非选中时的内容',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '非选中时的内容',
+            'en-US': 'The content to be shown when the state is unchecked',
+          },
         },
         setter: [
           {
@@ -147,9 +209,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'checked 的别名',
-            'en-US': 'value',
+            'en-US': 'Alias for checked',
           },
-          tip: 'checked 的别名',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'checked 的别名',
+            'en-US': 'Alias for checked',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -161,15 +227,23 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '变化时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '变化时的回调函数',
+            'en-US': 'Trigger when the checked state is changing',
+          },
           template:
-            "onChange(...args) {\n  // 变化时的回调函数\n  console.log('onChange', ...args)\n}",
+            "onChange(...args) {\n  // Trigger when the checked state is changing\n  console.log('onChange', ...args)\n}",
         },
         {
           name: 'onClick',
-          description: '点击时的回调函数',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击时的回调函数',
+            'en-US': 'Trigger when clicked',
+          },
           template:
-            "onClick(...args) {\n  // 点击时的回调函数\n  console.log('onClick', ...args)\n}",
+            "onClick(...args) {\n  // Trigger when clicked\n  console.log('onClick', ...args)\n}",
         },
       ],
       loop: true,
@@ -179,7 +253,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '开关',
+      title: {
+        type: 'i18n',
+        'zh-CN': '开关',
+        'en-US': 'Switch',
+      },
       screenshot: './screenshots/switch.webp',
       schema: {
         componentName: 'Switch',

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (dropdown); see https://element-plus.org/zh-CN/component/dropdown.html
 const meta = {
   componentName: 'ElDropdownItem',
-  title: '下拉菜单 DropdownItem',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '下拉菜单 DropdownItem',
+    'en-US': 'Dropdown DropdownItem',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/dropdown.html',
   devMode: 'proCode',
   configure: {
@@ -18,7 +30,12 @@ const meta = {
             'zh-CN': 'command',
             'en-US': 'command',
           },
-          tip: '派发到command回调函数的指令参数',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '派发到command回调函数的指令参数',
+            'en-US':
+              "a command to be dispatched to Dropdown's command callback",
+          },
         },
         setter: [
           {
@@ -41,7 +58,11 @@ const meta = {
             'zh-CN': '是否禁用',
             'en-US': 'disabled',
           },
-          tip: '是否禁用',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether the item is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -55,7 +76,11 @@ const meta = {
             'zh-CN': '是否显示分隔符',
             'en-US': 'divided',
           },
-          tip: '是否显示分隔符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示分隔符',
+            'en-US': 'whether a divider is displayed',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -67,11 +92,35 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义图标',
-            'en-US': 'icon',
+            'en-US': 'Custom icon',
           },
-          tip: '自定义图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义图标',
+            'en-US': 'custom icon',
+          },
         },
-        setter: 'StringSetter',
+        setter: [
+          {
+            componentName: 'CIconSetter',
+            props: {
+              library: 'element-plus',
+              component: 'ElSvgIcon',
+              nameProp: 'name',
+              wrapper: 'ElIcon',
+            },
+          },
+          {
+            componentName: 'SlotSetter',
+            initialValue: {
+              type: 'JSSlot',
+              value: [],
+            },
+          },
+          {
+            componentName: 'StringSetter',
+          },
+        ],
         supportVariable: true,
       },
     ],
@@ -90,7 +139,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '下拉菜单 DropdownItem',
+      title: {
+        type: 'i18n',
+        'zh-CN': '下拉菜单 DropdownItem',
+        'en-US': 'Dropdown DropdownItem',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElDropdownItem',

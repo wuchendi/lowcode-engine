@@ -76,16 +76,6 @@
       "javascript": {
         "jsxRuntime": "reactClassic"
       }
-    },
-    {
-      "includes": ["packages/engine/**", "packages/renderer/react*/**"],
-      "assist": {
-        "actions": {
-          "source": {
-            "organizeImports": "off"
-          }
-        }
-      }
     }
   ],
   "files": {

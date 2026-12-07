@@ -2,12 +2,10 @@ import { plugins, setters } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelPluginContext,
   IPublicTypePlugin,
+  IPublicTypePluginRegisterOptions,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumPluginRegisterLevel } from '@cdlab996/lowcode-types'
-import { notification } from 'antd'
-import * as React from 'react'
-import { AppInject } from './appInject'
-import type { InjectOptions } from './utils'
+import { notifyInjected } from './notify'
+import type { InjectedResource, InjectOptions } from './utils'
 import {
   filterPackages,
   getInjectedResource,
@@ -17,27 +15,22 @@ import {
   setInjectServerHost,
 } from './utils'
 
-let injectedPluginConfigMap = null
-let injectedPlugins = []
+let injectedPluginConfigMap: Record<string, IPublicTypePlugin | null> | null =
+  null
+let injectedPlugins: InjectedResource[] = []
 
 export async function getInjectedPlugin(
-  name: string,
-  ctx: IPublicModelPluginContext,
+  name: string | undefined,
   injectOptions?: InjectOptions,
 ) {
   if (!injectedPluginConfigMap) {
-    injectedPluginConfigMap = {}
+    const configMap: Record<string, IPublicTypePlugin | null> = {}
     injectedPlugins = await getInjectedResource('plugin', injectOptions)
-    if (injectedPlugins && injectedPlugins.length > 0) {
-      injectedPlugins.forEach((item: any) => {
-        let pluginName = item.module?.pluginName
-        if (!pluginName) {
-          const config = item.module(ctx)
-          pluginName = config?.name
-        }
-        injectedPluginConfigMap[pluginName] = item.module
-      })
-    }
+    injectedPlugins.forEach((item) => {
+      const plugin: IPublicTypePlugin = item.module
+      configMap[plugin.pluginName] = plugin
+    })
+    injectedPluginConfigMap = configMap
   }
   if (name === undefined) return undefined
   return injectedPluginConfigMap[name]
@@ -55,65 +48,46 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
     }
   }
 
-  if (ctx.registerLevel === IPublicEnumPluginRegisterLevel.Workspace) {
-    return AppInject(ctx, options)
-  }
-
   if (options?.injectServerHost) {
     setInjectServerHost(options.injectServerHost)
   }
 
-  // inject 已有的设计器插件
-  // 覆盖后续的插件注册逻辑，所有只有本插件后面注册的插件才可以支持 inject 逻辑
+  // Inject the already registered designer plugins
+  // Override the subsequent registration logic, so only plugins registered after this one support injection
   const originalRegister = plugins.register
   plugins.register = async function (
     plugin: IPublicTypePlugin,
-    pluginOptions: any,
-    options: any,
+    pluginOptions?: any,
+    registerOptions?: IPublicTypePluginRegisterOptions,
   ) {
-    let pluginName = plugin.pluginName
-    if (!pluginName) {
-      const pluginConfig = plugin(ctx, pluginOptions)
-      // 兼容逻辑
-      pluginName = (pluginConfig as any).name
-    }
+    const { pluginName } = plugin
     const injectedSameNamePlugin = await getInjectedPlugin(
       pluginName,
-      ctx,
       injectOptions,
     )
-    if (injectedSameNamePlugin) {
+    if (injectedSameNamePlugin && injectedPluginConfigMap) {
       injectedPluginConfigMap[pluginName] = null
       return originalRegister.call(
         this,
         injectedSameNamePlugin,
         pluginOptions,
-        options,
+        registerOptions,
       )
-    } else {
-      return originalRegister.call(this, plugin, pluginOptions, options)
     }
+    return originalRegister.call(this, plugin, pluginOptions, registerOptions)
   }
 
   return {
-    // 插件名，注册环境下唯一
-    name: 'LowcodePluginInjectAlt',
-    // 依赖的插件（插件名数组）
-    dep: [],
-    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    // Plugin init function, called right after the engine initializes
     async init() {
-      // inject 新的设计器插件
-      if (injectedPluginConfigMap) {
-        // TODO 改为引擎的 onInit 事件
+      // Inject new designer plugins
+      const configMap = injectedPluginConfigMap
+      if (configMap) {
+        // TODO switch to the engine's onInit event
         setTimeout(async () => {
-          for (const key in injectedPluginConfigMap) {
-            if (injectedPluginConfigMap[key]) {
-              // 这里是兼容新旧两种 API，新版只有 creator 和 options 两个入参，但老版有三个
-              await plugins.register(
-                injectedPluginConfigMap[key],
-                { autoInit: true },
-                { autoInit: true },
-              )
+          for (const plugin of Object.values(configMap)) {
+            if (plugin) {
+              await plugins.register(plugin, undefined, { autoInit: true })
             }
           }
         })
@@ -123,25 +97,16 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
         setters.registerSetter(item.module.displayName, item.module)
       })
       if (injectedPlugins.length > 0 || injectedSetters.length > 0) {
-        notification.success({
-          title: '成功注入以下插件',
-          description: (
-            <div>
-              {injectedPlugins &&
-                injectedPlugins.map((item: any) => (
-                  <p>
-                    设计器插件：<b>{item.name}</b>
-                  </p>
-                ))}
-              {injectedSetters &&
-                injectedSetters.map((item: any) => (
-                  <p>
-                    setter：<b>{item.name}</b>
-                  </p>
-                ))}
-            </div>
-          ),
-        })
+        notifyInjected('injectedPlugins', [
+          ...injectedPlugins.map((item): ['designerPlugin', string] => [
+            'designerPlugin',
+            item.name,
+          ]),
+          ...injectedSetters.map((item): ['setter', string] => [
+            'setter',
+            item.name,
+          ]),
+        ])
       }
     },
   }
@@ -153,12 +118,12 @@ export default Inject
 Inject.meta = {
   dependencies: [],
   preferenceDeclaration: {
-    title: '注入资源的主机地址',
+    title: 'Inject server host',
     properties: [
       {
         key: 'injectServerHost',
         type: 'string',
-        description: '注入资源的主机地址',
+        description: 'Host of the server that serves the injected resources',
       },
     ],
   },

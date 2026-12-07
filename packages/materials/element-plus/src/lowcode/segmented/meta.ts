@@ -3,9 +3,27 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (segmented); see https://element-plus.org/zh-CN/component/segmented.html
 const meta = {
   componentName: 'ElSegmented',
-  title: '分段控制器',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '分段控制器',
+    'en-US': 'Segmented',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于展示多个选项并允许用户选择其中单个选项。',
+    'en-US':
+      'Display multiple options and allow users to select a single option.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/segmented.html',
   devMode: 'proCode',
   configure: {
@@ -15,10 +33,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'v-model',
-            'en-US': 'v-model',
+            'zh-CN': '绑定值',
+            'en-US': 'Binding value',
           },
-          tip: 'binding value',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '绑定值',
+            'en-US': 'binding value',
+          },
         },
         setter: [
           {
@@ -38,12 +60,75 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'options',
-            'en-US': 'options',
+            'zh-CN': '选项的数据',
+            'en-US': 'Data of the options',
           },
-          tip: 'data of the options',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '选项的数据',
+            'en-US': 'data of the options',
+          },
         },
-        setter: 'JsonSetter',
+        setter: [
+          {
+            componentName: 'ArraySetter',
+            props: {
+              itemSetter: {
+                componentName: 'ObjectSetter',
+                initialValue: {
+                  type: 'JSFunction',
+                  value:
+                    '() => ({"label":"选项","value":Math.random().toString(36).slice(2, 8)})',
+                },
+                props: {
+                  config: {
+                    items: [
+                      {
+                        name: 'label',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '文本',
+                          'en-US': 'Label',
+                        },
+                        setter: 'StringSetter',
+                        isRequired: true,
+                      },
+                      {
+                        name: 'value',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '值',
+                          'en-US': 'Value',
+                        },
+                        setter: [
+                          {
+                            componentName: 'StringSetter',
+                          },
+                          {
+                            componentName: 'NumberSetter',
+                          },
+                        ],
+                        isRequired: true,
+                      },
+                      {
+                        name: 'disabled',
+                        title: {
+                          type: 'i18n',
+                          'zh-CN': '是否禁用',
+                          'en-US': 'Disabled',
+                        },
+                        setter: 'BoolSetter',
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          {
+            componentName: 'JsonSetter',
+          },
+        ],
         supportVariable: true,
       },
       {
@@ -51,10 +136,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'props',
-            'en-US': 'props',
+            'zh-CN': '配置选项',
+            'en-US': 'Configuration options',
           },
-          tip: 'configuration options, see the following table',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '配置选项，详见下表',
+            'en-US': 'configuration options, see the following table',
+          },
         },
         setter: 'JsonSetter',
         supportVariable: true,
@@ -64,10 +153,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'size',
-            'en-US': 'size',
+            'zh-CN': '组件大小',
+            'en-US': 'Size of component',
           },
-          tip: 'size of component',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '组件大小',
+            'en-US': 'size of component',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -95,10 +188,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'block',
+            'zh-CN': '撑满父元素宽度',
             'en-US': 'block',
           },
-          tip: 'fit width of parent content',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '撑满父元素宽度',
+            'en-US': 'fit width of parent content',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -109,10 +206,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'disabled',
-            'en-US': 'disabled',
+            'zh-CN': '是否禁用',
+            'en-US': 'Whether segmented is disabled',
           },
-          tip: 'whether segmented is disabled',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用',
+            'en-US': 'whether segmented is disabled',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -123,10 +224,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'validateEvent',
+            'zh-CN': '是否触发表单验证',
             'en-US': 'validateEvent',
           },
-          tip: 'whether to trigger form validation',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否触发表单验证',
+            'en-US': 'whether to trigger form validation',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -137,10 +242,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'name',
-            'en-US': 'name',
+            'zh-CN': '原生 name 属性',
+            'en-US': 'Native name attribute',
           },
-          tip: 'native name attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 name 属性',
+            'en-US': 'native name attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -150,10 +259,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'id',
-            'en-US': 'id',
+            'zh-CN': '原生 id 属性',
+            'en-US': 'Native id attribute',
           },
-          tip: 'native id attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 id 属性',
+            'en-US': 'native id attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -164,9 +277,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ariaLabel',
-            'en-US': 'ariaLabel',
+            'en-US': 'Native aria-label attribute',
           },
-          tip: 'native aria-label attribute',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '原生 aria-label 属性',
+            'en-US': 'native aria-label attribute',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -176,10 +293,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'direction',
-            'en-US': 'direction',
+            'zh-CN': '展示的方向',
+            'en-US': 'Display direction',
           },
-          tip: 'display direction',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '展示的方向',
+            'en-US': 'display direction',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -206,8 +327,12 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description:
-            'triggers when the selected value changes, the param is current selected value',
+          description: {
+            type: 'i18n',
+            'zh-CN': '当所选值更改时触发，参数是当前选中的值',
+            'en-US':
+              'triggers when the selected value changes, the param is current selected value',
+          },
           template:
             "onChange(...args, extParams) {\n  // triggers when the selected value changes, the param is current selected value\n  console.log('onChange', ...args)\n}",
         },
@@ -219,11 +344,18 @@ const meta = {
   },
   snippets: [
     {
-      title: '分段控制器',
-      screenshot: './screenshots/fallback.svg',
+      title: {
+        type: 'i18n',
+        'zh-CN': '分段控制器',
+        'en-US': 'Segmented',
+      },
+      screenshot: './screenshots/segmented.webp',
       schema: {
         componentName: 'ElSegmented',
-        props: {},
+        props: {
+          modelValue: '选项一',
+          options: ['选项一', '选项二'],
+        },
       },
     },
   ],

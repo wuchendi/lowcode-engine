@@ -1,13 +1,13 @@
-import { Pane } from './views/pane'
 import { ApartmentOutlined } from '@ant-design/icons'
 import type {
   IPublicModelDocumentModel,
   IPublicModelPluginContext,
 } from '@cdlab996/lowcode-types'
-import { BackupPaneName, MasterPaneName } from './helper/consts'
-import { TreeMaster } from './controllers/tree-master'
-import { PaneController } from './controllers/pane-controller'
 import { useEffect, useState } from 'react'
+import { PaneController } from './controllers/pane-controller'
+import { TreeMaster } from './controllers/tree-master'
+import { BackupPaneName, MasterPaneName } from './helper/consts'
+import { Pane } from './views/pane'
 
 export function OutlinePaneContext(props: {
   treeMaster?: TreeMaster
@@ -116,7 +116,7 @@ export const OutlinePlugin = (ctx: IPublicModelPluginContext, options: any) => {
         index: 1,
       })
 
-      // 处理 master pane 和 backup pane 切换
+      // Handle switching between the master pane and the backup pane
       const switchPanes = () => {
         const isDragging = canvas.dragon?.dragging
         const hasVisibleTreeBoard =
@@ -177,12 +177,12 @@ export const OutlinePlugin = (ctx: IPublicModelPluginContext, options: any) => {
 OutlinePlugin.meta = {
   eventPrefix: 'OutlinePlugin',
   preferenceDeclaration: {
-    title: '大纲树插件配置',
+    title: 'Outline tree plugin preferences',
     properties: [
       {
         key: 'extraTitle',
         type: 'object',
-        description: '副标题',
+        description: 'Extra title',
       },
     ],
   },

@@ -1,4 +1,4 @@
-import type { JSExpression } from '@cdlab996/lowcode-types'
+import type { JSExpression } from '@cdlab996/lowcode-protocol'
 import _noop from 'lodash/noop'
 import React, { PureComponent } from 'react'
 import { EditorContext } from '../../utils/editor-context'
@@ -28,7 +28,7 @@ export class LowcodeExpressionComp extends PureComponent<LowcodeExpressionProps>
         <EditorContext.Consumer>
           {({ setters }) => {
             const ExpressionSetter = setters?.getSetter('ExpressionSetter')
-              .component as React.ComponentType<any>
+              ?.component as React.ComponentType<any>
             if (!ExpressionSetter) return null
             return (
               <ExpressionSetter

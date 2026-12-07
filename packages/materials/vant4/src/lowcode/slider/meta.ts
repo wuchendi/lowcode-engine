@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the vant docs (slider); see https://vant-ui.github.io/vant/#/zh-CN/slider
 const meta = {
   componentName: 'VanSlider',
-  title: '滑块',
-  group: 'Vant 组件',
-  category: '表单组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '滑块',
+    'en-US': 'Slider',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '滑动输入条，用于在给定的范围内选择一个值。',
+    'en-US': 'Used to select a value within a given range.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Vant 组件',
+    'en-US': 'Vant Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '表单组件',
+    'en-US': 'Form Components',
+  },
   docUrl: 'https://vant-ui.github.io/vant/#/zh-CN/slider',
   devMode: 'proCode',
   configure: {
@@ -16,13 +33,16 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '当前进度百分比',
-            'en-US': 'v-model',
+            'en-US': 'Current value',
           },
-          tip: '当前进度百分比，在双滑块模式下为数组格式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当前进度百分比，在双滑块模式下为数组格式',
+            'en-US': 'Current value',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
-        defaultValue: 0,
       },
       {
         name: 'max',
@@ -30,9 +50,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最大值',
-            'en-US': 'max',
+            'en-US': 'Max value',
           },
-          tip: '最大值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最大值',
+            'en-US': 'Max value',
+          },
         },
         setter: [
           {
@@ -51,9 +75,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '最小值',
-            'en-US': 'min',
+            'en-US': 'Min value',
           },
-          tip: '最小值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '最小值',
+            'en-US': 'Min value',
+          },
         },
         setter: [
           {
@@ -72,9 +100,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '步长',
-            'en-US': 'step',
+            'en-US': 'Step size',
           },
-          tip: '步长',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '步长',
+            'en-US': 'Step size',
+          },
         },
         setter: [
           {
@@ -93,9 +125,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度条高度',
-            'en-US': 'barHeight',
+            'en-US': 'Height of bar',
           },
-          tip: '进度条高度，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条高度，默认单位为 px',
+            'en-US': 'Height of bar',
+          },
         },
         setter: [
           {
@@ -114,9 +150,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '滑块按钮大小',
-            'en-US': 'buttonSize',
+            'en-US': 'Button size',
           },
-          tip: '滑块按钮大小，默认单位为 px',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '滑块按钮大小，默认单位为 px',
+            'en-US': 'Button size',
+          },
         },
         setter: [
           {
@@ -135,9 +175,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度条激活态颜色',
-            'en-US': 'activeColor',
+            'en-US': 'Active color of bar',
           },
-          tip: '进度条激活态颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条激活态颜色',
+            'en-US': 'Active color of bar',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -149,9 +193,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '进度条非激活态颜色',
-            'en-US': 'inactiveColor',
+            'en-US': 'Inactive color of bar',
           },
-          tip: '进度条非激活态颜色',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '进度条非激活态颜色',
+            'en-US': 'Inactive color of bar',
+          },
         },
         setter: 'ColorSetter',
         supportVariable: true,
@@ -165,7 +213,11 @@ const meta = {
             'zh-CN': '是否开启双滑块模式',
             'en-US': 'range',
           },
-          tip: '是否开启双滑块模式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否开启双滑块模式',
+            'en-US': 'Whether to enable dual thumb mode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -177,9 +229,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否将进度条反转',
-            'en-US': 'reverse',
+            'en-US': 'Whether to reverse slider',
           },
-          tip: '是否将进度条反转',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否将进度条反转',
+            'en-US': 'Whether to reverse slider',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -191,9 +247,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否禁用滑块',
-            'en-US': 'disabled',
+            'en-US': 'Whether to disable slider',
           },
-          tip: '是否禁用滑块',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否禁用滑块',
+            'en-US': 'Whether to disable slider',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -205,9 +265,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为只读状态',
-            'en-US': 'readonly',
+            'en-US': 'Whether to be readonly',
           },
-          tip: '是否为只读状态，只读状态下无法修改滑块的值',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为只读状态，只读状态下无法修改滑块的值',
+            'en-US': 'Whether to be readonly',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -221,7 +285,11 @@ const meta = {
             'zh-CN': '是否垂直展示',
             'en-US': 'vertical',
           },
-          tip: '是否垂直展示',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否垂直展示',
+            'en-US': 'Whether to display slider vertically',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -233,9 +301,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '自定义滑块按钮',
-            'en-US': 'button',
+            'en-US': 'Custom button',
           },
-          tip: '自定义滑块按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义滑块按钮',
+            'en-US': 'Custom button',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -253,7 +325,11 @@ const meta = {
             'zh-CN': '自定义左侧滑块按钮',
             'en-US': 'left-button',
           },
-          tip: '自定义左侧滑块按钮（双滑块模式下）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义左侧滑块按钮（双滑块模式下）',
+            'en-US': 'Custom left button in range mode',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -271,7 +347,11 @@ const meta = {
             'zh-CN': '自定义右侧滑块按钮',
             'en-US': 'right-button',
           },
-          tip: '自定义右侧滑块按钮（双滑块模式下）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义右侧滑块按钮（双滑块模式下）',
+            'en-US': 'Custom right button in range mode',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -288,21 +368,33 @@ const meta = {
       events: [
         {
           name: 'onChange',
-          description: '进度变化且结束拖动后触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '进度变化且结束拖动后触发',
+            'en-US': 'Emitted after value changed',
+          },
           template:
-            "onChange(extParams) {\n  // 进度变化且结束拖动后触发\n  console.log('onChange', extParams)\n}",
+            "onChange(extParams) {\n  // Emitted after value changed\n  console.log('onChange', extParams)\n}",
         },
         {
           name: 'onDragStart',
-          description: '开始拖动时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '开始拖动时触发',
+            'en-US': 'Emitted when start dragging',
+          },
           template:
-            "onDragStart(extParams) {\n  // 开始拖动时触发\n  console.log('onDragStart', extParams)\n}",
+            "onDragStart(extParams) {\n  // Emitted when start dragging\n  console.log('onDragStart', extParams)\n}",
         },
         {
           name: 'onDragEnd',
-          description: '结束拖动时触发',
+          description: {
+            type: 'i18n',
+            'zh-CN': '结束拖动时触发',
+            'en-US': 'Emitted when end dragging',
+          },
           template:
-            "onDragEnd(extParams) {\n  // 结束拖动时触发\n  console.log('onDragEnd', extParams)\n}",
+            "onDragEnd(extParams) {\n  // Emitted when end dragging\n  console.log('onDragEnd', extParams)\n}",
         },
       ],
       loop: true,
@@ -312,7 +404,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '滑块',
+      title: {
+        type: 'i18n',
+        'zh-CN': '滑块',
+        'en-US': 'Slider',
+      },
       screenshot: './screenshots/slider.webp',
       schema: {
         componentName: 'VanSlider',

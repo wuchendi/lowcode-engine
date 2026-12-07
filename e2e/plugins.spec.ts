@@ -1,21 +1,31 @@
-import { expect, test } from '@playwright/test'
-import { clearPage, collectErrors, openDesigner } from './designer'
+import {
+  clearPage,
+  collectErrors,
+  expect,
+  isVue,
+  openDesigner,
+  showPanel,
+  test,
+} from './designer'
 
-test('creates a data source in the data source pane', async ({ page }) => {
+test('creates a data source in the data source pane', async ({
+  page,
+  runtime,
+}) => {
   const errors = collectErrors(page)
-  await openDesigner(page, 3)
+  await openDesigner(page, runtime)
   await clearPage(page)
-  await page.evaluate(() =>
-    window.AliLowCodeEngine.skeleton.showPanel('dataSourcePane'),
-  )
+  await showPanel(page, 'dataSourcePane')
   const pane = page.locator('.lowcode-plugin-datasource-pane-container')
   await pane.getByRole('button', { name: '新建' }).hover()
   await page.getByRole('menuitem', { name: 'jsonp' }).click()
 
   const detail = page.locator('.lowcode-plugin-datasource-pane-detail')
   await expect(detail).toContainText('创建数据源 jsonp')
-  // the jsonp type adds its own options to the base form
-  await expect(detail.getByLabel('回调参数名')).toBeVisible()
+  // the jsonp type of the Vue runtimes adds its own options to the base form
+  if (isVue(runtime)) {
+    await expect(detail.getByLabel('回调参数名')).toBeVisible()
+  }
   await detail.getByLabel('数据源 ID').fill('users')
   await detail.getByLabel('请求地址').fill('/api/users')
   // no request from the canvas
@@ -39,8 +49,8 @@ test('creates a data source in the data source pane', async ({ page }) => {
   ).toContainText(['users'])
   const list = await page.evaluate(
     () =>
-      window.AliLowCodeEngine.project.exportSchema().componentsTree[0]
-        .dataSource.list,
+      window.LowCodeEngine.project.exportSchema().componentsTree[0].dataSource
+        .list,
   )
   expect(list.find((item: { id: string }) => item.id === 'users')).toEqual({
     type: 'jsonp',
@@ -70,11 +80,73 @@ test('creates a data source in the data source pane', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('styles the components pane', async ({ page }) => {
-  await openDesigner(page, 3)
-  await page.evaluate(() =>
-    window.AliLowCodeEngine.skeleton.showPanel('componentsPane'),
-  )
+test('resets the exported data sources, not another editor', async ({
+  page,
+  runtime,
+}) => {
+  const errors = collectErrors(page)
+  await openDesigner(page, runtime)
+  await page.evaluate(() => {
+    const doc = window.LowCodeEngine.project.currentDocument
+    doc.importSchema({
+      ...doc.exportSchema(),
+      dataSource: {
+        list: [
+          {
+            type: 'fetch',
+            id: 'users',
+            isInit: false,
+            options: {
+              uri: '/api/users',
+              params: {},
+              method: 'GET',
+              isCors: true,
+              timeout: 5000,
+              headers: {},
+            },
+          },
+        ],
+      },
+    })
+  })
+  /** The texts of the editors in an element. */
+  const texts = (selector: string): Promise<string[]> =>
+    page.evaluate(
+      (selector) =>
+        window.monaco?.editor
+          .getEditors()
+          .filter((item: { getDomNode(): Element }) =>
+            item.getDomNode().closest(selector),
+          )
+          .map((item: { getValue(): string }) => item.getValue()) ?? [],
+      selector,
+    )
+  const source = '.code-editor-pane'
+  await showPanel(page, 'codeEditor')
+  await expect.poll(() => texts(source)).toHaveLength(1)
+  const before = await texts(source)
+
+  await showPanel(page, 'dataSourcePane')
+  const pane = page.locator('.lowcode-plugin-datasource-pane-container')
+  await pane.getByRole('button', { name: '导出' }).click()
+  await pane.getByRole('checkbox').first().click()
+  await pane.getByRole('button', { name: '导出 1 项' }).click()
+  const detail = '.lowcode-plugin-datasource-pane-detail'
+  await expect.poll(async () => (await texts(detail))[0]).toContain('users')
+  const exported = await texts(detail)
+  await page.locator(`${detail} .monaco-editor .view-lines`).click()
+  await page.keyboard.press('Control+End')
+  await page.keyboard.type('typed')
+  await expect.poll(async () => (await texts(detail))[0]).toContain('typed')
+  await page.locator(detail).getByRole('button', { name: '重置' }).click()
+  await expect.poll(() => texts(detail)).toEqual(exported)
+  expect(await texts(source)).toEqual(before)
+  expect(errors).toEqual([])
+})
+
+test('styles the components pane', async ({ page, runtime }) => {
+  await openDesigner(page, runtime)
+  await showPanel(page, 'componentsPane')
   const card = page.locator('.lowcode-component-panel .snippet').first()
   await expect(card).toBeVisible()
   // the plugin's own CSS is loaded: three cards per row

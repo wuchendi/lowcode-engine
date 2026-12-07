@@ -17,13 +17,18 @@
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
     "directory": "packages/tools/material-builder"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
   "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
+    },
+    "./globals": {
+      "types": "./dist/globals.d.mts",
+      "source": "./src/globals.ts",
+      "default": "./dist/globals.mjs"
     }
   },
   "main": "./dist/index.mjs",
@@ -56,6 +61,16 @@
   },
   "publishConfig": {
     "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./globals": {
+        "types": "./dist/globals.d.mts",
+        "default": "./dist/globals.mjs"
+      }
+    },
     "registry": "https://registry.npmjs.org/"
   }
 }

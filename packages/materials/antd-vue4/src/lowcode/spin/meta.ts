@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the ant-design-vue docs (spin); see https://antdv.com/components/spin-cn
 const meta = {
   componentName: 'ASpin',
-  title: '加载中',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '加载中',
+    'en-US': 'Spin',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '用于页面和区块的加载中状态。',
+    'en-US': 'A spinner for displaying loading state of a page or a section.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://antdv.com/components/spin-cn',
   devMode: 'proCode',
   configure: {
@@ -18,7 +35,12 @@ const meta = {
             'zh-CN': '延迟显示加载效果的时间',
             'en-US': 'delay',
           },
-          tip: '延迟显示加载效果的时间（防止闪烁）',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '延迟显示加载效果的时间（防止闪烁）',
+            'en-US':
+              'specifies a delay in milliseconds for loading state (prevent flush)',
+          },
         },
         setter: 'NumberSetter',
         supportVariable: true,
@@ -31,7 +53,11 @@ const meta = {
             'zh-CN': '加载指示符',
             'en-US': 'indicator',
           },
-          tip: '加载指示符',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '加载指示符',
+            'en-US': 'vue node of the spinning indicator',
+          },
         },
         setter: {
           componentName: 'SlotSetter',
@@ -48,9 +74,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '组件大小',
-            'en-US': 'size',
+            'en-US': 'Size of Spin',
           },
-          tip: '组件大小，可选值为 small default large',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '组件大小，可选值为 small default large',
+            'en-US': 'size of Spin, options: small, default and large',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -80,9 +110,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否为加载中状态',
-            'en-US': 'spinning',
+            'en-US': 'Whether Spin is visible',
           },
-          tip: '是否为加载中状态',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否为加载中状态',
+            'en-US': 'whether Spin is visible',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -96,7 +130,11 @@ const meta = {
             'zh-CN': '当作为包裹元素时',
             'en-US': 'tip',
           },
-          tip: '当作为包裹元素时，可以自定义描述文案',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '当作为包裹元素时，可以自定义描述文案',
+            'en-US': 'customize description content when Spin has children',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -109,7 +147,11 @@ const meta = {
             'zh-CN': '包装器的类属性',
             'en-US': 'wrapperClassName',
           },
-          tip: '包装器的类属性',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '包装器的类属性',
+            'en-US': 'className of wrapper when Spin has children',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -122,11 +164,17 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {},
+    component: {
+      isContainer: true,
+    },
   },
   snippets: [
     {
-      title: '加载中',
+      title: {
+        type: 'i18n',
+        'zh-CN': '加载中',
+        'en-US': 'Spin',
+      },
       screenshot: './screenshots/spin.webp',
       schema: {
         componentName: 'ASpin',

@@ -1,5 +1,4 @@
 import 'element-ui/lib/theme-chalk/index.css'
-import packagesInfo from '../package.json'
 
 export {
   Alert as ElAlert,
@@ -11,6 +10,7 @@ export {
   Breadcrumb as ElBreadcrumb,
   BreadcrumbItem as ElBreadcrumbItem,
   Button as ElButton,
+  ButtonGroup as ElButtonGroup,
   Calendar as ElCalendar,
   Card as ElCard,
   Carousel as ElCarousel,
@@ -33,15 +33,18 @@ export {
   Drawer as ElDrawer,
   Dropdown as ElDropdown,
   DropdownItem as ElDropdownItem,
+  DropdownMenu as ElDropdownMenu,
   Empty as ElEmpty,
   Footer as ElFooter,
   Form as ElForm,
   FormItem as ElFormItem,
   Header as ElHeader,
+  Icon as ElIcon,
   Image as ElImage,
   Input as ElInput,
   InputNumber as ElInputNumber,
   Link as ElLink,
+  Main as ElMain,
   Menu as ElMenu,
   MenuItem as ElMenuItem,
   MenuItemGroup as ElMenuItemGroup,
@@ -58,6 +61,7 @@ export {
   Rate as ElRate,
   Result as ElResult,
   Row as ElRow,
+  Scrollbar as ElScrollbar,
   Select as ElSelect,
   Skeleton as ElSkeleton,
   SkeletonItem as ElSkeletonItem,
@@ -75,14 +79,9 @@ export {
   Timeline as ElTimeline,
   TimelineItem as ElTimelineItem,
   TimePicker as ElTimePicker,
+  TimeSelect as ElTimeSelect,
   Tooltip as ElTooltip,
   Transfer as ElTransfer,
   Tree as ElTree,
   Upload as ElUpload,
 } from 'element-ui'
-
-console.log(
-  `%c ${packagesInfo.name} %c v`.concat(packagesInfo.version, ' '),
-  'padding: 2px 1px; border-radius: 3px 0 0 3px; color: #fff; background: #5584ff; font-weight: bold;',
-  'padding: 2px 1px; border-radius: 0 3px 3px 0; color: #fff; background: #42c02e; font-weight: bold;',
-)

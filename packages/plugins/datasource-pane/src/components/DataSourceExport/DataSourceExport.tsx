@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/indent */
 /**
- * 源码导入插件
- * @todo editor 关联 types，并提供详细的出错信息
+ * Source import plugin
+ * @todo link editor types and provide detailed error messages
  */
 
-import type { RuntimeDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-datasource-types'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
+import type { InterpretDataSourceConfig as DataSourceConfig } from '@cdlab996/lowcode-protocol'
 import Ajv from 'ajv'
 import { Button, message } from 'antd'
 import _isArray from 'lodash/isArray'
@@ -13,6 +13,7 @@ import _isPlainObject from 'lodash/isPlainObject'
 import type { editor } from 'monaco-editor'
 import React, { PureComponent } from 'react'
 import { CopyToClipboard } from 'react-copy-to-clipboard'
+import { intl } from '../../locale'
 import type { DataSourceType } from '../../types'
 import { generateClassName } from '../../utils/misc'
 
@@ -45,12 +46,14 @@ export class DataSourceExport extends PureComponent<
     return new Promise((resolve, reject) => {
       const { isCodeValid, code } = this.state
 
-      if (isCodeValid) reject(new Error('格式有误'))
+      if (isCodeValid) reject(new Error(intl('InvalidFormat')))
       resolve({ schema: code })
     })
   }
 
   private monacoRef: any
+
+  private editor?: editor.IStandaloneCodeEditor
 
   constructor(props: DataSourceExportProps) {
     super(props)
@@ -70,7 +73,7 @@ export class DataSourceExport extends PureComponent<
 
     let result = value
     if (_isPlainObject(result)) {
-      // 如果是对象则转化成数组
+      // Convert an object into an array
       result = [result]
     } else if (!_isArray(result)) {
       return []
@@ -87,22 +90,22 @@ export class DataSourceExport extends PureComponent<
 
       if (!dataSourceType) return false
 
-      // 向下兼容
+      // Backward compatibility
       if (dataSourceType.schema) {
-        // 校验失败的数据源，给予用户提示
+        // Notify the user about data sources that failed validation
         const validate = ajv.compile(dataSourceType.schema)
         const valid = validate(dataSource)
         if (!valid) console.warn(validate.errors)
         return valid
       } else {
-        // 用户不传入 schema 校验规则，默认返回 true
+        // Without a user-supplied schema validator, default to true
         return true
       }
     })
   }
 
   handleCopy = () => {
-    message.success('粘贴成功！')
+    message.success(intl('PasteSucceeded'))
   }
 
   handleEditorChange = (newValue) => {
@@ -117,8 +120,9 @@ export class DataSourceExport extends PureComponent<
     }
   }
 
-  handleEditorDidMount = (editor: any, monaco: any) => {
-    this.monacoRef = editor?.editor
+  handleEditorDidMount = (monaco: any, editor: any) => {
+    this.monacoRef = monaco?.editor
+    this.editor = editor
   }
 
   handleReset = () => {
@@ -127,9 +131,8 @@ export class DataSourceExport extends PureComponent<
       null,
       2,
     )
-    if (this.monacoRef) {
-      this.monacoRef.getModels()?.[0]?.setValue?.(code)
-    }
+    this.editor?.setValue(code)
+    this.setState({ isCodeValid: true, code })
   }
 
   render() {
@@ -140,7 +143,7 @@ export class DataSourceExport extends PureComponent<
     return (
       <div className={generateClassName('export')}>
         <MonacoEditor
-          theme="vs-vision"
+          theme="vs"
           width={1000}
           height={300}
           value={code}
@@ -150,12 +153,12 @@ export class DataSourceExport extends PureComponent<
           onChange={this.handleEditorChange}
           editorDidMount={this.handleEditorDidMount}
         />
-        {!isCodeValid && <p className="error-msg">格式有误</p>}
+        {!isCodeValid && <p className="error-msg">{intl('InvalidFormat')}</p>}
         <p className={generateClassName('export-btns')}>
           <CopyToClipboard text={code} onCopy={this.handleCopy}>
-            <Button type="primary">将代码复制到粘贴板</Button>
+            <Button type="primary">{intl('CopyCodeToClipboard')}</Button>
           </CopyToClipboard>
-          <Button onClick={this.handleReset}>重置</Button>
+          <Button onClick={this.handleReset}>{intl('Reset')}</Button>
         </p>
       </div>
     )

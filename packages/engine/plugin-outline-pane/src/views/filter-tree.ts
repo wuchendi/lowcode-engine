@@ -31,12 +31,12 @@ export const matchTreeNode = (
   keywords: string,
   filterOps: string[],
 ): boolean => {
-  // 无效节点
+  // Invalid node
   if (!treeNode || !treeNode.node) {
     return false
   }
 
-  // 过滤条件为空，重置过滤结果
+  // Empty filter: reset the filter result
   if (!keywords && filterOps.length === 0) {
     treeNode.setFilterReult({
       filterWorking: false,
@@ -56,7 +56,7 @@ export const matchTreeNode = (
 
   const { node } = treeNode
 
-  // 命中过滤选项
+  // Matches the filter options
   const matchFilterOps =
     filterOps.length === 0 ||
     !!filterOps.find((op: string) => {
@@ -74,15 +74,15 @@ export const matchTreeNode = (
       }
     })
 
-  // 命中节点名
+  // Matches the node name
   const matchKeywords =
     typeof treeNode.titleLabel === 'string' &&
     treeNode.titleLabel.indexOf(keywords) > -1
 
-  // 同时命中才展示（根结点永远命中）
+  // Shown only when both match (the root always matches)
   const matchSelf = treeNode.isRoot() || (matchFilterOps && matchKeywords)
 
-  // 命中子节点
+  // Matches a child node
   const matchChild = !!(treeNode.children || [])
     .concat(treeNode.slots || [])
     .map((childNode: TreeNode) => {
@@ -90,7 +90,7 @@ export const matchTreeNode = (
     })
     .find(Boolean)
 
-  // 如果命中了子节点，需要将该节点展开
+  // If a child matched, expand this node
   if (matchChild && treeNode.expandable) {
     treeNode.setExpanded(true)
   }

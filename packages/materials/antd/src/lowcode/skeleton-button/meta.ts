@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (skeleton); see https://ant.design/components/skeleton-cn
 const meta = {
   componentName: 'Skeleton.Button',
-  title: '骨架屏 Button',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '骨架屏 Button',
+    'en-US': 'Skeleton Button',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://ant.design/components/skeleton-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否展示动画效果',
-            'en-US': 'active',
+            'en-US': 'Show animation effect',
           },
-          tip: '是否展示动画效果',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否展示动画效果',
+            'en-US': 'Show animation effect',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -32,7 +48,11 @@ const meta = {
             'zh-CN': 'block',
             'en-US': 'block',
           },
-          tip: '将按钮宽度调整为其父宽度的选项',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '将按钮宽度调整为其父宽度的选项',
+            'en-US': 'Option to fit button width to its parent width',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -44,9 +64,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '指定按钮的形状',
-            'en-US': 'shape',
+            'en-US': 'The shape of button',
           },
-          tip: '指定按钮的形状',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '指定按钮的形状',
+            'en-US': 'Set the shape of button',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -79,9 +103,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '按钮的大小',
-            'en-US': 'size',
+            'en-US': 'The size of button',
           },
-          tip: '设置按钮的大小',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '设置按钮的大小',
+            'en-US': 'Set the size of button',
+          },
         },
         setter: {
           componentName: 'RadioGroupSetter',
@@ -113,15 +141,15 @@ const meta = {
       loop: true,
       condition: true,
     },
-    component: {
-      nestingRule: {
-        parentWhitelist: ['Skeleton'],
-      },
-    },
+    component: {},
   },
   snippets: [
     {
-      title: '骨架屏 Button',
+      title: {
+        type: 'i18n',
+        'zh-CN': '骨架屏 Button',
+        'en-US': 'Skeleton Button',
+      },
       screenshot: './screenshots/skeleton-button.webp',
       schema: {
         componentName: 'Skeleton.Button',

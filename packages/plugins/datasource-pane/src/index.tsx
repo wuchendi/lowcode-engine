@@ -1,5 +1,7 @@
 import { DatabaseOutlined } from '@ant-design/icons'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import enUS from './locale/en-US.json'
+import zhCN from './locale/zh-CN.json'
 import DataSourcePanePlugin from './pane'
 import type { DataSourcePaneImportPlugin, DataSourceType } from './types'
 
@@ -10,15 +12,14 @@ export interface Options {
 
 const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
   return {
-    name: 'com.alibaba.lowcode.datasource.pane',
     width: 300,
-    // 依赖的插件（插件名数组）
+    // Plugin dependencies (array of plugin names)
     dep: [],
-    // 插件对外暴露的数据和方法
+    // Data and methods exposed by the plugin
     exports() {
       return {}
     },
-    // 插件的初始化函数，在引擎初始化之后会立刻调用
+    // Plugin init function, called right after the engine initializes
     init() {
       const dataSourceTypes =
         ctx.preference.getPreferenceValue('dataSourceTypes') ||
@@ -34,13 +35,13 @@ const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
           icon: <DatabaseOutlined />,
           description: {
             type: 'i18n',
-            'zh-CN': '数据源',
-            'en-US': 'Data sources',
+            'zh-CN': zhCN.DataSources,
+            'en-US': enUS.DataSources,
           },
         },
         panelProps: {
           width: '300px',
-          // title: '源码面板',
+          // title: 'Source panel',
         },
         content: DataSourcePanePlugin,
         contentProps: {
@@ -55,7 +56,7 @@ const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
 
       schemaDock && schemaDock.disable()
       ctx.project.onSimulatorRendererReady(() => {
-        schemaDock.enable()
+        schemaDock?.enable()
       })
     },
   }
@@ -64,7 +65,7 @@ const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
 plugin.pluginName = 'DataSourcePane'
 plugin.meta = {
   preferenceDeclaration: {
-    title: '数据源面板插件参数定义',
+    title: 'Data source pane plugin preferences',
     properties: [
       {
         key: 'importPlugins',
@@ -74,7 +75,7 @@ plugin.meta = {
       {
         key: 'dataSourceTypes',
         type: 'array',
-        description: '数据源类型',
+        description: 'Data source types',
       },
     ],
   },

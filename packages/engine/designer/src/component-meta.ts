@@ -1,4 +1,14 @@
-import type { ReactElement } from 'react'
+import {
+  AppstoreOutlined,
+  ContainerOutlined,
+  FileOutlined,
+} from '@ant-design/icons'
+import type { IEventBus } from '@cdlab996/lowcode-editor-core'
+import {
+  computed,
+  createModuleEventBus,
+  makeObservable,
+} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelComponentMeta,
   IPublicTypeAdvanced,
@@ -15,20 +25,10 @@ import type {
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import { isNode, isRegExp, isTitleConfig } from '@cdlab996/lowcode-utils'
-import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  computed,
-  createModuleEventBus,
-  makeObservable,
-} from '@cdlab996/lowcode-editor-core'
+import type { ReactElement } from 'react'
+import type { Designer } from './designer'
 import type { INode } from './document'
 import { Node } from './document'
-import type { Designer } from './designer'
-import {
-  AppstoreOutlined,
-  ContainerOutlined,
-  FileOutlined,
-} from '@ant-design/icons'
 
 export function ensureAList(list?: string | string[]): string[] | null {
   if (!list) {
@@ -208,7 +208,7 @@ export class ComponentMeta implements IComponentMeta {
     const { componentName, npm, ...others } = metadata
     let _metadata = metadata
     if (!npm && !Object.keys(others).length) {
-      // 没有注册的组件，只能删除，不支持复制、移动等操作
+      // Unregistered components can only be removed; copy, move, etc. are not supported
       _metadata = {
         componentName,
         configure: {
@@ -226,7 +226,7 @@ export class ComponentMeta implements IComponentMeta {
     this._npm = npm || this._npm
     this._componentName = componentName
 
-    // 额外转换逻辑
+    // Extra transform logic
     this._transformedMetadata = this.transformMetadata(_metadata)
 
     const { title } = this._transformedMetadata
@@ -344,7 +344,7 @@ export class ComponentMeta implements IComponentMeta {
   }
 
   checkNestingUp(my: INode | IPublicTypeNodeData, parent: INode) {
-    // 检查父子关系，直接约束型，在画布中拖拽直接掠过目标容器
+    // Check the parent-child relation (strict constraint): dragging on the canvas skips the target container
     if (this.parentWhitelist) {
       return this.parentWhitelist(
         parent.internalToShellNode(),
@@ -358,7 +358,7 @@ export class ComponentMeta implements IComponentMeta {
     my: INode,
     target: INode | IPublicTypeNodeSchema | IPublicTypeNodeSchema[],
   ): boolean {
-    // 检查父子关系，直接约束型，在画布中拖拽直接掠过目标容器
+    // Check the parent-child relation (strict constraint): dragging on the canvas skips the target container
     if (this.childWhitelist) {
       const _target: any = !Array.isArray(target) ? [target] : target
       return _target.every((item: Node | IPublicTypeNodeSchema) => {

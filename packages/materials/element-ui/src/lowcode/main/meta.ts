@@ -1,0 +1,53 @@
+import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+
+// Generated from the element-ui docs (container); see https://element.eleme.cn/#/zh-CN/component/container
+const meta = {
+  componentName: 'ElMain',
+  title: {
+    type: 'i18n',
+    'zh-CN': '布局容器 Main',
+    'en-US': 'Container Main',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '基础组件',
+    'en-US': 'Basic',
+  },
+  docUrl: 'https://element.eleme.cn/#/zh-CN/component/container',
+  devMode: 'proCode',
+  configure: {
+    props: [],
+    supports: {
+      style: true,
+      className: true,
+      events: [],
+      loop: true,
+      condition: true,
+    },
+    component: {
+      isContainer: true,
+    },
+  },
+  snippets: [
+    {
+      title: {
+        type: 'i18n',
+        'zh-CN': '布局容器 Main',
+        'en-US': 'Container Main',
+      },
+      screenshot: './screenshots/main.webp',
+      schema: {
+        componentName: 'ElMain',
+        props: {},
+        children: 'Main',
+      },
+    },
+  ],
+} as IPublicTypeComponentMetadata
+
+export default meta

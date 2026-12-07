@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the antd docs (popconfirm); see https://ant.design/components/popconfirm-cn
 const meta = {
   componentName: 'Popconfirm',
-  title: '气泡确认框',
-  group: 'Ant Design 组件',
-  category: '反馈',
+  title: {
+    type: 'i18n',
+    'zh-CN': '气泡确认框',
+    'en-US': 'Popconfirm',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '点击元素，弹出气泡式的确认框。',
+    'en-US': 'Pop up a bubble confirmation box for an action.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Ant Design 组件',
+    'en-US': 'Ant Design Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '反馈',
+    'en-US': 'Feedback',
+  },
   docUrl: 'https://ant.design/components/popconfirm-cn',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'cancelButtonProps',
-            'en-US': 'cancelButtonProps',
+            'en-US': 'The cancel button props',
           },
-          tip: 'cancel 按钮 props',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'cancel 按钮 props',
+            'en-US': 'The cancel button props',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -31,7 +52,11 @@ const meta = {
             'zh-CN': '取消按钮文字',
             'en-US': 'cancelText',
           },
-          tip: '取消按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '取消按钮文字',
+            'en-US': 'The text of the Cancel button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,7 +69,11 @@ const meta = {
             'zh-CN': 'disabled',
             'en-US': 'disabled',
           },
-          tip: '阻止点击 Popconfirm 子元素时弹出确认框',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '阻止点击 Popconfirm 子元素时弹出确认框',
+            'en-US': 'Whether show popconfirm when click its childrenNode',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -56,13 +85,22 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'icon',
-            'en-US': 'icon',
+            'en-US': 'Customize icon of confirmation',
           },
-          tip: '自定义弹出气泡 Icon 图标',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '自定义弹出气泡 Icon 图标',
+            'en-US': 'Customize icon of confirmation',
+          },
         },
         setter: [
           {
-            componentName: 'StringSetter',
+            componentName: 'CIconSetter',
+            props: {
+              library: 'antd',
+              component: 'Icon',
+              nameProp: 'type',
+            },
           },
           {
             componentName: 'SlotSetter',
@@ -70,6 +108,9 @@ const meta = {
               type: 'JSSlot',
               value: [],
             },
+          },
+          {
+            componentName: 'StringSetter',
           },
         ],
         supportVariable: true,
@@ -80,9 +121,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'ok 按钮 props',
-            'en-US': 'okButtonProps',
+            'en-US': 'The ok button props',
           },
-          tip: 'ok 按钮 props',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'ok 按钮 props',
+            'en-US': 'The ok button props',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -95,7 +140,11 @@ const meta = {
             'zh-CN': '确认按钮文字',
             'en-US': 'okText',
           },
-          tip: '确认按钮文字',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮文字',
+            'en-US': 'The text of the Confirm button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -108,7 +157,11 @@ const meta = {
             'zh-CN': '确认按钮类型',
             'en-US': 'okType',
           },
-          tip: '确认按钮类型',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认按钮类型',
+            'en-US': 'Button type of the Confirm button',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -120,9 +173,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '是否显示取消按钮',
-            'en-US': 'showCancel',
+            'en-US': 'Show cancel button',
           },
-          tip: '是否显示取消按钮',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '是否显示取消按钮',
+            'en-US': 'Show cancel button',
+          },
         },
         setter: 'BoolSetter',
         supportVariable: true,
@@ -136,7 +193,11 @@ const meta = {
             'zh-CN': '确认框标题',
             'en-US': 'title',
           },
-          tip: '确认框标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认框标题',
+            'en-US': 'The title of the confirmation box',
+          },
         },
         setter: [
           {
@@ -160,7 +221,11 @@ const meta = {
             'zh-CN': '确认内容的详细描述',
             'en-US': 'description',
           },
-          tip: '确认内容的详细描述',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '确认内容的详细描述',
+            'en-US': 'The description of the confirmation box title',
+          },
         },
         setter: [
           {
@@ -183,21 +248,33 @@ const meta = {
       events: [
         {
           name: 'onCancel',
-          description: '点击取消的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击取消的回调',
+            'en-US': 'A callback of cancel',
+          },
           template:
-            "onCancel(...args) {\n  // 点击取消的回调\n  console.log('onCancel', ...args)\n}",
+            "onCancel(...args) {\n  // A callback of cancel\n  console.log('onCancel', ...args)\n}",
         },
         {
           name: 'onConfirm',
-          description: '点击确认的回调',
+          description: {
+            type: 'i18n',
+            'zh-CN': '点击确认的回调',
+            'en-US': 'A callback of confirmation',
+          },
           template:
-            "onConfirm(...args) {\n  // 点击确认的回调\n  console.log('onConfirm', ...args)\n}",
+            "onConfirm(...args) {\n  // A callback of confirmation\n  console.log('onConfirm', ...args)\n}",
         },
         {
           name: 'onPopupClick',
-          description: '弹出气泡点击事件',
+          description: {
+            type: 'i18n',
+            'zh-CN': '弹出气泡点击事件',
+            'en-US': 'A callback of popup click',
+          },
           template:
-            "onPopupClick(...args) {\n  // 弹出气泡点击事件\n  console.log('onPopupClick', ...args)\n}",
+            "onPopupClick(...args) {\n  // A callback of popup click\n  console.log('onPopupClick', ...args)\n}",
         },
       ],
       loop: true,
@@ -209,7 +286,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '气泡确认框',
+      title: {
+        type: 'i18n',
+        'zh-CN': '气泡确认框',
+        'en-US': 'Popconfirm',
+      },
       screenshot: './screenshots/popconfirm.webp',
       schema: {
         componentName: 'Popconfirm',

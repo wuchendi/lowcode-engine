@@ -1,19 +1,26 @@
 import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
 import type { ComponentsMapItem } from './components'
-import { ComponentResolver } from './components'
+import {
+  ComponentResolver,
+  identifiersOf,
+  libraryDependencies,
+} from './components'
 import { formatFiles } from './format'
+import type { FrameworkInput, Root } from './framework'
 import type { PageEntry } from './project'
 import { projectContextSource, projectFiles } from './project'
-import { runtimeSource } from './runtime'
-import type { RootSchema } from './script'
+import { reactProject } from './react'
+import { runtimeFiles } from './runtime'
 import { pageScript } from './script'
 import { TemplateBuilder } from './template'
-import type { GeneratedProject, GenerateOptions } from './types'
+import type { GeneratedProject, GenerateOptions, VueVersion } from './types'
 import { pascalCase } from './value'
 
 export { type AssetPackage, materialPackages } from './materials'
+export { reactInitialCode } from './react/initial-code'
 export type {
   CodegenManifest,
+  FrameworkOptions,
   GeneratedProject,
   GenerateOptions,
   MaterialPackage,
@@ -21,34 +28,45 @@ export type {
 } from './types'
 export { toZip } from './zip'
 
-type Root = RootSchema & {
-  id?: string
-  css?: string
-  props?: Record<string, unknown>
-  children?: unknown
-}
-
 /**
- * Generates a Vite + Vue project from a project schema: one single-file
- * component per Page (`src/pages`) and Block / Component (`src/components`)
- * root, the router, the entry and, when used, the page context
- * (`src/lowcode`: data sources, utils, constants, i18n).
+ * Generates a Vite project from a project schema: Vue (`framework: 'vue'`,
+ * Vue 2.7 or 3) or React (`framework: 'react'`). One component per Page
+ * (`src/pages`) and Block / Component (`src/components`) root, the router,
+ * the entry and the page context (`src/lowcode`: data sources, utils,
+ * constants, i18n).
  */
 export async function generateProject(
   schema: IPublicTypeProjectSchema,
   options: GenerateOptions,
 ): Promise<GeneratedProject> {
-  const { vue, packages } = options
   const warnings: string[] = []
   const warn = (message: string) => {
     if (!warnings.includes(message)) warnings.push(message)
   }
   const roots = (schema.componentsTree ?? []) as unknown as Root[]
-  const componentsMap = (schema.componentsMap ?? []) as ComponentsMapItem[]
+  const input: FrameworkInput = {
+    schema,
+    roots,
+    fileNames: rootFileNames(roots),
+    componentsMap: (schema.componentsMap ?? []) as ComponentsMapItem[],
+    packages: options.packages,
+    name: options.name ?? 'lowcode-app',
+    warn,
+  }
+  const files =
+    options.framework === 'react'
+      ? reactProject(input)
+      : vueProject(input, options.vue)
+  return {
+    files: options.format ? await formatFiles(files, warn) : files,
+    warnings,
+  }
+}
 
+/** File names of the roots: route paths (`/`, `/user/list`) made file names. */
+function rootFileNames(roots: Root[]) {
   const taken = new Set<string>()
-  const fileNames = roots.map((root, index) => {
-    // File names can be route paths (`/`, `/user/list`)
+  return roots.map((root, index) => {
     const base = (root.fileName ?? '')
       .replace(/^\/+|\/+$/g, '')
       .replace(/[^\w-]/g, '-')
@@ -59,6 +77,11 @@ export async function generateProject(
     taken.add(name)
     return name
   })
+}
+
+/** Vue single-file components, `src/lowcode` when a page uses it. */
+function vueProject(input: FrameworkInput, vue: VueVersion) {
+  const { schema, roots, fileNames, componentsMap, packages, warn } = input
   const blockNames = roots
     .map((root, index) =>
       root.componentName === 'Page' ? null : fileNames[index],
@@ -84,7 +107,12 @@ export async function generateProject(
           `${isPage ? '../components/' : './'}${block}.vue`,
         ]),
     )
-    const resolver = new ComponentResolver(packages, componentsMap, local)
+    const resolver = new ComponentResolver(
+      packages,
+      componentsMap,
+      local,
+      identifiersOf(root),
+    )
     const template = new TemplateBuilder(resolver, vue, fileWarn).root(
       root as never,
     )
@@ -109,24 +137,10 @@ export async function generateProject(
     if (isPage) pages.push({ name, component: pascalCase(name) })
   })
 
-  const dependencies: Record<string, string> = {}
-  const styles: string[] = []
-  for (const { codegen } of packages) {
-    if (!codegen) continue
-    for (const library of libraries) {
-      if (codegen.dependencies[library])
-        dependencies[library] = codegen.dependencies[library]
-    }
-    for (const style of codegen.styles) {
-      const owner = style.startsWith('@')
-        ? style.split('/').slice(0, 2).join('/')
-        : style.split('/')[0]
-      if (libraries.has(owner) && !styles.includes(style)) styles.push(style)
-    }
-  }
+  const { dependencies, styles } = libraryDependencies(packages, libraries)
 
   if (usesContext) {
-    files['src/lowcode/index.js'] = runtimeSource
+    Object.assign(files, runtimeFiles)
     files['src/lowcode/project.js'] = projectContextSource(
       schema as never,
       dependencies,
@@ -139,7 +153,7 @@ export async function generateProject(
       files,
       projectFiles({
         vue,
-        name: options.name ?? 'lowcode-app',
+        name: input.name,
         pages,
         dependencies,
         styles,
@@ -147,9 +161,5 @@ export async function generateProject(
       }),
     )
   }
-
-  return {
-    files: options.format ? await formatFiles(files, warn) : files,
-    warnings,
-  }
+  return files
 }

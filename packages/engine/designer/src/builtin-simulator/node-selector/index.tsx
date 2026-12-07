@@ -1,8 +1,8 @@
+import { observer, Title } from '@cdlab996/lowcode-editor-core'
+import { canClickNode } from '@cdlab996/lowcode-utils'
 import { Dropdown } from 'antd'
 import type { MouseEvent } from 'react'
 import React from 'react'
-import { observer, Title } from '@cdlab996/lowcode-editor-core'
-import { canClickNode } from '@cdlab996/lowcode-utils'
 import './index.css'
 
 import type { INode } from '@cdlab996/lowcode-designer'
@@ -32,7 +32,7 @@ export default class InstanceNodeSelector extends React.Component<
     })
   }
 
-  // 获取节点的父级节点（最多获取 5 层）
+  // Get the node's ancestors (at most 5 levels)
   getParentNodes = (node: INode) => {
     const parentNodes: any[] = []
     const focusNode = node.document?.focusNode

@@ -3,9 +3,21 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-ui docs (menu); see https://element.eleme.cn/#/zh-CN/component/menu
 const meta = {
   componentName: 'ElMenuItemGroup',
-  title: '导航菜单 MenuItemGroup',
-  group: 'Element 组件',
-  category: '导航组件',
+  title: {
+    type: 'i18n',
+    'zh-CN': '导航菜单 MenuItemGroup',
+    'en-US': 'NavMenu MenuItemGroup',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '导航组件',
+    'en-US': 'Navigation',
+  },
   docUrl: 'https://element.eleme.cn/#/zh-CN/component/menu',
   devMode: 'proCode',
   configure: {
@@ -16,9 +28,13 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': '分组标题',
-            'en-US': 'title',
+            'en-US': 'Group title',
           },
-          tip: '分组标题',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '分组标题',
+            'en-US': 'group title',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -32,6 +48,7 @@ const meta = {
       condition: true,
     },
     component: {
+      isContainer: true,
       nestingRule: {
         parentWhitelist: ['ElMenu', 'ElSubmenu'],
       },
@@ -39,7 +56,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '导航菜单 MenuItemGroup',
+      title: {
+        type: 'i18n',
+        'zh-CN': '导航菜单 MenuItemGroup',
+        'en-US': 'NavMenu MenuItemGroup',
+      },
       screenshot: './screenshots/fallback.svg',
       schema: {
         componentName: 'ElMenuItemGroup',

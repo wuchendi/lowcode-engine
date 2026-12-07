@@ -3,9 +3,26 @@ import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 // Generated from the element-plus docs (card); see https://element-plus.org/zh-CN/component/card.html
 const meta = {
   componentName: 'ElCard',
-  title: '卡片',
-  group: 'Element 组件',
-  category: '数据展示',
+  title: {
+    type: 'i18n',
+    'zh-CN': '卡片',
+    'en-US': 'Card',
+  },
+  description: {
+    type: 'i18n',
+    'zh-CN': '将信息聚合在卡片容器中展示。',
+    'en-US': 'Integrate information in a card container.',
+  },
+  group: {
+    type: 'i18n',
+    'zh-CN': 'Element 组件',
+    'en-US': 'Element Components',
+  },
+  category: {
+    type: 'i18n',
+    'zh-CN': '数据展示',
+    'en-US': 'Data',
+  },
   docUrl: 'https://element-plus.org/zh-CN/component/card.html',
   devMode: 'proCode',
   configure: {
@@ -16,9 +33,15 @@ const meta = {
           label: {
             type: 'i18n',
             'zh-CN': 'header',
-            'en-US': 'header',
+            'en-US': 'Title of the card',
           },
-          tip: '卡片的标题你既可以通过设置 header 来修改标题，也可以通过 slot#header 传入 DOM 节点',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '卡片的标题你既可以通过设置 header 来修改标题，也可以通过 slot#header 传入 DOM 节点',
+            'en-US':
+              'title of the card. Also accepts a DOM passed by slot#header',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -28,10 +51,16 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footer',
-            'en-US': 'footer',
+            'zh-CN': '卡片页脚',
+            'en-US': 'Footer of the card',
           },
-          tip: 'footer of the card. Also accepts a DOM passed by slot#footer',
+          tip: {
+            type: 'i18n',
+            'zh-CN':
+              '卡片页脚。你既可以通过设置 footer 来修改卡片底部内容，也可以通过 slot#footer 传入 DOM 节点',
+            'en-US':
+              'footer of the card. Also accepts a DOM passed by slot#footer',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -44,7 +73,11 @@ const meta = {
             'zh-CN': 'body 的 CSS 样式',
             'en-US': 'bodyStyle',
           },
-          tip: 'body 的 CSS 样式',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'body 的 CSS 样式',
+            'en-US': 'CSS style of card body',
+          },
         },
         setter: [
           {
@@ -64,7 +97,11 @@ const meta = {
             'zh-CN': 'headerClass',
             'en-US': 'headerClass',
           },
-          tip: 'custom class name of card header',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'card header 的自定义类名',
+            'en-US': 'custom class name of card header',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -74,10 +111,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'bodyClass',
+            'zh-CN': 'body 的自定义类名',
             'en-US': 'bodyClass',
           },
-          tip: 'custom class name of card body',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'body 的自定义类名',
+            'en-US': 'custom class name of card body',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -87,10 +128,14 @@ const meta = {
         title: {
           label: {
             type: 'i18n',
-            'zh-CN': 'footerClass',
+            'zh-CN': 'footer 的自定义类名',
             'en-US': 'footerClass',
           },
-          tip: 'custom class name of card footer',
+          tip: {
+            type: 'i18n',
+            'zh-CN': 'footer 的自定义类名',
+            'en-US': 'custom class name of card footer',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -103,7 +148,11 @@ const meta = {
             'zh-CN': '卡片阴影显示时机',
             'en-US': 'shadow',
           },
-          tip: '卡片阴影显示时机',
+          tip: {
+            type: 'i18n',
+            'zh-CN': '卡片阴影显示时机',
+            'en-US': 'when to show card shadows',
+          },
         },
         setter: 'StringSetter',
         supportVariable: true,
@@ -123,7 +172,11 @@ const meta = {
   },
   snippets: [
     {
-      title: '卡片',
+      title: {
+        type: 'i18n',
+        'zh-CN': '卡片',
+        'en-US': 'Card',
+      },
       screenshot: './screenshots/card.webp',
       schema: {
         componentName: 'ElCard',

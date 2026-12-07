@@ -1,16 +1,16 @@
 import '../fixtures/window'
 import { Editor, engineConfig } from '@cdlab996/lowcode-editor-core'
-import { LowCodePluginManager } from '../../src/plugin/plugin-manager'
 import type {
   IPublicApiPlugins,
   IPublicModelPluginContext,
 } from '@cdlab996/lowcode-types'
+import { LowCodePluginManager } from '../../src/plugin/plugin-manager'
 import type { ILowCodePluginContextPrivate } from '../../src/plugin/plugin-types'
 
 const editor = new Editor()
 let contextApiAssembler: any
 
-describe('plugin 测试', () => {
+describe('LowCodePluginManager', () => {
   let pluginManager: IPublicApiPlugins
   beforeEach(() => {
     contextApiAssembler = {
@@ -25,7 +25,7 @@ describe('plugin 测试', () => {
     pluginManager.dispose()
   })
 
-  it('注册插件，插件参数生成函数能被调用，且能拿到正确的 ctx ', () => {
+  it('register calls the plugin factory with the right ctx', () => {
     const mockFn = vi.fn()
     const creator2 = (ctx: IPublicModelPluginContext) => {
       mockFn(ctx)
@@ -49,7 +49,7 @@ describe('plugin 测试', () => {
     expect(expectedCtx).toHaveProperty('preference')
   })
 
-  it('注册插件，调用插件 init 方法', async () => {
+  it('register, then init the plugin', async () => {
     const mockFn = vi.fn()
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {
@@ -75,7 +75,7 @@ describe('plugin 测试', () => {
     expect(mockFn).toHaveBeenCalled()
   })
 
-  it('注册插件，调用 setDisabled 方法', async () => {
+  it('register, then setDisabled', async () => {
     const mockFn = vi.fn()
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {
@@ -91,7 +91,7 @@ describe('plugin 测试', () => {
     expect(pluginManager.demo1).toBeUndefined()
   })
 
-  it('注册插件，调用 plugin.setDisabled 方法', async () => {
+  it('register, then plugin.setDisabled', async () => {
     const mockFn = vi.fn()
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {
@@ -107,7 +107,7 @@ describe('plugin 测试', () => {
     expect(pluginManager.demo1).toBeUndefined()
   })
 
-  it('删除插件，调用插件 destroy 方法', async () => {
+  it('delete calls the plugin destroy', async () => {
     const mockFn = vi.fn()
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {
@@ -124,8 +124,8 @@ describe('plugin 测试', () => {
     await pluginManager.delete('non-existing')
   })
 
-  describe('dependencies 依赖', () => {
-    it('dependencies 依赖', async () => {
+  describe('dependencies', () => {
+    it('dependencies', async () => {
       const mockFn = vi.fn()
       const creator21 = (ctx: IPublicModelPluginContext) => {
         return {
@@ -150,7 +150,7 @@ describe('plugin 测试', () => {
       expect(mockFn).toHaveBeenNthCalledWith(2, 'demo1')
     })
 
-    it('dependencies 依赖 - string', async () => {
+    it('dependencies as a string', async () => {
       const mockFn = vi.fn()
       const creator21 = (ctx: IPublicModelPluginContext) => {
         return {
@@ -174,55 +174,9 @@ describe('plugin 测试', () => {
       expect(mockFn).toHaveBeenNthCalledWith(1, 'demo2')
       expect(mockFn).toHaveBeenNthCalledWith(2, 'demo1')
     })
-
-    it('dependencies 依赖 - 兼容 dep', async () => {
-      const mockFn = vi.fn()
-      const creator21 = (ctx: IPublicModelPluginContext) => {
-        return {
-          dep: ['demo4'],
-          init: () => mockFn('demo3'),
-        }
-      }
-      creator21.pluginName = 'demo3'
-      pluginManager.register(creator21)
-      const creator22 = (ctx: IPublicModelPluginContext) => {
-        return {
-          init: () => mockFn('demo4'),
-        }
-      }
-      creator22.pluginName = 'demo4'
-      pluginManager.register(creator22)
-
-      await pluginManager.init()
-      expect(mockFn).toHaveBeenNthCalledWith(1, 'demo4')
-      expect(mockFn).toHaveBeenNthCalledWith(2, 'demo3')
-    })
-
-    it('dependencies 依赖 - 兼容 dep & string', async () => {
-      const mockFn = vi.fn()
-      const creator21 = (ctx: IPublicModelPluginContext) => {
-        return {
-          dep: 'demo4',
-          init: () => mockFn('demo3'),
-        }
-      }
-      creator21.pluginName = 'demo3'
-      pluginManager.register(creator21)
-      const creator22 = (ctx: IPublicModelPluginContext) => {
-        return {
-          init: () => mockFn('demo4'),
-        }
-      }
-      creator22.pluginName = 'demo4'
-      pluginManager.register(creator22)
-
-      await pluginManager.init()
-      expect(mockFn).toHaveBeenNthCalledWith(1, 'demo4')
-      expect(mockFn).toHaveBeenNthCalledWith(2, 'demo3')
-    })
   })
 
-  it('version 依赖', async () => {
+  it('engine version dependency', async () => {
     const mockFn = vi.fn()
     const creator21 = (ctx: IPublicModelPluginContext) => {
       return {
@@ -281,7 +235,7 @@ describe('plugin 测试', () => {
     expect(pluginManager.plugins.length).toBe(2)
   })
 
-  it('autoInit 功能', async () => {
+  it('autoInit', async () => {
     const mockFn = vi.fn()
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {
@@ -293,7 +247,7 @@ describe('plugin 测试', () => {
     expect(mockFn).toHaveBeenCalled()
   })
 
-  it('插件不会重复 init，除非强制重新 init', async () => {
+  it('a plugin inits once unless forced', async () => {
     const mockFn = vi.fn()
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {
@@ -313,7 +267,7 @@ describe('plugin 测试', () => {
     expect(mockFn).toHaveBeenCalledTimes(2)
   })
 
-  it('默认情况不允许重复注册', async () => {
+  it('rejects a duplicate registration by default', async () => {
     const mockFn = vi.fn()
     const mockPlugin = (ctx: IPublicModelPluginContext) => {
       return {
@@ -328,7 +282,7 @@ describe('plugin 测试', () => {
     await pluginManager.init()
   })
 
-  it('插件增加 override 参数时可以重复注册', async () => {
+  it('override allows a duplicate registration', async () => {
     const mockFn = vi.fn()
     const mockPlugin = (ctx: IPublicModelPluginContext) => {
       return {
@@ -341,7 +295,7 @@ describe('plugin 测试', () => {
     await pluginManager.init()
   })
 
-  it('插件增加 override 参数时可以重复注册, 被覆盖的如果已初始化，会被销毁', async () => {
+  it('override destroys the replaced plugin if it was initialized', async () => {
     const mockInitFn = vi.fn()
     const mockDestroyFn = vi.fn()
     const mockPlugin = (ctx: IPublicModelPluginContext) => {
@@ -358,7 +312,7 @@ describe('plugin 测试', () => {
     await pluginManager.init()
   })
 
-  it('dispose 方法', async () => {
+  it('dispose', async () => {
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {}
     }
@@ -371,7 +325,7 @@ describe('plugin 测试', () => {
     expect(pluginManager.has('demo1')).toBeFalsy()
   })
 
-  it('getAll 方法', async () => {
+  it('getAll', async () => {
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {}
     }
@@ -382,7 +336,7 @@ describe('plugin 测试', () => {
     expect(pluginManager.getAll()).toHaveLength(1)
   })
 
-  it('getPluginPreference 方法 - null', async () => {
+  it('getPluginPreference without a preference', async () => {
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {}
     }
@@ -393,7 +347,7 @@ describe('plugin 测试', () => {
     expect(pluginManager.getPluginPreference()).toBeNull()
   })
 
-  it('getPluginPreference 方法', async () => {
+  it('getPluginPreference', async () => {
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {}
     }
@@ -406,7 +360,7 @@ describe('plugin 测试', () => {
     expect(pluginManager.getPluginPreference('demo1')).toEqual({ a: 1, b: 2 })
   })
 
-  it('注册插件，调用插件 init 方法并传入 preference，可以成功获取', async () => {
+  it('init passes the preference to the plugin', async () => {
     const mockFn = vi.fn()
     const mockFnForCtx = vi.fn()
     const mockFnForCtx2 = vi.fn()
@@ -502,20 +456,20 @@ describe('plugin 测试', () => {
     expect(expectedCtx2.preference.getPreferenceValue('key1')).toBeUndefined()
   })
 
-  it('注册插件，没有填写 pluginName，默认值为 anonymous', async () => {
-    const mockFn = vi.fn()
-
+  it('rejects a plugin without pluginName', async () => {
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {
         name: 'xxx',
-        init: () => mockFn('anonymous'),
+        init: () => {},
       }
     }
-    await pluginManager.register(creator2)
-    expect(pluginManager.get('anonymous')).toBeUndefined()
+    await expect(pluginManager.register(creator2)).rejects.toThrow(
+      'pluginName required',
+    )
+    expect(pluginManager.get('xxx')).toBeUndefined()
   })
 
-  it('自定义/扩展 plugin context', async () => {
+  it('custom plugin context', async () => {
     const mockFn = vi.fn()
     const mockFn2 = vi.fn()
 

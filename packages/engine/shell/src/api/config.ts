@@ -1,10 +1,10 @@
+import type { IEngineConfig } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelEngineConfig,
   IPublicModelPreference,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
 import { configSymbol } from '../symbols'
-import type { IEngineConfig } from '@cdlab996/lowcode-editor-core'
 
 export class Config implements IPublicModelEngineConfig {
   private readonly [configSymbol]: IEngineConfig
