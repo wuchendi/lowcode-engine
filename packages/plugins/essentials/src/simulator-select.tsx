@@ -22,24 +22,37 @@ export class SimulatorResizePane extends React.Component<{
     currentWidth: null,
   }
 
+  // The canvas also resizes with the panes beside it and the window
+  canvasObserver = new ResizeObserver(([{ target }]) => {
+    if (target.clientWidth) this.setState({ currentWidth: target.clientWidth })
+  })
+
+  offs: (() => void)[] = []
+
+  observeCanvas = () => {
+    this.canvasObserver.disconnect()
+    const canvas = document.querySelector('.lc-simulator-canvas')
+    if (canvas) this.canvasObserver.observe(canvas)
+  }
+
   componentDidMount() {
     const { project } = this.props.pluginContext
-    project.onSimulatorRendererReady(() => {
-      const currentWidth =
-        document.querySelector('.lc-simulator-canvas')?.clientWidth ||
-        this.state.currentWidth ||
-        0
-      this.setState({
-        currentWidth,
-      })
-    })
-    project.onSimulatorHostReady?.((simulator) => {
-      if (simulator.get('device')) {
-        this.setState({
-          active: simulator.get('device'),
-        })
-      }
-    })
+    this.observeCanvas()
+    this.offs = [
+      project.onSimulatorRendererReady(this.observeCanvas),
+      project.onSimulatorHostReady((simulator) => {
+        if (simulator.get('device')) {
+          this.setState({
+            active: simulator.get('device'),
+          })
+        }
+      }),
+    ]
+  }
+
+  componentWillUnmount() {
+    this.canvasObserver.disconnect()
+    for (const off of this.offs) off()
   }
 
   change = (device: string) => {
@@ -51,16 +64,7 @@ export class SimulatorResizePane extends React.Component<{
     if (canvas?.style) {
       canvas.style.width = ''
     }
-    setTimeout(() => {
-      const currentWidth =
-        document.querySelector('.lc-simulator-canvas')?.clientWidth ||
-        this.state.currentWidth ||
-        0
-      this.setState({
-        active: device,
-        currentWidth,
-      })
-    }, 0)
+    this.setState({ active: device })
   }
 
   renderItemSVG(device: string) {

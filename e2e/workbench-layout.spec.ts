@@ -223,3 +223,41 @@ test.describe('workbench layout at 900x768', () => {
     await expectSideBySide(page, 1024)
   })
 })
+
+test('the top bar shows the width of the canvas as it changes', async ({
+  page,
+  runtime,
+}) => {
+  await openDesigner(page, runtime)
+  const canvas = page.locator('.lc-simulator-canvas')
+  const input = page.locator('.lp-simulator-width-input input')
+  const expectCanvasWidth = () =>
+    expect
+      .poll(async () => {
+        const shown = Number(await input.inputValue())
+        return (
+          shown > 0 && shown === (await canvas.evaluate((el) => el.clientWidth))
+        )
+      })
+      .toBe(true)
+
+  // The device that fills the center pane
+  await page.locator('.lp-simulator-pane .ant-segmented-item').first().click()
+  await expect.poll(() => width(canvas)).toBeGreaterThan(900)
+  await expectCanvasWidth()
+  const before = await width(canvas)
+
+  await showPanel(page, 'componentsPane')
+  await page.locator('.lc-left-float-pane .lc-pane-icon-fix').click()
+  await expect.poll(() => width(canvas)).toBeLessThan(before - 100)
+  await expectCanvasWidth()
+
+  await page.locator('.lp-simulator-pane .ant-segmented-item').last().click()
+  await expect.poll(() => width(canvas)).toBeLessThan(500)
+  await expectCanvasWidth()
+
+  await input.fill('600')
+  await input.press('Enter')
+  await expect.poll(() => width(canvas)).toBeCloseTo(600, 0)
+  await expectCanvasWidth()
+})
