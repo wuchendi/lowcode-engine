@@ -503,6 +503,5 @@ a prop is the library's business, so a default in a meta only describes it.
 
 ## 2026-12-07 03:24 [decision]
 
-The license is AGPL-3.0-only. `LICENSE` and `LICENSE.third-party` (the MIT
-notices of the code this started from) live at the root only: `pnpm pack`
-copies both into a package that has no license file of its own.
+The license is AGPL-3.0-only. `LICENSE` lives at the root only: `pnpm pack`
+copies it into a package that has no license file of its own.
