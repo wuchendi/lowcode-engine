@@ -158,8 +158,11 @@ no longer matches its package (`readme.cjs --check` reports the same).
 ## CI and release
 
 - `.github/workflows/ci.yml` runs lint, build + type-check, tests, publint and
-  the designer builds on Node 24 and 26, and the E2E checks of the designer, for every push to
-  `main` and every pull request.
+  the designer build on Node 24 and 26 for every push to `main` and every pull
+  request that changes more than `docs/` and the root Markdown files.
+- `.github/workflows/e2e.yml` runs the E2E checks of the designer by hand
+  (Actions -> E2E -> Run workflow) and before a release. Run it on a branch
+  that changes the canvas, the materials or the designer before merging.
 - Every public package carries the same version. `pnpm release` runs
   bumpp with `bump.config.ts`: it bumps `package.json`,
   `packages/*/package.json` and `packages/*/*/package.json`, rewrites the `@cdlab996/lowcode-material-builder`
@@ -167,7 +170,7 @@ no longer matches its package (`readme.cjs --check` reports the same).
   (`packages/tools/create-lowcode/template/vue{2,3}/package.json`), commits
   all of it, tags `v<version>` and pushes.
 - `.github/workflows/release.yml` runs on that tag: it checks that every
-  public package (`packages/*` and `packages/*/*`) has the tag's version, runs the checks, and publishes all of
+  public package (`packages/*` and `packages/*/*`) has the tag's version, runs the checks, the E2E ones included, and publishes all of
   them (`pnpm publish -r`, dependencies first, versions already on npm
   skipped) through trusted publishing (OIDC).
 - `pnpm check:publint` lints the packed manifests (exports, files, types); CI

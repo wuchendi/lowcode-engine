@@ -8,11 +8,17 @@ on:
 
 permissions:
   contents: read
-  # Lets the job request an OIDC token for npm trusted publishing.
-  id-token: write
 
 jobs:
+  e2e:
+    uses: ./.github/workflows/e2e.yml
+
   publish:
+    needs: e2e
+    permissions:
+      contents: read
+      # Lets the job request an OIDC token for npm trusted publishing.
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

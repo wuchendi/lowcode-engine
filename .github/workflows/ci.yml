@@ -3,7 +3,15 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "*.md"
+      - docs/**
+      - LICENSE
   pull_request:
+    paths-ignore:
+      - "*.md"
+      - docs/**
+      - LICENSE
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -49,42 +57,3 @@ jobs:
 
       - name: Build the designer
         run: pnpm build:designer
-
-  e2e:
-    name: E2E (${{ matrix.runtime }}, ${{ matrix.shard }}/2)
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        runtime: [vue2, vue3, react]
-        shard: [1, 2]
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-
-      # Also builds the packages (prepare)
-      - run: pnpm install --frozen-lockfile
-
-      - name: Build the designer
-        run: pnpm build:designer
-
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
-
-      # Serves the designer build
-      - name: E2E
-        run: pnpm test:e2e --project=${{ matrix.runtime }} --shard=${{ matrix.shard }}/2
-
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: e2e-results-${{ matrix.runtime }}-${{ matrix.shard }}
-          path: test-results/
-          retention-days: 7
