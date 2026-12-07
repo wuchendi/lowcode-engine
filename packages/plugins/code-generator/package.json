@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-code-generator",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Code generation for the LowCode Engine designer: Vue 2.7 / Vue 3 projects from the current schema.",
   "keywords": [
     "lowcode",

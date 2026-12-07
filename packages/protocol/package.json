@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-protocol",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Framework-agnostic schema helpers of the LowCode Engine protocol: guards, schema reading, data source types, expressions, i18n and asset loading.",
   "keywords": [
     "lowcode",

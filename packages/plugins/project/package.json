@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-project",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "LowCode Engine designer plugins for a project: pages, low-code components, blocks, materials, canvas locale, save / import / export / preview, logo.",
   "keywords": [
     "lowcode",

@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-materials-element-plus",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Element Plus materials for the LowCode Engine (Vue 3).",
   "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/materials/element-plus",
   "bugs": {

@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-react-renderer",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "React renderer of the LowCode Engine (window.LowCodeReactRenderer) and its designer canvas, the simulator renderer (window.SimulatorRenderer); both also as browser bundles.",
   "keywords": [
     "lowcode",

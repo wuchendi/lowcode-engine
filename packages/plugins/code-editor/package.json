@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-code-editor",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Source panel for the LowCode Engine designer: edit a page as a React function component or a Vue component (setup() or Options API).",
   "keywords": [
     "lowcode",

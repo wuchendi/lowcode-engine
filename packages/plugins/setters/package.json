@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-setters",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Setters and binding panels of the LowCode Engine designer, adapted to Vue materials.",
   "keywords": [
     "lowcode",

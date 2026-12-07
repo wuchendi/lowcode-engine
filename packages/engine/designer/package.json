@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-designer",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Designer of the LowCode Engine: document model, simulator host, drag and drop, settings.",
   "keywords": [
     "lowcode",

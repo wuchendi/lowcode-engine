@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-material-builder",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Vite-based build and dev server for LowCode Engine component materials.",
   "keywords": [
     "lowcode",

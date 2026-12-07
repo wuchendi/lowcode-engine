@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-zh-en",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "LowCode Engine designer plugin: switch the designer between Chinese and English.",
   "keywords": [
     "lowcode",

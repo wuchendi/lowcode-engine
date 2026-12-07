@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-base-monaco-editor",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Monaco editor component of the LowCode Engine designer plugins, loaded on demand.",
   "keywords": [
     "lowcode",

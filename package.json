@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-engine-monorepo",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "LowCode Engine: the designer engine (React), its designer plugins, React and Vue (2.7 / 3) renderers, designer apps, materials and tooling.",
   "homepage": "https://github.com/wuchendi/lowcode-engine",

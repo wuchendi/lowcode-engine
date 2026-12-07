@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-components-pane",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "LowCode Engine designer plugin: the components pane, listing the materials by group and category.",
   "keywords": [
     "lowcode",

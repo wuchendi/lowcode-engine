@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-essentials",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "LowCode Engine designer plugins: ref id and v-loading settings, component doc links, help link, canvas device size, undo / redo.",
   "keywords": [
     "lowcode",

@@ -13,8 +13,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@cdlab996/lowcode-material-builder": "^2.0.0",
-    "@cdlab996/lowcode-types": "^2.0.0",
+    "@cdlab996/lowcode-material-builder": "^3.0.0",
+    "@cdlab996/lowcode-types": "^3.0.0",
     "@vitejs/plugin-vue2": "^2.3.4",
     "esbuild": "^0.28.2",
     "typescript": "^5.9.3",
