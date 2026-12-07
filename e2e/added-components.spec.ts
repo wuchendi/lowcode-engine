@@ -141,6 +141,7 @@ const COVERED = [
 const UNCOVERED: Record<string, { x: number; y: number }> = {
   AFormModelItem: { x: 4, y: 4 },
   AUploadDragger: { x: 4, y: 4 },
+  ElFormItem: { x: 4, y: 4 },
   'Form.Item': { x: 4, y: 4 },
   'Skeleton.Node': { x: 4, y: 4 },
   'Upload.Dragger': { x: 4, y: 4 },
