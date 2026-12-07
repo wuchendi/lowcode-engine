@@ -40,7 +40,7 @@ the app's watch build (`vite build --watch --mode development`) and
 `vite preview` of it through `nsl run -n lowcode` (the designer at
 `http://lowcode.localhost:<port>`), with the workspace packages the app
 depends on rebuilt when their sources change. The page is a build, not a
-Vite dev server: reload to see a change.
+Vite dev server: open pages reload once a build is written, without HMR.
 
 ## How the runtimes are hosted
 
@@ -68,15 +68,15 @@ lodash and `/runtime/react/renderer.js` (`window.LowCodeReactRenderer`).
 
 The designer loads nothing from a CDN. The engine (the UMD bundle of
 `@cdlab996/lowcode-engine`, built in this repository), React, antd, dayjs,
-lodash are served from their packages under `/runtime/vendor/` and the Vue
+lodash are served from their packages under `/runtime/vendor/` and the
 setters under `/runtime/setters/`; `index.html` loads them as scripts and
 `vite.config.mts` maps their imports to those globals. The fonts, images and
 icon scripts of these packages and the plugins live in the package that uses
 them and are bundled with it. The
 renderer bundles of `packages/renderer/vue{2,3}/dist`, the React renderer and
 simulator and the material builds
-are served under `/runtime/` and `/materials/` (copied into the output on
-build), so rebuild a package and reload to see a change.
+are served under `/runtime/` and `/materials/` (copied into the output of a
+production build).
 
 Monaco is bundled from its ESM build (`src/monaco.ts`, with its workers) and
 loads when a code editor first opens: `src/editor.ts` registers it with
@@ -112,15 +112,19 @@ bar actions come from `@cdlab996/lowcode-plugin-project` (configured in
 **Save as block** in the toolbar of a selected node stores its node tree (in
 `localStorage` per runtime); the **区块** panel inserts a copy by drag or
 click (after the selected node, or at the end of the page) and deletes blocks.
+Above them it lists the preset blocks (`src/blocks/presets.ts`): a search
+form, a CRUD table, a detail page, a login form and a result page, inserted
+with the page code they need.
 
 ## Designer language
 
-The globe button at the bottom of the left bar switches the designer between
+The translation button at the bottom of the left bar switches the designer between
 Chinese and English (`@cdlab996/lowcode-plugin-zh-en`; the engine stores the
 choice, and defaults to the browser language). The designer and the plugins
 of this repository take their texts from `locale/{zh-CN,en-US}.json` through
 the engine's `createIntl`; texts are ICU messages, so no HTML in them. The
-titles of the material components stay as the metas give them.
+material texts (titles, groups, prop labels, events) are in both languages in
+the metas.
 
 ## Saving, export / import and preview
 
