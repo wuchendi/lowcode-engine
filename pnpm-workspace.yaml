@@ -65,7 +65,7 @@ catalogs:
   materials:
     lodash: ^4.17.21
   vue2-7:
-    vue: 2.7.16
+    vue: 3.0.0
     vue-router: 3.6.5
   vue3:
     vue: 3.5.47
