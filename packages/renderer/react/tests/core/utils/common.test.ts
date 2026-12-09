@@ -9,7 +9,6 @@ import {
   parseExpression,
   parseThisRequiredExpression,
   transformArrayToMap,
-  transformStringToFunction,
 } from '../../../src/core/utils/common'
 import logger from '../../../src/core/utils/logger'
 
@@ -108,33 +107,6 @@ describe('test transformArrayToMap ', () => {
   })
 })
 
-describe('test transformStringToFunction ', () => {
-  it('should work', () => {
-    const mockFun = vi.fn()
-    expect(transformStringToFunction(mockFun)).toBe(mockFun)
-    expect(transformStringToFunction(111)).toBe(111)
-
-    let mockFnStr = 'function(){return 111;}'
-    let fn = transformStringToFunction(mockFnStr)
-    expect(fn()).toBe(111)
-
-    mockFnStr = '() => { return 222; }'
-    fn = transformStringToFunction(mockFnStr)
-    expect(fn()).toBe(222)
-
-    mockFnStr = 'function getValue() { return 333; }'
-    fn = transformStringToFunction(mockFnStr)
-    expect(fn()).toBe(333)
-
-    mockFnStr =
-      'function getValue(aaa) {\
-       return aaa; \
-    }'
-    fn = transformStringToFunction(mockFnStr)
-    expect(fn(123)).toBe(123)
-  })
-})
-
 describe('test isVariable ', () => {
   it('should work', () => {
     expect(isVariable(null)).toBeFalsy()
@@ -220,6 +192,20 @@ describe('test parseExpression ', () => {
 })
 
 describe('test parseThisRequiredExpression', () => {
+  it('keeps `this` inside a string', () => {
+    const value = "'this is ' + this.n"
+    expect(
+      parseThisRequiredExpression({ type: 'JSExpression', value }, { n: 1 }),
+    ).toBe('this is 1')
+  })
+
+  it('reads the globals, not the scope members of the same name', () => {
+    const str = { type: 'JSExpression', value: 'typeof location.href' }
+    expect(parseThisRequiredExpression(str, { location: {} })).toBe('string')
+    // The other mode, with the same source
+    expect(parseExpression(str, { location: {} })).toBe('undefined')
+  })
+
   it('can handle JSExpression', () => {
     const mockExpression = {
       type: 'JSExpression',
