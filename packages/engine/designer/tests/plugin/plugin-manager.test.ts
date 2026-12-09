@@ -312,6 +312,55 @@ describe('LowCodePluginManager', () => {
     await pluginManager.init()
   })
 
+  it('override leaves only the new plugin, deleted and destroyed', async () => {
+    const calls: string[] = []
+    const create = (id: string) =>
+      Object.assign(
+        () => ({
+          init: () => void calls.push(`init ${id}`),
+          destroy: () => void calls.push(`destroy ${id}`),
+        }),
+        { pluginName: 'demoOverride' },
+      )
+    await pluginManager.register(create('1'), { autoInit: true })
+    await pluginManager.register(create('2'), {
+      autoInit: true,
+      override: true,
+    })
+    expect(pluginManager.getAll()).toHaveLength(1)
+    await pluginManager.delete('demoOverride')
+    expect(calls).toEqual(['init 1', 'destroy 1', 'init 2', 'destroy 2'])
+    expect(pluginManager.getAll()).toHaveLength(0)
+    expect(pluginManager.has('demoOverride')).toBe(false)
+  })
+
+  it('a rejected registration runs no factory and keeps the plugin', async () => {
+    const destroy = vi.fn()
+    const first = Object.assign(() => ({ init() {}, destroy }), {
+      pluginName: 'demoRejected',
+    })
+    await pluginManager.register(first, { autoInit: true })
+    const factory = vi.fn(() => ({}))
+    const create = (meta = {}) =>
+      Object.assign((ctx: any) => factory(), {
+        pluginName: 'demoRejected',
+        meta,
+      })
+    await expect(pluginManager.register(create())).rejects.toThrow('exists')
+    engineConfig.set('ENGINE_VERSION', '3.0.0')
+    await expect(
+      pluginManager.register(
+        create({ engines: { lowcodeEngine: '^99.0.0' } }),
+        {
+          override: true,
+        },
+      ),
+    ).rejects.toThrow('engine check failed')
+    expect(factory).not.toHaveBeenCalled()
+    expect(destroy).not.toHaveBeenCalled()
+    expect(pluginManager.get('demoRejected')?.isInited()).toBe(true)
+  })
+
   it('dispose', async () => {
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {}

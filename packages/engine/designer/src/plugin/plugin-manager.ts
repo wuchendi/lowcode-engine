@@ -121,30 +121,11 @@ export class LowCodePluginManager implements ILowCodePluginManager {
       options,
       newPluginModel.meta?.preferenceDeclaration,
     )
-    const config = newPluginModel(ctx, newOptions)
-    invariant(pluginName, 'pluginConfigCreator.pluginName required', config)
 
-    ctx.setPreference(pluginName, preferenceDeclaration)
-
-    const allowOverride = registerOptions?.override === true
-
-    if (this.pluginsMap.has(pluginName)) {
-      if (!allowOverride) {
-        throw new Error(`Plugin with name ${pluginName} exists`)
-      } else {
-        // clear existing plugin
-        const originalPlugin = this.pluginsMap.get(pluginName)
-        logger.log(
-          'plugin override, originalPlugin with name ',
-          pluginName,
-          ' will be destroyed, config:',
-          originalPlugin?.config,
-        )
-        originalPlugin?.destroy()
-        this.pluginsMap.delete(pluginName)
-      }
+    const original = this.pluginsMap.get(pluginName)
+    if (original && registerOptions?.override !== true) {
+      throw new Error(`Plugin with name ${pluginName} exists`)
     }
-
     const engineVersionExp = engines && engines.lowcodeEngine
     if (engineVersionExp && !this.isEngineVersionMatched(engineVersionExp)) {
       throw new Error(
@@ -152,14 +133,33 @@ export class LowCodePluginManager implements ILowCodePluginManager {
       )
     }
 
+    const config = newPluginModel(ctx, newOptions)
+    invariant(pluginName, 'pluginConfigCreator.pluginName required', config)
+
+    ctx.setPreference(pluginName, preferenceDeclaration)
+
     const plugin = new LowCodePluginRuntime(pluginName, this, config, meta)
+    if (original) {
+      logger.log(
+        'plugin override, originalPlugin with name ',
+        pluginName,
+        ' will be destroyed, config:',
+        original.config,
+      )
+      // Replaced before the wait, so an `init()` meanwhile finds the new one
+      this.plugins[this.plugins.indexOf(original)] = plugin
+      this.pluginsMap.set(pluginName, plugin)
+      await original.destroy()
+    }
     // support initialization of those plugins which registered
     // after normal initialization by plugin-manager
     if (registerOptions?.autoInit) {
       await plugin.init()
     }
-    this.plugins.push(plugin)
-    this.pluginsMap.set(pluginName, plugin)
+    if (!original) {
+      this.plugins.push(plugin)
+      this.pluginsMap.set(pluginName, plugin)
+    }
     logger.log(
       `plugin registered with pluginName: ${pluginName}, config: `,
       config,
