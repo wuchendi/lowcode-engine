@@ -60,7 +60,7 @@ src/
   there is no wrapper component, so a component sees its children's vnodes
   and instances (libraries reading `slots.default()` or `$children` work).
 - Loops render their items as sibling vnodes; the condition is evaluated
-  before the loop, in the outer scope.
+  for each item, with the loop arguments in scope.
 - Design mode: the node state comes from a store subscribed to the designer
   node (`node.onPropChange` / `onChildrenChange`); it is read where the
   node's vnode is created, so a change re-renders the node's container.

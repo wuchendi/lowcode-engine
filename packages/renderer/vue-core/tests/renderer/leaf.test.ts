@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { nextTick } from 'vue'
 import { getAdapter } from '../../src'
 import type { MountedRenderer } from '../helpers/mount-renderer'
 import { h, mountRenderer, testComponent } from '../helpers/mount-renderer'
@@ -78,6 +79,48 @@ describe('unified leaf', () => {
     expect(new Set(itemCalls.map(([, inst]) => inst)).size).toBe(3)
 
     expect(getAdapter().refsOf(mounted.scope).items).toHaveLength(3)
+  })
+
+  it('shows the loop items of its condition, their refs without holes', async () => {
+    mounted = await mountRenderer({
+      schema: {
+        componentName: 'Page',
+        id: 'page',
+        state: { shown: ['a'] },
+        children: [
+          {
+            componentName: 'span',
+            id: 'item',
+            loop: ['a', 'b', 'c', 'd'],
+            condition: {
+              type: 'JSExpression',
+              value: 'this.shown.includes(this.item)',
+            },
+            props: { ref: 'items' },
+            children: [{ type: 'JSExpression', value: 'this.item' }],
+          },
+        ],
+      } as never,
+      components: { span: 'span' },
+    })
+    const { el, scope } = mounted
+    const refs = () =>
+      Array.from(
+        getAdapter().refsOf(scope).items as ArrayLike<any>,
+        (item) => (item?.$el ?? item)?.textContent,
+      )
+    const all = [...'abcd']
+    const subsets = Array.from({ length: 16 }, (_, bits) =>
+      all.filter((_item, i) => bits & (1 << i)),
+    )
+    for (const shown of subsets.flatMap((from) =>
+      subsets.flatMap((to) => [from, to]),
+    )) {
+      scope.shown = shown
+      await nextTick()
+      expect(el.textContent).toBe(shown.join(''))
+      expect(refs()).toEqual(shown)
+    }
   })
 
   it('removes a named slot when its JSSlot prop is removed', async () => {
