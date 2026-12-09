@@ -49,7 +49,8 @@ function patchDidCatch(Comp: any, { baseRenderer }: Options) {
   }
 }
 
-const cache = new Map<string, { Comp: any; WrapperComponent: any }>()
+/** Wrappers by engine (they render its fault component) and component. */
+const cache = new WeakMap<object, Map<any, any>>()
 
 export function compWrapper(Comp: any, options: Options) {
   const { createElement, Component, forwardRef } = adapter.getRuntime()
@@ -58,11 +59,14 @@ export function compWrapper(Comp: any, options: Options) {
     return Comp
   }
 
-  if (
-    cache.has(options.schema.id) &&
-    cache.get(options.schema.id)?.Comp === Comp
-  ) {
-    return cache.get(options.schema.id)?.WrapperComponent
+  const { engine } = options.baseRenderer.context
+  let wrappers = cache.get(engine)
+  if (!wrappers) {
+    wrappers = new Map()
+    cache.set(engine, wrappers)
+  }
+  if (wrappers.has(Comp)) {
+    return wrappers.get(Comp)
   }
 
   class Wrapper extends Component {
@@ -81,7 +85,7 @@ export function compWrapper(Comp: any, options: Options) {
     Comp,
   )
 
-  cache.set(options.schema.id, { WrapperComponent, Comp })
+  wrappers.set(Comp, WrapperComponent)
 
   return WrapperComponent
 }

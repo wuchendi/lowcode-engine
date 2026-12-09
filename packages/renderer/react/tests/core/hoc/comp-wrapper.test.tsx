@@ -36,6 +36,41 @@ describe('compWrapper', () => {
     expect(container.innerHTML).toBe('<div>fault: boom</div>')
   })
 
+  it('keeps one wrapper per component, with or without node ids', () => {
+    const A = () => createElement('i')
+    const B = () => createElement('b')
+    const wrap = (Comp: any) => compWrapper(Comp, { ...options, schema: {} })
+    const WrappedA = wrap(A)
+    expect(wrap(B)).not.toBe(WrappedA)
+    expect(wrap(A)).toBe(WrappedA)
+  })
+
+  it('wraps a component given as a tag name', () => {
+    const { container } = render(createElement(compWrapper('div', options)))
+    expect(container.innerHTML).toBe('<div></div>')
+  })
+
+  it('renders the fault component of its own renderer', () => {
+    const wrapIn = (text: string) =>
+      compWrapper(Throws, {
+        ...options,
+        baseRenderer: {
+          context: {
+            engine: {
+              createElement,
+              getFaultComponent: () => () => createElement('p', null, text),
+            },
+          },
+        },
+      })
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const first = render(createElement(wrapIn('first')))
+    const second = render(createElement(wrapIn('second')))
+    spy.mockRestore()
+    expect(first.container.innerHTML).toBe('<p>first</p>')
+    expect(second.container.innerHTML).toBe('<p>second</p>')
+  })
+
   it('keeps the error state of the component', () => {
     class Boundary extends Component<any, any> {
       static getDerivedStateFromError() {
