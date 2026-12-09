@@ -282,20 +282,38 @@ export class DocumentModel
   onChangeNodeVisible(
     fn: (node: INode, visible: boolean) => void,
   ): IPublicTypeDisposable {
-    this.designer.editor?.eventBus.on(EDITOR_EVENT.NODE_VISIBLE_CHANGE, fn)
+    const listener = (node: INode, visible: boolean) => {
+      if (node.document === this) fn(node, visible)
+    }
+    this.designer.editor?.eventBus.on(
+      EDITOR_EVENT.NODE_VISIBLE_CHANGE,
+      listener,
+    )
 
     return () => {
-      this.designer.editor?.eventBus.off(EDITOR_EVENT.NODE_VISIBLE_CHANGE, fn)
+      this.designer.editor?.eventBus.off(
+        EDITOR_EVENT.NODE_VISIBLE_CHANGE,
+        listener,
+      )
     }
   }
 
   onChangeNodeChildren(
     fn: (info: IPublicTypeOnChangeOptions<INode>) => void,
   ): IPublicTypeDisposable {
-    this.designer.editor?.eventBus.on(EDITOR_EVENT.NODE_CHILDREN_CHANGE, fn)
+    const listener = (info: IPublicTypeOnChangeOptions<INode>) => {
+      if (info.node.document === this) fn(info)
+    }
+    this.designer.editor?.eventBus.on(
+      EDITOR_EVENT.NODE_CHILDREN_CHANGE,
+      listener,
+    )
 
     return () => {
-      this.designer.editor?.eventBus.off(EDITOR_EVENT.NODE_CHILDREN_CHANGE, fn)
+      this.designer.editor?.eventBus.off(
+        EDITOR_EVENT.NODE_CHILDREN_CHANGE,
+        listener,
+      )
     }
   }
 
@@ -349,10 +367,13 @@ export class DocumentModel
   }
 
   onMountNode(fn: (payload: { node: INode }) => void) {
-    this.designer.editor.eventBus.on('node.add', fn as any)
+    const listener = (payload: { node: INode }) => {
+      if (payload.node.document === this) fn(payload)
+    }
+    this.designer.editor.eventBus.on('node.add', listener as any)
 
     return () => {
-      this.designer.editor.eventBus.off('node.add', fn as any)
+      this.designer.editor.eventBus.off('node.add', listener as any)
     }
   }
 
