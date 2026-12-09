@@ -48,7 +48,6 @@ import {
   parseExpression,
   parseThisRequiredExpression,
   transformArrayToMap,
-  transformStringToFunction,
 } from '../utils'
 import isUseLoop from '../utils/is-use-loop'
 import logger from '../utils/logger'
@@ -1010,7 +1009,7 @@ export default function baseRendererFactory(): IBaseRenderComponent {
       }
 
       if (isJSFunction(props)) {
-        props = transformStringToFunction(props.value)
+        props = this.__parseExpression(props, scope)
       }
       if (isJSSlot(props)) {
         const { params, value } = props

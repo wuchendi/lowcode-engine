@@ -2,8 +2,8 @@
 /* eslint-disable no-new-func */
 import type { I18nMessages } from '@cdlab996/lowcode-protocol'
 import {
+  evaluateExpression,
   getI18nMessage,
-  inSameDomain,
   isNodeSchemaLike,
   isString,
   parseI18n,
@@ -130,22 +130,6 @@ export function transformArrayToMap(arr: any[], key: string, overwrite = true) {
 }
 
 /**
- * transform string to a function
- * @param str function in string form
- * @returns funtion
- */
-export function transformStringToFunction(str: string) {
-  if (typeof str !== 'string') {
-    return str
-  }
-  if (inSameDomain() && (window.parent as any).__newFunc) {
-    return (window.parent as any).__newFunc(`"use strict"; return ${str}`)()
-  } else {
-    return new Function(`"use strict"; return ${str}`)()
-  }
-}
-
-/**
  * Object-type JSExpression; this may be omitted
  * @param str expression in string form
  * @param self scope object
@@ -175,23 +159,7 @@ function parseExpression(a: any, b?: any, c = false) {
     thisRequired = c
   }
   try {
-    const contextArr = ['"use strict";', 'var __self = arguments[0];']
-    contextArr.push('return ')
-    let tarStr: string
-
-    tarStr = (str.value || '').trim()
-
-    // NOTE: use __self replace 'this' in the original function str
-    // may be wrong in extreme case which contains '__self' already
-    tarStr = tarStr.replace(/this(\W|$)/g, (_a: any, b: any) => `__self${b}`)
-    tarStr = contextArr.join('\n') + tarStr
-
-    // Use the top window's parseObj by default so new Function runs against the top-level window
-    if (inSameDomain() && (window.parent as any).__newFunc) {
-      return (window.parent as any).__newFunc(tarStr)(self)
-    }
-    const code = `with(${thisRequired ? '{}' : '$scope || {}'}) { ${tarStr} }`
-    return new Function('$scope', code)(self)
+    return evaluateExpression((str.value || '').trim(), self, { thisRequired })
   } catch (err) {
     logger.error(
       `${logScope || ''} parseExpression.error`,

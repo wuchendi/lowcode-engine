@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   clearExpressionCache,
+  evaluateExpression,
   getExpressionCacheSize,
   inSameDomain,
   parseExpression,
@@ -10,6 +11,20 @@ import {
 
 const expr = (value: string) => ({ type: 'JSExpression' as const, value })
 const func = (value: string) => ({ type: 'JSFunction' as const, value })
+
+describe('evaluateExpression', () => {
+  it('resolves bare identifiers through the scope unless `this` is required', () => {
+    const scope = { a: 1, location: 'scope' }
+    expect(evaluateExpression('location', scope)).toBe('scope')
+    const options = { thisRequired: true }
+    expect(evaluateExpression('location', scope, options)).not.toBe('scope')
+    expect(evaluateExpression('this.location', scope, options)).toBe('scope')
+    expect(() => evaluateExpression('a', scope, options)).toThrow(
+      ReferenceError,
+    )
+    expect(evaluateExpression('a', scope)).toBe(1)
+  })
+})
 
 describe('parseExpression', () => {
   beforeEach(() => {
