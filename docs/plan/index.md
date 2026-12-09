@@ -1,6 +1,6 @@
 # lowcode-engine - Plan Index
 
-> Updated: 2026-12-04
+> Updated: 2026-12-09
 
 ## Usage
 
@@ -68,3 +68,4 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [d] [**20261204-0800-react-codegen React project generation**](20261204-0800-react-codegen.md) `2026-12-04`
 - [d] [**20261204-0820-single-designer One designer for Vue 2.7, Vue 3 and React**](20261204-0820-single-designer.md) `2026-12-04`
 - [d] [**20261204-1300-deps-latest Every dependency on its latest version**](20261204-1300-deps-latest.md) `2026-12-04`
+- [x] [**20261209-0203-runtime-fixes Runtime and engine defects before 4.0**](20261209-0203-runtime-fixes.md) `2026-12-09`
