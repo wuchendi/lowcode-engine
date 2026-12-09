@@ -505,3 +505,19 @@ a prop is the library's business, so a default in a meta only describes it.
 
 The license is AGPL-3.0-only. `LICENSE` lives at the root only: `pnpm pack`
 copies it into a package that has no license file of its own.
+
+## 2026-12-09 06:20 [decision]
+
+On Vue, the condition of a loop node is evaluated for each item, with the loop
+arguments in scope, as on React; generated templates nest the `v-if` in the
+`v-for`. The refs of a loop hold the shown items in order, without holes.
+React evaluates expressions and functions with the protocol evaluator, which
+takes `thisRequired` (`thisRequiredInJSE`): without the `with` block, scope
+members such as `location` do not shadow the globals.
+
+## 2026-12-09 06:20 [pitfall]
+
+E2E outside the Playwright image (a headless shell with downloaded libraries
+and fonts): 11 checks of `material-locale`, `material-setters` and
+`element-plus-icons` time out looking up settings fields by title, on
+`6086235` as well. Compare with the base build before blaming a change.
