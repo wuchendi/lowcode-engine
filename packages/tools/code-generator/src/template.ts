@@ -289,6 +289,7 @@ export class TemplateBuilder {
         ? 'iframe'
         : this.resolve(schema.componentName).tag
     const directives: string[] = []
+    const loop: string[] = []
     const hasCondition =
       schema.condition !== undefined &&
       schema.condition !== null &&
@@ -305,17 +306,21 @@ export class TemplateBuilder {
         : isJSExpression(schema.loop)
           ? `(Array.isArray(${value}) ? ${value} : [])`
           : '[]'
-      directives.push(`v-for="(${item}, ${index}) in ${escapeAttr(list)}"`)
+      loop.push(`v-for="(${item}, ${index}) in ${escapeAttr(list)}"`)
+      const key = `:key="${index}"`
+      if (this.vue === 3) loop.push(key)
       // Vue 2 cannot key a <template>
-      if (!fragment.length || this.vue === 3) directives.push(`:key="${index}"`)
-    } else if (hasCondition) {
-      directives.push(`v-if="${escapeAttr(condition)}"`)
+      else if (!fragment.length) directives.push(key)
     }
+    if (hasCondition) directives.unshift(`v-if="${escapeAttr(condition)}"`)
+    // The condition is evaluated for each item, inside the loop
+    const nested = hasLoop && hasCondition
+    if (!nested) directives.unshift(...loop)
     // A <template> without a directive is a native element in Vue 3
     if (fragment.length && !directives.length)
       return this.children(fragment, depth)
 
-    const innerDepth = hasLoop && hasCondition ? depth + 1 : depth
+    const innerDepth = nested ? depth + 1 : depth
     const innerPad = INDENT.repeat(innerDepth)
     const { attrs, slots, children } = fragment.length
       ? { attrs: [], slots: [], children: fragment }
@@ -330,10 +335,9 @@ export class TemplateBuilder {
     } else {
       element = `${innerPad}<${open}>\n${body.join('\n')}\n${innerPad}</${tag}>`
     }
-    // The condition is evaluated before the loop, in the outer scope
     return [
-      hasLoop && hasCondition
-        ? `${pad}<template v-if="${escapeAttr(condition)}">\n${element}\n${pad}</template>`
+      nested
+        ? `${pad}<template ${loop.join(' ')}>\n${element}\n${pad}</template>`
         : element,
     ]
   }

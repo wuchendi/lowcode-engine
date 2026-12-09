@@ -697,7 +697,7 @@ const fixtures: Fixture[] = [
     state: { list: [{ name: 'a' }, { name: 'b' }] },
   },
   {
-    name: 'a condition with a loop (evaluated outside the loop)',
+    name: 'a condition with a loop (false for every item)',
     node: {
       componentName: 'div',
       children: [
@@ -710,6 +710,34 @@ const fixtures: Fixture[] = [
       ],
     },
     state: { flag: false, list: [1, 2] },
+  },
+  {
+    name: 'a condition reading the item of its loop',
+    node: {
+      componentName: 'div',
+      children: [
+        {
+          componentName: 'span',
+          condition: expr('this.item.on'),
+          loop: expr('this.list'),
+          children: [expr('this.index + this.item.name')],
+        },
+        {
+          componentName: 'Fragment',
+          condition: expr('row.on'),
+          loop: expr('this.list'),
+          loopArgs: ['row', 'i'],
+          children: [{ componentName: 'div', children: [expr('row.name')] }],
+        },
+      ],
+    },
+    state: {
+      list: [
+        { name: 'a', on: true },
+        { name: 'b', on: false },
+        { name: 'c', on: true },
+      ],
+    },
   },
   {
     name: 'a loop evaluating to a number (renders nothing)',

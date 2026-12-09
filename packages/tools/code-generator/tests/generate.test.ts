@@ -138,7 +138,7 @@ describe('generateProject (Vue 3)', async () => {
     )
     expect(home).toContain('Click &quot;me&quot; &lt;now>')
     expect(home).toMatch(
-      /<template v-if="visible">\s*<div v-for="\(row, i\) in \(Array\.isArray\(list\) \? list : \[\]\)" :key="i">/,
+      /<template v-for="\(row, i\) in \(Array\.isArray\(list\) \? list : \[\]\)" :key="i">\s*<div v-if="visible">/,
     )
     expect(home).toContain('{{ row.name }}')
     expect(home).toMatch(

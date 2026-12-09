@@ -46,6 +46,30 @@ import { useRootScope, useScopeVersion } from './root-scope'
 import type { RuntimeScope } from './scope'
 import { mergeScope } from './scope'
 
+const loopRefs = new WeakMap<object, Map<number, unknown>>()
+
+/**
+ * Sets the instance of a loop item in the refs of the loop, which hold the
+ * shown items in order, without holes.
+ */
+function setLoopRef(
+  target: unknown[],
+  index: number,
+  inst: unknown,
+  lastInst: unknown,
+) {
+  const raw = toRaw(target)
+  const instances = loopRefs.get(raw) ?? new Map<number, unknown>()
+  loopRefs.set(raw, instances)
+  if (!isNil(inst)) instances.set(index, inst)
+  else if (instances.get(index) === lastInst) instances.delete(index)
+  const items = [...instances].sort(([a], [b]) => a - b)
+  items.forEach(([, item], i) => {
+    if (toRaw(raw[i]) !== toRaw(item)) target[i] = item
+  })
+  if (target.length > items.length) target.splice(items.length)
+}
+
 export type { Slot, Slots }
 
 export type SlotSchemaMap = {
@@ -197,12 +221,11 @@ export function useLeaf(
     const baseKey = nodeKey && nodeKey + keySuffix
     const { hidden, condition, loop, loopArgs } = state
     if (hidden) return null
-    if (
+    const isShown = (scope: RuntimeScope) =>
       typeof condition === 'boolean'
-        ? !condition
-        : !parseSchema(condition, mergedScope)
-    )
-      return null
+        ? condition
+        : !!parseSchema(condition, scope)
+    if (!loop && !isShown(mergedScope)) return null
 
     const nodeComp = comp ?? null
     const renderNode = (
@@ -252,21 +275,22 @@ export function useLeaf(
 
     const offset = mergedScope.__loopRefOffset ?? 0
     const [itemKey, indexKey] = loopArgs
-    return items.flatMap((item, index) =>
-      renderNode(
-        `${baseKey}-${index}`,
-        mergeScope(mergedScope, {
-          [itemKey]: item,
-          [indexKey]: index,
-          __loopScope: true,
-          __loopRefIndex: offset + index,
-          __loopRefOffset: items.length * index,
-          // The children of a looped Fragment repeat in one parent: keep
-          // their keys apart
-          ...(fragment && { __keySuffix: `${keySuffix}-${index}` }),
-        }),
-      ),
-    )
+    const vnodes: VNode[] = []
+    items.forEach((item, index) => {
+      const itemScope = mergeScope(mergedScope, {
+        [itemKey]: item,
+        [indexKey]: index,
+        __loopScope: true,
+        __loopRefIndex: offset + index,
+        __loopRefOffset: items.length * index,
+        // The children of a looped Fragment repeat in one parent: keep
+        // their keys apart
+        ...(fragment && { __keySuffix: `${keySuffix}-${index}` }),
+      })
+      if (!isShown(itemScope)) return
+      vnodes.push(...ensureArray(renderNode(`${baseKey}-${index}`, itemScope)))
+    })
+    return vnodes
   }
 
   /**
@@ -373,12 +397,7 @@ export function useLeaf(
               target = scopeTarget
             }
           }
-          if (isNil(inst)) {
-            const idx = target.indexOf(lastInst)
-            idx >= 0 && target.splice(idx, 1)
-          } else {
-            target[scope.__loopRefIndex!] = inst
-          }
+          setLoopRef(target, scope.__loopRefIndex!, inst, lastInst)
         }
         lastInst = inst
       }
