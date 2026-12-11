@@ -1,6 +1,6 @@
 # lowcode-engine - Task List
 
-> Updated: 2026-12-09
+> Updated: 2026-12-11
 
 ## Usage
 
@@ -106,4 +106,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [d] [**20261207-0730-page-data Viewing a page never changes it, exporting never loses data**](20261207-0730-page-data.md) `P1`
 - [d] [**20261207-0809-pin-keeps-edits Pinning a pane keeps the canvas and the unsaved edits**](20261207-0809-pin-keeps-edits.md) `P0`
 - [x] [**20261209-0203-runtime-fixes Runtime and engine defects before 4.0**](20261209-0203-runtime-fixes.md) `P1`
-- [ ] [**20261209-0203-project-context Keep and use the project utils and constants**](20261209-0203-project-context.md) `P1`
+- [x] [**20261209-0203-project-context Keep and use the project utils and constants**](20261209-0203-project-context.md) `P1`

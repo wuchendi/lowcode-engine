@@ -1,8 +1,8 @@
 # 20261209-0203-project-context Keep and use the project utils and constants
 
-- **status**: pending
+- **status**: completed
 - **priority**: P1
-- **owner**: (unassigned)
+- **owner**: main/project-context-20261211-0731
 - **createdAt**: 2026-12-09 02:03
 
 ## Description
@@ -33,3 +33,5 @@ Keeping the project utils and constants
 ## Notes
 
 Found while planning 20261209-0203-runtime-fixes.
+
+- complete: lint, lint:type and 2896 unit tests pass. New E2E check passes on the three runtimes and fails on the base build. Full E2E: 489 passed, 3 skipped, the 11 known environment failures.
