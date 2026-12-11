@@ -13,6 +13,7 @@ export {
   isAssetItem,
   StylePoint,
 } from './asset'
+export { buildUtils, type ProjectUtil } from './build-utils'
 export {
   camelize,
   type ESModule,

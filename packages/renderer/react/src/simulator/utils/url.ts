@@ -1,43 +1,4 @@
 /**
- * Parse queryString
- * @param  {String} str '?q=query&b=test'
- * @return {Object}
- */
-export function parseQuery(str: string): object {
-  const ret: any = {}
-
-  if (typeof str !== 'string') {
-    return ret
-  }
-
-  const s = str.trim().replace(/^(\?|#|&)/, '')
-
-  if (!s) {
-    return ret
-  }
-
-  s.split('&').forEach((param) => {
-    const parts = param.replace(/\+/g, ' ').split('=')
-    let key = parts.shift()!
-    let val: any = parts.length > 0 ? parts.join('=') : undefined
-
-    key = decodeURIComponent(key)
-
-    val = val === undefined ? null : decodeURIComponent(val)
-
-    if (ret[key] === undefined) {
-      ret[key] = val
-    } else if (Array.isArray(ret[key])) {
-      ret[key].push(val)
-    } else {
-      ret[key] = [ret[key], val]
-    }
-  })
-
-  return ret
-}
-
-/**
  * Stringify object to query parammeters
  * @param  {Object} obj
  * @return {String}

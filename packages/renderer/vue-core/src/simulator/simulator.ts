@@ -3,7 +3,8 @@ import type {
   BuiltinSimulatorRenderer,
   DocumentModel,
 } from '@cdlab996/lowcode-designer'
-import { AssetLoader } from '@cdlab996/lowcode-protocol'
+import type { ProjectUtil } from '@cdlab996/lowcode-protocol'
+import { AssetLoader, buildUtils } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Ref } from 'vue'
@@ -13,7 +14,6 @@ import { getAdapter, getRouterAdapter } from '../adapter'
 import type { ComponentsMapItem } from '../renderer'
 import {
   buildComponents,
-  buildUtils,
   getSubComponent,
   lowCodeComponent,
   rendererConfig,
@@ -236,7 +236,8 @@ export function createDocumentInstance(
     }),
     key: computed(() => `${document.id}:${timestamp.value}`),
     scope: computed(() => {
-      const _schema = schema.value
+      // A rerender reads the project again
+      void schema.value
 
       const {
         utils: utilsInContext,
@@ -247,11 +248,14 @@ export function createDocumentInstance(
       return {
         utils: {
           ...utilsInContext,
-          ...buildUtils(host.libraryMap, Reflect.get(_schema, 'utils') ?? []),
+          ...buildUtils(
+            host.libraryMap,
+            host.project.get('utils') as ProjectUtil[] | undefined,
+          ),
         },
         constants: {
           ...constantsInContext,
-          ...Reflect.get(_schema, 'constants'),
+          ...(host.project.get('constants') as object | undefined),
         },
         ...otherHelpers,
       }
@@ -530,7 +534,7 @@ export function createSimulatorRenderer(
       const { utils, constants, ...others } = data.appHelper
       Object.assign(context.appHelper, {
         utils: Array.isArray(utils)
-          ? buildUtils(host.libraryMap, utils)
+          ? buildUtils(host.libraryMap, utils as ProjectUtil[])
           : (utils ?? {}),
         constants: constants ?? {},
         ...others,

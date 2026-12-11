@@ -5,6 +5,8 @@ import type {
   IDocumentModel,
   INode,
 } from '@cdlab996/lowcode-designer'
+import type { ProjectUtil } from '@cdlab996/lowcode-protocol'
+import { buildUtils } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeComponentSchema,
   IPublicTypeNodeInstance,
@@ -16,7 +18,6 @@ import {
   AssetLoader,
   buildComponents,
   cursor,
-  getProjectUtils,
   getSubComponent,
   isElement,
   isPlainObject,
@@ -52,7 +53,7 @@ import {
   reactFindDOMNodes,
 } from './utils/react-find-dom-nodes'
 import { resolveInstance } from './utils/resolve-instance'
-import { parseQuery, withQueryParams } from './utils/url'
+import { withQueryParams } from './utils/url'
 
 const loader = new AssetLoader()
 configure({ enforceActions: 'never' })
@@ -271,8 +272,23 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   }
   // context from: utils、constants、history、location、match
   private _appContext: any = {}
+  /** The context of the pages, with the utils and constants of the project. */
   get context(): any {
-    return this._appContext
+    const context = this._appContext
+    return {
+      ...context,
+      utils: {
+        ...context.utils,
+        ...buildUtils(
+          this._libraryMap,
+          host.project.get('utils') as ProjectUtil[] | undefined,
+        ),
+      },
+      constants: {
+        ...context.constants,
+        ...(host.project.get('constants') as object | undefined),
+      },
+    }
   }
   private _designMode: string = 'design'
   get designMode(): any {
@@ -321,7 +337,6 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
       _layout: observable,
       layout: computed,
       _appContext: observableRef,
-      context: computed,
       _designMode: observableRef,
       designMode: computed,
       _device: observableRef,
@@ -414,12 +429,6 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
             history.replace(withQueryParams(path, params))
           },
         },
-        legaoBuiltins: {
-          getUrlParams() {
-            const { search } = history.location
-            return parseQuery(search)
-          },
-        },
         i18n: {
           setLocale: (loc: string) => {
             this._appContext.utils.i18n.currentLocale = loc
@@ -428,7 +437,6 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
           currentLocale: this.locale,
           messages: {},
         },
-        ...getProjectUtils(this._libraryMap, host.get('utilsMetadata')),
       },
       constants: {},
       requestHandlersMap: this._requestHandlersMap,

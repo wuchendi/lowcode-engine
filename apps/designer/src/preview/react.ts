@@ -5,6 +5,8 @@ import {
   LOCALES,
   renderPreviewNav,
 } from '@cdlab996/lowcode-plugin-project/runtime'
+import type { ProjectUtil } from '@cdlab996/lowcode-protocol'
+import { buildUtils } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
 import { AssetLoader, buildComponents } from '@cdlab996/lowcode-utils'
 import type { ComponentType } from 'react'
@@ -53,6 +55,11 @@ void (async () => {
   renderPreviewNav(pages, page, locales, locale, params)
 
   const Renderer = window.LowCodeReactRenderer.default
+  // The utils and constants of the project (`this.utils`, `this.constants`)
+  const appHelper = {
+    utils: buildUtils(libraryMap, schema.utils as ProjectUtil[] | undefined),
+    constants: schema.constants ?? {},
+  }
   const map: Record<string, unknown> = {}
   for (const item of componentsMap) {
     // The map also lists the root names (Page, Component)
@@ -79,11 +86,18 @@ void (async () => {
           components,
           locale,
           messages,
+          appHelper,
         })
       return LowCodeComponent as never
     }),
   )
   createRoot(document.getElementById('lce-container')!).render(
-    createElement(Renderer, { schema: page, components, locale, messages }),
+    createElement(Renderer, {
+      schema: page,
+      components,
+      locale,
+      messages,
+      appHelper,
+    }),
   )
 })()

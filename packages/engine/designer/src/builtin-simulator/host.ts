@@ -30,7 +30,7 @@ import {
   IPublicEnumTransitionType,
   IPublicTypeLocationDetailType,
 } from '@cdlab996/lowcode-types'
-import type { Asset, AssetList, UtilsMetadata } from '@cdlab996/lowcode-utils'
+import type { Asset, AssetList } from '@cdlab996/lowcode-utils'
 import {
   AssetLevel,
   AssetType,
@@ -96,7 +96,6 @@ export interface BuiltinSimulatorProps {
   requestHandlersMap?: any
   extraEnvironment?: Asset
   library?: LibraryItem[]
-  utilsMetadata?: UtilsMetadata
   simulatorUrl?: Asset
   theme?: Asset
   componentsAsset?: Asset
