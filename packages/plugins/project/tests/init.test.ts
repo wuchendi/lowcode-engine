@@ -15,11 +15,17 @@ const ROOTS = [
 ]
 
 /** Runs the plugin over a project whose renderer is `ready` or not yet. */
-async function init(ready: boolean) {
+async function init(ready: boolean, saved: unknown = null) {
   let fireReady = () => {}
   const opened: unknown[] = []
+  const fields: Record<string, unknown> = {}
   const project = {
-    setI18n() {},
+    setI18n(value: unknown) {
+      fields.i18n = value
+    },
+    set(key: string, value: unknown) {
+      fields[key] = value
+    },
     openDocument(doc: { fileName: string } | string) {
       opened.push(doc)
       return { id: typeof doc === 'string' ? doc : `doc:${doc.fileName}` }
@@ -33,16 +39,35 @@ async function init(ready: boolean) {
   }
   const plugin = createInitPlugin(
     { assets: {}, sample: { roots: ROOTS } } as never,
-    { load: async () => null } as never,
+    { load: async () => saved } as never,
   )
   await plugin({
     project,
     material: { setAssets: async () => {} },
   } as never).init()
-  return { opened, fireReady: () => fireReady() }
+  return { opened, fields, fireReady: () => fireReady() }
 }
 
 describe('ProjectInit', () => {
+  it('restores every field of the saved project', async () => {
+    const schema = {
+      version: '1.0.0',
+      componentsMap: [{ componentName: 'Old' }],
+      componentsTree: ROOTS,
+      i18n: { 'zh-CN': { hello: '你好' } },
+      utils: [{ name: 'format', type: 'function', content: {} }],
+      constants: { API: '/api' },
+      css: 'body { margin: 0 }',
+      dataSource: { list: [] },
+      config: { theme: 'dark' },
+      meta: { name: 'demo' },
+    }
+    const { fields, opened } = await init(true, { schema })
+    const { componentsMap, componentsTree, ...rest } = schema
+    expect(fields).toEqual(rest)
+    expect(opened).toEqual([...ROOTS, 'doc:/'])
+  })
+
   it.each([
     ['before', true],
     ['after', false],

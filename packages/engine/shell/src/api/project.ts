@@ -242,4 +242,23 @@ export class Project implements IPublicApiProject {
       this[projectSymbol].set('config', params[0])
     }
   }
+
+  /**
+   * Set a field of the project schema
+   */
+  set<K extends keyof IPublicTypeProjectSchema>(
+    key: K,
+    value: IPublicTypeProjectSchema[K],
+  ): void {
+    this[projectSymbol].set(key, value)
+  }
+
+  /**
+   * Get a field of the project schema
+   */
+  get<K extends keyof IPublicTypeProjectSchema>(
+    key: K,
+  ): IPublicTypeProjectSchema[K] {
+    return this[projectSymbol].get(key) as IPublicTypeProjectSchema[K]
+  }
 }
