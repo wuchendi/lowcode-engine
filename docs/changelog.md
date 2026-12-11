@@ -521,3 +521,17 @@ E2E outside the Playwright image (a headless shell with downloaded libraries
 and fonts): 11 checks of `material-locale`, `material-setters` and
 `element-plus-icons` time out looking up settings fields by title, on
 `6086235` as well. Compare with the base build before blaming a change.
+
+## 2026-12-11 08:23 [decision]
+
+A project's utils and constants live in its schema only: the designer keeps
+every field of a saved or imported project (shell `project.set` / `get`), and
+the canvases, the previews and the code generator read `utils` the same way
+(`buildUtils` in the protocol package). The engine's `appHelper` still adds
+its own. The `utils` of the assets and the React canvas's `legaoBuiltins` are
+gone.
+
+## 2026-12-11 08:23 [pitfall]
+
+Two `vite preview` of one app directory fail on Vite's command lock: serve a
+second build from another checkout (a worktree).
