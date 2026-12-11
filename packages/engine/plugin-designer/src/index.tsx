@@ -18,7 +18,6 @@ export interface PluginProps {
 
 interface DesignerPluginState {
   componentMetadatas?: any[] | null
-  utilsMetadata?: any[] | null
   library?: any[] | null
   extraEnvironment?: any[] | null
   renderEnv?: string
@@ -92,11 +91,10 @@ export default class DesignerPlugin extends PureComponent<
           device,
         })
       })
-      const { components, packages, extraEnvironment, utils } = assets
+      const { components, packages, extraEnvironment } = assets
       const state = {
         componentMetadatas: components || [],
         library: packages || [],
-        utilsMetadata: utils || [],
         extraEnvironment,
         renderEnv,
         device,
@@ -129,7 +127,6 @@ export default class DesignerPlugin extends PureComponent<
     const editor: Editor = this.props.engineEditor
     const {
       componentMetadatas,
-      utilsMetadata,
       library,
       extraEnvironment,
       renderEnv,
@@ -156,7 +153,6 @@ export default class DesignerPlugin extends PureComponent<
         componentMetadatas={componentMetadatas}
         simulatorProps={{
           library,
-          utilsMetadata,
           extraEnvironment,
           renderEnv,
           device,

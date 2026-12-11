@@ -3,7 +3,6 @@ import {
   accessLibrary,
   buildComponents,
   generateHtmlComp,
-  getProjectUtils,
   getSubComponent,
 } from '../../../src/build-components'
 
@@ -119,79 +118,6 @@ describe('getSubComponent', () => {
     const paths = ['default']
     const result = getSubComponent(library, paths)
     expect(result).toEqual('DefaultComponent')
-  })
-})
-
-describe('getProjectUtils', () => {
-  it('should return an empty object when given empty metadata and library map', () => {
-    const libraryMap = {}
-    const utilsMetadata = []
-    const result = getProjectUtils(libraryMap, utilsMetadata)
-    expect(result).toEqual({})
-  })
-
-  it('should return project utilities based on metadata and library map', () => {
-    const libraryMap = {
-      package1: 'library1',
-      package2: 'library2',
-    }
-
-    const utilsMetadata = [
-      {
-        name: 'util1',
-        npm: {
-          package: 'package1',
-        },
-      },
-      {
-        name: 'util2',
-        npm: {
-          package: 'package2',
-        },
-      },
-    ]
-
-    global['library1'] = { name: 'library1' }
-    global['library2'] = { name: 'library2' }
-
-    const result = getProjectUtils(libraryMap, utilsMetadata)
-
-    // Define the expected output based on the mocked accessLibrary
-    const expectedOutput = {
-      util1: { name: 'library1' },
-      util2: { name: 'library2' },
-    }
-
-    expect(result).toEqual(expectedOutput)
-
-    global['library1'] = null
-    global['library1'] = null
-  })
-
-  it('should handle metadata with destructuring', () => {
-    const libraryMap = {
-      package1: { destructuring: true, util1: 'library1', util2: 'library2' },
-    }
-
-    const utilsMetadata = [
-      {
-        name: 'util1',
-        npm: {
-          package: 'package1',
-          destructuring: true,
-        },
-      },
-    ]
-
-    const result = getProjectUtils(libraryMap, utilsMetadata)
-
-    // Define the expected output based on the mocked accessLibrary
-    const expectedOutput = {
-      util1: 'library1',
-      util2: 'library2',
-    }
-
-    expect(result).toEqual(expectedOutput)
   })
 })
 

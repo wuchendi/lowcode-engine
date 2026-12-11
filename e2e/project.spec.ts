@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
 import type { Runtime } from './designer'
 import {
@@ -56,6 +56,81 @@ test('exports a project and imports it into an empty designer', async ({
   ])
   const imported = await openDesigner(page, runtime)
   await expect(imported.locator(pageSelector(runtime))).toContainText(MARK)
+  await context.close()
+})
+
+test('keeps the utils and constants of an imported project', async ({
+  browser,
+  runtime,
+}) => {
+  // A page showing a util applied to a constant, exported
+  const design = await browser.newPage()
+  await openDesigner(design, runtime)
+  await clearPage(design)
+  const text = {
+    type: 'JSExpression',
+    value: 'this.utils.shout(this.constants.WORD)',
+  }
+  await insert(
+    design,
+    isVue(runtime)
+      ? { componentName: 'VanButton', props: { text } }
+      : { componentName: 'Typography.Text', props: { children: text } },
+  )
+  const [download] = await Promise.all([
+    design.waitForEvent('download'),
+    topButton(design, '导出').click(),
+  ])
+  const file = test.info().outputPath('project.json')
+  await download.saveAs(file)
+  await design.close()
+
+  // The project file gets a util and a constant
+  const project = JSON.parse(await readFile(file, 'utf8'))
+  const fields = {
+    utils: [
+      {
+        name: 'shout',
+        type: 'function',
+        content: { type: 'JSFunction', value: "(v) => v + '!'" },
+      },
+    ],
+    constants: { WORD: 'Kept' },
+  }
+  Object.assign(project.schema, fields)
+  await writeFile(file, JSON.stringify(project))
+
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  await openDesigner(page, runtime)
+  const [chooser] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    topButton(page, '导入').click(),
+  ])
+  await chooser.setFiles(file)
+  await Promise.all([
+    page.waitForEvent('load'),
+    dialogButton(page, '确定').click(),
+  ])
+  const frame = await openDesigner(page, runtime)
+  await expect(frame.locator(pageSelector(runtime))).toContainText('Kept!')
+
+  // The preview saves the project first
+  const [preview] = await Promise.all([
+    page.waitForEvent('popup'),
+    topButton(page, '预览').click(),
+  ])
+  await expect(preview.locator('#lce-container, body').first()).toContainText(
+    'Kept!',
+  )
+  await preview.close()
+
+  const [again] = await Promise.all([
+    page.waitForEvent('download'),
+    topButton(page, '导出').click(),
+  ])
+  const exported = JSON.parse(await readFile(await again.path(), 'utf8'))
+  expect(exported.schema).toMatchObject(fields)
   await context.close()
 })
 

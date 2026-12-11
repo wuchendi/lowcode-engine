@@ -5,7 +5,8 @@ import {
   LOCALES,
   renderPreviewNav,
 } from '@cdlab996/lowcode-plugin-project/runtime'
-import { AssetLoader } from '@cdlab996/lowcode-protocol'
+import type { ProjectUtil } from '@cdlab996/lowcode-protocol'
+import { AssetLoader, buildUtils } from '@cdlab996/lowcode-protocol'
 import type * as LowcodeVue from '@cdlab996/lowcode-vue3'
 import { runtime, runtimeFiles } from '../runtime'
 import { loadScript } from './load-script'
@@ -62,11 +63,19 @@ void (async () => {
   }
   await new AssetLoader().load(urls)
 
+  // The utils and constants of the project (`this.utils`, `this.constants`)
+  const scope = {
+    utils: buildUtils(
+      libraryMap,
+      saved?.schema?.utils as ProjectUtil[] | undefined,
+    ),
+    constants: saved?.schema?.constants ?? {},
+  }
   const built: Record<string, unknown> = {}
   Object.assign(
     built,
     buildComponents(libraryMap, components as never, (schema) =>
-      lowCodeComponent(schema, () => ({ components: built })),
+      lowCodeComponent(schema, () => ({ components: built, scope })),
     ),
   )
 
@@ -76,6 +85,7 @@ void (async () => {
       class: 'lowcode-preview',
       schema: page,
       components: built,
+      scope,
       locale,
       messages,
     },
