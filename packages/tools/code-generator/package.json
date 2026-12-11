@@ -40,7 +40,7 @@
     "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "acorn": "^8.19.0",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "magic-string": "^1.4.5",
     "prettier": "^3.10.2"
   },
