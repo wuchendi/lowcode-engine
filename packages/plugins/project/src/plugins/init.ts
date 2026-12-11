@@ -29,6 +29,16 @@ export function createInitPlugin(
       // The materials the project added, before its pages render
       await restoreMaterials(material, saved?.materials)
       const projectSchema = saved?.schema
+      // The other fields of the project, kept in its exported schema
+      const {
+        componentsTree: _tree,
+        componentsMap: _map,
+        i18n: _i18n,
+        ...fields
+      } = projectSchema ?? {}
+      for (const [key, value] of Object.entries(fields)) {
+        project.set(key as never, value as never)
+      }
       // The project messages (`this.i18n(key)`); the sample has its own
       project.setI18n(
         (projectSchema ? projectSchema.i18n : options.sample.i18n) ?? {},

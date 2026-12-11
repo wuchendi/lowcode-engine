@@ -134,7 +134,22 @@ export interface IBaseApiProject<DocumentModel> {
     value: IPublicTypeAppConfig[T],
   ): void
   setConfig(value: IPublicTypeAppConfig): void
+
+  /**
+   * Sets a field of the project schema (`utils`, `constants`, `css`, ...),
+   * kept in the exported schema. The pages and the components map come from
+   * the documents.
+   */
+  set<K extends ProjectField>(key: K, value: IPublicTypeProjectSchema[K]): void
+
+  /** A field of the project schema. */
+  get<K extends ProjectField>(key: K): IPublicTypeProjectSchema[K]
 }
+
+type ProjectField = Exclude<
+  keyof IPublicTypeProjectSchema,
+  'componentsTree' | 'componentsMap'
+>
 
 export interface IPublicApiProject
   extends IBaseApiProject<IPublicModelDocumentModel> {}
