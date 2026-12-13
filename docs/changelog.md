@@ -535,3 +535,10 @@ gone.
 
 Two `vite preview` of one app directory fail on Vite's command lock: serve a
 second build from another checkout (a worktree).
+
+## 2026-12-13 01:50 [progress]
+
+Dependencies on their latest releases (antd 6.7.3, react-router 8.5.4,
+vue-router 5.7.1, Playwright 1.66.0, pnpm 12.29.0, the tooling). Kept on
+purpose: the Vue 2 line, monaco-editor, and TypeScript 5.9 in the Vue
+templates (vue-tsc needs the TypeScript JS API, which TypeScript 7 lacks).
