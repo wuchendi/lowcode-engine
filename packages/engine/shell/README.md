@@ -12,7 +12,7 @@ receive them through their context and do not import this package.
 pnpm add @cdlab996/lowcode-shell antd react
 ```
 
-Peer dependencies: `antd` ^6.7.2, `react` ^19.3.1.
+Peer dependencies: `antd` ^6.7.3, `react` ^19.3.1.
 
 ## Entries
 

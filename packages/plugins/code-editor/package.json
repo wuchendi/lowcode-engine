@@ -43,7 +43,7 @@
     "@cdlab996/lowcode-code-generator": "workspace:*",
     "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
-    "acorn": "^8.10.0",
+    "acorn": "^8.19.2",
     "magic-string": "^1.4.5",
     "short-uuid": "^6.0.3"
   },
@@ -63,12 +63,12 @@
     "vue-2-7": "npm:vue@2.7.16",
     "vue-3": "npm:vue@3.5.47",
     "vue-router-3": "npm:vue-router@3.6.5",
-    "vue-router-5": "npm:vue-router@5.6.1"
+    "vue-router-5": "npm:vue-router@5.7.1"
   },
   "peerDependencies": {
     "@ant-design/icons": "^6.3.4",
     "@cdlab996/lowcode-types": "workspace:^",
-    "antd": "^6.7.2",
+    "antd": "^6.7.3",
     "react": "^19.3.1"
   },
   "publishConfig": {

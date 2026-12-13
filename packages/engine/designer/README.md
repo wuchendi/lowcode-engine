@@ -10,7 +10,7 @@ iframe, drag and drop (`Dragon`), component metadata and the plugin manager
 pnpm add @cdlab996/lowcode-designer antd @ant-design/icons react
 ```
 
-Peer dependencies: `@ant-design/icons` ^6.3.4, `antd` ^6.7.2, `react` ^19.3.1.
+Peer dependencies: `@ant-design/icons` ^6.3.4, `antd` ^6.7.3, `react` ^19.3.1.
 
 ## Entries
 
