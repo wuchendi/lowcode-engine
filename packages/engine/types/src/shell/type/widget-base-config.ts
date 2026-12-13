@@ -7,8 +7,7 @@ import type {
 } from './'
 
 export type IPublicTypeHelpTipConfig =
-  | string
-  | { url?: string; content?: string | ReactElement }
+  string | { url?: string; content?: string | ReactElement }
 
 export interface IPublicTypePanelConfigProps
   extends IPublicTypePanelDockPanelProps {
@@ -116,5 +115,4 @@ export interface IPublicTypePanelDockPanelProps {
 }
 
 export type IPublicTypeSkeletonConfig =
-  | IPublicTypePanelDockConfig
-  | IPublicTypeWidgetBaseConfig
+  IPublicTypePanelDockConfig | IPublicTypeWidgetBaseConfig

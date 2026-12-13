@@ -22,8 +22,7 @@ const { Title, PopupContext } = commonUI
 
 /** Title of the object: a prop name of the object, or a function. */
 type ObjectDescriptor =
-  | string
-  | ((field: IPublicModelSettingField) => IPublicTypeTitleContent)
+  string | ((field: IPublicModelSettingField) => IPublicTypeTitleContent)
 
 export default class ObjectSetter extends Component<{
   field: IPublicModelSettingField

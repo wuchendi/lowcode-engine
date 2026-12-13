@@ -13,6 +13,5 @@ export interface IPublicTypeLowCodeComponent {
 
 export type IPublicTypeProCodeComponent = IPublicTypeNpmInfo
 export type IPublicTypeComponentMap =
-  | IPublicTypeProCodeComponent
-  | IPublicTypeLowCodeComponent
+  IPublicTypeProCodeComponent | IPublicTypeLowCodeComponent
 export type IPublicTypeComponentsMap = IPublicTypeComponentMap[]

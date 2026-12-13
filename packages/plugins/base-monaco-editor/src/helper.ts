@@ -14,8 +14,7 @@ export type { Monaco }
  * @see https://microsoft.github.io/monaco-editor/api/index.html
  */
 export type IEditorInstance =
-  | oEditor.IStandaloneCodeEditor
-  | oEditor.IStandaloneDiffEditor
+  oEditor.IStandaloneCodeEditor | oEditor.IStandaloneDiffEditor
 
 export type EditorEnhancer = (monaco: Monaco, editorIns: IEditorInstance) => any
 

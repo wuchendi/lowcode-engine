@@ -23,8 +23,7 @@ export interface IPublicTypeExternalUtils {
 }
 
 export type IPublicTypeUtilItem =
-  | IPublicTypeInternalUtils
-  | IPublicTypeExternalUtils
+  IPublicTypeInternalUtils | IPublicTypeExternalUtils
 export type IPublicTypeUtilsMap = IPublicTypeUtilItem[]
 /**
  * Application schema

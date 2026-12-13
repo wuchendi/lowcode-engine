@@ -9,6 +9,4 @@ import type {
  */
 // eslint-disable-next-line max-len
 export type IPublicTypeRootSchema =
-  | IPublicTypePageSchema
-  | IPublicTypeComponentSchema
-  | IPublicTypeBlockSchema
+  IPublicTypePageSchema | IPublicTypeComponentSchema | IPublicTypeBlockSchema
