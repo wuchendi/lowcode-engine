@@ -10,7 +10,7 @@ applications use [`@cdlab996/lowcode-engine`](../engine) and its public API.
 pnpm add @cdlab996/lowcode-editor-core antd @ant-design/icons react react-dom
 ```
 
-Peer dependencies: `@ant-design/icons` ^6.3.4, `antd` ^6.7.2, `react` ^19.3.1,
+Peer dependencies: `@ant-design/icons` ^6.3.4, `antd` ^6.7.3, `react` ^19.3.1,
 `react-dom` ^19.3.1.
 
 ## Entries

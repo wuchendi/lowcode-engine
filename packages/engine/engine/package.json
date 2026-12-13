@@ -59,7 +59,7 @@
     "vite": "catalog:dev"
   },
   "peerDependencies": {
-    "antd": "^6.7.2",
+    "antd": "^6.7.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

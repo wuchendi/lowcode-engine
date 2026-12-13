@@ -11,7 +11,7 @@ designer, and exposes its public API (`init`, `destroy`, `plugins`,
 pnpm add @cdlab996/lowcode-engine antd react react-dom
 ```
 
-Peer dependencies: `antd` ^6.7.2, `react` ^19.3.1, `react-dom` ^19.3.1.
+Peer dependencies: `antd` ^6.7.3, `react` ^19.3.1, `react-dom` ^19.3.1.
 
 ## Entries
 

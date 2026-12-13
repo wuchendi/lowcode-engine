@@ -11,7 +11,7 @@ code generator's result types. The data source types come from
 pnpm add @cdlab996/lowcode-types antd react
 ```
 
-Peer dependencies: `antd` ^6.7.2, `react` ^19.3.1.
+Peer dependencies: `antd` ^6.7.3, `react` ^19.3.1.
 
 ## Entries
 

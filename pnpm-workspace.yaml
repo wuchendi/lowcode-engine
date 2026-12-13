@@ -15,26 +15,26 @@ overrides:
 
 catalogs:
   dev:
-    "@biomejs/biome": ^2.6.10
-    "@playwright/test": 1.65.2
+    "@biomejs/biome": ^2.6.11
+    "@playwright/test": 1.66.0
     "@testing-library/dom": ^10.4.2
     "@testing-library/jest-dom": ^8.0.0
     "@testing-library/react": ^16.3.3
     "@tailwindcss/postcss": ^4.3.5
     "@tailwindcss/vite": ^4.3.5
-    "@tsdown/css": ^0.23.8
-    "@types/node": ^26.6.11
-    "@vitejs/plugin-react": ^6.3.0
+    "@tsdown/css": ^0.23.10
+    "@types/node": ^26.6.12
+    "@vitejs/plugin-react": ^6.3.1
     bumpp: ^12.3.0
-    jsdom: ^31.0.1
+    jsdom: ^31.2.0
     publint: ^0.3.25
-    postcss: ^8.5.34
+    postcss: ^8.5.35
     postcss-import: ^17.0.1
     tailwindcss: ^4.3.5
-    tsdown: ^0.23.8
-    turbo: ^2.11.13
+    tsdown: ^0.23.10
+    turbo: ^2.11.14
     typescript: ^7.0.2
-    vite: ^8.4.1
+    vite: ^8.4.2
     vitest: ^5.1.2
   react:
     "@types/react": ^19.3.3
@@ -56,12 +56,12 @@ catalogs:
   # The designer UI (plan 20261203-1300-designer-ui-antd)
   ui:
     "@ant-design/icons": ^6.3.4
-    antd: ^6.7.2
+    antd: ^6.7.3
     dayjs: ^1.11.23
   # React renderer and simulator (the official 1.x lines)
   react-renderer:
     history: ^5.3.0
-    react-router: ^8.5.3
+    react-router: ^8.5.4
   materials:
     lodash: ^4.17.21
   vue2-7:
@@ -69,7 +69,7 @@ catalogs:
     vue-router: 3.6.5
   vue3:
     vue: 3.5.47
-    vue-router: 5.6.1
+    vue-router: 5.7.1
 
 allowBuilds:
   "@parcel/watcher": true
@@ -83,8 +83,14 @@ allowBuilds:
   tsdown: false
 
 minimumReleaseAgeExclude:
-  - "@tsdown/css@0.23.8"
-  - rolldown-plugin-dts@0.30.3
-  - tsdown@0.23.8
-  - vite@8.4.1
-  - jsdom@31.0.1
+  - "@biomejs/biome@2.6.11"
+  - "@biomejs/cli-android-arm64@2.6.11"
+  - "@biomejs/cli-android-x64@2.6.11"
+  - "@biomejs/cli-darwin-arm64@2.6.11"
+  - "@biomejs/cli-darwin-x64@2.6.11"
+  - "@biomejs/cli-linux-arm64-musl@2.6.11"
+  - "@biomejs/cli-linux-arm64@2.6.11"
+  - "@biomejs/cli-linux-x64-musl@2.6.11"
+  - "@biomejs/cli-linux-x64@2.6.11"
+  - "@biomejs/cli-win32-arm64@2.6.11"
+  - "@biomejs/cli-win32-x64@2.6.11"

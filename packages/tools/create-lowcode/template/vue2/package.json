@@ -12,14 +12,14 @@
     "lint:type": "vue-tsc --noEmit"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "@cdlab996/lowcode-material-builder": "^3.0.0",
     "@cdlab996/lowcode-types": "^3.0.0",
     "@vitejs/plugin-vue2": "^2.3.4",
     "esbuild": "^0.28.2",
     "typescript": "^5.9.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vue": "2.7.16",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   }
 }
