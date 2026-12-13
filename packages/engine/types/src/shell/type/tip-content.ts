@@ -3,7 +3,4 @@ import type { IPublicTypeI18nData } from '..'
 import type { IPublicTypeTipConfig } from './tip-config'
 
 export type TipContent =
-  | string
-  | IPublicTypeI18nData
-  | ReactNode
-  | IPublicTypeTipConfig
+  string | IPublicTypeI18nData | ReactNode | IPublicTypeTipConfig

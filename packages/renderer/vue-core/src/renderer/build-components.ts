@@ -7,9 +7,7 @@ import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
 
 export type ComponentsMapItem =
-  | IPublicTypeNpmInfo
-  | VueComponent
-  | IPublicTypeComponentSchema
+  IPublicTypeNpmInfo | VueComponent | IPublicTypeComponentSchema
 
 export function isComponentSchema(
   val: unknown,

@@ -2,13 +2,7 @@ import type { JSExpression, JSFunction } from '../types'
 
 // JSON values of the schema.
 export type JSONValue =
-  | boolean
-  | string
-  | number
-  | null
-  | undefined
-  | JSONArray
-  | JSONObject
+  boolean | string | number | null | undefined | JSONArray | JSONObject
 export type JSONArray = JSONValue[]
 export interface JSONObject {
   [key: string]: JSONValue
@@ -16,11 +10,7 @@ export interface JSONObject {
 
 // Values that may also hold expressions and functions.
 export type CompositeValue =
-  | JSONValue
-  | JSExpression
-  | JSFunction
-  | CompositeArray
-  | CompositeObject
+  JSONValue | JSExpression | JSFunction | CompositeArray | CompositeObject
 export type CompositeArray = CompositeValue[]
 export interface CompositeObject {
   [key: string]: CompositeValue

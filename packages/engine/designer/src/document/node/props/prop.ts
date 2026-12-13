@@ -76,12 +76,7 @@ export interface IProp
 }
 
 export type ValueTypes =
-  | 'unset'
-  | 'literal'
-  | 'map'
-  | 'list'
-  | 'expression'
-  | 'slot'
+  'unset' | 'literal' | 'map' | 'list' | 'expression' | 'slot'
 
 export class Prop implements IProp, IPropParent {
   readonly isProp = true

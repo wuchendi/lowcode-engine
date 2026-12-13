@@ -2,9 +2,7 @@
 import type { IPublicTypePropConfig } from './'
 
 export type IPublicTypePropType =
-  | IPublicTypeBasicType
-  | IPublicTypeRequiredType
-  | IPublicTypeComplexType
+  IPublicTypeBasicType | IPublicTypeRequiredType | IPublicTypeComplexType
 export type IPublicTypeBasicType =
   | 'array'
   | 'bool'

@@ -32,12 +32,7 @@ enum ParamValueEnum {
 }
 
 type ParamValueType =
-  | 'string'
-  | 'number'
-  | 'boolean'
-  | 'expression'
-  | 'jsonstring'
-  | 'json'
+  'string' | 'number' | 'boolean' | 'expression' | 'jsonstring' | 'json'
 
 export interface ParamValueProps {
   className?: string

@@ -33,8 +33,7 @@ import type {
 import type TreeNode from './tree-node'
 
 type NestingDragObject =
-  | IPublicTypeDragNodeObject
-  | IPublicTypeDragNodeDataObject
+  IPublicTypeDragNodeObject | IPublicTypeDragNodeDataObject
 
 export class PaneController
   implements IPublicModelSensor, ITreeBoard, IPublicTypeScrollable
