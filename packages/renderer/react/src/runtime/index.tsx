@@ -13,13 +13,13 @@ import type {
   Slot,
 } from '@cdlab996/lowcode-renderer-core'
 import {
-  childrenOf,
   createRoot,
   evaluateNode,
   instancesOf,
   isNativeTag,
   isNodeChild,
   loopPathOf,
+  rootClassOf,
   slotScope,
   textOf,
   vueReactivity,
@@ -31,7 +31,6 @@ import {
   Component,
   createContext,
   createElement,
-  Fragment,
   useCallback,
   useContext,
   useEffect,
@@ -82,9 +81,12 @@ function renderChildren(children: NodeData[], scope: Scope): ReactNode[] {
 const NodeView = observer(function NodeView({
   schema,
   scope,
+  isRoot = false,
 }: {
   schema: NodeSchema
   scope: Scope
+  /** The root of the schema: a `div` when no component is given for it. */
+  isRoot?: boolean
 }) {
   const { root, components } = useContext(Context)!
   const node = evaluateNode(schema, scope, slotValue)
@@ -111,6 +113,14 @@ const NodeView = observer(function NodeView({
       component as ComponentType,
       props,
       ...(children.length ? children : []),
+    )
+  }
+  if (isRoot) {
+    const className = [rootClassOf(schema), props.className].filter(Boolean)
+    return createElement(
+      'div',
+      { ...props, className: className.join(' ') },
+      ...children,
     )
   }
   if (isNativeTag(schema.componentName)) {
@@ -173,9 +183,7 @@ export function Renderer({ schema, components, props, app }: RendererProps) {
   return (
     <Context.Provider value={context}>
       <Boundary root={root}>
-        <Fragment>
-          {renderChildren(childrenOf(schema.children), root.scope)}
-        </Fragment>
+        <NodeView schema={schema as NodeSchema} scope={root.scope} isRoot />
       </Boundary>
     </Context.Provider>
   )

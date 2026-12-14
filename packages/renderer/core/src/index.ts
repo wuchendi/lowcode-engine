@@ -16,6 +16,7 @@ export {
   isNativeTag,
   isNodeChild,
   loopPathOf,
+  rootClassOf,
   slotScope,
   textOf,
 } from './node'

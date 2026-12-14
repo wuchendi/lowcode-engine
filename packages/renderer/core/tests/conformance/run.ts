@@ -5,7 +5,7 @@ import { normalize } from './normalize'
 
 /** A fixture mounted by an adapter. */
 export interface Mounted {
-  /** The element holding the page's content. */
+  /** The element holding the page's root element. */
   container: Element
   /** Resolves once the renders queued by a change are done. */
   flush(): Promise<void>
@@ -34,7 +34,11 @@ export function runConformance(
             await mounted.flush()
             html.push(normalize(mounted.container.childNodes))
           }
-          expect(html).toEqual(fixture.html)
+          expect(html).toEqual(
+            fixture.html.map(
+              (content) => `<div class="lce-page">${content}</div>`,
+            ),
+          )
         } finally {
           mounted.unmount()
         }
