@@ -73,17 +73,17 @@ included) form no cycles; pnpm warns when one appears.
 
 `vitest.config.ts` defines these projects:
 
-| Project         | Runs                                                                                                                                                                                                                       | Environment, pool                         |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `engine-*`      | the engine packages with tests (designer, editor-core, editor-skeleton, engine, plugin-command, plugin-outline-pane, shell, utils) and the React renderer (react-core, react, react-simulator), each rooted in its package | jsdom (`engine-utils`: node), `vmThreads` |
-| `protocol`      | the protocol helpers and the data source core                                                                                                                                                                              | node, forks                               |
-| `shared`        | the job scheduler and the React bindings                                                                                                                                                                                   | jsdom                                     |
-| `renderer-core` | the framework-free runtime and its conformance fixtures on a plain DOM renderer                                                                                                                                            | jsdom                                     |
-| `vue2`, `vue3`  | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter; `vue2` also runs `packages/renderer/vue2/tests`                                                                  | jsdom, `vmThreads`                        |
-| `plugins`       | pure modules of the designer plugins                                                                                                                                                                                       | node, forks                               |
-| `designer`      | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                                                 | node, forks                               |
-| `materials`     | the metas of each material against its component library, and its README                                                                                                                                                   | node, forks                               |
-| `tools`         | the code generator, the material builder and the scaffold                                                                                                                                                                  | node, forks                               |
+| Project         | Runs                                                                                                                                                                                                          | Environment, pool                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `engine-*`      | the engine packages with tests (designer, editor-core, editor-skeleton, engine, plugin-command, plugin-outline-pane, shell, utils) and the React runtime (react, react-simulator), each rooted in its package | jsdom (`engine-utils`: node), `vmThreads` |
+| `protocol`      | the protocol helpers and the data source core                                                                                                                                                                 | node, forks                               |
+| `shared`        | the job scheduler and the React bindings                                                                                                                                                                      | jsdom                                     |
+| `renderer-core` | the framework-free runtime and its conformance fixtures on a plain DOM renderer                                                                                                                               | jsdom                                     |
+| `vue2`, `vue3`  | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter; `vue2` also runs `packages/renderer/vue2/tests`                                                     | jsdom, `vmThreads`                        |
+| `plugins`       | pure modules of the designer plugins                                                                                                                                                                          | node, forks                               |
+| `designer`      | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                                    | node, forks                               |
+| `materials`     | the metas of each material against its component library, and its README                                                                                                                                      | node, forks                               |
+| `tools`         | the code generator, the material builder and the scaffold                                                                                                                                                     | node, forks                               |
 
 A suite overrides its project's environment with a
 `// @vitest-environment node|jsdom` first line: pure-logic suites run in node,
@@ -121,9 +121,7 @@ Versions are managed through catalogs in `pnpm-workspace.yaml`:
 - `react` — React 19 and its types.
 - `shared` — dependencies of the engine packages (`@vue/reactivity`,
   `intl-messageformat`, lodash, ...).
-- `renderer` — `intl-messageformat` of the Vue renderer core.
-- `react-renderer` — react-router 8 and history 5 of the React renderer and
-  simulator.
+- `renderer` — `intl-messageformat` of the renderer core and the Vue renderer core.
 - `vue2-7` / `vue3` — Vue and vue-router of each version.
 - `materials` — lodash, which the designer serves to its page (the setters read it as a global).
 - `ui` — antd, @ant-design/icons and dayjs of the designer UI.

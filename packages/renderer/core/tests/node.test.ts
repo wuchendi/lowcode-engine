@@ -66,6 +66,13 @@ describe('instancesOf', () => {
     expect(loopPathOf(instances[1].scope)).toEqual([2])
   })
 
+  it('shows a node once for a falsy literal loop', () => {
+    const scope = scopeOf()
+    for (const loop of [0, false, '', null, undefined]) {
+      expect(instancesOf({ componentName: 'div', loop }, scope)).toHaveLength(1)
+    }
+  })
+
   it('shows nothing for a loop that is no array', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const scope = scopeOf()
@@ -250,6 +257,16 @@ describe('evaluateNode', () => {
     )
     expect(fromSlot.children).toEqual([])
     expect(fromSlot.slots.default.children).toEqual(['slot'])
+  })
+
+  it('takes the string text of a Text as its content', () => {
+    const scope = scopeOf({ n: 1 })
+    const text = (props: Record<string, unknown>, children?: string) =>
+      evaluateNode({ componentName: 'Text', props, children }, scope, makeSlot)
+    expect(text({ text: 'hi' }).children).toEqual(['hi'])
+    expect(text({ text: 'hi' }, 'other').children).toEqual(['hi'])
+    expect(text({ text: expr('this.state.n') }).children).toEqual([])
+    expect(text({ text: 'hi' }).props).toEqual({ text: 'hi' })
   })
 
   it('gives slot arguments to the slot scope', () => {

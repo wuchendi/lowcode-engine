@@ -1,7 +1,7 @@
 import cn from 'classnames'
 import type { ComponentType } from 'react'
 import { forwardRef } from 'react'
-import { elementProps, htmlFrameProps } from '../../core/components/elements'
+import { elementProps, htmlFrameProps } from '../../runtime/elements'
 
 type Props = Record<string, any>
 

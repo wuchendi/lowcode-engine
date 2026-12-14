@@ -32,7 +32,9 @@ packages/tsconfig        tsconfig presets: base / engine / vue / react / node (p
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/protocol`               | `@cdlab996/lowcode-protocol`                                                                                                                                                          |
 | `packages/engine/<name>`          | `@cdlab996/lowcode-<name>` (`types`, `utils`, `editor-core`, `designer`, `editor-skeleton`, `shell`, `plugin-command`, `plugin-designer`, `plugin-outline-pane`, `engine`)            |
-| `packages/renderer/react`         | `@cdlab996/lowcode-react-renderer`                                                                                                                                                    |
+| `packages/shared`                 | `@cdlab996/lowcode-shared`                                                                                                                                                            |
+| `packages/renderer/core`          | `@cdlab996/lowcode-renderer-core`                                                                                                                                                     |
+| `packages/renderer/react`         | `@cdlab996/lowcode-react`                                                                                                                                                             |
 | `packages/renderer/vue-core`      | `@cdlab996/lowcode-vue-core`                                                                                                                                                          |
 | `packages/renderer/vue2`, `vue3`  | `@cdlab996/lowcode-vue2`, `@cdlab996/lowcode-vue3`                                                                                                                                    |
 | `packages/plugins/setters`        | `@cdlab996/lowcode-setters`                                                                                                                                                           |
@@ -51,7 +53,7 @@ dependencies (`dependencies`, `peerDependencies` and `devDependencies` of
 every `package.json`) has no cycles. The tools stand beside the layers: the
 code generator (protocol, types) is a runtime dependency of
 `plugin-code-generator` and `plugin-code-editor`; the material builder is a
-build-time dependency (materials, `engine`, `react-renderer`, `setters` and
+build-time dependency (materials, `engine`, `react`, `setters` and
 the root read its `globals` Vite plugin); `create-lowcode` stands alone.
 
 | Package                              | Workspace dependencies (runtime; dev-only in brackets)                                                                               |
@@ -67,7 +69,9 @@ the root read its `globals` Vite plugin); `create-lowcode` stands alone.
 | `plugin-designer`                    | designer, editor-core, types, utils                                                                                                  |
 | `plugin-outline-pane`                | types, utils                                                                                                                         |
 | `engine`                             | designer, editor-core, editor-skeleton, plugin-command, plugin-designer, plugin-outline-pane, shell, types, utils (material-builder) |
-| `react-renderer`                     | designer, protocol, types, utils (material-builder)                                                                                  |
+| `shared`                             | —                                                                                                                                    |
+| `renderer-core`                      | protocol, shared                                                                                                                     |
+| `react`                              | designer, protocol, renderer-core, shared, types, utils (material-builder)                                                           |
 | `vue-core`                           | protocol, types (designer)                                                                                                           |
 | `vue2`                               | protocol, vue-core (designer)                                                                                                        |
 | `vue3`                               | vue-core (designer)                                                                                                                  |
@@ -101,7 +105,7 @@ the `globals()` Vite plugin of `@cdlab996/lowcode-material-builder/globals`
 | `React`, `ReactDOM`           | `dist/js/react.js` / `dist/js/react-dom.js` of the engine package (React 19 has no UMD build) |
 | `antd`, `icons`, `dayjs`, `_` | the UMD builds of antd, `@ant-design/icons`, dayjs and lodash                                 |
 | `LowCodeEngineExt`            | the setters' IIFE bundle (`packages/plugins/setters`, `dist/setters.js`)                      |
-| `LowCodeReactRenderer`        | `react-renderer.js` of `@cdlab996/lowcode-react-renderer` (preview)                           |
+| `LowCodeReact`                | `react.js` of `@cdlab996/lowcode-react` (preview)                                             |
 | `LCVueRenderer`               | `renderer.umd.js` / `simulator.umd.js` of `@cdlab996/lowcode-vue2` / `-vue3`                  |
 | `Vue`                         | Vue's runtime build, loaded into the canvas and the preview                                   |
 | `SimulatorRenderer`           | the simulator bundle, inside the canvas iframe                                                |
@@ -192,7 +196,7 @@ designer page (index.html)
 canvas iframe (the engine's simulator host)
    environment     React: window.React / ReactDOM from the parent page
                    Vue:   /runtime/vue{2,3}/vue.js (setupDesignerEnvironment)
-   simulator       /runtime/react/simulator.{js,css}     react-simulator-renderer
+   simulator       /runtime/react/simulator.{js,css}     react-simulator
                    /runtime/vue{2,3}/simulator.{js,css}  simulator.umd.js
    assets          packages of the asset package, e.g. /materials/<name>/index.js
 ```
@@ -211,7 +215,7 @@ canvas iframe (the engine's simulator host)
   `/runtime/vue{2,3}/renderer.js` (`window.LCVueRenderer`, no simulator, no
   vue-router); React loads React, ReactDOM and lodash from
   `/runtime/vendor/` and `/runtime/react/renderer.js`
-  (`window.LowCodeReactRenderer`).
+  (`window.LowCodeReact`).
 - Pages, low-code components, blocks, materials, the canvas locale, save /
   export / import / reset / preview and project storage come from
   `@cdlab996/lowcode-plugin-project` (`createProjectPlugins`, configured in
@@ -229,7 +233,7 @@ routes to package files:
 | `runtime/setters/setters.{js,css}`                          | `packages/plugins/setters/dist`                                                                           |
 | `runtime/vue{2,3}/vue.js`                                   | Vue's runtime build                                                                                       |
 | `runtime/vue{2,3}/{renderer,simulator}.js`, `simulator.css` | `packages/renderer/vue{2,3}/dist`                                                                         |
-| `runtime/react/{renderer,simulator}.js`, `simulator.css`    | `@cdlab996/lowcode-react-renderer` `dist/js`, `dist/css`                                                  |
+| `runtime/react/{renderer,simulator}.js`, `simulator.css`    | `@cdlab996/lowcode-react` `dist/js`, `dist/css`                                                           |
 | `materials/<name>/`                                         | `packages/materials/<name>/dist` (`index.js`, `index.css`, `meta.js`, `assets.json`, screenshots)         |
 
 The dev and preview servers serve them from the packages; a production
@@ -288,8 +292,8 @@ one by one in the E2E checks. Third-party materials use the same builder
   - `engine`: `tsdown && vite build` (UMD `dist/js/engine-core.js`,
     `dist/css/engine-core.css`) plus `vite.globals.config.ts` for
     `dist/js/react.js` and `dist/js/react-dom.js`;
-  - `react-renderer`: `tsdown && vite build && vite build --mode simulator`
-    (`dist/js/react-renderer.js`, `dist/js/react-simulator-renderer.js`);
+  - `react`: `tsdown && vite build && vite build --mode simulator`
+    (`dist/js/react.js`, `dist/js/react-simulator.js`);
   - `vue2` / `vue3`: tsdown, ESM plus the UMD `renderer.umd.js` and
     `simulator.umd.js` (everything but Vue inlined);
   - `setters`, `plugin-code-editor`: `vite build` and `tsc` for the types;

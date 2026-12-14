@@ -1,28 +1,29 @@
-# @cdlab996/lowcode-react-renderer
+# @cdlab996/lowcode-react
 
-React 19 renderer of the LowCode Engine: renders a Page, Block or Component
-schema with the given components. The `./simulator` entry is the designer
+React 19 runtime of the LowCode Engine, on
+[`@cdlab996/lowcode-renderer-core`](../core): renders a Page, Block or
+Component schema with the given components. Each node's element carries its
+evaluated props, and each is a computed of `@vue/reactivity`: a state change
+re-renders the nodes that read it. The `./simulator` entry is the designer
 canvas for React materials: importing it installs `window.SimulatorRenderer`,
-which the engine's simulator host looks for. Importing the main entry sets
-`window.React` and `window.ReactDom`.
+which the engine's simulator host looks for.
 
 ```bash
-pnpm add @cdlab996/lowcode-react-renderer react react-dom
+pnpm add @cdlab996/lowcode-react react react-dom
 ```
 
 Peer dependencies: `react` ^19.3.1, `react-dom` ^19.3.1.
 
 ## Entries
 
-| Entry                                   | Content                                                     |
-| --------------------------------------- | ----------------------------------------------------------- |
-| `.`                                     | the renderer component (default export)                     |
-| `./simulator`                           | the designer canvas renderer (default export)               |
-| `./index.css`                           | renderer styles                                             |
-| `dist/js/react-renderer.js`             | UMD bundle of `.` as `window.LowCodeReactRenderer`          |
-| `dist/css/react-renderer.css`           | its styles                                                  |
-| `dist/js/react-simulator-renderer.js`   | UMD bundle of `./simulator` for the engine's `simulatorUrl` |
-| `dist/css/react-simulator-renderer.css` | canvas styles                                               |
+| Entry                          | Content                                                     |
+| ------------------------------ | ----------------------------------------------------------- |
+| `.`                            | `Renderer`                                                  |
+| `./simulator`                  | the designer canvas renderer (default export)               |
+| `./index.css`                  | canvas styles                                               |
+| `dist/js/react.js`             | UMD bundle of `.` as `window.LowCodeReact`                  |
+| `dist/js/react-simulator.js`   | UMD bundle of `./simulator` for the engine's `simulatorUrl` |
+| `dist/css/react-simulator.css` | canvas styles                                               |
 
 The UMD bundles read `React`, `ReactDOM` and `_` (lodash) from page
 globals.
@@ -30,7 +31,7 @@ globals.
 ## Usage
 
 ```ts
-import ReactRenderer from '@cdlab996/lowcode-react-renderer'
+import { Renderer } from '@cdlab996/lowcode-react'
 import { buildComponents } from '@cdlab996/lowcode-utils'
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -40,7 +41,11 @@ import { createRoot } from 'react-dom/client'
 const components = buildComponents(libraryMap, componentsMap)
 
 createRoot(document.getElementById('app')!).render(
-  createElement(ReactRenderer, { schema, components }), // schema: a root schema
+  createElement(Renderer, {
+    schema, // a root schema
+    components,
+    app: { locale: () => 'zh-CN', messages, utils, constants },
+  }),
 )
 ```
 

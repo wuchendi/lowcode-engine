@@ -11,11 +11,8 @@ import * as JsxRuntime from 'react/jsx-runtime'
 import { createRoot } from 'react-dom/client'
 import { moduleRunnerTransform, transformWithOxc } from 'vite'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import '../utils/react-env-init'
-import { generateProject } from '../../../../../tools/code-generator/src'
-import rendererFactory from '../../../src/core/renderer/renderer'
-
-const Renderer = rendererFactory()
+import { generateProject } from '../../../../tools/code-generator/src'
+import { Renderer } from '../../src/runtime'
 
 ;(
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -1028,8 +1025,7 @@ describe('React renderer and code generator conformance', () => {
         <Renderer
           schema={schema as never}
           components={components as never}
-          locale="zh-CN"
-          messages={fixture.i18n ?? {}}
+          app={{ locale: () => 'zh-CN', messages: fixture.i18n ?? {} }}
         />,
       )
       cleanups.push(rendered.destroy)

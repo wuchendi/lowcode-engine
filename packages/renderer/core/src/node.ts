@@ -126,14 +126,15 @@ const isShown = (condition: unknown, scope: Scope) =>
 
 /**
  * The instances of a node: one, or one per item of its loop, those whose
- * condition holds. A loop that is no array shows nothing.
+ * condition holds. A loop that is no array shows nothing; a falsy literal
+ * is no loop.
  */
 export function instancesOf(
   schema: NodeSchema,
   scope: Scope,
   key = schema.id ?? '',
 ): NodeInstance[] {
-  if (schema.loop == null) {
+  if (!schema.loop) {
     return isShown(schema.condition, scope) ? [{ key, scope }] : []
   }
   const items = parseSchema(schema.loop, scope)
@@ -258,5 +259,8 @@ export function evaluateNode(
     }
   }
   if (slots.default) children = []
+  // The string text of a Text is its content
+  else if (schema.componentName === 'Text' && typeof props.text === 'string')
+    children = [props.text]
   return { props, slots, children, ref }
 }
