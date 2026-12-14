@@ -243,7 +243,8 @@ test('loads JSONP data sources in the canvas and the preview', {
                 props: {
                   children: {
                     type: 'JSExpression',
-                    value: "this.jsonpInfo ? this.jsonpInfo.text : 'loading'",
+                    value:
+                      "this.state.jsonpInfo ? this.state.jsonpInfo.text : 'loading'",
                   },
                 },
               },

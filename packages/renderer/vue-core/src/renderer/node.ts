@@ -277,7 +277,8 @@ export function renderNode(
   }
   return [
     adapter.h(
-      component ?? 'div',
+      // A component, which the canvas gets as the instance of the root
+      component ?? nativeTag('div')!,
       { ...props, key },
       Object.keys(slots).length ? slots : undefined,
     ),

@@ -328,12 +328,15 @@ export function createSimulatorRenderer(
   )
   const documentInstances: Ref<DocumentInstance[]> = shallowRef([])
 
+  // Every key up front: Vue 2 tracks no added key
   const context: ProjectContext = reactive({
     i18n: {},
     appHelper: {
       utils: {},
       constants: {},
     },
+    locale: undefined,
+    requestHandlers: undefined,
   })
 
   const disposeFunctions: Array<() => void> = []
