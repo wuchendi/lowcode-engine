@@ -127,6 +127,16 @@ export class NodeChildren
   }
 
   /**
+   * Internal method, do not use: sets the children to nodes that left their
+   * old parents or were just created
+   */
+  internalSetChildren(nodes: INode[]) {
+    this.children.splice(0, this.children.length, ...nodes)
+    this.internalInitParent()
+    this.emitter.emit('change')
+  }
+
+  /**
    *
    */
   isEmpty() {

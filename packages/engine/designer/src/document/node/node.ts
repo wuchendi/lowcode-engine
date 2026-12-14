@@ -27,7 +27,7 @@ import {
   isNode,
   isNodeSchema,
 } from '@cdlab996/lowcode-utils'
-import { shallowReactive, shallowRef } from '@vue/reactivity'
+import { computed, shallowReactive, shallowRef, toRaw } from '@vue/reactivity'
 import type { ReactElement } from 'react'
 import type { IComponentMeta } from '../../component-meta'
 import type { NodeRemoveOptions } from '../../types'
@@ -39,6 +39,10 @@ import type { IExclusiveGroup } from './exclusive-group'
 import { ExclusiveGroup, isExclusiveGroup } from './exclusive-group'
 import type { INodeChildren } from './node-children'
 import { NodeChildren } from './node-children'
+
+/** The node whose snapshot is being built: other nodes give theirs */
+let snapshotting: unknown = null
+
 import type { IProp } from './props/prop'
 import type { IProps } from './props/props'
 import { getConvertedExtraKey, Props } from './props/props'
@@ -873,6 +877,25 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return this.export()
   }
 
+  private readonly _snapshot = computed(() => {
+    const outer = snapshotting
+    snapshotting = this
+    try {
+      return this.export(IPublicEnumTransformStage.Serilize)
+    } finally {
+      snapshotting = outer
+    }
+  })
+
+  /**
+   * The serialized schema, built from the snapshots of the children and
+   * slots: an edit rebuilds the snapshots of the node and its ancestors only.
+   * It is shared with the history and must not be mutated.
+   */
+  get snapshot(): IPublicTypeNodeSchema {
+    return this._snapshot.value
+  }
+
   /**
    * Export the schema
    */
@@ -880,6 +903,13 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
     options: any = {},
   ): T {
+    if (
+      snapshotting &&
+      stage === IPublicEnumTransformStage.Serilize &&
+      snapshotting !== toRaw(this)
+    ) {
+      return this.snapshot as T
+    }
     const baseSchema: any = {
       componentName: this.componentName,
     }

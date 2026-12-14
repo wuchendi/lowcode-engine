@@ -150,14 +150,15 @@ describe('contract: modal nodes', () => {
     )
   })
 
-  it('keeps one manager across history import without leaking subscriptions', async () => {
+  it('keeps one manager across a history restore without leaking subscriptions', async () => {
     const mgr = doc.modalNodesManager
     const onNodesChange = vi.fn()
     const onVisible = vi.fn()
     mgr.onModalNodesChange(onNodesChange)
     mgr.onVisibleChange(onVisible)
     const oldDialog = doc.getNode('dialog')!
-    mgr.setVisible(oldDialog)
+    // Undoing the removal creates the dialog again
+    doc.removeNode('dialog')
     await settleHistory()
 
     doc.history.back()

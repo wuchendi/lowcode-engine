@@ -209,7 +209,7 @@ describe('contract: undo / redo', () => {
     doc.history.back()
 
     expect(onCursor).toHaveBeenCalledTimes(1)
-    expect(JSON.parse(onCursor.mock.calls[0][0])).toEqual(initial)
+    expect(onCursor.mock.calls[0][0]).toEqual(initial)
   })
 
   it('drops the redo stack when a new change follows an undo', async () => {
