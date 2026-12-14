@@ -1,4 +1,6 @@
 export { mountCss } from './css'
+export type { DesignNode, DesignStore } from './design'
+export { createDesignStore } from './design'
 export { formatMessage } from './i18n'
 export type {
   EvaluatedNode,

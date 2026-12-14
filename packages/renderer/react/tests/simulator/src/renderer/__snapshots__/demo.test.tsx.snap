@@ -5,13 +5,10 @@ exports[`Base > should be render NotFoundComponent 1`] = `
   <div
     class="lce-page page_kvuu9hym"
   >
-    <div
-      componentname="Div"
-    >
-      <div
-        componentname="Text"
-      >
-        Text Component Not Found
+    <div>
+      component not found: Div
+      <div>
+        component not found: Text
       </div>
     </div>
   </div>
@@ -23,14 +20,11 @@ exports[`Base > should be render Text 1`] = `
   <div
     class="lce-page page_kvuu9hym"
   >
-    <div
-      componentname="Div"
-    >
+    <div>
+      component not found: Div
       <div
-        __designmode="design"
         __style__="[object Object]"
         behavior="NORMAL"
-        componentid="node_ockvuu8u916"
         fieldid="text_kvuu9gl2"
         maxline="0"
       >

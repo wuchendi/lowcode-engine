@@ -1,10 +1,16 @@
 /**
- * The React adapter of `@cdlab996/lowcode-renderer-core`. Each schema node
- * renders as its own observer component, which evaluates the node's props
- * while it renders: a state change re-renders the components that read it.
+ * The React adapter of `@cdlab996/lowcode-renderer-core`.
+ *
+ * A node's element carries its evaluated props, as a component would get
+ * them, so that a parent component may read or clone its children (antd's
+ * Tooltip, Splitter, Select). Each element is a computed: a state change
+ * evaluates again the nodes that read it, and re-renders them and the
+ * nodes above them; their siblings keep their elements and are skipped.
  */
 import type {
   AppContext,
+  DesignNode,
+  DesignStore,
   NodeData,
   NodeSchema,
   Root,
@@ -16,7 +22,6 @@ import {
   createRoot,
   evaluateNode,
   instancesOf,
-  isNativeTag,
   isNodeChild,
   loopPathOf,
   rootClassOf,
@@ -25,23 +30,44 @@ import {
   vueReactivity,
 } from '@cdlab996/lowcode-renderer-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
-import { shallowReactive } from '@vue/reactivity'
-import type { ComponentType, ReactNode } from 'react'
+import type { ComputedRef } from '@vue/reactivity'
+import { computed, shallowReactive } from '@vue/reactivity'
+import type { ComponentType, ReactElement, ReactNode, Ref } from 'react'
 import {
   Component,
   createContext,
   createElement,
-  useCallback,
+  Fragment,
+  isValidElement,
+  memo,
   useContext,
   useEffect,
   useMemo,
   useState,
 } from 'react'
+import { resolveComponent } from './elements'
+
+/** What the canvas adds to a renderer: live node schemas and instances. */
+export interface DesignOptions {
+  store: DesignStore
+  /** The designer node of a schema node. */
+  nodeOf(id: string): DesignNode | null
+  /**
+   * An instance of a node is mounted or unmounted: the view of the node, or
+   * what its `ref` got when a parent rendered it out of its props.
+   */
+  onInstance(id: string, instance: unknown, mounted: boolean): void
+  /** The content of a node rendered without children, if any. */
+  placeholder?(id: string, props: Record<string, unknown>): ReactNode
+  /** Components used instead of the given ones (the canvas frames). */
+  overrides?: Record<string, unknown>
+}
 
 /** What every node of a root renders with. */
 interface RootContext {
   root: Root
   components: Record<string, unknown>
+  design?: DesignOptions
 }
 
 const Context = createContext<RootContext | null>(null)
@@ -49,13 +75,42 @@ const Context = createContext<RootContext | null>(null)
 const VOID_TAG =
   /^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/
 
-/** The React value of a slot: a render function when it takes arguments. */
-function slotValue(slot: Slot): unknown {
-  if (!slot.params.length) return <SlotView slot={slot} args={[]} />
-  return (...args: unknown[]) => <SlotView slot={slot} args={args} />
+/** The prop of a node's element holding what the node view needs. */
+const NODE = '__node'
+
+interface NodeMeta {
+  schema: NodeSchema
+  scope: Scope
+  /** The `ref` name of the schema. */
+  ref?: string
+  /** The ref of the element on the canvas, which reports its instance. */
+  designRef?: (instance: unknown) => void
+  isRoot?: boolean
 }
 
-/** Slot content, rendered as its own observer where the component puts it. */
+const slotValues = new WeakMap<object, WeakMap<Scope, unknown>>()
+
+/**
+ * The React value of a slot: a render function when it takes arguments,
+ * else an element. The same value for the same slot and scope.
+ */
+function slotValue(slot: Slot): unknown {
+  let byScope = slotValues.get(slot.source)
+  if (!byScope) slotValues.set(slot.source, (byScope = new WeakMap()))
+  if (!byScope.has(slot.scope)) {
+    byScope.set(
+      slot.scope,
+      slot.params.length ? (
+        (...args: unknown[]) => <SlotView slot={slot} args={args} />
+      ) : (
+        <SlotView slot={slot} args={[]} />
+      ),
+    )
+  }
+  return byScope.get(slot.scope)
+}
+
+/** Slot content, evaluated where the component puts it. */
 const SlotView = observer(function SlotView({
   slot,
   args,
@@ -63,72 +118,269 @@ const SlotView = observer(function SlotView({
   slot: Slot
   args: unknown[]
 }) {
-  return <>{renderChildren(slot.children, slotScope(slot, args))}</>
+  const context = useContext(Context)!
+  return <>{nodeElements(slot.children, slotScope(slot, args), context)}</>
 })
 
-/** The elements of node children: texts, and a node view per instance. */
-function renderChildren(children: NodeData[], scope: Scope): ReactNode[] {
+/** The elements of node children: texts, and an element per instance. */
+function nodeElements(
+  children: NodeData[],
+  scope: Scope,
+  context: RootContext,
+): ReactNode[] {
   return children.flatMap((child, i): ReactNode[] => {
     const text = textOf(child, scope)
     if (text !== null) return [text]
     if (!isNodeChild(child)) return []
-    return instancesOf(child, scope, child.id ?? String(i)).map((instance) => (
-      <NodeView key={instance.key} schema={child} scope={instance.scope} />
-    ))
+    const schema = liveSchema(child, context)
+    if (!schema) return []
+    return instancesOf(schema, scope, child.id ?? String(i)).map((instance) =>
+      cachedElement(schema, instance.scope, instance.key, context),
+    )
   })
 }
 
-const NodeView = observer(function NodeView({
-  schema,
-  scope,
-  isRoot = false,
-}: {
-  schema: NodeSchema
-  scope: Scope
-  /** The root of the schema: a `div` when no component is given for it. */
-  isRoot?: boolean
-}) {
-  const { root, components } = useContext(Context)!
-  const node = evaluateNode(schema, scope, slotValue)
-  const ref = node.ref
-  const setRef = useCallback(
-    (instance: unknown) => {
-      if (ref) root.setRef(ref, instance, loopPathOf(scope))
-    },
-    [root, ref, scope],
-  )
-  const children = renderChildren(node.children, scope)
-  if (schema.componentName === 'Fragment') return <>{children}</>
+/** The current schema of a node; null for a node hidden on the canvas. */
+function liveSchema(schema: NodeSchema, { design }: RootContext) {
+  const node = design && schema.id ? design.nodeOf(schema.id) : null
+  if (!design || !node) return schema
+  const live = design.store.schemaOf(node)
+  return live.hidden ? null : live
+}
 
+const designRefs = new WeakMap<
+  RootContext,
+  WeakMap<Scope, Map<string, (instance: unknown) => void>>
+>()
+
+/** The canvas ref of a node instance, the same for the same instance. */
+function designRefOf(id: string, scope: Scope, context: RootContext) {
+  let byScope = designRefs.get(context)
+  if (!byScope) designRefs.set(context, (byScope = new WeakMap()))
+  let byId = byScope.get(scope)
+  if (!byId) byScope.set(scope, (byId = new Map()))
+  let ref = byId.get(id)
+  if (!ref) {
+    const design = context.design!
+    let current: unknown = null
+    ref = (instance: unknown) => {
+      if (current) design.onInstance(id, current, false)
+      current = instance
+      if (instance) design.onInstance(id, instance, true)
+    }
+    byId.set(id, ref)
+  }
+  return ref
+}
+
+type ElementCache = WeakMap<
+  NodeSchema,
+  WeakMap<Scope, Map<string, ComputedRef<ReactElement>>>
+>
+const elementCaches = new WeakMap<RootContext, ElementCache>()
+
+/**
+ * The element of a node instance, computed: it is evaluated again only when
+ * what it read changes, and else stays the same object.
+ */
+function cachedElement(
+  schema: NodeSchema,
+  scope: Scope,
+  key: string,
+  context: RootContext,
+  isRoot = false,
+): ReactElement {
+  let bySchema = elementCaches.get(context)
+  if (!bySchema) elementCaches.set(context, (bySchema = new WeakMap()))
+  let byScope = bySchema.get(schema)
+  if (!byScope) bySchema.set(schema, (byScope = new WeakMap()))
+  let byKey = byScope.get(scope)
+  if (!byKey) byScope.set(scope, (byKey = new Map()))
+  let element = byKey.get(key)
+  if (!element) {
+    element = computed(() => nodeElement(schema, scope, key, context, isRoot))
+    byKey.set(key, element)
+  }
+  return element.value
+}
+
+/**
+ * The element of a node instance, with its evaluated props and its
+ * content, so that its component may read them.
+ */
+function nodeElement(
+  schema: NodeSchema,
+  scope: Scope,
+  key: string,
+  context: RootContext,
+  isRoot: boolean,
+): ReactElement {
+  const node = evaluateNode(schema, scope, slotValue)
   const props: Record<string, unknown> = { ...node.props }
   for (const [name, slot] of Object.entries(node.slots)) {
-    if (name === 'default') children.push(slotValue(slot) as ReactNode)
-    else props[name] = slotValue(slot)
+    if (name !== 'default') props[name] = slotValue(slot)
   }
-  if (ref) props.ref = setRef
+  let children: ReactNode | undefined
+  if (node.slots.default) {
+    children = slotValue(node.slots.default) as ReactNode
+  } else {
+    const elements = nodeElements(node.children, scope, context)
+    children = elements.length > 1 ? elements : elements[0]
+  }
+  if (children == null && context.design?.placeholder && schema.id) {
+    children = context.design.placeholder(schema.id, props)
+  }
+  if (children != null) props.children = children
+  if (schema.componentName === 'Fragment') {
+    return <Fragment key={key}>{children}</Fragment>
+  }
+  const meta: NodeMeta = { schema, scope, ref: node.ref, isRoot }
+  if (context.design && schema.id) {
+    meta.designRef = designRefOf(schema.id, scope, context)
+    props.ref = meta.designRef
+  }
+  return createElement(NodeView, { key, ...props, [NODE]: meta })
+}
 
-  const component = components[schema.componentName]
-  if (component) {
-    return createElement(
-      component as ComponentType,
-      props,
-      ...(children.length ? children : []),
+/** Equal props: the same values, plain objects, arrays and elements alike. */
+function same(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false
+  if (isValidElement(a) || isValidElement(b)) {
+    return (
+      isValidElement(a) &&
+      isValidElement(b) &&
+      a.type === b.type &&
+      a.key === b.key &&
+      same(a.props, b.props)
     )
   }
-  if (isRoot) {
+  if (Array.isArray(a)) {
+    return (
+      Array.isArray(b) &&
+      a.length === b.length &&
+      a.every((item, i) => same(item, b[i]))
+    )
+  }
+  const protoA = Object.getPrototypeOf(a)
+  if (protoA !== Object.prototype && protoA !== null) return false
+  if (Object.getPrototypeOf(b) !== protoA) return false
+  const keys = Object.keys(a)
+  if (keys.length !== Object.keys(b).length) return false
+  return keys.every(
+    (key) =>
+      Object.prototype.hasOwnProperty.call(b, key) &&
+      same(
+        (a as Record<string, unknown>)[key],
+        (b as Record<string, unknown>)[key],
+      ),
+  )
+}
+
+/** Its view, so that the canvas has an instance per shown node. */
+class NodeMark extends Component<{
+  id: string
+  design: DesignOptions
+  children: ReactNode
+}> {
+  componentDidMount() {
+    this.props.design.onInstance(this.props.id, this, true)
+  }
+
+  componentWillUnmount() {
+    this.props.design.onInstance(this.props.id, this, false)
+  }
+
+  render() {
+    return this.props.children
+  }
+}
+
+/** Calls each ref. */
+function composeRefs(refs: Array<Ref<unknown> | undefined>) {
+  const set = refs.filter(Boolean) as Ref<unknown>[]
+  if (set.length < 2) return set[0]
+  return (instance: unknown) => {
+    for (const ref of set) {
+      if (typeof ref === 'function') ref(instance)
+      else (ref as { current: unknown }).current = instance
+    }
+  }
+}
+
+/**
+ * The component of a node with its props. It renders again only when its
+ * props change.
+ */
+const NodeView = memo(function NodeView({
+  [NODE]: meta,
+  ref,
+  ...props
+}: Record<string, unknown> & { [NODE]: NodeMeta; ref?: Ref<unknown> }) {
+  const { root, components, design } = useContext(Context)!
+  const { schema, scope, ref: name, isRoot, designRef } = meta
+  // A parent which takes the ref of its child passes it on to the child's
+  // element, which then is the node's instance on the canvas
+  const marked = !!designRef && (ref == null || ref === designRef)
+  const passed = marked ? undefined : ref
+  const ownRef = useMemo(
+    () =>
+      name
+        ? (instance: unknown) => root.setRef(name, instance, loopPathOf(scope))
+        : undefined,
+    [root, name, scope],
+  )
+  const fullRef = useMemo(() => composeRefs([passed, ownRef]), [passed, ownRef])
+  const withRef = fullRef ? { ...props, ref: fullRef } : props
+
+  let element: ReactNode
+  const component = resolveComponent(
+    schema.componentName,
+    components,
+    design?.overrides,
+  )
+  if (typeof component === 'string') {
+    element = VOID_TAG.test(component)
+      ? createElement(component, { ...withRef, children: undefined })
+      : createElement(component, withRef)
+  } else if (component) {
+    element = createElement(component as ComponentType, withRef)
+  } else if (isRoot) {
+    // A page's other props are settings of the page, not of its element
     const className = [rootClassOf(schema), props.className].filter(Boolean)
-    return createElement(
+    element = createElement(
       'div',
-      { ...props, className: className.join(' ') },
-      ...children,
+      { ref: fullRef, style: props.style, className: className.join(' ') },
+      props.children as ReactNode,
+    )
+  } else {
+    element = (
+      <div>
+        component not found: {schema.componentName}
+        {props.children as ReactNode}
+      </div>
     )
   }
-  if (isNativeTag(schema.componentName)) {
-    return VOID_TAG.test(schema.componentName)
-      ? createElement(schema.componentName, props)
-      : createElement(schema.componentName, props, ...children)
-  }
-  return <div>component not found: {schema.componentName}</div>
+  return marked ? (
+    <NodeMark id={schema.id!} design={design!}>
+      {element}
+    </NodeMark>
+  ) : (
+    element
+  )
+}, same)
+
+/** The root node, evaluated in the root's scope. */
+const RootView = observer(function RootView({
+  schema,
+}: {
+  schema: NodeSchema
+}) {
+  const context = useContext(Context)!
+  const live = liveSchema(schema, context)
+  return live
+    ? cachedElement(live, context.root.scope, 'root', context, true)
+    : null
 })
 
 /** Calls `componentDidCatch` of the root for an error below it. */
@@ -152,13 +404,20 @@ export interface RendererProps {
   /** The props of a block or component root. */
   props?: Record<string, unknown>
   app: AppContext
+  design?: DesignOptions
 }
 
 /**
- * Renders a root schema: its children in the root's scope, with its
- * lifecycles called around them.
+ * Renders a root schema as its root node, with its lifecycles called around
+ * it.
  */
-export function Renderer({ schema, components, props, app }: RendererProps) {
+export function Renderer({
+  schema,
+  components,
+  props,
+  app,
+  design,
+}: RendererProps) {
   const [rootProps] = useState(() => shallowReactive({ ...props }))
   const [root] = useState(() =>
     createRoot(schema, { app, reactivity: vueReactivity, props: rootProps }),
@@ -166,7 +425,7 @@ export function Renderer({ schema, components, props, app }: RendererProps) {
   useEffect(() => {
     if (!props) return
     for (const key of Object.keys(rootProps)) {
-      if (!(key in props)) delete rootProps[key]
+      if (!(key in props)) Reflect.deleteProperty(rootProps, key)
     }
     Object.assign(rootProps, props)
   }, [props, rootProps])
@@ -178,13 +437,18 @@ export function Renderer({ schema, components, props, app }: RendererProps) {
     }
   }, [root])
 
-  const context = useMemo(() => ({ root, components }), [root, components])
+  const context = useMemo(
+    () => ({ root, components, design }),
+    [root, components, design],
+  )
 
   return (
     <Context.Provider value={context}>
       <Boundary root={root}>
-        <NodeView schema={schema as NodeSchema} scope={root.scope} isRoot />
+        <RootView schema={schema as NodeSchema} />
       </Boundary>
     </Context.Provider>
   )
 }
+
+export { elementProps, htmlFrameProps } from './elements'

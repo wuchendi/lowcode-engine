@@ -48,8 +48,8 @@ const Passing = ({ ref, children }: Props) => {
   const own = child.props.ref
   return cloneElement(child, {
     ref: (element: any) => {
-      own(element)
-      ;(ref as any)(element)
+      own?.(element)
+      ;(ref as any)?.(element)
     },
   })
 }
@@ -97,10 +97,7 @@ beforeEach(() => {
     Changing,
     Plain,
   } as any)
-  host.project.documents[0].getNode = (id: string) => ({
-    componentName: id,
-    isContainer: () => false,
-  })
+  host.project.documents[0].getNode = (id: string) => host.fakeNode(id)
 })
 
 afterEach(() => {

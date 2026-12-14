@@ -1,134 +1,29 @@
-import type { Node } from '@cdlab996/lowcode-designer'
 import { observer } from '@cdlab996/lowcode-shared/react'
-import { GlobalEvent } from '@cdlab996/lowcode-types'
-import { getClosestNode, isReactComponent } from '@cdlab996/lowcode-utils'
-import cn from 'classnames'
-import type { MemoryHistory } from 'history'
-import type { ComponentType, ReactInstance, ReactNode } from 'react'
-import {
-  Component,
-  createElement,
-  Fragment,
-  useLayoutEffect,
-  useState,
-} from 'react'
-import { Route, Router, Routes } from 'react-router'
-import LowCodeRenderer from '../index'
-import { host } from './host'
+import type { ReactNode } from 'react'
+import { Component, createElement, Fragment } from 'react'
+import { Renderer } from '../runtime'
 import type { DocumentInstance, SimulatorRendererContainer } from './renderer'
-import { isNodeInstance } from './utils/is-node-instance'
 import { isRendererDetached } from './utils/misc'
 import './renderer.css'
-import { createIntl } from './locale'
 
-// The simulator passes props the renderer's declared props do not list
-// (documentId, getNode, ...); they reach the page renderer as they are.
-const SchemaRenderer = LowCodeRenderer as unknown as ComponentType<
-  Record<string, any>
->
-
-// patch cloneElement avoid lost keyProps
-const originCloneElement = window.React.cloneElement
-;(window as any).React.cloneElement = (
-  child: any,
-  { _leaf, ...props }: any = {},
-  ...rest: any[]
-) => {
-  if (child.ref && props.ref) {
-    const dRef = props.ref
-    const cRef = child.ref
-    props.ref = (x: any) => {
-      if (cRef) {
-        if (typeof cRef === 'function') {
-          cRef(x)
-        } else {
-          try {
-            cRef.current = x
-          } catch (e) {
-            console.error(e)
-          }
-        }
-      }
-      if (dRef) {
-        if (typeof dRef === 'function') {
-          dRef(x)
-        } else {
-          try {
-            dRef.current = x
-          } catch (e) {
-            console.error(e)
-          }
-        }
-      }
-    }
-  }
-  return originCloneElement(child, props, ...rest)
-}
-
+/** The canvas: the layout of the project around the current document. */
 export default class SimulatorRendererView extends Component<{
   rendererContainer: SimulatorRendererContainer
 }> {
   render() {
     const { rendererContainer } = this.props
+    const instance = rendererContainer.currentDocumentInstance
     return (
-      <HistoryRouter history={rendererContainer.history}>
-        <Layout rendererContainer={rendererContainer}>
-          <DocumentRoutes rendererContainer={rendererContainer} />
-        </Layout>
-      </HistoryRouter>
+      <Layout rendererContainer={rendererContainer}>
+        {instance && (
+          <DocumentView key={instance.id} documentInstance={instance} />
+        )}
+      </Layout>
     )
   }
 }
+observer(SimulatorRendererView)
 
-/** A router on the simulator's memory history (its pages' navigation). */
-function HistoryRouter({
-  history,
-  children,
-}: {
-  history: MemoryHistory
-  children: ReactNode
-}) {
-  const [state, setState] = useState({
-    action: history.action,
-    location: history.location,
-  })
-  useLayoutEffect(() => history.listen(setState), [history])
-  return (
-    <Router
-      location={state.location}
-      navigationType={state.action}
-      navigator={history}
-    >
-      {children}
-    </Router>
-  )
-}
-
-/** A route per document: its file name as the path. */
-export class DocumentRoutes extends Component<{
-  rendererContainer: SimulatorRendererContainer
-}> {
-  render() {
-    const { rendererContainer } = this.props
-    return (
-      <Routes>
-        {rendererContainer.documentInstances.map((instance) => (
-          <Route
-            path={instance.path}
-            key={instance.id}
-            element={
-              <Renderer
-                documentInstance={instance}
-                rendererContainer={rendererContainer}
-              />
-            }
-          />
-        ))}
-      </Routes>
-    )
-  }
-}
-observer(DocumentRoutes)
 class Layout extends Component<{
   children?: ReactNode
   rendererContainer: SimulatorRendererContainer
@@ -163,139 +58,31 @@ class Layout extends Component<{
 }
 observer(Layout)
 
-class Renderer extends Component<{
-  rendererContainer: SimulatorRendererContainer
-  documentInstance: DocumentInstance
-}> {
-  startTime: number | null = null
-  schemaChangedSymbol = false
-
-  componentDidUpdate() {
-    this.recordTime()
-  }
-
-  recordTime() {
-    if (this.startTime) {
-      const time = Date.now() - this.startTime
-      const nodeCount = host.designer.currentDocument?.getNodeCount?.()
-      host.designer.editor?.eventBus.emit(GlobalEvent.Node.Rerender, {
-        componentName: 'Renderer',
-        type: 'All',
-        time,
-        nodeCount,
-      })
-    }
-  }
-
-  componentDidMount() {
-    this.recordTime()
-  }
-
-  getSchemaChangedSymbol = () => {
-    return this.schemaChangedSymbol
-  }
-
-  setSchemaChangedSymbol = (symbol: boolean) => {
-    this.schemaChangedSymbol = symbol
-  }
-
+/**
+ * A document of the project. The page's code (state, methods, lifecycles,
+ * data sources, CSS) makes its scope: a change of it renders the page anew.
+ */
+class DocumentView extends Component<{ documentInstance: DocumentInstance }> {
   render() {
-    const { documentInstance, rendererContainer: renderer } = this.props
-    const { container, document } = documentInstance
-    const { designMode, device, locale } = container
-    const messages = container.context?.utils?.i18n?.messages || {}
-    this.startTime = Date.now()
-    this.schemaChangedSymbol = false
-
-    if (!container.autoRender || isRendererDetached()) {
-      return null
-    }
-
-    const { intl } = createIntl(locale)
-
+    const { documentInstance } = this.props
+    const { container } = documentInstance
+    if (!container.autoRender || isRendererDetached()) return null
+    const schema = documentInstance.rootSchema
+    if (!schema) return null
+    const { state, methods, lifeCycles, dataSource, css } = schema as Record<
+      string,
+      unknown
+    >
+    const code = JSON.stringify([state, methods, lifeCycles, dataSource, css])
     return (
-      <SchemaRenderer
-        locale={locale}
-        messages={messages}
-        schema={documentInstance.schema}
+      <Renderer
+        key={`${container.renderKey}:${code}`}
+        schema={schema}
         components={container.components}
-        appHelper={container.context}
-        designMode={designMode}
-        device={device}
-        documentId={document.id}
-        // not members of the container, so always undefined
-        suspended={(renderer as { suspended?: boolean }).suspended}
-        self={(renderer as { scope?: unknown }).scope}
-        getSchemaChangedSymbol={this.getSchemaChangedSymbol}
-        setSchemaChangedSymbol={this.setSchemaChangedSymbol}
-        getNode={(id: string) => documentInstance.getNode(id) as Node}
-        rendererName="PageRenderer"
-        thisRequiredInJSE={host.thisRequiredInJSE}
-        notFoundComponent={host.notFoundComponent}
-        faultComponent={host.faultComponent}
-        faultComponentMap={host.faultComponentMap}
-        customCreateElement={(Component: any, props: any, children: any) => {
-          const { __id, ...viewProps } = props
-          viewProps.componentId = __id
-          const leaf = documentInstance.getNode(__id) as Node
-          viewProps._componentName = leaf?.componentName
-          // For an empty container with no children and no size, add a placeholder to ease dragging
-          if (
-            !viewProps.dataSource &&
-            leaf?.isContainer() &&
-            (children == null ||
-              (Array.isArray(children) && !children.length)) &&
-            (!viewProps.style || Object.keys(viewProps.style).length === 0)
-          ) {
-            let defaultPlaceholder = intl(
-              'Drag and drop components or templates here',
-            )
-            const lockedNode = getClosestNode(leaf, (node) => {
-              return node?.getExtraProp('isLocked')?.getValue() === true
-            })
-            if (lockedNode) {
-              defaultPlaceholder = intl(
-                'Locked elements and child elements cannot be edited',
-              )
-            }
-            children = (
-              <div
-                className={cn('lc-container-placeholder', {
-                  'lc-container-locked': !!lockedNode,
-                })}
-                style={viewProps.placeholderStyle}
-              >
-                {viewProps.placeholder || defaultPlaceholder}
-              </div>
-            )
-          }
-          if (!isReactComponent(Component)) {
-            console.error(
-              `${viewProps._componentName} is not a react component!`,
-            )
-            return null
-          }
-
-          // children as arguments: one child is not an array (React.Children.only);
-          // none still overrides a `children` of the props
-          const kids =
-            children == null
-              ? [undefined]
-              : Array.isArray(children)
-                ? children
-                : [children]
-          return createElement(Component, viewProps, ...kids)
-        }}
-        __host={host}
-        __container={container}
-        onCompGetRef={(schema: any, ref: ReactInstance | null) => {
-          if (ref && isNodeInstance(ref, schema.id)) {
-            documentInstance.mountInstance(schema.id, ref)
-          }
-        }}
-        enableStrictNotFoundMode={host.enableStrictNotFoundMode}
+        app={documentInstance.app}
+        design={documentInstance.design}
       />
     )
   }
 }
-observer(Renderer)
+observer(DocumentView)

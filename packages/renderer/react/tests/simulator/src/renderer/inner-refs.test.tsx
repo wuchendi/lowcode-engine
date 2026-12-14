@@ -65,10 +65,7 @@ beforeEach(() => {
       },
     ],
   })
-  host.project.documents[0].getNode = (id: string) => ({
-    componentName: id,
-    isContainer: () => false,
-  })
+  host.project.documents[0].getNode = (id: string) => host.fakeNode(id)
   container = render(
     <SimulatorRendererView rendererContainer={rendererContainer} />,
   ).container

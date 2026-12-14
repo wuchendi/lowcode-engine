@@ -7,6 +7,11 @@ import type {
 } from '@cdlab996/lowcode-designer'
 import type { ProjectUtil } from '@cdlab996/lowcode-protocol'
 import { buildUtils } from '@cdlab996/lowcode-protocol'
+import type { AppContext } from '@cdlab996/lowcode-renderer-core'
+import {
+  createDesignStore,
+  vueReactivity,
+} from '@cdlab996/lowcode-renderer-core'
 import type {
   IPublicTypeComponentSchema,
   IPublicTypeNodeInstance,
@@ -24,20 +29,19 @@ import {
   setNativeSelection,
 } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
-import type { MemoryHistory } from 'history'
-import { createMemoryHistory } from 'history'
 import { merge } from 'lodash'
 import type { ReactInstance } from 'react'
 import React, { createElement } from 'react'
 import { flushSync } from 'react-dom'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
-import { setBuiltinComponents } from '../core/components/elements'
-import LowCodeRenderer from '../index'
+import type { DesignOptions, RendererProps } from '../runtime'
+import { Renderer } from '../runtime'
 import { canvasFrames } from './builtin-components/frame'
 import Leaf from './builtin-components/leaf'
 import Slot from './builtin-components/slot'
 import { host } from './host'
+import { placeholderOf } from './placeholder'
 import SimulatorRendererView from './renderer-view'
 import { getClientRects } from './utils/get-client-rects'
 import { installLinkGuard } from './utils/link-guard'
@@ -53,58 +57,11 @@ const loader = new AssetLoader()
 export class DocumentInstance {
   instancesMap = new Map<string, ReactInstance[]>()
 
-  get schema(): any {
-    return this.document.export(IPublicEnumTransformStage.Render)
-  }
+  /** What the scope of the page reads from the project. */
+  readonly app: AppContext
 
-  private disposeFunctions: Array<() => void> = []
-
-  private _components: any = {}
-
-  get components(): object {
-    // Pick different components by device for responsiveness
-    // A better approach is to load different component assets, or even a different simulatorUrl, per device
-    return this._components
-  }
-
-  // context from: utils、constants、history、location、match
-  private _appContext = {}
-
-  get context(): any {
-    return this._appContext
-  }
-
-  private _designMode = 'design'
-
-  get designMode(): any {
-    return this._designMode
-  }
-
-  private _requestHandlersMap = null
-
-  get requestHandlersMap(): any {
-    return this._requestHandlersMap
-  }
-
-  private _device = 'default'
-
-  get device() {
-    return this._device
-  }
-
-  private _componentsMap = {}
-
-  get componentsMap(): any {
-    return this._componentsMap
-  }
-
-  get suspended(): any {
-    return false
-  }
-
-  get scope(): any {
-    return null
-  }
+  /** The live node schemas and the instances of the canvas. */
+  readonly design: DesignOptions
 
   /** Route of the document: its file name (`index`, `/about`) as a path. */
   get path(): string {
@@ -115,92 +72,82 @@ export class DocumentInstance {
     return this.document.id
   }
 
+  /** The schema of the root node, kept up to date. */
+  get rootSchema() {
+    const root = this.document.rootNode
+    return root
+      ? (this.design.store.schemaOf(root) as RendererProps['schema'])
+      : null
+  }
+
   constructor(
     readonly container: SimulatorRendererContainer,
     readonly document: IDocumentModel,
-  ) {}
+  ) {
+    this.app = {
+      locale: () => container.locale ?? 'zh-CN',
+      get messages() {
+        return container.context?.utils?.i18n?.messages
+      },
+      get utils() {
+        return container.context?.utils
+      },
+      get constants() {
+        return container.context?.constants
+      },
+      get requestHandlers() {
+        return container.requestHandlersMap
+      },
+    }
+    this.design = {
+      store: createDesignStore(vueReactivity, (node) =>
+        (node as INode).export(IPublicEnumTransformStage.Render),
+      ),
+      nodeOf: (id) => this.document.getNode(id),
+      onInstance: (id, ref, mounted) => {
+        if (ref == null) return
+        const instance: ReactInstance = resolveInstance(ref)
+        if (mounted) this.mountInstance(id, instance)
+        else this.unmountInstance(id, instance)
+      },
+      placeholder: (id, props) =>
+        placeholderOf(this.document.getNode(id), props, container.locale),
+      overrides: canvasFrames,
+    }
+  }
 
   private unmountInstance(id: string, instance: ReactInstance) {
     const instances = this.instancesMap.get(id)
-    if (instances) {
-      const i = instances.indexOf(instance)
-      if (i > -1) {
-        instances.splice(i, 1)
-        host.setInstance(this.document.id, id, instances)
-      }
+    const i = instances?.indexOf(instance) ?? -1
+    if (!instances || i < 0) return
+    instances.splice(i, 1)
+    if (instances.length) {
+      host.setInstance(this.document.id, id, instances)
+    } else {
+      this.instancesMap.delete(id)
+      host.setInstance(this.document.id, id, null)
     }
   }
 
-  mountInstance(id: string, ref: ReactInstance | null) {
-    const docId = this.document.id
-    const { instancesMap } = this
-    if (ref == null) {
-      let instances = this.instancesMap.get(id)
-      if (instances) {
-        instances = instances.filter(checkInstanceMounted)
-        if (instances.length > 0) {
-          instancesMap.set(id, instances)
-          host.setInstance(this.document.id, id, instances)
-        } else {
-          instancesMap.delete(id)
-          host.setInstance(this.document.id, id, null)
-        }
-      }
-      return
-    }
-    const instance: ReactInstance = resolveInstance(ref)
-    const unmountInstance = this.unmountInstance.bind(this)
-    const origId = (instance as any)[SYMBOL_VNID]
-    if (origId && origId !== id) {
-      // Another node's instance is reused here; unmount it from its original place
-      unmountInstance(origId, instance)
-    }
-    if (isElement(instance)) {
-      cacheReactKey(instance)
-    } else if (origId !== id) {
-      // Covers origId == null || origId !== id
-      let origUnmount: any = instance.componentWillUnmount
-      if (origUnmount && origUnmount.origUnmount) {
-        origUnmount = origUnmount.origUnmount
-      }
-      // hack! delete instance from map
-      const newUnmount = function (this: any) {
-        unmountInstance(id, instance)
-        origUnmount && origUnmount.call(this)
-      }
-      ;(newUnmount as any).origUnmount = origUnmount
-      instance.componentWillUnmount = newUnmount
-    }
-
+  private mountInstance(id: string, instance: ReactInstance) {
+    const previous = (instance as any)[SYMBOL_VNID]
+    // An element another node had is now this node's
+    if (previous && previous !== id) this.unmountInstance(previous, instance)
     ;(instance as any)[SYMBOL_VNID] = id
-    ;(instance as any)[SYMBOL_VDID] = docId
-    let instances = this.instancesMap.get(id)
-    if (instances) {
-      const l = instances.length
-      instances = instances.filter(checkInstanceMounted)
-      let updated = instances.length !== l
-      if (!instances.includes(instance)) {
-        instances.push(instance)
-        updated = true
-      }
-      if (!updated) {
-        return
-      }
-    } else {
-      instances = [instance]
-    }
-    instancesMap.set(id, instances)
+    ;(instance as any)[SYMBOL_VDID] = this.document.id
+    const instances = this.instancesMap.get(id) ?? []
+    if (instances.includes(instance)) return
+    instances.push(instance)
+    this.instancesMap.set(id, instances)
     host.setInstance(this.document.id, id, instances)
   }
-
-  mountContext() {}
 
   getNode(id: string): INode | null {
     return this.document.getNode(id)
   }
 
   dispose() {
-    this.disposeFunctions.forEach((fn) => fn())
+    this.design.store.dispose()
     this.instancesMap = new Map()
   }
 }
@@ -208,10 +155,12 @@ export class DocumentInstance {
 export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   readonly isSimulatorRenderer = true
   private disposeFunctions: Array<() => void> = []
-  readonly history: MemoryHistory
-
   private readonly _documentInstances = shallowRef<DocumentInstance[]>([])
   private _requestHandlersMap: any
+
+  get requestHandlersMap() {
+    return this._requestHandlersMap
+  }
   get documentInstances() {
     return this._documentInstances.value
   }
@@ -229,13 +178,28 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
 
   private _libraryMap: { [key: string]: string } = {}
 
-  private _components: Record<string, React.FC | React.ComponentClass> | null =
-    {}
+  private readonly _components = shallowRef<Record<
+    string,
+    React.FC | React.ComponentClass
+  > | null>({})
 
   get components(): Record<string, React.FC | React.ComponentClass> {
-    // Pick different components by device for responsiveness
-    // A better approach is to load different component assets, or even a different simulatorUrl, per device
-    return this._components || {}
+    return this._components.value || {}
+  }
+
+  private readonly _currentDocumentInstance =
+    shallowRef<DocumentInstance | null>(null)
+
+  /** The document the canvas shows: the current one of the project. */
+  get currentDocumentInstance() {
+    return this._currentDocumentInstance.value
+  }
+
+  private readonly _renderKey = shallowRef(0)
+
+  /** Changed by `rerender()`, so that the pages render anew. */
+  get renderKey() {
+    return this._renderKey.value
   }
   // context from: utils、constants、history、location、match
   private readonly _appContext = shallowRef<any>({})
@@ -291,7 +255,6 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
 
   constructor() {
     this.autoRender = host.autoRender
-    setBuiltinComponents(canvasFrames)
     this.disposeFunctions.push(
       installLinkGuard(() => this._designMode.value === 'design'),
     )
@@ -324,8 +287,6 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
       }),
     )
     const documentInstanceMap = new Map<string, DocumentInstance>()
-    let initialEntry = '/'
-    let firstRun = true
     this.disposeFunctions.push(
       host.effect(() => {
         this._documentInstances.value = host.project.documents.map((doc) => {
@@ -336,27 +297,20 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
           }
           return inst
         })
-        const path = host.project.currentDocument
-          ? documentInstanceMap.get(host.project.currentDocument.id)!.path
-          : '/'
-        if (firstRun) {
-          initialEntry = path
-          firstRun = false
-        } else if (this.history.location.pathname !== path) {
-          this.history.replace(path)
-        }
+        const current = host.project.currentDocument
+        this._currentDocumentInstance.value = current
+          ? (documentInstanceMap.get(current.id) ?? null)
+          : null
       }),
     )
-    const history = createMemoryHistory({
-      initialEntries: [initialEntry],
-    })
-    this.history = history
-    history.listen(({ location }) => {
+    // Navigation of the pages: open the document of the path
+    const open = (path: string) => {
+      const pathname = path.split(/[?#]/)[0]
       const instance = [...documentInstanceMap.values()].find(
-        (item) => item.path === location.pathname,
+        (item) => item.path === pathname,
       )
       if (instance) host.project.open(instance.id)
-    })
+    }
     host.componentsConsumer.consume(async (componentsAsset) => {
       if (componentsAsset) {
         await this.load(componentsAsset)
@@ -367,10 +321,10 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
       utils: {
         router: {
           push(path: string, params?: object) {
-            history.push(withQueryParams(path, params))
+            open(withQueryParams(path, params))
           },
           replace(path: string, params?: object) {
-            history.replace(withQueryParams(path, params))
+            open(withQueryParams(path, params))
           },
         },
         i18n: {
@@ -405,14 +359,13 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   }
 
   private buildComponents() {
-    this._components = buildComponents(
-      this._libraryMap,
-      this._componentsMap.value,
-      this.createComponent.bind(this),
-    )
-    this._components = {
+    this._components.value = {
       ...builtinComponents,
-      ...this._components,
+      ...buildComponents(
+        this._libraryMap,
+        this._componentsMap.value,
+        this.createComponent.bind(this),
+      ),
     }
   }
 
@@ -433,7 +386,7 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
     const subs: string[] = []
 
     while (true) {
-      const component = this._components?.[componentName]
+      const component = this._components.value?.[componentName]
       if (component) {
         return getSubComponent(component, subs)
       }
@@ -503,37 +456,19 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
 
     class LowCodeComp extends React.Component<any, any> {
       render() {
-        const extraProps = getLowCodeComponentProps(this.props)
-        return createElement(LowCodeRenderer, {
-          ...extraProps, // Placed first so it cannot override the built-in props below
-          // Use _schema so low-code components can use variables during page design, like React components
-          schema: componentsTreeSchema,
+        return createElement(Renderer, {
+          schema: componentsTreeSchema as RendererProps['schema'],
           components: renderer.components,
-          designMode: '',
-          locale: renderer.locale,
-          messages: _schema.i18n || {},
-          device: renderer.device,
-          appHelper: renderer.context,
-          rendererName: 'LowCodeRenderer',
-          thisRequiredInJSE: host.thisRequiredInJSE,
-          faultComponent: host.faultComponent,
-          faultComponentMap: host.faultComponentMap,
-          customCreateElement: (Comp: any, props: any, children: any) => {
-            const componentMeta = host.currentDocument?.getComponentMeta(
-              Comp.displayName,
-            )
-            if (componentMeta?.isModal) {
-              return null
-            }
-
-            const { __id, __designMode, ...viewProps } = props
-            // Mock _leaf to reduce overhead
-            const _leaf = {
-              isEmpty: () => false,
-              isMock: true,
-            }
-            viewProps._leaf = _leaf
-            return createElement(Comp, viewProps, children)
+          props: getLowCodeComponentProps(this.props),
+          app: {
+            locale: () => renderer.locale ?? 'zh-CN',
+            messages: _schema.i18n,
+            get utils() {
+              return renderer.context?.utils
+            },
+            get constants() {
+              return renderer.context?.constants
+            },
           },
         })
       }
@@ -573,8 +508,7 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
    */
   rerender() {
     this.autoRender = true
-    // TODO: Not very elegant
-    this._appContext.value = { ...this._appContext.value }
+    this._renderKey.value++
   }
 
   stopAutoRepaintNode() {
@@ -589,7 +523,7 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
     this.disposeFunctions.forEach((fn) => fn())
     this.documentInstances.forEach((docInst) => docInst.dispose())
     this._componentsMap.value = {}
-    this._components = null
+    this._components.value = null
     this._appContext.value = null
   }
 }
@@ -674,13 +608,6 @@ function getNodeInstance(
     }
   }
   return null
-}
-
-function checkInstanceMounted(instance: any): boolean {
-  if (isElement(instance)) {
-    return instance.parentElement != null && window.document.contains(instance)
-  }
-  return true
 }
 
 function getLowCodeComponentProps(props: any) {

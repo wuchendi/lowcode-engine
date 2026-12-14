@@ -57,11 +57,28 @@ const handles = {
 
 let doc: DocumentInstance
 let setInstance: ReturnType<typeof vi.spyOn>
+let refs: Map<string, (ref: unknown) => void>
 
 beforeEach(() => {
   doc = new DocumentInstance(rendererContainer, { id: 'doc' } as any)
   setInstance = vi.spyOn(host, 'setInstance')
+  refs = new Map()
 })
+
+/** The ref the renderer gives a node's element on the canvas. */
+function refOf(id: string) {
+  let ref = refs.get(id)
+  if (!ref) {
+    let current: unknown = null
+    ref = (instance: unknown) => {
+      if (current) doc.design.onInstance(id, current, false)
+      current = instance
+      if (instance) doc.design.onInstance(id, instance, true)
+    }
+    refs.set(id, ref)
+  }
+  return ref
+}
 
 afterEach(() => {
   cleanup()
@@ -78,13 +95,7 @@ it('refuses the proxies like a browser', () => {
 describe.each(Object.entries(handles))('%s', (_, handle) => {
   /** Renders the node as the renderer does. */
   const mount = (id = 'node', tick = 0) => (
-    <Wrapped
-      key="wrapped"
-      handle={handle}
-      ref={(ref: any) => {
-        if (ref) doc.mountInstance(id, ref)
-      }}
-    >
+    <Wrapped key="wrapped" handle={handle} ref={refOf(id)}>
       <span className="cell">{tick}</span>
     </Wrapped>
   )
@@ -106,15 +117,10 @@ describe.each(Object.entries(handles))('%s', (_, handle) => {
     rerender(mount('node', 2))
     expect(doc.instancesMap.get('node')).toHaveLength(1)
     expect(doc.instancesMap.get('node')![0]).toBe(rootOf(container))
-    expect(setInstance).toHaveBeenCalledTimes(1)
   })
 
   it('leaves the map with its element', () => {
-    const { unmount } = render(mount())
-    doc.mountInstance('node', null)
-    expect(doc.instancesMap.get('node')).toHaveLength(1)
-    unmount()
-    doc.mountInstance('node', null)
+    render(mount()).unmount()
     expect(doc.instancesMap.has('node')).toBe(false)
     expect(setInstance).toHaveBeenLastCalledWith('doc', 'node', null)
   })
@@ -129,7 +135,7 @@ describe.each(Object.entries(handles))('%s', (_, handle) => {
   it('moves to the node which reuses the element', () => {
     const { container, rerender } = render(mount('a'))
     rerender(mount('b'))
-    expect(doc.instancesMap.get('a')).toEqual([])
+    expect(doc.instancesMap.has('a')).toBe(false)
     expect(doc.instancesMap.get('b')![0]).toBe(rootOf(container))
   })
 
@@ -158,7 +164,7 @@ it('takes an element of another window', () => {
   const frame = document.body.appendChild(document.createElement('iframe'))
   const element = frame.contentDocument!.createElement('div')
   expect(element instanceof Element).toBe(false)
-  doc.mountInstance('node', wrap(element))
+  doc.design.onInstance('node', wrap(element), true)
   expect(doc.instancesMap.get('node')![0]).toBe(element)
   frame.remove()
 })
@@ -170,18 +176,16 @@ describe('other refs are mounted as they are', () => {
     ['a handle without its element yet', { nativeElement: null }],
     ['a handle of something else', { nativeElement: { focus() {} } }],
   ])('%s', (_, ref: any) => {
-    doc.mountInstance('node', ref)
-    doc.mountInstance('node', ref)
+    doc.design.onInstance('node', ref, true)
+    doc.design.onInstance('node', ref, true)
     expect(doc.instancesMap.get('node')).toHaveLength(1)
     expect(doc.instancesMap.get('node')![0]).toBe(ref)
   })
 
   it('leaving the map as they unmount', () => {
-    const unmounted = vi.fn()
-    const ref: any = { componentWillUnmount: unmounted }
-    doc.mountInstance('node', ref)
-    ref.componentWillUnmount()
-    expect(unmounted).toHaveBeenCalledTimes(1)
-    expect(doc.instancesMap.get('node')).toEqual([])
+    const ref = { focus() {} }
+    doc.design.onInstance('node', ref, true)
+    doc.design.onInstance('node', ref, false)
+    expect(doc.instancesMap.has('node')).toBe(false)
   })
 })

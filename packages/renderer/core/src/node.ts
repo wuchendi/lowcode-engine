@@ -35,6 +35,8 @@ export interface Slot {
   params: string[]
   children: NodeData[]
   scope: Scope
+  /** The `JSSlot` value it comes from. */
+  source: object
 }
 
 /** The props and content of a node, evaluated in a scope. */
@@ -110,6 +112,14 @@ export function rootClassOf(schema: {
 const toList = (value: unknown): unknown[] =>
   value == null ? [] : Array.isArray(value) ? value : [value]
 
+const itemScopes = new WeakMap<
+  Scope,
+  WeakMap<NodeSchema, Map<number, [unknown, Scope]>>
+>()
+
+/** Functions by their schema value and scope: evaluated once per scope. */
+const functions = new WeakMap<object, WeakMap<Scope, unknown>>()
+
 const isShown = (condition: unknown, scope: Scope) =>
   condition == null ||
   (typeof condition === 'boolean' ? condition : !!parseSchema(condition, scope))
@@ -134,8 +144,19 @@ export function instancesOf(
   }
   const [item, index] = loopArgsOf(schema)
   const instances: NodeInstance[] = []
+  // An item keeps its scope while its value stays, so what is evaluated in
+  // it (bound functions) stays the same too
+  let byNode = itemScopes.get(scope)
+  if (!byNode) itemScopes.set(scope, (byNode = new WeakMap()))
+  let cached = byNode.get(schema)
+  if (!cached) byNode.set(schema, (cached = new Map()))
   items.forEach((value, i) => {
-    const itemScope = childScope(scope, { [item]: value, [index]: i }, i)
+    let entry = cached.get(i)
+    if (!entry || !Object.is(entry[0], value)) {
+      entry = [value, childScope(scope, { [item]: value, [index]: i }, i)]
+      cached.set(i, entry)
+    }
+    const itemScope = entry[1]
     if (isShown(schema.condition, itemScope)) {
       instances.push({ key: `${key}-${i}`, scope: itemScope })
     }
@@ -163,7 +184,9 @@ export const isNodeChild = (child: NodeData): child is NodeSchema =>
 const slotOf = (value: unknown, scope: Scope): Slot | null => {
   const slot = value as { value?: unknown; params?: string[] }
   const children = childrenOf(slot.value)
-  return children.length ? { params: slot.params ?? [], children, scope } : null
+  return children.length
+    ? { params: slot.params ?? [], children, scope, source: slot }
+    : null
 }
 
 /** The scope of a slot called with `args`. */
@@ -172,7 +195,7 @@ export const slotScope = (slot: Slot, args: unknown[]) =>
 
 /**
  * Evaluates a prop value: expressions and i18n values, functions bound to
- * the scope, slots made by `makeSlot`, in arrays and objects (keys with a
+ * the scope (the same function for the same value and scope), slots made by `makeSlot`, in arrays and objects (keys with a
  * `__` prefix are left out).
  */
 export function evaluateValue(
@@ -180,9 +203,13 @@ export function evaluateValue(
   scope: Scope,
   makeSlot: (slot: Slot) => unknown,
 ): unknown {
-  if (isJSExpression(value) || isJSFunction(value)) {
-    return parseExpression(value, scope)
+  if (isJSFunction(value)) {
+    let byScope = functions.get(value)
+    if (!byScope) functions.set(value, (byScope = new WeakMap()))
+    if (!byScope.has(scope)) byScope.set(scope, parseExpression(value, scope))
+    return byScope.get(scope)
   }
+  if (isJSExpression(value)) return parseExpression(value, scope)
   if (isI18nData(value)) return parseSchema(value, scope)
   if (isJSSlot(value)) {
     const slot = slotOf(value, scope)
