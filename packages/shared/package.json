@@ -1,0 +1,78 @@
+{
+  "name": "@cdlab996/lowcode-shared",
+  "version": "3.1.0",
+  "description": "Shared foundation of the LowCode Engine: the reactive layer and its React bindings.",
+  "keywords": [
+    "lowcode",
+    "lowcode-engine"
+  ],
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/shared",
+  "bugs": {
+    "url": "https://github.com/wuchendi/lowcode-engine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchendi/lowcode-engine.git",
+    "directory": "packages/shared"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./react": {
+      "source": "./src/react/index.ts",
+      "default": "./dist/react.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@vue/reactivity": "catalog:shared"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-tsconfig": "workspace:*",
+    "@types/react": "catalog:react",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
+    "tsdown": "catalog:dev"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./react": {
+        "types": "./dist/react.d.mts",
+        "default": "./dist/react.mjs"
+      },
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "registry": "https://registry.npmjs.org/",
+    "types": "./dist/index.d.mts"
+  }
+}

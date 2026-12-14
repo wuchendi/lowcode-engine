@@ -85,6 +85,15 @@ const protocol = {
   },
 }
 
+/** The reactive scheduler and its React bindings. */
+const shared = {
+  test: {
+    name: 'shared',
+    environment: 'jsdom',
+    include: ['packages/shared/tests/**/*.test.{ts,tsx}'],
+  },
+}
+
 /** Node tooling: the material builder and the project scaffold. */
 const tools = {
   test: {
@@ -184,6 +193,7 @@ export default defineConfig({
         'packages/renderer/react',
       ),
       protocol,
+      shared,
       project('vue2'),
       project('vue3'),
       plugins,
