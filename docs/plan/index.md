@@ -1,6 +1,6 @@
 # lowcode-engine - Plan Index
 
-> Updated: 2026-12-13
+> Updated: 2026-12-14
 
 ## Usage
 
@@ -71,3 +71,5 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [x] [**20261209-0203-runtime-fixes Runtime and engine defects before 4.0**](20261209-0203-runtime-fixes.md) `2026-12-09`
 - [x] [**20261211-0734-project-context Keep and use the project utils and constants**](20261211-0734-project-context.md) `2026-12-11`
 - [x] [**20261213-0120-deps-latest Every dependency on its latest version**](20261213-0120-deps-latest.md) `2026-12-13`
+- [ ] [**20261214-0320-incremental-history Incremental undo history**](20261214-0320-incremental-history.md) `2026-12-14`
+- [-] [**20261214-0344-v4-architecture 4.0: layered engine on an own reactive layer**](20261214-0344-v4-architecture.md) `2026-12-14`
