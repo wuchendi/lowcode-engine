@@ -42,8 +42,7 @@ that cannot be extended throws an `Error` for the user.
   (added when missing), the functions go to the end of the page function;
   their `state` / `setState` take the names the page uses.
 - Vue: `const <name> = reactive(state)` and the functions go into `setup()`,
-  which must end with its only `return { ... }`; an Options API page gets a
-  `setup()`.
+  before its `return { ... }`, which gets their names.
 
 Emit `codeEditor.insertBlock` with `{ documentId, name, code }` after saving
 such a page: the panel shows the new code, or adds the block to its unsaved

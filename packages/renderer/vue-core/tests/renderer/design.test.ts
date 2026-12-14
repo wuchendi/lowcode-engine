@@ -19,6 +19,19 @@ describe('the canvas', () => {
     mounted = undefined
   })
 
+  it('gets the instance of a root without a component', async () => {
+    const onInstance = vi.fn()
+    mounted = await mountRenderer({
+      schema: { componentName: 'Page', id: 'page', children: [] },
+      components: {},
+      design: testDesign({}, onInstance),
+    })
+
+    const root = onInstance.mock.calls.find(([id]) => id === 'page')?.[1]
+    expect(root?.$el).toBe(mounted.el)
+    expect(mounted.el.className).toBe('lce-page')
+  })
+
   it('gets an instance per loop item, and the refs of the items', async () => {
     const onInstance = vi.fn()
     const item = {
