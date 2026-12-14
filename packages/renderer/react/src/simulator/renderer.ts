@@ -508,6 +508,9 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
    */
   rerender() {
     this.autoRender = true
+    // The nodes may have changed with their events off (an undo)
+    for (const instance of this.documentInstances)
+      instance.design.store.dispose()
     this._renderKey.value++
   }
 

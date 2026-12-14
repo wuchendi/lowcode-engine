@@ -15,6 +15,7 @@ export interface DesignStore {
    * again when the node's props or children change.
    */
   schemaOf(node: DesignNode): NodeSchema
+  /** Forgets the nodes: a later read exports a node anew. */
   dispose(): void
 }
 
