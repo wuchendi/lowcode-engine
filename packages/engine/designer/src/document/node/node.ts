@@ -1,13 +1,7 @@
 import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
-  action,
-  computed,
   createModuleEventBus,
-  makeObservable,
-  observableRef,
-  observableShallow,
-  runInAction,
   wrapWithEventSwitch,
 } from '@cdlab996/lowcode-editor-core'
 import type {
@@ -33,6 +27,7 @@ import {
   isNode,
   isNodeSchema,
 } from '@cdlab996/lowcode-utils'
+import { shallowReactive, shallowRef } from '@vue/reactivity'
 import type { ReactElement } from 'react'
 import type { IComponentMeta } from '../../component-meta'
 import type { NodeRemoveOptions } from '../../types'
@@ -167,13 +162,12 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
 
   protected _children?: INodeChildren
 
-  private _parent: INode | null = null
-
+  private readonly _parent = shallowRef<INode | null>(null)
   /**
    * Parent node
    */
   get parent(): INode | null {
-    return this._parent
+    return this._parent.value
   }
 
   /**
@@ -187,8 +181,8 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
    * Depth of the current node
    */
   get zLevel(): number {
-    if (this._parent) {
-      return this._parent.zLevel + 1
+    if (this._parent.value) {
+      return this._parent.value.zLevel + 1
     }
     return 0
   }
@@ -246,18 +240,17 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
 
   private _slotFor?: IProp | null | undefined = null
 
-  _slots: INode[] = []
+  readonly _slots: INode[] = shallowReactive([])
 
   get slots(): INode[] {
     return this._slots
   }
 
   /* istanbul ignore next */
-  private _conditionGroup: IExclusiveGroup | null = null
-
+  private readonly _conditionGroup = shallowRef<IExclusiveGroup | null>(null)
   /* istanbul ignore next */
   get conditionGroup(): IExclusiveGroup | null {
-    return this._conditionGroup
+    return this._conditionGroup.value
   }
 
   private purged = false
@@ -278,37 +271,16 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return this.purging
   }
 
-  status: NodeStatus = {
+  readonly status: NodeStatus = shallowReactive({
     inPlaceEditing: false,
     locking: false,
     pseudo: false,
-  }
+  })
 
   constructor(
     readonly document: IDocumentModel,
     nodeSchema: Schema,
   ) {
-    makeObservable<
-      this,
-      | '_parent'
-      | '_conditionGroup'
-      | 'initBuiltinProps'
-      | 'initProps'
-      | 'upgradeProps'
-    >(this, {
-      _parent: observableRef,
-      zLevel: computed,
-      title: computed,
-      _slots: observableShallow,
-      _conditionGroup: observableRef,
-      status: observableShallow,
-      initBuiltinProps: action,
-      initProps: action,
-      upgradeProps: action,
-      componentMeta: computed,
-      propsData: computed,
-      index: computed,
-    })
     const { componentName, id, children, props, ...extras } = nodeSchema
     this.id = document.nextId(id)
     this.componentName = componentName
@@ -482,8 +454,8 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
       const cbThis = this.internalToShellNode()
       callbacks?.onNodeAdd.call(cbThis, dragment.internalToShellNode(), cbThis)
     }
-    if (this._parent) {
-      this._parent.didDropIn(dragment)
+    if (this._parent.value) {
+      this._parent.value.didDropIn(dragment)
     }
   }
 
@@ -497,8 +469,8 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
         cbThis,
       )
     }
-    if (this._parent) {
-      this._parent.didDropOut(dragment)
+    if (this._parent.value) {
+      this._parent.value.didDropOut(dragment)
     }
   }
 
@@ -507,24 +479,24 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
    * @param useMutator whether to trigger the linkage logic
    */
   internalSetParent(parent: INode | null, useMutator = false) {
-    if (this._parent === parent) {
+    if (this._parent.value === parent) {
       return
     }
 
     // Break the old parent-child relation without actually deleting the node
-    if (this._parent) {
+    if (this._parent.value) {
       if (this.isSlot()) {
-        this._parent.unlinkSlot(this)
+        this._parent.value.unlinkSlot(this)
       } else {
-        this._parent.children?.unlinkChild(this)
+        this._parent.value.children?.unlinkChild(this)
       }
     }
     if (useMutator) {
-      this._parent?.didDropOut(this)
+      this._parent.value?.didDropOut(this)
     }
     if (parent) {
       // Establish the new parent-child relation. Note: when parent is null it is not assigned, because events such as subtreeModified may need the node's parent-child relation from before removal
-      this._parent = parent
+      this._parent.value = parent
       this.document.removeWillPurge(this)
       /* istanbul ignore next */
       if (!this.conditionGroup) {
@@ -648,9 +620,9 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     let _grp: IExclusiveGroup | null = null
     if (!grp) {
       this.getExtraProp('conditionGroup', false)?.remove()
-      if (this._conditionGroup) {
-        this._conditionGroup.remove(this)
-        this._conditionGroup = null
+      if (this._conditionGroup.value) {
+        this._conditionGroup.value.remove(this)
+        this._conditionGroup.value = null
       }
       return
     }
@@ -663,24 +635,24 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
         _grp = new ExclusiveGroup(grp)
       }
     }
-    if (_grp && this._conditionGroup !== _grp) {
+    if (_grp && this._conditionGroup.value !== _grp) {
       this.getExtraProp('conditionGroup', true)?.setValue(_grp.name)
-      if (this._conditionGroup) {
-        this._conditionGroup.remove(this)
+      if (this._conditionGroup.value) {
+        this._conditionGroup.value.remove(this)
       }
-      this._conditionGroup = _grp
+      this._conditionGroup.value = _grp
       _grp?.add(this)
     }
   }
 
   /* istanbul ignore next */
   isConditionalVisible(): boolean | undefined {
-    return this._conditionGroup?.isVisible(this)
+    return this._conditionGroup.value?.isVisible(this)
   }
 
   /* istanbul ignore next */
   setConditionalVisible() {
-    this._conditionGroup?.setVisible(this)
+    this._conditionGroup.value?.setVisible(this)
   }
 
   hasCondition() {
@@ -871,7 +843,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
   }
 
   set schema(data: Schema) {
-    runInAction(() => this.import(data))
+    this.import(data)
   }
 
   import(data: Schema, checkId = false) {

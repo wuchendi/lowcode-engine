@@ -1,11 +1,7 @@
-import {
-  makeObservable,
-  observable,
-  observableRef,
-  observer,
-  Title,
-} from '@cdlab996/lowcode-editor-core'
+import { Title } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { isDragNodeObject } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { ReactElement } from 'react'
 import { Component } from 'react'
 import type { INode } from '../../document'
@@ -23,55 +19,48 @@ type offBinding = () => any
 export default class DragGhost extends Component<{ designer: Designer }> {
   private dispose: offBinding[] = []
 
-  private titles: (string | IPublicTypeI18nData | ReactElement)[] | null = null
+  private readonly titles = shallowRef<
+    (string | IPublicTypeI18nData | ReactElement)[] | null
+  >(null)
 
-  private x = 0
+  private readonly x = shallowRef(0)
 
-  private y = 0
+  private readonly y = shallowRef(0)
 
-  private isAbsoluteLayoutContainer = false
+  private readonly isAbsoluteLayoutContainer = shallowRef(false)
 
   private dragon = this.props.designer.dragon
 
   constructor(props: any) {
     super(props)
-    makeObservable<this, 'titles' | 'x' | 'y' | 'isAbsoluteLayoutContainer'>(
-      this,
-      {
-        titles: observableRef,
-        x: observableRef,
-        y: observableRef,
-        isAbsoluteLayoutContainer: observable,
-      },
-    )
     this.dispose = [
       this.dragon.onDragstart((e) => {
         if (e.originalEvent.type.slice(0, 4) === 'drag') {
           return
         }
-        this.titles = this.getTitles(e.dragObject!)
-        this.x = e.globalX
-        this.y = e.globalY
+        this.titles.value = this.getTitles(e.dragObject!)
+        this.x.value = e.globalX
+        this.y.value = e.globalY
       }),
       this.dragon.onDrag((e) => {
-        this.x = e.globalX
-        this.y = e.globalY
+        this.x.value = e.globalX
+        this.y.value = e.globalY
         if (isSimulatorHost(e.sensor)) {
           const container = e.sensor.getDropContainer(e)
           if (
             container?.container.componentMeta.advanced
               .isAbsoluteLayoutContainer
           ) {
-            this.isAbsoluteLayoutContainer = true
+            this.isAbsoluteLayoutContainer.value = true
             return
           }
         }
-        this.isAbsoluteLayoutContainer = false
+        this.isAbsoluteLayoutContainer.value = false
       }),
       this.dragon.onDragend(() => {
-        this.titles = null
-        this.x = 0
-        this.y = 0
+        this.titles.value = null
+        this.x.value = 0
+        this.y.value = 0
       }),
     ]
   }
@@ -98,7 +87,7 @@ export default class DragGhost extends Component<{ designer: Designer }> {
   }
 
   renderGhostGroup() {
-    return this.titles?.map((title, i) => {
+    return this.titles.value?.map((title, i) => {
       const ghost = (
         <div className="lc-ghost" key={i}>
           <Title title={title} />
@@ -109,11 +98,11 @@ export default class DragGhost extends Component<{ designer: Designer }> {
   }
 
   render() {
-    if (!this.titles || !this.titles.length) {
+    if (!this.titles.value || !this.titles.value.length) {
       return null
     }
 
-    if (this.isAbsoluteLayoutContainer) {
+    if (this.isAbsoluteLayoutContainer.value) {
       return null
     }
 
@@ -121,8 +110,8 @@ export default class DragGhost extends Component<{ designer: Designer }> {
       <div
         className="lc-ghost-group"
         style={{
-          left: this.x,
-          top: this.y,
+          left: this.x.value,
+          top: this.y.value,
         }}
       >
         {this.renderGhostGroup()}

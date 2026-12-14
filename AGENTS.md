@@ -37,6 +37,7 @@ packages/
                 antd-vue4 element-plus vant4 (Vue 3)
   tools/        code-generator, create-lowcode, material-builder
   protocol/     schema helpers and the data source core
+  shared/       job scheduler and React bindings of @vue/reactivity
   style/        shared Tailwind entry (private)
   tsconfig/     shared tsconfig presets (private)
 apps/designer/  the designer, `?runtime=vue2|vue3|react`
@@ -53,7 +54,7 @@ pnpm dev                # the designer at http://lowcode.localhost:<port> (needs
 pnpm lint               # Biome (formatting is part of the check)
 pnpm lint:type          # build, then type-check every package, root configs and e2e/
 pnpm test               # Vitest: engine-* projects (engine packages, React renderer),
-                        # protocol, vue2, vue3, plugins, designer, materials, tools
+                        # protocol, shared, vue2, vue3, plugins, designer, materials, tools
 pnpm build:designer     # apps/designer/dist
 pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL),
                         # every runtime; --project=vue2|vue3|react for one
@@ -100,14 +101,21 @@ playwright install chromium`, or the
 - Biome sorts imports everywhere, so initialization must not depend on
   import order: a package never imports its own entry at runtime (type-only
   self imports are fine) and runtime imports inside a package stay acyclic.
-- mobx models declare their annotations without decorators:
-  `makeObservable(this, { field: observable, getter: computed, method: action })`
-  in the constructor (`observableRef` / `observableShallow` for references and
-  shallow collections), and React class components become observers with
-  `observer(Class)` after the class. The toolchain (oxc) compiles only legacy
-  decorators, which MobX 7 dropped. Class fields use define semantics
-  (`useDefineForClassFields`, `@cdlab996/lowcode-tsconfig/engine.json`), so a
-  declared field exists before the constructor body runs.
+- The models are reactive on `@vue/reactivity`, used directly: a value
+  replaced as a whole is a `shallowRef`, plain data changed in place a
+  `ref`, a collection of model instances a `shallowReactive` array, map or
+  set; a public member reads it through a getter. A `computed` derives only
+  from reactive state; anything else is a plain getter. A getter never
+  writes state. Effects run synchronously; the history and every React
+  render are queued with `queueJob` of `@cdlab996/lowcode-shared` and run
+  once per microtask, so tests await `nextTick()` after a change. React
+  components become observers with `observer(Component)`
+  (`@cdlab996/lowcode-shared/react`; a class is changed in place after its
+  declaration). The canvas frame has its own copy of `@vue/reactivity`: it
+  reads the designer's state in `host.connect` / `host.effect`.
+  Class fields use define semantics (`useDefineForClassFields`,
+  `@cdlab996/lowcode-tsconfig/engine.json`), so a declared field exists
+  before the constructor body runs.
 - Inside the repository an engine package resolves to its sources under the
   `source` export condition (engine packages, their tests, the engine's UMD
   build, the React renderer) and to its `dist` otherwise (plugins, Vue

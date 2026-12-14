@@ -1,14 +1,11 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  createModuleEventBus,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelActiveTracker,
   IPublicTypeActiveTarget,
 } from '@cdlab996/lowcode-types'
 import { isNode } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { INode } from '../document/node/node'
 
 export interface IActiveTracker
@@ -25,13 +22,11 @@ export interface ActiveTarget extends Omit<IPublicTypeActiveTarget, 'node'> {
 }
 
 export class ActiveTracker implements IActiveTracker {
-  constructor() {
-    makeObservable(this, {
-      _target: observableRef,
-    })
-  }
+  private readonly target = shallowRef<ActiveTarget>()
 
-  _target?: ActiveTarget
+  get _target() {
+    return this.target.value
+  }
 
   private emitter: IEventBus = createModuleEventBus('ActiveTracker')
 
@@ -40,7 +35,7 @@ export class ActiveTracker implements IActiveTracker {
     if (isNode(originalTarget)) {
       target = { node: originalTarget as INode }
     }
-    this._target = target
+    this.target.value = target
     this.emitter.emit('change', target)
   }
 

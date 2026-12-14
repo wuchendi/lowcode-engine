@@ -1,11 +1,8 @@
 /* eslint-disable max-len */
-import {
-  computed,
-  makeObservable,
-  observable,
-} from '@cdlab996/lowcode-editor-core'
+
 import type { IPublicTypeWidgetBaseConfig } from '@cdlab996/lowcode-types'
 import { Logger } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { ISkeleton } from './skeleton'
 import type { IWidget } from './widget/widget'
 import type { WidgetContainer } from './widget/widget-container'
@@ -25,13 +22,13 @@ export class Area<
   T extends IWidget = IWidget,
 > implements IArea<C, T>
 {
-  private _visible = true
+  private readonly _visible = shallowRef(true)
 
   get visible() {
     if (this.exclusive) {
       return this.container.current != null
     }
-    return this._visible
+    return this._visible.value
   }
 
   get current() {
@@ -52,10 +49,6 @@ export class Area<
     private exclusive?: boolean,
     defaultSetCurrent = false,
   ) {
-    makeObservable<this, '_visible'>(this, {
-      _visible: observable,
-      visible: computed,
-    })
     this.container = skeleton.createContainer(
       name,
       handle,
@@ -93,7 +86,7 @@ export class Area<
       }
       return
     }
-    this._visible = flag
+    this._visible.value = flag
   }
 
   hide() {

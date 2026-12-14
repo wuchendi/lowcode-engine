@@ -1,5 +1,5 @@
 import { EllipsisOutlined } from '@ant-design/icons'
-import { observer } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { Button, Dropdown } from 'antd'
 import classNames from 'classnames'
 import type { CSSProperties } from 'react'

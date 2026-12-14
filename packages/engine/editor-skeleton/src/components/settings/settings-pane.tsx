@@ -4,15 +4,9 @@ import type {
   ISettingField,
   ISettingTopEntry,
 } from '@cdlab996/lowcode-designer'
-import {
-  engineConfig,
-  makeObservable,
-  observable,
-  observer,
-  runInAction,
-  shallowIntl,
-} from '@cdlab996/lowcode-editor-core'
+import { engineConfig, shallowIntl } from '@cdlab996/lowcode-editor-core'
 import type { Skeleton, Stage } from '@cdlab996/lowcode-editor-skeleton'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import type {
   IPublicApiSetters,
   IPublicTypeCustomView,
@@ -23,6 +17,7 @@ import {
   isSettingField,
   shouldUseVariableSetter,
 } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { MouseEvent, ReactNode } from 'react'
 import { Component, Fragment } from 'react'
 import { SkeletonContext } from '../../context'
@@ -58,24 +53,22 @@ class SettingFieldView extends Component<SettingFieldViewProps> {
     this.setters = editor?.get('setters')
     let stageName: string | undefined
     if (display === 'entry') {
-      runInAction(() => {
-        stageName = `${field.getNode().id}_${field.name?.toString()}`
-        // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
-        stages.container.remove(stageName)
-        stages.add({
-          type: 'Widget',
-          name: stageName,
-          content: (
-            <Fragment>
-              {field.items.map((item, index) =>
-                createSettingFieldView(item, field, index),
-              )}
-            </Fragment>
-          ),
-          props: {
-            title: field.title,
-          },
-        })
+      stageName = `${field.getNode().id}_${field.name?.toString()}`
+      // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
+      stages.container.remove(stageName)
+      stages.add({
+        type: 'Widget',
+        name: stageName,
+        content: (
+          <Fragment>
+            {field.items.map((item, index) =>
+              createSettingFieldView(item, field, index),
+            )}
+          </Fragment>
+        ),
+        props: {
+          title: field.title,
+        },
       })
     }
     this.stageName = stageName
@@ -287,24 +280,22 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
 
     let stageName: string | undefined
     if (display === 'entry') {
-      runInAction(() => {
-        stageName = `${field.getNode().id}_${field.name?.toString()}`
-        // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
-        stages.container.remove(stageName)
-        stages.add({
-          type: 'Widget',
-          name: stageName,
-          content: (
-            <Fragment>
-              {field.items.map((item, index) =>
-                createSettingFieldView(item, field, index),
-              )}
-            </Fragment>
-          ),
-          props: {
-            title: field.title,
-          },
-        })
+      stageName = `${field.getNode().id}_${field.name?.toString()}`
+      // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
+      stages.container.remove(stageName)
+      stages.add({
+        type: 'Widget',
+        name: stageName,
+        content: (
+          <Fragment>
+            {field.items.map((item, index) =>
+              createSettingFieldView(item, field, index),
+            )}
+          </Fragment>
+        ),
+        props: {
+          title: field.title,
+        },
       })
     }
     this.stageName = stageName
@@ -367,16 +358,9 @@ export type SettingsPaneProps = {
 }
 
 export class SettingsPane extends Component<SettingsPaneProps> {
-  constructor(props: SettingsPaneProps) {
-    super(props)
-    makeObservable<this, 'currentStage'>(this, {
-      currentStage: observable,
-    })
-  }
-
   static contextType = SkeletonContext
 
-  private currentStage?: Stage
+  private readonly currentStage = shallowRef<Stage | undefined>()
 
   private popupPipe = new PopupPipe()
 
@@ -412,15 +396,15 @@ export class SettingsPane extends Component<SettingsPaneProps> {
     }
     const stage = skeleton.stages.container.get(target)
     if (stage) {
-      if (this.currentStage) {
-        stage.setPrevious(this.currentStage)
+      if (this.currentStage.value) {
+        stage.setPrevious(this.currentStage.value)
       }
-      this.currentStage = stage
+      this.currentStage.value = stage
     }
   }
 
   private popStage() {
-    this.currentStage = this.currentStage?.getPrevious()
+    this.currentStage.value = this.currentStage.value?.getPrevious()
   }
 
   render() {

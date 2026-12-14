@@ -1,11 +1,4 @@
-import {
-  action,
-  computed,
-  intl,
-  makeObservable,
-  observableRef,
-  untracked,
-} from '@cdlab996/lowcode-editor-core'
+import { intl } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeCustomView,
   IPublicTypeDisposable,
@@ -22,6 +15,13 @@ import {
   isJSExpression,
   isPlainObject,
 } from '@cdlab996/lowcode-utils'
+import {
+  effect,
+  pauseTracking,
+  resetTracking,
+  shallowRef,
+  stop,
+} from '@vue/reactivity'
 import { SettingPropEntry } from './setting-prop-entry'
 import type { ISettingTopEntry } from './setting-top-entry'
 
@@ -72,7 +72,7 @@ export class SettingField extends SettingPropEntry {
 
   private _setter?: IPublicTypeSetterType | IPublicTypeDynamicSetter
 
-  private _expanded = true
+  private readonly _expanded = shallowRef(true)
 
   private _items: Array<ISettingField | IPublicTypeCustomView> = []
 
@@ -85,12 +85,6 @@ export class SettingField extends SettingPropEntry {
     ) => void,
   ) {
     super(parent, config.name, config.type)
-    makeObservable<this, '_expanded'>(this, {
-      _expanded: observableRef,
-      setter: computed,
-      setValue: action,
-      setHotValue: action,
-    })
     const { title, items, setter, extraProps, ...rest } = config
     this.parent = parent
     this._config = config
@@ -101,7 +95,7 @@ export class SettingField extends SettingPropEntry {
       ...extraProps,
     }
     this.isRequired = config.isRequired || (setter as any)?.isRequired
-    this._expanded = !extraProps?.defaultCollapsed
+    this._expanded.value = !extraProps?.defaultCollapsed
 
     // initial items
     if (items && items.length > 0) {
@@ -117,23 +111,24 @@ export class SettingField extends SettingPropEntry {
       return null
     }
     if (isDynamicSetter(this._setter)) {
-      return untracked(() => {
+      // What a dynamic setter reads does not re-render the field
+      pauseTracking()
+      try {
         const shellThis = this.internalToShellField()
-        return (this._setter as IPublicTypeDynamicSetter)?.call(
-          shellThis,
-          shellThis!,
-        )
-      })
+        return this._setter.call(shellThis, shellThis!)
+      } finally {
+        resetTracking()
+      }
     }
     return this._setter
   }
 
   get expanded(): boolean {
-    return this._expanded
+    return this._expanded.value
   }
 
   setExpanded(value: boolean) {
-    this._expanded = value
+    this._expanded.value = value
   }
 
   get items(): Array<ISettingField | IPublicTypeCustomView> {
@@ -278,7 +273,8 @@ export class SettingField extends SettingPropEntry {
   }
 
   onEffect(action: () => void): IPublicTypeDisposable {
-    return this.designer!.autorun(action)
+    const runner = effect(action)
+    return () => stop(runner)
   }
 
   internalToShellField() {

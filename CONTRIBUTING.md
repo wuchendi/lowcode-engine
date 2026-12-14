@@ -77,6 +77,7 @@ included) form no cycles; pnpm warns when one appears.
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | `engine-*`     | the engine packages with tests (designer, editor-core, editor-skeleton, engine, plugin-command, plugin-outline-pane, shell, utils) and the React renderer (react-core, react, react-simulator), each rooted in its package | jsdom (`engine-utils`: node), `vmThreads` |
 | `protocol`     | the protocol helpers and the data source core                                                                                                                                                                              | node, forks                               |
+| `shared`       | the job scheduler and the React bindings                                                                                                                                                                                   | jsdom                                     |
 | `vue2`, `vue3` | the core suites (`packages/renderer/vue-core/tests`) with that version's `vue`, `vue-router` and adapter; `vue2` also runs `packages/renderer/vue2/tests`                                                                  | jsdom, `vmThreads`                        |
 | `plugins`      | pure modules of the designer plugins                                                                                                                                                                                       | node, forks                               |
 | `designer`     | pure modules of the designer app (locale files of the app and the plugins, storage, pages)                                                                                                                                 | node, forks                               |
@@ -117,7 +118,7 @@ Install the browser once with `pnpm exec playwright install chromium`.
 Versions are managed through catalogs in `pnpm-workspace.yaml`:
 
 - `react` — React 19 and its types.
-- `shared` — dependencies of the engine packages (mobx,
+- `shared` — dependencies of the engine packages (`@vue/reactivity`,
   `intl-messageformat`, lodash, ...).
 - `renderer` — `intl-messageformat` of the Vue renderer core.
 - `react-renderer` — react-router 8 and history 5 of the React renderer and

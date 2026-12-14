@@ -1,4 +1,3 @@
-import { runInAction } from 'mobx'
 import renderer from './renderer'
 
 if (typeof window !== 'undefined') {
@@ -6,12 +5,10 @@ if (typeof window !== 'undefined') {
 }
 
 window.addEventListener('beforeunload', () => {
-  runInAction(() => {
-    ;(window as any).LCSimulatorHost = null
-    renderer.dispose?.()
-    ;(window as any).SimulatorRenderer = null
-    renderer.root?.unmount()
-  })
+  ;(window as any).LCSimulatorHost = null
+  renderer.dispose?.()
+  ;(window as any).SimulatorRenderer = null
+  renderer.root?.unmount()
 })
 
 export default renderer

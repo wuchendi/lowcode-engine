@@ -3,12 +3,11 @@ import type { Editor } from '@cdlab996/lowcode-editor-core'
 import {
   engineConfig,
   globalContext,
-  makeObservable,
-  observableRef,
-  observer,
   Title,
 } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { createIcon, isSettingField } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import { Breadcrumb, Tabs } from 'antd'
 import classNames from 'classnames'
 import type { ReactElement } from 'react'
@@ -33,14 +32,7 @@ export class SettingsPrimaryPane extends Component<
   }
   private main = new SettingsMain(this.props.engineEditor)
 
-  private _activeKey?: any
-
-  constructor(props: ISettingsPrimaryPaneProps) {
-    super(props)
-    makeObservable<this, '_activeKey'>(this, {
-      _activeKey: observableRef,
-    })
-  }
+  private readonly _activeKey = shallowRef<any | undefined>()
 
   componentDidMount() {
     this.setShouldIgnoreRoot()
@@ -49,7 +41,7 @@ export class SettingsPrimaryPane extends Component<
 
     editor.eventBus.on('designer.selection.change', () => {
       if (!engineConfig.get('stayOnTheSameSettingTab', false)) {
-        this._activeKey = null
+        this._activeKey.value = null
       }
     })
   }
@@ -233,7 +225,7 @@ export class SettingsPrimaryPane extends Component<
 
     let matched = false
     const tabs = (items as ISettingField[]).map((field) => {
-      if (this._activeKey === field.name) {
+      if (this._activeKey.value === field.name) {
         matched = true
       }
       return {
@@ -261,7 +253,7 @@ export class SettingsPrimaryPane extends Component<
       }
     })
     const activeKey = matched
-      ? this._activeKey
+      ? this._activeKey.value
       : (items[0] as ISettingField).name
 
     const className = classNames('lc-settings-main', {
@@ -278,7 +270,7 @@ export class SettingsPrimaryPane extends Component<
           animated={false}
           items={tabs}
           onChange={(tabKey) => {
-            this._activeKey = tabKey
+            this._activeKey.value = tabKey
           }}
           onTabClick={(tabKey) => {
             const field = (items as ISettingField[]).find(

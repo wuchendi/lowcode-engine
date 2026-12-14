@@ -293,12 +293,6 @@ catalogs:
     lodash:
       specifier: ^4.18.1
       version: 4.18.1
-    mobx:
-      specifier: ^7.1.8
-      version: 7.1.8
-    mobx-react:
-      specifier: ^10.0.4
-      version: 10.0.4
     semver:
       specifier: ^7.8.6
       version: 7.8.6
@@ -506,12 +500,18 @@ importers:
       '@cdlab996/lowcode-editor-core':
         specifier: workspace:*
         version: link:../editor-core
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../utils
+      '@vue/reactivity':
+        specifier: catalog:shared
+        version: 3.5.47
       classnames:
         specifier: catalog:shared
         version: 2.5.1
@@ -552,12 +552,18 @@ importers:
 
   packages/engine/editor-core:
     dependencies:
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../utils
+      '@vue/reactivity':
+        specifier: catalog:shared
+        version: 3.5.47
       classnames:
         specifier: catalog:shared
         version: 2.5.1
@@ -567,12 +573,6 @@ importers:
       lodash:
         specifier: catalog:shared
         version: 4.18.1
-      mobx:
-        specifier: catalog:shared
-        version: 7.1.8
-      mobx-react:
-        specifier: catalog:shared
-        version: 10.0.4(mobx@7.1.8)(react@19.3.1)
     devDependencies:
       '@ant-design/icons':
         specifier: catalog:ui
@@ -613,12 +613,18 @@ importers:
       '@cdlab996/lowcode-editor-core':
         specifier: workspace:*
         version: link:../editor-core
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../utils
+      '@vue/reactivity':
+        specifier: catalog:shared
+        version: 3.5.47
       classnames:
         specifier: catalog:shared
         version: 2.5.1
@@ -881,9 +887,6 @@ importers:
       lodash:
         specifier: catalog:shared
         version: 4.18.1
-      mobx:
-        specifier: catalog:shared
-        version: 7.1.8
     devDependencies:
       '@ant-design/icons':
         specifier: catalog:ui
@@ -1605,12 +1608,18 @@ importers:
       '@cdlab996/lowcode-protocol':
         specifier: workspace:*
         version: link:../../protocol
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../../engine/utils
+      '@vue/reactivity':
+        specifier: catalog:shared
+        version: 3.5.47
       classnames:
         specifier: catalog:shared
         version: 2.5.1
@@ -1623,12 +1632,6 @@ importers:
       lodash:
         specifier: catalog:shared
         version: 4.18.1
-      mobx:
-        specifier: catalog:shared
-        version: 7.1.8
-      mobx-react:
-        specifier: catalog:shared
-        version: 10.0.4(mobx@7.1.8)(react@19.3.1)
       react-router:
         specifier: catalog:react-renderer
         version: 8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3865,21 +3868,6 @@ packages:
 
   mlly@1.8.2:
     resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
-
-  mobx-react-lite@5.1.4:
-    resolution: {integrity: sha512-05czVT1a+xN/ngy1zxhKH5dhXh3F/9ER6Ioh2ysZYzIm/mPDXWVj8AkiPsjnXtDYLNdn/etxCB0cX2bRZGOKsw==}
-    peerDependencies:
-      mobx: ^7.0.0
-      react: ^18 || ^19
-
-  mobx-react@10.0.4:
-    resolution: {integrity: sha512-O3luF6o+UZ2AV3dBPj+kWxTVF7dk8vlcwMEW67n87AucLiYlF4lke6886b5mEHTOCijHvjgqOd9SUrepWAT+Ng==}
-    peerDependencies:
-      mobx: ^7.0.0
-      react: ^18 || ^19
-
-  mobx@7.1.8:
-    resolution: {integrity: sha512-jKBLu8+6ok7eNuN4mmUT29VsSUnAsK+vNPzXF8uJ1qmlaiUGTgHo2CFGfRoNUsDhq5ctKVZhV0R3S7elrEDZww==}
 
   moment@2.31.0:
     resolution: {integrity: sha512-0acOTfMiWOheYS4eoWb80yYMb/JLvVv9SHbs2PehaDzfUG0Bw855SKyk0IKTnPGa5+U2bmi3W68l1+sGLX/pvw==}
@@ -6737,19 +6725,6 @@ snapshots:
       pathe: 2.0.3
       pkg-types: 1.3.1
       ufo: 1.6.4
-
-  mobx-react-lite@5.1.4(mobx@7.1.8)(react@19.3.1):
-    dependencies:
-      mobx: 7.1.8
-      react: 19.3.1
-
-  mobx-react@10.0.4(mobx@7.1.8)(react@19.3.1):
-    dependencies:
-      mobx: 7.1.8
-      mobx-react-lite: 5.1.4(mobx@7.1.8)(react@19.3.1)
-      react: 19.3.1
-
-  mobx@7.1.8: {}
 
   moment@2.31.0: {}
 

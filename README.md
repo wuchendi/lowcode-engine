@@ -18,7 +18,8 @@ that switches between them.
 - **The engine** (`packages/engine`): document model, simulator host, drag
   and drop, the skeleton with its panels and settings pane, the plugin
   system and the public API, also as a browser bundle
-  (`window.LowCodeEngine`). Its UI is React 19 and antd 6.
+  (`window.LowCodeEngine`). Its models are reactive on `@vue/reactivity`;
+  its UI is React 19 and antd 6.
 - **The protocol** (`packages/protocol`): framework-agnostic schema helpers
   and the one data source core, shared by the renderers, the code generator
   and the plugins.
@@ -60,6 +61,7 @@ Every public package is released under the same version.
 | `@cdlab996/lowcode-types`                     | `packages/engine/types`               | protocol and API types                                                                        |
 | `@cdlab996/lowcode-utils`                     | `packages/engine/utils`               | utilities                                                                                     |
 | `@cdlab996/lowcode-protocol`                  | `packages/protocol`                   | schema helpers and the data source core (`./data-source`); no dependencies                    |
+| `@cdlab996/lowcode-shared`                    | `packages/shared`                     | job scheduler; `./react`: `observer`, the React bindings of `@vue/reactivity`                 |
 | `@cdlab996/lowcode-react-renderer`            | `packages/renderer/react`             | React renderer (`LowCodeReactRenderer`); `./simulator`: React canvas                          |
 | `@cdlab996/lowcode-vue-core`                  | `packages/renderer/vue-core`          | Vue renderer and simulator core                                                               |
 | `@cdlab996/lowcode-vue2`                      | `packages/renderer/vue2`              | Vue 2.7 adapter, renderer and simulator bundles                                               |

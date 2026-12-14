@@ -1,11 +1,5 @@
 import type { IEditor } from '@cdlab996/lowcode-editor-core'
-import {
-  action,
-  engineConfig,
-  FocusTracker,
-  makeObservable,
-  observable,
-} from '@cdlab996/lowcode-editor-core'
+import { engineConfig, FocusTracker } from '@cdlab996/lowcode-editor-core'
 import type {
   EditorConfig,
   IPublicApiSkeleton,
@@ -120,10 +114,6 @@ export class Skeleton
     readonly editor: IEditor,
     readonly viewName: string = 'global',
   ) {
-    makeObservable(this, {
-      mainArea: observable,
-      toggleFloatStatus: action,
-    })
     this.leftArea = new Area(
       this,
       'leftArea',

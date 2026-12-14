@@ -1,9 +1,6 @@
-import {
-  getEvent,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { getEvent } from '@cdlab996/lowcode-editor-core'
 import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { ReactNode } from 'react'
 import { createElement } from 'react'
 import { DockView, WidgetView } from '../components/widget-views'
@@ -23,13 +20,13 @@ export class Dock implements IWidget {
 
   readonly align?: string
 
-  private _visible = true
+  private readonly _visible = shallowRef(true)
 
   get visible(): boolean {
-    return this._visible
+    return this._visible.value
   }
 
-  private _disabled = false
+  private readonly _disabled = shallowRef(false)
 
   get content(): ReactNode {
     return createElement(WidgetView, {
@@ -67,10 +64,6 @@ export class Dock implements IWidget {
     readonly skeleton: ISkeleton,
     readonly config: DockConfig,
   ) {
-    makeObservable<this, '_visible' | '_disabled'>(this, {
-      _visible: observableRef,
-      _disabled: observableRef,
-    })
     const { props = {}, name } = config
     this.name = name
     this.align = props.align
@@ -80,19 +73,19 @@ export class Dock implements IWidget {
   }
 
   setVisible(flag: boolean) {
-    if (flag === this._visible) {
+    if (flag === this._visible.value) {
       return
     }
     if (flag) {
-      this._visible = true
+      this._visible.value = true
     } else if (this.inited) {
-      this._visible = false
+      this._visible.value = false
     }
   }
 
   private setDisabled(flag: boolean) {
-    if (this._disabled === flag) return
-    this._disabled = flag
+    if (this._disabled.value === flag) return
+    this._disabled.value = flag
   }
 
   disable() {
@@ -104,7 +97,7 @@ export class Dock implements IWidget {
   }
 
   get disabled(): boolean {
-    return this._disabled
+    return this._disabled.value
   }
 
   getContent() {
@@ -124,6 +117,6 @@ export class Dock implements IWidget {
   }
 
   toggle() {
-    this.setVisible(!this._visible)
+    this.setVisible(!this._visible.value)
   }
 }

@@ -1,5 +1,5 @@
-import { makeObservable, observableRef } from '@cdlab996/lowcode-editor-core'
 import type { IPublicTypeLiveTextEditingConfig } from '@cdlab996/lowcode-types'
+import { shallowRef } from '@vue/reactivity'
 import type { INode, IProp } from '../../document'
 
 const EDITOR_KEY = 'data-setter-prop'
@@ -42,19 +42,13 @@ function clearLiveEditingSpecificRule() {
 }
 
 export class LiveEditing {
-  constructor() {
-    makeObservable<this, '_editing'>(this, {
-      _editing: observableRef,
-    })
-  }
-
   static addLiveEditingSpecificRule = addLiveEditingSpecificRule
   static clearLiveEditingSpecificRule = clearLiveEditingSpecificRule
 
   static addLiveEditingSaveHandler = addLiveEditingSaveHandler
   static clearLiveEditingSaveHandler = clearLiveEditingSaveHandler
 
-  private _editing: IProp | null = null
+  private readonly _editing = shallowRef<IProp | null>(null)
 
   private _dispose?: () => void
 
@@ -128,7 +122,7 @@ export class LiveEditing {
     if (propTarget && setterPropElement) {
       const prop = node.getProp(propTarget, true)!
 
-      if (this._editing === prop) {
+      if (this._editing.value === prop) {
         return
       }
 
@@ -187,7 +181,7 @@ export class LiveEditing {
         setterPropElement!.removeEventListener('keydown', keydown, true)
       }
 
-      this._editing = prop
+      this._editing.value = prop
     }
 
     // TODO: process enter | esc events & joint the FocusTracker
@@ -196,7 +190,7 @@ export class LiveEditing {
   }
 
   get editing() {
-    return this._editing
+    return this._editing.value
   }
 
   saveAndDispose() {
@@ -212,7 +206,7 @@ export class LiveEditing {
       this._dispose()
       this._dispose = undefined
     }
-    this._editing = null
+    this._editing.value = null
   }
 }
 

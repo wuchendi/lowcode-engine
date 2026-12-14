@@ -1,9 +1,5 @@
-import {
-  computed,
-  makeObservable,
-  observer,
-  Title,
-} from '@cdlab996/lowcode-editor-core'
+import { Title } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
 import { getClosestNode } from '@cdlab996/lowcode-utils'
 import classNames from 'classnames'
@@ -51,12 +47,6 @@ export class BorderDetectingInstance extends PureComponent<{
 export class BorderDetecting extends Component<{ host: BuiltinSimulatorHost }> {
   constructor(props: { host: BuiltinSimulatorHost }) {
     super(props)
-    makeObservable(this, {
-      scale: computed,
-      scrollX: computed,
-      scrollY: computed,
-      current: computed,
-    })
   }
 
   get scale() {

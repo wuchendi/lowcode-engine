@@ -1,4 +1,4 @@
-import { observer } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicTypePanelConfig } from '@cdlab996/lowcode-types'
 import classNames from 'classnames'
 import { Component } from 'react'

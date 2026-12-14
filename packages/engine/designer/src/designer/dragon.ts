@@ -1,9 +1,5 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  createModuleEventBus,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelDragObject,
   IPublicModelDragon,
@@ -18,6 +14,7 @@ import {
   isDragNodeObject,
   setNativeSelection,
 } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { INode } from '../document'
 import type { ISimulatorHost } from '../simulator'
 import { isSimulatorHost } from '../simulator'
@@ -103,18 +100,18 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   /**
    * current active sensor, can be used to highlight the sensing area
    */
-  private _activeSensor: IPublicModelSensor | undefined
+  private readonly _activeSensor = shallowRef<IPublicModelSensor | undefined>()
 
   get activeSensor(): IPublicModelSensor | undefined {
-    return this._activeSensor
+    return this._activeSensor.value
   }
 
-  private _dragging = false
+  private readonly _dragging = shallowRef(false)
 
-  private _canDrop = false
+  private readonly _canDrop = shallowRef(false)
 
   get dragging(): boolean {
-    return this._dragging
+    return this._dragging.value
   }
 
   viewName: string | undefined
@@ -122,11 +119,6 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   emitter: IEventBus = createModuleEventBus('Dragon')
 
   constructor(readonly designer: IDesigner) {
-    makeObservable<this, '_activeSensor' | '_dragging' | '_canDrop'>(this, {
-      _activeSensor: observableRef,
-      _dragging: observableRef,
-      _canDrop: observableRef,
-    })
     this.viewName = designer.viewName
   }
 
@@ -179,7 +171,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
     const isBoostFromDragAPI = isDragEvent(boostEvent)
     let lastSensor: IPublicModelSensor | undefined
 
-    this._dragging = false
+    this._dragging.value = false
 
     const getRGL = (
       e: MouseEvent | DragEvent,
@@ -261,8 +253,8 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
           this.clearState()
           return locateEvent
         }
-        this._canDrop = !!sensor?.locate(locateEvent)
-        if (this._canDrop) {
+        this._canDrop.value = !!sensor?.locate(locateEvent)
+        if (this._canDrop.value) {
           this.emitter.emit('rgl.add.placeholder', {
             rglNode,
             fromRglNode,
@@ -274,7 +266,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
           return locateEvent
         }
       } else {
-        this._canDrop = false
+        this._canDrop.value = false
         this.emitter.emit('rgl.remove.placeholder')
         this.emitter.emit('rgl.sleeping', true)
       }
@@ -294,7 +286,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
     }
 
     const dragstart = () => {
-      this._dragging = true
+      this._dragging.value = true
       setShaken(boostEvent)
       const locateEvent = createLocateEvent(boostEvent)
       if (newBie || forceCopyState) {
@@ -323,7 +315,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
         cancel()
         return
       }
-      if (this._dragging) {
+      if (this._dragging.value) {
         // process dragging
         drag(e)
         return
@@ -370,7 +362,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
 
     // the drag ends where the mouse is released
     const release = (e: MouseEvent) => {
-      if (this._dragging) {
+      if (this._dragging.value) {
         arrive(e)
         ignoreClick(true)
       }
@@ -398,7 +390,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       if (e) {
         const { isRGL, rglNode } = getRGL(e)
         /* istanbul ignore next */
-        if (isRGL && this._canDrop && this._dragging) {
+        if (isRGL && this._canDrop.value && this._dragging.value) {
           const tarNode = dragObject.nodes![0]!
           if (rglNode!.id !== tarNode.id) {
             // Avoid an infinite loop
@@ -433,8 +425,8 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       this.clearState()
 
       let exception: unknown
-      if (this._dragging) {
-        this._dragging = false
+      if (this._dragging.value) {
+        this._dragging.value = false
         try {
           this.emitter.emit('dragend', { dragObject, copy })
         } catch (ex) /* istanbul ignore next */ {
@@ -530,7 +522,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       }
       e.sensor = sensor
       sensor?.fixEvent(e)
-      this._activeSensor = sensor
+      this._activeSensor.value = sensor
       return sensor
     }
 

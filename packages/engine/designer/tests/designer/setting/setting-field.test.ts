@@ -24,7 +24,7 @@ describe('SettingField', () => {
     doc = designer.project.open(settingSchema)
   })
   afterEach(() => {
-    designer._componentMetasMap.clear()
+    designer._componentMetasMap.value.clear()
     designer = null
     doc.purge()
     doc = null

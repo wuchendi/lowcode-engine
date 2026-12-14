@@ -1,7 +1,11 @@
 import type { Editor } from '@cdlab996/lowcode-editor-core'
 import type { Designer } from '../../src/designer/designer'
 import type { Project } from '../../src/project/project'
-import { createDesigner, createPageSchema } from './fixtures/setup'
+import {
+  createDesigner,
+  createPageSchema,
+  settleHistory,
+} from './fixtures/setup'
 
 describe('contract: document lifecycle', () => {
   let editor: Editor
@@ -241,14 +245,14 @@ describe('contract: document lifecycle', () => {
       expect(designer.detecting.current?.isPurged ?? false).toBe(false)
     })
 
-    it('history restores fresh nodes instead of purged ones', () => {
+    it('history restores fresh nodes instead of purged ones', async () => {
       const doc = project.open(createPageSchema('home'))!
-      vi.advanceTimersByTime(1100)
+      await settleHistory()
       const before = doc.export()
       const text = doc.getNode('text')!
 
       doc.removeNode('left')
-      vi.advanceTimersByTime(1100)
+      await settleHistory()
       doc.history.back()
 
       const restored = doc.getNode('text')!

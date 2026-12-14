@@ -5,12 +5,12 @@ import {
 } from './fixtures/setup'
 
 describe('contract: document events', () => {
-  it('fire for the nodes of the document only', () => {
+  it('fire for the nodes of the document only', async () => {
     vi.useFakeTimers()
     const { designer, project } = createDesigner()
     const a = project.open(createPageSchema())!
     const b = project.open({ ...createPageSchema(), fileName: 'other' } as any)!
-    settleHistory()
+    await settleHistory()
     expect(b).not.toBe(a)
 
     const listen = (doc: any) => {

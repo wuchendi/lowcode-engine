@@ -1,10 +1,3 @@
-import {
-  action,
-  computed,
-  makeObservable,
-  observable,
-  observableShallow,
-} from '@cdlab996/lowcode-editor-core'
 import type {
   IBaseModelProps,
   IPublicTypeCompositeValue,
@@ -13,6 +6,7 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { uniqueId } from '@cdlab996/lowcode-utils'
+import { computed, ref, shallowReactive } from '@vue/reactivity'
 import type { INode } from '../node'
 import type { IProp } from './prop'
 import { Prop, UNSET } from './prop'
@@ -58,18 +52,20 @@ export class Props
 {
   readonly id = uniqueId('props')
 
-  private items: IProp[] = []
+  private readonly items: IProp[] = shallowReactive([])
 
-  private get maps(): Map<string, Prop> {
+  private readonly _maps = computed((): Map<string, Prop> => {
     const maps = new Map()
-    if (this.items.length > 0) {
-      this.items.forEach((prop) => {
-        if (prop.key) {
-          maps.set(prop.key, prop)
-        }
-      })
+    for (const prop of this.items) {
+      if (prop.key) {
+        maps.set(prop.key, prop)
+      }
     }
     return maps
+  })
+
+  private get maps() {
+    return this._maps.value
   }
 
   readonly path = []
@@ -87,7 +83,11 @@ export class Props
     return this.items.length
   }
 
-  type: 'map' | 'list' = 'map'
+  private readonly _type = ref<'map' | 'list'>('map')
+
+  get type() {
+    return this._type.value
+  }
 
   private purged = false
 
@@ -96,74 +96,43 @@ export class Props
     value?: IPublicTypePropsMap | IPublicTypePropsList | null,
     extras?: ExtrasObject,
   ) {
-    makeObservable<this, 'items' | 'maps'>(this, {
-      items: observableShallow,
-      maps: computed,
-      size: computed,
-      type: observable,
-      import: action,
-      merge: action,
-      query: action,
-      get: action,
-      delete: action,
-      deleteKey: action,
-      add: action,
-      forEach: action,
-      map: action,
-      filter: action,
-      purge: action,
-      getProp: action,
-      getPropValue: action,
-      setPropValue: action,
-    })
     this.owner = owner
+    this.items.push(...this.create(value, extras))
+  }
+
+  private create(
+    value?: IPublicTypePropsMap | IPublicTypePropsList | null,
+    extras?: ExtrasObject,
+  ): IProp[] {
+    let items: IProp[] = []
     if (Array.isArray(value)) {
-      this.type = 'list'
-      this.items = value.map(
+      this._type.value = 'list'
+      items = value.map(
         (item, idx) =>
           new Prop(this, item.value, item.name || idx, item.spread),
       )
-    } else if (value != null) {
-      this.items = Object.keys(value).map(
-        (key) => new Prop(this, value[key], key, false),
-      )
+    } else {
+      this._type.value = 'map'
+      if (value != null) {
+        items = Object.keys(value).map((key) => new Prop(this, value[key], key))
+      }
     }
     if (extras) {
       Object.keys(extras).forEach((key) => {
-        this.items.push(
+        items.push(
           new Prop(this, (extras as any)[key], getConvertedExtraKey(key)),
         )
       })
     }
+    return items
   }
 
   import(
     value?: IPublicTypePropsMap | IPublicTypePropsList | null,
     extras?: ExtrasObject,
   ) {
-    const originItems = this.items
-    if (Array.isArray(value)) {
-      this.type = 'list'
-      this.items = value.map(
-        (item, idx) =>
-          new Prop(this, item.value, item.name || idx, item.spread),
-      )
-    } else if (value != null) {
-      this.type = 'map'
-      this.items = Object.keys(value).map(
-        (key) => new Prop(this, value[key], key),
-      )
-    } else {
-      this.type = 'map'
-      this.items = []
-    }
-    if (extras) {
-      Object.keys(extras).forEach((key) => {
-        this.items.push(
-          new Prop(this, (extras as any)[key], getConvertedExtraKey(key)),
-        )
-      })
-    }
+    const originItems = this.items.slice()
+    this.items.splice(0, this.items.length, ...this.create(value, extras))
     originItems.forEach((item) => item.purge())
   }
 
@@ -285,14 +254,13 @@ export class Props
    * Delete a key
    */
   deleteKey(key: string): void {
-    this.items = this.items.filter((item, i) => {
+    for (let i = this.items.length - 1; i >= 0; i--) {
+      const item = this.items[i]
       if (item.key === key) {
         item.purge()
         this.items.splice(i, 1)
-        return false
       }
-      return true
-    })
+    }
   }
 
   /**

@@ -40,7 +40,7 @@ export interface StubHostOptions {
 }
 
 export function createStubHost(options: StubHostOptions = {}) {
-  const autoruns: Array<() => void> = []
+  const effects: Array<() => void> = []
   const host = {
     autoRender: true,
     libraryMap: {} as Record<string, string>,
@@ -60,16 +60,16 @@ export function createStubHost(options: StubHostOptions = {}) {
       fn()
       return () => {}
     }),
-    autorun: vi.fn((fn: () => void) => {
-      autoruns.push(fn)
+    effect: vi.fn((fn: () => void) => {
+      effects.push(fn)
       fn()
       return () => {
-        const i = autoruns.indexOf(fn)
-        if (i > -1) autoruns.splice(i, 1)
+        const i = effects.indexOf(fn)
+        if (i > -1) effects.splice(i, 1)
       }
     }),
-    runAutorun: () => {
-      for (const fn of [...autoruns]) fn()
+    runEffects: () => {
+      for (const fn of [...effects]) fn()
     },
     componentsConsumer: {
       consume: vi.fn<(fn: (data: never) => void) => void>(),

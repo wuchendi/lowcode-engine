@@ -63,7 +63,7 @@ describe('BuiltinSimulatorHost', () => {
   afterEach(() => {
     project.unload()
     project.mountSimulator(undefined)
-    designer._componentMetasMap.clear()
+    designer._componentMetasMap.value.clear()
     designer.purge()
     host.purge()
     designer = null
@@ -149,10 +149,15 @@ describe('BuiltinSimulatorHost', () => {
       expect(host.viewport.bounds).toEqual(mockBounds)
     })
 
-    it('autorun', () => {
+    it('effect', () => {
       const mockFn = vi.fn()
-      host.autorun(mockFn)
-      expect(mockFn).toHaveBeenCalled()
+      const dispose = host.effect(() => mockFn(host.device))
+      expect(mockFn).toHaveBeenLastCalledWith('default')
+      host.set('device', 'mobile')
+      expect(mockFn).toHaveBeenLastCalledWith('mobile')
+      dispose()
+      host.set('device', 'pc')
+      expect(mockFn).toHaveBeenCalledTimes(2)
     })
 
     it('purge', () => {
@@ -319,15 +324,10 @@ describe('BuiltinSimulatorHost', () => {
 
     it('getComponentInstances', () => {
       const mockNode = {
+        id: 'nodeId',
         document: { id: 'docId' },
       }
-      host.instancesMap = {
-        docId: {
-          get() {
-            return [{ comp: true }, { comp2: true }]
-          },
-        },
-      }
+      host.setInstance('docId', 'nodeId', [{ comp: true }, { comp2: true }])
       expect(host.getComponentInstances(mockNode)).toEqual([
         { comp: true },
         { comp2: true },
@@ -389,12 +389,12 @@ describe('BuiltinSimulatorHost', () => {
     })
 
     it('setInstance', () => {
-      host.instancesMap = {}
+      const node = { id: 'id1', document: { id: 'docId1' } }
       host.setInstance('docId1', 'id1', [{}])
-      expect(host.instancesMap.docId1.get('id1')).toEqual([{}])
+      expect(host.getComponentInstances(node)).toEqual([{}])
 
       host.setInstance('docId1', 'id1', null)
-      expect(host.instancesMap.docId1.get('id1')).toBeUndefined()
+      expect(host.getComponentInstances(node)).toBeNull()
     })
   })
 
@@ -456,7 +456,7 @@ describe('BuiltinSimulatorHost', () => {
   describe('event setup', () => {
     it('setupDragAndClick selects the clicked node', () => {
       const contentDocument = document.implementation.createHTMLDocument()
-      ;(host as any)._contentDocument = contentDocument
+      ;(host as any)._contentDocument.value = contentDocument
       const node = doc.getNode('node_k1ow3cbd')
       host.getNodeInstanceFromElement = () => ({ node }) as any
       const selectMockFn = vi.fn()
@@ -561,7 +561,7 @@ describe('BuiltinSimulatorHost', () => {
 
       contentWindow.dispatchEvent(new Event('pagehide'))
       expect(dispose).toHaveBeenCalledTimes(1)
-      expect((host as any).instancesMap).toEqual({})
+      expect((host as any).instancesMap.size).toBe(0)
       expect(host.frameKey).not.toBe(key)
 
       const next = createFrame()

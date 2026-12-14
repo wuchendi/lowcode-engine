@@ -1,14 +1,9 @@
-import {
-  computed,
-  makeObservable,
-  observable,
-  observableShallow,
-} from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelExclusiveGroup,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
 import { uniqueId } from '@cdlab996/lowcode-utils'
+import { ref, shallowReactive } from '@vue/reactivity'
 import { intl } from '../../locale'
 import type { INode } from './node'
 
@@ -38,10 +33,9 @@ export class ExclusiveGroup implements IExclusiveGroup {
 
   readonly title: IPublicTypeTitleContent
 
-  readonly children: INode[] = []
+  readonly children: INode[] = shallowReactive([])
 
-  private visibleIndex = 0
-
+  private readonly visibleIndex = ref(0)
   get document() {
     return this.visibleNode.document
   }
@@ -55,7 +49,7 @@ export class ExclusiveGroup implements IExclusiveGroup {
   }
 
   get visibleNode(): INode {
-    return this.children[this.visibleIndex]
+    return this.children[this.visibleIndex.value]
   }
 
   get firstNode(): INode {
@@ -70,15 +64,6 @@ export class ExclusiveGroup implements IExclusiveGroup {
     readonly name: string,
     title?: IPublicTypeTitleContent,
   ) {
-    makeObservable<this, 'visibleIndex'>(this, {
-      children: observableShallow,
-      visibleIndex: observable,
-      document: computed,
-      zLevel: computed,
-      length: computed,
-      visibleNode: computed,
-      firstNode: computed,
-    })
     this.title = title || {
       type: 'i18n',
       intl: intl('Condition Group'),
@@ -98,10 +83,10 @@ export class ExclusiveGroup implements IExclusiveGroup {
     const i = this.children.indexOf(node)
     if (i > -1) {
       this.children.splice(i, 1)
-      if (this.visibleIndex > i) {
-        this.visibleIndex -= 1
-      } else if (this.visibleIndex >= this.children.length) {
-        this.visibleIndex = this.children.length - 1
+      if (this.visibleIndex.value > i) {
+        this.visibleIndex.value -= 1
+      } else if (this.visibleIndex.value >= this.children.length) {
+        this.visibleIndex.value = this.children.length - 1
       }
     }
   }
@@ -109,13 +94,13 @@ export class ExclusiveGroup implements IExclusiveGroup {
   setVisible(node: INode) {
     const i = this.children.indexOf(node)
     if (i > -1) {
-      this.visibleIndex = i
+      this.visibleIndex.value = i
     }
   }
 
   isVisible(node: INode) {
     const i = this.children.indexOf(node)
-    return i === this.visibleIndex
+    return i === this.visibleIndex.value
   }
 }
 

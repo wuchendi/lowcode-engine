@@ -45,14 +45,14 @@
   "dependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",
     "@cdlab996/lowcode-protocol": "workspace:*",
+    "@cdlab996/lowcode-shared": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
+    "@vue/reactivity": "catalog:shared",
     "classnames": "catalog:shared",
     "history": "catalog:react-renderer",
     "intl-messageformat": "catalog:shared",
     "lodash": "catalog:shared",
-    "mobx": "catalog:shared",
-    "mobx-react": "catalog:shared",
     "react-router": "catalog:react-renderer"
   },
   "devDependencies": {

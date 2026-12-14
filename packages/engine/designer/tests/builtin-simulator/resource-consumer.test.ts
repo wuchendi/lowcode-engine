@@ -1,4 +1,4 @@
-import { observable, runInAction } from '@cdlab996/lowcode-editor-core'
+import { ref } from '@vue/reactivity'
 import ResourceConsumer from '../../src/builtin-simulator/resource-consumer'
 
 beforeEach(() => {
@@ -71,8 +71,8 @@ it('ResourceConsumer: listen, then consume', async () => {
 })
 
 it('ResourceConsumer: another consumer, of a reloaded canvas, takes over', async () => {
-  const data = observable.box(1)
-  const con = new ResourceConsumer(() => data.get())
+  const data = ref(1)
+  const con = new ResourceConsumer(() => data.value)
   const first = vi.fn(() => Promise.resolve())
   con.consume(first)
   await con.waitFirstConsume()
@@ -93,7 +93,7 @@ it('ResourceConsumer: another consumer, of a reloaded canvas, takes over', async
   loaded()
   await waiting
 
-  runInAction(() => data.set(2))
+  data.value = 2
   expect(second).toHaveBeenLastCalledWith(2)
   expect(first).toHaveBeenCalledTimes(1)
 })

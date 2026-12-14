@@ -1,4 +1,5 @@
 import { Editor } from '@cdlab996/lowcode-editor-core'
+import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, useEffect, useState } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
@@ -6,6 +7,14 @@ import LeftFixedPane from '../../src/layouts/left-fixed-pane'
 import LeftFloatPane from '../../src/layouts/left-float-pane'
 import { Skeleton } from '../../src/skeleton'
 import type { Panel } from '../../src/widget/panel'
+
+/** Applies a change and lets the queued renders run. */
+async function change(fn: () => unknown) {
+  await act(async () => {
+    fn()
+    await nextTick()
+  })
+}
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean
@@ -46,7 +55,7 @@ describe('left float and fixed panes', () => {
     container.remove()
   })
 
-  it('keeps the panel content mounted when it is pinned and unpinned', () => {
+  it('keeps the panel content mounted when it is pinned and unpinned', async () => {
     const skeleton = new Skeleton(new Editor())
     const panel = skeleton.add({
       type: 'Panel',
@@ -56,7 +65,7 @@ describe('left float and fixed panes', () => {
       props: { title: 'Counter' },
     }) as Panel
 
-    act(() => {
+    await change(() => {
       root.render(
         <>
           <LeftFloatPane area={skeleton.leftFloatArea} />
@@ -64,21 +73,21 @@ describe('left float and fixed panes', () => {
         </>,
       )
     })
-    act(() => panel.setActive(true))
+    await change(() => panel.setActive(true))
 
     const counter = () => container.querySelector('.counter') as HTMLElement
-    act(() => counter().click())
-    act(() => counter().click())
+    await change(() => counter().click())
+    await change(() => counter().click())
     expect(counter().textContent).toBe('2')
     expect(mounts).toBe(1)
 
-    act(() => skeleton.toggleFloatStatus(panel))
+    await change(() => skeleton.toggleFloatStatus(panel))
     expect(panel.isChildOfFixedArea()).toBe(true)
     expect(container.querySelector('.lc-left-fixed-pane .counter')).toBe(
       counter(),
     )
 
-    act(() => skeleton.toggleFloatStatus(panel))
+    await change(() => skeleton.toggleFloatStatus(panel))
     expect(panel.isChildOfFloatArea()).toBe(true)
     expect(container.querySelector('.lc-left-float-pane .counter')).toBe(
       counter(),

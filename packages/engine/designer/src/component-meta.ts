@@ -4,11 +4,7 @@ import {
   FileOutlined,
 } from '@ant-design/icons'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  computed,
-  createModuleEventBus,
-  makeObservable,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelComponentMeta,
   IPublicTypeAdvanced,
@@ -191,10 +187,6 @@ export class ComponentMeta implements IComponentMeta {
     readonly designer: Designer,
     metadata: IPublicTypeComponentMetadata,
   ) {
-    makeObservable(this, {
-      icon: computed,
-      availableActions: computed,
-    })
     this.parseMetadata(metadata)
   }
 

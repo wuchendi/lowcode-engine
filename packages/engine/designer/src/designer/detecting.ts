@@ -1,10 +1,7 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  createModuleEventBus,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type { IPublicModelDetecting } from '@cdlab996/lowcode-types'
+import { shallowRef } from '@vue/reactivity'
 import type { IDocumentModel } from '../document/document-model'
 import type { INode } from '../document/node/node'
 
@@ -21,58 +18,50 @@ export interface IDetecting
 }
 
 export class Detecting implements IDetecting {
-  private _enable = true
+  private readonly _enable = shallowRef(true)
 
   /**
    * Whether hovering in the outline tree shows the hover effect
    * TODO: extract this logic out of the designer
    */
   get enable() {
-    return this._enable
+    return this._enable.value
   }
 
   set enable(flag: boolean) {
-    this._enable = flag
+    this._enable.value = flag
     if (!flag) {
-      this._current = null
+      this._current.value = null
     }
   }
 
   xRayMode = false
 
-  private _current: INode | null = null
+  private readonly _current = shallowRef<INode | null>(null)
 
   private emitter: IEventBus = createModuleEventBus('Detecting')
 
-  constructor() {
-    makeObservable<this, '_enable' | '_current'>(this, {
-      _enable: observableRef,
-      xRayMode: observableRef,
-      _current: observableRef,
-    })
-  }
-
   get current() {
-    return this._current
+    return this._current.value
   }
 
   capture(node: INode | null) {
-    if (this._current !== node) {
-      this._current = node
+    if (this._current.value !== node) {
+      this._current.value = node
       this.emitter.emit(DETECTING_CHANGE_EVENT, this.current)
     }
   }
 
   release(node: INode | null) {
-    if (this._current === node) {
-      this._current = null
+    if (this._current.value === node) {
+      this._current.value = null
       this.emitter.emit(DETECTING_CHANGE_EVENT, this.current)
     }
   }
 
   leave(document: IDocumentModel | undefined) {
     if (this.current && this.current.document === document) {
-      this._current = null
+      this._current.value = null
     }
   }
 

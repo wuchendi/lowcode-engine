@@ -1,20 +1,9 @@
-import type {
-  IEventBus,
-  IReactionDisposer,
-  IReactionOptions,
-  IReactionPublic,
-} from '@cdlab996/lowcode-editor-core'
+import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
-  autorun,
-  computed,
   createModuleEventBus,
   engineConfig,
   getPublicPath,
   globalLocale,
-  makeObservable,
-  observable,
-  observableRef,
-  reaction,
 } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelNode,
@@ -37,7 +26,6 @@ import {
   assetBundle,
   assetItem,
   getClosestNode,
-  hasOwnProperty,
   isDragAnyObject,
   isDragNodeObject,
   isElement,
@@ -45,6 +33,13 @@ import {
   isLocationData,
   transactionManager,
 } from '@cdlab996/lowcode-utils'
+import {
+  computed,
+  effect,
+  shallowReactive,
+  shallowRef,
+  stop,
+} from '@vue/reactivity'
 import { debounce } from 'lodash'
 import type {
   CanvasPoint,
@@ -170,32 +165,56 @@ export class BuiltinSimulatorHost
     return this.project.currentDocument
   }
 
-  get renderEnv(): string {
+  private readonly _renderEnv = computed((): string => {
     return this.get('renderEnv') || 'default'
+  })
+
+  get renderEnv(): string {
+    return this._renderEnv.value
   }
+
+  private readonly _device = computed((): string => {
+    return this.get('device') || 'default'
+  })
 
   get device(): string {
-    return this.get('device') || 'default'
+    return this._device.value
   }
+
+  private readonly _locale = computed((): string => {
+    return this.get('locale') || globalLocale.getLocale()
+  })
 
   get locale(): string {
-    return this.get('locale') || globalLocale.getLocale()
+    return this._locale.value
   }
+
+  private readonly _deviceClassName = computed((): string | undefined => {
+    return this.get('deviceClassName')
+  })
 
   get deviceClassName(): string | undefined {
-    return this.get('deviceClassName')
+    return this._deviceClassName.value
   }
 
-  get designMode(): 'live' | 'design' | 'preview' {
+  private readonly _designMode = computed((): 'live' | 'design' | 'preview' => {
     // renderer dependency
     // TODO: switch mouse handling according to the design mode
     return this.get('designMode') || 'design'
+  })
+
+  get designMode(): 'live' | 'design' | 'preview' {
+    return this._designMode.value
   }
 
-  get requestHandlersMap(): any {
+  private readonly _requestHandlersMap = computed((): any => {
     // renderer dependency
     // TODO: switch mouse handling according to the design mode
     return this.get('requestHandlersMap') || null
+  })
+
+  get requestHandlersMap(): any {
+    return this._requestHandlersMap.value
   }
 
   get thisRequiredInJSE(): boolean {
@@ -218,37 +237,53 @@ export class BuiltinSimulatorHost
     return engineConfig.get('faultComponentMap') ?? null
   }
 
-  get componentsAsset(): Asset | undefined {
+  private readonly _componentsAsset = computed((): Asset | undefined => {
     return this.get('componentsAsset')
+  })
+
+  get componentsAsset(): Asset | undefined {
+    return this._componentsAsset.value
   }
+
+  private readonly _theme = computed((): Asset | undefined => {
+    return this.get('theme')
+  })
 
   get theme(): Asset | undefined {
-    return this.get('theme')
+    return this._theme.value
   }
 
-  get componentsMap() {
+  private readonly _componentsMap = computed(() => {
     // renderer dependency
     return this.designer.componentsMap
+  })
+
+  get componentsMap() {
+    return this._componentsMap.value
   }
+
+  private readonly _deviceStyle = computed((): DeviceStyleProps | undefined => {
+    return this.get('deviceStyle')
+  })
 
   get deviceStyle(): DeviceStyleProps | undefined {
-    return this.get('deviceStyle')
+    return this._deviceStyle.value
   }
 
-  _props: BuiltinSimulatorProps = {}
+  private readonly _props = shallowRef<BuiltinSimulatorProps>({})
 
-  private _contentWindow?: Window
+  private readonly _contentWindow = shallowRef<Window | undefined>()
 
   get contentWindow() {
-    return this._contentWindow
+    return this._contentWindow.value
   }
 
-  private _contentDocument?: Document
+  private readonly _contentDocument = shallowRef<Document | undefined>()
 
-  private _appHelper?: any
+  private readonly _appHelper = shallowRef<any | undefined>()
 
   get contentDocument() {
-    return this._contentDocument
+    return this._contentDocument.value
   }
 
   private _renderer?: BuiltinSimulatorRenderer
@@ -266,7 +301,11 @@ export class BuiltinSimulatorHost
   /**
    * Key of the canvas frame; a new one replaces the frame
    */
-  frameKey = 0
+  private readonly _frameKey = shallowRef(0)
+
+  get frameKey() {
+    return this._frameKey.value
+  }
 
   /**
    * Libraries added after the initial ones
@@ -279,9 +318,10 @@ export class BuiltinSimulatorHost
 
   readonly liveEditing = new LiveEditing()
 
-  private instancesMap: {
-    [docId: string]: Map<string, IPublicTypeComponentInstance[]>
-  } = {}
+  /** The instances of the nodes, by document */
+  private readonly instancesMap = shallowReactive(
+    new Map<string, Map<string, IPublicTypeComponentInstance[]>>(),
+  )
 
   private tryScrollAgain: number | null = null
 
@@ -297,44 +337,23 @@ export class BuiltinSimulatorHost
   private sensing = false
 
   constructor(project: Project, designer: Designer) {
-    makeObservable<
-      this,
-      '_contentWindow' | '_contentDocument' | '_appHelper' | 'instancesMap'
-    >(this, {
-      renderEnv: computed,
-      device: computed,
-      locale: computed,
-      deviceClassName: computed,
-      designMode: computed,
-      requestHandlersMap: computed,
-      componentsAsset: computed,
-      theme: computed,
-      componentsMap: computed,
-      deviceStyle: computed,
-      _props: observableRef,
-      _contentWindow: observableRef,
-      _contentDocument: observableRef,
-      _appHelper: observableRef,
-      instancesMap: observable,
-      frameKey: observableRef,
-    })
     this.project = project
     this.designer = designer
     this.scroller = this.designer.createScroller(this.viewport)
     this.autoRender = !engineConfig.get('disableAutoRender', false)
-    this._appHelper = engineConfig.get('appHelper')
+    this._appHelper.value = engineConfig.get('appHelper')
     this.componentsConsumer = new ResourceConsumer<Asset | undefined>(
       () => this.componentsAsset,
     )
     this.injectionConsumer = new ResourceConsumer(() => {
       return {
-        appHelper: this._appHelper,
+        appHelper: this._appHelper.value,
       }
     })
 
     engineConfig.onGot('appHelper', (data) => {
       // Fires the injectionConsumer.consume callback after appHelper is changed via config.set
-      this._appHelper = data
+      this._appHelper.value = data
     })
 
     this.i18nConsumer = new ResourceConsumer(() => this.project.i18n)
@@ -363,12 +382,12 @@ export class BuiltinSimulatorHost
    */
   setProps(props: BuiltinSimulatorProps) {
     // Those of `set`, like the environment, are for the next frames too
-    this._props = { ...this._props, ...props }
+    this._props.value = { ...this._props.value, ...props }
   }
 
   set(key: string, value: any) {
-    this._props = {
-      ...this._props,
+    this._props.value = {
+      ...this._props.value,
       [key]: value,
     }
   }
@@ -378,37 +397,28 @@ export class BuiltinSimulatorHost
       return (
         this.designer?.editor
           ?.get('deviceMapper')
-          ?.transform?.(this._props.device) || this._props.device
+          ?.transform?.(this._props.value.device) || this._props.value.device
       )
     }
-    return this._props[key]
+    return this._props.value[key]
   }
 
   /**
    * A Renderer process has connected; set up synchronization
    */
-  connect(
-    renderer: BuiltinSimulatorRenderer,
-    effect: (reaction: IReactionPublic) => void,
-    options?: IReactionOptions<any, any>,
-  ) {
+  connect(renderer: BuiltinSimulatorRenderer, fn: () => void): () => void {
     this._renderer = renderer
-    return autorun(effect, options)
+    return this.effect(fn)
   }
 
-  reaction(
-    expression: (reaction: IReactionPublic) => unknown,
-    effect: (value: unknown, prev: unknown, reaction: IReactionPublic) => void,
-    opts?: IReactionOptions<any, any> | undefined,
-  ): IReactionDisposer {
-    return reaction(expression, effect, opts)
-  }
-
-  autorun(
-    effect: (reaction: IReactionPublic) => void,
-    options?: IReactionOptions<any, any>,
-  ): IReactionDisposer {
-    return autorun(effect, options)
+  /**
+   * Runs `fn` now and again after what it read of the designer's state
+   * changes; returns a disposer. The canvas reads the designer's state
+   * through it: its frame has a reactive system of its own.
+   */
+  effect(fn: () => void): () => void {
+    const runner = effect(fn)
+    return () => stop(runner)
   }
 
   purge(): void {
@@ -487,8 +497,8 @@ export class BuiltinSimulatorHost
     }
     this._iframe = iframe
 
-    this._contentWindow = iframe.contentWindow!
-    this._contentDocument = this._contentWindow.document
+    this._contentWindow.value = iframe.contentWindow!
+    this._contentDocument.value = this._contentWindow.value.document
 
     const libraryAsset: AssetList = this.buildLibrary([
       ...((this.get('library') as LibraryItem[]) || []),
@@ -517,7 +527,7 @@ export class BuiltinSimulatorHost
 
     // wait for the iframe content and library injection
     const simulator = createSimulator(this, iframe, vendors)
-    this._contentWindow.addEventListener('pagehide', () =>
+    this._contentWindow.value.addEventListener('pagehide', () =>
       this.replaceContentFrame(iframe),
     )
     const renderer = await simulator
@@ -545,15 +555,15 @@ export class BuiltinSimulatorHost
     renderer.run()
 
     // init events, overlays
-    this.viewport.setScrollTarget(this._contentWindow)
+    this.viewport.setScrollTarget(this._contentWindow.value)
     this.setupEvents()
 
     // bind hotkey & clipboard
     const hotkey = this.designer.editor.get('innerHotkey')
-    hotkey.mount(this._contentWindow)
+    hotkey.mount(this._contentWindow.value)
     const innerSkeleton = this.designer.editor.get('skeleton')
-    innerSkeleton.focusTracker.mount(this._contentWindow)
-    clipboard.injectCopyPaster(this._contentDocument)
+    innerSkeleton.focusTracker.mount(this._contentWindow.value)
+    clipboard.injectCopyPaster(this._contentDocument.value)
 
     // TODO: dispose the bindings
   }
@@ -568,13 +578,13 @@ export class BuiltinSimulatorHost
     }
     this._iframe = undefined
     this.liveEditing.saveAndDispose()
-    const win = this._contentWindow as any
+    const win = this._contentWindow.value as any
     if (win.SimulatorRenderer) {
       // The renderer disposes itself then; the browser is silent on a detach
       win.dispatchEvent(new Event('beforeunload'))
     }
-    this.instancesMap = {}
-    this.frameKey += 1
+    this.instancesMap.clear()
+    this._frameKey.value += 1
   }
 
   async setupComponents(library: LibraryItem[]) {
@@ -1014,13 +1024,15 @@ export class BuiltinSimulatorHost
     id: string,
     instances: IPublicTypeComponentInstance[] | null,
   ) {
-    if (!hasOwnProperty(this.instancesMap, docId)) {
-      this.instancesMap[docId] = new Map()
+    let instancesOfDoc = this.instancesMap.get(docId)
+    if (!instancesOfDoc) {
+      instancesOfDoc = shallowReactive(new Map())
+      this.instancesMap.set(docId, instancesOfDoc)
     }
     if (instances == null) {
-      this.instancesMap[docId].delete(id)
+      instancesOfDoc.delete(id)
     } else {
-      this.instancesMap[docId].set(id, instances.slice())
+      instancesOfDoc.set(id, instances.slice())
     }
   }
 
@@ -1036,7 +1048,7 @@ export class BuiltinSimulatorHost
       return null
     }
 
-    const instances = this.instancesMap[docId]?.get(node.id) || null
+    const instances = this.instancesMap.get(docId)?.get(node.id) || null
     if (!instances || !context) {
       return instances
     }

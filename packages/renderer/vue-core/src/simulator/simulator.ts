@@ -490,7 +490,7 @@ export function createSimulatorRenderer(
   )
 
   disposeFunctions.push(
-    host.autorun(() => {
+    host.effect(() => {
       const liveIds = new Set(host.project.documents.map((doc) => doc.id))
       for (const id of [...documentInstanceMap.keys()]) {
         if (!liveIds.has(id)) {

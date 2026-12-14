@@ -1,10 +1,5 @@
-import {
-  computed,
-  engineConfig,
-  intl,
-  makeObservable,
-  observer,
-} from '@cdlab996/lowcode-editor-core'
+import { engineConfig, intl } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicTypeActionContentObject } from '@cdlab996/lowcode-types'
 import {
   createIcon,
@@ -183,9 +178,6 @@ export class BorderSelectingForNode extends Component<{
     node: INode
   }) {
     super(props)
-    makeObservable(this, {
-      instances: computed,
-    })
   }
 
   get host(): ISimulatorHost {
@@ -235,9 +227,6 @@ observer(BorderSelectingForNode)
 export class BorderSelecting extends Component<{ host: BuiltinSimulatorHost }> {
   constructor(props: { host: BuiltinSimulatorHost }) {
     super(props)
-    makeObservable(this, {
-      selecting: computed,
-    })
   }
 
   get host(): BuiltinSimulatorHost {

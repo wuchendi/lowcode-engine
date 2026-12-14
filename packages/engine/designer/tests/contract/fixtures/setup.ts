@@ -1,3 +1,4 @@
+import { nextTick } from '@cdlab996/lowcode-shared'
 import '../../fixtures/window'
 import { Editor } from '@cdlab996/lowcode-editor-core'
 import type {
@@ -58,7 +59,9 @@ export function createDesigner() {
 }
 
 /** Ends the active history session, so the next change becomes a new record. */
-export function settleHistory() {
+export async function settleHistory() {
+  // The history records a change in a microtask, before the session ends
+  await nextTick()
   vi.advanceTimersByTime(1100)
 }
 

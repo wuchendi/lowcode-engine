@@ -37,13 +37,13 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-shared": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
+    "@vue/reactivity": "catalog:shared",
     "classnames": "catalog:shared",
     "intl-messageformat": "catalog:shared",
-    "lodash": "catalog:shared",
-    "mobx": "catalog:shared",
-    "mobx-react": "catalog:shared"
+    "lodash": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",

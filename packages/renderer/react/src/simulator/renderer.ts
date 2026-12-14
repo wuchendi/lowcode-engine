@@ -23,17 +23,10 @@ import {
   isPlainObject,
   setNativeSelection,
 } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { MemoryHistory } from 'history'
 import { createMemoryHistory } from 'history'
 import { merge } from 'lodash'
-import {
-  computed,
-  configure,
-  makeObservable,
-  observable,
-  observableRef,
-  untracked,
-} from 'mobx'
 import type { ReactInstance } from 'react'
 import React, { createElement } from 'react'
 import { flushSync } from 'react-dom'
@@ -56,7 +49,6 @@ import { resolveInstance } from './utils/resolve-instance'
 import { withQueryParams } from './utils/url'
 
 const loader = new AssetLoader()
-configure({ enforceActions: 'never' })
 
 export class DocumentInstance {
   instancesMap = new Map<string, ReactInstance[]>()
@@ -126,32 +118,7 @@ export class DocumentInstance {
   constructor(
     readonly container: SimulatorRendererContainer,
     readonly document: IDocumentModel,
-  ) {
-    makeObservable<
-      this,
-      | '_components'
-      | '_appContext'
-      | '_designMode'
-      | '_requestHandlersMap'
-      | '_device'
-      | '_componentsMap'
-    >(this, {
-      _components: observableRef,
-      components: computed,
-      _appContext: observableRef,
-      context: computed,
-      _designMode: observableRef,
-      designMode: computed,
-      _requestHandlersMap: observableRef,
-      requestHandlersMap: computed,
-      _device: observableRef,
-      device: computed,
-      _componentsMap: observableRef,
-      componentsMap: computed,
-      suspended: computed,
-      scope: computed,
-    })
-  }
+  ) {}
 
   private unmountInstance(id: string, instance: ReactInstance) {
     const instances = this.instancesMap.get(id)
@@ -243,21 +210,21 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   private disposeFunctions: Array<() => void> = []
   readonly history: MemoryHistory
 
-  private _documentInstances: DocumentInstance[] = []
+  private readonly _documentInstances = shallowRef<DocumentInstance[]>([])
   private _requestHandlersMap: any
   get documentInstances() {
-    return this._documentInstances
+    return this._documentInstances.value
   }
 
-  private _layout: any = null
+  private readonly _layout = shallowRef<any>(null)
 
   get layout(): any {
     // TODO: parse layout Component
-    return this._layout
+    return this._layout.value
   }
 
   set layout(value: any) {
-    this._layout = value
+    this._layout.value = value
   }
 
   private _libraryMap: { [key: string]: string } = {}
@@ -271,10 +238,10 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
     return this._components || {}
   }
   // context from: utils、constants、history、location、match
-  private _appContext: any = {}
+  private readonly _appContext = shallowRef<any>({})
   /** The context of the pages, with the utils and constants of the project. */
   get context(): any {
-    const context = this._appContext
+    const context = this._appContext.value
     return {
       ...context,
       utils: {
@@ -290,21 +257,21 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
       },
     }
   }
-  private _designMode: string = 'design'
+  private readonly _designMode = shallowRef('design')
   get designMode(): any {
-    return this._designMode
+    return this._designMode.value
   }
-  private _device: string = 'default'
+  private readonly _device = shallowRef('default')
   get device() {
-    return this._device
+    return this._device.value
   }
-  private _locale: string | undefined = undefined
+  private readonly _locale = shallowRef<string | undefined>()
   get locale() {
-    return this._locale
+    return this._locale.value
   }
-  private _componentsMap = {}
+  private readonly _componentsMap = shallowRef<any>({})
   get componentsMap(): any {
-    return this._componentsMap
+    return this._componentsMap.value
   }
 
   /**
@@ -323,68 +290,45 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   root: Root | undefined
 
   constructor() {
-    makeObservable<
-      this,
-      | '_documentInstances'
-      | '_layout'
-      | '_appContext'
-      | '_designMode'
-      | '_device'
-      | '_locale'
-      | '_componentsMap'
-    >(this, {
-      _documentInstances: observableRef,
-      _layout: observable,
-      layout: computed,
-      _appContext: observableRef,
-      _designMode: observableRef,
-      designMode: computed,
-      _device: observableRef,
-      device: computed,
-      _locale: observableRef,
-      locale: computed,
-      _componentsMap: observableRef,
-      componentsMap: computed,
-    })
     this.autoRender = host.autoRender
     setBuiltinComponents(canvasFrames)
     this.disposeFunctions.push(
-      installLinkGuard(() => this._designMode === 'design'),
+      installLinkGuard(() => this._designMode.value === 'design'),
     )
 
     this.disposeFunctions.push(
       host.connect(this, () => {
         // sync layout config
-        this._layout = host.project.get('config')!.layout
+        this._layout.value = host.project.get('config')!.layout
 
         // todo: split with others, not all should recompute
         if (
           this._libraryMap !== host.libraryMap ||
-          this._componentsMap !== host.designer.componentsMap
+          this._componentsMap.value !== host.designer.componentsMap
         ) {
           this._libraryMap = host.libraryMap || {}
-          this._componentsMap = host.designer.componentsMap
+          this._componentsMap.value = host.designer.componentsMap
           this.buildComponents()
         }
 
         // sync designMode
-        this._designMode = host.designMode
+        this._designMode.value = host.designMode
 
-        this._locale = host.locale
+        this._locale.value = host.locale
 
         // sync requestHandlersMap
         this._requestHandlersMap = host.requestHandlersMap
 
         // sync device
-        this._device = host.device
+        this._device.value = host.device
       }),
     )
     const documentInstanceMap = new Map<string, DocumentInstance>()
     let initialEntry = '/'
     let firstRun = true
     this.disposeFunctions.push(
-      host.autorun(() => {
-        this._documentInstances = host.project.documents.map((doc) => {
+      host.effect(() => {
+        this._documentInstances.value = host.project.documents.map((doc) => {
           let inst = documentInstanceMap.get(doc.id)
           if (!inst) {
             inst = new DocumentInstance(this, doc)
@@ -419,7 +363,7 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
         this.buildComponents()
       }
     })
-    this._appContext = {
+    this._appContext.value = {
       utils: {
         router: {
           push(path: string, params?: object) {
@@ -431,8 +375,8 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
         },
         i18n: {
           setLocale: (loc: string) => {
-            this._appContext.utils.i18n.currentLocale = loc
-            this._locale = loc
+            this._appContext.value.utils.i18n.currentLocale = loc
+            this._locale.value = loc
           },
           currentLocale: this.locale,
           messages: {},
@@ -445,25 +389,25 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
     host.injectionConsumer.consume((data) => {
       // TODO: sync utils, i18n, contants,... config
       const newCtx = {
-        ...this._appContext,
+        ...this._appContext.value,
       }
       merge(newCtx, data.appHelper || {})
-      this._appContext = newCtx
+      this._appContext.value = newCtx
     })
 
     host.i18nConsumer.consume((data) => {
       const newCtx = {
-        ...this._appContext,
+        ...this._appContext.value,
       }
       newCtx.utils.i18n.messages = data || {}
-      this._appContext = newCtx
+      this._appContext.value = newCtx
     })
   }
 
   private buildComponents() {
     this._components = buildComponents(
       this._libraryMap,
-      this._componentsMap,
+      this._componentsMap.value,
       this.createComponent.bind(this),
     )
     this._components = {
@@ -630,7 +574,7 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   rerender() {
     this.autoRender = true
     // TODO: Not very elegant
-    this._appContext = { ...this._appContext }
+    this._appContext.value = { ...this._appContext.value }
   }
 
   stopAutoRepaintNode() {
@@ -644,11 +588,9 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
   dispose() {
     this.disposeFunctions.forEach((fn) => fn())
     this.documentInstances.forEach((docInst) => docInst.dispose())
-    untracked(() => {
-      this._componentsMap = {}
-      this._components = null
-      this._appContext = null
-    })
+    this._componentsMap.value = {}
+    this._components = null
+    this._appContext.value = null
   }
 }
 

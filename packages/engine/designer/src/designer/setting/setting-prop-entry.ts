@@ -1,11 +1,5 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  computed,
-  createModuleEventBus,
-  makeObservable,
-  observableRef,
-  runInAction,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiSetters,
   IPublicModelEditor,
@@ -19,6 +13,7 @@ import {
   isSettingField,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { IComponentMeta } from '../../component-meta'
 import type { INode } from '../../document'
 import type { IDesigner } from '../designer'
@@ -90,10 +85,10 @@ export class SettingPropEntry implements ISettingPropEntry {
   readonly emitter: IEventBus = createModuleEventBus('SettingPropEntry')
 
   // ==== dynamic properties ====
-  private _name: string | number | undefined
+  private readonly _name = shallowRef<string | number | undefined>()
 
   get name() {
-    return this._name
+    return this._name.value
   }
 
   get path() {
@@ -111,11 +106,6 @@ export class SettingPropEntry implements ISettingPropEntry {
     name: string | number | undefined,
     type?: 'field' | 'group',
   ) {
-    makeObservable<this, '_name'>(this, {
-      _name: observableRef,
-      path: computed,
-      valueState: computed,
-    })
     if (type == null) {
       const c = typeof name === 'string' ? name.slice(0, 1) : ''
       if (c === '#') {
@@ -127,7 +117,7 @@ export class SettingPropEntry implements ISettingPropEntry {
       this.type = type
     }
     // initial self properties
-    this._name = name
+    this._name.value = name
     this.isGroup = this.type === 'group'
 
     // copy parent static properties
@@ -155,11 +145,11 @@ export class SettingPropEntry implements ISettingPropEntry {
     while (l-- > 0) {
       this.nodes[l].getProp(propName, true)!.key = key
     }
-    this._name = key
+    this._name.value = key
   }
 
   getKey() {
-    return this._name
+    return this._name.value
   }
 
   remove() {
@@ -184,37 +174,35 @@ export class SettingPropEntry implements ISettingPropEntry {
    */
   /* istanbul ignore next */
   get valueState(): number {
-    return runInAction(() => {
-      if (this.type !== 'field') {
-        const { getValue } = this.extraProps
-        return getValue
-          ? getValue(this.internalToShellField()!, undefined) === undefined
-            ? 0
-            : 1
-          : 0
+    if (this.type !== 'field') {
+      const { getValue } = this.extraProps
+      return getValue
+        ? getValue(this.internalToShellField()!, undefined) === undefined
+          ? 0
+          : 1
+        : 0
+    }
+    if (this.nodes.length === 1) {
+      return 2
+    }
+    const propName = this.path.join('.')
+    const first = this.nodes[0].getProp(propName, false)
+    let l = this.nodes.length
+    let state = 2
+    while (--l > 0) {
+      const next = this.nodes[l].getProp(propName, false)
+      const s = first ? first.compare(next) : !next || next.isUnset() ? 0 : 2
+      if (s > 1) {
+        return -1
       }
-      if (this.nodes.length === 1) {
-        return 2
+      if (s === 1) {
+        state = 1
       }
-      const propName = this.path.join('.')
-      const first = this.nodes[0].getProp(propName, false)
-      let l = this.nodes.length
-      let state = 2
-      while (--l > 0) {
-        const next = this.nodes[l].getProp(propName, false)
-        const s = first ? first.compare(next) : !next || next.isUnset() ? 0 : 2
-        if (s > 1) {
-          return -1
-        }
-        if (s === 1) {
-          state = 1
-        }
-      }
-      if (state === 2 && (!first || first.isUnset())) {
-        return 0
-      }
-      return state
-    })
+    }
+    if (state === 2 && (!first || first.isUnset())) {
+      return 0
+    }
+    return state
   }
 
   /**

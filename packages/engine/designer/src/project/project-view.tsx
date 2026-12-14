@@ -1,4 +1,5 @@
-import { engineConfig, observer } from '@cdlab996/lowcode-editor-core'
+import { engineConfig } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { Spin } from 'antd'
 import { Component } from 'react'
 import { BuiltinSimulatorHostView } from '../builtin-simulator'
