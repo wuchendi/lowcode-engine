@@ -1630,6 +1630,9 @@ importers:
       '@cdlab996/lowcode-protocol':
         specifier: workspace:*
         version: link:../../protocol
+      '@cdlab996/lowcode-renderer-core':
+        specifier: workspace:*
+        version: link:../core
       '@cdlab996/lowcode-shared':
         specifier: workspace:*
         version: link:../../shared
