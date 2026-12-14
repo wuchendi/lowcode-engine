@@ -116,6 +116,21 @@ describe('createRoot', () => {
     ])
   })
 
+  it('warns of a lifecycle that throws', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const root = setup({
+      lifeCycles: {
+        componentWillUnmount: fn('function () { this.missing.apply(this) }'),
+      },
+    })
+    expect(() => root.run('componentWillUnmount')).not.toThrow()
+    expect(warn).toHaveBeenCalledWith(
+      '[lowcode-renderer] componentWillUnmount failed',
+      expect.any(TypeError),
+    )
+    warn.mockRestore()
+  })
+
   it('runs no constructor when the schema has none', () => {
     expect(() => setup({ lifeCycles: {} })).not.toThrow()
   })

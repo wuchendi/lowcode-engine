@@ -154,17 +154,24 @@ export function createRoot(
     if (typeof fn === 'function') lifecycles[name] = fn as never
   }
 
+  // A lifecycle of the page's code may fail while it is being written
+  const run = (name: string, args: unknown[] = []) => {
+    try {
+      lifecycles[name]?.(...args)
+    } catch (error) {
+      console.warn(`[lowcode-renderer] ${name} failed`, error)
+    }
+  }
+
   const removeCss = mountCss(schema.css)
-  lifecycles.constructor?.()
+  run('constructor')
   manager.reloadDataSource().catch((error) => {
     console.warn('[lowcode-renderer] data source failed', error)
   })
 
   return {
     scope,
-    run(name, ...args) {
-      lifecycles[name]?.(...args)
-    },
+    run: (name, ...args) => run(name, args),
     setRef(name, instance, path) {
       if (!path) {
         if (instance != null) refs[name] = instance
