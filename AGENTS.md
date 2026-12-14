@@ -168,10 +168,12 @@ playwright install chromium`, or the
 
 ### Vue renderer (`packages/renderer/vue*`)
 
-- One core (`vue-core/`) for Vue 2.7 and Vue 3. Anything version specific goes
-  through the `VueAdapter` (`vue-core/src/adapter.ts`), implemented in
-  `vue2/src/adapter.ts` and `vue3/src/adapter.ts`. Core tests run on both
-  versions; a change is done when both projects pass.
+- One core (`vue-core/`) for Vue 2.7 and Vue 3: the Vue adapter of
+  `@cdlab996/lowcode-renderer-core` (`this` of a page is the shared scope:
+  `this.state`, methods, computed values, watchers). Anything version
+  specific goes through the `VueAdapter` (`vue-core/src/adapter.ts`),
+  implemented in `vue2/src/adapter.ts` and `vue3/src/adapter.ts`. Core tests
+  run on both versions; a change is done when both projects pass.
 - Nodes render as their component vnodes; there is no wrapper component
   (see `vue-core/README.md`). Keep vnode props stable (cached functions, no
   empty slot objects): a new function or a slots object makes Vue update the
@@ -179,14 +181,12 @@ playwright install chromium`, or the
 - How a schema is read (props / slots / children, events, `v-model`, loops,
   data source handlers) lives in `@cdlab996/lowcode-protocol`
   (`packages/protocol/src/schema.ts`) and is shared with the code generator.
-  Change it there, and extend
-  `vue-core/tests/conformance` when adding a schema feature: it compares the
-  renderer with the generated code.
+  Change it there; a schema feature gets a fixture in
+  `core/tests/conformance`, which `vue-core/tests/conformance` renders on
+  both versions.
 - The browser bundles (`dist/renderer.umd.js`, `dist/simulator.umd.js`)
   expose `window.LCVueRenderer`; the simulator bundle also installs
   `window.SimulatorRenderer`.
-- `inject` does not see a `provide` of the same component: pass values
-  explicitly inside one setup.
 
 ### Code generator (`packages/tools/code-generator`)
 

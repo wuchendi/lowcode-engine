@@ -1,7 +1,6 @@
-import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
 import type { PropType } from 'vue'
 import { defineComponent } from 'vue'
-import type { ComponentInstance, VueComponent } from '../adapter'
+import type { VueComponent } from '../adapter'
 import { getAdapter, getRouterAdapter } from '../adapter'
 import { Renderer } from '../renderer'
 import type { DocumentInstance, VueSimulatorRenderer } from './interface'
@@ -50,7 +49,11 @@ export const SimulatorRendererView = defineComponent({
   },
 })
 
-/** Route component of one document. */
+/**
+ * Route component of one document. The page's code (state, methods,
+ * lifecycles, data sources, CSS, computed values, watchers) makes its
+ * scope: a change of it renders the page anew.
+ */
 export const DocumentView = defineComponent({
   name: 'DocumentView',
   props: {
@@ -65,22 +68,25 @@ export const DocumentView = defineComponent({
     return () => {
       const { documentInstance, simulator } = props
       if (!simulator.autoRender) return null
-      const { schema, scope, messages, key } = documentInstance
+      const schema = documentInstance.rootSchema
+      if (!schema) return null
+      const { state, methods, lifeCycles, dataSource, css, computed, watch } =
+        schema as Record<string, unknown>
+      const code = JSON.stringify([
+        state,
+        methods,
+        lifeCycles,
+        dataSource,
+        css,
+        computed,
+        watch,
+      ])
       return h(Renderer as VueComponent, {
-        key,
-        scope,
+        key: `${documentInstance.key}:${code}`,
         schema,
-        messages,
-        locale: simulator.locale,
-        device: simulator.device,
         components: simulator.components,
-        designMode: simulator.designMode,
-        requestHandlersMap: simulator.requestHandlersMap,
-        getNode: (id: string) => documentInstance.getNode(id),
-        onCompGetCtx: (
-          schema: IPublicTypeNodeSchema,
-          instance: ComponentInstance | null,
-        ) => documentInstance.mountInstance(schema.id!, instance),
+        app: documentInstance.app,
+        design: documentInstance.design,
       })
     }
   },

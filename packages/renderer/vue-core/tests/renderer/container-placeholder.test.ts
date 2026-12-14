@@ -5,22 +5,11 @@ import {
   mountRenderer,
   settle,
   testComponent,
+  testDesign,
+  testNode,
 } from '../helpers/mount-renderer'
 
 const boxSchema = { componentName: 'div', id: 'box', children: [] }
-
-function createContainerStub(locked: boolean) {
-  return {
-    isLocked: locked,
-    parent: null,
-    export: () => boxSchema,
-    getProp: () => null,
-    getPropValue: () => undefined,
-    isContainer: () => true,
-    onChildrenChange: () => () => {},
-    onPropChange: () => () => {},
-  }
-}
 
 describe('empty container placeholder', () => {
   let mounted: MountedRenderer | undefined
@@ -31,13 +20,12 @@ describe('empty container placeholder', () => {
   })
 
   async function placeholderText(locale: string, locked = false) {
-    const node = createContainerStub(locked)
+    const node = testNode(boxSchema, { container: true, locked })
     mounted = await mountRenderer({
       schema: { componentName: 'Page', id: 'page', children: [boxSchema] },
       components: { div: 'div' },
-      designMode: 'design',
-      locale,
-      getNode: ((id: string) => (id === 'box' ? node : null)) as never,
+      app: { locale: () => locale },
+      design: testDesign({ box: node }),
     })
     return mounted.el.querySelector('.lc-container-placeholder')?.textContent
   }
@@ -69,23 +57,13 @@ describe('a component taking no placeholder', () => {
 
   /** Mounts a container in the canvas, its meta with `component`. */
   async function mountContainer(component?: object) {
-    let children: object[] = []
-    const listeners: (() => void)[] = []
-    const schema = () => ({
+    const schema = (children: object[]) => ({
       componentName: 'XMenu',
       id: 'menu',
       props: { class: 'own' },
       children,
     })
-    const node = {
-      ...createContainerStub(false),
-      componentMeta: { getMetadata: () => ({ configure: { component } }) },
-      export: schema,
-      onChildrenChange: (listener: () => void) => {
-        listeners.push(listener)
-        return () => {}
-      },
-    }
+    const node = testNode(schema([]), { container: true, meta: component })
     let renders = 0
     const XMenu = testComponent({
       name: 'XMenu',
@@ -105,17 +83,16 @@ describe('a component taking no placeholder', () => {
         id: 'page',
         state: { title: 'a' },
         children: [
-          schema(),
+          schema([]),
           {
             componentName: 'p',
             id: 'text',
-            children: { type: 'JSExpression', value: 'this.title' },
+            children: { type: 'JSExpression', value: 'this.state.title' },
           },
         ],
       },
       components: { XMenu, li: 'li', p: 'p' },
-      designMode: 'design',
-      getNode: ((id: string) => (id === 'menu' ? node : null)) as never,
+      design: testDesign({ menu: node }),
     })
     const menu = () => mounted!.el.querySelector<HTMLElement>('#menu')!
     return {
@@ -124,8 +101,7 @@ describe('a component taking no placeholder', () => {
       renders: () => renders,
       placeholder: () => mounted!.el.querySelector('.lc-container-placeholder'),
       setChildren: async (value: object[]) => {
-        children = value
-        for (const listener of listeners) listener()
+        node.change(schema(value))
         await settle()
       },
     }
@@ -171,7 +147,7 @@ describe('a component taking no placeholder', () => {
   it('is not updated by a render of its parent', async () => {
     const { renders } = await mountContainer({ noPlaceholder: true })
     expect(renders()).toBe(1)
-    mounted!.scope.title = 'b'
+    mounted!.scope.state.title = 'b'
     await settle()
     expect(mounted!.el.querySelector('p')?.textContent).toBe('b')
     expect(renders()).toBe(1)

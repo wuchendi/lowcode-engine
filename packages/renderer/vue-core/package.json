@@ -36,8 +36,8 @@
   },
   "dependencies": {
     "@cdlab996/lowcode-protocol": "workspace:*",
-    "@cdlab996/lowcode-types": "workspace:*",
-    "intl-messageformat": "catalog:renderer"
+    "@cdlab996/lowcode-renderer-core": "workspace:*",
+    "@cdlab996/lowcode-types": "workspace:*"
   },
   "devDependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",

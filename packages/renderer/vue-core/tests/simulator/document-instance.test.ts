@@ -43,9 +43,7 @@ async function mountLoop(docInst: DocumentInstance) {
   const mounted = mountWithState(
     {
       schema: loopSchema([1, 2, 3]),
-      designMode: 'design',
-      onCompGetCtx: (schema: { id?: string }, inst: ComponentInstance | null) =>
-        docInst.mountInstance(schema.id as string, inst),
+      design: docInst.design,
     },
     { Item },
   )
@@ -122,11 +120,7 @@ describe('createDocumentInstance', () => {
       mounted = mountWithState(
         {
           schema: { componentName: 'Page', id: 'page', children: [child] },
-          designMode: 'design',
-          onCompGetCtx: (
-            schema: { id?: string },
-            inst: ComponentInstance | null,
-          ) => docInst.mountInstance(schema.id as string, inst),
+          design: docInst.design,
         },
         { Popup, Outer, Child },
       )
@@ -199,11 +193,7 @@ describe('createDocumentInstance', () => {
       mounted = mountWithState(
         {
           schema: schemaOf('x', [1, 2]),
-          designMode: 'design',
-          onCompGetCtx: (
-            schema: { id?: string },
-            inst: ComponentInstance | null,
-          ) => docInst.mountInstance(schema.id as string, inst),
+          design: docInst.design,
         },
         { Link },
       )
@@ -267,11 +257,7 @@ describe('createDocumentInstance', () => {
               },
             ],
           },
-          designMode: 'design',
-          onCompGetCtx: (
-            schema: { id?: string },
-            inst: ComponentInstance | null,
-          ) => docInst.mountInstance(schema.id as string, inst),
+          design: docInst.design,
         },
         { Tree, Item },
       )
@@ -286,14 +272,15 @@ describe('createDocumentInstance', () => {
     })
   }
 
-  it('rerender() refreshes the exported schema', () => {
+  it('rerender() exports the root anew', () => {
     const { doc, docInst } = setup()
-    void docInst.schema
-    const before = doc.export.mock.calls.length
-    // make sure the timestamp actually changes within the same millisecond
-    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 1000)
+    const calls = () => doc.rootNode.export.mock.calls.length
+    void docInst.rootSchema
+    const before = calls()
+    void docInst.rootSchema
+    expect(calls()).toBe(before)
     docInst.rerender()
-    void docInst.schema
-    expect(doc.export.mock.calls.length).toBeGreaterThan(before)
+    void docInst.rootSchema
+    expect(calls()).toBe(before + 1)
   })
 })

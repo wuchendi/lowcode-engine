@@ -9,18 +9,16 @@ const schema = {
   componentName: 'Component',
   fileName: 'Greeting',
   id: 'greeting',
-  lifeCycles: {
-    initProps: {
-      type: 'JSExpression',
-      value: '({ name: { default: "world" } })',
-    },
-  },
+  meta: { props: ['name'] },
   children: [
     {
       componentName: 'span',
       id: 'text',
       props: { class: 'greeting' },
-      children: { type: 'JSExpression', value: '"hello " + this.name' },
+      children: {
+        type: 'JSExpression',
+        value: '"hello " + (this.props.name ?? "world")',
+      },
     },
   ],
 } as unknown as IPublicTypeComponentSchema
@@ -53,7 +51,7 @@ describe('simulator.createComponent', () => {
     expect(greeting(withDefault.el)).toBe('hello world')
   })
 
-  it('updates on prop changes and emits declared events to the parent', async () => {
+  it('updates on prop changes and calls the handlers of the parent', async () => {
     const doc = createStubDocument({ id: 'doc', fileName: 'index' })
     const host = createStubHost({ documents: [doc], currentDocument: doc })
     const simulator = createSimulatorRenderer(host)
@@ -90,14 +88,11 @@ function createCounter() {
     componentName: 'Component',
     fileName: 'Counter',
     id: 'counter',
-    lifeCycles: {
-      initProps: { type: 'JSExpression', value: '({ start: Number })' },
-      initEmits: { type: 'JSExpression', value: '["change"]' },
-    },
+    meta: { props: ['start'] },
     methods: {
       bump: {
         type: 'JSFunction',
-        value: 'function () { this.$emit("change", this.start + 1) }',
+        value: 'function () { this.props.onChange(this.props.start + 1) }',
       },
     },
     children: [
@@ -107,7 +102,7 @@ function createCounter() {
         props: {
           onClick: { type: 'JSFunction', value: 'function () { this.bump() }' },
         },
-        children: { type: 'JSExpression', value: 'String(this.start)' },
+        children: { type: 'JSExpression', value: 'String(this.props.start)' },
       },
     ],
   } as unknown as IPublicTypeComponentSchema

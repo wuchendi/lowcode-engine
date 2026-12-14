@@ -7,6 +7,8 @@ import {
   mountRenderer,
   settle,
   testComponent,
+  testDesign,
+  testNode,
 } from '../helpers/mount-renderer'
 
 const isVue2 = Vue.version.startsWith('2.')
@@ -69,7 +71,7 @@ describe('nodes render as their component vnodes', () => {
           ],
         },
         components: { XList, XItem },
-        designMode,
+        design: designMode === 'design' ? testDesign({}) : undefined,
       })
       const list = mounted.el.querySelector('ul')!
       expect(list.dataset.children).toBe('XItem,XItem,XItem')
@@ -96,20 +98,6 @@ describe('design mode updates', () => {
         return h('i', null, { default: () => [String(props.label)] } as never)
       },
     })
-    const listeners = new Map<string, (info: object) => void>()
-    const nodeOf = (schema: Record<string, unknown>) => ({
-      isLocked: false,
-      parent: null,
-      export: () => schema,
-      getProp: () => null,
-      getPropValue: () => undefined,
-      isContainer: () => false,
-      onChildrenChange: () => () => {},
-      onPropChange: (listener: (info: object) => void) => {
-        listeners.set(schema.id as string, listener)
-        return () => {}
-      },
-    })
     const changed = {
       componentName: 'XCount',
       id: 'changed',
@@ -120,10 +108,7 @@ describe('design mode updates', () => {
       id: 'sibling',
       props: { label: 's' },
     }
-    const nodes: Record<string, unknown> = {
-      changed: nodeOf(changed),
-      sibling: nodeOf(sibling),
-    }
+    const node = testNode(changed)
     mounted = await mountRenderer({
       schema: {
         componentName: 'Page',
@@ -131,18 +116,12 @@ describe('design mode updates', () => {
         children: [changed, sibling],
       },
       components: { XCount },
-      designMode: 'design',
-      getNode: ((id: string) => nodes[id] ?? null) as never,
+      design: testDesign({ changed: node, sibling: testNode(sibling) }),
     })
     expect(mounted.el.textContent).toBe('xs')
     const before = { ...renders }
 
-    listeners.get('changed')!({
-      key: 'label',
-      prop: { path: ['label'] },
-      newValue: 'y',
-      oldValue: 'x',
-    })
+    node.change({ ...changed, props: { label: 'y' } })
     await mounted.flush()
 
     expect(mounted.el.textContent).toBe('ys')
@@ -302,7 +281,7 @@ describe('nodes in the parent chain', () => {
       createdSteps.length = 0
       const error = vi.spyOn(console, 'error')
       mounted = await mountRenderer({
-        designMode,
+        design: designMode === 'design' ? testDesign({}) : undefined,
         components: { Steps, Step },
         schema: {
           componentName: 'Page',

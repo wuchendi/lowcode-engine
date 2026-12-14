@@ -14,7 +14,7 @@ describe('project messages in the canvas', () => {
     expect(consume).toBeTypeOf('function')
     consume!({ 'en-US': { hello: 'Hello' }, 'zh-CN': { hello: '你好' } })
     await nextTick()
-    expect(simulator.documentInstances[0].messages).toEqual({
+    expect(simulator.documentInstances[0].app.messages).toEqual({
       'en-US': { hello: 'Hello' },
       'zh-CN': { hello: '你好' },
     })

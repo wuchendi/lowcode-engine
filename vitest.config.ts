@@ -12,6 +12,8 @@ const real = (p: string) => realpathSync(path(p))
  */
 const project = (version: 'vue2' | 'vue3') => ({
   resolve: {
+    // Workspace packages from their sources: tests need no build
+    conditions: ['source'],
     alias: [
       {
         find: /^vue$/,

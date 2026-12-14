@@ -1,8 +1,8 @@
 import { defineComponent } from 'vue'
 import type { VueComponent } from '../../adapter'
 import { getAdapter } from '../../adapter'
-import { HtmlContent } from '../../renderer'
-import { listenersAsProps } from '../../renderer/schema-component'
+import { HtmlContent } from '../../renderer/html-content'
+import { listenersAsProps } from '../../renderer/listeners'
 
 const size = (value: unknown) =>
   /^\d+$/.test(String(value)) ? `${value}px` : value

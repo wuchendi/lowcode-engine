@@ -63,32 +63,27 @@ void (async () => {
   }
   await new AssetLoader().load(urls)
 
-  // The utils and constants of the project (`this.utils`, `this.constants`)
-  const scope = {
+  // What the pages read of the project (`this.utils`, `this.constants`, i18n)
+  const app = {
+    locale: () => locale,
+    messages,
     utils: buildUtils(
       libraryMap,
       saved?.schema?.utils as ProjectUtil[] | undefined,
     ),
     constants: saved?.schema?.constants ?? {},
   }
-  const built: Record<string, unknown> = {}
+  const built: Record<string, LowcodeVue.VueComponent> = {}
   Object.assign(
     built,
     buildComponents(libraryMap, components as never, (schema) =>
-      lowCodeComponent(schema, () => ({ components: built, scope })),
+      lowCodeComponent(schema, () => ({ components: built, app })),
     ),
   )
 
   getAdapter().mount(
     Renderer,
-    {
-      class: 'lowcode-preview',
-      schema: page,
-      components: built,
-      scope,
-      locale,
-      messages,
-    },
+    { class: 'lowcode-preview', schema: page, components: built, app },
     document.getElementById('lce-container')!,
   )
 })()

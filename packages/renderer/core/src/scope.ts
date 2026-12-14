@@ -118,11 +118,13 @@ export function createRoot(
   const scope = {} as Scope
   const refs: Record<string, unknown> = {}
   const loopRefs = new Map<string, Map<string, [number[], unknown]>>()
-  let state: Record<string, any> = {}
+  // Read through a reactive holder: Vue 2 tracks there the keys added to
+  // the state later
+  let holder: { state: Record<string, any> } = { state: {} }
 
   const define = (key: string, get: () => unknown) =>
     Object.defineProperty(scope, key, { get, enumerable: true })
-  define('state', () => state)
+  define('state', () => holder.state)
   define('props', () => props)
   define('$refs', () => refs)
   define('currentLocale', () => app.locale())
@@ -132,9 +134,9 @@ export function createRoot(
   scope.i18n = (key, values) =>
     formatMessage(app.messages, app.locale(), key, values)
   scope.setState = (patch, callback) => {
-    const values = typeof patch === 'function' ? patch(state) : patch
+    const values = typeof patch === 'function' ? patch(holder.state) : patch
     for (const [key, value] of Object.entries(values ?? {})) {
-      reactivity.set(state, key, value)
+      reactivity.set(holder.state, key, value)
     }
     if (callback) reactivity.nextTick(callback)
   }
@@ -143,9 +145,12 @@ export function createRoot(
     const fn = parseSchema(method, scope)
     if (typeof fn === 'function') scope[name] = fn
   }
-  state = reactivity.reactive(
-    (parseSchema(schema.state ?? {}, scope) ?? {}) as Record<string, any>,
-  )
+  holder = reactivity.reactive({
+    state: (parseSchema(schema.state ?? {}, scope) ?? {}) as Record<
+      string,
+      any
+    >,
+  })
   for (const [name, getter] of Object.entries(schema.computed ?? {})) {
     const fn = parseSchema(getter, scope)
     if (name in scope) {

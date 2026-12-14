@@ -14,7 +14,13 @@ export interface StubDocumentOptions {
 export interface StubDocument {
   id: string
   fileName: string
-  export: Mock<() => unknown>
+  /** The root node, exporting the schema. */
+  rootNode: {
+    id: string
+    export: Mock<() => unknown>
+    onPropChange(): () => void
+    onChildrenChange(): () => void
+  }
   getNode: Mock<(id: string) => unknown>
 }
 
@@ -27,7 +33,12 @@ export function createStubDocument({
   const doc: StubDocument = {
     id,
     fileName,
-    export: vi.fn(() => schema ?? { componentName: 'Page', id: 'page' }),
+    rootNode: {
+      id: 'page',
+      export: vi.fn(() => schema ?? { componentName: 'Page', id: 'page' }),
+      onPropChange: () => () => {},
+      onChildrenChange: () => () => {},
+    },
     getNode: vi.fn<(id: string) => unknown>(),
   }
   return doc as StubDocument & DocumentModel

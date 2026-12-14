@@ -1,9 +1,3 @@
-export type {
-  LeafProps,
-  RendererComponent,
-  RendererProps as ContainerRendererProps,
-} from './base'
-export { rendererProps } from './base'
 export {
   accessLibrary,
   buildComponents,
@@ -13,26 +7,8 @@ export {
   getSubComponent,
   isComponentSchema,
 } from './build-components'
-export { RendererConfig, type RendererModules, rendererConfig } from './config'
+export { RendererConfig, rendererConfig } from './config'
 export { HtmlContent } from './html-content'
 export { lowCodeComponent } from './lowcode-component'
+export type { DesignOptions } from './node'
 export { Renderer, type RendererProps } from './renderer'
-export {
-  BlockRenderer,
-  ComponentRenderer,
-  PageRenderer,
-  RENDERER_COMPS,
-} from './renderers'
-export { isLifecycleKey } from './root-scope'
-export {
-  type DeclaredOptions,
-  declaredOptions,
-  schemaComponent,
-} from './schema-component'
-export {
-  type BlockScope,
-  isRuntimeScope,
-  mergeScope,
-  type RuntimeScope,
-} from './scope'
-export { useLeaf, useRenderer } from './use'

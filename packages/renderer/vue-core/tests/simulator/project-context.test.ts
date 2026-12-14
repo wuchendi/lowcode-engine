@@ -19,11 +19,9 @@ describe('project utils and constants in the canvas', () => {
     }
     host.project.get = (key: string) => fields[key] as never
     const simulator = createSimulatorRenderer(host)
-    const { scope } = simulator.documentInstances[0] as unknown as {
-      scope: { utils: Record<string, unknown>; constants: object }
-    }
-    expect((scope.utils.double as (v: number) => number)(2)).toBe(4)
-    expect(scope.constants).toEqual({ API: '/api' })
+    const { app } = simulator.documentInstances[0]
+    expect((app.utils!.double as (v: number) => number)(2)).toBe(4)
+    expect(app.constants).toEqual({ API: '/api' })
     simulator.dispose()
   })
 })

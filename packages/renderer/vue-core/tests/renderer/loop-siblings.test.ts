@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import type { MountedRenderer } from '../helpers/mount-renderer'
-import { mountRenderer } from '../helpers/mount-renderer'
+import { mountRenderer, testDesign } from '../helpers/mount-renderer'
 
 const schema = {
   componentName: 'Page',
@@ -36,7 +36,7 @@ describe('loop wrapper', () => {
     mounted = undefined
   })
 
-  it('live loop renders items as direct siblings without a wrapper', async () => {
+  it('a loop renders items as direct siblings without a wrapper', async () => {
     mounted = await mountRenderer({
       schema,
       components: { div: 'div', span: 'span' },
@@ -44,11 +44,11 @@ describe('loop wrapper', () => {
     expect(directChildTags(mounted)).toEqual(['SPAN', 'SPAN', 'SPAN'])
   })
 
-  it('design loop renders items as direct siblings without a wrapper', async () => {
+  it('a loop on a canvas renders items as direct siblings without a wrapper', async () => {
     mounted = await mountRenderer({
       schema,
       components: { div: 'div', span: 'span' },
-      designMode: 'design',
+      design: testDesign({}),
     })
     expect(directChildTags(mounted)).toEqual(['SPAN', 'SPAN', 'SPAN'])
   })

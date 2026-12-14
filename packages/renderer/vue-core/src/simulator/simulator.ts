@@ -1,24 +1,35 @@
 import type {
   BuiltinSimulatorHost,
   BuiltinSimulatorRenderer,
+  Node as DesignerNode,
   DocumentModel,
 } from '@cdlab996/lowcode-designer'
-import type { ProjectUtil } from '@cdlab996/lowcode-protocol'
+import type {
+  DataSourceRequestHandlers,
+  ProjectUtil,
+} from '@cdlab996/lowcode-protocol'
 import { AssetLoader, buildUtils } from '@cdlab996/lowcode-protocol'
+import type { AppContext } from '@cdlab996/lowcode-renderer-core'
+import { createDesignStore } from '@cdlab996/lowcode-renderer-core'
 import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Ref } from 'vue'
 import { computed, markRaw, reactive, ref, shallowRef } from 'vue'
 import type { VueComponent } from '../adapter'
 import { getAdapter, getRouterAdapter } from '../adapter'
-import type { ComponentsMapItem } from '../renderer'
+import type {
+  ComponentsMapItem,
+  DesignOptions,
+  RendererProps,
+} from '../renderer'
 import {
   buildComponents,
   getSubComponent,
   lowCodeComponent,
   rendererConfig,
 } from '../renderer'
-import { Leaf, Page, Slot } from './builtin-components'
+import { vueReactivity } from '../renderer/reactivity'
+import { Leaf, Slot } from './builtin-components'
 import { canvasFrames } from './builtin-components/frame'
 import { getHost } from './host'
 import type {
@@ -45,10 +56,13 @@ import {
   setNativeSelection,
 } from './utils'
 
-const builtinComponents = { Slot, Leaf, Page }
+const builtinComponents = { Slot, Leaf }
 
+/** What the project gives its pages. */
 export interface ProjectContext {
   i18n: Record<string, object>
+  locale?: string
+  requestHandlers?: DataSourceRequestHandlers
   appHelper: {
     utils?: Record<string, unknown>
     constants?: Record<string, unknown>
@@ -66,18 +80,8 @@ export function createDocumentInstance(
   /** Vue component instances and their nodes, by component uid */
   const vueInstanceMap = new Map<number, CompRootData>()
 
-  const timestamp = ref(Date.now())
-
-  const schema = computed(() => {
-    // depend on timestamp so that rerender() re-exports the document
-    void timestamp.value
-    return (
-      document.export(IPublicEnumTransformStage.Render) ?? {
-        fileName: '/',
-        componentName: 'Page',
-      }
-    )
-  })
+  /** Bumped by `rerender`: the pages render anew and read the project again. */
+  const renderKey = ref(0)
 
   const adapter = getAdapter()
   const checkInstanceAlive = (instance: ComponentInstance): boolean =>
@@ -224,8 +228,52 @@ export function createDocumentInstance(
     }
   }
 
-  const getNode: DocumentInstance['getNode'] = (id) => {
-    return id ? document.getNode(id) : null
+  const design: DesignOptions = {
+    store: createDesignStore(vueReactivity(), (node) =>
+      (node as DesignerNode).export(IPublicEnumTransformStage.Render),
+    ),
+    nodeOf: (id) => document.getNode(id),
+    onInstance: mountInstance,
+  }
+
+  const rootSchema = () => {
+    const root = document.rootNode
+    return root
+      ? (design.store.schemaOf(root) as RendererProps['schema'])
+      : null
+  }
+
+  const utils = computed(() => {
+    void renderKey.value
+    return {
+      ...context.appHelper.utils,
+      ...buildUtils(
+        host.libraryMap,
+        host.project.get('utils') as ProjectUtil[] | undefined,
+      ),
+    }
+  })
+  const constants = computed(() => {
+    void renderKey.value
+    return {
+      ...context.appHelper.constants,
+      ...(host.project.get('constants') as object | undefined),
+    }
+  })
+  const app: AppContext = {
+    locale: () => context.locale ?? 'zh-CN',
+    get messages() {
+      return deepMerge(context.i18n, Reflect.get(rootSchema() ?? {}, 'i18n'))
+    },
+    get utils() {
+      return utils.value
+    },
+    get constants() {
+      return constants.value
+    },
+    get requestHandlers() {
+      return context.requestHandlers
+    },
   }
 
   return reactive({
@@ -234,39 +282,14 @@ export function createDocumentInstance(
       const { fileName } = document
       return fileName.startsWith('/') ? fileName : `/${fileName}`
     }),
-    key: computed(() => `${document.id}:${timestamp.value}`),
-    scope: computed(() => {
-      // A rerender reads the project again
-      void schema.value
-
-      const {
-        utils: utilsInContext,
-        constants: constantsInContext,
-        ...otherHelpers
-      } = context.appHelper
-
-      return {
-        utils: {
-          ...utilsInContext,
-          ...buildUtils(
-            host.libraryMap,
-            host.project.get('utils') as ProjectUtil[] | undefined,
-          ),
-        },
-        constants: {
-          ...constantsInContext,
-          ...(host.project.get('constants') as object | undefined),
-        },
-        ...otherHelpers,
-      }
-    }),
-    schema: schema,
+    key: computed(() => `${document.id}:${renderKey.value}`),
+    get rootSchema() {
+      return rootSchema()
+    },
+    app: markRaw(app),
+    design: markRaw(design),
     document: computed(() => document),
-    messages: computed(() =>
-      deepMerge(context.i18n, Reflect.get(schema.value, 'i18n')),
-    ),
     instancesMap: computed(() => instancesMap),
-    getNode,
     mountInstance,
     unmountInstance,
     getComponentInstance,
@@ -274,7 +297,9 @@ export function createDocumentInstance(
     getRootData,
     getOwners,
     rerender: () => {
-      timestamp.value = Date.now()
+      // The nodes may have changed with their events off (an undo)
+      design.store.dispose()
+      renderKey.value++
     },
   }) as DocumentInstance
 }
@@ -411,19 +436,23 @@ export function createSimulatorRenderer(
   simulator.setCopyState = (state) => cursor.setCopy(state)
   simulator.clearState = () => cursor.release()
 
-  /**
-   * A low-code component: renders its schema with the current components.
-   * It declares the schema's props (so Vue 2 passes object values) and
-   * forwards props, other attributes and listeners to the renderer, whose
-   * schema component declares the props and emits.
-   */
+  const componentApp: AppContext = {
+    locale: () => context.locale ?? 'zh-CN',
+    get messages() {
+      return context.i18n as AppContext['messages']
+    },
+    get utils() {
+      return context.appHelper.utils
+    },
+    get constants() {
+      return context.appHelper.constants
+    },
+  }
+  /** A low-code component: renders its schema with the current components. */
   simulator.createComponent = (schema: IPublicTypeComponentSchema) =>
     lowCodeComponent(schema, () => ({
       components: components.value,
-      designMode: 'live',
-      device: device.value,
-      locale: locale.value,
-      messages: context.i18n,
+      app: componentApp,
     }))
 
   // Incremental assets: the host loads a library, then refreshes the metas
@@ -486,6 +515,8 @@ export function createSimulatorRenderer(
       device.value = host.device
       designMode.value = host.designMode
       requestHandlersMap.value = host.requestHandlersMap
+      context.locale = host.locale
+      context.requestHandlers = host.requestHandlersMap
     }),
   )
 

@@ -13,7 +13,7 @@ function pageSchema(source: Record<string, unknown>) {
       {
         componentName: 'div',
         id: 'out',
-        children: { type: 'JSExpression', value: 'String(this.x)' },
+        children: { type: 'JSExpression', value: 'String(this.state.x)' },
       },
     ],
   }
@@ -24,7 +24,7 @@ async function settle(mounted: MountedRenderer) {
   await mounted.flush()
 }
 
-describe('useRootDataSource request handlers', () => {
+describe('data source request handlers', () => {
   let mounted: MountedRenderer | undefined
 
   afterEach(() => {
@@ -33,7 +33,7 @@ describe('useRootDataSource request handlers', () => {
     vi.unstubAllGlobals()
   })
 
-  it('dispatches a custom type to the requestHandlersMap prop', async () => {
+  it('dispatches a custom type to the request handlers of the app', async () => {
     const fetchStub = vi.fn()
     vi.stubGlobal('fetch', fetchStub)
     const custom = vi.fn(async (_options: unknown) => ({ data: 42 }))
@@ -41,7 +41,7 @@ describe('useRootDataSource request handlers', () => {
     mounted = await mountRenderer({
       schema: pageSchema({ type: 'custom', options: { uri: 'custom://x' } }),
       components: { div: 'div' },
-      requestHandlersMap: { custom },
+      app: { requestHandlers: { custom } },
     })
     await settle(mounted)
 
@@ -71,7 +71,7 @@ describe('useRootDataSource request handlers', () => {
         options: { uri: 'https://example.invalid/x', method: 'GET' },
       }),
       components: { div: 'div' },
-      requestHandlersMap: { custom },
+      app: { requestHandlers: { custom } },
     })
     await settle(mounted)
 

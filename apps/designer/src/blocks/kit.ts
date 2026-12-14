@@ -69,20 +69,16 @@ export function createKit(runtime: Runtime, name: string, locale: Locale) {
   /** The block's state in the block's functions. */
   const own = react ? `state.${name}` : name
   /**
-   * A value of the block's state in a node's expression. The React canvas
-   * renders the nodes once before it has the state.
+   * A value of the block's state in a node's expression. The nodes render
+   * before the block's code is in the page.
    */
   const read = (path: string) =>
-    react
-      ? `this.state.${name}?.${path.split('.').join('?.')}`
-      : `this.${name}.${path}`
+    `this.state.${name}?.${path.split('.').join('?.')}`
   /** A call of a block's function in a node's handler. */
   const call = (fn: string, args = '') => `this.${name}${fn}(${args})`
   /** The same in a node's expression, `initial` without a state. */
   const value = (fn: string, initial: string, rest = '') =>
-    react
-      ? `this.state.${name} ? ${call(fn)}${rest} : ${initial}`
-      : `${call(fn)}${rest}`
+    `this.state.${name} ? ${call(fn)}${rest} : ${initial}`
 
   /** The handler of a React control: writes its value into the state. */
   const change = (path: string, value: string, param: string) => {
@@ -98,7 +94,7 @@ export function createKit(runtime: Runtime, name: string, locale: Locale) {
     )
   }
   const model = (path: string) => ({
-    'v-model': expression(`this.${name}.${path}`),
+    'v-model': expression(`this.state.${name}.${path}`),
   })
 
   return {
@@ -388,7 +384,7 @@ export function createKit(runtime: Runtime, name: string, locale: Locale) {
         : node('ElPagination', {
             background: true,
             layout: 'prev, pager, next',
-            'v-model:currentPage': expression(`this.${name}.${path}`),
+            'v-model:currentPage': expression(`this.state.${name}.${path}`),
             pageSize,
             total: expression(total),
             style: {
@@ -425,7 +421,7 @@ export function createKit(runtime: Runtime, name: string, locale: Locale) {
         'ElDialog',
         {
           [vue2 ? 'v-model:visible' : 'v-model']: expression(
-            `this.${name}.${path}`,
+            `this.state.${name}.${path}`,
           ),
           title,
           width: 'min(480px, 92vw)',

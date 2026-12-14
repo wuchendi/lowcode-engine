@@ -37,7 +37,8 @@ const components = buildComponents(libraryMap, componentsMap)
 
 getAdapter().mount(
   Renderer,
-  { schema, components }, // schema: a Page / Block / Component root
+  // schema: a Page / Block / Component root
+  { schema, components, app: { locale: () => 'zh-CN' } },
   document.getElementById('app')!,
 )
 ```
@@ -48,9 +49,9 @@ the asset `urls`).
 [`apps/designer/src/preview/vue.ts`](../../../apps/designer/src/preview/vue.ts) is a
 complete preview page.
 
-Renderer props: `schema`, `components`, `scope`, `designMode`, `device`,
-`locale`, `messages`, `props` (values for `initProps`),
-`requestHandlersMap`, `getNode`, `onCompGetCtx`, `onRuntimeScope`.
+Renderer props: `schema`, `components`, `app` (`locale()`, `messages`,
+`utils`, `constants`, `requestHandlers`), `props` (of a block or component
+root) and `design` (the canvas).
 
 ## Designer
 

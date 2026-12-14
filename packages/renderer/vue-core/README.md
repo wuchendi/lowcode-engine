@@ -1,7 +1,9 @@
 # @cdlab996/lowcode-vue-core
 
 Vue-version independent core of the LowCode Engine renderer and designer
-simulator. Applications install `@cdlab996/lowcode-vue2` or
+simulator: the Vue adapter of `@cdlab996/lowcode-renderer-core`, which
+gives every framework the same `this` (state, methods, computed values,
+watchers, lifecycles, data sources, i18n). Applications install `@cdlab996/lowcode-vue2` or
 `@cdlab996/lowcode-vue3`: both depend on this package and re-export its API
 with their adapter installed (importing them calls `setAdapter()`). The
 framework-agnostic helpers (schema reading, guards, expressions, asset
@@ -24,7 +26,7 @@ published package at the tsdown build in `dist`.
 | Entry             | Content                                                             |
 | ----------------- | ------------------------------------------------------------------- |
 | `.`               | `./runtime` plus the designer simulator (`createSimulatorRenderer`) |
-| `./runtime`       | adapter, renderer context, renderer, `getI18n`                      |
+| `./runtime`       | adapter, renderer, component building                               |
 | `./designer`      | `setupDesignerEnvironment(project, { vue })` for the designer page  |
 | `./simulator.css` | canvas styles                                                       |
 
@@ -40,16 +42,13 @@ src/
                     guards), set by the vue2 / vue3 packages with
                     setAdapter(); RouterAdapter (simulator only), set with
                     setRouterAdapter()
-  context/          renderer context (design mode, components, getNode)
   renderer/
-    renderer.ts     <Renderer>: picks the container renderer of the schema
-    renderers/      Page, Block and Component container renderers
-    use.ts          node rendering (renderComp, props, slots, refs)
-    leaf.ts         node state: split props / slots, designer subscriptions
-    root-scope/     `this` of a schema: state, methods, lifecycle, setup(),
-                    data sources (the core of @cdlab996/lowcode-protocol)
-  shared/           i18n formatting (intl-messageformat), designer
-                    environment
+    renderer.ts     <Renderer>: the root of renderer-core, its lifecycles
+                    on the Vue hooks, the root node
+    node.ts         node vnodes: Vue props (v-model, events, directives),
+                    slots, refs, the canvas placeholder and instances
+    reactivity.ts   renderer-core reactivity on Vue's
+  shared/           designer environment
   simulator/        designer canvas: document instances, node lookup,
                     builtin components
 ```
@@ -61,11 +60,10 @@ src/
   and instances (libraries reading `slots.default()` or `$children` work).
 - Loops render their items as sibling vnodes; the condition is evaluated
   for each item, with the loop arguments in scope.
-- Design mode: the node state comes from a store subscribed to the designer
-  node (`node.onPropChange` / `onChildrenChange`); it is read where the
+- On the canvas (`design`) a node's schema comes from the design store of
+  renderer-core, which follows the designer node; it is read where the
   node's vnode is created, so a change re-renders the node's container.
-  Instances are reported to the simulator through stable `ref` and
-  unmount-hook props.
+  Instances are reported through stable `ref` and unmount-hook props.
 - An empty container gets a placeholder child in design mode. A component that
   cannot take one sets `configure.component.noPlaceholder` in its meta: it
   gets no slot and the class `lc-container-empty`, which gives it a size.
@@ -79,10 +77,8 @@ src/
 rules both the renderer and the code generator follow
 (children prop vs node children, `JSSlot` props, `onUpdateXxx` events,
 `v-model[:arg]`, loop arguments, the global `dataHandler`).
-`tests/conformance` renders fixtures with the renderer and with the
-generated templates and runtime, on both Vue versions, and compares the
-HTML, the method calls and the data source requests: change a rule in
-the protocol package and both sides follow.
+`tests/conformance` renders the shared fixtures of renderer-core on both
+Vue versions; every adapter renders them to the same HTML.
 
 ## Tests
 
@@ -94,8 +90,8 @@ that version installed (`tests/setup`).
 pnpm exec vitest run --project vue2 --project vue3
 ```
 
-`tests/helpers/mount-renderer.ts` mounts a `Renderer` (live or design mode)
-and builds test components that work on both versions.
+`tests/helpers/mount-renderer.ts` mounts a `Renderer` (on a test canvas
+with `testDesign`) and builds test components that work on both versions.
 
 ## License
 
