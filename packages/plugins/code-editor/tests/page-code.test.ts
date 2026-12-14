@@ -24,7 +24,7 @@ describe('insertBlockCode', () => {
     expect(page).toEqual({ componentName: 'Page', id: 'page', props: {} })
   })
 
-  it('extends the saved source, with the libraries of the materials', () => {
+  it('extends the saved source', () => {
     const root = insertBlockCode(
       getFramework('vue3'),
       material,
@@ -33,17 +33,14 @@ describe('insertBlockCode', () => {
         meta: {
           title: 'kept',
           originCode:
-            "import { x } from 'lib'\nexport default { setup() { return { x } } }",
+            "import { ref } from 'vue'\nexport default { setup() { const x = ref(1); return { x } } }",
         },
       } as never,
       'a',
       { state: '{}', functions: [] },
     )
-    expect(root.meta).toMatchObject({
-      title: 'kept',
-      setupBindings: { state: { x: null, a: {} }, methods: [] },
-    })
-    expect((root.lifeCycles as any).initModule.value).toContain('$scope["Lib"]')
+    expect(root.meta).toMatchObject({ title: 'kept' })
+    expect(root.state).toEqual({ x: 1, a: {} })
   })
 })
 
@@ -60,13 +57,6 @@ describe('initial code of a Vue page saved without source', () => {
   }
   const root = {
     ...(page as object),
-    props: {
-      className: 'home wide',
-      style: { padding: '24px' },
-      title: 'two words',
-      size: { width: 1 },
-      'data-tags': ['a', 'b'],
-    },
     state,
   } as never
 
@@ -75,15 +65,8 @@ describe('initial code of a Vue page saved without source', () => {
       state: '{}',
       functions: [],
     })
-    expect(next.state).toEqual(state)
-    const { value } = (next.lifeCycles as any).initProps
-    const props = new Function(`return (${value})`)()
-    // The attributes of the root element are no props
-    expect(Object.keys(props)).toEqual(['title', 'size', 'data-tags'])
-    expect(props.title).toEqual({ type: String, default: 'two words' })
-    expect(props.size.type).toBe(Object)
-    expect(props.size.default()).toEqual({ width: 1 })
-    expect(props['data-tags'].type).toBe(Array)
-    expect(props['data-tags'].default()).toEqual(['a', 'b'])
+    // A name that is no variable name cannot be a ref of setup()
+    const { 'a-b': _dropped, ...kept } = state
+    expect(next.state).toEqual({ ...kept, a: {} })
   })
 })

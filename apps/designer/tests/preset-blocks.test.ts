@@ -145,38 +145,22 @@ function run(
   id: string,
   names: string[],
 ): Json {
-  const { state, methods, lifeCycles } = pageWith(runtime, id, names) as Json
-  if (runtime === 'react') {
-    const page: Json = {
-      state: structuredClone(state),
-      setState(patch: any) {
-        page.state = {
-          ...page.state,
-          ...(typeof patch === 'function' ? patch(page.state) : patch),
-        }
-      },
-    }
-    for (const [name, { value }] of Object.entries<Json>(methods)) {
-      page[name] = new Function(`return (${value})`)().bind(page)
-    }
-    return new Proxy(page, {
-      get: (page, key) => page[key as string] ?? page.state[key as string],
-    })
-  }
-  const exports = new Function(`return ${lifeCycles.initModule.value}`)()(
-    {},
-    {
-      Vue: {
-        reactive: (value: unknown) => value,
-        ref: (value: unknown) => ({ value }),
-        defineComponent: (value: unknown) => value,
-      },
+  const { state, methods } = pageWith(runtime, id, names) as Json
+  const page: Json = {
+    state: structuredClone(state),
+    setState(patch: any) {
+      page.state = {
+        ...page.state,
+        ...(typeof patch === 'function' ? patch(page.state) : patch),
+      }
     },
-  )
-  return new Function(
-    ...Object.keys(exports),
-    `return (${lifeCycles.setup.value})`,
-  )(...Object.values(exports))()
+  }
+  for (const [name, { value }] of Object.entries<Json>(methods)) {
+    page[name] = new Function(`return (${value})`)().bind(page)
+  }
+  return new Proxy(page, {
+    get: (page, key) => page[key as string] ?? page.state[key as string],
+  })
 }
 
 describe('preset blocks', () => {
@@ -230,20 +214,12 @@ describe('preset blocks', () => {
         framework.globals,
       )
       const own = framework.transform('page', page, framework.globals) as Json
-      const [state, methods, ownState, ownMethods] =
-        runtime === 'react'
-          ? [
-              Object.keys(result.state),
-              Object.keys(result.methods),
-              Object.keys(own.state),
-              Object.keys(own.methods),
-            ]
-          : [
-              Object.keys(result.meta.setupBindings.state),
-              result.meta.setupBindings.methods,
-              Object.keys(own.meta.setupBindings?.state ?? {}),
-              own.meta.setupBindings?.methods ?? [],
-            ]
+      const [state, methods, ownState, ownMethods] = [
+        Object.keys(result.state),
+        Object.keys(result.methods),
+        Object.keys(own.state),
+        Object.keys(own.methods),
+      ]
       // One state entry, functions with the block's prefix
       expect(state).toEqual([...ownState, name])
       const added = methods.filter((key: string) => !ownMethods.includes(key))

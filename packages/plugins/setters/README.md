@@ -49,9 +49,7 @@ global, as the designer app does (`scripts/vite/designer.ts`).
 `VariableSetter`. The setters are antd components.
 
 - The binding dialogs and the expression setter list what a page exposes on
-  `this`: `state`, `methods` and, for Vue pages, the bindings returned by
-  `setup()` (`meta.setupBindings`, written by
-  [`@cdlab996/lowcode-plugin-code-editor`](../code-editor)).
+  `this`: `state` and `methods`.
 - They read the document being edited (the current page or low-code
   component), not the first root of the project.
 - `ArraySetter` edits lists and `ObjectSetter` records. A list of records,

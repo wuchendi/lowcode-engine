@@ -13,10 +13,10 @@ import React, {
   useState,
 } from 'react'
 import type { Framework } from '../../frameworks'
+import type { FunctionEventParams } from '../../frameworks/types'
 import { isFunction } from '../../utils'
-import type { FunctionEventParams } from './insert'
 
-export type { FunctionEventParams } from './insert'
+export type { FunctionEventParams } from '../../frameworks/types'
 
 export interface JsEditorProps {
   jsCode: string
