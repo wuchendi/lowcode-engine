@@ -13,7 +13,7 @@ they sit in the designer.
 packages/protocol/          @cdlab996/lowcode-protocol: schema reading, guards,
                             expressions, i18n lookup, assets, data source core
 packages/renderer/
-  react/                    @cdlab996/lowcode-react-renderer
+  react/                    @cdlab996/lowcode-react
     src/core/               renderer core over a React-like runtime (adapter)
     src/index.ts            binds the core to React (default export: the renderer)
     src/simulator/          the canvas (`./simulator` entry)
@@ -57,17 +57,17 @@ reports component instances with `host.setInstance` and answers
 
 ## Where they differ
 
-| Concern            | React (`@cdlab996/lowcode-react-renderer`)                                                               | Vue (`@cdlab996/lowcode-vue-core` + adapter)                                              |
-| ------------------ | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| framework binding  | `adapter.setRuntime()` with React's `Component`, `createElement`, ... (`src/index.ts`)                   | `setAdapter()` / `setRouterAdapter()` when `@cdlab996/lowcode-vue2` / `-vue3` is imported |
-| renderers          | class components from factories: Page, Block, Component, Addon, Temp, Div                                | Composition API components: Page, Block, Component (`renderer/renderers`)                 |
-| design-mode nodes  | each component wrapped in the `leafWrapper` HOC (`core/hoc/leaf.tsx`)                                    | no wrapper: node state (`renderer/leaf.ts`) is read where the node's vnode is created     |
-| expressions        | own `parseExpression` (`core/utils/common.ts`: `this` -> `__self`, `with ($scope)`)                      | protocol `evaluateExpression` (`rewriteThis` scanner, cached per source)                  |
-| `this` of a schema | the renderer class instance (`state`, `setState`)                                                        | the renderer component's public instance (see "Runtime scope")                            |
-| canvas router      | `react-router` with a `history` memory history                                                           | vue-router through the `RouterAdapter` (3 for Vue 2.7, 5 for Vue 3)                       |
-| canvas assets      | `AssetLoader` of `@cdlab996/lowcode-utils`                                                               | `AssetLoader` of the protocol                                                             |
-| browser bundles    | Vite: `dist/js/react-renderer.js` (`window.LowCodeReactRenderer`), `dist/js/react-simulator-renderer.js` | tsdown UMD: `renderer.umd.js`, `simulator.umd.js` (both `window.LCVueRenderer`)           |
-| page libraries     | React, ReactDOM, lodash from page globals                                                                | Vue from the page; everything else inlined in the UMD bundles                             |
+| Concern            | React (`@cdlab996/lowcode-react`)                                                      | Vue (`@cdlab996/lowcode-vue-core` + adapter)                                              |
+| ------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| framework binding  | `adapter.setRuntime()` with React's `Component`, `createElement`, ... (`src/index.ts`) | `setAdapter()` / `setRouterAdapter()` when `@cdlab996/lowcode-vue2` / `-vue3` is imported |
+| renderers          | class components from factories: Page, Block, Component, Addon, Temp, Div              | Composition API components: Page, Block, Component (`renderer/renderers`)                 |
+| design-mode nodes  | each component wrapped in the `leafWrapper` HOC (`core/hoc/leaf.tsx`)                  | no wrapper: node state (`renderer/leaf.ts`) is read where the node's vnode is created     |
+| expressions        | own `parseExpression` (`core/utils/common.ts`: `this` -> `__self`, `with ($scope)`)    | protocol `evaluateExpression` (`rewriteThis` scanner, cached per source)                  |
+| `this` of a schema | the renderer class instance (`state`, `setState`)                                      | the renderer component's public instance (see "Runtime scope")                            |
+| canvas router      | `react-router` with a `history` memory history                                         | vue-router through the `RouterAdapter` (3 for Vue 2.7, 5 for Vue 3)                       |
+| canvas assets      | `AssetLoader` of `@cdlab996/lowcode-utils`                                             | `AssetLoader` of the protocol                                                             |
+| browser bundles    | Vite: `dist/js/react.js` (`window.LowCodeReact`), `dist/js/react-simulator.js`         | tsdown UMD: `renderer.umd.js`, `simulator.umd.js` (both `window.LCVueRenderer`)           |
+| page libraries     | React, ReactDOM, lodash from page globals                                              | Vue from the page; everything else inlined in the UMD bundles                             |
 
 ## Vue: one core, two adapters
 

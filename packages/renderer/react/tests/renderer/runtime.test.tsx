@@ -1,12 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createElement, useEffect } from 'react'
-import ReactRenderer from '../../src'
+import { Renderer } from '../../src/runtime'
+
+const app = { locale: () => 'zh-CN' }
 
 const expr = (value: string) => ({ type: 'JSExpression', value })
 const func = (value: string) => ({ type: 'JSFunction', value })
 
 describe('a page without node ids', () => {
-  it('mounts its components once', () => {
+  it('mounts its components once', async () => {
     const mounts: string[] = []
     const track = (name: string) => (props: any) => {
       useEffect(() => void mounts.push(name), [])
@@ -30,10 +32,10 @@ describe('a page without node ids', () => {
       ],
     }
     const components = { A: track('A'), B: track('B') }
-    render(createElement(ReactRenderer as any, { schema, components }))
+    render(createElement(Renderer, { schema, components, app }))
     fireEvent.click(screen.getByText('A0'))
-    fireEvent.click(screen.getByText('A1'))
-    expect(screen.getByText('A2')).toBeTruthy()
+    fireEvent.click(await screen.findByText('A1'))
+    expect(await screen.findByText('A2')).toBeTruthy()
     expect(mounts.sort()).toEqual(['A', 'B'])
   })
 })
@@ -54,7 +56,7 @@ describe('function props', () => {
       ],
     }
     const Btn = (props: any) => createElement('button', props)
-    render(createElement(ReactRenderer as any, { schema, components: { Btn } }))
+    render(createElement(Renderer, { schema, components: { Btn }, app }))
     fireEvent.click(screen.getByText('y0'))
   }
 
@@ -62,8 +64,8 @@ describe('function props', () => {
     'function () { this.setState({ n: this.index + 1 }) }',
     '() => { this.setState({ n: this.index + 1 }) }',
     'function () { [0].forEach(function () { this.setState({ n: this.index + 1 }) }) }',
-  ])('run in the scope of their node: %s', (value) => {
+  ])('run in the scope of their node: %s', async (value) => {
     click(value)
-    expect(screen.getByText('y2')).toBeTruthy()
+    expect(await screen.findByText('y2')).toBeTruthy()
   })
 })

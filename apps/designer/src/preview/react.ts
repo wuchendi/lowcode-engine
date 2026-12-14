@@ -7,15 +7,15 @@ import {
 } from '@cdlab996/lowcode-plugin-project/runtime'
 import type { ProjectUtil } from '@cdlab996/lowcode-protocol'
 import { buildUtils } from '@cdlab996/lowcode-protocol'
+import type { Renderer as ReactRenderer } from '@cdlab996/lowcode-react'
 import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
 import { AssetLoader, buildComponents } from '@cdlab996/lowcode-utils'
-import type { ComponentType } from 'react'
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 
 declare global {
   interface Window {
-    LowCodeReactRenderer: { default: ComponentType<any> }
+    LowCodeReact: { Renderer: typeof ReactRenderer }
   }
 }
 
@@ -54,11 +54,12 @@ void (async () => {
   const locales = LOCALES.filter(({ value }) => value in messages)
   renderPreviewNav(pages, page, locales, locale, params)
 
-  const Renderer = window.LowCodeReactRenderer.default
-  // The utils and constants of the project (`this.utils`, `this.constants`)
-  const appHelper = {
+  const { Renderer } = window.LowCodeReact
+  const app = {
     utils: buildUtils(libraryMap, schema.utils as ProjectUtil[] | undefined),
     constants: schema.constants ?? {},
+    messages,
+    locale: () => locale,
   }
   const map: Record<string, unknown> = {}
   for (const item of componentsMap) {
@@ -77,27 +78,18 @@ void (async () => {
   Object.assign(
     components,
     buildComponents(libraryMap, map as never, (component) => {
-      // The renderer needs `props`, which an export leaves out when empty
-      const root = { props: {}, ...component.componentsTree[0] }
+      const root = component.componentsTree[0]
       const LowCodeComponent = (props: Record<string, unknown>) =>
         createElement(Renderer, {
-          ...props,
-          schema: root,
+          schema: root as never,
           components,
-          locale,
-          messages,
-          appHelper,
+          props,
+          app,
         })
       return LowCodeComponent as never
     }),
   )
   createRoot(document.getElementById('lce-container')!).render(
-    createElement(Renderer, {
-      schema: page,
-      components,
-      locale,
-      messages,
-      appHelper,
-    }),
+    createElement(Renderer, { schema: page as never, components, app }),
   )
 })()

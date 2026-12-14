@@ -1,7 +1,7 @@
 {
-  "name": "@cdlab996/lowcode-react-renderer",
+  "name": "@cdlab996/lowcode-react",
   "version": "3.1.0",
-  "description": "React renderer of the LowCode Engine (window.LowCodeReactRenderer) and its designer canvas, the simulator renderer (window.SimulatorRenderer); both also as browser bundles.",
+  "description": "React runtime of the LowCode Engine on the shared renderer core (window.LowCodeReact), and its designer canvas (window.___ReactSimulatorRenderer___); both also as browser bundles.",
   "keywords": [
     "lowcode",
     "lowcode-engine",
@@ -51,10 +51,7 @@
     "@cdlab996/lowcode-utils": "workspace:*",
     "@vue/reactivity": "catalog:shared",
     "classnames": "catalog:shared",
-    "history": "catalog:react-renderer",
-    "intl-messageformat": "catalog:shared",
-    "lodash": "catalog:shared",
-    "react-router": "catalog:react-renderer"
+    "lodash": "catalog:shared"
   },
   "devDependencies": {
     "@cdlab996/lowcode-material-builder": "workspace:*",

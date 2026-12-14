@@ -5,7 +5,7 @@ serves three runtimes, switched in the top bar (the project is saved, then
 the designer reloads with the other runtime):
 
 - `/?runtime=react` (default) — React canvas
-  (`@cdlab996/lowcode-react-renderer/simulator`) with the antd 6 materials
+  (`@cdlab996/lowcode-react/simulator`) with the antd 6 materials
 - `/?runtime=vue3` — Vue 3 canvas with the element-plus, vant4 and
   antd-vue4 materials
 - `/?runtime=vue2` — Vue 2.7 canvas with the element-ui, vant2 and
@@ -51,7 +51,7 @@ setters). `vite.config.mts` (with `scripts/vite/designer.ts`) maps the app's
 imports of these packages to the globals, so the app and the plugins share
 them. The canvas is an iframe with its own renderer:
 
-- React: `/runtime/react/simulator.js` (`@cdlab996/lowcode-react-renderer`),
+- React: `/runtime/react/simulator.js` (`@cdlab996/lowcode-react`),
   which reads React and lodash from the page globals; the antd materials
   bundle antd.
 - Vue 3 / Vue 2.7: `setupDesignerEnvironment` of `@cdlab996/lowcode-vue3`
@@ -62,7 +62,7 @@ them. The canvas is an iframe with its own renderer:
 `preview.html` (`src/preview.ts`) loads the same files without the engine:
 the Vue preview `/runtime/vue{3,2}/vue.js` and `renderer.js`
 (`window.LCVueRenderer`), the React preview the vendor React, ReactDOM,
-lodash and `/runtime/react/renderer.js` (`window.LowCodeReactRenderer`).
+lodash and `/runtime/react/renderer.js` (`window.LowCodeReact`).
 
 ## Self-hosted runtime
 

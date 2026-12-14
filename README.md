@@ -28,8 +28,8 @@ that switches between them.
   editor, code generation, setters (`window.LowCodeEngineExt`) and more.
 - **Renderers** (`packages/renderer`): the engine does not render schemas;
   the canvas loads a simulator renderer.
-  - React: renderer core, React renderer (`window.LowCodeReactRenderer`) and
-    React canvas.
+  - React: the React runtime (`window.LowCodeReact`) and the React canvas,
+    on the shared renderer core.
   - Vue: one renderer core for both Vue versions, written against the
     Composition API that Vue 2.7 and Vue 3 share, with what differs between
     the two behind a small adapter
@@ -63,7 +63,7 @@ Every public package is released under the same version.
 | `@cdlab996/lowcode-protocol`                  | `packages/protocol`                   | schema helpers and the data source core (`./data-source`); no dependencies                    |
 | `@cdlab996/lowcode-shared`                    | `packages/shared`                     | job scheduler; `./react`: `observer`, the React bindings of `@vue/reactivity`                 |
 | `@cdlab996/lowcode-renderer-core`             | `packages/renderer/core`              | framework-free runtime the renderers share                                                    |
-| `@cdlab996/lowcode-react-renderer`            | `packages/renderer/react`             | React renderer (`LowCodeReactRenderer`); `./simulator`: React canvas                          |
+| `@cdlab996/lowcode-react`                     | `packages/renderer/react`             | React runtime (`LowCodeReact`); `./simulator`: React canvas                                   |
 | `@cdlab996/lowcode-vue-core`                  | `packages/renderer/vue-core`          | Vue renderer and simulator core                                                               |
 | `@cdlab996/lowcode-vue2`                      | `packages/renderer/vue2`              | Vue 2.7 adapter, renderer and simulator bundles                                               |
 | `@cdlab996/lowcode-vue3`                      | `packages/renderer/vue3`              | Vue 3 adapter, renderer and simulator bundles                                                 |

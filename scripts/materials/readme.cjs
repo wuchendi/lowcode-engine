@@ -92,7 +92,7 @@ function render(key) {
       ? 'Vue 2.7'
       : 'Vue 3'
   const renderer = info.react
-    ? '@cdlab996/lowcode-react-renderer'
+    ? '@cdlab996/lowcode-react'
     : `@cdlab996/lowcode-vue${info.vue}`
   const checks = info.react
     ? `- \`tests/meta.test.ts\` checks them against the components of that version

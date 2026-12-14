@@ -4,19 +4,19 @@ import {
 } from '@cdlab996/lowcode-material-builder/globals'
 import { defineConfig } from 'vite'
 
-// The browser bundles: the renderer as `window.LowCodeReactRenderer`, and with
+// The browser bundles: the runtime as `window.LowCodeReact`, and with
 // `--mode simulator` the canvas as `window.___ReactSimulatorRenderer___`. Runs
 // after tsdown, which owns `dist/index.*` and `dist/simulator.*`.
 const bundles = {
   renderer: {
     entry: './src/index.ts',
-    name: 'LowCodeReactRenderer',
-    file: 'react-renderer',
+    name: 'LowCodeReact',
+    file: 'react',
   },
   simulator: {
     entry: './src/simulator/index.ts',
     name: '___ReactSimulatorRenderer___',
-    file: 'react-simulator-renderer',
+    file: 'react-simulator',
   },
 }
 

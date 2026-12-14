@@ -149,21 +149,22 @@ playwright install chromium`, or the
   through `transformer: 'postcss'` and `@tailwindcss/postcss`. Style antd
   components through props and tokens: their runtime styles are unlayered.
 
-### React renderer (`packages/renderer/react`)
+### React runtime (`packages/renderer/react`)
 
-- One package, `@cdlab996/lowcode-react-renderer`: `src/core` is the
-  renderer core (adapter over a React-like runtime), `src/index.ts` binds it
-  to React, `src/simulator` (the `./simulator` entry) renders the canvas
-  (`window.SimulatorRenderer`). The two browser bundles
-  (`dist/js/react-renderer.js`, global `LowCodeReactRenderer`, and
-  `dist/js/react-simulator-renderer.js`) read React and lodash from page
-  globals; the canvas gets antd from the materials
-  (`@cdlab996/lowcode-materials-antd`, which bundles it).
-- The renderer reads node schemas (children and the `children` slot or
-  prop, loops, node validity, the root class names, i18n params) through
-  `@cdlab996/lowcode-protocol`, like the React code generator. Extend
-  `react/tests/core/conformance` when adding a schema feature: it compares
-  the renderer with the generated page components.
+- One package, `@cdlab996/lowcode-react`: `src/runtime` is the React
+  adapter of `@cdlab996/lowcode-renderer-core`, `src/simulator` (the
+  `./simulator` entry) renders the canvas (`window.SimulatorRenderer`). The
+  two browser bundles (`dist/js/react.js`, global `LowCodeReact`, and
+  `dist/js/react-simulator.js`) read React and lodash from page globals; the
+  canvas gets antd from the materials (`@cdlab996/lowcode-materials-antd`,
+  which bundles it).
+- A node's element carries its evaluated props and content, so a component
+  may read or clone its children; each element is a `computed`, so a state
+  change re-renders the nodes that read it and the nodes above them. Keep
+  `react/tests/renderer/render-count.test.tsx` passing.
+- Add a schema feature to `renderer-core` first, with a fixture in
+  `core/tests/conformance`; `react/tests/renderer/codegen-conformance` also
+  compares the renderer with the generated page components.
 
 ### Vue renderer (`packages/renderer/vue*`)
 

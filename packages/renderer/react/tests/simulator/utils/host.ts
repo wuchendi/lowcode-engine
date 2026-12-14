@@ -1,4 +1,4 @@
-import { uiComponents } from '../../core/utils/ui-components'
+import { uiComponents } from '../../renderer/fixtures/ui-components'
 import defaultSchema from '../schema/basic'
 import { Page } from './components'
 

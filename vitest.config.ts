@@ -181,15 +181,6 @@ export default defineConfig({
         'node',
       ),
       engine(
-        'react-core',
-        'tests/core/**/*.test.{ts,tsx}',
-        [
-          './tests/core/fixtures/unhandled-rejection.ts',
-          './tests/core/setup.ts',
-        ],
-        'packages/renderer/react',
-      ),
-      engine(
         'react',
         'tests/renderer/**/*.test.{ts,tsx}',
         [],
