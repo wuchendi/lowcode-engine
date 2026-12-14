@@ -151,8 +151,7 @@ and its designer UI moved from Fusion to antd 6 and Tailwind.
 Repository created without upstream history from the official LowCode Engine
 `release/1.3.3-beta` merged with `develop` (the newest public source; npm
 1.3.3 / 1.3.4 were published without public source). Forking was dropped since
-upstream is no longer maintained; `feat/runtime-2.0` was rejected as a base (an
-unfinished rewrite whose designer does not compile). The designer shell stays
+upstream is no longer maintained. The designer shell stays
 React. The official checkout is kept in `tmp/lowcode-engine` for reference.
 
 ## 2026-12-03 03:25 [decision]
@@ -207,8 +206,7 @@ Roadmap: React 18 with our code ready for 19; the designer UI moves from
 Fusion to antd 6 together with Tailwind; antd 6 materials replace the Fusion
 materials of the React designer; then React 19. Fusion's `lib` calls
 `findDOMNode` (removed in React 19) in 43 files and has no maintained line,
-which is why it went. The official `feat/runtime-2.0` branch is not a base
-(empty engine entry and React simulator).
+which is why it went.
 
 ## 2026-12-03 12:30 [decision]
 
