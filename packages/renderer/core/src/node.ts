@@ -1,4 +1,5 @@
 import {
+  fileClassNameOf,
   isI18nData,
   isJSExpression,
   isJSFunction,
@@ -89,6 +90,22 @@ const NATIVE_TAG = /^[a-z][a-z0-9-]*$/
 
 /** Whether a component name is an element of the document (`div`, `x-y`). */
 export const isNativeTag = (name: string) => NATIVE_TAG.test(name)
+
+/**
+ * The class of the element a root renders without a component for it:
+ * `lce-page` and the class of its file name.
+ */
+export function rootClassOf(schema: {
+  componentName?: string
+  fileName?: string
+}): string {
+  return [
+    `lce-${(schema.componentName ?? 'page').toLowerCase()}`,
+    fileClassNameOf(schema.fileName),
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
 
 const toList = (value: unknown): unknown[] =>
   value == null ? [] : Array.isArray(value) ? value : [value]

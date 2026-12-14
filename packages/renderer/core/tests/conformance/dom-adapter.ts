@@ -12,6 +12,7 @@ import {
   instancesOf,
   isNativeTag,
   isNodeChild,
+  rootClassOf,
   slotScope,
   textOf,
   vueReactivity,
@@ -88,7 +89,7 @@ const slotFunction =
   (...args) =>
     renderChildren(slot.children, slotScope(slot, args))
 
-function renderNode(schema: NodeSchema, scope: Scope): Node[] {
+function renderNode(schema: NodeSchema, scope: Scope, isRoot = false): Node[] {
   const node = evaluateNode(schema, scope, slotFunction)
   const content: Record<string, Content> = {
     default: () => renderChildren(node.children, scope),
@@ -113,6 +114,18 @@ function renderNode(schema: NodeSchema, scope: Scope): Node[] {
       content,
     )
   }
+  if (isRoot) {
+    const className = [rootClassOf(schema), node.props.className].filter(
+      Boolean,
+    )
+    return [
+      element(
+        'div',
+        { ...node.props, className: className.join(' ') },
+        content.default(),
+      ),
+    ]
+  }
   if (isNativeTag(schema.componentName)) {
     return [element(schema.componentName, node.props, content.default())]
   }
@@ -132,7 +145,7 @@ export function mountDom(fixture: Fixture): Mounted {
   })
   const render = new ReactiveEffect(() => {
     container.replaceChildren(
-      ...renderChildren(fixture.schema.children, root.scope),
+      ...renderNode(fixture.schema as NodeSchema, root.scope, true),
     )
   })
   render.scheduler = () => queueJob(() => render.run())
