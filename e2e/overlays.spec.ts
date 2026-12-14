@@ -7,7 +7,7 @@ import {
   isVue,
   nodesOf,
   openDesigner,
-  pageSelector,
+  PAGE,
   showPanel,
   test,
 } from './designer'
@@ -251,9 +251,7 @@ async function openOverlay(
   const frame = await openDesigner(page, runtime)
   await clearPage(page)
   await insert(page, block(runtime, 'page'))
-  await expect(
-    frame.locator(`${pageSelector(runtime)} ${blockSelector(runtime)}`),
-  ).toBeVisible()
+  await expect(frame.locator(`${PAGE} ${blockSelector(runtime)}`)).toBeVisible()
   await insert(page, {
     componentName: name,
     props: { ...overlay.props, ...props, [open]: true },
@@ -369,7 +367,7 @@ for (const framework of ['vue2', 'react'] as const)
         const panel = panelOf(frame, overlay)
         const to = await centerOf(panel.locator('.lc-container-placeholder'))
         const node = await boxOf(
-          frame.locator(`${pageSelector(runtime)} ${blockSelector(runtime)}`),
+          frame.locator(`${PAGE} ${blockSelector(runtime)}`),
         )
         await page.mouse.move(node.x + 20, node.y + node.height / 2)
         await page.mouse.down()

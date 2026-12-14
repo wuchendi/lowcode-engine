@@ -6,7 +6,7 @@ import {
   expect,
   insert,
   openDesigner,
-  pageSelector,
+  PAGE,
   test,
   textNode,
   topButton,
@@ -59,15 +59,15 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
       }, value)
     // The directive of Element UI / Element Plus, on a Vant component that
     // is already rendered without it
-    const mask = frame.locator('.lc-page .el-loading-mask')
-    await expect(frame.locator('.lc-page .van-button')).toHaveCount(2)
+    const mask = frame.locator('.lce-page .el-loading-mask')
+    await expect(frame.locator('.lce-page .van-button')).toHaveCount(2)
     await setLoading(true)
     await expect(mask).toBeVisible()
     await setLoading(false)
     await expect(mask).toBeHidden()
     await setLoading(true)
     await expect(mask).toBeVisible()
-    await expect(frame.locator('.lc-page .van-button')).toHaveCount(2)
+    await expect(frame.locator('.lce-page .van-button')).toHaveCount(2)
     expect(errors).toEqual([])
   })
 
@@ -91,7 +91,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
         ],
       })
     })
-    await expect(frame.locator('.lc-page .van-button')).toBeVisible()
+    await expect(frame.locator('.lce-page .van-button')).toBeVisible()
     // The tab pane gains a directive it was rendered without: Vue patches
     // directives by index, so the vnode must not be patched in place
     for (const value of [true, false, true]) {
@@ -101,11 +101,11 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
         tab.setPropValue('v-loading', value)
       }, value)
       // Element UI keeps the mask in the DOM, hidden
-      const mask = frame.locator('.lc-page .el-loading-mask')
+      const mask = frame.locator('.lce-page .el-loading-mask')
       if (value) await expect(mask).toBeVisible()
       else await expect(mask).toBeHidden()
     }
-    await expect(frame.locator('.lc-page .van-button')).toBeVisible()
+    await expect(frame.locator('.lce-page .van-button')).toBeVisible()
     expect(errors).toEqual([])
   })
 
@@ -119,7 +119,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
         props: { text: 'Context' },
       })
     })
-    const button = frame.locator('.lc-page .van-button')
+    const button = frame.locator('.lce-page .van-button')
     await expect(button).toBeVisible()
     await button.click({ button: 'right' })
     const menu = page.locator('.engine-context-menu').last()
@@ -131,7 +131,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
   test('switches the canvas locale', async ({ page, runtime }) => {
     const frame = await openDesigner(page, runtime)
     await i18nPage(page)
-    const button = frame.locator('.lc-page .van-button')
+    const button = frame.locator('.lce-page .van-button')
     await expect(button).toContainText('你好')
     await page.locator('.lowcode-canvas-locale').click()
     await page
@@ -164,7 +164,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
 
 test('resets the project to the sample', async ({ page, runtime }) => {
   const frame = await openDesigner(page, runtime)
-  const root = pageSelector(runtime)
+  const root = PAGE
   await clearPage(page)
   await insert(page, textNode(runtime, 'Mine'))
   await topButton(page, '保存到本地').click()
@@ -190,7 +190,7 @@ test('saves the project with the keyboard shortcut', async ({
   let frame = await openDesigner(page, runtime)
   await clearPage(page)
   await insert(page, textNode(runtime, 'Shortcut'))
-  await expect(frame.locator(pageSelector(runtime))).toContainText('Shortcut')
+  await expect(frame.locator(PAGE)).toContainText('Shortcut')
   await page.locator('.lc-top-area').click()
   await page.keyboard.press('ControlOrMeta+s')
   await expect
@@ -203,7 +203,7 @@ test('saves the project with the keyboard shortcut', async ({
     .toContain('Shortcut')
   await page.reload()
   frame = await openDesigner(page, runtime)
-  await expect(frame.locator(pageSelector(runtime))).toContainText('Shortcut')
+  await expect(frame.locator(PAGE)).toContainText('Shortcut')
 })
 
 test('loads JSONP data sources in the canvas and the preview', {
@@ -254,7 +254,7 @@ test('loads JSONP data sources in the canvas and the preview', {
     )
   }, runtime)
   const frame = await openDesigner(page, runtime)
-  await expect(frame.locator('.lc-page .van-button')).toContainText(
+  await expect(frame.locator('.lce-page .van-button')).toContainText(
     'Hello JSONP',
   )
   const [preview] = await Promise.all([

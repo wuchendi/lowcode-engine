@@ -36,7 +36,7 @@ function snippets(page: Page, groups: string[]): Promise<Snippet[]> {
 export interface SnippetsOptions {
   /** Opens the designer and returns its canvas frame. */
   open: () => Promise<Frame>
-  /** The canvas page root (`.lc-page`, `.lce-page`). */
+  /** The canvas page root. */
   pageSelector: string
   /** Component groups of the materials. */
   groups: string[]

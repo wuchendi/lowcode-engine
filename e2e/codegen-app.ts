@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { Runtime } from './designer'
-import { expect, insert, pageSelector } from './designer'
+import { expect, insert, PAGE } from './designer'
 import {
   checkCrudTable,
   checkDetailPage,
@@ -117,8 +117,7 @@ const presets: Addition = {
   },
   async check(page, runtime) {
     const [search, table, otherTable, detail, login, result] = INSERTED.map(
-      (_, i) =>
-        page.locator(`${pageSelector(runtime)} > *`).nth(i - INSERTED.length),
+      (_, i) => page.locator(`${PAGE} > *`).nth(i - INSERTED.length),
     )
     await checkIndependentCrudTables(table, otherTable)
     // The rows as they were

@@ -14,9 +14,7 @@ export const test = base.extend<{ runtime: Runtime }>({
 export const isVue = (runtime: Runtime) => runtime !== 'react'
 
 /** The root element of the page in the canvas. */
-export function pageSelector(runtime: Runtime) {
-  return isVue(runtime) ? '.lc-page' : '.lce-page'
-}
+export const PAGE = '.lce-page'
 
 /** A component of the runtime's materials showing `text`. */
 export function textNode(runtime: Runtime, text: string) {
@@ -71,7 +69,7 @@ export async function openDesigner(
   )
   const frame = await element.contentFrame()
   if (!frame) throw new Error('No simulator frame')
-  await frame.waitForSelector(pageSelector(runtime))
+  await frame.waitForSelector(PAGE)
   await page.waitForFunction(
     () => window.LowCodeEngine?.project.currentDocument?.root,
   )

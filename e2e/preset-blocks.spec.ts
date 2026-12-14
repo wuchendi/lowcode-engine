@@ -10,7 +10,7 @@ import {
   insert,
   isVue,
   openDesigner,
-  pageSelector,
+  PAGE,
   showPanel,
   topButton,
 } from './designer'
@@ -61,7 +61,7 @@ async function openEmpty(
 ) {
   const frame = await openDesigner(page, runtime, locale)
   await clearPage(page)
-  return frame.locator(`${pageSelector(runtime)}:visible`)
+  return frame.locator(`${PAGE}:visible`)
 }
 
 /** Drags a preset over the canvas, the mouse still down. */
@@ -282,7 +282,6 @@ test("works next to page code with the block's names", async ({
   await openSource(page)
   await editSource(page, OWN_CODE[vue ? 'vue' : 'react'])
   await saveSource(page)
-  const state = vue ? 'this' : 'this.state'
   await insert(page, {
     componentName: vue ? 'ElButton' : 'Button',
     props: {
@@ -294,7 +293,7 @@ test("works next to page code with the block's names", async ({
     children: [
       {
         type: 'JSExpression',
-        value: `${state}.crudTable + ' ' + ${state}.rows`,
+        value: "this.state.crudTable + ' ' + this.state.rows",
       },
     ],
   })
@@ -422,8 +421,7 @@ test('keeps the unsaved edits of the source pane', async ({
 
 test('goes into a page saved without source', async ({ page, runtime }) => {
   const root = await openEmpty(page, runtime)
-  const state = isVue(runtime) ? 'this' : 'this.state'
-  await page.evaluate((state) => {
+  await page.evaluate(() => {
     const { project } = window.LowCodeEngine
     project.currentDocument.importSchema({
       componentName: 'Page',
@@ -438,14 +436,15 @@ test('goes into a page saved without source', async ({ page, runtime }) => {
             {
               type: 'JSExpression',
               // The React canvas gets the state after its first render
-              value: `${state}.user?.name + ' ' + ${state}.user?.tags.join('+')`,
+              value:
+                "this.state.user?.name + ' ' + this.state.user?.tags.join('+')",
             },
           ],
         },
       ],
     })
     project.simulatorHost.renderer.rerender()
-  }, state)
+  })
   await expect(root).toContainText('Ada x+y')
   const padding = () =>
     root.evaluate((element) => getComputedStyle(element).paddingTop)

@@ -75,35 +75,3 @@ export const CONTEXT_KEYS = [
   'constants',
   'i18n',
 ]
-
-/**
- * In `setup()` (which has no `this`), rewrites `this.<context>` to
- * `<target>.<context>`; arrow functions keep `this`, other functions are
- * skipped. Returns whether anything was rewritten.
- */
-export function rewriteSetupContext(
-  s: MagicString,
-  setupBody: AstNode,
-  target: string,
-): boolean {
-  let rewritten = false
-  walk(setupBody, (node) => {
-    if (
-      node !== setupBody &&
-      (node.type === 'FunctionExpression' ||
-        node.type === 'FunctionDeclaration')
-    ) {
-      return false
-    }
-    if (
-      node.type === 'MemberExpression' &&
-      node.object.type === 'ThisExpression' &&
-      !node.computed &&
-      CONTEXT_KEYS.includes(node.property.name)
-    ) {
-      s.overwrite(node.object.start, node.object.end, target)
-      rewritten = true
-    }
-  })
-  return rewritten
-}

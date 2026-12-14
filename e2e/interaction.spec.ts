@@ -12,7 +12,7 @@ test('selects a node in the canvas and edits it with a setter', {
       props: { text: 'Before' },
     })
   })
-  const button = frame.locator('.lc-page .van-button')
+  const button = frame.locator('.lce-page .van-button')
   await expect(button).toContainText('Before')
 
   // Select by clicking in the canvas
@@ -71,6 +71,6 @@ test('picks a Vant icon with the icon setter', { tag: '@vue' }, async ({
   ).toBe(true)
   await page.locator('.lowcode-icon-list li i.van-icon-plus').click()
   await expect(
-    frame.locator('.lc-page .van-button .van-icon-plus'),
+    frame.locator('.lce-page .van-button .van-icon-plus'),
   ).toBeVisible()
 })

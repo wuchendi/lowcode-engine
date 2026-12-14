@@ -119,9 +119,8 @@ function vueProject(input: FrameworkInput, vue: VueVersion) {
     )
     const { script, usesContext: pageUsesContext } = pageScript({
       root,
-      vue,
       components: template.components,
-      templateUsesContext: template.usesContext,
+      template: template.template,
       contextImport: '../lowcode',
       warn: fileWarn,
     })

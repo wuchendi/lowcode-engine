@@ -7,7 +7,7 @@ import {
   isVue,
   nodesOf,
   openDesigner,
-  pageSelector,
+  PAGE,
   showPanel,
   test,
 } from './designer'
@@ -455,7 +455,7 @@ for (const name of ['Tooltip', 'Popover', 'Popconfirm', 'Dropdown', 'Affix'])
       props: { title: 'title' },
       children: [{ componentName: 'Button', children: 'Child' }],
     })
-    const button = frame.locator(`${pageSelector(runtime)} button`)
+    const button = frame.locator(`${PAGE} button`)
     await settle(page, frame)
     await clearSelection(page)
     const rect = await button.boundingBox()

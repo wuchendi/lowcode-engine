@@ -6,7 +6,7 @@ import {
   generatedFile,
   insert,
   openDesigner,
-  pageSelector,
+  PAGE,
   showPanel,
   test,
   topButton,
@@ -56,7 +56,7 @@ for (const { tag, button, icon, library, file } of MATERIALS) {
       })
       const search = 'button .anticon-search svg path'
       const heart = '.anticon-heart svg path'
-      const canvas = frame.locator(pageSelector(runtime))
+      const canvas = frame.locator(PAGE)
       await expect(canvas.locator(search)).toHaveCount(1)
       await expect(canvas.locator('.anticon-search svg')).toBeVisible()
       await expect(canvas.locator(heart).first()).toBeVisible()
@@ -118,9 +118,7 @@ for (const { tag, button, icon, library, file } of MATERIALS) {
       await page.mouse.move(to.x + to.width - 60, to.y + 60, { steps: 20 })
       await page.mouse.move(to.x + to.width - 60, to.y + 40, { steps: 5 })
       await page.mouse.up()
-      await expect(
-        frame.locator(`${pageSelector(runtime)} .anticon-smile svg`),
-      ).toBeVisible()
+      await expect(frame.locator(`${PAGE} .anticon-smile svg`)).toBeVisible()
       expect(
         await page.evaluate(
           () =>

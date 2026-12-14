@@ -5,7 +5,7 @@ import {
   collectErrors,
   expect,
   openDesigner,
-  pageSelector,
+  PAGE,
   showPanel,
   test,
 } from './designer'
@@ -84,7 +84,7 @@ async function open(page: Page, runtime: Runtime, pin?: string) {
   let ids: string[] = []
   // a pane that gets pinned loads the canvas and its page anew, a bit later
   await expect(async () => {
-    await expect(canvas.locator(pageSelector(runtime))).toBeVisible()
+    await expect(canvas.locator(PAGE)).toBeVisible()
     await clearPage(page)
     ids = await page.evaluate(() => {
       const doc = window.LowCodeEngine.project.currentDocument

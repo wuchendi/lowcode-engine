@@ -9,7 +9,7 @@ import {
   insert,
   isVue,
   openDesigner,
-  pageSelector,
+  PAGE,
   settingsTab,
   showPanel,
   test,
@@ -42,7 +42,7 @@ async function emptyCanvas(
 ) {
   const frame = await openDesigner(page, runtime)
   await clearPage(page)
-  return { frame, root: frame.locator(pageSelector(runtime)) }
+  return { frame, root: frame.locator(PAGE) }
 }
 
 /** Component names of the selected nodes. */

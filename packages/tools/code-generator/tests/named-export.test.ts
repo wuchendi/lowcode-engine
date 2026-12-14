@@ -237,7 +237,7 @@ describe.each(targets)(
 
     it('aliases a name the source code of the page has', async () => {
       const originCode = vue
-        ? "import { Star } from 'elsewhere'\nexport default { created() { Star() } }"
+        ? "import { Star } from 'elsewhere'\nexport default { setup() { Star(); return {} } }"
         : "import { Star } from 'elsewhere';\nexport default function Page(props) {\n  Star();\n}"
       const { page, warnings } = await generate([glyph('Star')], {
         root: { meta: { originCode } },

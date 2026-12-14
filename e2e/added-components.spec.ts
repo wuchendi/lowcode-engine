@@ -8,7 +8,7 @@ import {
   insert,
   nodesOf,
   openDesigner,
-  pageSelector,
+  PAGE,
   shownCode,
   test,
   topButton,
@@ -289,9 +289,7 @@ test('drags the added components in, selects them and generates their code', asy
       let target: Locator | undefined
       if (parent) {
         await insert(page, PARENTS[name] ?? parent.schema)
-        target = frame.locator(
-          `${pageSelector(runtime)} > :not(.lc-container-placeholder)`,
-        )
+        target = frame.locator(`${PAGE} > :not(.lc-container-placeholder)`)
         await expect(target).toHaveCount(1)
         await expect(target).toBeVisible()
       }
@@ -411,10 +409,10 @@ test('drops into empty parents that take no placeholder', {
           ? { componentName: within, props: {}, children: [schema] }
           : schema,
       )
-      const target = frame.locator(`${pageSelector(runtime)} ${element}`)
+      const target = frame.locator(`${PAGE} ${element}`)
       await expect(target).toBeVisible()
       await expect(
-        frame.locator(`${pageSelector(runtime)} .lc-container-placeholder`),
+        frame.locator(`${PAGE} .lc-container-placeholder`),
       ).toHaveCount(0)
 
       // `insert` selects the node
@@ -462,9 +460,10 @@ test('an empty radio or checkbox group shows its options', {
           ],
         },
       })
-      await expect(
-        frame.locator(`${pageSelector(runtime)} ${element} > *`),
-      ).toHaveText(['One', 'Two'])
+      await expect(frame.locator(`${PAGE} ${element} > *`)).toHaveText([
+        'One',
+        'Two',
+      ])
     })
 })
 
@@ -678,7 +677,7 @@ test('drops a button into every layout part', { tag: '@vue' }, async ({
         page,
         within ? { componentName: within, props: {}, children: [part] } : part,
       )
-      const target = frame.locator(`${pageSelector(runtime)} .layout-part`)
+      const target = frame.locator(`${PAGE} .layout-part`)
       await expect(target).toBeVisible()
       await drag(page, button, target)
       await expect

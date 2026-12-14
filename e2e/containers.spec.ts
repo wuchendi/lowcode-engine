@@ -8,7 +8,7 @@ import {
   isVue,
   nodesOf,
   openDesigner,
-  pageSelector,
+  PAGE,
   test,
 } from './designer'
 
@@ -60,7 +60,7 @@ for (const [framework, forms] of Object.entries(FORMS))
       const frame = await openDesigner(page, runtime)
       await clearPage(page)
       await drag(page, root)
-      const form = frame.locator(`${pageSelector(runtime)} ${elements[0]}`)
+      const form = frame.locator(`${PAGE} ${elements[0]}`)
       await expect(form).toBeVisible()
 
       // its snippet has one
@@ -140,7 +140,7 @@ for (const library of ['A', 'El', 'Van'])
     const frame = await openDesigner(page, runtime)
     await clearPage(page)
     await drag(page, root)
-    const tabs = frame.locator(`${pageSelector(runtime)} ${elements[0]}`)
+    const tabs = frame.locator(`${PAGE} ${elements[0]}`)
     const headers = tabs.locator(elements[1])
     const pane = tabs.locator(elements[2] as string)
     // its snippet has two, the first one shows

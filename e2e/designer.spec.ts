@@ -6,7 +6,7 @@ import {
   insert,
   isVue,
   openDesigner,
-  pageSelector,
+  PAGE,
   showPanel,
   test,
   textNode,
@@ -19,7 +19,7 @@ test('loads the designer and renders the sample page', async ({
 }) => {
   const errors = collectErrors(page)
   const frame = await openDesigner(page, runtime)
-  const root = frame.locator(pageSelector(runtime))
+  const root = frame.locator(PAGE)
   // The sample welcome page: its title, its counter state, its buttons
   await expect(root.locator('button')).toHaveText(['点我 +1', /重\s?置/])
   await expect(root).toContainText('欢迎使用低代码引擎')
@@ -67,7 +67,7 @@ test('renders a vant icon with its bundled font', { tag: '@vue' }, async ({
   const frame = await openDesigner(page, runtime)
   await clearPage(page)
   await insert(page, { componentName: 'VanIcon', props: { name: 'star' } })
-  await expect(frame.locator('.lc-page .van-icon-star')).toBeVisible()
+  await expect(frame.locator('.lce-page .van-icon-star')).toBeVisible()
   await expect
     .poll(() =>
       frame.evaluate(async () => {

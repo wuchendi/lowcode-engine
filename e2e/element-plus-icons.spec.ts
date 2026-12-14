@@ -193,7 +193,7 @@ test.describe('Element Plus icons', { tag: '@vue3' }, () => {
     // all different
     expect(new Set(shown.map(({ d }) => d)).size).toBe(3)
     for (const { at, d } of shown)
-      await expectIcon(frame.locator(`.lc-page ${at}`), d)
+      await expectIcon(frame.locator(`.lce-page ${at}`), d)
 
     await preview(page, async (preview) => {
       for (const { at, d } of shown) await expectIcon(preview.locator(at), d)
@@ -218,10 +218,10 @@ test.describe('Element Plus icons', { tag: '@vue3' }, () => {
     for (const { id, prop, at } of picks) {
       const field = await select(page, id, prop)
       await field.locator('.lc-icon-setter-clear').click()
-      await expect(frame.locator(`.lc-page ${at} svg`)).toHaveCount(0)
+      await expect(frame.locator(`.lce-page ${at} svg`)).toHaveCount(0)
       expect((await propOf(page, id, prop)) || undefined).toBeUndefined()
     }
-    await expect(frame.locator('.lc-page .el-button')).toHaveText('Find')
+    await expect(frame.locator('.lce-page .el-button')).toHaveText('Find')
     expect(errors).toEqual([])
     expect([...external]).toEqual([])
   })
@@ -345,7 +345,7 @@ test.describe('Element Plus icons', { tag: '@vue3' }, () => {
     await page.mouse.move(to.x + to.width - 60, to.y + 60, { steps: 20 })
     await page.mouse.move(to.x + to.width - 60, to.y + 40, { steps: 5 })
     await page.mouse.up()
-    const shown = frame.locator('.lc-page')
+    const shown = frame.locator('.lce-page')
     await expectIcon(shown, await drawing(frame, 'StarFilled'))
 
     await page.evaluate(() =>
@@ -375,7 +375,7 @@ test.describe('Element Plus icons', { tag: '@vue3' }, () => {
     const frame = await openDesigner(page, runtime)
     await clearPage(page)
     await drag(page, 'ElMenu')
-    const items = frame.locator('.lc-page .el-menu-item')
+    const items = frame.locator('.lce-page .el-menu-item')
     await expect(items).toHaveText(['菜单一', '菜单二'])
 
     await drag(page, 'ElIcon', items.first())

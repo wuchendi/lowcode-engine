@@ -5,7 +5,7 @@ import {
   collectErrors,
   expect,
   openDesigner,
-  pageSelector,
+  PAGE,
   test,
 } from './designer'
 
@@ -205,7 +205,7 @@ test('edits icons, lists and colors with the setters of the materials', async ({
               .exportSchema('save').props?.[prop],
           { id, prop },
         )
-      const shown = frame.locator(`${pageSelector(runtime)} ${edit.shows}`)
+      const shown = frame.locator(`${PAGE} ${edit.shows}`)
       const field = await fieldOf(page, component, prop)
       if (edit.icon) {
         await pickIcon(field, edit.icon)
