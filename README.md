@@ -62,6 +62,7 @@ Every public package is released under the same version.
 | `@cdlab996/lowcode-utils`                     | `packages/engine/utils`               | utilities                                                                                     |
 | `@cdlab996/lowcode-protocol`                  | `packages/protocol`                   | schema helpers and the data source core (`./data-source`); no dependencies                    |
 | `@cdlab996/lowcode-shared`                    | `packages/shared`                     | job scheduler; `./react`: `observer`, the React bindings of `@vue/reactivity`                 |
+| `@cdlab996/lowcode-renderer-core`             | `packages/renderer/core`              | framework-free runtime the renderers share                                                    |
 | `@cdlab996/lowcode-react-renderer`            | `packages/renderer/react`             | React renderer (`LowCodeReactRenderer`); `./simulator`: React canvas                          |
 | `@cdlab996/lowcode-vue-core`                  | `packages/renderer/vue-core`          | Vue renderer and simulator core                                                               |
 | `@cdlab996/lowcode-vue2`                      | `packages/renderer/vue2`              | Vue 2.7 adapter, renderer and simulator bundles                                               |

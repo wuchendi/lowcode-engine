@@ -94,6 +94,15 @@ const shared = {
   },
 }
 
+/** The framework-free runtime the renderers share (DOM for the CSS). */
+const rendererCore = {
+  test: {
+    name: 'renderer-core',
+    environment: 'jsdom',
+    include: ['packages/renderer/core/tests/**/*.test.ts'],
+  },
+}
+
 /** Node tooling: the material builder and the project scaffold. */
 const tools = {
   test: {
@@ -194,6 +203,7 @@ export default defineConfig({
       ),
       protocol,
       shared,
+      rendererCore,
       project('vue2'),
       project('vue3'),
       plugins,
