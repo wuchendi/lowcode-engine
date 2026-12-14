@@ -1,11 +1,26 @@
 import { reactInitialCode } from '@cdlab996/lowcode-code-generator/source'
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
-import { parse } from 'acorn'
 import MagicString from 'magic-string'
-import type { FunctionEventParams } from '../components/JsEditor/insert'
 import { parseObjectExpression } from '../components/JsEditor/parse'
-import { importName, indentLines, indentOf, parseModule } from './source'
-import type { BlockCode, Framework, SourceResult } from './types'
+import {
+  callOf,
+  declaredIn,
+  fail,
+  functionValue,
+  importName,
+  indentLines,
+  indentOf,
+  isFunction,
+  parseModule,
+  parseProgram,
+  rewrite,
+} from './source'
+import type {
+  BlockCode,
+  Framework,
+  FunctionEventParams,
+  SourceResult,
+} from './types'
 
 const NEW_PAGE_STATE = { text: 'Hello LowCode' }
 
@@ -33,27 +48,6 @@ declare module 'lowcode' {
 }
 `
 
-const lineOf = (code: string, pos: number) =>
-  code.slice(0, pos).split('\n').length
-
-function fail(message: string, code: string, node: { start: number }): never {
-  throw new Error(`${message} (line ${lineOf(code, node.start)})`)
-}
-
-function parseProgram(code: string) {
-  try {
-    return parse(code, { ecmaVersion: 'latest', sourceType: 'module' })
-  } catch (error) {
-    const { pos, loc } = error as { pos?: number; loc?: { line: number } }
-    if (pos !== undefined && code[pos] === '<') {
-      throw new Error(
-        `JSX is not supported (line ${loc?.line}): the page renders its schema, functions are plain JavaScript`,
-      )
-    }
-    throw error
-  }
-}
-
 /** The `export default function Page(props) {}` of the program. */
 function pageFunction(program: any) {
   for (const node of program.body) {
@@ -75,146 +69,6 @@ function requirePage(program: any) {
     )
   }
   return page
-}
-
-const isFunction = (node: any) =>
-  node?.type === 'ArrowFunctionExpression' ||
-  node?.type === 'FunctionExpression'
-
-/** `name(...)` with an identifier callee. */
-const callOf = (node: any, name?: string) =>
-  node?.type === 'CallExpression' &&
-  node.callee.type === 'Identifier' &&
-  (!name || node.callee.name === name)
-
-/** Names a pattern declares. */
-function patternNames(node: any, names: string[] = []): string[] {
-  if (!node) return names
-  switch (node.type) {
-    case 'Identifier':
-      names.push(node.name)
-      break
-    case 'ObjectPattern':
-      for (const prop of node.properties) {
-        patternNames(
-          prop.type === 'RestElement' ? prop.argument : prop.value,
-          names,
-        )
-      }
-      break
-    case 'ArrayPattern':
-      for (const element of node.elements) patternNames(element, names)
-      break
-    case 'RestElement':
-      patternNames(node.argument, names)
-      break
-    case 'AssignmentPattern':
-      patternNames(node.left, names)
-      break
-  }
-  return names
-}
-
-/** Names declared in a function (its parameters and body, not nested functions). */
-function declaredIn(fn: any) {
-  const names = new Set<string>()
-  for (const param of fn.params)
-    patternNames(param).forEach((n) => names.add(n))
-  const visit = (node: any) => {
-    if (!node || typeof node.type !== 'string') return
-    if (node.type === 'VariableDeclaration') {
-      for (const d of node.declarations)
-        patternNames(d.id).forEach((n) => names.add(n))
-    } else if (
-      node.type === 'FunctionDeclaration' ||
-      node.type === 'ClassDeclaration'
-    ) {
-      if (node.id) names.add(node.id.name)
-      return
-    } else if (node.type === 'CatchClause' && node.param) {
-      patternNames(node.param).forEach((n) => names.add(n))
-    }
-    if (isFunction(node)) return
-    for (const key of Object.keys(node)) {
-      const child = node[key]
-      if (Array.isArray(child)) child.forEach(visit)
-      else if (child && typeof child.type === 'string') visit(child)
-    }
-  }
-  visit(fn.body)
-  return names
-}
-
-/**
- * Rewrites the references to page names inside `fn` (`state` -> `this.state`),
- * leaving the names its scopes declare.
- */
-function rewrite(
-  s: MagicString,
-  fn: any,
-  pageNames: Map<string, string>,
-  outer = new Set<string>(),
-) {
-  const shadowed = new Set([...outer, ...declaredIn(fn)])
-  const visit = (node: any, parent: any) => {
-    if (!node || typeof node.type !== 'string') return
-    if (isFunction(node) || node.type === 'FunctionDeclaration') {
-      if (node !== fn) {
-        rewrite(s, node, pageNames, shadowed)
-        return
-      }
-    }
-    if (
-      node.type === 'Identifier' &&
-      pageNames.has(node.name) &&
-      !shadowed.has(node.name)
-    ) {
-      const target = pageNames.get(node.name)!
-      if (
-        parent?.type === 'Property' &&
-        parent.shorthand &&
-        parent.value === node
-      ) {
-        s.overwrite(node.start, node.end, `${node.name}: ${target}`)
-      } else if (
-        !(
-          parent?.type === 'MemberExpression' &&
-          parent.property === node &&
-          !parent.computed
-        ) &&
-        !(
-          parent?.type === 'Property' &&
-          parent.key === node &&
-          !parent.computed
-        ) &&
-        !(parent?.type === 'MethodDefinition' && parent.key === node)
-      ) {
-        s.overwrite(node.start, node.end, target)
-      }
-      return
-    }
-    for (const key of Object.keys(node)) {
-      if (key === 'parent') continue
-      const child = node[key]
-      if (Array.isArray(child)) child.forEach((c) => visit(c, node))
-      else if (child && typeof child.type === 'string') visit(child, node)
-    }
-  }
-  visit(fn.body, fn)
-}
-
-/** A function node as a function expression source (`function (a) {}`). */
-function functionValue(s: MagicString, node: any) {
-  if (node.type !== 'ArrowFunctionExpression')
-    return s.slice(node.start, node.end)
-  const params = node.params.length
-    ? s.slice(node.params[0].start, node.params[node.params.length - 1].end)
-    : ''
-  const body =
-    node.body.type === 'BlockStatement'
-      ? s.slice(node.body.start, node.body.end)
-      : `{ return ${s.slice(node.body.start, node.body.end)} }`
-  return `${node.async ? 'async ' : ''}function (${params}) ${body}`
 }
 
 function transform(_id: string, code: string): SourceResult {

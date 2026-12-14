@@ -26,6 +26,7 @@ export type {
   MaterialPackage,
   VueVersion,
 } from './types'
+export { vueInitialCode } from './vue/initial-code'
 export { toZip } from './zip'
 
 /**

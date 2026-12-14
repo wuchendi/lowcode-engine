@@ -7,16 +7,12 @@ const root = {
   componentName: 'Page',
   state: { count: 1 },
   methods: { submit: { type: 'JSFunction', value: 'function () {}' } },
-  meta: { setupBindings: { state: { list: [] }, methods: ['load', 'submit'] } },
 } as unknown as IPublicTypeRootSchema
 
 describe('root bindings', () => {
-  it('merges the state of the schema and of setup()', () => {
-    expect(rootState(root)).toEqual({ count: 1, list: [] })
-  })
-
-  it('lists the methods of the schema and of setup() once', () => {
-    expect(rootMethods(root)).toEqual(['submit', 'load'])
+  it('reads the state and the methods of the schema', () => {
+    expect(rootState(root)).toEqual({ count: 1 })
+    expect(rootMethods(root)).toEqual(['submit'])
   })
 
   it('reads nothing from a missing root', () => {

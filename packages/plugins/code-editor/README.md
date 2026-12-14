@@ -96,14 +96,22 @@ export default function Page(props) {
 `vue2` / `vue3` select the Vue and vue-router declarations of the editor
 (Vue 2.7 + vue-router 3, or Vue 3 + vue-router 5); they load on demand.
 
-New pages start with the Composition API (`setup()`); pages written with the
-Options API keep it. The bindings returned by `setup()` are saved in
-`meta.setupBindings` (`{ state, methods }`), so the designer's binding
-dialogs list them. They are read statically: names returned by an object
-literal at the end of `setup()`; functions are methods, other values state,
-with their initial value when it is a literal (`ref(1)`,
-`reactive({ ... })`). Event handlers created from the designer go into
-`setup()` and its returned object (or into `methods` for the Options API).
+A page is written with the Composition API and read into the schema on
+save; the Options API is refused:
+
+| Source                                                         | Schema                                                                                 |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `const x = ref(literal)`                                       | `state.x`; `x.value` is `this.state.x`                                                 |
+| `const x = reactive({ ... })`                                  | `state.x`; `x.y` is `this.state.x.y`                                                   |
+| `const x = computed(fn)`                                       | `computed.x`; `x.value` is `this.x`                                                    |
+| `watch(source, handler, options)`                              | an entry of `watch`                                                                    |
+| function declarations                                          | `methods`                                                                              |
+| `onMounted`, `onUpdated`, `onBeforeUnmount`, `onErrorCaptured` | `componentDidMount`, `componentDidUpdate`, `componentWillUnmount`, `componentDidCatch` |
+| `props: [...]` or `props: { ... }`                             | `meta.props`; `props.x` is `this.props.x`                                              |
+| `usePage()` members                                            | `this.<member>`                                                                        |
+
+A page saved without source is written back in this form. Event handlers
+created from the designer go into `setup()` and its returned object.
 
 ## License
 

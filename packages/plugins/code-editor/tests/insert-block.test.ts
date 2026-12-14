@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
-import type { BlockCode, FrameworkName } from '../src/frameworks'
+import type { BlockCode } from '../src/frameworks'
 import { getFramework } from '../src/frameworks'
 
 // The editor's declarations: a virtual module of the build
@@ -34,27 +34,6 @@ function expectOnlyAdditions(before: string, after: string) {
 
 const readReact = (code: string) => react.transform('page', code, {})
 const readVue = (code: string) => vue.transform('page', code, vue.globals)
-const bindings = (code: string) => readVue(code).meta?.setupBindings as any
-
-/** Runs the setup() of a transformed Vue page, `reactive` as is. */
-function runSetup(code: string, cache: Record<string, unknown> = {}) {
-  const { lifeCycles } = readVue(code) as any
-  const scope = {
-    Vue: {
-      reactive: (value: unknown) => value,
-      ref: (value: unknown) => ({ value }),
-      defineComponent: (value: unknown) => value,
-    },
-  }
-  const exports = lifeCycles.initModule
-    ? new Function(`return ${lifeCycles.initModule.value}`)()(cache, scope)
-    : {}
-  const setup = new Function(
-    ...Object.keys(exports),
-    `return (${lifeCycles.setup.value})`,
-  )(...Object.values(exports))
-  return setup()
-}
 
 describe('insertBlock: React', () => {
   it('extends the state object and appends the functions', () => {
@@ -251,7 +230,7 @@ export default defineComponent({
   setup() {
     const count = ref(0);
 
-    // What the page reads
+    // What templates read
     return { count };
   },
 });
@@ -277,147 +256,64 @@ export default defineComponent({
       searchInput('');
     }
 
-    // What the page reads
+    // What templates read
     return { count, search, searchInput, searchSubmit };
   },
 });
 `)
-    expect(bindings(after)).toEqual({
-      state: { count: 0, search: { keyword: '' } },
-      methods: ['searchInput', 'searchSubmit'],
+    const { state, methods } = readVue(after)
+    expect(state).toEqual({ count: 0, search: { keyword: '' } })
+    expect(methods.searchInput).toEqual({
+      type: 'JSFunction',
+      value:
+        'function searchInput(keyword) {\n      this.state.search.keyword = keyword;\n    }',
     })
   })
 
   it.each([
     ['a new page', vue.initialCode({ componentName: 'Page' } as never)],
     ['a page with setup()', setupPage],
-    ['an options object', 'export default {}'],
     ['one line', "export default { name: 'page', setup() { return {} } }"],
-    [
-      'a multi-line return',
-      'export default {\n  setup() {\n    const a = 1 // one\n    return {\n      a, // one\n    }\n  },\n}',
-    ],
     [
       'an arrow function',
       'export default {\n  setup: () => {\n    return { }\n  }\n}',
     ],
     [
-      'a spread return',
-      'export default {\n  setup() {\n    const a = {}\n    return { ...a }\n  }\n}',
-    ],
-    [
-      'a missing semicolon',
-      'export default {\n  setup() {\n    const a = 1\n    return { a }\n  }\n}',
-    ],
-    [
-      'a default import',
-      "import Vue from 'vue'\nexport default { setup() { return {} } }",
-    ],
-    [
-      'a namespace import',
-      "import * as V from 'vue'\nexport default { setup() { return {} } }",
+      'no return',
+      "import { ref } from 'vue'\nexport default {\n  setup() {\n    const a = ref(1)\n  }\n}",
     ],
     [
       'an alias',
       "import { reactive as box, defineComponent } from 'vue'\nexport default defineComponent({ setup() { return {} } })",
-    ],
-    [
-      'another reactive',
-      'const reactive = 1\nexport default { setup() { return { reactive } } }',
     ],
   ])('inserts into %s, twice', (_name, code) => {
     const once = vue.insertBlock(code, 'search', vueBlock('search'))
     const twice = vue.insertBlock(once, 'search2', vueBlock('search2'))
     expectOnlyAdditions(code, once)
     expectOnlyAdditions(once, twice)
-    const result = runSetup(twice)
-    expect(result).toMatchObject({
+    const { state, methods } = readVue(twice)
+    expect(state).toMatchObject({
       search: { keyword: '' },
       search2: { keyword: '' },
     })
-    result.search2Input('x')
-    expect(result.search2.keyword).toBe('x')
-    expect(result.search.keyword).toBe('')
-    expect(result.searchSubmit).toBeTypeOf('function')
-  })
-
-  it('imports reactive under its own name once', () => {
-    const once = vue.insertBlock(
-      "import { reactive as box } from 'vue'\nexport default { setup() { return {} } }",
-      'search',
-      vueBlock('search'),
-    )
-    expect(once).toContain('const search = box({')
-    expect(once.match(/reactive/g)).toHaveLength(1)
-  })
-
-  it('adds setup() to an Options API page, its data and methods stay', () => {
-    const code = `import { defineComponent } from 'vue';
-
-export default defineComponent({
-  // The data
-  data: () => ({
-    text: 'a',
-  }),
-  methods: {
-    save() {},
-  }, // last
-})
-`
-    const after = vue.insertBlock(code, 'search', vueBlock('search'))
-    expectOnlyAdditions(code, after)
-    const { state, methods, lifeCycles } = readVue(after)
-    expect(state).toEqual({ text: 'a' })
-    expect(Object.keys(methods)).toEqual(['save'])
-    expect(lifeCycles).toHaveProperty('setup')
-    expect(Object.keys(runSetup(after))).toEqual([
-      'search',
-      'searchInput',
-      'searchSubmit',
-    ])
-  })
-
-  it('gives the canvas the new imports of a page it has run', () => {
-    const cache = {}
-    runSetup(setupPage, cache)
-    const after = vue.insertBlock(setupPage, 'search', vueBlock('search'))
-    expect(runSetup(after, cache).search).toEqual({ keyword: '' })
-  })
-
-  it.each([
-    ['a syntax error', 'export default {', /\(\d+:\d+\)/],
-    ['no component', 'const a = 1', /export default defineComponent/],
-    [
-      'a component function',
-      'export default defineComponent(() => {})',
-      /export default defineComponent/,
-    ],
-    [
-      'a render function',
-      'export default {\n  setup() {\n    return () => null\n  }\n}',
-      /setup\(\).*return.*line/,
-    ],
-    ['no return', 'export default { setup() {} }', /setup\(\).*return/],
-    [
-      'another return',
-      'export default { setup(p) { if (p.a) { return {} }\n return { p } } }',
-      /setup\(\).*return/,
-    ],
-    [
-      'a setup defined elsewhere',
-      'function setup() {}\nexport default { setup }',
-      /setup\(\)/,
-    ],
-    ['spread options', 'const a = {}\nexport default { ...a }', /spread/i],
-  ])('refuses %s', (_name, code, message) => {
-    expect(() => vue.insertBlock(code, 'search', vueBlock('search'))).toThrow(
-      message,
+    expect(Object.keys(methods)).toEqual(
+      expect.arrayContaining(['searchInput', 'search2Submit']),
     )
   })
 
-  it.each(['vue2', 'vue3'] as FrameworkName[])('is there for %s', (name) => {
-    expect(
-      getFramework(name).insertBlock(setupPage, 'a', vueBlock('a')),
-    ).toContain('const a = reactive({')
+  it('refuses a name of setup()', () => {
+    expect(() =>
+      vue.insertBlock(setupPage, 'count', vueBlock('count')),
+    ).toThrow(/already a name/)
+  })
+
+  it('refuses a page without setup()', () => {
+    expect(() =>
+      vue.insertBlock(
+        'export default { data: () => ({}) }',
+        'search',
+        vueBlock('search'),
+      ),
+    ).toThrow(/setup\(\)/)
   })
 })

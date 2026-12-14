@@ -1,12 +1,21 @@
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
-import type { FunctionEventParams } from '../components/JsEditor/insert'
 import type { ExtraLib } from '../components/JsEditor/types'
+
+/** An event handler the designer adds to the page code. */
+export interface FunctionEventParams {
+  functionName: string
+  /** Function source, as method shorthand (`name(args) {}`). */
+  template?: string
+}
 
 /** What the code of a page saves into its root schema. */
 export interface SourceResult {
   state: NonNullable<IPublicTypeRootSchema['state']>
   methods: NonNullable<IPublicTypeRootSchema['methods']>
   lifeCycles: NonNullable<IPublicTypeRootSchema['lifeCycles']>
+  /** Computed values and watchers (Vue). */
+  computed?: NonNullable<IPublicTypeRootSchema['computed']>
+  watch?: NonNullable<IPublicTypeRootSchema['watch']>
   /** Extra `meta` entries (`undefined` removes one). */
   meta?: Record<string, unknown>
 }

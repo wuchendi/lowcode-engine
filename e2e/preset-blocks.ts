@@ -22,15 +22,7 @@ export function pageState(page: Page) {
     return {
       nodes: (root.children ?? []).length as number,
       code: (root.meta?.originCode ?? '') as string,
-      methods: Object.keys({
-        ...root.methods,
-        ...Object.fromEntries(
-          (root.meta?.setupBindings?.methods ?? []).map((name: string) => [
-            name,
-            1,
-          ]),
-        ),
-      }),
+      methods: Object.keys(root.methods ?? {}),
     }
   })
 }
