@@ -29,7 +29,7 @@ test('switches between the runtimes, each with its own project', {
     const doc = window.LowCodeEngine.project.currentDocument
     doc.insertNode(doc.root, { componentName: 'VanButton', props: { text } })
   }, MARK)
-  await expect(vue.locator('.lc-page')).toContainText(MARK)
+  await expect(vue.locator('.lce-page')).toContainText(MARK)
 
   // The switch saves the Vue 3 project
   const react = await switchTo(page, 'React', '.lce-page')
@@ -41,10 +41,10 @@ test('switches between the runtimes, each with its own project', {
     ),
   ).toBe('undefined')
 
-  const vue2 = await switchTo(page, 'Vue 2.7', '.lc-page')
+  const vue2 = await switchTo(page, 'Vue 2.7', '.lce-page')
   expect(await vue2.evaluate(() => window.Vue?.version)).toMatch(/^2\./)
 
-  const back = await switchTo(page, 'Vue 3', '.lc-page')
-  await expect(back.locator('.lc-page')).toContainText(MARK)
+  const back = await switchTo(page, 'Vue 3', '.lce-page')
+  await expect(back.locator('.lce-page')).toContainText(MARK)
   expect(errors).toEqual([])
 })

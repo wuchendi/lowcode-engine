@@ -129,16 +129,16 @@ describe('generateProject (Vue 3)', async () => {
   })
 
   it('renders the node tree as a template', () => {
-    expect(home).toContain('<div class="lc-page home" style="height: 100%">')
+    expect(home).toContain('<div class="lce-page home" style="height: 100%">')
     expect(home).toMatch(
-      /<VanButton[^>]*type="primary"[^>]*:round="true"[^>]*:text="text"/,
+      /<VanButton[^>]*type="primary"[^>]*:round="true"[^>]*:text="state.text"/,
     )
     expect(home).toContain(
       '@click="(...args) => onClick(...args, { &quot;testKey&quot;: 123 })"',
     )
     expect(home).toContain('Click &quot;me&quot; &lt;now>')
     expect(home).toMatch(
-      /<template v-for="\(row, i\) in \(Array\.isArray\(list\) \? list : \[\]\)" :key="i">\s*<div v-if="visible">/,
+      /<template v-for="\(row, i\) in \(Array\.isArray\(state\.list\) \? state\.list : \[\]\)" :key="i">\s*<div v-if="state\.visible">/,
     )
     expect(home).toContain('{{ row.name }}')
     expect(home).toMatch(
@@ -154,20 +154,29 @@ describe('generateProject (Vue 3)', async () => {
     )
     expect(home).toContain("import Card from '../components/card.vue'")
     expect(home).toMatch(/components: \{ VanButton, VanTabs, Card \}/)
-    expect(home).toContain("import { createPageContext } from '../lowcode'")
-    expect(home).toContain('mixins: [lowcode.mixin]')
-    expect(home).toContain('lowcode.dataSourceMap.info.load()')
-    expect(home).not.toContain('this.dataSourceMap')
+    expect(home).toContain("import { usePage } from '../lowcode'")
+    expect(home).not.toContain("from 'lowcode'")
+    // One page per component: the source's usePage() is the page
+    expect(home).toMatch(
+      /setup\(props\) \{\n    const page = usePage\(\{ state: \['text', 'visible', 'list'\], dataSource: \[/,
+    )
+    expect(home).toContain('const { dataSourceMap } = page;')
+    expect(home).toContain('page.bind({ text, visible, list });\n    return {')
+    expect(home).toContain(
+      'return { text, visible, list, onClick, state: page.state, i18n: page.i18n };',
+    )
     expect(home).toContain('<style>\nbody { margin: 0; }\n</style>')
   })
 
-  it('generates an Options API component without source code', () => {
+  it('writes a component without source code from its schema', () => {
     const about = files['src/pages/about.vue']
-    expect(about).toMatch(/data\(\) \{\s*return \{ count: 1 \}/)
-    expect(about).toContain('add: function () { this.count += 1 }')
-    expect(about).toContain(
-      'mounted: function () { console.log(this.utils.format(this.count)) }',
+    expect(about).toContain('const { utils } = page;')
+    expect(about).toContain('const count = ref(1);')
+    expect(about).toMatch(/function add\(\) \{\s*count\.value \+= 1/)
+    expect(about).toMatch(
+      /onMounted\(\(\) => \{\s*console\.log\(utils\.format\(count\.value\)\)/,
     )
+    expect(about).toContain('{{ state.count }}')
     // Vue's template compiler rejects function expressions as handlers
     expect(about).toContain('@click="() => { add() }"')
   })

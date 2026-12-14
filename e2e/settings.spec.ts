@@ -6,7 +6,7 @@ import {
   insert,
   isVue,
   openDesigner,
-  pageSelector,
+  PAGE,
   test,
 } from './designer'
 import {
@@ -77,7 +77,7 @@ test('clicking components on the canvas changes nothing', async ({
       children: [snippet.schema],
     })
   }
-  const root = frame.locator(pageSelector(runtime))
+  const root = frame.locator(PAGE)
   await expect(root.locator('.e2e-h2 h2')).toBeVisible()
   await page.waitForTimeout(1200)
   await page.evaluate(() =>
@@ -109,7 +109,7 @@ test('one undo reverts an edit, another node selected since', async ({
   const button = isVue(runtime) ? 'VanButton' : 'Button'
   const snippet = (await allSnippets(page)).find(({ name }) => name === button)
   await insert(page, snippet!.schema)
-  const root = frame.locator(pageSelector(runtime))
+  const root = frame.locator(PAGE)
   const title = root.locator('h2')
   await expect(title).toHaveText('Before')
   await title.click()

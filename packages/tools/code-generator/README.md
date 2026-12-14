@@ -86,14 +86,18 @@ and the designer plugin use.
 - `src/pages/<fileName>.vue` per `Page` root and `src/components/<fileName>.vue`
   per `Block` / `Component` root. The template mirrors the renderer
   (`condition`, `loop` / `loopArgs`, slots, events, i18n texts); the script is
-  the source panel's code (`meta.originCode`) with the component imports
-  added, or an Options API component from `state` / `methods` / `lifeCycles`;
-  the root `css` becomes a `<style>` block.
-- `src/lowcode/`, when a page uses them: data sources (`fetch`, `jsonp`),
-  `utils`, `constants` and `i18n`, given to each page through a mixin
-  (`this.dataSourceMap`, ...); in `setup()`, `this.<context>` is rewritten to
-  the page's `lowcode` object. `data-source.js` is the data source core of
-  `@cdlab996/lowcode-protocol` (the renderer's), `index.js` the page context
+  the source panel's Composition API code (`meta.originCode`), or the code
+  written from the schema (`state`, `computed`, `watch`, `methods`,
+  `lifeCycles`, `meta.props`), with the component imports added; the root
+  `css` becomes a `<style>` block.
+- `setup()` creates the page with `usePage` of `src/lowcode`: its data
+  sources, `state` (the data source results and, bound before the `return`,
+  the refs and reactive objects), `setState`, `props` and the context
+  (`dataSourceMap`, `reloadDataSource`, `utils`, `constants`, `i18n`). The
+  source's `usePage()` is that page; the page names the template reads
+  (`state.x`, `i18n(...)`) are returned.
+- `src/lowcode/`, when a page uses it: `data-source.js` is the data source
+  core of `@cdlab996/lowcode-protocol` (the renderer's), `index.js` the page
   over it, `project.js` the project's utils, constants and messages.
 - `v-loading`, which the designer canvas gets from the material libraries, is
   registered in `src/main.js` from Element UI (Vue 2.7) or Element Plus

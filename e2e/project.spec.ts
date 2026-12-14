@@ -9,7 +9,7 @@ import {
   insert,
   isVue,
   openDesigner,
-  pageSelector,
+  PAGE,
   showPanel,
   test,
   textNode,
@@ -27,7 +27,7 @@ test('exports a project and imports it into an empty designer', async ({
   const frame = await openDesigner(design, runtime)
   await clearPage(design)
   await insert(design, textNode(runtime, MARK))
-  await expect(frame.locator(pageSelector(runtime))).toContainText(MARK)
+  await expect(frame.locator(PAGE)).toContainText(MARK)
   const [download] = await Promise.all([
     design.waitForEvent('download'),
     topButton(design, '导出').click(),
@@ -55,7 +55,7 @@ test('exports a project and imports it into an empty designer', async ({
     dialogButton(page, '确定').click(),
   ])
   const imported = await openDesigner(page, runtime)
-  await expect(imported.locator(pageSelector(runtime))).toContainText(MARK)
+  await expect(imported.locator(PAGE)).toContainText(MARK)
   await context.close()
 })
 
@@ -113,7 +113,7 @@ test('keeps the utils and constants of an imported project', async ({
     dialogButton(page, '确定').click(),
   ])
   const frame = await openDesigner(page, runtime)
-  await expect(frame.locator(pageSelector(runtime))).toContainText('Kept!')
+  await expect(frame.locator(PAGE)).toContainText('Kept!')
 
   // The preview saves the project first
   const [preview] = await Promise.all([
@@ -155,7 +155,7 @@ test('previews the current page', async ({ page, runtime }) => {
   const frame = await openDesigner(page, runtime)
   await clearPage(page)
   await insert(page, textNode(runtime, MARK))
-  await expect(frame.locator(pageSelector(runtime))).toContainText(MARK)
+  await expect(frame.locator(PAGE)).toContainText(MARK)
   const [preview] = await Promise.all([
     page.waitForEvent('popup'),
     topButton(page, '预览').click(),

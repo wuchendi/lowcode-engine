@@ -33,8 +33,6 @@ export interface TemplateResult {
   template: string
   /** Components the template uses, by tag. */
   components: Map<string, ResolvedComponent>
-  /** Whether the template uses the page context (i18n, utils, ...). */
-  usesContext: boolean
   /** Directives the generated app registers (see `APP_DIRECTIVES`). */
   directives: Set<string>
 }
@@ -66,8 +64,6 @@ const RESERVED_TAG = new Set(
   ).split(','),
 )
 const BUILTIN_DIRECTIVES = ['v-show', 'v-html', 'v-text', 'v-model', 'v-once']
-const CONTEXT_REFERENCE =
-  /\b(i18n|utils|constants|dataSourceMap|reloadDataSource)\b/
 /** `this.<method>.apply(...)` handlers written by the event binding dialog. */
 export const BOUND_HANDLER =
   /^function\s*\(\s*\)\s*\{\s*return\s+this\.([\w$]+)\.apply\(\s*this\s*,\s*Array\.prototype\.slice\.call\(\s*arguments\s*\)\.concat\(\[([\s\S]*)\]\)\s*\)\s*;?\s*\}$/
@@ -104,7 +100,6 @@ const inline = (lines: string[]) => lines.map((line) => line.trim()).join('')
 
 export class TemplateBuilder {
   private readonly components = new Map<string, ResolvedComponent>()
-  private usesContext = false
   private readonly directives = new Set<string>()
 
   constructor(
@@ -119,18 +114,14 @@ export class TemplateBuilder {
       this.warn(`Expression "${code}" does not parse; kept as is`)
       return code
     }
-    if (CONTEXT_REFERENCE.test(result)) this.usesContext = true
     return result
   }
 
   private value(value: unknown) {
-    const code = toCode(value, {
+    return toCode(value, {
       expression: (code) => this.expr(code),
       fn: (code) => this.expr(code),
     })
-    if (isI18nData(value) || CONTEXT_REFERENCE.test(code))
-      this.usesContext = true
-    return code
   }
 
   private resolve(componentName: string) {
@@ -347,7 +338,7 @@ export class TemplateBuilder {
     const children = this.children(root.children, 2)
     let body: string
     if (root.componentName === 'Page') {
-      const className = ['lc-page', root.props?.className]
+      const className = ['lce-page', root.props?.className]
         .filter((c) => typeof c === 'string' && c)
         .join(' ')
       const open = `<div class="${className}" style="height: 100%">`
@@ -373,7 +364,6 @@ export class TemplateBuilder {
     return {
       template: `<template>\n${body}\n</template>`,
       components: this.components,
-      usesContext: this.usesContext,
       directives: this.directives,
     }
   }

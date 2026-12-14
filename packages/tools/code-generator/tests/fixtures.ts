@@ -16,9 +16,11 @@ export const packages: MaterialPackage[] = [
 ]
 
 const homeCode = `import { defineComponent, onMounted, ref } from 'vue';
+import { usePage } from 'lowcode';
 
 export default defineComponent({
   setup() {
+    const { dataSourceMap } = usePage();
     const text = ref('outer');
     const visible = ref(true);
     const list = ref([{ name: 'a' }]);
@@ -28,7 +30,7 @@ export default defineComponent({
     }
 
     onMounted(() => {
-      this.dataSourceMap.info.load();
+      dataSourceMap.info.load();
     });
 
     return { text, visible, list, onClick };
@@ -90,7 +92,7 @@ export const project = {
           props: {
             type: 'primary',
             round: true,
-            text: { type: 'JSExpression', value: 'this.text' },
+            text: { type: 'JSExpression', value: 'this.state.text' },
             onClick: {
               type: 'JSFunction',
               value:
@@ -102,8 +104,8 @@ export const project = {
         {
           componentName: 'div',
           id: 'row',
-          condition: { type: 'JSExpression', value: 'this.visible' },
-          loop: { type: 'JSExpression', value: 'this.list' },
+          condition: { type: 'JSExpression', value: 'this.state.visible' },
+          loop: { type: 'JSExpression', value: 'this.state.list' },
           loopArgs: ['row', 'i'],
           children: [
             {
@@ -146,12 +148,16 @@ export const project = {
       id: 'about',
       state: { count: 1 },
       methods: {
-        add: { type: 'JSFunction', value: 'function () { this.count += 1 }' },
+        add: {
+          type: 'JSFunction',
+          value: 'function () { this.state.count += 1 }',
+        },
       },
       lifeCycles: {
         componentDidMount: {
           type: 'JSFunction',
-          value: 'function () { console.log(this.utils.format(this.count)) }',
+          value:
+            'function () { console.log(this.utils.format(this.state.count)) }',
         },
       },
       children: [
@@ -164,7 +170,7 @@ export const project = {
               value: 'function () { this.add() }',
             },
           },
-          children: { type: 'JSExpression', value: 'this.count' },
+          children: { type: 'JSExpression', value: 'this.state.count' },
         },
       ],
     },

@@ -286,7 +286,7 @@ test.describe('Vue 3 setters', { tag: '@vue3' }, () => {
       })
     await expect
       .poll(() =>
-        frame.locator('.lc-page .van-button').evaluate((el) => el.clientWidth),
+        frame.locator('.lce-page .van-button').evaluate((el) => el.clientWidth),
       )
       .toBeGreaterThanOrEqual(118)
   })

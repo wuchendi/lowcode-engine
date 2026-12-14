@@ -1,4 +1,4 @@
-import { isVue, openDesigner, pageSelector, test } from './designer'
+import { isVue, openDesigner, PAGE, test } from './designer'
 import { expectSnippetsRender } from './snippets'
 
 test('renders the snippet of every material component', async ({
@@ -9,7 +9,7 @@ test('renders the snippet of every material component', async ({
   test.setTimeout((vue ? 20 : 10) * 60_000)
   await expectSnippetsRender(page, {
     open: () => openDesigner(page, runtime),
-    pageSelector: pageSelector(runtime),
+    pageSelector: PAGE,
     groups: vue
       ? ['Element 组件', 'Vant 组件', 'Ant Design 组件']
       : ['Ant Design 组件'],

@@ -4,7 +4,7 @@ import {
   collectErrors,
   expect,
   openDesigner,
-  pageSelector,
+  PAGE,
   showPanel,
   test,
   textNode,
@@ -58,7 +58,7 @@ async function editSecondPage(page: Page, runtime: Runtime) {
 }
 
 const canvas = (page: Page, runtime: Runtime) =>
-  page.frameLocator(FRAME).locator(pageSelector(runtime))
+  page.frameLocator(FRAME).locator(PAGE)
 
 const undoButton = (page: Page) =>
   page.locator('.lowcode-plugin-undo-redo button').first()
