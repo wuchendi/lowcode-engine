@@ -108,7 +108,11 @@ playwright install chromium`, or the
   from reactive state; anything else is a plain getter. A getter never
   writes state. Effects run synchronously; the history and every React
   render are queued with `queueJob` of `@cdlab996/lowcode-shared` and run
-  once per microtask, so tests await `nextTick()` after a change. React
+  once per microtask, so tests await `nextTick()` after a change. The
+  history stores the root `node.snapshot`, a serialized schema shared with
+  the unchanged subtrees, so a snapshot is never mutated; undo and redo
+  apply the difference by node id and keep the instances of the nodes that
+  stay. React
   components become observers with `observer(Component)`
   (`@cdlab996/lowcode-shared/react`; a class is changed in place after its
   declaration). The canvas frame has its own copy of `@vue/reactivity`: it

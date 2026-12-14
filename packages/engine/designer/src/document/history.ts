@@ -9,13 +9,12 @@ import type {
 import { Logger } from '@cdlab996/lowcode-utils'
 import { ReactiveEffect } from '@vue/reactivity'
 import type { IDocumentModel } from '../designer'
+import { same } from './snapshot'
 
 const logger = new Logger({ level: 'warn', bizName: 'history' })
 
-export interface Serialization<K = IPublicTypeNodeSchema, T = string> {
-  serialize(data: K): T
-  unserialize(data: T): K
-}
+/** The number of records kept */
+const LIMIT = 100
 
 export interface IHistory extends IPublicModelHistory {
   onStateChange(func: () => any): IPublicTypeDisposable
@@ -31,25 +30,12 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
 
   private emitter: IEventBus = createModuleEventBus('History')
 
-  private currentSerialization: Serialization<T, string> = {
-    serialize(data: T): string {
-      return JSON.stringify(data)
-    },
-    unserialize(data: string) {
-      return JSON.parse(data)
-    },
-  }
-
-  get hotData() {
-    this.record()
-    return this.session.data
-  }
-
   private timeGap: number = 1000
 
   /**
    * Tracks the data; a change queues one record per microtask, so a burst
-   * of changes is exported and serialized once.
+   * of changes is read once. The data is stored as it is: it must not be
+   * mutated afterwards.
    */
   private readonly effect: ReactiveEffect<T | null>
 
@@ -77,31 +63,34 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
   }
 
   private log(data: T) {
-    const log = this.currentSerialization.serialize(data)
-
     // do not record unchanged data
-    if (this.session.data === log) {
+    if (same(this.session.data, data)) {
       return
     }
 
     if (this.session.isActive()) {
-      this.session.log(log)
+      this.session.log(data)
     } else {
       this.session.end()
       const lastState = this.state()
       const cursor = this.session.cursor + 1
-      const session = new Session(cursor, log, this.timeGap)
+      const session = new Session(cursor, data, this.timeGap)
       this.session = session
       this.records.splice(cursor, this.records.length - cursor, session)
+      const drop = this.records.length - LIMIT
+      if (drop > 0) {
+        this.records.splice(0, drop)
+        this.records.forEach((record, i) => {
+          record.cursor = i
+        })
+        // A save point that falls off is never reached again
+        this.point -= drop
+      }
       const currentState = this.state()
       if (currentState !== lastState) {
         this.emitter.emit('statechange', currentState)
       }
     }
-  }
-
-  setSerialization(serialization: Serialization<T, string>) {
-    this.currentSerialization = serialization
   }
 
   isSavePoint(): boolean {
@@ -128,11 +117,10 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
     }
 
     const session = this.records[cursor]
-    const hotData = session.data
 
     try {
-      this.redoer(this.currentSerialization.unserialize(hotData))
-      this.emitter.emit('cursor', hotData)
+      this.redoer(session.data)
+      this.emitter.emit('cursor', session.data)
     } catch (e) /* istanbul ignore next */ {
       logger.error(e)
     }
@@ -257,7 +245,7 @@ export class Session {
   }
 
   constructor(
-    readonly cursor: number,
+    public cursor: number,
     data: any,
     private timeGap: number = 1000,
   ) {

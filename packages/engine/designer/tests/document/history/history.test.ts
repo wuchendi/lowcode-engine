@@ -59,7 +59,11 @@ describe('History', () => {
       data: 1,
       children: [{ data: 2, children: [] }],
     })
-    expect(history.hotData).toMatchSnapshot()
+    // @ts-expect-error
+    expect(history.session.data).toEqual({
+      data: 1,
+      children: [{ data: 2, children: [] }],
+    })
     // @ts-expect-error
     expect(history.session.cursor).toBe(0)
     // @ts-expect-error
@@ -73,7 +77,11 @@ describe('History', () => {
       data: 3,
       children: [{ data: 2, children: [] }],
     })
-    expect(history.hotData).toMatchSnapshot()
+    // @ts-expect-error
+    expect(history.session.data).toEqual({
+      data: 3,
+      children: [{ data: 2, children: [] }],
+    })
     // @ts-expect-error
     expect(history.session.cursor).toBe(0)
     // @ts-expect-error
@@ -88,20 +96,15 @@ describe('History', () => {
       data: 5,
       children: [{ data: 2, children: [] }],
     })
-    expect(history.hotData).toMatchSnapshot()
+    // @ts-expect-error
+    expect(history.session.data).toEqual({
+      data: 5,
+      children: [{ data: 2, children: [] }],
+    })
     // @ts-expect-error
     expect(history.session.cursor).toBe(1)
     // @ts-expect-error
     expect(history.records).toHaveLength(2)
-
-    history.setSerialization({
-      serialize(data: Node): string {
-        return JSON.stringify(data)
-      },
-      unserialize(data: string) {
-        return JSON.parse(data)
-      },
-    })
 
     // modify data after timeGap
     await vi.advanceTimersByTimeAsync(1200)
@@ -112,7 +115,11 @@ describe('History', () => {
       data: 7,
       children: [{ data: 2, children: [] }],
     })
-    expect(history.hotData).toMatchSnapshot()
+    // @ts-expect-error
+    expect(history.session.data).toEqual({
+      data: 7,
+      children: [{ data: 2, children: [] }],
+    })
   })
 
   it('isSavePoint & savePoint', async () => {
@@ -182,43 +189,43 @@ describe('History', () => {
 
     // step 1
     history.back()
-    expect(mockCursorFn).toHaveBeenNthCalledWith(1, JSON.stringify(dataCursor2))
+    expect(mockCursorFn).toHaveBeenNthCalledWith(1, dataCursor2)
     expect(mockStateFn).toHaveBeenNthCalledWith(1, 7)
     expect(mockRedoFn).toHaveBeenNthCalledWith(1, dataCursor2)
 
     // step 2
     history.back()
-    expect(mockCursorFn).toHaveBeenNthCalledWith(2, JSON.stringify(dataCursor1))
+    expect(mockCursorFn).toHaveBeenNthCalledWith(2, dataCursor1)
     expect(mockStateFn).toHaveBeenNthCalledWith(2, 7)
     expect(mockRedoFn).toHaveBeenNthCalledWith(2, dataCursor1)
 
     // step 3
     history.back()
-    expect(mockCursorFn).toHaveBeenNthCalledWith(3, JSON.stringify(dataCursor0))
+    expect(mockCursorFn).toHaveBeenNthCalledWith(3, dataCursor0)
     expect(mockStateFn).toHaveBeenNthCalledWith(3, 7 - 4 - 1)
     expect(mockRedoFn).toHaveBeenNthCalledWith(3, dataCursor0)
 
     // step 4
     history.forward()
-    expect(mockCursorFn).toHaveBeenNthCalledWith(4, JSON.stringify(dataCursor1))
+    expect(mockCursorFn).toHaveBeenNthCalledWith(4, dataCursor1)
     expect(mockStateFn).toHaveBeenNthCalledWith(4, 7)
     expect(mockRedoFn).toHaveBeenNthCalledWith(4, dataCursor1)
 
     // step 5
     history.forward()
-    expect(mockCursorFn).toHaveBeenNthCalledWith(5, JSON.stringify(dataCursor2))
+    expect(mockCursorFn).toHaveBeenNthCalledWith(5, dataCursor2)
     expect(mockStateFn).toHaveBeenNthCalledWith(5, 7)
     expect(mockRedoFn).toHaveBeenNthCalledWith(5, dataCursor2)
 
     // step 6
     history.go(3)
-    expect(mockCursorFn).toHaveBeenNthCalledWith(6, JSON.stringify(dataCursor3))
+    expect(mockCursorFn).toHaveBeenNthCalledWith(6, dataCursor3)
     expect(mockStateFn).toHaveBeenNthCalledWith(6, 7 - 2)
     expect(mockRedoFn).toHaveBeenNthCalledWith(6, dataCursor3)
 
     // step 7
     history.go(0)
-    expect(mockCursorFn).toHaveBeenNthCalledWith(7, JSON.stringify(dataCursor0))
+    expect(mockCursorFn).toHaveBeenNthCalledWith(7, dataCursor0)
     expect(mockStateFn).toHaveBeenNthCalledWith(7, 7 - 4 - 1)
     expect(mockRedoFn).toHaveBeenNthCalledWith(7, dataCursor0)
 

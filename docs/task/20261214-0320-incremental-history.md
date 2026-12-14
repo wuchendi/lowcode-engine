@@ -1,8 +1,8 @@
 # 20261214-0320-incremental-history Incremental undo history
 
-- **status**: pending
+- **status**: completed
 - **priority**: P1
-- **owner**: (unassigned)
+- **owner**: main/incremental-history
 - **createdAt**: 2026-12-14 03:20
 
 ## Description

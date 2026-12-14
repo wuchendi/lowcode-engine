@@ -41,6 +41,7 @@ import type { INode, IRootNode } from './node/node'
 import { insertChild, insertChildren } from './node/node'
 import type { ISelection } from './selection'
 import { Selection } from './selection'
+import { applySnapshot } from './snapshot'
 
 export type GetDataType<T, NodeType> = T extends undefined
   ? NodeType extends {
@@ -235,9 +236,9 @@ export class DocumentModel
     )
 
     this.history = new History(
-      () => this.export(IPublicEnumTransformStage.Serilize),
+      () => this.rootNode?.snapshot ?? null,
       (schema) => {
-        this.import(schema as IPublicTypeRootSchema, true)
+        this.restore(schema as IPublicTypeRootSchema)
         this.simulator?.rerender()
       },
       this,
@@ -495,6 +496,30 @@ export class DocumentModel
         this.drillDown(this.getNode(drillDownNodeId))
       }
     })
+  }
+
+  /**
+   * Brings the document to a history record: the nodes that stay keep their
+   * instances. A record that cannot be applied that way is imported.
+   */
+  private restore(schema: IPublicTypeRootSchema) {
+    const drillDownNodeId = this._drillDownNode.value?.id
+    let applied = false
+    try {
+      runWithGlobalEventOff(() => {
+        applied = applySnapshot(this, schema)
+      })
+    } catch (e) {
+      console.error(e)
+    }
+    if (!applied) {
+      this.import(schema, true)
+      return
+    }
+    this.modalNodesManager.setNodes()
+    if (this._drillDownNode.value?.isPurged) {
+      this.drillDown(drillDownNodeId ? this.getNode(drillDownNodeId) : null)
+    }
   }
 
   export(
