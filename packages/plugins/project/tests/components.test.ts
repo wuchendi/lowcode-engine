@@ -34,21 +34,19 @@ describe('newComponentSchema', () => {
 })
 
 describe('declaredPropNames', () => {
-  const root = (value: string) => ({
+  const root = (props: unknown) => ({
     componentName: 'Component',
-    lifeCycles: { initProps: { type: 'JSExpression', value } },
+    meta: { props },
   })
 
-  it('reads the names of an object or an array', () => {
-    expect(
-      declaredPropNames(root('({ name: String, age: { type: Number } })')),
-    ).toEqual(['name', 'age'])
-    expect(declaredPropNames(root("['name', 'age']"))).toEqual(['name', 'age'])
+  it('reads the names of meta.props', () => {
+    expect(declaredPropNames(root(['name', 'age']))).toEqual(['name', 'age'])
   })
 
   it('is empty without valid props', () => {
     expect(declaredPropNames({ componentName: 'Component' })).toEqual([])
-    expect(declaredPropNames(root('({ broken'))).toEqual([])
+    expect(declaredPropNames(root('name'))).toEqual([])
+    expect(declaredPropNames(root(['name', 1]))).toEqual(['name'])
   })
 })
 
@@ -58,9 +56,7 @@ describe('componentDescription', () => {
       componentName: 'Component',
       fileName: 'UserCard',
       title: 'User card',
-      lifeCycles: {
-        initProps: { type: 'JSExpression', value: "['name']" },
-      },
+      meta: { props: ['name'] },
       children: [],
     }
     const description = componentDescription(root, 'Low-code')

@@ -22,7 +22,7 @@ export {
   slotScope,
   textOf,
 } from './node'
-export type { Reactivity } from './reactivity'
+export type { Reactivity, WatchOptions } from './reactivity'
 export { vueReactivity } from './reactivity'
 export type {
   AppContext,
@@ -31,5 +31,6 @@ export type {
   RootOptions,
   RootSchema,
   Scope,
+  WatchSchema,
 } from './scope'
 export { createRoot } from './scope'

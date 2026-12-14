@@ -437,6 +437,59 @@ describe('React page edge cases', () => {
     )
   })
 
+  it('warns of computed values and watchers', async () => {
+    const { warnings } = await generateProject(
+      {
+        componentsMap: [],
+        componentsTree: [
+          {
+            componentName: 'Page',
+            fileName: 'derived',
+            props: {},
+            computed: { a: { type: 'JSFunction', value: 'function () {}' } },
+            children: [],
+          },
+        ],
+      } as never,
+      { framework: 'react', packages },
+    )
+    expect(warnings).toContain(
+      'src/pages/derived.jsx: `computed` and `watch` of the schema are not written for React',
+    )
+  })
+
+  it('keeps the props of a page that destructures them', async () => {
+    const { files } = await generateProject(
+      {
+        componentsMap: [],
+        componentsTree: [
+          {
+            componentName: 'Page',
+            fileName: 'card',
+            props: {},
+            meta: {
+              props: ['title'],
+              originCode:
+                'export default function Card({ title, ...rest }) {\n  function show() {\n    return title + rest.n;\n  }\n}\n',
+            },
+            children: [
+              {
+                componentName: 'span',
+                props: {},
+                children: [{ type: 'JSExpression', value: 'this.props.title' }],
+              },
+            ],
+          },
+        ],
+      } as never,
+      { framework: 'react', packages },
+    )
+    const card = files['src/pages/card.jsx']
+    expect(card).toContain('export default function Card(props) {')
+    expect(card).toContain('const { title, ...rest } = props;')
+    expect(card).toContain('{props.title}')
+  })
+
   it('writes the page from the schema when the source is not a function component', async () => {
     const { files, warnings } = await generateProject(
       {

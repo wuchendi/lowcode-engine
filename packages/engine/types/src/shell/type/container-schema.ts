@@ -36,6 +36,22 @@ export interface IPublicTypeContainerSchema extends IPublicTypeNodeSchema {
     [key: string]: IPublicTypeJSExpression | IPublicTypeJSFunction
   }
   /**
+   * Values derived from the state, read as `this.<name>`
+   */
+  computed?: {
+    [key: string]: IPublicTypeJSFunction
+  }
+  /**
+   * Callbacks of changes: `source` is a getter, `handler` gets the value
+   * and the old value
+   */
+  watch?: Array<{
+    source: IPublicTypeJSFunction
+    handler: IPublicTypeJSFunction
+    deep?: boolean
+    immediate?: boolean
+  }>
+  /**
    * Lifecycle methods
    */
   lifeCycles?: {

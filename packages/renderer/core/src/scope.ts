@@ -33,6 +33,17 @@ export interface RootSchema {
   lifeCycles?: Record<string, unknown>
   dataSource?: InterpretDataSource
   css?: string
+  /** Values derived from the state, read as `this.<name>`. */
+  computed?: Record<string, unknown>
+  watch?: WatchSchema[]
+}
+
+/** A watcher of a root: `source` and `handler` are functions of the scope. */
+export interface WatchSchema {
+  source: unknown
+  handler: unknown
+  deep?: boolean
+  immediate?: boolean
 }
 
 /** The lifecycles of the protocol, called by the adapters. */
@@ -77,7 +88,7 @@ export interface Root {
    * passes its loop path: the ref is then the shown items in order.
    */
   setRef(name: string, instance: unknown, path?: number[]): void
-  /** Removes the root's CSS. */
+  /** Stops the watchers and removes the root's CSS. */
   dispose(): void
 }
 
@@ -96,8 +107,9 @@ const comparePaths = (a: number[], b: number[]) => {
 }
 
 /**
- * Creates the scope of a root: methods, then state, then data sources;
- * then runs `constructor` and loads the `isInit` data sources.
+ * Creates the scope of a root: methods, then state, computed values and
+ * data sources; then runs `constructor`, starts the watchers and loads the
+ * `isInit` data sources.
  */
 export function createRoot(
   schema: RootSchema,
@@ -134,6 +146,15 @@ export function createRoot(
   state = reactivity.reactive(
     (parseSchema(schema.state ?? {}, scope) ?? {}) as Record<string, any>,
   )
+  for (const [name, getter] of Object.entries(schema.computed ?? {})) {
+    const fn = parseSchema(getter, scope)
+    if (name in scope) {
+      console.warn(`[lowcode-renderer] computed ${name} is taken`)
+    } else if (typeof fn === 'function') {
+      const value = reactivity.computed(fn as () => unknown)
+      define(name, () => value.value)
+    }
+  }
 
   const manager = createDataSourceManager(schema.dataSource ?? { list: [] }, {
     parse: (value) => parseSchema(value, scope),
@@ -165,6 +186,20 @@ export function createRoot(
 
   const removeCss = mountCss(schema.css)
   run('constructor')
+  const stops = (schema.watch ?? []).flatMap((entry) => {
+    const source = parseSchema(entry.source, scope)
+    const handler = parseSchema(entry.handler, scope)
+    if (typeof source !== 'function' || typeof handler !== 'function') {
+      console.warn('[lowcode-renderer] a watcher needs a source and a handler')
+      return []
+    }
+    return [
+      reactivity.watch(source as () => unknown, handler as never, {
+        deep: !!entry.deep,
+        immediate: !!entry.immediate,
+      }),
+    ]
+  })
   manager.reloadDataSource().catch((error) => {
     console.warn('[lowcode-renderer] data source failed', error)
   })
@@ -187,6 +222,9 @@ export function createRoot(
         .sort(([a], [b]) => comparePaths(a, b))
         .map(([, item]) => item)
     },
-    dispose: removeCss,
+    dispose() {
+      for (const stop of stops) stop()
+      removeCss()
+    },
   }
 }

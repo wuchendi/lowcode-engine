@@ -97,8 +97,9 @@ data source and schema panels edit the current page.
 
 The same panel creates **low-code components** (`新建组件`, a PascalCase
 name): a component is a `Component` document edited like a page, with props
-declared in the source panel (`props`, saved as `initProps`). Every component
-document is registered as a `devMode: 'lowCode'` component of the components
+declared in the source panel (the destructured parameter of the React page
+function, the `props` option of the Vue component; saved as `meta.props`).
+Every component document is registered as a `devMode: 'lowCode'` component of the components
 pane (refreshed when it changes; not droppable into itself), so pages use it
 like a material component; the preview and code generation
 (`src/components/<Name>.vue` or `.jsx`) include it.

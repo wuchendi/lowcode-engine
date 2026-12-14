@@ -12,8 +12,10 @@ export interface RootSchema {
   state?: Record<string, unknown>
   methods?: Record<string, unknown>
   lifeCycles?: Record<string, unknown>
+  computed?: Record<string, unknown>
+  watch?: unknown[]
   dataSource?: { list?: unknown[]; dataHandler?: unknown }
-  meta?: { originCode?: unknown }
+  meta?: { originCode?: unknown; props?: string[] }
 }
 
 /** React lifecycle names the renderer accepts, as Vue options. */

@@ -246,14 +246,46 @@ function transform(_id: string, code: string): SourceResult {
   // Page names and what they are in the renderer (`this.<name>`)
   const pageNames = new Map<string, string>()
   const propsParam = page.params[0]
-  if (propsParam) {
-    if (propsParam.type !== 'Identifier' || page.params.length > 1) {
-      fail('The page function takes one parameter, `props`', code, propsParam)
-    }
+  // The names destructured from the parameter are the declared props
+  let declared: string[] | undefined
+  if (page.params.length > 1) {
+    fail('The page function takes one parameter, `props`', code, propsParam)
+  }
+  if (propsParam?.type === 'Identifier') {
     pageNames.set(propsParam.name, 'this.props')
+  } else if (propsParam?.type === 'ObjectPattern') {
+    declared = []
+    for (const prop of propsParam.properties) {
+      // The other props
+      if (prop.type === 'RestElement' && prop.argument.type === 'Identifier') {
+        pageNames.set(prop.argument.name, 'this.props')
+        continue
+      }
+      if (prop.type === 'Property' && prop.value.type === 'AssignmentPattern') {
+        fail('Props take no default values here', code, prop)
+      }
+      if (
+        prop.type !== 'Property' ||
+        prop.computed ||
+        prop.value.type !== 'Identifier'
+      ) {
+        fail('Destructure the names of the props', code, prop)
+      }
+      const key =
+        prop.key.type === 'Identifier' ? prop.key.name : prop.key.value
+      declared.push(key)
+      pageNames.set(prop.value.name, `this.props.${key}`)
+    }
+  } else if (propsParam) {
+    fail('The page function takes `props` or destructures it', code, propsParam)
   }
 
-  const result: SourceResult = { state: {}, methods: {}, lifeCycles: {} }
+  const result: SourceResult = {
+    state: {},
+    methods: {},
+    lifeCycles: {},
+    meta: { props: declared },
+  }
   const functions: [string, any][] = []
   let effect: any = null
   const s = new MagicString(code)

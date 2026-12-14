@@ -131,6 +131,75 @@ describe('createRoot', () => {
     warn.mockRestore()
   })
 
+  it('derives computed values from the state', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const root = setup({
+      state: { n: 1 },
+      methods: { taken: fn('function () {}') },
+      computed: {
+        double: fn('function () { return this.state.n * 2 }'),
+        quad: fn('function () { return this.double * 2 }'),
+        taken: fn('function () { return 0 }'),
+        state: fn('function () { return 0 }'),
+      },
+    })
+    const { scope } = root
+    const seen: unknown[] = []
+    effect(() => seen.push(scope.quad))
+    expect([scope.double, scope.quad]).toEqual([2, 4])
+    scope.state.n = 2
+    expect(seen).toEqual([4, 8])
+    expect(typeof scope.taken).toBe('function')
+    expect(scope.state).toEqual({ n: 2 })
+    expect(warn).toHaveBeenCalledTimes(2)
+    warn.mockRestore()
+  })
+
+  it('calls the watchers after a change, once per tick', async () => {
+    const calls: unknown[][] = []
+    const root = setup(
+      {
+        state: { n: 1, deep: { list: [1] } },
+        watch: [
+          {
+            source: fn('function () { return this.state.n }'),
+            handler: fn(
+              'function (value, old) { this.utils.calls.push(["n", value, old]) }',
+            ),
+          },
+          {
+            source: fn('function () { return this.state.n }'),
+            handler: fn(
+              'function (value, old) { this.utils.calls.push(["now", value, old]) }',
+            ),
+            immediate: true,
+          },
+          {
+            source: fn('function () { return this.state.deep }'),
+            handler: fn('function () { this.utils.calls.push(["deep"]) }'),
+            deep: true,
+          },
+        ],
+      },
+      { utils: { calls } },
+    )
+    expect(calls).toEqual([['now', 1, undefined]])
+    root.scope.state.n = 2
+    root.scope.state.n = 3
+    root.scope.state.deep.list.push(2)
+    await nextTick()
+    expect(calls).toEqual([
+      ['now', 1, undefined],
+      ['n', 3, 1],
+      ['now', 3, 1],
+      ['deep'],
+    ])
+    root.dispose()
+    root.scope.state.n = 4
+    await nextTick()
+    expect(calls).toHaveLength(4)
+  })
+
   it('runs no constructor when the schema has none', () => {
     expect(() => setup({ lifeCycles: {} })).not.toThrow()
   })

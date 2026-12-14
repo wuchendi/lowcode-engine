@@ -1,4 +1,5 @@
 import type { Editor } from '@cdlab996/lowcode-editor-core'
+import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Designer } from '../../src/designer/designer'
 import type { Project } from '../../src/project/project'
 import {
@@ -33,6 +34,27 @@ describe('contract: document lifecycle', () => {
       expect(project.getDocumentByFileName('about')).toBe(about)
       expect(about.opened).toBe(false)
       expect(about.getNode('text')?.getPropValue('content')).toBe('hello')
+    })
+
+    it('keeps the computed values and watchers of a root', () => {
+      const computed = {
+        double: { type: 'JSFunction', value: 'function () { return 2 }' },
+      }
+      const watch = [
+        {
+          source: { type: 'JSFunction', value: 'function () { return 1 }' },
+          handler: { type: 'JSFunction', value: 'function () {}' },
+          immediate: true,
+        },
+      ]
+      const doc = project.open({
+        ...createPageSchema(),
+        computed,
+        watch,
+      } as any)!
+      const exported = doc.export(IPublicEnumTransformStage.Save) as any
+      expect(exported.computed).toEqual(computed)
+      expect(exported.watch).toEqual(watch)
     })
 
     it('open makes the document current and emits its events', () => {

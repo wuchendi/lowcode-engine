@@ -29,19 +29,12 @@ export function newComponentSchema(name: string) {
   }
 }
 
-/** Names of the props the component declares (`initProps`). */
+/** Names of the props the component declares (`meta.props`). */
 export function declaredPropNames(root: ComponentRoot): string[] {
-  const initProps = root.lifeCycles?.initProps as
-    | { type?: string; value?: string }
-    | undefined
-  if (!initProps?.value) return []
-  try {
-    const props = new Function(`return (${initProps.value})`)()
-    if (Array.isArray(props)) return props.filter((p) => typeof p === 'string')
-    return props && typeof props === 'object' ? Object.keys(props) : []
-  } catch {
-    return []
-  }
+  const props = (root.meta as { props?: unknown } | undefined)?.props
+  return Array.isArray(props)
+    ? props.filter((name): name is string => typeof name === 'string')
+    : []
 }
 
 /**

@@ -76,6 +76,10 @@ function sourceOf(root: Root, warn: (message: string) => void) {
  */
 export function reactPage(input: ReactPageInput): ReactPageResult {
   const { root, warn } = input
+  // Written by the Vue source only
+  if (Object.keys(root.computed ?? {}).length || root.watch?.length) {
+    warn('`computed` and `watch` of the schema are not written for React')
+  }
   const { code, program, fn } = sourceOf(root, warn)
   const s = new MagicString(code)
 
@@ -121,7 +125,15 @@ export function reactPage(input: ReactPageInput): ReactPageResult {
   const [param] = fn.params as AstNode[]
   let propsName: string | undefined =
     param?.type === 'Identifier' ? param.name : undefined
-  if (!param) {
+  if (param?.type === 'ObjectPattern') {
+    // The declared props: the page keeps `props` for its expressions
+    s.overwrite(param.start, param.end, 'props')
+    s.appendLeft(
+      fn.body.start + 1,
+      `\n  const ${code.slice(param.start, param.end)} = props;`,
+    )
+    propsName = 'props'
+  } else if (!param) {
     s.appendLeft(code.indexOf('(', fn.id.end) + 1, 'props')
     propsName = 'props'
   }

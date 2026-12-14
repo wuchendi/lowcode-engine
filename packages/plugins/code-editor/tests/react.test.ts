@@ -98,6 +98,60 @@ describe('react source: function component', () => {
     ])
   })
 
+  it('declares the props destructured from the parameter', () => {
+    const source = `export default function Page({ title, count: n }) {
+  function show() {
+    return title + n;
+  }
+}
+`
+    const read = react.transform('page', source, {})
+    expect(read.meta).toEqual({ props: ['title', 'count'] })
+    expect(read.methods.show).toEqual(
+      fn(
+        'function show() {\n    return this.props.title + this.props.count;\n  }',
+      ),
+    )
+    expect(react.transform('page', code, {}).meta).toEqual({
+      props: undefined,
+    })
+    expect(() =>
+      react.transform(
+        'page',
+        "export default function Page({ title = 'x' }) {}",
+        {},
+      ),
+    ).toThrow(/default/)
+
+    const other = react.transform(
+      'page',
+      'export default function Page({ title, ...rest }) {\n  function f() {\n    return rest.n;\n  }\n}\n',
+      {},
+    )
+    expect(other.meta).toEqual({ props: ['title'] })
+    expect(other.methods.f).toEqual(
+      fn('function f() {\n    return this.props.n;\n  }'),
+    )
+    expect(
+      react.initialCode({
+        componentName: 'Component',
+        meta: { props: ['title'] },
+        methods: { f: fn('function f() { return this.props.n }') },
+      } as never),
+    ).toContain('export default function Page({ title, ...props }) {')
+
+    const written = react.initialCode({
+      componentName: 'Component',
+      meta: { props: ['title', 'count'] },
+    } as never)
+    expect(written).toContain(
+      'export default function Page({ title, count }) {',
+    )
+    expect(react.transform('page', written, {}).meta).toEqual({
+      props: ['title', 'count'],
+    })
+  })
+
   it('starts a new page with a state', () => {
     const written = react.initialCode({ componentName: 'Page' } as never)
     expect(react.transform('page', written, {}).state).toEqual({
