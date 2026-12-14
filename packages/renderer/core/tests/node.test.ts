@@ -77,6 +77,20 @@ describe('instancesOf', () => {
     warn.mockRestore()
   })
 
+  it('keeps the scope of an item while its value stays', () => {
+    const scope = scopeOf({ list: ['a', 'b'] })
+    const node: NodeSchema = {
+      componentName: 'div',
+      loop: expr('this.state.list'),
+    }
+    const [a, b] = instancesOf(node, scope)
+    scope.state.list = ['a', 'c']
+    const [a2, c] = instancesOf(node, scope)
+    expect(a2.scope).toBe(a.scope)
+    expect(c.scope).not.toBe(b.scope)
+    expect(c.scope.item).toBe('c')
+  })
+
   it('nests the loop paths', () => {
     const scope = scopeOf()
     const outer = instancesOf({ componentName: 'div', loop: [1, 2] }, scope)[1]
@@ -149,6 +163,19 @@ describe('evaluateNode', () => {
     expect(scope.state.picked).toBe('a')
   })
 
+  it('evaluates a function once per scope', () => {
+    const scope = scopeOf()
+    const node: NodeSchema = {
+      componentName: 'X',
+      props: { onClick: fn('function () {}'), style: { a: 1 } },
+    }
+    const first = evaluateNode(node, scope, makeSlot).props
+    const second = evaluateNode(node, scope, makeSlot).props
+    expect(second.onClick).toBe(first.onClick)
+    const other = evaluateNode(node, childScope(scope, {}), makeSlot).props
+    expect(other.onClick).not.toBe(first.onClick)
+  })
+
   it('splits slots, content and the ref', () => {
     const scope = scopeOf({ name: 'r' })
     const node = evaluateNode(
@@ -174,10 +201,20 @@ describe('evaluateNode', () => {
       params: ['label'],
       children: [{ componentName: 'b' }],
       scope,
+      source: expect.objectContaining({ type: 'JSSlot' }),
     })
     expect(node.props).toEqual({
       columns: [
-        { render: { slot: { params: [], children: ['cell'], scope } } },
+        {
+          render: {
+            slot: {
+              params: [],
+              children: ['cell'],
+              scope,
+              source: expect.objectContaining({ type: 'JSSlot' }),
+            },
+          },
+        },
       ],
     })
     expect(node.children).toEqual(['a', { componentName: 'i' }])
@@ -217,7 +254,7 @@ describe('evaluateNode', () => {
 
   it('gives slot arguments to the slot scope', () => {
     const scope = scopeOf()
-    const slot: Slot = { params: ['row', 'i'], children: [], scope }
+    const slot: Slot = { params: ['row', 'i'], children: [], scope, source: {} }
     const inner = slotScope(slot, ['r', 1])
     expect([inner.row, inner.i]).toEqual(['r', 1])
     expect(childScope(scope, { state: 'shadowed' }).state).toBe('shadowed')

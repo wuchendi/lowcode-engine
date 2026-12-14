@@ -26,18 +26,31 @@ class Host {
 
   schema = defaultSchema
 
+  /** Listeners of the root node, told of `mockSchema`. */
+  private rootListeners = new Set<() => void>()
+
+  private listen = (listener: () => void) => {
+    this.rootListeners.add(listener)
+    return () => this.rootListeners.delete(listener)
+  }
+
+  document = {
+    id: '1',
+    path: '/',
+    fileName: '',
+    export: () => this.schema,
+    getNode: () => null,
+    rootNode: {
+      id: 'root',
+      export: () => this.schema,
+      onPropChange: this.listen,
+      onChildrenChange: this.listen,
+    },
+  }
+
   project = {
-    documents: [
-      {
-        id: '1',
-        path: '/',
-        fileName: '',
-        export: () => {
-          return this.schema
-        },
-        getNode: () => {},
-      },
-    ],
+    documents: [this.document],
+    currentDocument: this.document,
     get: () => ({}),
   }
 
@@ -56,8 +69,31 @@ class Host {
   }
 
   /** Test helpers below */
+
+  /** A designer node of the mocked schema, as the canvas uses it. */
+  fakeNode = (id: string, componentName = id) => {
+    const find = (node: any): any => {
+      if (!node || typeof node !== 'object') return null
+      if (node.id === id) return node
+      for (const child of [].concat(node.children ?? [])) {
+        const found = find(child)
+        if (found) return found
+      }
+      return null
+    }
+    return {
+      id,
+      componentName,
+      isContainer: () => false,
+      export: () => find(this.schema),
+      onPropChange: () => () => {},
+      onChildrenChange: () => () => {},
+    }
+  }
+
   mockSchema = (schema: any) => {
     this.schema = schema
+    this.rootListeners.forEach((listener) => listener())
   }
 }
 

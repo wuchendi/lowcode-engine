@@ -323,7 +323,16 @@ export const fixtures: Fixture[] = [
   },
   {
     name: 'an unknown component',
-    schema: page([{ componentName: 'Missing' }]),
-    html: ['<div>component not found: Missing</div>'],
+    schema: page([
+      { componentName: 'Missing' },
+      {
+        componentName: 'Missing',
+        children: [{ componentName: 'p', children: 'kept' }],
+      },
+    ]),
+    html: [
+      '<div>component not found: Missing</div>' +
+        '<div>component not found: Missing<p>kept</p></div>',
+    ],
   },
 ]

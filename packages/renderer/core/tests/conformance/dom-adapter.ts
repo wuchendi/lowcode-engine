@@ -121,7 +121,7 @@ function renderNode(schema: NodeSchema, scope: Scope, isRoot = false): Node[] {
     return [
       element(
         'div',
-        { ...node.props, className: className.join(' ') },
+        { style: node.props.style, className: className.join(' ') },
         content.default(),
       ),
     ]
@@ -132,6 +132,7 @@ function renderNode(schema: NodeSchema, scope: Scope, isRoot = false): Node[] {
   return [
     element('div', {}, [
       document.createTextNode(`component not found: ${schema.componentName}`),
+      ...content.default(),
     ]),
   ]
 }

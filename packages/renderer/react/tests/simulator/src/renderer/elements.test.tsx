@@ -28,10 +28,8 @@ describe('elements in the canvas', () => {
         },
       ],
     })
-    host.project.documents[0].getNode = (id: string) => ({
-      componentName: id === 'link' ? 'a' : id,
-      isContainer: () => false,
-    })
+    host.project.documents[0].getNode = (id: string) =>
+      host.fakeNode(id, id === 'link' ? 'a' : id)
     const view = render(
       <SimulatorRendererView rendererContainer={rendererContainer} />,
     )
