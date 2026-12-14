@@ -98,7 +98,7 @@ describe('functional component wrapper', () => {
             props: {
               type: 'primary',
               size: 'large',
-              children: { type: 'JSExpression', value: 'this.text' },
+              children: { type: 'JSExpression', value: 'this.state.text' },
             },
           },
         ],
@@ -109,8 +109,7 @@ describe('functional component wrapper', () => {
     expect(btn()?.getAttribute('data-type')).toBe('primary')
     expect(btn()?.textContent).toBe('before')
 
-    const page = mounted.scope as unknown as { text: string }
-    page.text = 'after'
+    mounted.scope.state.text = 'after'
     await nextTick()
     await nextTick()
 

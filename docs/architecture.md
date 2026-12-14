@@ -72,7 +72,7 @@ the root read its `globals` Vite plugin); `create-lowcode` stands alone.
 | `shared`                             | —                                                                                                                                    |
 | `renderer-core`                      | protocol, shared                                                                                                                     |
 | `react`                              | designer, protocol, renderer-core, shared, types, utils (material-builder)                                                           |
-| `vue-core`                           | protocol, types (designer)                                                                                                           |
+| `vue-core`                           | protocol, renderer-core, types (designer)                                                                                            |
 | `vue2`                               | protocol, vue-core (designer)                                                                                                        |
 | `vue3`                               | vue-core (designer)                                                                                                                  |
 | `code-generator`                     | protocol, types                                                                                                                      |
@@ -264,9 +264,8 @@ schema into a Vite project:
   library, styles, dependency versions).
 
 Generated code reads schemas through the same protocol helpers as the
-renderers; conformance suites render fixtures with both and compare them
-(`packages/renderer/vue-core/tests/conformance`,
-`packages/renderer/react/tests/core/conformance`).
+renderers; `packages/renderer/react/tests/renderer/codegen-conformance`
+renders the generated React pages against the renderer.
 `@cdlab996/lowcode-plugin-code-generator` is the designer's top bar button
 (preview and zip download); the designer passes its runtime
 (`{ framework: 'vue', vue }` or `{ framework: 'react' }`).

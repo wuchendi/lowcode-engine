@@ -39,7 +39,7 @@ describe('requestHandlersMap: null', () => {
         children: [{ componentName: 'div', id: 'content', children: 'hello' }],
       },
       components: { div: 'div' },
-      requestHandlersMap: null as never,
+      app: { requestHandlers: null },
     })
 
     expect(mounted.el.textContent).toContain('hello')

@@ -90,10 +90,10 @@ A suite overrides its project's environment with a
 only suites that need a DOM run in jsdom. The `vmThreads` pool sets up one
 jsdom per file without starting a worker per file.
 
-A change to the core is done when both `vue2` and `vue3` pass.
-`packages/renderer/vue-core/tests/conformance` renders the same schemas with the
-renderer and with the generated code and compares them: extend it when
-adding a schema feature.
+A change to the Vue core is done when both `vue2` and `vue3` pass. A schema
+feature gets a fixture in `packages/renderer/core/tests/conformance`: every
+adapter (the DOM test renderer, React, Vue 2 and Vue 3) renders the fixtures
+to the same HTML.
 
 `e2e/` holds one suite of Playwright checks of the designer build, run by
 three projects, one per runtime: `vue2`, `vue3` and `react` (the `runtime`

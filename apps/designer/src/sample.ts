@@ -120,8 +120,6 @@ export function sampleRoots(runtime: Runtime): IPublicTypeRootSchema[] {
     : { level: 2 }
   const i18n = (key: string, values = '') =>
     expression(`this.i18n('${key}'${values ? `, ${values}` : ''})`)
-  // a React page keeps its state in `this.state`, a Vue page on the instance
-  const count = runtime === 'react' ? 'this.state.count' : 'this.count'
 
   const welcome: IPublicTypeRootSchema = {
     componentName: 'Page',
@@ -142,7 +140,7 @@ export function sampleRoots(runtime: Runtime): IPublicTypeRootSchema[] {
       node('node_divider', c.Divider, {}),
       node('node_card', c.Card, { title: i18n('welcome.counter') }, [
         node('node_count', c.Paragraph, {
-          children: i18n('welcome.count', `{ count: ${count} }`),
+          children: i18n('welcome.count', '{ count: this.state.count }'),
         }),
         node('node_actions', c.Space, {}, [
           node('node_button', c.Button, {

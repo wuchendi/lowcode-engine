@@ -27,7 +27,11 @@ describe('components update', () => {
   it('re-renders a node once its component is added', async () => {
     const state = shallowReactive({ components: buildTestComponents({}) })
     const mounted = await mountRender(() =>
-      h(Renderer as VueComponent, { schema, components: state.components }),
+      h(Renderer as VueComponent, {
+        schema,
+        components: state.components,
+        app: { locale: () => 'zh-CN' },
+      }),
     )
     disposers.push(mounted.destroy)
     const text = () => (mounted.el.parentElement ?? mounted.el).textContent

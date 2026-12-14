@@ -1,20 +1,21 @@
 import type {
   BuiltinSimulatorRenderer,
   DocumentModel,
-  Node,
 } from '@cdlab996/lowcode-designer'
-import type { I18nMessages } from '@cdlab996/lowcode-protocol'
-import type {
-  IPublicTypeComponentSchema,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
+import type { AppContext } from '@cdlab996/lowcode-renderer-core'
+import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
 import type {
   ComponentInstance,
   MemoryRouter,
   MountedApp,
   VueComponent,
 } from '../adapter'
-import type { ComponentsMapItem, RendererConfig } from '../renderer'
+import type {
+  ComponentsMapItem,
+  DesignOptions,
+  RendererConfig,
+  RendererProps,
+} from '../renderer'
 import type { CompRootData, NodeOwners } from './utils'
 
 export type { ComponentInstance }
@@ -54,11 +55,14 @@ export interface DocumentInstance {
   readonly id: string
   readonly key: string
   readonly path: string
-  readonly scope: Record<string, unknown>
   readonly document: DocumentModel
   readonly instancesMap: Map<string, ComponentInstance[]>
-  readonly schema: IPublicTypeRootSchema
-  readonly messages: I18nMessages
+  /** The live schema of the root node. */
+  readonly rootSchema: RendererProps['schema'] | null
+  /** What the scope of the page reads from the project. */
+  readonly app: AppContext
+  /** The live node schemas and the instances of the canvas. */
+  readonly design: DesignOptions
   getComponentInstance(id: number): ComponentInstance | null
   /** What the component instance of an id shows on the canvas. */
   findDOMNodes(id: number): (Element | Text)[] | null
@@ -72,5 +76,4 @@ export interface DocumentInstance {
   mountInstance(id: string, instance: ComponentInstance | null): void
   unmountInstance(id: string, instance: ComponentInstance): void
   rerender(): void
-  getNode(id: string): Node | null
 }

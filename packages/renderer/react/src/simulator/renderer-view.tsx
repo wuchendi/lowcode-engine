@@ -60,7 +60,7 @@ observer(Layout)
 
 /**
  * A document of the project. The page's code (state, methods, lifecycles,
- * data sources, CSS) makes its scope: a change of it renders the page anew.
+ * data sources, CSS, computed values, watchers) makes its scope: a change of it renders the page anew.
  */
 class DocumentView extends Component<{ documentInstance: DocumentInstance }> {
   render() {
@@ -69,11 +69,17 @@ class DocumentView extends Component<{ documentInstance: DocumentInstance }> {
     if (!container.autoRender || isRendererDetached()) return null
     const schema = documentInstance.rootSchema
     if (!schema) return null
-    const { state, methods, lifeCycles, dataSource, css } = schema as Record<
-      string,
-      unknown
-    >
-    const code = JSON.stringify([state, methods, lifeCycles, dataSource, css])
+    const { state, methods, lifeCycles, dataSource, css, computed, watch } =
+      schema as Record<string, unknown>
+    const code = JSON.stringify([
+      state,
+      methods,
+      lifeCycles,
+      dataSource,
+      css,
+      computed,
+      watch,
+    ])
     return (
       <Renderer
         key={`${container.renderKey}:${code}`}

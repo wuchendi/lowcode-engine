@@ -1684,12 +1684,12 @@ importers:
       '@cdlab996/lowcode-protocol':
         specifier: workspace:*
         version: link:../../protocol
+      '@cdlab996/lowcode-renderer-core':
+        specifier: workspace:*
+        version: link:../core
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
-      intl-messageformat:
-        specifier: catalog:renderer
-        version: 12.2.1
     devDependencies:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*

@@ -44,7 +44,7 @@ describe('HtmlContent', () => {
         componentName: 'HtmlContent',
         id: 'h',
         props: {
-          html: { type: 'JSExpression', value: 'this.html' },
+          html: { type: 'JSExpression', value: 'this.state.html' },
           className: 'c',
           style: { width: '10px' },
         },
@@ -55,7 +55,7 @@ describe('HtmlContent', () => {
     expect(frame.getAttribute('srcdoc')).toBe('first')
     expect(frame.className).toBe('c')
     expect(frame.style.width).toBe('10px')
-    ;(mounted.scope as unknown as { html: string }).html = 'second'
+    mounted.scope.state.html = 'second'
     await nextTick()
     await nextTick()
     expect(frame.getAttribute('srcdoc')).toBe('second')
@@ -87,6 +87,7 @@ describe('HtmlContent', () => {
       Renderer,
       {
         schema: page({ componentName: 'HtmlContent', props: { html: 'x' } }),
+        app: { locale: () => 'zh-CN' },
         components: buildComponents({}, {
           HtmlContent: { devMode: 'lowCode', componentName: 'HtmlContent' },
         } as never),

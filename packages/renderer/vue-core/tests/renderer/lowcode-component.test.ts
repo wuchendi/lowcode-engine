@@ -13,18 +13,16 @@ const greeting = {
   componentName: 'Component',
   fileName: 'Greeting',
   id: 'greeting',
-  lifeCycles: {
-    initProps: {
-      type: 'JSExpression',
-      value: '({ name: { default: "world" } })',
-    },
-  },
+  meta: { props: ['name'] },
   children: [
     {
       componentName: 'span',
       id: 'text',
       props: { class: 'greeting' },
-      children: { type: 'JSExpression', value: '"hello " + this.name' },
+      children: {
+        type: 'JSExpression',
+        value: '"hello " + (this.props.name ?? "world")',
+      },
     },
   ],
 } as unknown as IPublicTypeComponentSchema
@@ -37,6 +35,8 @@ const page = {
     { componentName: 'Greeting', id: 'b' },
   ],
 }
+
+const app = { locale: () => 'zh-CN' }
 
 describe('componentSchemaOf', () => {
   it('ignores the componentsMap entries of exported schemas', () => {
@@ -68,11 +68,11 @@ describe('low-code components at runtime', () => {
           span: { package: 'span', componentName: 'span' },
           Greeting: entry as never,
         },
-        (schema) => lowCodeComponent(schema, () => ({ components })),
+        (schema) => lowCodeComponent(schema, () => ({ components, app })),
       ),
     )
     const mounted = await mountRender(() =>
-      h(Renderer, { schema: page, components }),
+      h(Renderer, { schema: page, components, app }),
     )
     destroy.push(mounted.destroy)
     const root = mounted.el.parentElement ?? mounted.el

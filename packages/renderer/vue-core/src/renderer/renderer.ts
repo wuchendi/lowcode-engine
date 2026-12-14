@@ -1,143 +1,108 @@
-import type { Node } from '@cdlab996/lowcode-designer'
 import type {
-  BlockScope,
-  DataSourceRequestHandlers,
-  I18nMessages,
-} from '@cdlab996/lowcode-protocol'
-import type {
-  IPublicTypeNodeSchema,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
+  AppContext,
+  NodeSchema,
+  RootSchema,
+} from '@cdlab996/lowcode-renderer-core'
+import { createRoot } from '@cdlab996/lowcode-renderer-core'
 import type { PropType } from 'vue'
-import { computed, defineComponent } from 'vue'
-import type { ComponentInstance, VueComponent } from '../adapter'
+import {
+  computed,
+  defineComponent,
+  onBeforeUnmount,
+  onErrorCaptured,
+  onMounted,
+  onUpdated,
+  shallowReactive,
+  watch,
+} from 'vue'
+import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
-import type { RendererComponent } from './base'
 import { rendererConfig } from './config'
-import { RENDERER_COMPS } from './renderers'
-import { listenersAsProps, schemaComponent } from './schema-component'
-import type { RuntimeScope } from './scope'
+import type { DesignOptions, NodeContext } from './node'
+import { renderNode } from './node'
+import { vueReactivity } from './reactivity'
 
 export interface RendererProps {
-  /** Extra scope variables (e.g. `utils`, `constants`). */
-  scope?: BlockScope
-  schema: IPublicTypeRootSchema
+  /** A page, block or component schema. */
+  schema: RootSchema & { children?: unknown; props?: Record<string, unknown> }
   components: Record<string, VueComponent>
-  designMode?: 'live' | 'design'
-  device?: string
-  locale?: string
-  messages?: I18nMessages
-  /** Values of the props the schema declares with `initProps`. */
+  /** The props of a block or component root. */
   props?: Record<string, unknown>
-  getNode?: (id: string) => Node<IPublicTypeNodeSchema> | null
-  onCompGetCtx?: (
-    schema: IPublicTypeNodeSchema,
-    instance: ComponentInstance | null,
-  ) => void
-  requestHandlersMap?: DataSourceRequestHandlers
-  /** Receives the runtime scope (`this`) of the rendered schema. */
-  onRuntimeScope?: (scope: RuntimeScope) => void
-}
-
-// A container renderer component is tagged with `__renderer__`.
-type RendererCandidate = VueComponent & { __renderer__?: boolean }
-
-const props = {
-  scope: { type: Object as PropType<BlockScope>, default: undefined },
-  schema: { type: Object as PropType<IPublicTypeRootSchema>, required: true },
-  components: {
-    type: Object as PropType<Record<string, VueComponent>>,
-    required: true,
-  },
-  designMode: {
-    type: String as PropType<'live' | 'design'>,
-    default: 'live',
-  },
-  device: { type: String, default: undefined },
-  locale: { type: String, default: undefined },
-  messages: { type: Object as PropType<I18nMessages>, default: () => ({}) },
-  props: {
-    type: Object as PropType<Record<string, unknown>>,
-    default: undefined,
-  },
-  getNode: {
-    type: Function as PropType<RendererProps['getNode']>,
-    default: undefined,
-  },
-  onCompGetCtx: {
-    type: Function as PropType<RendererProps['onCompGetCtx']>,
-    default: undefined,
-  },
-  requestHandlersMap: {
-    type: Object as PropType<DataSourceRequestHandlers>,
-    default: undefined,
-  },
-  onRuntimeScope: {
-    type: Function as PropType<RendererProps['onRuntimeScope']>,
-    default: undefined,
-  },
+  app: AppContext
+  design?: DesignOptions
 }
 
 /**
- * Renders a LowCode Engine container schema (Page, Block, Component) with
- * the given components.
+ * Renders a root schema as its root node, with its lifecycles called around
+ * it. Its attributes go to the root's element.
  */
 export const Renderer = defineComponent({
   name: 'LowCodeRenderer',
-  // Attributes and listeners go to the schema's root component explicitly
-  inheritAttrs: false,
-  props,
-  setup(rawProps, context) {
+  props: {
+    schema: {
+      type: Object as PropType<RendererProps['schema']>,
+      required: true,
+    },
+    components: {
+      type: Object as PropType<Record<string, VueComponent>>,
+      required: true,
+    },
+    props: { type: Object as PropType<Record<string, unknown>> },
+    app: { type: Object as PropType<AppContext>, required: true },
+    design: { type: Object as PropType<DesignOptions> },
+  },
+  setup(rawProps) {
     const props = rawProps as unknown as RendererProps
     const adapter = getAdapter()
-
-    const getNode = (id: string) => props.getNode?.(id) ?? null
-    const triggerCompGetCtx = (
-      schema: IPublicTypeNodeSchema,
-      instance: ComponentInstance | null,
-    ) => props.onCompGetCtx?.(schema, instance)
-
-    const componentsRef = computed(() => {
-      const components: Record<string, VueComponent> = {
-        ...rendererConfig.getRenderers(),
-      }
-      for (const [name, comp] of Object.entries(props.components)) {
-        components[name] = adapter.normalizeComponent(comp)
-      }
-      return Object.assign(components, rendererConfig.getBuiltins())
+    const rootProps = shallowReactive({ ...props.props })
+    const root = createRoot(props.schema, {
+      app: props.app,
+      reactivity: vueReactivity(),
+      props: rootProps,
+    })
+    // Before the render: Vue 2 renders a component again only for the
+    // props its render reads
+    watch(
+      () => props.props,
+      (next = {}) => {
+        for (const key of Object.keys(rootProps)) {
+          if (!(key in next)) adapter.del(rootProps, key)
+        }
+        for (const [key, value] of Object.entries(next)) {
+          if (rootProps[key] !== value) adapter.set(rootProps, key, value)
+        }
+      },
+    )
+    onMounted(() => root.run('componentDidMount'))
+    onUpdated(() => root.run('componentDidUpdate'))
+    onBeforeUnmount(() => {
+      root.run('componentWillUnmount')
+      root.dispose()
+    })
+    onErrorCaptured((error, _instance, info) => {
+      root.run('componentDidCatch', error, info)
     })
 
-    const renderContent = () => {
-      const components = componentsRef.value
-      const { schema } = props
-      if (!schema) return null
-
-      const { componentName } = schema
-      let Comp: RendererCandidate | undefined =
-        components[componentName] || components[`${componentName}Renderer`]
-      if (Comp && !Comp.__renderer__) {
-        Comp = RENDERER_COMPS[`${componentName}Renderer`] as RendererCandidate
+    const components = computed(() => {
+      const result: Record<string, VueComponent> = {}
+      for (const [name, component] of Object.entries(props.components)) {
+        result[name] = adapter.normalizeComponent(component)
       }
-      if (!Comp) return null
+      return Object.assign(result, rendererConfig.getBuiltins())
+    })
+    const instanceProps = new Map<string, Record<string, unknown>>()
 
-      return adapter.h(schemaComponent(Comp, schema), {
-        ...context.attrs,
-        ...listenersAsProps(context),
-        ...props.props,
-        key: schema.__ctx
-          ? `${schema.__ctx.lceKey}_${schema.__ctx.idx || '0'}`
-          : schema.id,
-        __scope: props.scope,
-        __schema: schema,
-        __locale: props.locale,
-        __messages: props.messages,
-        __components: components,
-        __designMode: props.designMode,
-        __getNode: getNode,
-        __triggerCompGetCtx: triggerCompGetCtx,
-        __requestHandlersMap: props.requestHandlersMap,
-        __onRuntimeScope: props.onRuntimeScope,
-      })
+    const renderRoot = () => {
+      const ctx: NodeContext = {
+        root,
+        components: components.value,
+        design: props.design,
+        instanceProps,
+      }
+      const schema = props.schema as NodeSchema
+      const node = schema.id ? props.design?.nodeOf(schema.id) : null
+      const live = node ? props.design!.store.schemaOf(node) : schema
+      return renderNode(live, root.scope, 'root', ctx, true)
     }
 
     return () => {
@@ -145,10 +110,10 @@ export const Renderer = defineComponent({
       return configProvider
         ? adapter.h(
             configProvider,
-            { device: props.device, locale: props.locale },
-            { default: () => [renderContent()].filter(Boolean) as object[] },
+            { locale: props.app.locale() },
+            { default: renderRoot },
           )
-        : renderContent()
+        : renderRoot()[0]
     }
   },
-}) as unknown as RendererComponent & VueComponent
+}) as unknown as VueComponent

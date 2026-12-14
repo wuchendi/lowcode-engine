@@ -2,35 +2,35 @@ import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
 import { defineComponent, markRaw } from 'vue'
 import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
+import { listenersAsProps } from './listeners'
+import type { RendererProps } from './renderer'
 import { Renderer } from './renderer'
-import { declaredOptions, listenersAsProps } from './schema-component'
 
 /**
  * A low-code component: renders its schema with the renderer props given by
- * `rendererProps` (components, ...), read at each render. It declares the
- * schema's props (so Vue 2 passes object values) and forwards props, other
- * attributes and listeners to the renderer, whose schema component declares
- * the props and emits.
+ * `rendererProps`, read at each render. Its props (those of `meta.props`),
+ * other attributes and listeners are the root's `this.props`.
  */
 export function lowCodeComponent(
   schema: IPublicTypeComponentSchema,
-  rendererProps: () => Record<string, unknown>,
+  rendererProps: () => Pick<RendererProps, 'components' | 'app'>,
 ): VueComponent {
-  const adapter = getAdapter()
-  const { props: declared } = declaredOptions(schema)
+  const declared = (schema as { meta?: { props?: unknown } }).meta?.props
   return markRaw(
     defineComponent({
       name: schema.fileName || schema.componentName,
       inheritAttrs: false,
-      props: Object.keys(declared),
+      props: Array.isArray(declared) ? (declared as string[]) : [],
       setup(props, setupContext) {
         return () =>
-          adapter.h(Renderer, {
-            ...setupContext.attrs,
-            ...listenersAsProps(setupContext),
+          getAdapter().h(Renderer, {
             ...rendererProps(),
             schema,
-            props: { ...props },
+            props: {
+              ...setupContext.attrs,
+              ...listenersAsProps(setupContext),
+              ...props,
+            },
           })
       },
     }),

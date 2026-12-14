@@ -2,7 +2,7 @@ import { htmlContentProps } from '@cdlab996/lowcode-protocol'
 import { defineComponent } from 'vue'
 import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
-import { listenersAsProps } from './schema-component'
+import { listenersAsProps } from './listeners'
 
 /**
  * `HtmlContent`: its `html` in an iframe that runs no script. The renderer

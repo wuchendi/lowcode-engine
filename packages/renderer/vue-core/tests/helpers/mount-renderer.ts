@@ -1,7 +1,8 @@
+import type { AppContext, Scope } from '@cdlab996/lowcode-renderer-core'
+import { createDesignStore } from '@cdlab996/lowcode-renderer-core'
 import type { IPublicTypeNpmInfo } from '@cdlab996/lowcode-types'
 import type {
-  RendererProps,
-  RuntimeScope,
+  DesignOptions,
   Slots,
   VueComponent,
 } from '@cdlab996/lowcode-vue-core'
@@ -11,6 +12,7 @@ import {
   Renderer,
 } from '@cdlab996/lowcode-vue-core'
 import { defineComponent, nextTick, reactive } from 'vue'
+import { vueReactivity } from '../../src/renderer/reactivity'
 
 /**
  * Component map for tests: a string value is a native tag name
@@ -71,44 +73,67 @@ export function testComponent(options: {
   } as never) as VueComponent
 }
 
-export interface MountRendererOptions
-  extends Omit<RendererProps, 'schema' | 'components'> {
-  schema: RendererProps['schema'] | Record<string, unknown>
+export interface MountRendererOptions {
+  schema: Record<string, unknown>
   components?: TestComponentsMap
+  /** The props of a block or component root. */
+  props?: Record<string, unknown>
+  /** The app context; the locale is `zh-CN` by default. */
+  app?: Partial<AppContext>
+  design?: DesignOptions
 }
 
 export interface MountedRenderer {
   /** Root element rendered by the renderer. */
   readonly el: HTMLElement
-  /** Runtime scope (`this`) of the rendered schema. */
-  readonly scope: RuntimeScope
+  /** `this` of the schema's code. */
+  readonly scope: Scope
   html: () => string
   flush: () => Promise<void>
   destroy: () => void
 }
 
-/**
- * Mounts `Renderer` into a fresh element attached to `document.body`. Live
- * mode is the default; pass `designMode: 'design'` for design mode.
- */
+const CAPTURE = '__captureScope'
+
+/** The schema with a `constructor` that hands its scope to the test first. */
+function capturingScope(schema: Record<string, unknown>) {
+  const lifeCycles = (schema.lifeCycles ?? {}) as Record<string, unknown>
+  const own = (lifeCycles.constructor as { value?: string } | undefined)?.value
+  const value = `function () { this.utils.${CAPTURE}(this)${
+    own ? `; return (${own}).apply(this, arguments)` : ''
+  } }`
+  return {
+    ...schema,
+    lifeCycles: { ...lifeCycles, constructor: { type: 'JSFunction', value } },
+  }
+}
+
+/** Mounts `Renderer` into a fresh element attached to `document.body`. */
 export async function mountRenderer(
   options: MountRendererOptions,
 ): Promise<MountedRenderer> {
-  const { components = {}, onRuntimeScope, ...props } = options
+  const { components = {}, app, schema, ...props } = options
+  let scope: Scope | undefined
   const container = document.createElement('div')
   const host = document.createElement('div')
   container.appendChild(host)
   document.body.appendChild(container)
 
-  let scope: RuntimeScope | undefined
-  const app = getAdapter().mount(
+  const mounted = getAdapter().mount(
     Renderer as VueComponent,
     {
       ...props,
+      schema: capturingScope(schema),
       components: buildTestComponents(components),
-      onRuntimeScope: (s: RuntimeScope) => {
-        scope = s
-        onRuntimeScope?.(s)
+      app: {
+        locale: () => 'zh-CN',
+        ...app,
+        utils: {
+          ...app?.utils,
+          [CAPTURE]: (s: Scope) => {
+            scope = s
+          },
+        },
       },
     },
     host,
@@ -126,13 +151,13 @@ export async function mountRenderer(
       return root()
     },
     get scope() {
-      if (!scope) throw new Error('the renderer created no runtime scope')
+      if (!scope) throw new Error('the renderer created no scope')
       return scope
     },
     html: () => root()?.outerHTML ?? '',
     flush: () => nextTick(),
     destroy: () => {
-      app.unmount()
+      mounted.unmount()
       container.remove()
     },
   }
@@ -166,10 +191,12 @@ export function mountWithState<T extends Record<string, unknown>>(
   document.body.appendChild(container)
   const state = reactive({ ...initial }) as T
   const built = buildTestComponents(components)
+  const appContext = { locale: () => 'zh-CN' }
   const Parent = defineComponent({
     setup() {
       return () =>
         getAdapter().h(Renderer as VueComponent, {
+          app: appContext,
           ...state,
           components: built,
         })
@@ -209,5 +236,69 @@ export async function mountRender(render: () => object | null) {
       app.unmount()
       container.remove()
     },
+  }
+}
+
+/** A designer node as the canvas reads it, for tests. */
+export interface TestNode {
+  id: string
+  isLocked?: boolean
+  parent?: TestNode | null
+  componentMeta?: object
+  export(): Record<string, unknown>
+  isContainer(): boolean
+  onPropChange(listener: () => void): () => void
+  onChildrenChange(listener: () => void): () => void
+}
+
+/**
+ * A node of the canvas exporting `schema`; `change` replaces its schema
+ * and tells the canvas, as a prop change of the designer does.
+ */
+export function testNode(
+  schema: Record<string, unknown>,
+  options: { container?: boolean; locked?: boolean; meta?: object } = {},
+) {
+  const listeners = new Set<() => void>()
+  const node: TestNode & { change(next: Record<string, unknown>): void } = {
+    id: schema.id as string,
+    isLocked: !!options.locked,
+    parent: null,
+    componentMeta: options.meta && {
+      getMetadata: () => ({ configure: { component: options.meta } }),
+    },
+    export: () => schema,
+    isContainer: () => !!options.container,
+    onPropChange(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    onChildrenChange(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    change(next) {
+      schema = next
+      for (const listener of [...listeners]) listener()
+    },
+  }
+  return node
+}
+
+/**
+ * Design options over test nodes (by id); `onInstance` records the
+ * instances the canvas gets.
+ */
+export function testDesign(
+  nodes: Record<string, TestNode>,
+  onInstance: DesignOptions['onInstance'] = () => {},
+): DesignOptions {
+  return {
+    store: createDesignStore(
+      vueReactivity(),
+      (node) => (node as unknown as TestNode).export() as never,
+    ),
+    nodeOf: (id) => (nodes[id] ?? null) as never,
+    onInstance,
   }
 }

@@ -233,7 +233,7 @@ describe('rendering through the normaliser', () => {
     }
     const m = await mount(
       Checkbox,
-      { 'v-model': { type: 'JSExpression', value: 'this.on' } },
+      { 'v-model': { type: 'JSExpression', value: 'this.state.on' } },
       { state: { on: false } },
     )
     const btn = m.el.querySelector('.cb') as HTMLElement
@@ -267,8 +267,8 @@ describe('rendering through the normaliser', () => {
     const m = await mount(
       Field,
       {
-        'v-model': { type: 'JSExpression', value: 'this.v' },
-        'v-model:foo': { type: 'JSExpression', value: 'this.f' },
+        'v-model': { type: 'JSExpression', value: 'this.state.v' },
+        'v-model:foo': { type: 'JSExpression', value: 'this.state.f' },
       },
       { state: { v: 'v0', f: 'f0' } },
     )

@@ -27,25 +27,6 @@ export const Leaf = withMetadata(
   },
 )
 
-export const Page = withMetadata(
-  defineComponent({
-    name: 'Page',
-    setup(_props, { slots }) {
-      return () => getAdapter().h('div', { class: 'lc-page' }, slots)
-    },
-  }),
-  {
-    displayName: 'Page',
-    componentMetadata: {
-      componentName: 'Page',
-      configure: {
-        supports: { style: true, className: true },
-        component: { isContainer: true, disableBehaviors: '*' },
-      },
-    },
-  },
-)
-
 export const Slot = withMetadata(
   defineComponent({
     // `Slot` is a reserved tag name for Vue 2
