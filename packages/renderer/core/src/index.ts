@@ -1,0 +1,32 @@
+export { mountCss } from './css'
+export { formatMessage } from './i18n'
+export type {
+  EvaluatedNode,
+  NodeData,
+  NodeInstance,
+  NodeSchema,
+  Slot,
+} from './node'
+export {
+  childrenOf,
+  childScope,
+  evaluateNode,
+  evaluateValue,
+  instancesOf,
+  isNativeTag,
+  isNodeChild,
+  loopPathOf,
+  slotScope,
+  textOf,
+} from './node'
+export type { Reactivity } from './reactivity'
+export { vueReactivity } from './reactivity'
+export type {
+  AppContext,
+  Lifecycle,
+  Root,
+  RootOptions,
+  RootSchema,
+  Scope,
+} from './scope'
+export { createRoot } from './scope'

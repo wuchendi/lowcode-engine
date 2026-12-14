@@ -32,7 +32,8 @@ packages/
                 editor-skeleton, shell, types, utils, plugin-command,
                 plugin-designer, plugin-outline-pane
   plugins/      designer plugins and setters
-  renderer/     react/ (renderer + React canvas), vue-core/ vue2/ vue3/
+  renderer/     core/ (framework-free runtime), react/ (renderer + React
+                canvas), vue-core/ vue2/ vue3/
   materials/    antd (React), antd-vue1 element-ui vant2 (Vue 2.7),
                 antd-vue4 element-plus vant4 (Vue 3)
   tools/        code-generator, create-lowcode, material-builder
@@ -54,7 +55,8 @@ pnpm dev                # the designer at http://lowcode.localhost:<port> (needs
 pnpm lint               # Biome (formatting is part of the check)
 pnpm lint:type          # build, then type-check every package, root configs and e2e/
 pnpm test               # Vitest: engine-* projects (engine packages, React renderer),
-                        # protocol, shared, vue2, vue3, plugins, designer, materials, tools
+                        # protocol, shared, renderer-core, vue2, vue3, plugins, designer,
+                        # materials, tools
 pnpm build:designer     # apps/designer/dist
 pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL),
                         # every runtime; --project=vue2|vue3|react for one

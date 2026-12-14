@@ -1600,6 +1600,28 @@ importers:
         specifier: catalog:dev
         version: 0.23.10(@tsdown/css@0.23.10)(publint@0.3.25)(typescript@7.0.2)
 
+  packages/renderer/core:
+    dependencies:
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
+      '@vue/reactivity':
+        specifier: catalog:shared
+        version: 3.5.47
+      intl-messageformat:
+        specifier: catalog:renderer
+        version: 12.2.1
+    devDependencies:
+      '@cdlab996/lowcode-tsconfig':
+        specifier: workspace:*
+        version: link:../../tsconfig
+      tsdown:
+        specifier: catalog:dev
+        version: 0.23.10(@tsdown/css@0.23.10)(publint@0.3.25)(typescript@7.0.2)
+
   packages/renderer/react:
     dependencies:
       '@cdlab996/lowcode-designer':
