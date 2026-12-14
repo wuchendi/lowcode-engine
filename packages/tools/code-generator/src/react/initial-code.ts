@@ -14,12 +14,19 @@ function reindent(code: string, indent: string) {
   ].join('\n')
 }
 
-/** `this.<name>` of saved code as the names of the page function. */
-function fromThis(code: string, used: Set<string>) {
-  return code.replace(/\bthis\.([A-Za-z_$][\w$]*)/g, (_, name: string) => {
-    used.add(name)
-    return name
-  })
+/**
+ * `this.<name>` of saved code as the names of the page function; the
+ * declared props are names of their own.
+ */
+function fromThis(code: string, used: Set<string>, declared: string[] = []) {
+  return code.replace(
+    /\bthis\.([A-Za-z_$][\w$]*)(?:\.([A-Za-z_$][\w$]*))?/g,
+    (match, name: string, member?: string) => {
+      if (name === 'props' && member && declared.includes(member)) return member
+      used.add(name)
+      return match.slice('this.'.length)
+    },
+  )
 }
 
 /** The statements of a saved function body, indented by `indent`. */
@@ -42,6 +49,15 @@ function valueCode(value: unknown): string {
   return JSON.stringify(value, null, 2) ?? 'undefined'
 }
 
+/**
+ * The parameter of the page function: the declared props destructured,
+ * the other props as `...props` when the code reads them.
+ */
+function paramOf(declared: string[], used: Set<string>) {
+  if (!declared.length) return 'props'
+  return `{ ${[...declared, ...(used.has('props') ? ['...props'] : [])].join(', ')} }`
+}
+
 const CONTEXT_EXCLUDED = new Set(['state', 'setState', 'props'])
 
 /**
@@ -51,9 +67,10 @@ const CONTEXT_EXCLUDED = new Set(['state', 'setState', 'props'])
  * the code uses and a function per method; `this.<name>` becomes `<name>`.
  */
 export function reactInitialCode(
-  schema: Pick<RootSchema, 'state' | 'methods' | 'lifeCycles'>,
+  schema: Pick<RootSchema, 'state' | 'methods' | 'lifeCycles' | 'meta'>,
 ) {
   const used = new Set<string>()
+  const declared = Array.isArray(schema.meta?.props) ? schema.meta.props : []
   const state = schema.state ?? {}
   const stateLines = Object.entries(state).map(
     ([key, value]) =>
@@ -66,10 +83,10 @@ export function reactInitialCode(
   if (isJSFunction(mount) || isJSFunction(unmount)) {
     const lines = ['  useEffect(() => {']
     if (isJSFunction(mount))
-      lines.push(fromThis(bodyOf(mount.value, '    '), used))
+      lines.push(fromThis(bodyOf(mount.value, '    '), used, declared))
     if (isJSFunction(unmount)) {
       lines.push(
-        `    return () => {\n${fromThis(bodyOf(unmount.value, '      '), used)}\n    };`,
+        `    return () => {\n${fromThis(bodyOf(unmount.value, '      '), used, declared)}\n    };`,
       )
     }
     lines.push('  }, []);')
@@ -82,7 +99,7 @@ export function reactInitialCode(
     const match = value.value.match(/^\s*(async\s+)?function\s*\*?\s*[\w$]*\s*/)
     const rest = match ? value.value.slice(match[0].length) : value.value
     members.push(
-      `  ${reindent(fromThis(`${match?.[1] ?? ''}function ${name}${rest}`, used), '  ')}`,
+      `  ${reindent(fromThis(`${match?.[1] ?? ''}function ${name}${rest}`, used, declared), '  ')}`,
     )
   }
 
@@ -101,5 +118,5 @@ export function reactInitialCode(
     `import { ${members.some((m) => m.startsWith('  useEffect')) ? 'useEffect, ' : ''}useState } from 'react';`,
     ...(context.length ? ["import { usePage } from 'lowcode';"] : []),
   ]
-  return `${imports.join('\n')}\n\nexport default function Page(props) {\n${[head.join('\n'), ...members].join('\n\n')}\n}\n`
+  return `${imports.join('\n')}\n\nexport default function Page(${paramOf(declared, used)}) {\n${[head.join('\n'), ...members].join('\n\n')}\n}\n`
 }

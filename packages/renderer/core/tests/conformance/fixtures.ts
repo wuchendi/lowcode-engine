@@ -186,6 +186,39 @@ export const fixtures: Fixture[] = [
     ],
   },
   {
+    name: 'computed values and watchers',
+    schema: page(
+      [
+        {
+          componentName: 'button',
+          props: {
+            className: 'more',
+            onClick: fn('function () { this.state.n++ }'),
+          },
+          children: [expr('this.double'), ' ', expr('this.state.seen')],
+        },
+      ],
+      {
+        state: { n: 1, seen: '' },
+        computed: { double: fn('function () { return this.state.n * 2 }') },
+        watch: [
+          {
+            source: fn('function () { return this.double }'),
+            handler: fn(
+              'function (value, old) { this.state.seen = old + ">" + value }',
+            ),
+          },
+        ],
+      },
+    ),
+    click: ['.more', '.more'],
+    html: [
+      '<button class="more">2 </button>',
+      '<button class="more">4 2&gt;4</button>',
+      '<button class="more">6 4&gt;6</button>',
+    ],
+  },
+  {
     name: 'loop items bind their handlers',
     schema: page(
       [

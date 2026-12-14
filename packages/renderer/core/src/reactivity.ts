@@ -1,5 +1,10 @@
-import { nextTick } from '@cdlab996/lowcode-shared'
-import { reactive, shallowReactive } from '@vue/reactivity'
+import { nextTick, queueJob } from '@cdlab996/lowcode-shared'
+import { computed, reactive, shallowReactive, watch } from '@vue/reactivity'
+
+export interface WatchOptions {
+  deep?: boolean
+  immediate?: boolean
+}
 
 /**
  * The reactive primitives of the framework a renderer runs on. The runtime
@@ -14,6 +19,20 @@ export interface Reactivity {
   set(target: object, key: string, value: unknown): void
   /** Runs `callback` once the renders queued by a change are done. */
   nextTick(callback: () => void): void
+  computed<T>(getter: () => T): { readonly value: T }
+  /**
+   * Calls `callback` when the value of `source` changes, once per tick
+   * (`immediate`: at once too). Returns the stop function.
+   */
+  watch(
+    source: () => unknown,
+    callback: (
+      value: unknown,
+      oldValue: unknown,
+      onCleanup: (cleanup: () => void) => void,
+    ) => void,
+    options: WatchOptions,
+  ): () => void
 }
 
 /** `@vue/reactivity` with the scheduler of `@cdlab996/lowcode-shared`. */
@@ -26,4 +45,10 @@ export const vueReactivity: Reactivity = {
   nextTick: (callback) => {
     nextTick().then(callback)
   },
+  computed: (getter) => computed(getter),
+  watch: (source, callback, options) =>
+    watch(source, callback, {
+      ...options,
+      scheduler: (job, isFirstRun) => (isFirstRun ? job() : queueJob(job)),
+    }).stop,
 }
