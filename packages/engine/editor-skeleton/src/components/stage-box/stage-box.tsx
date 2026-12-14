@@ -1,4 +1,4 @@
-import { observer } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import classNames from 'classnames'
 import type React from 'react'
 import { Component } from 'react'

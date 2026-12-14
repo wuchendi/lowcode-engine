@@ -39,8 +39,10 @@
   "dependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",
     "@cdlab996/lowcode-editor-core": "workspace:*",
+    "@cdlab996/lowcode-shared": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
+    "@vue/reactivity": "catalog:shared",
     "classnames": "catalog:shared",
     "lodash": "catalog:shared"
   },

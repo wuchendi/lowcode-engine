@@ -1,10 +1,19 @@
 import { Editor, engineConfig } from '@cdlab996/lowcode-editor-core'
+import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, createRef, useEffect } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
 import { Workbench } from '../../src/layouts/workbench'
 import { Skeleton } from '../../src/skeleton'
 import type { Panel } from '../../src/widget/panel'
+
+/** Applies a change and lets the queued renders run. */
+async function change(fn: () => unknown) {
+  await act(async () => {
+    fn()
+    await nextTick()
+  })
+}
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean
@@ -46,7 +55,7 @@ describe('Workbench splitter', () => {
       | HTMLElement
       | undefined
 
-  it('opens the side panes at the stored sizes', () => {
+  it('opens the side panes at the stored sizes', async () => {
     engineConfig.getPreference().set('leftPaneWidth', 420, 'skeleton')
     engineConfig.getPreference().set('rightAreaWidth', 9999, 'skeleton')
     const skeleton = new Skeleton(new Editor())
@@ -63,14 +72,14 @@ describe('Workbench splitter', () => {
       content: Content,
     }) as Panel
 
-    act(() => {
+    await change(() => {
       root.render(<Workbench skeleton={skeleton} />)
     })
     expect(container.querySelector('.lc-left-fixed-pane')).toBeNull()
     expect(panelOf('.lc-right-area')?.style.flexBasis).toBe('600px')
     expect(panelOf('.lc-workbench-center')?.style.flexBasis).toBe('auto')
 
-    act(() => pinned.setActive(true))
+    await change(() => pinned.setActive(true))
     expect(panelOf('.lc-left-fixed-pane')?.style.flexBasis).toBe('420px')
 
     const float = skeleton.add({
@@ -79,14 +88,14 @@ describe('Workbench splitter', () => {
       area: 'leftFloatArea',
       content: Content,
     }) as Panel
-    act(() => float.setActive(true))
+    await change(() => float.setActive(true))
     expect(
       (container.querySelector('.lc-left-float-pane') as HTMLElement).style
         .width,
     ).toBe('420px')
   })
 
-  it('keeps the center mounted when the side panes show and hide', () => {
+  it('keeps the center mounted when the side panes show and hide', async () => {
     let mounts = 0
     function Canvas() {
       useEffect(() => {
@@ -114,7 +123,7 @@ describe('Workbench splitter', () => {
       content: Content,
     }) as Panel
 
-    act(() => {
+    await change(() => {
       root.render(<Workbench skeleton={skeleton} />)
     })
     const canvas = container.querySelector('.canvas')
@@ -130,14 +139,14 @@ describe('Workbench splitter', () => {
       [() => skeleton.rightArea.show(), [false, true]],
     ]
     for (const [step, expected] of steps) {
-      act(step)
+      await change(step)
       expect(shown()).toEqual(expected)
       expect(container.querySelector('.canvas')).toBe(canvas)
       expect(mounts).toBe(1)
     }
   })
 
-  it('a hidden side pane keeps its width when the other one is resized', () => {
+  it('a hidden side pane keeps its width when the other one is resized', async () => {
     engineConfig.getPreference().set('leftPaneWidth', 420, 'skeleton')
     engineConfig.getPreference().set('rightAreaWidth', 400, 'skeleton')
     const skeleton = new Skeleton(new Editor())
@@ -154,13 +163,13 @@ describe('Workbench splitter', () => {
       content: Content,
     }) as Panel
     const ref = createRef<Workbench>()
-    act(() => {
+    await change(() => {
       root.render(<Workbench ref={ref} skeleton={skeleton} />)
     })
     // jsdom lays nothing out: no drag, the handlers of the splitter instead
     const workbench = ref.current as any
     const resize = (sizes: number[]) =>
-      act(() => {
+      change(() => {
         workbench.handleResize(sizes)
         workbench.handleResizeEnd(sizes)
       })
@@ -169,20 +178,20 @@ describe('Workbench splitter', () => {
       engineConfig.getPreference().get('rightAreaWidth', 'skeleton'),
     ]
 
-    resize([0, 500, 350])
+    await resize([0, 500, 350])
     expect(stored()).toEqual([420, 350])
     expect(ref.current!.state).toEqual({
       leftPaneWidth: 420,
       rightAreaWidth: 350,
     })
 
-    act(() => {
+    await change(() => {
       pinned.setActive(true)
       skeleton.rightArea.hide()
     })
-    resize([450, 500, 0])
+    await resize([450, 500, 0])
     expect(stored()).toEqual([450, 350])
-    act(() => skeleton.rightArea.show())
+    await change(() => skeleton.rightArea.show())
     expect(panelOf('.lc-left-fixed-pane')?.style.flexBasis).toBe('450px')
     expect(panelOf('.lc-right-area')?.style.flexBasis).toBe('350px')
   })

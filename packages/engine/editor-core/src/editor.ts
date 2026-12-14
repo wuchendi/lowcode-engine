@@ -13,11 +13,11 @@ import type {
 } from '@cdlab996/lowcode-types'
 import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
 import { AssetLoader, EventEmitter } from '@cdlab996/lowcode-utils'
+import { shallowReactive } from '@vue/reactivity'
 import { engineConfig } from './config'
 import type { IEventBus } from './event-bus'
 import { EventBus } from './event-bus'
 import { globalLocale } from './intl'
-import { makeObservable, observableShallow } from './utils'
 import { assetsTransform } from './utils/assets-transform'
 
 // inner instance keys which should not be stored in config
@@ -51,7 +51,7 @@ export class Editor extends EventEmitter implements IEditor {
   /**
    * Ioc Container
    */
-  private context = new Map<IPublicTypeEditorValueKey, any>()
+  private context = shallowReactive(new Map<IPublicTypeEditorValueKey, any>())
 
   get locale() {
     return globalLocale.getLocale()
@@ -78,9 +78,6 @@ export class Editor extends EventEmitter implements IEditor {
   constructor(readonly viewName: string = 'global') {
     // eslint-disable-next-line constructor-super
     super()
-    makeObservable<this, 'context'>(this, {
-      context: observableShallow,
-    })
     // set global emitter maxListeners
     this.setMaxListeners(200)
     this.eventBus = new EventBus(this)

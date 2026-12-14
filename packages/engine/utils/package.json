@@ -39,8 +39,7 @@
   "dependencies": {
     "@cdlab996/lowcode-types": "workspace:*",
     "classnames": "catalog:shared",
-    "lodash": "catalog:shared",
-    "mobx": "catalog:shared"
+    "lodash": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",

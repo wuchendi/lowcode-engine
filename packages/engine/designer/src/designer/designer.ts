@@ -1,15 +1,4 @@
 import type {
-  IReactionDisposer,
-  IReactionOptions,
-  IReactionPublic,
-} from '@cdlab996/lowcode-editor-core'
-import {
-  autorun,
-  computed,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
-import type {
   IPublicEnumTransformStage,
   IPublicModelDragObject,
   IPublicModelEditor,
@@ -35,6 +24,7 @@ import {
   Logger,
   mergeAssets,
 } from '@cdlab996/lowcode-utils'
+import { computed, shallowRef, triggerRef } from '@vue/reactivity'
 import type { ComponentType } from 'react'
 import { BemToolsManager } from '../builtin-simulator/bem-tools/manager'
 import { ComponentActions } from '../component-actions'
@@ -120,15 +110,19 @@ export class Designer {
 
   private selectionDispose: undefined | (() => void)
 
-  private _componentMetasMap = new Map<string, IComponentMeta>()
+  private readonly _componentMetasMap = shallowRef(
+    new Map<string, IComponentMeta>(),
+  )
 
-  private _simulatorComponent?: ComponentType<any>
+  private readonly _simulatorComponent = shallowRef<
+    ComponentType<any> | undefined
+  >()
 
-  private _simulatorProps?:
-    | Record<string, any>
-    | ((project: IProject) => object)
+  private readonly _simulatorProps = shallowRef<
+    Record<string, any> | ((project: IProject) => object) | undefined
+  >()
 
-  private _suspensed = false
+  private readonly _suspensed = shallowRef(false)
 
   get currentDocument() {
     return this.project.currentDocument
@@ -143,22 +137,6 @@ export class Designer {
   }
 
   constructor(props: DesignerProps) {
-    makeObservable<
-      this,
-      | '_componentMetasMap'
-      | '_simulatorComponent'
-      | '_simulatorProps'
-      | '_suspensed'
-    >(this, {
-      _componentMetasMap: observableRef,
-      _simulatorComponent: observableRef,
-      _simulatorProps: observableRef,
-      _suspensed: observableRef,
-      simulatorComponent: computed,
-      simulatorProps: computed,
-      projectSimulatorProps: computed,
-      componentsMap: computed,
-    })
     const { editor, viewName, shellModelFactory } = props
     this.editor = editor
     this.viewName = viewName
@@ -375,10 +353,10 @@ export class Designer {
       // TODO:
       // check simulatorConfig
       if (props.simulatorComponent !== this.props.simulatorComponent) {
-        this._simulatorComponent = props.simulatorComponent
+        this._simulatorComponent.value = props.simulatorComponent
       }
       if (props.simulatorProps !== this.props.simulatorProps) {
-        this._simulatorProps = props.simulatorProps
+        this._simulatorProps.value = props.simulatorProps
         // Re-run setupSelection
         if (
           (props.simulatorProps as any)?.designMode !==
@@ -401,10 +379,10 @@ export class Designer {
       // todo:
       // init simulatorConfig
       if (props.simulatorComponent) {
-        this._simulatorComponent = props.simulatorComponent
+        this._simulatorComponent.value = props.simulatorComponent
       }
       if (props.simulatorProps) {
-        this._simulatorProps = props.simulatorProps
+        this._simulatorProps.value = props.simulatorProps
       }
       // init suspensed
       if (props.suspensed != null) {
@@ -443,7 +421,7 @@ export class Designer {
    * Refresh componentMetasMap, which indirectly triggers buildComponents in the simulator
    */
   refreshComponentMetasMap() {
-    this._componentMetasMap = new Map(this._componentMetasMap)
+    triggerRef(this._componentMetasMap)
   }
 
   get(key: string): any {
@@ -451,37 +429,41 @@ export class Designer {
   }
 
   get simulatorComponent(): ComponentType<any> | undefined {
-    return this._simulatorComponent
+    return this._simulatorComponent.value
   }
 
+  private readonly _resolvedSimulatorProps = computed(() => {
+    const props = this._simulatorProps.value
+    return (typeof props === 'function' ? props(this.project) : props) || {}
+  })
+
   get simulatorProps(): Record<string, any> {
-    if (typeof this._simulatorProps === 'function') {
-      return this._simulatorProps(this.project)
-    }
-    return this._simulatorProps || {}
+    return this._resolvedSimulatorProps.value
   }
+
+  private readonly _projectSimulatorProps = computed(() => ({
+    ...this.simulatorProps,
+    project: this.project,
+    designer: this,
+    onMount: (simulator: any) => {
+      this.project.mountSimulator(simulator)
+      this.editor.set('simulator', simulator)
+    },
+  }))
 
   /**
    * Props passed to the simulator
    */
   get projectSimulatorProps(): any {
-    return {
-      ...this.simulatorProps,
-      project: this.project,
-      designer: this,
-      onMount: (simulator: any) => {
-        this.project.mountSimulator(simulator)
-        this.editor.set('simulator', simulator)
-      },
-    }
+    return this._projectSimulatorProps.value
   }
 
   get suspensed(): boolean {
-    return this._suspensed
+    return this._suspensed.value
   }
 
   set suspensed(flag: boolean) {
-    this._suspensed = flag
+    this._suspensed.value = flag
     // Todo afterwards...
     if (flag) {
       // this.project.suspensed = true?
@@ -507,11 +489,11 @@ export class Designer {
     if (!key) {
       return null
     }
-    let meta = this._componentMetasMap.get(key)
+    let meta = this._componentMetasMap.value.get(key)
     if (meta) {
       meta.setMetadata(data)
 
-      this._componentMetasMap.set(key, meta)
+      this._componentMetasMap.value.set(key, meta)
     } else {
       meta = this._lostComponentMetasMap.get(key)
 
@@ -522,7 +504,7 @@ export class Designer {
         meta = new ComponentMeta(this, data)
       }
 
-      this._componentMetasMap.set(key, meta)
+      this._componentMetasMap.value.set(key, meta)
     }
     return meta
   }
@@ -535,8 +517,8 @@ export class Designer {
     componentName: string,
     generateMetadata?: () => IPublicTypeComponentMetadata | null,
   ): IComponentMeta {
-    if (this._componentMetasMap.has(componentName)) {
-      return this._componentMetasMap.get(componentName)!
+    if (this._componentMetasMap.value.has(componentName)) {
+      return this._componentMetasMap.value.get(componentName)!
     }
 
     if (this._lostComponentMetasMap.has(componentName)) {
@@ -554,15 +536,12 @@ export class Designer {
   }
 
   getComponentMetasMap() {
-    return this._componentMetasMap
+    return this._componentMetasMap.value
   }
 
-  get componentsMap(): {
-    [key: string]: IPublicTypeNpmInfo | Component
-  } {
+  private readonly _componentsMap = computed(() => {
     const maps: any = {}
-    const designer = this
-    designer._componentMetasMap.forEach((config, key) => {
+    this._componentMetasMap.value.forEach((config, key) => {
       const metaData = config.getMetadata()
       if (metaData.devMode === 'lowCode') {
         maps[key] = metaData.schema
@@ -576,6 +555,12 @@ export class Designer {
       }
     })
     return maps
+  })
+
+  get componentsMap(): {
+    [key: string]: IPublicTypeNpmInfo | Component
+  } {
+    return this._componentsMap.value
   }
 
   transformProps(
@@ -618,13 +603,6 @@ export class Designer {
     } else {
       this.propsReducers.set(stage, [reducer])
     }
-  }
-
-  autorun(
-    effect: (reaction: IReactionPublic) => void,
-    options?: IReactionOptions<any, any>,
-  ): IReactionDisposer {
-    return autorun(effect, options)
   }
 
   purge() {

@@ -1,12 +1,8 @@
 import type { IDropLocation } from '@cdlab996/lowcode-designer'
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
 import {
-  action,
   createModuleEventBus,
   engineConfig,
-  makeObservable,
-  observableRef,
-  observableShallow,
   runWithGlobalEventOff,
   wrapWithEventSwitch,
 } from '@cdlab996/lowcode-editor-core'
@@ -32,6 +28,7 @@ import {
   isNodeSchema,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
+import { shallowReactive, shallowRef } from '@vue/reactivity'
 import type { IComponentMeta } from '../component-meta'
 import type { IDesigner, IHistory } from '../designer'
 import type { IProject } from '../project'
@@ -112,7 +109,7 @@ export class DocumentModel
 
   readonly designer: IDesigner
 
-  private nodes = new Set<INode>()
+  private readonly nodes = shallowReactive(new Set<INode>())
 
   private seqId = 0
 
@@ -140,8 +137,8 @@ export class DocumentModel
   }
 
   get focusNode(): INode | null {
-    if (this._drillDownNode) {
-      return this._drillDownNode
+    if (this._drillDownNode.value) {
+      return this._drillDownNode.value
     }
     const selector = engineConfig.get('focusNodeSelector')
     if (selector && typeof selector === 'function') {
@@ -150,15 +147,14 @@ export class DocumentModel
     return this.rootNode
   }
 
-  private _drillDownNode: INode | null = null
-
+  private readonly _drillDownNode = shallowRef<INode | null>(null)
   private _modalNode?: INode
 
   private _blank?: boolean
 
   private inited = false
 
-  private willPurgeSpace: INode[] = []
+  private readonly willPurgeSpace: INode[] = shallowReactive([])
 
   get modalNode() {
     return this._modalNode
@@ -170,10 +166,9 @@ export class DocumentModel
 
   private activeNodes?: INode[]
 
-  private _dropLocation: IDropLocation | null = null
-
+  private readonly _dropLocation = shallowRef<IDropLocation | null>(null)
   set dropLocation(loc: IDropLocation | null) {
-    this._dropLocation = loc
+    this._dropLocation.value = loc
     // pub event
     this.designer.editor.eventBus.emit('document.dropLocation.changed', {
       document: this,
@@ -185,7 +180,7 @@ export class DocumentModel
    * Drop insertion location marker
    */
   get dropLocation() {
-    return this._dropLocation
+    return this._dropLocation.value
   }
 
   /**
@@ -195,29 +190,27 @@ export class DocumentModel
     return this.rootNode?.schema as any
   }
 
-  private _opened = false
-
-  private _suspensed = false
-
+  private readonly _opened = shallowRef(false)
+  private readonly _suspensed = shallowRef(false)
   /**
    * Whether it is inactive
    */
   get suspensed(): boolean {
-    return this._suspensed || !this._opened
+    return this._suspensed.value || !this._opened.value
   }
 
   /**
    * Opposite of suspensed: whether it is active. Probably used more often
    */
   get active(): boolean {
-    return !this._suspensed
+    return !this._suspensed.value
   }
 
   /**
    * Whether it is open
    */
   get opened() {
-    return this._opened
+    return this._opened.value
   }
 
   get root() {
@@ -225,26 +218,6 @@ export class DocumentModel
   }
 
   constructor(project: IProject, schema?: IPublicTypeRootSchema) {
-    makeObservable<
-      this,
-      | 'nodes'
-      | '_drillDownNode'
-      | 'willPurgeSpace'
-      | 'activeNodes'
-      | '_dropLocation'
-      | '_opened'
-      | '_suspensed'
-    >(this, {
-      nodes: observableShallow,
-      _drillDownNode: observableRef,
-      willPurgeSpace: observableShallow,
-      activeNodes: observableShallow,
-      _dropLocation: observableRef,
-      _opened: observableRef,
-      _suspensed: observableRef,
-      createNode: action,
-      import: action,
-    })
     this.project = project
     this.designer = this.project?.designer
     this.emitter = createModuleEventBus('DocumentModel')
@@ -276,7 +249,7 @@ export class DocumentModel
   }
 
   drillDown(node: INode | null) {
-    this._drillDownNode = node
+    this._drillDownNode.value = node
   }
 
   onChangeNodeVisible(
@@ -508,7 +481,7 @@ export class DocumentModel
   }
 
   import(schema: IPublicTypeRootSchema, checkId = false) {
-    const drillDownNodeId = this._drillDownNode?.id
+    const drillDownNodeId = this._drillDownNode.value?.id
     runWithGlobalEventOff(() => {
       // TODO: remove exhaustively for now, because Slot nodes are not tree nodes and cannot be removed recursively
       this.nodes.forEach((node) => {
@@ -565,10 +538,10 @@ export class DocumentModel
    * Deactivation happens when switching to another open document, e.g. another tab in a tab view
    */
   private setSuspense(flag: boolean) {
-    if (!this._opened && !flag) {
+    if (!this._opened.value && !flag) {
       return
     }
-    this._suspensed = flag
+    this._suspensed.value = flag
     this.simulator?.setSuspense(flag)
     if (!flag) {
       this.project.checkExclusive(this)
@@ -587,12 +560,12 @@ export class DocumentModel
    * Open (loaded); open by default on creation unless closed manually
    */
   open(): DocumentModel {
-    const originState = this._opened
-    this._opened = true
+    const originState = this._opened.value
+    this._opened.value = true
     if (originState === false) {
       this.designer.postEvent('document-open', this)
     }
-    if (this._suspensed) {
+    if (this._suspensed.value) {
       this.setSuspense(false)
     } else {
       this.project.checkExclusive(this)
@@ -605,7 +578,7 @@ export class DocumentModel
    */
   close(): void {
     this.setSuspense(true)
-    this._opened = false
+    this._opened.value = false
   }
 
   /**

@@ -1,15 +1,4 @@
-import {
-  action,
-  computed,
-  engineConfig,
-  makeObservable,
-  mobx,
-  observable,
-  observableRef,
-  observableShallow,
-  runInAction,
-  untracked,
-} from '@cdlab996/lowcode-editor-core'
+import { engineConfig } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelProp,
   IPublicTypeCompositeValue,
@@ -26,11 +15,11 @@ import {
   isPlainObject,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
+import { ref, shallowReactive, shallowRef } from '@vue/reactivity'
 import type { INode, ISlotNode } from '../node'
 import type { IPropParent, IProps } from './props'
 import { valueToSource } from './value-to-source'
 
-const { set: mobxSet, isObservableArray } = mobx
 export const UNSET = Symbol.for('unset')
 // eslint-disable-next-line no-redeclare
 export type UNSET = typeof UNSET
@@ -83,15 +72,31 @@ export class Prop implements IProp, IPropParent {
 
   readonly owner: INode
 
+  private readonly _key = ref<string | number | undefined>()
+
   /**
    * Key
    */
-  key: string | number | undefined
+  get key() {
+    return this._key.value
+  }
+
+  set key(key: string | number | undefined) {
+    this._key.value = key
+  }
+
+  private readonly _spread = ref(false)
 
   /**
    * Extra value
    */
-  spread: boolean
+  get spread() {
+    return this._spread.value
+  }
+
+  set spread(spread: boolean) {
+    this._spread.value = spread
+  }
 
   readonly props: IProps
 
@@ -99,16 +104,17 @@ export class Prop implements IProp, IPropParent {
 
   readonly id = uniqueId('prop$')
 
-  private _type: ValueTypes = 'unset'
+  private readonly _type = shallowRef<ValueTypes>('unset')
 
   /**
    * Prop type
    */
   get type(): ValueTypes {
-    return this._type
+    return this._type.value
   }
 
-  private _value: any = UNSET
+  /** The value as set: the caller's object, not a copy */
+  private readonly _value = shallowRef<any>(UNSET)
 
   /**
    * Prop value
@@ -129,7 +135,7 @@ export class Prop implements IProp, IPropParent {
     // todo: JSFunction ...
     if (this.type === 'slot') {
       return JSON.stringify(
-        this._slotNode!.export(IPublicEnumTransformStage.Save),
+        this._slotNode.value!.export(IPublicEnumTransformStage.Save),
       )
     }
     return this._code != null ? this._code : JSON.stringify(this.value)
@@ -139,9 +145,9 @@ export class Prop implements IProp, IPropParent {
    * Set the expression value
    */
   set code(code: string) {
-    if (isJSExpression(this._value)) {
+    if (isJSExpression(this._value.value)) {
       this.setValue({
-        ...this._value,
+        ...this._value.value,
         value: code,
       })
       this._code = code
@@ -160,82 +166,64 @@ export class Prop implements IProp, IPropParent {
     this.setValue({
       type: 'JSExpression',
       value: code,
-      mock: this._value,
+      mock: this._value.value,
     })
     this._code = code
   }
 
-  private _slotNode?: INode | null
+  private readonly _slotNode = shallowRef<INode | null>()
 
   get slotNode(): INode | null {
-    return this._slotNode || null
+    return this._slotNode.value || null
   }
 
-  private _items: IProp[] | null = null
+  /** The child props of a list or a map; built when the value is set */
+  private readonly _items = shallowRef<IProp[] | null>(null)
 
   /**
-   * A cache layer that mainly reuses existing Props to keep reactivity. For example:
-   * when Prop#_value is { a: 1 } and setValue({ a: 2 }) is called, all old child Props are destroyed,
-   * so any external mobx reaction (commonly from observer) loses its reactive chain,
-   * because the reaction observes _value of the old Prop(a), not of the new Prop(a).
+   * The child props by key. A new value of the same shape reuses them, so
+   * whoever read a child prop keeps following its value.
    */
-  private _maps: Map<string | number, IProp> | null = null
+  private readonly _maps = shallowRef<Map<string | number, IProp> | null>(null)
 
-  /**
-   * Build the items prop and the maps prop together
-   */
   private get items(): IProp[] | null {
-    if (this._items) return this._items
-    return runInAction(() => {
-      let items: IProp[] | null = null
-      if (this._type === 'list') {
-        const maps = new Map<string, IProp>()
-        const data = this._value
-        data.forEach((item: any, idx: number) => {
-          items = items || []
-          let prop: IProp
-          if (this._maps?.has(idx.toString())) {
-            prop = this._maps.get(idx.toString())!
-            prop.key = idx
-            prop.setValue(item)
-          } else {
-            prop = new Prop(this, item, idx)
-          }
-          maps.set(idx.toString(), prop)
-          items.push(prop)
-        })
-        this._maps = maps
-      } else if (this._type === 'map') {
-        const data = this._value
-        const maps = new Map<string, IProp>()
-        const keys = Object.keys(data)
-        for (const key of keys) {
-          let prop: IProp
-          if (this._maps?.has(key)) {
-            prop = this._maps.get(key)!
-            prop.setValue(data[key])
-          } else {
-            prop = new Prop(this, data[key], key)
-          }
-          items = items || []
-          items.push(prop)
-          maps.set(key, prop)
-        }
-        this._maps = maps
-      } else {
-        items = null
-        this._maps = null
-      }
-      this._items = items
-      return this._items
-    })
+    return this._items.value
   }
 
   private get maps(): Map<string | number, IProp> | null {
-    if (!this.items) {
-      return null
+    return this._items.value ? this._maps.value : null
+  }
+
+  /** Builds the child props of a list or a map from the value. */
+  private buildItems() {
+    const type = this._type.value
+    if (type !== 'list' && type !== 'map') {
+      this._items.value = null
+      this._maps.value = null
+      return
     }
-    return this._maps
+    const data = this._value.value
+    const reused = this._maps.value
+    const maps = shallowReactive(new Map<string | number, IProp>())
+    const items: IProp[] = shallowReactive([])
+    const keys: (string | number)[] =
+      type === 'list'
+        ? data.map((_: any, idx: number) => idx)
+        : Object.keys(data)
+    for (const key of keys) {
+      const id = String(key)
+      let prop = reused?.get(id)
+      if (prop) {
+        prop.key = key
+        prop.setValue(data[key])
+      } else {
+        prop = new Prop(this, data[key], key)
+      }
+      maps.set(id, prop)
+      items.push(prop)
+    }
+    this._items.value = items.length ? items : null
+    this._maps.value = maps
   }
 
   get path(): string[] {
@@ -265,38 +253,6 @@ export class Prop implements IProp, IPropParent {
     spread = false,
     options = {},
   ) {
-    makeObservable<
-      this,
-      '_type' | '_value' | '_items' | '_maps' | 'maps' | 'dispose'
-    >(this, {
-      key: observable,
-      spread: observable,
-      _type: observableRef,
-      _value: observable,
-      value: computed,
-      code: computed,
-      _items: observableShallow,
-      _maps: observableShallow,
-      maps: computed,
-      setupItems: action,
-      getPropValue: action,
-      setPropValue: action,
-      clearPropValue: action,
-      setValue: action,
-      dispose: action,
-      setAsSlot: action,
-      unset: action,
-      isUnset: action,
-      get: action,
-      remove: action,
-      delete: action,
-      deleteKey: action,
-      add: action,
-      set: action,
-      purge: action,
-      forEach: action,
-      map: action,
-    })
     this.owner = parent.owner
     this.props = parent.props
     this.key = key
@@ -308,9 +264,10 @@ export class Prop implements IProp, IPropParent {
     this.setupItems()
   }
 
-  // TODO: initialize child props through a call for now; refactor later
+  /** The child props, built from the value if a purge dropped them */
   setupItems() {
-    return this.items
+    if (!this._items.value) this.buildItems()
+    return this._items.value
   }
 
   /**
@@ -337,7 +294,7 @@ export class Prop implements IProp, IPropParent {
   export(
     stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
   ): IPublicTypeCompositeValue {
-    const type = this._type
+    const type = this._type.value
     if (
       stage === IPublicEnumTransformStage.Render &&
       this.key === '___condition___'
@@ -346,7 +303,7 @@ export class Prop implements IProp, IPropParent {
       if (engineConfig?.get('enableCondition') !== true) {
         return true
       }
-      return this._value
+      return this._value.value
     }
 
     if (type === 'unset') {
@@ -354,11 +311,11 @@ export class Prop implements IProp, IPropParent {
     }
 
     if (type === 'literal' || type === 'expression') {
-      return this._value
+      return this._value.value
     }
 
     if (type === 'slot') {
-      const schema = this._slotNode?.export(stage) || ({} as any)
+      const schema = this._slotNode.value?.export(stage) || ({} as any)
       if (stage === IPublicEnumTransformStage.Render) {
         return {
           type: 'JSSlot',
@@ -378,8 +335,8 @@ export class Prop implements IProp, IPropParent {
     }
 
     if (type === 'map') {
-      if (!this._items) {
-        return this._value
+      if (!this._items.value) {
+        return this._value.value
       }
       let maps: any
       this.items!.forEach((prop, key) => {
@@ -395,8 +352,8 @@ export class Prop implements IProp, IPropParent {
     }
 
     if (type === 'list') {
-      if (!this._items) {
-        return this._value
+      if (!this._items.value) {
+        return this._value.value
       }
       return this.items!.map((prop) => {
         const v = prop?.export(stage)
@@ -408,7 +365,7 @@ export class Prop implements IProp, IPropParent {
 
   getAsString(): string {
     if (this.type === 'literal') {
-      return this._value ? String(this._value) : ''
+      return this._value.value ? String(this._value.value) : ''
     }
     return ''
   }
@@ -425,43 +382,44 @@ export class Prop implements IProp, IPropParent {
     const { attach } = this
     this.attach = undefined
     attach?.()
-    // A purged item prop is reused when its parent gets a new value
+    // A purged item prop is reused when its parent gets a new value: it
+    // rebuilds its children and slot even for the same value
+    const wasPurged = this.purged
     this.purged = false
-    const wasUnset = this._type === 'unset'
+    const wasUnset = this._type.value === 'unset'
     // An unset prop keeps the value it had
-    if (val === this._value && !wasUnset) return
-    const oldValue = this._value
-    this._value = val
+    if (val === this._value.value && !wasUnset && !wasPurged) return
+    const oldValue = this._value.value
+    this._value.value = val
     this._code = null
     const t = typeof val
     if (val == null) {
       // this._value = undefined;
-      this._type = 'literal'
+      this._type.value = 'literal'
     } else if (t === 'string' || t === 'number' || t === 'boolean') {
-      this._type = 'literal'
+      this._type.value = 'literal'
     } else if (Array.isArray(val)) {
-      this._type = 'list'
+      this._type.value = 'list'
     } else if (isPlainObject(val)) {
       if (isJSSlot(val)) {
         this.setAsSlot(val)
       } else if (isJSExpression(val)) {
-        this._type = 'expression'
+        this._type.value = 'expression'
       } else {
-        this._type = 'map'
+        this._type.value = 'map'
       }
     } /* istanbul ignore next */ else {
-      this._type = 'expression'
-      this._value = {
+      this._type.value = 'expression'
+      this._value.value = {
         type: 'JSExpression',
         value: valueToSource(val),
       }
     }
 
     this.dispose()
-    // Without rebuilding items on setValue, items' setValue is not triggered and the children's reactivity breaks
-    this.setupItems()
+    this.buildItems()
 
-    if (wasUnset || oldValue !== this._value) {
+    if (wasUnset || oldValue !== this._value.value) {
       this.emitChange({ oldValue })
     }
   }
@@ -476,7 +434,7 @@ export class Prop implements IProp, IPropParent {
       key: this.key,
       prop: this,
       oldValue,
-      newValue: this.type === 'unset' ? undefined : this._value,
+      newValue: this.type === 'unset' ? undefined : this._value.value,
     }
 
     editor?.eventBus.emit(GlobalEvent.Node.Prop.InnerChange, {
@@ -492,19 +450,16 @@ export class Prop implements IProp, IPropParent {
   }
 
   private dispose() {
-    const items = untracked(() => this._items)
-    if (items) {
-      items.forEach((prop) => prop.purge())
-    }
-    this._items = null
-    if (this._type !== 'slot' && this._slotNode) {
-      this._slotNode.remove()
-      this._slotNode = undefined
+    this._items.value?.forEach((prop) => prop.purge())
+    this._items.value = null
+    if (this._type.value !== 'slot' && this._slotNode.value) {
+      this._slotNode.value.remove()
+      this._slotNode.value = undefined
     }
   }
 
   setAsSlot(data: IPublicTypeJSSlot) {
-    this._type = 'slot'
+    this._type.value = 'slot'
     let slotSchema: IPublicTypeSlotSchema
     // When data.value is shaped like { componentName: 'Slot' }, reuse part of the slotSchema data
     if (
@@ -532,14 +487,15 @@ export class Prop implements IProp, IPropParent {
       }
     }
 
-    if (this._slotNode) {
-      this._slotNode.import(slotSchema)
+    if (this._slotNode.value) {
+      this._slotNode.value.import(slotSchema)
     } else {
       const { owner } = this.props
-      this._slotNode = owner.document?.createNode<ISlotNode>(slotSchema)
-      if (this._slotNode) {
-        owner.addSlot(this._slotNode)
-        this._slotNode.internalSetSlotFor(this)
+      const slotNode = owner.document?.createNode<ISlotNode>(slotSchema)
+      this._slotNode.value = slotNode
+      if (slotNode) {
+        owner.addSlot(slotNode)
+        slotNode.internalSetSlotFor(this)
       }
     }
   }
@@ -548,10 +504,10 @@ export class Prop implements IProp, IPropParent {
    * Unset the value
    */
   unset() {
-    if (this._type !== 'unset') {
-      this._type = 'unset'
+    if (this._type.value !== 'unset') {
+      this._type.value = 'unset'
       this.emitChange({
-        oldValue: this._value,
+        oldValue: this._value.value,
       })
     }
   }
@@ -560,7 +516,7 @@ export class Prop implements IProp, IPropParent {
    * Whether the value is unset
    */
   isUnset() {
-    return this._type === 'unset'
+    return this._type.value === 'unset'
   }
 
   isVirtual() {
@@ -594,7 +550,7 @@ export class Prop implements IProp, IPropParent {
    * @param createIfNone whether to create one if it does not exist
    */
   get(path: string | number, createIfNone = true): IProp | null {
-    const type = this._type
+    const type = this._type.value
     if (
       type !== 'map' &&
       type !== 'list' &&
@@ -666,15 +622,16 @@ export class Prop implements IProp, IPropParent {
    * Delete an item
    */
   delete(prop: IProp): void {
+    const items = this._items.value
     /* istanbul ignore else */
-    if (this._items) {
-      const i = this._items.indexOf(prop)
+    if (items) {
+      const i = items.indexOf(prop)
       if (i > -1) {
-        this._items.splice(i, 1)
+        items.splice(i, 1)
         prop.purge()
       }
-      if (this._maps && prop.key) {
-        this._maps.delete(String(prop.key))
+      if (prop.key) {
+        this._maps.value?.delete(String(prop.key))
       }
     }
   }
@@ -698,7 +655,7 @@ export class Prop implements IProp, IPropParent {
    * @param force force
    */
   add(value: IPublicTypeCompositeValue, force = false): IProp | null {
-    const type = this._type
+    const type = this._type.value
     if (type !== 'list' && type !== 'unset' && !force) {
       return null
     }
@@ -706,8 +663,7 @@ export class Prop implements IProp, IPropParent {
       this.setValue([])
     }
     const prop = new Prop(this, value)
-    this._items = this._items || []
-    this._items.push(prop)
+    this.ensureItems().push(prop)
     return prop
   }
 
@@ -721,7 +677,7 @@ export class Prop implements IProp, IPropParent {
     value: IPublicTypeCompositeValue | Prop,
     force = false,
   ) {
-    const type = this._type
+    const type = this._type.value
     if (type !== 'map' && type !== 'list' && type !== 'unset' && !force) {
       return null
     }
@@ -735,34 +691,26 @@ export class Prop implements IProp, IPropParent {
       }
     }
     const prop = isProp(value) ? value : new Prop(this, value, key)
-    let items = this._items! || []
     if (this.type === 'list') {
       if (!isValidArrayIndex(key)) {
         return null
       }
-      if (isObservableArray(items)) {
-        mobxSet(items, key, prop)
-      } else {
-        items[key] = prop
-      }
-      this._items = items
+      this.ensureItems()[key] = prop
     } else if (this.type === 'map') {
-      const maps = this._maps || new Map<string, Prop>()
-      const orig = maps?.get(key)
+      const items = this.ensureItems()
+      this._maps.value ??= shallowReactive(new Map())
+      const maps = this._maps.value
+      const orig = maps.get(key)
       if (orig) {
         // replace
         const i = items.indexOf(orig)
         if (i > -1) {
           items.splice(i, 1, prop)[0].purge()
         }
-        maps?.set(key, prop)
       } else {
-        // push
         items.push(prop)
-        this._items = items
-        maps?.set(key, prop)
       }
-      this._maps = maps
+      maps.set(key, prop)
     } /* istanbul ignore next */ else {
       return null
     }
@@ -770,17 +718,22 @@ export class Prop implements IProp, IPropParent {
     return prop
   }
 
+  private ensureItems(): IProp[] {
+    this._items.value ??= shallowReactive([])
+    return this._items.value
+  }
+
   /**
    * Whether the key exists
    */
   has(key: string): boolean {
-    if (this._type !== 'map') {
+    if (this._type.value !== 'map') {
       return false
     }
-    if (this._maps) {
-      return this._maps.has(key)
+    if (this._maps.value) {
+      return this._maps.value.has(key)
     }
-    return hasOwnProperty(this._value, key)
+    return hasOwnProperty(this._value.value, key)
   }
 
   /**
@@ -791,14 +744,13 @@ export class Prop implements IProp, IPropParent {
       return
     }
     this.purged = true
-    if (this._items) {
-      this._items.forEach((item) => item.purge())
-    }
-    this._items = null
-    this._maps = null
-    if (this._slotNode && this._slotNode.slotFor === this) {
-      this._slotNode.remove()
-      this._slotNode = undefined
+    this._items.value?.forEach((item) => item.purge())
+    this._items.value = null
+    this._maps.value = null
+    const slotNode = this._slotNode.value
+    if (slotNode && slotNode.slotFor === this) {
+      slotNode.remove()
+      this._slotNode.value = undefined
     }
   }
 
@@ -833,7 +785,7 @@ export class Prop implements IProp, IPropParent {
     if (!items) {
       return
     }
-    const isMap = this._type === 'map'
+    const isMap = this._type.value === 'map'
     items.forEach((item, index) => {
       return isMap ? fn(item, item.key) : fn(item, index)
     })
@@ -847,7 +799,7 @@ export class Prop implements IProp, IPropParent {
     if (!items) {
       return null
     }
-    const isMap = this._type === 'map'
+    const isMap = this._type.value === 'map'
     return items.map((item, index) => {
       return isMap ? fn(item, item.key) : fn(item, index)
     })

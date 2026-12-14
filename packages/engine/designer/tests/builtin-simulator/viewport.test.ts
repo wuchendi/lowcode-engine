@@ -75,7 +75,7 @@ describe('Viewport', () => {
       width: 500,
       height: 500,
     })
-    expect(viewport.rect).toEqual(rect)
+    expect(viewport.rect.value).toEqual(rect)
 
     expect(viewport.width).toBe(500)
     expect(viewport.contentWidth).toBe('100%')

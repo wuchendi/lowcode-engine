@@ -1,8 +1,4 @@
-import {
-  computed,
-  makeObservable,
-  observer,
-} from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicModelNode } from '@cdlab996/lowcode-types'
 import classNames from 'classnames'
 import { Component, Fragment } from 'react'
@@ -26,9 +22,6 @@ export default class BoxResizing extends Component<{
     host: BuiltinSimulatorHost
   }) {
     super(props)
-    makeObservable(this, {
-      selecting: computed,
-    })
   }
 
   static contextType = SimulatorContext
@@ -89,9 +82,6 @@ export class BoxResizingForNode extends Component<{
     node: Node
   }) {
     super(props)
-    makeObservable(this, {
-      instances: computed,
-    })
   }
 
   static contextType = SimulatorContext

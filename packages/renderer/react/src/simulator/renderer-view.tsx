@@ -1,9 +1,9 @@
 import type { Node } from '@cdlab996/lowcode-designer'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { GlobalEvent } from '@cdlab996/lowcode-types'
 import { getClosestNode, isReactComponent } from '@cdlab996/lowcode-utils'
 import cn from 'classnames'
 import type { MemoryHistory } from 'history'
-import { observer } from 'mobx-react'
 import type { ComponentType, ReactInstance, ReactNode } from 'react'
 import {
   Component,

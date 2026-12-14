@@ -1,5 +1,5 @@
-import { observer } from '@cdlab996/lowcode-editor-core'
 import type { Area } from '@cdlab996/lowcode-editor-skeleton'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import classNames from 'classnames'
 import type { ReactElement } from 'react'
 import { Component, Fragment } from 'react'

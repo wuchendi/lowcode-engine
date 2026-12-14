@@ -13,11 +13,11 @@ describe('contract: undo / redo', () => {
   let project: Project
   let doc: DocumentModel
 
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.useFakeTimers()
     ;({ designer, project } = createDesigner())
     doc = project.open(createPageSchema())!
-    settleHistory()
+    await settleHistory()
   })
 
   afterEach(() => {
@@ -27,15 +27,15 @@ describe('contract: undo / redo', () => {
   })
 
   /** Applies a change as its own history record and returns the schema after it. */
-  function record(change: () => void) {
+  async function record(change: () => void) {
     change()
-    settleHistory()
+    await settleHistory()
     return doc.export()
   }
 
-  function expectUndoRedo(change: () => void) {
+  async function expectUndoRedo(change: () => void) {
     const before = doc.export()
-    const after = record(change)
+    const after = await record(change)
     expect(after).not.toEqual(before)
 
     doc.history.back()
@@ -45,7 +45,7 @@ describe('contract: undo / redo', () => {
     expect(doc.export()).toEqual(after)
   }
 
-  it('starts with nothing to undo or redo and unmodified', () => {
+  it('starts with nothing to undo or redo and unmodified', async () => {
     expect(decodeState(doc.history.getState())).toEqual({
       canUndo: false,
       canRedo: false,
@@ -55,8 +55,8 @@ describe('contract: undo / redo', () => {
     expect(doc.isModified()).toBe(false)
   })
 
-  it('undoes and redoes an insertion', () => {
-    expectUndoRedo(() => {
+  it('undoes and redoes an insertion', async () => {
+    await expectUndoRedo(() => {
       doc.insertNode(doc.getNode('right')!, {
         componentName: 'Text',
         id: 'added',
@@ -69,8 +69,8 @@ describe('contract: undo / redo', () => {
     expect(doc.getNode('added')).toBeNull()
   })
 
-  it('undoes and redoes a removal', () => {
-    expectUndoRedo(() => doc.removeNode('left'))
+  it('undoes and redoes a removal', async () => {
+    await expectUndoRedo(() => doc.removeNode('left'))
     expect(doc.getNode('left')).toBeNull()
     expect(doc.getNode('text')).toBeNull()
 
@@ -78,8 +78,8 @@ describe('contract: undo / redo', () => {
     expect(doc.getNode('text')?.parent?.id).toBe('left')
   })
 
-  it('undoes and redoes a move', () => {
-    expectUndoRedo(() => {
+  it('undoes and redoes a move', async () => {
+    await expectUndoRedo(() => {
       doc.insertNode(doc.getNode('right')!, doc.getNode('text')!)
     })
     expect(doc.getNode('text')?.parent?.id).toBe('right')
@@ -90,20 +90,22 @@ describe('contract: undo / redo', () => {
     expect(doc.getNode('right')?.children?.size).toBe(0)
   })
 
-  it('undoes and redoes a prop change', () => {
-    expectUndoRedo(() => doc.getNode('text')!.setPropValue('content', 'bye'))
+  it('undoes and redoes a prop change', async () => {
+    await expectUndoRedo(() =>
+      doc.getNode('text')!.setPropValue('content', 'bye'),
+    )
     expect(doc.getNode('text')?.getPropValue('content')).toBe('bye')
 
     doc.history.back()
     expect(doc.getNode('text')?.getPropValue('content')).toBe('hello')
   })
 
-  it('walks back and forth over several records', () => {
+  it('walks back and forth over several records', async () => {
     const initial = doc.export()
-    const afterProp = record(() =>
+    const afterProp = await record(() =>
       doc.getNode('text')!.setPropValue('content', 'bye'),
     )
-    const afterRemove = record(() => doc.removeNode('right'))
+    const afterRemove = await record(() => doc.removeNode('right'))
 
     doc.history.back()
     expect(doc.export()).toEqual(afterProp)
@@ -121,10 +123,10 @@ describe('contract: undo / redo', () => {
     expect(doc.export()).toEqual(afterRemove)
   })
 
-  it('records a batch of changes inside one session as a single step', () => {
+  it('records a batch of changes inside one session as a single step', async () => {
     const initial = doc.export()
 
-    const after = record(() => {
+    const after = await record(() => {
       doc.insertNode(doc.getNode('right')!, {
         componentName: 'Text',
         id: 'added',
@@ -143,8 +145,8 @@ describe('contract: undo / redo', () => {
     expect(decodeState(doc.history.getState()).canRedo).toBe(false)
   })
 
-  it('tracks the save point', () => {
-    record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
+  it('tracks the save point', async () => {
+    await record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
     expect(doc.history.isSavePoint()).toBe(true)
     expect(doc.isModified()).toBe(true)
 
@@ -158,17 +160,17 @@ describe('contract: undo / redo', () => {
     doc.history.forward()
     expect(doc.history.isSavePoint()).toBe(false)
 
-    record(() => doc.removeNode('right'))
+    await record(() => doc.removeNode('right'))
     expect(doc.history.isSavePoint()).toBe(true)
   })
 
-  it('emits the state with the right can-undo / can-redo flags', () => {
+  it('emits the state with the right can-undo / can-redo flags', async () => {
     const states: ReturnType<typeof decodeState>[] = []
     doc.history.onChangeState((state: number) =>
       states.push(decodeState(state)),
     )
 
-    record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
+    await record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
     expect(states.at(-1)).toEqual({
       canUndo: true,
       canRedo: false,
@@ -198,11 +200,11 @@ describe('contract: undo / redo', () => {
     expect(states).toHaveLength(4)
   })
 
-  it('emits the cursor with the restored schema', () => {
+  it('emits the cursor with the restored schema', async () => {
     const onCursor = vi.fn()
     doc.history.onChangeCursor(onCursor)
     const initial = doc.export()
-    record(() => doc.removeNode('right'))
+    await record(() => doc.removeNode('right'))
 
     doc.history.back()
 
@@ -210,9 +212,9 @@ describe('contract: undo / redo', () => {
     expect(JSON.parse(onCursor.mock.calls[0][0])).toEqual(initial)
   })
 
-  it('drops the redo stack when a new change follows an undo', () => {
+  it('drops the redo stack when a new change follows an undo', async () => {
     const initial = doc.export()
-    record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
+    await record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
     doc.history.back()
     expect(decodeState(doc.history.getState()).canRedo).toBe(true)
 
@@ -220,7 +222,7 @@ describe('contract: undo / redo', () => {
     doc.history.onChangeState((state: number) =>
       states.push(decodeState(state)),
     )
-    const afterRemove = record(() => doc.removeNode('right'))
+    const afterRemove = await record(() => doc.removeNode('right'))
 
     expect(states.at(-1)).toEqual({
       canUndo: true,
@@ -235,11 +237,11 @@ describe('contract: undo / redo', () => {
     expect(doc.export()).toEqual(initial)
   })
 
-  it('notifies the designer when the current history changes state', () => {
+  it('notifies the designer when the current history changes state', async () => {
     const onHistoryChange = vi.fn()
     designer.editor.eventBus.on('designer.history.change', onHistoryChange)
 
-    record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
+    await record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
 
     expect(onHistoryChange).toHaveBeenCalledWith(doc.history)
   })

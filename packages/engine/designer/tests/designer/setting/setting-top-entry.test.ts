@@ -1,5 +1,6 @@
 import '../../fixtures/window'
-import { Editor, reaction, Setters } from '@cdlab996/lowcode-editor-core'
+import { Editor, Setters } from '@cdlab996/lowcode-editor-core'
+import { watch } from '@vue/reactivity'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'
@@ -16,7 +17,7 @@ describe('SettingTopEntry', () => {
     designer = new Designer({ editor, shellModelFactory })
   })
   afterEach(() => {
-    designer._componentMetasMap.clear()
+    designer._componentMetasMap.value.clear()
     designer = null
   })
 
@@ -135,9 +136,9 @@ describe('SettingTopEntry', () => {
       const entry = new SettingTopEntry(editor as any, nodes as any)
 
       const mockFn = vi.fn()
-      const dispose = reaction(() => entry.first, mockFn)
+      const dispose = watch(() => entry.first, mockFn)
 
-      // purge sets _first to null, which the reaction observes
+      // purge sets _first to null, which the watcher observes
       entry.purge()
       dispose()
 

@@ -1,13 +1,5 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  action,
-  computed,
-  createModuleEventBus,
-  makeObservable,
-  observable,
-  observableRef,
-  observableShallow,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type {
   IBaseApiProject,
   IPublicTypeComponentsMap,
@@ -20,6 +12,7 @@ import {
   isLowCodeComponentType,
   isProCodeComponentType,
 } from '@cdlab996/lowcode-utils'
+import { computed, ref, shallowReactive, shallowRef } from '@vue/reactivity'
 import type { IDesigner } from '../designer'
 import type { IDocumentModel } from '../document'
 import { DocumentModel, isDocumentModel } from '../document'
@@ -109,7 +102,7 @@ export interface IProject
 export class Project implements IProject {
   private emitter: IEventBus = createModuleEventBus('Project')
 
-  readonly documents: IDocumentModel[] = []
+  readonly documents: IDocumentModel[] = shallowReactive([])
 
   private data: IPublicTypeProjectSchema = {
     version: '1.0.0',
@@ -129,25 +122,29 @@ export class Project implements IProject {
     return this._simulator || null
   }
 
+  private readonly _currentDocument = computed(() =>
+    this.documents.find((doc) => doc.active),
+  )
+
   get currentDocument(): IDocumentModel | null | undefined {
-    return this.documents.find((doc) => doc.active)
+    return this._currentDocument.value
   }
 
-  private _config: any = {}
+  private readonly _config = ref<any>({})
   get config(): any {
     // TODO: parse layout Component
-    return this._config
+    return this._config.value
   }
   set config(value: any) {
-    this._config = value
+    this._config.value = value
   }
 
-  private _i18n: any = {}
+  private readonly _i18n = shallowRef<any>({})
   get i18n(): any {
-    return this._i18n
+    return this._i18n.value
   }
   set i18n(value: any) {
-    this._i18n = value || {}
+    this._i18n.value = value || {}
   }
 
   private documentsMap = new Map<string, DocumentModel>()
@@ -157,16 +154,6 @@ export class Project implements IProject {
     schema?: IPublicTypeProjectSchema,
     readonly viewName = 'global',
   ) {
-    makeObservable<this, '_config' | '_i18n'>(this, {
-      documents: observableShallow,
-      currentDocument: computed,
-      _config: observable,
-      config: computed,
-      _i18n: observableRef,
-      i18n: computed,
-      load: action,
-      createDocument: action,
-    })
     this.load(schema)
   }
 

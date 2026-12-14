@@ -1,4 +1,5 @@
-import { engineConfig, observer } from '@cdlab996/lowcode-editor-core'
+import { engineConfig } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { Component } from 'react'
 import type { BuiltinSimulatorHost } from '../host'
 import { BorderContainer } from './border-container'

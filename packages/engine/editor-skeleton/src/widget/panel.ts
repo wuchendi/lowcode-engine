@@ -1,17 +1,12 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  computed,
-  createModuleEventBus,
-  getEvent,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus, getEvent } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypeHelpTipConfig,
   IPublicTypePanelConfig,
   IPublicTypeTitleContent,
 } from '@cdlab996/lowcode-types'
 import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { ComponentType, ReactNode } from 'react'
 import { createElement } from 'react'
 import {
@@ -33,14 +28,18 @@ export class Panel implements IWidget {
 
   readonly id: string
 
-  inited = false
+  private readonly _inited = shallowRef(false)
 
-  private _actived = false
+  get inited() {
+    return this._inited.value
+  }
+
+  private readonly _actived = shallowRef(false)
 
   private emitter: IEventBus = createModuleEventBus('Panel')
 
   get actived(): boolean {
-    return this._actived
+    return this._actived.value
   }
 
   get visible(): boolean {
@@ -49,7 +48,7 @@ export class Panel implements IWidget {
       if (props?.condition) {
         return props.condition(this)
       }
-      return this._actived
+      return this._actived.value
     }
     return false
   }
@@ -94,19 +93,16 @@ export class Panel implements IWidget {
 
   private container?: WidgetContainer<Panel, IPublicTypePanelConfig>
 
-  public parent?: WidgetContainer
+  private readonly _parent = shallowRef<WidgetContainer | undefined>()
+
+  get parent(): WidgetContainer | undefined {
+    return this._parent.value
+  }
 
   constructor(
     readonly skeleton: ISkeleton,
     readonly config: IPublicTypePanelConfig,
   ) {
-    makeObservable<this, '_actived'>(this, {
-      inited: observableRef,
-      _actived: observableRef,
-      actived: computed,
-      visible: computed,
-      parent: observableRef,
-    })
     const { name, content, props = {} } = config
     const { hideTitleBar, title, icon, description, help } = props
     this.name = name
@@ -147,7 +143,7 @@ export class Panel implements IWidget {
     if (this.parent) {
       this.parent.remove(this)
     }
-    this.parent = parent
+    this._parent.value = parent
   }
 
   add(item: Panel | IPublicTypePanelConfig) {
@@ -199,7 +195,7 @@ export class Panel implements IWidget {
   }
 
   setActive(flag: boolean) {
-    if (flag === this._actived) {
+    if (flag === this._actived.value) {
       // TODO: moving into another container breaks this
       return
     }
@@ -210,24 +206,24 @@ export class Panel implements IWidget {
       } else if (this.isChildOfFixedArea()) {
         this.skeleton.leftFloatArea.container.unactiveAll()
       }
-      this._actived = true
+      this._actived.value = true
       this.parent?.active(this)
       if (!this.inited) {
-        this.inited = true
+        this._inited.value = true
       }
       this.emitter.emit('activechange', true)
     } else if (this.inited) {
       if (this.parent?.name && this.name.startsWith(this.parent.name)) {
-        this.inited = false
+        this._inited.value = false
       }
-      this._actived = false
+      this._actived.value = false
       this.parent?.unactive(this)
       this.emitter.emit('activechange', false)
     }
   }
 
   toggle() {
-    this.setActive(!this._actived)
+    this.setActive(!this._actived.value)
   }
 
   hide() {

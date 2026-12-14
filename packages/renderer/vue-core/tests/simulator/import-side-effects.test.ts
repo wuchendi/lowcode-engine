@@ -66,7 +66,7 @@ describe('simulator: no import-time side effects', () => {
     expect(simulator.isSimulatorRenderer).toBe(true)
     expect(win.SimulatorRenderer).toBeUndefined()
     expect(host.connect).toHaveBeenCalledTimes(1)
-    expect(host.autorun).toHaveBeenCalledTimes(1)
+    expect(host.effect).toHaveBeenCalledTimes(1)
     simulator.dispose()
   })
 

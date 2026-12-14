@@ -1,10 +1,5 @@
-import {
-  computed,
-  makeObservable,
-  observableRef,
-  observableShallow,
-} from '@cdlab996/lowcode-editor-core'
 import { hasOwnProperty } from '@cdlab996/lowcode-utils'
+import { shallowReactive, shallowRef } from '@vue/reactivity'
 import { isPanel } from './panel'
 
 export interface WidgetItem {
@@ -23,14 +18,14 @@ export class WidgetContainer<
   T extends WidgetItem = any,
   G extends WidgetItem = any,
 > {
-  items: T[] = []
+  readonly items: T[] = shallowReactive<T[]>([])
 
   private maps: { [name: string]: T } = {}
 
-  private _current: (T & Activeable) | null = null
+  private readonly _current = shallowRef<(T & Activeable) | null>(null)
 
   get current() {
-    return this._current
+    return this._current.value
   }
 
   // eslint-disable-next-line no-useless-constructor
@@ -40,13 +35,7 @@ export class WidgetContainer<
     private exclusive: boolean = false,
     private checkVisible: () => boolean = () => true,
     private defaultSetCurrent: boolean = false,
-  ) {
-    makeObservable<this, '_current'>(this, {
-      items: observableShallow,
-      _current: observableRef,
-      visible: computed,
-    })
-  }
+  ) {}
 
   get visible() {
     return this.checkVisible()
@@ -62,13 +51,13 @@ export class WidgetContainer<
     }
 
     if (this.exclusive) {
-      if (this._current === item) {
+      if (this._current.value === item) {
         return
       }
-      if (this._current) {
-        this._current.setActive(false)
+      if (this._current.value) {
+        this._current.value.setActive(false)
       }
-      this._current = item
+      this._current.value = item
     }
 
     if (item) {
@@ -84,8 +73,8 @@ export class WidgetContainer<
     if (!isActiveable(item)) {
       item = null
     }
-    if (this._current === item) {
-      this._current = null
+    if (this._current.value === item) {
+      this._current.value = null
     }
     if (item) {
       item.setActive(false)
@@ -114,7 +103,7 @@ export class WidgetContainer<
     }
     if (this.defaultSetCurrent) {
       const shouldHiddenWhenInit = (item as any).config?.props?.hiddenWhenInit
-      if (!this._current && !shouldHiddenWhenInit) {
+      if (!this._current.value && !shouldHiddenWhenInit) {
         this.active(item)
       }
     }
@@ -151,7 +140,7 @@ export class WidgetContainer<
     }
     delete this.maps[thing.name]
     if (thing === this.current) {
-      this._current = null
+      this._current.value = null
     }
     return i
   }

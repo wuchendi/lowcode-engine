@@ -1,9 +1,7 @@
 import '../../fixtures/window'
-import {
-  Editor,
-  globalContext,
-  makeAutoObservable,
-} from '@cdlab996/lowcode-editor-core'
+import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
+import { nextTick } from '@cdlab996/lowcode-shared'
+import { reactive } from '@vue/reactivity'
 import { History } from '../../../src/document/history'
 
 class Node {
@@ -11,8 +9,8 @@ class Node {
   children: Node[] = []
 
   constructor(data: number) {
-    makeAutoObservable(this)
     this.data = data
+    return reactive(this) as Node
   }
 
   addNode(node: Node) {
@@ -68,6 +66,8 @@ describe('History', () => {
     expect(history.records).toHaveLength(1)
 
     tree.data = 3
+
+    await nextTick()
     expect(mockDataFn).toHaveBeenCalledTimes(2)
     expect(mockDataFn).toHaveBeenCalledWith({
       data: 3,
@@ -82,6 +82,7 @@ describe('History', () => {
     // modify data after timeGap
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 5
+    await nextTick()
     expect(mockDataFn).toHaveBeenCalledTimes(3)
     expect(mockDataFn).toHaveBeenCalledWith({
       data: 5,
@@ -105,6 +106,7 @@ describe('History', () => {
     // modify data after timeGap
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 7
+    await nextTick()
     expect(mockDataFn).toHaveBeenCalledTimes(4)
     expect(mockDataFn).toHaveBeenCalledWith({
       data: 7,
@@ -126,6 +128,7 @@ describe('History', () => {
 
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 3
+    await nextTick()
     expect(history.isSavePoint()).toBeTruthy()
 
     history.savePoint()
@@ -151,12 +154,15 @@ describe('History', () => {
 
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 3
+    await nextTick()
 
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 5
+    await nextTick()
 
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 7
+    await nextTick()
 
     const dataCursor0 = { data: 1, children: [{ data: 2, children: [] }] }
     const dataCursor1 = { data: 3, children: [{ data: 2, children: [] }] }
@@ -241,9 +247,11 @@ describe('History', () => {
 
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 3
+    await nextTick()
 
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 5
+    await nextTick()
 
     history.go(-1)
     // @ts-expect-error
@@ -270,7 +278,7 @@ describe('History', () => {
     expect(history.records).toHaveLength(0)
   })
 
-  it('destroy() disposes the data reaction', () => {
+  it('destroy() disposes the data reaction', async () => {
     const mockDataFn = vi.fn()
     const history = new History<Node>(
       () => {
@@ -284,6 +292,7 @@ describe('History', () => {
 
     history.destroy()
     tree.data = 3
+    await nextTick()
 
     expect(mockDataFn).toHaveBeenCalledTimes(1)
   })
@@ -308,32 +317,27 @@ describe('History', () => {
     expect(onChangeCursor).not.toHaveBeenCalled()
   })
 
-  it('sleep & wakeup', async () => {
-    const mockRedoFn = vi.fn()
+  it('records a pending change before going, and not the restored data', async () => {
     const history = new History<Node>(
-      () => {
-        const data = tree.toObject()
-        return data
-      },
+      () => tree.toObject(),
       (data) => {
-        mockRedoFn(data)
+        tree.data = data.data
       },
     )
 
-    // @ts-expect-error
-    history.sleep()
-
     await vi.advanceTimersByTimeAsync(1200)
     tree.data = 3
-    // no record has been pushed into records because of history is asleep.
-    // @ts-expect-error
-    expect(history.records).toHaveLength(1)
-
-    // @ts-expect-error
-    history.wakeup()
-    tree.data = 4
+    // Not recorded yet: going back records it first
+    history.back()
     // @ts-expect-error
     expect(history.records).toHaveLength(2)
+    expect(tree.data).toBe(1)
+
+    await nextTick()
+    // @ts-expect-error
+    expect(history.records).toHaveLength(2)
+    // @ts-expect-error
+    expect(history.session.cursor).toBe(0)
   })
 })
 

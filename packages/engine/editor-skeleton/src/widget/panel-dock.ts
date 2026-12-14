@@ -1,9 +1,5 @@
-import {
-  computed,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
 import { findDOMNode, uniqueId } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { ReactInstance, ReactNode } from 'react'
 import { createElement } from 'react'
 import { PanelDockView, WidgetView } from '../components/widget-views'
@@ -55,10 +51,10 @@ export class PanelDock implements IWidget {
     })
   }
 
-  private _visible = true
+  private readonly _visible = shallowRef(true)
 
   get visible() {
-    return this._visible
+    return this._visible.value
   }
 
   get actived(): boolean {
@@ -69,7 +65,7 @@ export class PanelDock implements IWidget {
 
   private _panel?: Panel
 
-  private _disabled = false
+  private readonly _disabled = shallowRef(false)
 
   get panel() {
     return this._panel || this.skeleton.getPanel(this.panelName)
@@ -79,12 +75,6 @@ export class PanelDock implements IWidget {
     readonly skeleton: ISkeleton,
     readonly config: PanelDockConfig,
   ) {
-    makeObservable<this, '_visible' | '_disabled'>(this, {
-      _visible: observableRef,
-      actived: computed,
-      _disabled: observableRef,
-      panel: computed,
-    })
     const { content, contentProps, panelProps, name, props } = config
     this.name = name
     this.id = uniqueId(`dock:${name}$`)
@@ -120,13 +110,13 @@ export class PanelDock implements IWidget {
   }
 
   setVisible(flag: boolean) {
-    if (flag === this._visible) {
+    if (flag === this._visible.value) {
       return
     }
     if (flag) {
-      this._visible = true
+      this._visible.value = true
     } else if (this.inited) {
-      this._visible = false
+      this._visible.value = false
     }
   }
 
@@ -139,12 +129,12 @@ export class PanelDock implements IWidget {
   }
 
   toggle() {
-    this.setVisible(!this._visible)
+    this.setVisible(!this._visible.value)
   }
 
   private setDisabled(flag: boolean) {
-    if (this._disabled === flag) return
-    this._disabled = flag
+    if (this._disabled.value === flag) return
+    this._disabled.value = flag
   }
 
   disable() {
@@ -156,7 +146,7 @@ export class PanelDock implements IWidget {
   }
 
   get disabled(): boolean {
-    return this._disabled
+    return this._disabled.value
   }
 
   togglePanel() {

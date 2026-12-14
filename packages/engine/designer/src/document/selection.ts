@@ -1,10 +1,7 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  createModuleEventBus,
-  makeObservable,
-  observableShallow,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type { IPublicModelSelection } from '@cdlab996/lowcode-types'
+import { ref } from '@vue/reactivity'
 import type { DocumentModel } from './document-model'
 import type { INode } from './node/node'
 import { comparePosition, PositionNO } from './node/node'
@@ -16,26 +13,25 @@ export interface ISelection extends Omit<IPublicModelSelection<INode>, 'node'> {
 export class Selection implements ISelection {
   private emitter: IEventBus = createModuleEventBus('Selection')
 
-  private _selected: string[] = []
+  private readonly _selected = ref<string[]>([])
 
-  constructor(readonly doc: DocumentModel) {
-    makeObservable<this, '_selected'>(this, {
-      _selected: observableShallow,
-    })
-  }
+  constructor(readonly doc: DocumentModel) {}
 
   /**
    * Ids of the selected nodes
    */
   get selected(): string[] {
-    return this._selected
+    return this._selected.value
   }
 
   /**
    * Select
    */
   select(id: string) {
-    if (this._selected.length === 1 && this._selected.indexOf(id) > -1) {
+    if (
+      this._selected.value.length === 1 &&
+      this._selected.value.indexOf(id) > -1
+    ) {
       // avoid cause reaction
       return
     }
@@ -46,8 +42,8 @@ export class Selection implements ISelection {
       return
     }
 
-    this._selected = [id]
-    this.emitter.emit('selectionchange', this._selected)
+    this._selected.value = [id]
+    this.emitter.emit('selectionchange', this._selected.value)
   }
 
   /**
@@ -64,36 +60,36 @@ export class Selection implements ISelection {
       }
     })
 
-    this._selected = selectIds
+    this._selected.value = selectIds
 
-    this.emitter.emit('selectionchange', this._selected)
+    this.emitter.emit('selectionchange', this._selected.value)
   }
 
   /**
    * Clear the selection
    */
   clear() {
-    if (this._selected.length < 1) {
+    if (this._selected.value.length < 1) {
       return
     }
-    this._selected = []
-    this.emitter.emit('selectionchange', this._selected)
+    this._selected.value = []
+    this.emitter.emit('selectionchange', this._selected.value)
   }
 
   /**
    * Normalize the selection
    */
   dispose() {
-    const l = this._selected.length
+    const l = this._selected.value.length
     let i = l
     while (i-- > 0) {
-      const id = this._selected[i]
+      const id = this._selected.value[i]
       if (!this.doc.hasNode(id)) {
-        this._selected.splice(i, 1)
+        this._selected.value.splice(i, 1)
       }
     }
-    if (this._selected.length !== l) {
-      this.emitter.emit('selectionchange', this._selected)
+    if (this._selected.value.length !== l) {
+      this.emitter.emit('selectionchange', this._selected.value)
     }
   }
 
@@ -101,29 +97,29 @@ export class Selection implements ISelection {
    * Add to the selection
    */
   add(id: string) {
-    if (this._selected.indexOf(id) > -1) {
+    if (this._selected.value.indexOf(id) > -1) {
       return
     }
 
-    this._selected.push(id)
-    this.emitter.emit('selectionchange', this._selected)
+    this._selected.value.push(id)
+    this.emitter.emit('selectionchange', this._selected.value)
   }
 
   /**
    * Whether it is selected
    */
   has(id: string) {
-    return this._selected.indexOf(id) > -1
+    return this._selected.value.indexOf(id) > -1
   }
 
   /**
    * Remove from the selection
    */
   remove(id: string) {
-    const i = this._selected.indexOf(id)
+    const i = this._selected.value.indexOf(id)
     if (i > -1) {
-      this._selected.splice(i, 1)
-      this.emitter.emit('selectionchange', this._selected)
+      this._selected.value.splice(i, 1)
+      this.emitter.emit('selectionchange', this._selected.value)
     }
   }
 
@@ -131,7 +127,7 @@ export class Selection implements ISelection {
    * Whether the selection contains the node
    */
   containsNode(node: INode, excludeRoot = false) {
-    for (const id of this._selected) {
+    for (const id of this._selected.value) {
       const parent = this.doc.getNode(id)
       if (excludeRoot && parent?.contains(this.doc.focusNode!)) {
         continue
@@ -148,7 +144,7 @@ export class Selection implements ISelection {
    */
   getNodes(): INode[] {
     const nodes: INode[] = []
-    for (const id of this._selected) {
+    for (const id of this._selected.value) {
       const node = this.doc.getNode(id)
       if (node) {
         nodes.push(node)
@@ -162,7 +158,7 @@ export class Selection implements ISelection {
    */
   getTopNodes(includeRoot = false) {
     const nodes: INode[] = []
-    for (const id of this._selected) {
+    for (const id of this._selected.value) {
       const node = this.doc.getNode(id)
       // Exclude the root node
       if (!node || (!includeRoot && node.contains(this.doc.focusNode!))) {

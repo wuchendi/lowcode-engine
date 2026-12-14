@@ -1,15 +1,11 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  autorun,
-  createModuleEventBus,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { ComputedRef } from '@vue/reactivity'
+import { computed, effect, stop } from '@vue/reactivity'
 import type { BuiltinSimulatorHost } from './host'
 import type { BuiltinSimulatorRenderer } from './renderer'
 import { isSimulatorRenderer } from './renderer'
 
-const UNSET = Symbol('unset')
 export type MasterProvider = (master: BuiltinSimulatorHost) => any
 export type RendererConsumer<T> = (
   renderer: BuiltinSimulatorRenderer,
@@ -31,9 +27,7 @@ export type RendererConsumer<T> = (
 export default class ResourceConsumer<T = any> {
   private emitter: IEventBus = createModuleEventBus('ResourceConsumer')
 
-  private _data: T | typeof UNSET = UNSET
-
-  private _providing?: () => void
+  private readonly data: ComputedRef<T>
 
   private _consuming?: () => void
 
@@ -45,12 +39,7 @@ export default class ResourceConsumer<T = any> {
     provider: () => T,
     private consumer?: RendererConsumer<T>,
   ) {
-    makeObservable<this, '_data'>(this, {
-      _data: observableRef,
-    })
-    this._providing = autorun(() => {
-      this._data = provider()
-    })
+    this.data = computed(provider)
   }
 
   consume(consumerOrRenderer: BuiltinSimulatorRenderer | ((data: T) => any)) {
@@ -70,11 +59,9 @@ export default class ResourceConsumer<T = any> {
     this._consuming?.()
     this._firstConsumed = false
     this.resolveFirst = undefined
-    this._consuming = autorun(async () => {
-      if (this._data === UNSET) {
-        return
-      }
-      await consumer(this._data)
+    // Runs again when the provided data changes
+    const runner = effect(async () => {
+      await consumer(this.data.value)
       // TODO: catch error and report
       if (this.resolveFirst) {
         this.resolveFirst()
@@ -82,12 +69,10 @@ export default class ResourceConsumer<T = any> {
         this._firstConsumed = true
       }
     })
+    this._consuming = () => stop(runner)
   }
 
   dispose() {
-    if (this._providing) {
-      this._providing()
-    }
     if (this._consuming) {
       this._consuming()
     }

@@ -1,10 +1,5 @@
-import {
-  computed,
-  intl as intlData,
-  makeObservable,
-  observer,
-  Title,
-} from '@cdlab996/lowcode-editor-core'
+import { intl as intlData, Title } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import type {
   IPublicTypeI18nData,
   IPublicTypeTitleContent,
@@ -67,11 +62,6 @@ export class BorderContainer extends Component<
     host: BuiltinSimulatorHost
   }) {
     super(props)
-    makeObservable(this, {
-      scale: computed,
-      scrollX: computed,
-      scrollY: computed,
-    })
   }
 
   state = {} as any

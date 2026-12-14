@@ -1,4 +1,5 @@
-import { observer, Title } from '@cdlab996/lowcode-editor-core'
+import { Title } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { canClickNode } from '@cdlab996/lowcode-utils'
 import { Dropdown } from 'antd'
 import type { MouseEvent } from 'react'

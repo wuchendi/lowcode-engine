@@ -1,16 +1,11 @@
-import {
-  computed,
-  makeObservable,
-  observable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { shallowRef } from '@vue/reactivity'
 import type { Point } from '../designer'
 import { ScrollTarget } from '../designer'
 import type { IViewport } from '../simulator'
 import { AutoFit } from '../simulator'
 
 export default class Viewport implements IViewport {
-  private rect?: DOMRect
+  private readonly rect = shallowRef<DOMRect | undefined>()
 
   private _bounds?: DOMRect
 
@@ -34,32 +29,6 @@ export default class Viewport implements IViewport {
 
   private resizeObserver?: ResizeObserver
 
-  constructor() {
-    makeObservable<
-      this,
-      | 'rect'
-      | '_scale'
-      | '_contentWidth'
-      | '_contentHeight'
-      | '_scrollX'
-      | '_scrollY'
-      | '_scrolling'
-    >(this, {
-      rect: observableRef,
-      height: computed,
-      width: computed,
-      _scale: observableRef,
-      scale: computed,
-      _contentWidth: observableRef,
-      _contentHeight: observableRef,
-      contentHeight: computed,
-      contentWidth: computed,
-      _scrollX: observableRef,
-      _scrollY: observableRef,
-      _scrolling: observable,
-    })
-  }
-
   mount(viewportElement: HTMLElement | null) {
     if (!viewportElement || this.viewportElement === viewportElement) {
       return
@@ -80,19 +49,19 @@ export default class Viewport implements IViewport {
 
   touch() {
     if (this.viewportElement) {
-      this.rect = this.bounds
+      this.rect.value = this.bounds
     }
   }
 
   get height(): number {
-    if (!this.rect) {
+    if (!this.rect.value) {
       return 600
     }
-    return this.rect.height
+    return this.rect.value.height
   }
 
   set height(newHeight: number) {
-    this._contentHeight = newHeight / this.scale
+    this._contentHeight.value = newHeight / this.scale
     if (this.viewportElement) {
       this.viewportElement.style.height = `${newHeight}px`
       this.touch()
@@ -100,27 +69,27 @@ export default class Viewport implements IViewport {
   }
 
   get width(): number {
-    if (!this.rect) {
+    if (!this.rect.value) {
       return 1000
     }
-    return this.rect.width
+    return this.rect.value.width
   }
 
   set width(newWidth: number) {
-    this._contentWidth = newWidth / this.scale
+    this._contentWidth.value = newWidth / this.scale
     if (this.viewportElement) {
       this.viewportElement.style.width = `${newWidth}px`
       this.touch()
     }
   }
 
-  private _scale = 1
+  private readonly _scale = shallowRef(1)
 
   /**
    * Scale ratio
    */
   get scale(): number {
-    return this._scale
+    return this._scale.value
   }
 
   set scale(newScale: number) {
@@ -128,41 +97,41 @@ export default class Viewport implements IViewport {
       throw new Error(`invalid new scale "${newScale}"`)
     }
 
-    this._scale = newScale
-    this._contentWidth = this.width / this.scale
-    this._contentHeight = this.height / this.scale
+    this._scale.value = newScale
+    this._contentWidth.value = this.width / this.scale
+    this._contentHeight.value = this.height / this.scale
   }
 
-  private _contentWidth: number | AutoFit = AutoFit
+  private readonly _contentWidth = shallowRef<number | AutoFit>(AutoFit)
 
-  private _contentHeight: number | AutoFit = AutoFit
+  private readonly _contentHeight = shallowRef<number | AutoFit>(AutoFit)
 
   get contentHeight(): number | AutoFit {
-    return this._contentHeight
+    return this._contentHeight.value
   }
 
   set contentHeight(newContentHeight: number | AutoFit) {
-    this._contentHeight = newContentHeight
+    this._contentHeight.value = newContentHeight
   }
 
   get contentWidth(): number | AutoFit {
-    return this._contentWidth
+    return this._contentWidth.value
   }
 
   set contentWidth(val: number | AutoFit) {
-    this._contentWidth = val
+    this._contentWidth.value = val
   }
 
-  private _scrollX = 0
+  private readonly _scrollX = shallowRef(0)
 
-  private _scrollY = 0
+  private readonly _scrollY = shallowRef(0)
 
   get scrollX() {
-    return this._scrollX
+    return this._scrollX.value
   }
 
   get scrollY() {
-    return this._scrollY
+    return this._scrollY.value
   }
 
   private _scrollTarget?: ScrollTarget
@@ -174,27 +143,27 @@ export default class Viewport implements IViewport {
     return this._scrollTarget
   }
 
-  private _scrolling = false
+  private readonly _scrolling = shallowRef(false)
 
   get scrolling(): boolean {
-    return this._scrolling
+    return this._scrolling.value
   }
 
   setScrollTarget(target: Window) {
     const scrollTarget = new ScrollTarget(target)
-    this._scrollX = scrollTarget.left
-    this._scrollY = scrollTarget.top
+    this._scrollX.value = scrollTarget.left
+    this._scrollY.value = scrollTarget.top
 
     let scrollTimer: any
     target.addEventListener('scroll', () => {
-      this._scrollX = scrollTarget.left
-      this._scrollY = scrollTarget.top
-      this._scrolling = true
+      this._scrollX.value = scrollTarget.left
+      this._scrollY.value = scrollTarget.top
+      this._scrolling.value = true
       if (scrollTimer) {
         clearTimeout(scrollTimer)
       }
       scrollTimer = setTimeout(() => {
-        this._scrolling = false
+        this._scrolling.value = false
       }, 80)
     })
     this._scrollTarget = scrollTarget

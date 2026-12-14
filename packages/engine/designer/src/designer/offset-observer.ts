@@ -1,9 +1,5 @@
-import {
-  computed,
-  makeObservable,
-  observable,
-} from '@cdlab996/lowcode-editor-core'
 import { cancelIdle, requestIdle, uniqueId } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { INode } from '../document'
 import type { INodeSelector, IViewport } from '../simulator'
 
@@ -18,43 +14,53 @@ export class OffsetObserver {
 
   private lastOffsetWidth?: number
 
-  private _height = 0
-
-  private _width = 0
-
-  private _left = 0
-
-  private _top = 0
-
-  private _right = 0
-
-  private _bottom = 0
+  /** The unscaled rect of the instance, replaced as a whole */
+  private readonly rect = shallowRef({
+    height: 0,
+    width: 0,
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+  })
 
   get height() {
-    return this.isRoot ? this.viewport?.height : this._height * this.scale
+    return this.isRoot
+      ? this.viewport?.height
+      : this.rect.value.height * this.scale
   }
 
   get width() {
-    return this.isRoot ? this.viewport?.width : this._width * this.scale
+    return this.isRoot
+      ? this.viewport?.width
+      : this.rect.value.width * this.scale
   }
 
   get top() {
-    return this.isRoot ? 0 : this._top * this.scale
+    return this.isRoot ? 0 : this.rect.value.top * this.scale
   }
 
   get left() {
-    return this.isRoot ? 0 : this._left * this.scale
+    return this.isRoot ? 0 : this.rect.value.left * this.scale
   }
 
   get bottom() {
-    return this.isRoot ? this.viewport?.height : this._bottom * this.scale
+    return this.isRoot
+      ? this.viewport?.height
+      : this.rect.value.bottom * this.scale
   }
 
   get right() {
-    return this.isRoot ? this.viewport?.width : this._right * this.scale
+    return this.isRoot
+      ? this.viewport?.width
+      : this.rect.value.right * this.scale
   }
 
-  hasOffset = false
+  private readonly _hasOffset = shallowRef(false)
+
+  get hasOffset() {
+    return this._hasOffset.value
+  }
 
   get offsetLeft() {
     if (this.isRoot) {
@@ -117,31 +123,8 @@ export class OffsetObserver {
     const focusNode = doc?.focusNode
     this.isRoot = node.contains(focusNode!)
     this.viewport = host?.viewport
-    makeObservable<
-      this,
-      '_height' | '_width' | '_left' | '_top' | '_right' | '_bottom'
-    >(this, {
-      _height: observable,
-      _width: observable,
-      _left: observable,
-      _top: observable,
-      _right: observable,
-      _bottom: observable,
-      height: computed,
-      width: computed,
-      top: computed,
-      left: computed,
-      bottom: computed,
-      right: computed,
-      hasOffset: observable,
-      offsetLeft: computed,
-      offsetTop: computed,
-      offsetHeight: computed,
-      offsetWidth: computed,
-      scale: computed,
-    })
     if (this.isRoot) {
-      this.hasOffset = true
+      this._hasOffset.value = true
       return
     }
     if (!instance) {
@@ -160,15 +143,22 @@ export class OffsetObserver {
       )
 
       if (!rect) {
-        this.hasOffset = false
+        this._hasOffset.value = false
       } else if (!this.viewport?.scrolling || !this.hasOffset) {
-        this._height = rect.height
-        this._width = rect.width
-        this._left = rect.left
-        this._top = rect.top
-        this._right = rect.right
-        this._bottom = rect.bottom
-        this.hasOffset = true
+        const { height, width, left, top, right, bottom } = rect
+        const last = this.rect.value
+        // Polled on every idle callback: replaced only when it moved
+        if (
+          last.height !== height ||
+          last.width !== width ||
+          last.left !== left ||
+          last.top !== top ||
+          last.right !== right ||
+          last.bottom !== bottom
+        ) {
+          this.rect.value = { height, width, left, top, right, bottom }
+        }
+        this._hasOffset.value = true
       }
       this.pid = requestIdle(compute)
       pid = this.pid

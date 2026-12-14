@@ -51,8 +51,6 @@ catalogs:
     classnames: ^2.5.1
     intl-messageformat: ^12.2.1
     lodash: ^4.18.1
-    mobx: ^7.1.8
-    mobx-react: ^10.0.4
     semver: ^7.8.6
   renderer:
     intl-messageformat: ^12.2.1

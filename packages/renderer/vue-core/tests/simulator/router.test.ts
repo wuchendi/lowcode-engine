@@ -42,16 +42,16 @@ describe('simulator router', () => {
     vi.restoreAllMocks()
   })
 
-  it('blocks unknown paths once per navigation across autorun re-runs', async () => {
+  it('blocks unknown paths once per navigation across effect re-runs', async () => {
     const { host, simulator, raw, docA, docB } = setup()
     disposers.push(() => simulator.dispose())
     const docC = createStubDocument({ id: 'docC', fileName: 'c' })
     host.project.documents = [docA]
-    host.runAutorun()
+    host.runEffects()
     host.project.documents = [docA, docC]
-    host.runAutorun()
+    host.runEffects()
     host.project.documents = [docA, docB, docC]
-    host.runAutorun()
+    host.runEffects()
 
     // Let the initial navigation to the current document finish
     await settle()
@@ -97,7 +97,7 @@ describe('simulator router', () => {
     expect(matched('/b')).toHaveLength(1)
 
     host.project.documents = [docA]
-    host.runAutorun()
+    host.runEffects()
 
     expect(matched('/b')).toHaveLength(0)
     expect(simulator.router.getRouteNames()).not.toContain('docB')
@@ -111,10 +111,10 @@ describe('simulator router', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
 
     host.project.documents = [docA]
-    host.runAutorun()
+    host.runEffects()
     const docB2 = createStubDocument({ id: docB.id, fileName: 'b' })
     host.project.documents = [docA, docB2]
-    host.runAutorun()
+    host.runEffects()
 
     const messages = warn.mock.calls.map((args) => args.join(' '))
     expect(messages.some((m) => m.includes('Duplicate named routes'))).toBe(

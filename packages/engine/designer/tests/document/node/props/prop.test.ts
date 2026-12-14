@@ -322,8 +322,8 @@ describe('Prop class', () => {
         })
 
         // Empty list / map values keep _items as null
-        expect(prop.get('emptyArr')._items).toBeNull()
-        expect(prop.get('emptyObj')._items).toBeNull()
+        expect(prop.get('emptyArr')._items.value).toBeNull()
+        expect(prop.get('emptyObj')._items.value).toBeNull()
       })
 
       it('export', () => {
@@ -405,7 +405,7 @@ describe('Prop class', () => {
         prop.items
         prop.dispose()
 
-        expect(prop._items).toBeNull()
+        expect(prop._items.value).toBeNull()
       })
     })
 
@@ -529,6 +529,29 @@ describe('Prop class', () => {
     slotProp.dispose()
   })
 
+  it('rebuilds the slots of a list set again with the same items', () => {
+    const editor = new Editor()
+    const designer = new Designer({ editor, shellModelFactory })
+    const doc = new DocumentModel(designer.project, {
+      componentName: 'Page',
+      children: [{ id: 'table', componentName: 'Div' }],
+    })
+    const table = doc.getNode('table')!
+    const column = {
+      title: 'Actions',
+      render: { type: 'JSSlot', value: [{ componentName: 'Button' }] },
+    }
+    table.setPropValue('columns', [column])
+    table.setPropValue('columns', [column])
+    // The slot's nodes exist before anything reads the prop
+    const names = [...doc.nodesMap.values()].map((n) => n.componentName)
+    expect(names).toContain('Button')
+    const render = table.getProp('columns')!.get(0)!.get('render')!
+    expect(render.slotNode?.children?.get(0)?.componentName).toBe('Button')
+    // The value set is not changed by the prop
+    expect(column.render.value).toEqual([{ componentName: 'Button' }])
+  })
+
   it('slotNode-value / setAsSlot', () => {
     const editor = new Editor()
     const designer = new Designer({ editor, shellModelFactory })
@@ -637,7 +660,7 @@ describe('setValue with event', () => {
   })
 
   it('should correctly handle string values and emit changes', () => {
-    const oldValue = propInstance._value
+    const oldValue = propInstance._value.value
     const newValue = 'new string value'
 
     propInstance.setValue(newValue)
@@ -659,7 +682,7 @@ describe('setValue with event', () => {
   })
 
   it('should handle object values and set type to map', () => {
-    const oldValue = propInstance._value
+    const oldValue = propInstance._value.value
     const newValue = 234
 
     const expectedPartialPropsInfo = expect.objectContaining({
@@ -681,7 +704,7 @@ describe('setValue with event', () => {
   })
 
   it('should has event when unset call', () => {
-    const oldValue = propInstance._value
+    const oldValue = propInstance._value.value
 
     propInstance.unset()
 
@@ -709,7 +732,7 @@ describe('setValue with event', () => {
 
   // remove
   it('should has event when remove call', () => {
-    const oldValue = propInstance._value
+    const oldValue = propInstance._value.value
 
     propInstance.remove()
 

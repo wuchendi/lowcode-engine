@@ -1,4 +1,4 @@
-import { observer } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { Component } from 'react'
 import type { IDropLocation } from '../../designer'
 import { isVertical } from '../../designer'

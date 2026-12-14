@@ -1,4 +1,4 @@
-import { observer } from '@cdlab996/lowcode-editor-core'
+import { observer } from '@cdlab996/lowcode-shared/react'
 import { Splitter } from 'antd'
 import classNames from 'classnames'
 import { Component } from 'react'

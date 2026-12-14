@@ -1,7 +1,7 @@
 import { Logger } from '@cdlab996/lowcode-utils'
+import { computed, shallowRef } from '@vue/reactivity'
 import type { IEventBus } from '../event-bus'
 import { createModuleEventBus } from '../event-bus'
-import { computed, makeObservable, observableRef } from '../utils/obx'
 
 const logger = new Logger({ level: 'warn', bizName: 'globalLocale' })
 
@@ -33,74 +33,75 @@ const languageMap: { [key: string]: string } = {
 
 const LowcodeConfigKey = 'lowcode-config'
 
+/** The locale stored by the user, configured by the page or of the system. */
+function detectLocale(): string {
+  // TODO: store 1 & store 2 abstract out as custom implements
+
+  // store 1: config from storage
+  let result: string | null = null
+  if (hasLocalStorage(window)) {
+    const store = window.localStorage
+    let config: any
+    try {
+      config = JSON.parse(store.getItem(LowcodeConfigKey) || '')
+    } catch (e) {
+      // ignore;
+    }
+    if (config?.locale) {
+      result = (config.locale || '').replace('_', '-')
+      logger.debug(`getting locale from localStorage: ${result}`)
+    }
+  }
+  if (!result) {
+    // store 2: config from window
+    let localeFromConfig: string = getConfig('locale')
+    if (localeFromConfig) {
+      result =
+        languageMap[localeFromConfig] || localeFromConfig.replace('_', '-')
+      logger.debug(`getting locale from config: ${result}`)
+    }
+  }
+
+  if (!result) {
+    // store 3: config from system
+    const { navigator } = window as any
+    if (navigator.language) {
+      const lang = navigator.language as string
+      return languageMap[lang] || lang.replace('_', '-')
+    } else if (navigator.browserLanguage) {
+      const it = navigator.browserLanguage.split('-')
+      let localeFromSystem = it[0]
+      if (it[1]) {
+        localeFromSystem += `-${it[1].toUpperCase()}`
+      }
+      result = localeFromSystem
+      logger.debug(`getting locale from system: ${result}`)
+    }
+  }
+  if (!result) {
+    logger.warn(
+      'something when wrong when trying to get locale, use zh-CN as default, please check it out!',
+    )
+    result = 'zh-CN'
+  }
+  return result
+}
+
 class GlobalLocale {
   private emitter: IEventBus = createModuleEventBus('GlobalLocale')
 
-  private _locale?: string
+  /** Set by `setLocale`; until then the detected locale applies. */
+  private readonly _locale = shallowRef<string | null>(null)
 
-  get locale() {
-    if (this._locale != null) {
-      return this._locale
-    }
+  private readonly _current = computed(
+    () => this._locale.value ?? detectLocale(),
+  )
 
-    // TODO: store 1 & store 2 abstract out as custom implements
-
-    // store 1: config from storage
-    let result: string | null = null
-    if (hasLocalStorage(window)) {
-      const store = window.localStorage
-      let config: any
-      try {
-        config = JSON.parse(store.getItem(LowcodeConfigKey) || '')
-      } catch (e) {
-        // ignore;
-      }
-      if (config?.locale) {
-        result = (config.locale || '').replace('_', '-')
-        logger.debug(`getting locale from localStorage: ${result}`)
-      }
-    }
-    if (!result) {
-      // store 2: config from window
-      let localeFromConfig: string = getConfig('locale')
-      if (localeFromConfig) {
-        result =
-          languageMap[localeFromConfig] || localeFromConfig.replace('_', '-')
-        logger.debug(`getting locale from config: ${result}`)
-      }
-    }
-
-    if (!result) {
-      // store 3: config from system
-      const { navigator } = window as any
-      if (navigator.language) {
-        const lang = navigator.language as string
-        return languageMap[lang] || lang.replace('_', '-')
-      } else if (navigator.browserLanguage) {
-        const it = navigator.browserLanguage.split('-')
-        let localeFromSystem = it[0]
-        if (it[1]) {
-          localeFromSystem += `-${it[1].toUpperCase()}`
-        }
-        result = localeFromSystem
-        logger.debug(`getting locale from system: ${result}`)
-      }
-    }
-    if (!result) {
-      logger.warn(
-        'something when wrong when trying to get locale, use zh-CN as default, please check it out!',
-      )
-      result = 'zh-CN'
-    }
-    this._locale = result
-    return result
+  get locale(): string {
+    return this._current.value
   }
 
   constructor() {
-    makeObservable<this, '_locale'>(this, {
-      _locale: observableRef,
-      locale: computed,
-    })
     this.emitter.setMaxListeners(0)
   }
 
@@ -109,7 +110,7 @@ class GlobalLocale {
     if (locale === this.locale) {
       return
     }
-    this._locale = locale
+    this._locale.value = locale
     if (hasLocalStorage(window)) {
       const store = window.localStorage
       let config: any

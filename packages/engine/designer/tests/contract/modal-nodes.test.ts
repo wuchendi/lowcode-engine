@@ -12,11 +12,11 @@ describe('contract: modal nodes', () => {
   let project: Project
   let doc: DocumentModel
 
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.useFakeTimers()
     ;({ designer, project } = createDesigner())
     doc = project.open(createPageSchema())!
-    settleHistory()
+    await settleHistory()
   })
 
   afterEach(() => {
@@ -28,20 +28,20 @@ describe('contract: modal nodes', () => {
   const modalIds = () =>
     doc.modalNodesManager.getModalNodes().map((node) => node.id)
 
-  function insertDialog(id: string) {
+  async function insertDialog(id: string) {
     doc.insertNode(doc.rootNode!, { componentName: 'Dialog', id })
-    settleHistory()
+    await settleHistory()
   }
 
-  it('tracks the modal nodes of the schema, hidden by default', () => {
+  it('tracks the modal nodes of the schema, hidden by default', async () => {
     expect(doc.getNode('dialog')?.componentMeta.isModal).toBe(true)
     expect(modalIds()).toEqual(['dialog'])
     expect(doc.getNode('dialog')?.getVisible()).toBe(false)
     expect(doc.modalNodesManager.getVisibleModalNode()).toBeNull()
   })
 
-  it('shows one modal node at a time', () => {
-    insertDialog('second')
+  it('shows one modal node at a time', async () => {
+    await insertDialog('second')
     const mgr = doc.modalNodesManager
     const first = doc.getNode('dialog')!
     const second = doc.getNode('second')!
@@ -61,19 +61,19 @@ describe('contract: modal nodes', () => {
     expect(onVisible).toHaveBeenCalled()
   })
 
-  it('tracks an inserted modal node and hides the others', () => {
+  it('tracks an inserted modal node and hides the others', async () => {
     const onNodesChange = vi.fn()
     doc.modalNodesManager.onModalNodesChange(onNodesChange)
     doc.modalNodesManager.setVisible(doc.getNode('dialog')!)
 
-    insertDialog('second')
+    await insertDialog('second')
 
     expect(modalIds()).toEqual(['dialog', 'second'])
     expect(doc.getNode('dialog')?.getVisible()).toBe(false)
     expect(onNodesChange).toHaveBeenCalledTimes(1)
   })
 
-  it('stops tracking a removed modal node', () => {
+  it('stops tracking a removed modal node', async () => {
     const onNodesChange = vi.fn()
     doc.modalNodesManager.onModalNodesChange(onNodesChange)
     doc.modalNodesManager.setVisible(doc.getNode('dialog')!)
@@ -85,8 +85,8 @@ describe('contract: modal nodes', () => {
     expect(onNodesChange).toHaveBeenCalledTimes(1)
   })
 
-  it('keeps the list consistent over undo / redo of an insertion', () => {
-    insertDialog('second')
+  it('keeps the list consistent over undo / redo of an insertion', async () => {
+    await insertDialog('second')
     expect(modalIds()).toEqual(['dialog', 'second'])
 
     doc.history.back()
@@ -105,9 +105,9 @@ describe('contract: modal nodes', () => {
     )
   })
 
-  it('keeps the list consistent over undo / redo of a removal', () => {
+  it('keeps the list consistent over undo / redo of a removal', async () => {
     doc.removeNode('dialog')
-    settleHistory()
+    await settleHistory()
     expect(modalIds()).toEqual([])
 
     doc.history.back()
@@ -120,21 +120,21 @@ describe('contract: modal nodes', () => {
     expect(doc.getNode('dialog')).toBeNull()
   })
 
-  it('tracks modal nodes inserted after an undo', () => {
-    insertDialog('second')
+  it('tracks modal nodes inserted after an undo', async () => {
+    await insertDialog('second')
     doc.history.back()
 
-    insertDialog('third')
+    await insertDialog('third')
 
     expect(modalIds()).toEqual(['dialog', 'third'])
     doc.removeNode('third')
     expect(modalIds()).toEqual(['dialog'])
   })
 
-  it('records showing a modal node as an undoable change', () => {
+  it('records showing a modal node as an undoable change', async () => {
     const before = doc.export()
     doc.modalNodesManager.setVisible(doc.getNode('dialog')!)
-    settleHistory()
+    await settleHistory()
     const shown = doc.export()
     expect(doc.getNode('dialog')?.getVisible()).toBe(true)
 
@@ -150,7 +150,7 @@ describe('contract: modal nodes', () => {
     )
   })
 
-  it('keeps one manager across history import without leaking subscriptions', () => {
+  it('keeps one manager across history import without leaking subscriptions', async () => {
     const mgr = doc.modalNodesManager
     const onNodesChange = vi.fn()
     const onVisible = vi.fn()
@@ -158,7 +158,7 @@ describe('contract: modal nodes', () => {
     mgr.onVisibleChange(onVisible)
     const oldDialog = doc.getNode('dialog')!
     mgr.setVisible(oldDialog)
-    settleHistory()
+    await settleHistory()
 
     doc.history.back()
     expect(doc.modalNodesManager).toBe(mgr)
@@ -174,12 +174,12 @@ describe('contract: modal nodes', () => {
     dialog.setVisible(true)
     expect(onVisible).toHaveBeenCalledTimes(1)
 
-    insertDialog('second')
+    await insertDialog('second')
     expect(onNodesChange).toHaveBeenCalledTimes(1)
     expect(modalIds()).toEqual(['dialog', 'second'])
   })
 
-  it('hides modal nodes on the first load even when the schema shows them', () => {
+  it('hides modal nodes on the first load even when the schema shows them', async () => {
     const schema = createPageSchema('shown')
     const visit = (node: any) => {
       if (node.componentName === 'Dialog') node.hidden = false

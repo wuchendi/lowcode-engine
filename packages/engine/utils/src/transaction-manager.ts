@@ -1,5 +1,4 @@
 import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
-import { runInAction } from 'mobx'
 import { EventEmitter } from './event-emitter'
 
 class TransactionManager {
@@ -10,7 +9,7 @@ class TransactionManager {
     type: IPublicEnumTransitionType = IPublicEnumTransitionType.REPAINT,
   ): void => {
     this.emitter.emit(`[${type}]startTransaction`)
-    runInAction(fn)
+    fn()
     this.emitter.emit(`[${type}]endTransaction`)
   }
 

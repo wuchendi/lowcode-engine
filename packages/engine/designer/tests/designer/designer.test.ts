@@ -13,7 +13,6 @@ import type { Project } from '../../src/project/project'
 import buttonMetadata from '../fixtures/component-metadata/button'
 import divMetadata from '../fixtures/component-metadata/div'
 import formSchema from '../fixtures/schema/form'
-import { delayObxTick } from '../utils'
 
 const mockNode = {
   internalToShellNode() {
@@ -326,8 +325,10 @@ describe('Designer', () => {
     expect(designer.simulatorComponent).toEqual({ isSimulatorComp: true })
     expect(designer.simulatorProps).toEqual({ designMode: 'design' })
     expect(designer.suspensed).toBeTruthy()
-    expect((designer as any)._componentMetasMap.has('Div')).toBeTruthy()
-    expect((designer as any)._componentMetasMap.has('Button')).toBeTruthy()
+    expect((designer as any)._componentMetasMap.value.has('Div')).toBeTruthy()
+    expect(
+      (designer as any)._componentMetasMap.value.has('Button'),
+    ).toBeTruthy()
     const {
       editor: editorFromDesigner,
       shellModelFactory: shellModelFactoryFromDesigner,
@@ -350,8 +351,10 @@ describe('Designer', () => {
     expect(designer.simulatorComponent).toEqual({ isSimulatorComp2: true })
     expect(designer.simulatorProps).toEqual({ designMode: 'live' })
     expect(designer.suspensed).toBeFalsy()
-    expect((designer as any)._componentMetasMap.has('Button')).toBeTruthy()
-    expect((designer as any)._componentMetasMap.has('Div')).toBeTruthy()
+    expect(
+      (designer as any)._componentMetasMap.value.has('Button'),
+    ).toBeTruthy()
+    expect((designer as any)._componentMetasMap.value.has('Div')).toBeTruthy()
     const {
       editor: editorFromDesigner2,
       shellModelFactory: shellModelFactoryFromDesigner2,
@@ -366,8 +369,10 @@ describe('Designer', () => {
     expect(designer.simulatorComponent).toEqual({ isSimulatorComp2: true })
     expect(designer.simulatorProps).toEqual({ designMode: 'live' })
     expect(designer.suspensed).toBeFalsy()
-    expect((designer as any)._componentMetasMap.has('Button')).toBeTruthy()
-    expect((designer as any)._componentMetasMap.has('Div')).toBeTruthy()
+    expect(
+      (designer as any)._componentMetasMap.value.has('Button'),
+    ).toBeTruthy()
+    expect((designer as any)._componentMetasMap.value.has('Div')).toBeTruthy()
     const {
       editor: editorFromDesigner3,
       shellModelFactory: shellModelFactoryFromDesigner3,
@@ -397,10 +402,11 @@ describe('Designer', () => {
       tags: ['布局'],
     })
 
-    const originalMetasMap = designer.getComponentMetasMap()
+    // Whoever read the metas reads them again
+    const componentsMap = designer.componentsMap
     designer.refreshComponentMetasMap()
 
-    expect(originalMetasMap).not.toBe(designer.getComponentMetasMap())
+    expect(designer.componentsMap).not.toBe(componentsMap)
   })
 
   describe('loadIncrementalAssets', () => {
@@ -485,17 +491,6 @@ describe('Designer', () => {
 
     designer.clearLocation()
     expect(designer.dropLocation).toBeUndefined()
-  })
-
-  it('autorun', async () => {
-    const mockFn = vi.fn()
-    designer.autorun(() => {
-      mockFn()
-    }, true)
-
-    await delayObxTick()
-
-    expect(mockFn).toHaveBeenCalled()
   })
 
   it('suspensed', () => {

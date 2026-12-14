@@ -5,13 +5,8 @@ import type {
   SettingTopEntry,
 } from '@cdlab996/lowcode-designer'
 import type { Editor, IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  action,
-  computed,
-  createModuleEventBus,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import { shallowRef } from '@vue/reactivity'
 
 function generateSessionId(nodes: INode[]) {
   return nodes
@@ -25,18 +20,18 @@ export class SettingsMain {
 
   private _sessionId = ''
 
-  private _settings?: SettingTopEntry
+  private readonly _settings = shallowRef<SettingTopEntry | undefined>()
 
   get length(): number | undefined {
-    return this._settings?.nodes.length
+    return this._settings.value?.nodes.length
   }
 
   get componentMeta() {
-    return this._settings?.componentMeta
+    return this._settings.value?.componentMeta
   }
 
   get settings() {
-    return this._settings
+    return this._settings.value
   }
 
   private disposeListener: () => void
@@ -48,13 +43,6 @@ export class SettingsMain {
   }
 
   constructor(readonly editor: Editor) {
-    makeObservable<this, '_settings' | 'setup'>(this, {
-      _settings: observableRef,
-      length: computed,
-      componentMeta: computed,
-      settings: computed,
-      setup: action,
-    })
     this.init()
   }
 
@@ -83,7 +71,7 @@ export class SettingsMain {
     }
     this._sessionId = sessionId
     if (nodes.length < 1) {
-      this._settings = undefined
+      this._settings.value = undefined
       return
     }
 
@@ -93,9 +81,9 @@ export class SettingsMain {
     // With a single node, reuse the settingEntry mounted on the node instead of creating a parallel instance, so that
     // a node has exactly one SettingTopEntry system-wide and later getProp() calls return the same SettingField instance
     if (nodes.length === 1) {
-      this._settings = nodes[0].settingEntry
+      this._settings.value = nodes[0].settingEntry
     } else {
-      this._settings = this._designer.createSettingEntry(nodes)
+      this._settings.value = this._designer.createSettingEntry(nodes)
     }
   }
 

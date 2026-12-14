@@ -1,5 +1,6 @@
 import '../../fixtures/window'
 import { Editor, globalLocale } from '@cdlab996/lowcode-editor-core'
+import { nextTick } from '@cdlab996/lowcode-shared'
 import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 import { act, render } from '@testing-library/react'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
@@ -131,37 +132,46 @@ describe('canvas titles of materials', () => {
 })
 
 describe('drag ghost titles', () => {
-  function ghostTexts(locale: string, dragObject: unknown) {
+  async function ghostTexts(locale: string, dragObject: unknown) {
     globalLocale.setLocale(locale)
     const { container } = render(<DragGhost designer={designer} />)
-    act(() => {
+    await act(async () => {
       designer.dragon.emitter.emit('dragstart', {
         originalEvent: { type: 'mousedown' },
         dragObject,
         globalX: 0,
         globalY: 0,
       })
+      await nextTick()
     })
     return [...container.querySelectorAll('.lc-ghost')].map(
       (el) => el.textContent,
     )
   }
 
-  it.each(cases)('dragging nodes in %s shows %s as %s', (locale, id, text) => {
-    expect(ghostTexts(locale, { type: 'node', nodes: [nodes[id]] })).toEqual([
-      text,
-    ])
-  })
+  it.each(cases)(
+    'dragging nodes in %s shows %s as %s',
+    async (locale, id, text) => {
+      expect(
+        await ghostTexts(locale, { type: 'node', nodes: [nodes[id]] }),
+      ).toEqual([text])
+    },
+  )
 
   it.each([
     ['en-US', ['Button', '仅中文', 'Config']],
     ['zh-CN', ['按钮', '仅中文', '配置']],
-  ])('dragging node data in %s shows the meta titles', (locale, texts) => {
-    const data = ['I18nButton', 'ZhButton', 'TitleConfigButton'].map(
-      (componentName) => ({ componentName }),
-    )
-    expect(ghostTexts(locale, { type: 'nodedata', data })).toEqual(texts)
-  })
+  ])(
+    'dragging node data in %s shows the meta titles',
+    async (locale, texts) => {
+      const data = ['I18nButton', 'ZhButton', 'TitleConfigButton'].map(
+        (componentName) => ({ componentName }),
+      )
+      expect(await ghostTexts(locale, { type: 'nodedata', data })).toEqual(
+        texts,
+      )
+    },
+  )
 })
 
 declare global {

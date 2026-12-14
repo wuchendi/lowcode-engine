@@ -14,7 +14,7 @@ class Host {
 
   connect = () => {}
 
-  autorun = (fn: Function) => {
+  effect = (fn: Function) => {
     fn()
   }
 

@@ -1,10 +1,5 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  computed,
-  createModuleEventBus,
-  makeObservable,
-  observableShallow,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicModelNodeChildren,
   IPublicTypeDisposable,
@@ -12,6 +7,7 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { isNodeSchema, shallowEqual } from '@cdlab996/lowcode-utils'
+import { shallowReactive } from '@vue/reactivity'
 import type { NodeRemoveOptions } from '../../types'
 import { foreachReverse } from '../../utils/tree'
 import type { INode } from './node'
@@ -28,7 +24,7 @@ export class NodeChildren
       'importSchema' | 'exportSchema' | 'isEmpty' | 'notEmpty'
     >
 {
-  children: INode[]
+  readonly children: INode[] = shallowReactive([])
 
   private emitter: IEventBus = createModuleEventBus('NodeChildren')
 
@@ -61,16 +57,10 @@ export class NodeChildren
     readonly owner: INode,
     data: IPublicTypeNodeData | IPublicTypeNodeData[],
   ) {
-    makeObservable(this, {
-      children: observableShallow,
-      size: computed,
-      length: computed,
-    })
-    this.children = (Array.isArray(data) ? data : [data])
-      .filter((child) => !!child)
-      .map((child) => {
-        return this.owner.document?.createNode(child)
-      })
+    for (const child of Array.isArray(data) ? data : [data]) {
+      if (child)
+        this.children.push(this.owner.document?.createNode(child) as INode)
+    }
   }
 
   internalInitParent() {
@@ -129,7 +119,7 @@ export class NodeChildren
       originChildren[i].purge()
     }
 
-    this.children = children
+    this.children.splice(0, this.children.length, ...children)
     this.internalInitParent()
     if (!shallowEqual(children, originChildren)) {
       this.emitter.emit('change')
@@ -459,7 +449,7 @@ export class NodeChildren
       }
     }
     if (sorter) {
-      this.children = this.children.sort(sorter)
+      this.children.sort(sorter)
       changed = true
     }
     if (changed) {

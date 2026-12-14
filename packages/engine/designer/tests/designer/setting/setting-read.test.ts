@@ -1,5 +1,6 @@
 import '../../fixtures/window'
-import { autorun, Editor, Setters } from '@cdlab996/lowcode-editor-core'
+import { Editor, Setters } from '@cdlab996/lowcode-editor-core'
+import { effect, stop } from '@vue/reactivity'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 import { SettingField } from '../../../src/designer/setting/setting-field'
@@ -55,7 +56,7 @@ describe('reading a nested field', () => {
       .createField({ name: '0' })
       .createField({ name: 'title' })
     const seen: unknown[] = []
-    const dispose = autorun(() => seen.push(leaf.getValue()))
+    const runner = effect(() => seen.push(leaf.getValue()))
     nodes[0].setPropValue('list', [{ title: 'a' }])
     nodes[0].setPropValue('list.0.title', 'b')
     nodes[0].setPropValue('list', expression)
@@ -64,7 +65,7 @@ describe('reading a nested field', () => {
       'b',
       undefined,
     ])
-    dispose()
+    stop(runner)
   })
 })
 

@@ -1,10 +1,5 @@
 import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import {
-  computed,
-  createModuleEventBus,
-  makeObservable,
-  observableRef,
-} from '@cdlab996/lowcode-editor-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiSetters,
   IPublicModelEditor,
@@ -12,6 +7,7 @@ import type {
   IPublicTypeCustomView,
 } from '@cdlab996/lowcode-types'
 import { isCustomView } from '@cdlab996/lowcode-utils'
+import { shallowRef } from '@vue/reactivity'
 import type { IComponentMeta } from '../../component-meta'
 import type { INode } from '../../document'
 import type { IDesigner } from '../designer'
@@ -83,10 +79,10 @@ export class SettingTopEntry
   readonly id: string
 
   get first(): INode | null {
-    return this._first
+    return this._first.value
   }
 
-  _first: INode | null
+  private readonly _first = shallowRef<INode | null>(null)
 
   readonly designer: IDesigner | undefined
 
@@ -98,17 +94,12 @@ export class SettingTopEntry
     readonly editor: IPublicModelEditor,
     readonly nodes: INode[],
   ) {
-    makeObservable(this, {
-      first: computed,
-      _first: observableRef,
-    })
-
     if (!Array.isArray(nodes) || nodes.length < 1) {
       throw new ReferenceError('nodes should not be empty')
     }
     this.id = generateSessionId(nodes)
-    this._first = nodes[0]
-    this.designer = this._first.document?.designer
+    this._first.value = nodes[0]
+    this.designer = nodes[0].document?.designer
     this.setters = editor.get('setters') as IPublicApiSetters
 
     // setups
@@ -220,7 +211,7 @@ export class SettingTopEntry
     const path = propName.toString()
     const dot = path.indexOf('.')
     const entry = dot > 0 ? path.slice(0, dot) : path
-    // `has` and `value` are the reaction points (`get` is an untracked action)
+    // A missing prop is not created: `has` is checked first
     if (!props?.has(entry)) return undefined
     const prop = props.get(entry)
     const value = prop?.value
@@ -268,7 +259,7 @@ export class SettingTopEntry
     this.emitter.removeAllListeners()
     this.disposeFunctions.forEach((f) => f?.())
     this.disposeFunctions = []
-    this._first = null
+    this._first.value = null
   }
 
   getProp(propName: string | number) {

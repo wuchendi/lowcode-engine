@@ -160,9 +160,9 @@ describe('Project methods', () => {
   })
 
   it('simulatorProps', () => {
-    designer._simulatorProps = { a: 1 }
+    designer._simulatorProps.value = { a: 1 }
     expect(designer.simulatorProps.a).toBe(1)
-    designer._simulatorProps = () => ({ a: 1 })
+    designer._simulatorProps.value = () => ({ a: 1 })
     expect(designer.simulatorProps.a).toBe(1)
   })
 

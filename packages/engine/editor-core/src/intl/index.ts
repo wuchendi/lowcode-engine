@@ -1,9 +1,9 @@
+import { observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicTypeI18nData } from '@cdlab996/lowcode-types'
 import { isI18nData } from '@cdlab996/lowcode-utils'
 import { IntlMessageFormat } from 'intl-messageformat'
 import type { ReactNode } from 'react'
 import { Component, createElement } from 'react'
-import { observer } from '../utils'
 import { globalLocale } from './global-locale'
 
 function generateTryLocales(locale: string) {
