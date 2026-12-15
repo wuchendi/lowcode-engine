@@ -83,11 +83,7 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
 const registerDocProp = ({ material }: IPublicModelPluginContext) => {
   return {
     init() {
-      material.registerMetadataTransducer(
-        addonCombine,
-        110,
-        'register-doc-prop',
-      )
+      material.registerMetadataTransducer(addonCombine, 110)
     },
   }
 }

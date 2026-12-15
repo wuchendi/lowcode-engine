@@ -11,6 +11,7 @@ import type {
   IPublicTypeComponentAction,
   IPublicTypeMetadataTransducer,
 } from '@cdlab996/lowcode-types'
+import { isActionContentObject } from '@cdlab996/lowcode-utils'
 import { intlNode } from './locale'
 import { componentDefaults } from './transducers'
 
@@ -26,9 +27,17 @@ function deduplicateRef(node: IPublicModelNode | null | undefined) {
 }
 
 export class ComponentActions {
-  private metadataTransducers: IPublicTypeMetadataTransducer[] = []
+  private readonly metadataTransducers: {
+    transducer: IPublicTypeMetadataTransducer
+    level: number
+  }[] = []
 
-  actions: IPublicTypeComponentAction[] = [
+  /** What changes the actions, in the order it was registered */
+  private readonly changes = new Set<
+    (actions: IPublicTypeComponentAction[]) => IPublicTypeComponentAction[]
+  >()
+
+  private readonly builtin: IPublicTypeComponentAction[] = [
     {
       name: 'remove',
       content: {
@@ -146,53 +155,75 @@ export class ComponentActions {
   ]
 
   constructor(private readonly config: EngineConfig) {
-    this.registerMetadataTransducer(
-      componentDefaults,
-      100,
-      'component-defaults',
-    )
+    this.registerMetadataTransducer(componentDefaults)
+  }
+
+  /** The built-in actions with every registered change applied. */
+  get actions(): IPublicTypeComponentAction[] {
+    let { builtin: actions } = this
+    for (const change of this.changes) actions = change(actions)
+    return actions
+  }
+
+  private change(
+    change: (
+      actions: IPublicTypeComponentAction[],
+    ) => IPublicTypeComponentAction[],
+  ) {
+    this.changes.add(change)
+    return () => {
+      this.changes.delete(change)
+    }
   }
 
   removeBuiltinComponentAction(name: string) {
-    const i = this.actions.findIndex((action) => action.name === name)
-    if (i > -1) {
-      this.actions.splice(i, 1)
-    }
-  }
-  addBuiltinComponentAction(action: IPublicTypeComponentAction) {
-    this.actions.push(action)
+    return this.change((actions) =>
+      actions.filter((action) => action.name !== name),
+    )
   }
 
+  addBuiltinComponentAction(action: IPublicTypeComponentAction) {
+    return this.change((actions) => [...actions, action])
+  }
+
+  /** `handle` gets a copy of the action, to change as it likes. */
   modifyBuiltinComponentAction(
     actionName: string,
     handle: (action: IPublicTypeComponentAction) => void,
   ) {
-    const builtinAction = this.actions.find(
-      (action) => action.name === actionName,
+    return this.change((actions) =>
+      actions.map((action) => {
+        if (action.name !== actionName) return action
+        const { content } = action
+        const copy = {
+          ...action,
+          content: isActionContentObject(content) ? { ...content } : content,
+        }
+        handle(copy)
+        return copy
+      }),
     )
-    if (builtinAction) {
-      handle(builtinAction)
-    }
   }
 
+  /** Transducers run by level, those of one level as registered. */
   registerMetadataTransducer(
     transducer: IPublicTypeMetadataTransducer,
     level = 100,
-    id?: string,
   ) {
-    transducer.level = level
-    transducer.id = id
-    const i = this.metadataTransducers.findIndex(
-      (item) => item.level != null && item.level > level,
+    const entry = { transducer, level }
+    const i = this.metadataTransducers.findIndex((item) => item.level > level)
+    this.metadataTransducers.splice(
+      i < 0 ? this.metadataTransducers.length : i,
+      0,
+      entry,
     )
-    if (i < 0) {
-      this.metadataTransducers.push(transducer)
-    } else {
-      this.metadataTransducers.splice(i, 0, transducer)
+    return () => {
+      const index = this.metadataTransducers.indexOf(entry)
+      if (index > -1) this.metadataTransducers.splice(index, 1)
     }
   }
 
   getRegisteredMetadataTransducers(): IPublicTypeMetadataTransducer[] {
-    return this.metadataTransducers
+    return this.metadataTransducers.map(({ transducer }) => transducer)
   }
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import type {
   IPublicTypeCustomView,
+  IPublicTypeDisposable,
   IPublicTypeRegisteredSetter,
 } from '../type'
 
@@ -35,7 +36,7 @@ export interface IPublicApiSetters {
       | string
       | { [key: string]: IPublicTypeCustomView | IPublicTypeRegisteredSetter },
     setter?: IPublicTypeCustomView | IPublicTypeRegisteredSetter | undefined,
-  ): void
+  ): IPublicTypeDisposable
 
   /** Renders a setter (a registered name or a component) with the given props. */
   createSetterContent(setter: any, props: Record<string, any>): ReactNode

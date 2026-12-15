@@ -201,7 +201,7 @@ export class Skeleton implements IPublicApiSkeleton {
       level,
       id,
     )
-    this.disposables?.add(unregister)
+    return this.disposables?.add(unregister) ?? unregister
   }
 
   private findArea(areaName: string) {

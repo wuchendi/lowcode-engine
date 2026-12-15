@@ -1,6 +1,7 @@
 import type { IDesigner } from '@cdlab996/lowcode-designer'
 import { isComponentMeta } from '@cdlab996/lowcode-designer'
 import { AssetsToken } from '@cdlab996/lowcode-engine-core'
+import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiMaterial,
   IPublicModelComponentMeta,
@@ -20,8 +21,15 @@ import { designerSymbol } from '../symbols'
 export class Material implements IPublicApiMaterial {
   private readonly [designerSymbol]: IDesigner
 
-  constructor(designer: IDesigner) {
+  constructor(
+    designer: IDesigner,
+    private readonly disposables?: Disposables,
+  ) {
     this[designerSymbol] = designer
+  }
+
+  private own(release: IPublicTypeDisposable): IPublicTypeDisposable {
+    return this.disposables?.add(release) ?? release
   }
 
   private get assets() {
@@ -67,17 +75,16 @@ export class Material implements IPublicApiMaterial {
    * Register a component metadata pipeline function
    * @param transducer
    * @param level
-   * @param id
    */
   registerMetadataTransducer = (
     transducer: IPublicTypeMetadataTransducer,
     level?: number,
-    id?: string | undefined,
   ) => {
-    this[designerSymbol].componentActions.registerMetadataTransducer(
-      transducer,
-      level,
-      id,
+    return this.own(
+      this[designerSymbol].componentActions.registerMetadataTransducer(
+        transducer,
+        level,
+      ),
     )
   }
 
@@ -139,7 +146,9 @@ export class Material implements IPublicApiMaterial {
    * @param action
    */
   addBuiltinComponentAction = (action: IPublicTypeComponentAction) => {
-    this[designerSymbol].componentActions.addBuiltinComponentAction(action)
+    return this.own(
+      this[designerSymbol].componentActions.addBuiltinComponentAction(action),
+    )
   }
 
   /**
@@ -154,7 +163,9 @@ export class Material implements IPublicApiMaterial {
    * @param name
    */
   removeBuiltinComponentAction(name: string) {
-    this[designerSymbol].componentActions.removeBuiltinComponentAction(name)
+    return this.own(
+      this[designerSymbol].componentActions.removeBuiltinComponentAction(name),
+    )
   }
 
   /**
@@ -166,9 +177,11 @@ export class Material implements IPublicApiMaterial {
     actionName: string,
     handle: (action: IPublicTypeComponentAction) => void,
   ) {
-    this[designerSymbol].componentActions.modifyBuiltinComponentAction(
-      actionName,
-      handle,
+    return this.own(
+      this[designerSymbol].componentActions.modifyBuiltinComponentAction(
+        actionName,
+        handle,
+      ),
     )
   }
 
@@ -184,22 +197,28 @@ export class Material implements IPublicApiMaterial {
       this[designerSymbol].events.on('designer.incrementalAssetsReady', fn),
     ]
 
-    return () => {
-      dispose.forEach((d) => d && d())
-    }
+    return this.own(() => {
+      for (const release of dispose) release()
+    })
   }
 
   addContextMenuOption(option: IPublicTypeContextMenuAction) {
-    this[designerSymbol].contextMenuActions.addMenuAction(option)
+    return this.own(
+      this[designerSymbol].contextMenuActions.addMenuAction(option),
+    )
   }
 
   removeContextMenuOption(name: string) {
-    this[designerSymbol].contextMenuActions.removeMenuAction(name)
+    return this.own(
+      this[designerSymbol].contextMenuActions.removeMenuAction(name),
+    )
   }
 
   adjustContextMenuLayout(
     fn: (actions: IPublicTypeContextMenuItem[]) => IPublicTypeContextMenuItem[],
   ) {
-    this[designerSymbol].contextMenuActions.adjustMenuLayout(fn)
+    return this.own(
+      this[designerSymbol].contextMenuActions.adjustMenuLayout(fn),
+    )
   }
 }

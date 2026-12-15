@@ -1,4 +1,5 @@
 import type { ISetters } from '@cdlab996/lowcode-engine-core'
+import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiSetters,
   IPublicTypeCustomView,
@@ -16,7 +17,10 @@ export class Setters implements IPublicApiSetters {
     return this[innerSettersSymbol]
   }
 
-  constructor(innerSetters: ISetters) {
+  constructor(
+    innerSetters: ISetters,
+    private readonly disposables?: Disposables,
+  ) {
     this[innerSettersSymbol] = innerSetters
   }
 
@@ -54,7 +58,8 @@ export class Setters implements IPublicApiSetters {
       | { [key: string]: IPublicTypeCustomView | IPublicTypeRegisteredSetter },
     setter?: IPublicTypeCustomView | IPublicTypeRegisteredSetter | undefined,
   ) => {
-    return this[settersSymbol].registerSetter(typeOrMaps, setter)
+    const release = this[settersSymbol].registerSetter(typeOrMaps, setter)
+    return this.disposables?.add(release) ?? release
   }
 
   /** Renders a setter (a registered name or a component) with the given props. */

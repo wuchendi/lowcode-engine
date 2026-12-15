@@ -126,6 +126,9 @@ export class ComponentMeta implements IComponentMeta {
     return this._rootSelector
   }
 
+  /** As given, without what the transducers made of it */
+  private metadata!: IPublicTypeComponentMetadata
+
   private _transformedMetadata?: IPublicTypeTransformedComponentMetadata
 
   get configure(): IPublicTypeFieldConfig[] {
@@ -197,6 +200,7 @@ export class ComponentMeta implements IComponentMeta {
   }
 
   private parseMetadata(metadata: IPublicTypeComponentMetadata) {
+    this.metadata = metadata
     const { componentName, npm, ...others } = metadata
     let _metadata = metadata
     if (!npm && !Object.keys(others).length) {
@@ -278,7 +282,7 @@ export class ComponentMeta implements IComponentMeta {
   }
 
   refreshMetadata() {
-    this.parseMetadata(this.getMetadata())
+    this.parseMetadata(this.metadata)
   }
 
   private transformMetadata(
