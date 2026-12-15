@@ -1,4 +1,4 @@
-import type { IEngineConfig } from '@cdlab996/lowcode-editor-core'
+import type { IEngineConfig } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelEngineConfig,
   IPublicModelPreference,

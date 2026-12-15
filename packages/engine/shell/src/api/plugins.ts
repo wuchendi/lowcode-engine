@@ -1,4 +1,4 @@
-import type { ILowCodePluginManager } from '@cdlab996/lowcode-designer'
+import type { ILowCodePluginManager } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiPlugins,
   IPublicModelPluginInstance,

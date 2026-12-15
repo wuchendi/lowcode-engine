@@ -1,4 +1,4 @@
-import type { Editor } from '@cdlab996/lowcode-editor-core'
+import type { Editor } from '@cdlab996/lowcode-engine-core'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Designer } from '../../src/designer/designer'
 import type { Project } from '../../src/project/project'

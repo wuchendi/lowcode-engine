@@ -3,8 +3,8 @@ import {
   ContainerOutlined,
   FileOutlined,
 } from '@ant-design/icons'
-import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { IEventBus } from '@cdlab996/lowcode-engine-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelComponentMeta,
   IPublicTypeAdvanced,

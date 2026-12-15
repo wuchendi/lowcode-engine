@@ -4,8 +4,8 @@ import type {
   Selection,
   SettingTopEntry,
 } from '@cdlab996/lowcode-designer'
-import type { Editor, IEventBus } from '@cdlab996/lowcode-editor-core'
-import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { Editor, IEventBus } from '@cdlab996/lowcode-engine-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import { shallowRef } from '@vue/reactivity'
 
 function generateSessionId(nodes: INode[]) {

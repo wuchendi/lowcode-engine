@@ -1,10 +1,10 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
-import type { Editor } from '@cdlab996/lowcode-editor-core'
+import type { Editor } from '@cdlab996/lowcode-engine-core'
 import {
   engineConfig,
   globalContext,
   Title,
-} from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import { createIcon, isSettingField } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'

@@ -1,14 +1,19 @@
 /* eslint-disable max-len */
 /* eslint-disable no-param-reassign */
 
+import type { IDesigner } from '@cdlab996/lowcode-designer'
+import { Designer } from '@cdlab996/lowcode-designer'
+import {
+  Skeleton as InnerSkeleton,
+  registerDefaults,
+  Workbench,
+} from '@cdlab996/lowcode-editor-skeleton'
 import type {
-  IDesigner,
+  IEditor,
   ILowCodePluginContextApiAssembler,
   ILowCodePluginContextPrivate,
   PluginPreference,
-} from '@cdlab996/lowcode-designer'
-import { Designer, LowCodePluginManager } from '@cdlab996/lowcode-designer'
-import type { IEditor } from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import {
   commonEvent,
   Editor,
@@ -19,12 +24,8 @@ import {
   Command as InnerCommand,
   Hotkey as InnerHotkey,
   Setters as InnerSetters,
-} from '@cdlab996/lowcode-editor-core'
-import {
-  Skeleton as InnerSkeleton,
-  registerDefaults,
-  Workbench,
-} from '@cdlab996/lowcode-editor-skeleton'
+  LowCodePluginManager,
+} from '@cdlab996/lowcode-engine-core'
 import {
   Canvas,
   Command,

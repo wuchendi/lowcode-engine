@@ -4,7 +4,7 @@ import type {
 } from '@cdlab996/lowcode-types'
 import type { Logger } from '@cdlab996/lowcode-utils'
 import { getLogger } from '@cdlab996/lowcode-utils'
-import { invariant } from '../utils'
+import { invariant } from './invariant'
 import type {
   ILowCodePluginManager,
   ILowCodePluginRuntime,

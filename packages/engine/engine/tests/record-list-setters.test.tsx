@@ -7,7 +7,7 @@ import {
   engineConfig,
   globalContext,
   globalLocale,
-} from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { act } from 'react'
 import { SettingsPane } from '../../editor-skeleton/src/components/settings/settings-pane'

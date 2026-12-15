@@ -4,8 +4,8 @@ import type {
   ISettingField,
   ISettingTopEntry,
 } from '@cdlab996/lowcode-designer'
-import { engineConfig, shallowIntl } from '@cdlab996/lowcode-editor-core'
 import type { Skeleton, Stage } from '@cdlab996/lowcode-editor-skeleton'
+import { engineConfig, shallowIntl } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type {
   IPublicApiSetters,

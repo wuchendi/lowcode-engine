@@ -9,7 +9,7 @@ const engine = (path: string) =>
     new URL(`../../../engine/${path}/dist/index.mjs`, import.meta.url).href
   )
 const [{ Designer }, { Editor }, { Project, Node, SettingField }] =
-  await Promise.all(['designer', 'editor-core', 'shell'].map(engine))
+  await Promise.all(['designer', 'core', 'shell'].map(engine))
 
 const page = (rest: object = {}) =>
   ({ componentName: 'Page', id: 'page', props: {}, ...rest }) as never

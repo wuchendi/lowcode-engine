@@ -1,4 +1,4 @@
-import { Editor } from '@cdlab996/lowcode-editor-core'
+import { Editor } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, useEffect, useState } from 'react'
 import type { Root } from 'react-dom/client'

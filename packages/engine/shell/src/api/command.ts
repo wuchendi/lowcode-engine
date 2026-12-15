@@ -1,4 +1,4 @@
-import type { ICommand, ICommandOptions } from '@cdlab996/lowcode-editor-core'
+import type { ICommand, ICommandOptions } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiCommand,
   IPublicModelPluginContext,

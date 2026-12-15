@@ -1,4 +1,3 @@
-import { engineConfig } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicTypePlugin,
   IPublicTypePluginRegisterOptions,
@@ -7,7 +6,8 @@ import type {
 import { getLogger } from '@cdlab996/lowcode-utils'
 import semverSatisfies from 'semver/functions/satisfies'
 // eslint-disable-next-line import/no-named-as-default
-import { invariant } from '../utils'
+import { engineConfig } from '../config'
+import { invariant } from './invariant'
 import { LowCodePluginRuntime } from './plugin'
 import LowCodePluginContext from './plugin-context'
 import type {
@@ -32,7 +32,6 @@ const RESERVED_EVENT_PREFIX = [
   'utils',
   'plugin',
   'engine',
-  'editor-core',
   'engine-core',
   'plugins',
   'event',

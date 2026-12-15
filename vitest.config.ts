@@ -148,7 +148,7 @@ const engine = (
         // The ESM build: the vm pools' require() of the CommonJS build
         // misses Node's ESM interop for @ant-design/colors/es/generate
         find: /^@ant-design\/icons$/,
-        replacement: `${real('./packages/engine/editor-core/node_modules/@ant-design/icons')}/es/index.js`,
+        replacement: `${real('./packages/engine/core/node_modules/@ant-design/icons')}/es/index.js`,
       },
     ],
   },
@@ -169,7 +169,7 @@ export default defineConfig({
   test: {
     projects: [
       engine('designer', 'tests/**/*.test.{ts,tsx}'),
-      engine('editor-core', 'test/**/*.test.{ts,tsx}'),
+      engine('core', 'tests/**/*.test.{ts,tsx}'),
       engine('editor-skeleton', 'tests/**/*.test.{ts,tsx}'),
       engine('plugin-command', 'tests/**/*.test.{ts,tsx}'),
       engine('engine', 'tests/**/*.test.{ts,tsx}'),

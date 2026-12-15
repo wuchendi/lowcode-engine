@@ -1,5 +1,5 @@
 import '../../../fixtures/window'
-import { Editor, engineConfig } from '@cdlab996/lowcode-editor-core'
+import { Editor, engineConfig } from '@cdlab996/lowcode-engine-core'
 import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from '../../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../../src/designer/designer'

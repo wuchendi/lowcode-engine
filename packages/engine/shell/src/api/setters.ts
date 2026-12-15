@@ -1,4 +1,4 @@
-import type { ISetters } from '@cdlab996/lowcode-editor-core'
+import type { ISetters } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiSetters,
   IPublicTypeCustomView,

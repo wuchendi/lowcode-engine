@@ -1,5 +1,5 @@
-import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { IEventBus } from '@cdlab996/lowcode-engine-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import { cursor } from '@cdlab996/lowcode-utils'
 import type { Designer, Point } from '../../designer'
 import type { ISimulatorHost } from '../../simulator'

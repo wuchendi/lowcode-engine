@@ -1,6 +1,6 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
-import { Editor } from '@cdlab996/lowcode-editor-core'
+import { Editor } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicTypeRootSchema,
   IShellModelFactory,

@@ -1,4 +1,4 @@
-import { Title } from '@cdlab996/lowcode-editor-core'
+import { Title } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
 import { getClosestNode } from '@cdlab996/lowcode-utils'

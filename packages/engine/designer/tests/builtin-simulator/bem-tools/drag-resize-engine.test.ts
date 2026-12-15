@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
+import { Editor, globalContext } from '@cdlab996/lowcode-engine-core'
 import { createEvent, fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import DragResizeEngine from '../../../src/builtin-simulator/bem-tools/drag-resize-engine'

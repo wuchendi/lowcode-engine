@@ -1,4 +1,4 @@
-import { globalLocale } from '@cdlab996/lowcode-editor-core'
+import { globalLocale } from '@cdlab996/lowcode-engine-core'
 import type { Tree } from '../src/controllers/tree'
 import type TreeNode from '../src/controllers/tree-node'
 import { pageSchema, createTree as setup } from './context'

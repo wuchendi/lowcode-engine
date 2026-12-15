@@ -1,5 +1,5 @@
 import '../fixtures/window'
-import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
+import { Editor, globalContext } from '@cdlab996/lowcode-engine-core'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'

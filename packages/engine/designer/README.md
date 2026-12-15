@@ -2,8 +2,7 @@
 
 Designer core of the LowCode Engine: the project and document models (nodes,
 props, history, selection), the built-in simulator host that loads the canvas
-iframe, drag and drop (`Dragon`), component metadata and the plugin manager
-(`LowCodePluginManager`). Internal to the engine: applications use
+iframe, drag and drop (`Dragon`) and component metadata. Internal to the engine: applications use
 [`@cdlab996/lowcode-engine`](../engine) and its public API.
 
 ```bash
@@ -14,7 +13,7 @@ Peer dependencies: `@ant-design/icons` ^6.3.4, `antd` ^6.7.3, `react` ^19.3.1.
 
 ## Entries
 
-- `.`: `Designer`, `DesignerView`, `Project`, `DocumentModel`, `BuiltinSimulatorHost`, `Dragon`, `LowCodePluginManager`, ...
+- `.`: `Designer`, `DesignerView`, `Project`, `DocumentModel`, `BuiltinSimulatorHost`, `Dragon`, ...
 - `./index.css`: styles of the designer views
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).

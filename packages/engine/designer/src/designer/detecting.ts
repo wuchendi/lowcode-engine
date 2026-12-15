@@ -1,5 +1,5 @@
-import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { IEventBus } from '@cdlab996/lowcode-engine-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type { IPublicModelDetecting } from '@cdlab996/lowcode-types'
 import { shallowRef } from '@vue/reactivity'
 import type { IDocumentModel } from '../document/document-model'

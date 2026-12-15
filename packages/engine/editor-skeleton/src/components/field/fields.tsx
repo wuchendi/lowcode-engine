@@ -1,4 +1,4 @@
-import { intl as intlData, Title } from '@cdlab996/lowcode-editor-core'
+import { intl as intlData, Title } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelEditor,
   IPublicTypeTitleContent,

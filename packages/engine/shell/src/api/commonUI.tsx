@@ -1,9 +1,9 @@
-import type { IEditor } from '@cdlab996/lowcode-editor-core'
-import { HelpTip, Title as InnerTitle } from '@cdlab996/lowcode-editor-core'
 import {
   createSettingFieldView,
   PopupContext,
 } from '@cdlab996/lowcode-editor-skeleton'
+import type { IEditor } from '@cdlab996/lowcode-engine-core'
+import { HelpTip, Title as InnerTitle } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiCommonUI,
   IPublicModelPluginContext,

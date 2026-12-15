@@ -1,10 +1,11 @@
-import type {
-  ILowCodePluginContextPrivate,
-  INode,
-  ISettingField,
-} from '@cdlab996/lowcode-designer'
-import { Designer, LowCodePluginManager } from '@cdlab996/lowcode-designer'
-import { Editor, Command as InnerCommand } from '@cdlab996/lowcode-editor-core'
+import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
+import { Designer } from '@cdlab996/lowcode-designer'
+import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-engine-core'
+import {
+  Editor,
+  Command as InnerCommand,
+  LowCodePluginManager,
+} from '@cdlab996/lowcode-engine-core'
 import {
   Command,
   Node,

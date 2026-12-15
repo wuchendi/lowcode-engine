@@ -1,11 +1,11 @@
 import type { IDropLocation } from '@cdlab996/lowcode-designer'
-import type { IEventBus } from '@cdlab996/lowcode-editor-core'
+import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import {
   createModuleEventBus,
   engineConfig,
   runWithGlobalEventOff,
   wrapWithEventSwitch,
-} from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelDocumentModel,
   IPublicTypeComponentsMap,

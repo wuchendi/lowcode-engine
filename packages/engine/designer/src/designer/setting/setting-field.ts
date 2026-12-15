@@ -1,4 +1,4 @@
-import { intl } from '@cdlab996/lowcode-editor-core'
+import { intl } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicTypeCustomView,
   IPublicTypeDisposable,

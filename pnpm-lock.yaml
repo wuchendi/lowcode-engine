@@ -491,62 +491,7 @@ importers:
         specifier: catalog:dev
         version: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  packages/engine/designer:
-    dependencies:
-      '@cdlab996/lowcode-editor-core':
-        specifier: workspace:*
-        version: link:../editor-core
-      '@cdlab996/lowcode-shared':
-        specifier: workspace:*
-        version: link:../../shared
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../utils
-      '@vue/reactivity':
-        specifier: catalog:shared
-        version: 3.5.47
-      classnames:
-        specifier: catalog:shared
-        version: 2.5.1
-      lodash:
-        specifier: catalog:shared
-        version: 4.18.1
-      semver:
-        specifier: catalog:shared
-        version: 7.8.6
-    devDependencies:
-      '@ant-design/icons':
-        specifier: catalog:ui
-        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@tsdown/css':
-        specifier: catalog:dev
-        version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
-      '@types/lodash':
-        specifier: catalog:shared
-        version: 4.17.28
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      '@types/semver':
-        specifier: catalog:shared
-        version: 7.8.0
-      antd:
-        specifier: catalog:ui
-        version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.10(@tsdown/css@0.23.10)(publint@0.3.25)(typescript@7.0.2)
-
-  packages/engine/editor-core:
+  packages/engine/core:
     dependencies:
       '@cdlab996/lowcode-shared':
         specifier: workspace:*
@@ -569,6 +514,9 @@ importers:
       lodash:
         specifier: catalog:shared
         version: 4.18.1
+      semver:
+        specifier: catalog:shared
+        version: 7.8.6
     devDependencies:
       '@ant-design/icons':
         specifier: catalog:ui
@@ -588,6 +536,9 @@ importers:
       '@types/react-dom':
         specifier: catalog:react
         version: 19.3.0(@types/react@19.3.3)
+      '@types/semver':
+        specifier: catalog:shared
+        version: 7.8.0
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -601,14 +552,63 @@ importers:
         specifier: catalog:dev
         version: 0.23.10(@tsdown/css@0.23.10)(publint@0.3.25)(typescript@7.0.2)
 
+  packages/engine/designer:
+    dependencies:
+      '@cdlab996/lowcode-engine-core':
+        specifier: workspace:*
+        version: link:../core
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
+      '@cdlab996/lowcode-types':
+        specifier: workspace:*
+        version: link:../types
+      '@cdlab996/lowcode-utils':
+        specifier: workspace:*
+        version: link:../utils
+      '@vue/reactivity':
+        specifier: catalog:shared
+        version: 3.5.47
+      classnames:
+        specifier: catalog:shared
+        version: 2.5.1
+      lodash:
+        specifier: catalog:shared
+        version: 4.18.1
+    devDependencies:
+      '@ant-design/icons':
+        specifier: catalog:ui
+        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@cdlab996/lowcode-tsconfig':
+        specifier: workspace:*
+        version: link:../../tsconfig
+      '@tsdown/css':
+        specifier: catalog:dev
+        version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
+      '@types/lodash':
+        specifier: catalog:shared
+        version: 4.17.28
+      '@types/react':
+        specifier: catalog:react
+        version: 19.3.3
+      antd:
+        specifier: catalog:ui
+        version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: catalog:react
+        version: 19.3.1
+      tsdown:
+        specifier: catalog:dev
+        version: 0.23.10(@tsdown/css@0.23.10)(publint@0.3.25)(typescript@7.0.2)
+
   packages/engine/editor-skeleton:
     dependencies:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../designer
-      '@cdlab996/lowcode-editor-core':
+      '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
-        version: link:../editor-core
+        version: link:../core
       '@cdlab996/lowcode-shared':
         specifier: workspace:*
         version: link:../../shared
@@ -664,12 +664,12 @@ importers:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../designer
-      '@cdlab996/lowcode-editor-core':
-        specifier: workspace:*
-        version: link:../editor-core
       '@cdlab996/lowcode-editor-skeleton':
         specifier: workspace:*
         version: link:../editor-skeleton
+      '@cdlab996/lowcode-engine-core':
+        specifier: workspace:*
+        version: link:../core
       '@cdlab996/lowcode-plugin-command':
         specifier: workspace:*
         version: link:../plugin-command
@@ -729,9 +729,9 @@ importers:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../designer
-      '@cdlab996/lowcode-editor-core':
+      '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
-        version: link:../editor-core
+        version: link:../core
       '@cdlab996/lowcode-shell':
         specifier: workspace:*
         version: link:../shell
@@ -747,9 +747,9 @@ importers:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../designer
-      '@cdlab996/lowcode-editor-core':
+      '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
-        version: link:../editor-core
+        version: link:../core
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
@@ -791,9 +791,9 @@ importers:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../designer
-      '@cdlab996/lowcode-editor-core':
+      '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
-        version: link:../editor-core
+        version: link:../core
       '@cdlab996/lowcode-shell':
         specifier: workspace:*
         version: link:../shell
@@ -821,12 +821,12 @@ importers:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../designer
-      '@cdlab996/lowcode-editor-core':
-        specifier: workspace:*
-        version: link:../editor-core
       '@cdlab996/lowcode-editor-skeleton':
         specifier: workspace:*
         version: link:../editor-skeleton
+      '@cdlab996/lowcode-engine-core':
+        specifier: workspace:*
+        version: link:../core
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types

@@ -1,4 +1,4 @@
-import type { ILowCodePluginRuntime } from '@cdlab996/lowcode-designer'
+import type { ILowCodePluginRuntime } from '@cdlab996/lowcode-engine-core'
 import type { IPublicModelPluginInstance } from '@cdlab996/lowcode-types'
 import { pluginInstanceSymbol } from '../symbols'
 

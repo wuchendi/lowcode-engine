@@ -1,14 +1,14 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
+import type { ISkeleton } from '@cdlab996/lowcode-editor-skeleton'
+import { SkeletonEvents } from '@cdlab996/lowcode-editor-skeleton'
 import {
   Editor,
   EngineConfig,
   EventBus,
   globalLocale,
   Command as InnerCommand,
-} from '@cdlab996/lowcode-editor-core'
-import type { ISkeleton } from '@cdlab996/lowcode-editor-skeleton'
-import { SkeletonEvents } from '@cdlab996/lowcode-editor-skeleton'
+} from '@cdlab996/lowcode-engine-core'
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
 import { EventEmitter } from '@cdlab996/lowcode-utils'
 import * as api from '../src/api'

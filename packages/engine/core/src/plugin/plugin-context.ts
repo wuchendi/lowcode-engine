@@ -1,8 +1,4 @@
 /* eslint-disable no-multi-assign */
-import {
-  createModuleEventBus,
-  engineConfig,
-} from '@cdlab996/lowcode-editor-core'
 import type {
   IPluginPreferenceMananger,
   IPublicApiCanvas,
@@ -22,6 +18,8 @@ import type {
   IPublicTypePluginDeclaration,
   IPublicTypePreferenceValueType,
 } from '@cdlab996/lowcode-types'
+import { engineConfig } from '../config'
+import { createModuleEventBus } from '../event-bus'
 import type {
   ILowCodePluginContextApiAssembler,
   ILowCodePluginContextPrivate,
