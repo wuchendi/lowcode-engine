@@ -45,7 +45,6 @@
     "@cdlab996/lowcode-engine": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
-    "@cdlab996/lowcode-utils": "workspace:*",
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "antd": "catalog:ui",
@@ -55,7 +54,6 @@
   "peerDependencies": {
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
-    "@cdlab996/lowcode-utils": "workspace:^",
     "antd": "^6.7.3",
     "react": "^19.3.1"
   },

@@ -1,4 +1,4 @@
-import { isElement } from '@cdlab996/lowcode-utils'
+import { isElement } from '@cdlab996/lowcode-protocol'
 
 /**
  * What a ref stands for on the canvas: the DOM element it exposes as its

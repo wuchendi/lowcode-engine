@@ -1,7 +1,7 @@
 import type { Designer } from '@cdlab996/lowcode-designer'
 import { DesignerView } from '@cdlab996/lowcode-designer'
 import { AssetsToken } from '@cdlab996/lowcode-engine-core'
-import type { Asset } from '@cdlab996/lowcode-utils'
+import type { Asset } from '@cdlab996/lowcode-protocol'
 import type React from 'react'
 import { PureComponent } from 'react'
 import './index.css'

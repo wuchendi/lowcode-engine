@@ -4,9 +4,9 @@ import {
   EventsToken,
   PluginContextToken,
 } from '@cdlab996/lowcode-engine-core'
+import { AssetType } from '@cdlab996/lowcode-protocol'
 import type { Container } from '@cdlab996/lowcode-shared'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
-import { AssetType } from '@cdlab996/lowcode-utils'
 import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import { BuiltinSimulatorHost } from '../../src/builtin-simulator/host'

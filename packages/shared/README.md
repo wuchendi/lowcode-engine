@@ -44,3 +44,5 @@ pnpm add @cdlab996/lowcode-shared
   during its render changes; the re-render is queued, so a burst of changes
   renders once. A class is changed in place; a function component is
   wrapped in a memoized one.
+- `isReactComponent(value)`, `isReactClass(value)`, `acceptsRef(value)`:
+  what kind of component a value is.

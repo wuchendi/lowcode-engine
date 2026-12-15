@@ -1,4 +1,5 @@
-import type { AssetItem, IPublicApiProject } from '@cdlab996/lowcode-types'
+import type { AssetItem } from '@cdlab996/lowcode-protocol'
+import type { IPublicApiProject } from '@cdlab996/lowcode-types'
 
 export interface DesignerEnvironment {
   /** URL of the Vue runtime build that defines `window.Vue`. */

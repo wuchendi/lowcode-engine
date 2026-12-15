@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import * as Vue from 'vue'
 import { nextTick } from 'vue'
 import type { Slots, VueComponent } from '../../src'
-import { accessLibrary, getAdapter } from '../../src'
+import { getAdapter, nativeTag } from '../../src'
 import type { MountedRenderer } from '../helpers/mount-renderer'
 import { h, mountRender, mountRenderer } from '../helpers/mount-renderer'
 
@@ -10,11 +10,11 @@ const isVue2 = Vue.version.startsWith('2.')
 
 describe('native tag wrapper', () => {
   it('accepts lowercase tag names with digits and rejects invalid names', () => {
-    expect(accessLibrary('h1')).toBeDefined()
-    expect(accessLibrary('my-el2')).toBeDefined()
-    expect(accessLibrary('1h')).toBeUndefined()
-    expect(accessLibrary('-div')).toBeUndefined()
-    expect(accessLibrary('Div')).toBeUndefined()
+    expect(nativeTag('h1')).toBeDefined()
+    expect(nativeTag('my-el2')).toBeDefined()
+    expect(nativeTag('1h')).toBeUndefined()
+    expect(nativeTag('-div')).toBeUndefined()
+    expect(nativeTag('Div')).toBeUndefined()
   })
 
   it('forwards attrs, listeners, default and named slots', async () => {

@@ -1,4 +1,4 @@
-import { isElement } from '@cdlab996/lowcode-utils'
+import { isElement } from '@cdlab996/lowcode-protocol'
 import type { ReactInstance } from 'react'
 import { isDOMNode } from './is-dom-node'
 

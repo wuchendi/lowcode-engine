@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import type { MountedRenderer } from '../helpers/mount-renderer'
-import { buildTestComponents, mountRenderer } from '../helpers/mount-renderer'
+import { mountRenderer } from '../helpers/mount-renderer'
 
 const schemaFor = (tag: string) => ({
   componentName: 'Page',
@@ -16,8 +16,7 @@ describe('heading tags', () => {
     mounted = undefined
   })
 
-  it('control: a div entry is built and renders a <div>', async () => {
-    expect(buildTestComponents({ div: 'div' })).toHaveProperty('div')
+  it('control: a div entry renders a <div>', async () => {
     mounted = await mountRenderer({
       schema: schemaFor('div'),
       components: { div: 'div' },
@@ -25,8 +24,7 @@ describe('heading tags', () => {
     expect(mounted.el.querySelector('div')?.textContent).toBe('title')
   })
 
-  it('an h1 entry is built and renders an <h1>', async () => {
-    expect(buildTestComponents({ h1: 'h1' })).toHaveProperty('h1')
+  it('an h1 entry renders an <h1>', async () => {
     mounted = await mountRenderer({
       schema: schemaFor('h1'),
       components: { h1: 'h1' },

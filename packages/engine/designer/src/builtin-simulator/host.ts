@@ -7,6 +7,14 @@ import {
   HotkeyToken,
   TransactionsToken,
 } from '@cdlab996/lowcode-engine-core'
+import type { Asset, AssetList } from '@cdlab996/lowcode-protocol'
+import {
+  AssetLevel,
+  AssetType,
+  assetBundle,
+  assetItem,
+  isElement,
+} from '@cdlab996/lowcode-protocol'
 import { Disposables } from '@cdlab996/lowcode-shared'
 import type { CanvasRenderer, DragState } from '@cdlab996/lowcode-shared/canvas'
 import type {
@@ -23,16 +31,10 @@ import {
   IPublicEnumTransitionType,
   IPublicTypeLocationDetailType,
 } from '@cdlab996/lowcode-types'
-import type { Asset, AssetList } from '@cdlab996/lowcode-utils'
 import {
-  AssetLevel,
-  AssetType,
-  assetBundle,
-  assetItem,
   getClosestNode,
   isDragAnyObject,
   isDragNodeObject,
-  isElement,
   isFormEvent,
   isLocationData,
 } from '@cdlab996/lowcode-utils'

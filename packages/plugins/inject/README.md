@@ -9,8 +9,7 @@ pnpm add @cdlab996/lowcode-plugin-inject
 ```
 
 Peer dependencies: `antd` (`^6.7.2`), `react` (`^19.3.1`),
-`@cdlab996/lowcode-engine`, `@cdlab996/lowcode-types`,
-`@cdlab996/lowcode-utils`.
+`@cdlab996/lowcode-engine`, `@cdlab996/lowcode-types`.
 
 ## Usage
 

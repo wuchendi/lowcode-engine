@@ -8,6 +8,8 @@ export {
   type AssetList,
   AssetLoader,
   AssetType,
+  type AsyncLibrary,
+  assetBundle,
   assetItem,
   isAssetBundle,
   isAssetItem,
@@ -65,6 +67,12 @@ export {
   toDisplayString,
 } from './expression'
 export { getI18nMessage, type I18nMessages } from './i18n'
+export {
+  componentSchemaOf,
+  findComponent,
+  getSubComponent,
+  type LibraryExport,
+} from './library'
 export {
   EXPRESSION_TYPE,
   parseExpression,

@@ -124,7 +124,7 @@ const repo = {
 }
 
 /**
- * One project per engine package that has tests, in jsdom by default. Rooted
+ * One project per engine package that has tests, in jsdom. Rooted
  * in the package so that oxc picks up its tsconfig (JSX runtime).
  */
 const engine = (
@@ -132,7 +132,6 @@ const engine = (
   include: string,
   setupFiles: string[] = [],
   dir = `packages/engine/${name}`,
-  environment: 'jsdom' | 'node' = 'jsdom',
 ) => ({
   root: path(`./${dir}`),
   resolve: {
@@ -156,7 +155,7 @@ const engine = (
   oxc: { jsx: { runtime: 'automatic' as const, development: false } },
   test: {
     name: `engine-${name}`,
-    environment,
+    environment: 'jsdom',
     // One jsdom per file without one worker per file
     pool: 'vmThreads' as const,
     globals: true,
@@ -180,7 +179,6 @@ export default defineConfig({
         'tests/**/*.test.{ts,tsx}',
         ['@testing-library/jest-dom/vitest'],
         'packages/engine/utils',
-        'node',
       ),
       engine(
         'react',

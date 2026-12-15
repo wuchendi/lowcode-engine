@@ -2,7 +2,6 @@ import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
 import type { VueComponent } from '@cdlab996/lowcode-vue-core'
 import {
   buildComponents,
-  componentSchemaOf,
   lowCodeComponent,
   Renderer,
 } from '@cdlab996/lowcode-vue-core'
@@ -37,17 +36,6 @@ const page = {
 }
 
 const app = { locale: () => 'zh-CN' }
-
-describe('componentSchemaOf', () => {
-  it('ignores the componentsMap entries of exported schemas', () => {
-    // exportSchema lists components without a package this way
-    expect(
-      componentSchemaOf({ devMode: 'lowCode', componentName: 'Component' }),
-    ).toBeUndefined()
-    expect(componentSchemaOf(greeting)).toBe(greeting)
-    expect(componentSchemaOf({ componentsTree: [greeting] })).toBe(greeting)
-  })
-})
 
 describe('low-code components at runtime', () => {
   const destroy: Array<() => void> = []

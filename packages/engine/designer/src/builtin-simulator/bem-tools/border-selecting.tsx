@@ -1,11 +1,7 @@
 import { intl } from '@cdlab996/lowcode-engine-core'
-import { observer } from '@cdlab996/lowcode-shared/react'
+import { isReactComponent, observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicTypeActionContentObject } from '@cdlab996/lowcode-types'
-import {
-  createIcon,
-  isActionContentObject,
-  isReactComponent,
-} from '@cdlab996/lowcode-utils'
+import { createIcon, isActionContentObject } from '@cdlab996/lowcode-utils'
 import { Tooltip } from 'antd'
 import classNames from 'classnames'
 import type { ComponentType, ReactNode } from 'react'
