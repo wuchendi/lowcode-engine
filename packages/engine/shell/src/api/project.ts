@@ -2,6 +2,7 @@ import type {
   CanvasController,
   IProject as InnerProject,
 } from '@cdlab996/lowcode-designer'
+import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiProject,
   IPublicApiSimulatorHost,
@@ -25,8 +26,15 @@ export class Project implements IPublicApiProject {
     return this[innerProjectSymbol]
   }
 
-  constructor(project: InnerProject) {
+  constructor(
+    project: InnerProject,
+    private readonly disposables?: Disposables,
+  ) {
     this[innerProjectSymbol] = project
+  }
+
+  private own(release: IPublicTypeDisposable): IPublicTypeDisposable {
+    return this.disposables?.add(release) ?? release
   }
 
   static create(project: InnerProject) {
@@ -147,8 +155,10 @@ export class Project implements IPublicApiProject {
   addPropsTransducer(
     transducer: IPublicTypePropsTransducer,
     stage: IPublicEnumTransformStage,
-  ): void {
-    this[projectSymbol].designer.addPropsReducer(transducer, stage)
+  ): IPublicTypeDisposable {
+    return this.own(
+      this[projectSymbol].designer.addPropsReducer(transducer, stage),
+    )
   }
 
   /**
@@ -157,9 +167,11 @@ export class Project implements IPublicApiProject {
    * @returns
    */
   onRemoveDocument(fn: (data: { id: string }) => void): IPublicTypeDisposable {
-    return this[projectSymbol].designer.events.on(
-      'designer.document.remove',
-      (data: { id: string }) => fn(data),
+    return this.own(
+      this[projectSymbol].designer.events.on(
+        'designer.document.remove',
+        (data: { id: string }) => fn(data),
+      ),
     )
   }
 
@@ -175,7 +187,7 @@ export class Project implements IPublicApiProject {
     if (this[projectSymbol].currentDocument) {
       fn(ShellDocumentModel.create(this[projectSymbol].currentDocument)!)
     }
-    return offFn
+    return this.own(offFn)
   }
 
   /**
@@ -187,7 +199,7 @@ export class Project implements IPublicApiProject {
     const offFn = this[projectSymbol].onSimulatorReady((simulator) => {
       fn(SimulatorHost.create(simulator as CanvasController)!)
     })
-    return offFn
+    return this.own(offFn)
   }
 
   /**
@@ -197,7 +209,7 @@ export class Project implements IPublicApiProject {
     const offFn = this[projectSymbol].onRendererReady(() => {
       fn()
     })
-    return offFn
+    return this.own(offFn)
   }
 
   /**

@@ -72,11 +72,7 @@ function addonCombine(metadata: TransformedComponentMetadata) {
 const SetRefPropPlugin = ({ material }: IPublicModelPluginContext) => {
   return {
     init() {
-      material.registerMetadataTransducer(
-        addonCombine,
-        110,
-        'register-ref-prop',
-      )
+      material.registerMetadataTransducer(addonCombine, 110)
     },
   }
 }

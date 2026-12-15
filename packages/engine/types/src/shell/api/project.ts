@@ -88,7 +88,7 @@ export interface IBaseApiProject<DocumentModel> {
   addPropsTransducer(
     transducer: IPublicTypePropsTransducer,
     stage: IPublicEnumTransformStage,
-  ): void
+  ): IPublicTypeDisposable
 
   /**
    * set callback for event onDocumentRemoved

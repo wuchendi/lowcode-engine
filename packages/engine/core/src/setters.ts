@@ -2,6 +2,7 @@ import type {
   IPublicApiSetters,
   IPublicModelSettingField,
   IPublicTypeCustomView,
+  IPublicTypeDisposable,
   IPublicTypeRegisteredSetter,
 } from '@cdlab996/lowcode-types'
 import { createContent, isCustomView } from '@cdlab996/lowcode-utils'
@@ -17,57 +18,52 @@ function getInitialFromSetter(setter: any) {
   ) // eslint-disable-line
 }
 
+type Registered = IPublicTypeRegisteredSetter & { type: string }
+
+const last = (all: Registered[] = []) => all[all.length - 1] ?? null
+
 export interface ISetters extends IPublicApiSetters {}
 
 export class Setters implements ISetters {
-  settersMap = new Map<
-    string,
-    IPublicTypeRegisteredSetter & {
-      type: string
-    }
-  >()
+  /** The registrations of each name: the last one counts */
+  private readonly registered = new Map<string, Registered[]>()
 
-  getSetter = (type: string): IPublicTypeRegisteredSetter | null => {
-    return this.settersMap.get(type) || null
-  }
+  getSetter = (type: string): Registered | null =>
+    last(this.registered.get(type))
 
   registerSetter = (
     typeOrMaps:
       | string
       | { [key: string]: IPublicTypeCustomView | IPublicTypeRegisteredSetter },
     setter?: IPublicTypeCustomView | IPublicTypeRegisteredSetter,
-  ) => {
+  ): IPublicTypeDisposable => {
     if (typeof typeOrMaps === 'object') {
-      Object.keys(typeOrMaps).forEach((type) => {
-        this.registerSetter(type, typeOrMaps[type])
-      })
-      return
-    }
-    if (!setter) {
-      return
-    }
-    if (isCustomView(setter)) {
-      setter = {
-        component: setter,
-        // todo: intl
-        title:
-          (setter as any).displayName || (setter as any).name || 'CustomSetter',
+      const releases = Object.entries(typeOrMaps).map(([type, item]) =>
+        this.registerSetter(type, item),
+      )
+      return () => {
+        for (const release of releases) release()
       }
     }
-    if (!setter.initialValue) {
-      const initial = getInitialFromSetter(setter.component)
-      if (initial) {
-        setter.initialValue = (field: IPublicModelSettingField) => {
-          return initial.call(field, field.getValue())
-        }
-      }
-    }
-    this.settersMap.set(typeOrMaps, { type: typeOrMaps, ...setter })
+    if (!setter) return () => {}
+    return this.register({ type: typeOrMaps, ...normalize(setter) })
   }
 
-  getSettersMap = () => {
-    return this.settersMap
+  private register(setter: Registered) {
+    const { type } = setter
+    const all = this.registered.get(type) ?? []
+    this.registered.set(type, all)
+    all.push(setter)
+    return () => {
+      const i = all.indexOf(setter)
+      if (i > -1) all.splice(i, 1)
+      if (!all.length && this.registered.get(type) === all)
+        this.registered.delete(type)
+    }
   }
+
+  getSettersMap = () =>
+    new Map([...this.registered].map(([type, all]) => [type, last(all)!]))
 
   createSetterContent = (
     setter: any,
@@ -95,4 +91,25 @@ export class Setters implements ISetters {
 
     return createContent(setter, props)
   }
+}
+
+function normalize(
+  setter: IPublicTypeCustomView | IPublicTypeRegisteredSetter,
+): IPublicTypeRegisteredSetter {
+  const registered: IPublicTypeRegisteredSetter = isCustomView(setter)
+    ? {
+        component: setter,
+        // todo: intl
+        title:
+          (setter as any).displayName || (setter as any).name || 'CustomSetter',
+      }
+    : { ...setter }
+  if (!registered.initialValue) {
+    const initial = getInitialFromSetter(registered.component)
+    if (initial) {
+      registered.initialValue = (field: IPublicModelSettingField) =>
+        initial.call(field, field.getValue())
+    }
+  }
+  return registered
 }

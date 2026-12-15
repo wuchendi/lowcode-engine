@@ -9,7 +9,7 @@ export interface IPublicApiCommand {
   /**
    * Register a new command and its handler
    */
-  registerCommand(command: IPublicTypeCommand): void
+  registerCommand(command: IPublicTypeCommand): IPublicTypeDisposable
 
   /**
    * Unregister an existing command

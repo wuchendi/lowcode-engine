@@ -591,15 +591,14 @@ export class Designer {
     reducer: IPublicTypePropsTransducer,
     stage: IPublicEnumTransformStage,
   ) {
-    if (!reducer) {
-      logger.error('reducer is not available')
-      return
-    }
-    const reducers = this.propsReducers.get(stage)
-    if (reducers) {
-      reducers.push(reducer)
-    } else {
-      this.propsReducers.set(stage, [reducer])
+    // An entry of its own, as a reducer can be registered twice
+    const entry: IPublicTypePropsTransducer = (...args) => reducer(...args)
+    const reducers = this.propsReducers.get(stage) ?? []
+    this.propsReducers.set(stage, reducers)
+    reducers.push(entry)
+    return () => {
+      const i = reducers.indexOf(entry)
+      if (i > -1) reducers.splice(i, 1)
     }
   }
 

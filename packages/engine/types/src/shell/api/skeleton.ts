@@ -155,5 +155,5 @@ export interface IPublicApiSkeleton {
     transducer: IPublicTypeConfigTransducer,
     level: number,
     id?: string,
-  ): void
+  ): IPublicTypeDisposable
 }

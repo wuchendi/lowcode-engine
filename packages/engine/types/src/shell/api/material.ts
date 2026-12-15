@@ -42,13 +42,11 @@ export interface IPublicApiMaterial {
    * excuted during component meta`s initialization
    * @param transducer
    * @param level
-   * @param id
    */
   registerMetadataTransducer(
     transducer: IPublicTypeMetadataTransducer,
     level?: number,
-    id?: string | undefined,
-  ): void
+  ): IPublicTypeDisposable
 
   /**
    * get all registered metadata transducers
@@ -95,13 +93,15 @@ export interface IPublicApiMaterial {
    * await plugins.register(removeCopyAction);
    * ```
    */
-  addBuiltinComponentAction(action: IPublicTypeComponentAction): void
+  addBuiltinComponentAction(
+    action: IPublicTypeComponentAction,
+  ): IPublicTypeDisposable
 
   /**
    * remove a builtin action button from canvas context menu area
    * @param name
    */
-  removeBuiltinComponentAction(name: string): void
+  removeBuiltinComponentAction(name: string): IPublicTypeDisposable
 
   /**
    * modify a builtin action button in canvas context menu area
@@ -111,7 +111,7 @@ export interface IPublicApiMaterial {
   modifyBuiltinComponentAction(
     actionName: string,
     handle: (action: IPublicTypeComponentAction) => void,
-  ): void
+  ): IPublicTypeDisposable
 
   /**
    * add callback for assets changed event
@@ -129,13 +129,15 @@ export interface IPublicApiMaterial {
    * Add a context menu item
    * @param action
    */
-  addContextMenuOption(action: IPublicTypeContextMenuAction): void
+  addContextMenuOption(
+    action: IPublicTypeContextMenuAction,
+  ): IPublicTypeDisposable
 
   /**
    * Remove a specific context menu item
    * @param name
    */
-  removeContextMenuOption(name: string): void
+  removeContextMenuOption(name: string): IPublicTypeDisposable
 
   /**
    * Adjust the context menu layout
@@ -143,5 +145,5 @@ export interface IPublicApiMaterial {
    */
   adjustContextMenuLayout(
     fn: (actions: IPublicTypeContextMenuItem[]) => IPublicTypeContextMenuItem[],
-  ): void
+  ): IPublicTypeDisposable
 }

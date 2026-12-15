@@ -41,17 +41,12 @@ import { shellModelFactory } from './shell-model-factory'
 
 type Apis = Omit<IPublicModelPluginContext, 'pluginEvent' | 'onDispose'>
 
-/** The APIs every plugin shares */
+/** The APIs every plugin shares: nothing is registered through them */
 const SharedApisToken = createToken<ReturnType<typeof sharedApis>>('apis')
 
 function sharedApis(services: Container) {
-  const designer = services.get(DesignerToken)
   return {
-    project: new Project(designer.project),
-    material: new Material(designer),
-    canvas: new Canvas(designer),
-    setters: new Setters(services.get(SettersToken)),
-    config: new Config(services.get(ConfigToken)),
+    canvas: new Canvas(services.get(DesignerToken)),
     common: new Common(services.get(TransactionsToken)),
     commonUI: new CommonUI(services),
     plugins: new Plugins(services.get(PluginsToken)).toProxy(),
@@ -69,7 +64,12 @@ function assignApis(
   meta?: IPublicTypePluginMeta,
   disposables?: Disposables,
 ): Apis {
+  const designer = services.get(DesignerToken)
   const apis = Object.assign(target, services.get(SharedApisToken), {
+    project: new Project(designer.project, disposables),
+    material: new Material(designer, disposables),
+    setters: new Setters(services.get(SettersToken), disposables),
+    config: new Config(services.get(ConfigToken), disposables),
     skeleton: new Skeleton(
       services.get(SkeletonToken),
       name ?? 'any',

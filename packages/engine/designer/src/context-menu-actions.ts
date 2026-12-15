@@ -1,6 +1,5 @@
 import { HostToken, PluginContextToken } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicApiMaterial,
   IPublicTypeContextMenuAction,
   IPublicTypeContextMenuItem,
 } from '@cdlab996/lowcode-types'
@@ -18,9 +17,12 @@ type AdjustMenuLayout = (
 
 /** The context menu of the nodes on the canvas, and of the engine around it. */
 export class ContextMenuActions {
-  actions: IPublicTypeContextMenuAction[] = []
+  /** What changes the list of items, in the order it was registered */
+  private readonly changes = new Set<
+    (actions: IPublicTypeContextMenuAction[]) => IPublicTypeContextMenuAction[]
+  >()
 
-  private adjustLayout: AdjustMenuLayout = (actions) => actions
+  private readonly layouts = new Set<AdjustMenuLayout>()
 
   private enabled = false
 
@@ -35,6 +37,17 @@ export class ContextMenuActions {
       this.release()
       if (enable) this.listen()
     })
+  }
+
+  get actions(): IPublicTypeContextMenuAction[] {
+    let actions: IPublicTypeContextMenuAction[] = []
+    for (const change of this.changes) actions = change(actions)
+    return actions
+  }
+
+  adjustLayout(items: IPublicTypeContextMenuItem[]) {
+    for (const layout of this.layouts) items = layout(items)
+    return items
   }
 
   private release() {
@@ -103,28 +116,28 @@ export class ContextMenuActions {
     )
   }
 
-  addMenuAction: IPublicApiMaterial['addContextMenuOption'] = (
-    action: IPublicTypeContextMenuAction,
-  ) => {
-    this.actions.push({
-      type: IPublicEnumContextMenuType.MENU_ITEM,
-      ...action,
-    })
+  addMenuAction(action: IPublicTypeContextMenuAction) {
+    return register(this.changes, (actions) => [
+      ...actions,
+      { type: IPublicEnumContextMenuType.MENU_ITEM, ...action },
+    ])
   }
 
-  removeMenuAction: IPublicApiMaterial['removeContextMenuOption'] = (
-    name: string,
-  ) => {
-    const i = this.actions.findIndex((action) => action.name === name)
-    if (i > -1) {
-      this.actions.splice(i, 1)
-    }
+  removeMenuAction(name: string) {
+    return register(this.changes, (actions) =>
+      actions.filter((action) => action.name !== name),
+    )
   }
 
-  adjustMenuLayout: IPublicApiMaterial['adjustContextMenuLayout'] = (
-    fn: AdjustMenuLayout,
-  ) => {
-    this.adjustLayout = fn
+  adjustMenuLayout(layout: AdjustMenuLayout) {
+    return register(this.layouts, (items) => layout(items))
+  }
+}
+
+function register<T>(set: Set<T>, item: T) {
+  set.add(item)
+  return () => {
+    set.delete(item)
   }
 }
 

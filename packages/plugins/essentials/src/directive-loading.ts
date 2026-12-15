@@ -81,11 +81,7 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
 const directiveLoading = ({ material }: IPublicModelPluginContext) => {
   return {
     init() {
-      material.registerMetadataTransducer(
-        addonCombine,
-        110,
-        'register-directive-loading',
-      )
+      material.registerMetadataTransducer(addonCombine, 110)
     },
   }
 }

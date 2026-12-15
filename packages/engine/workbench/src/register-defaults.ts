@@ -8,13 +8,13 @@ export const registerDefaults = (ctx: IPublicModelPluginContext) => {
   return {
     init() {
       // parseFunc
-      material.registerMetadataTransducer(parseJSFunc, 1, 'parse-func')
+      material.registerMetadataTransducer(parseJSFunc, 1)
 
       // parseProps
-      material.registerMetadataTransducer(parseProps, 5, 'parse-props')
+      material.registerMetadataTransducer(parseProps, 5)
 
       // addon/platform custom
-      material.registerMetadataTransducer(addonCombine, 10, 'combine-props')
+      material.registerMetadataTransducer(addonCombine, 10)
     },
   }
 }

@@ -28,12 +28,12 @@ export class Command implements IPublicApiCommand {
     this[pluginContextSymbol] = pluginContext
   }
 
-  registerCommand(command: IPublicTypeCommand): void {
+  registerCommand(command: IPublicTypeCommand): IPublicTypeDisposable {
     const unregister = this[commandSymbol].registerCommand(
       command,
       this[optionsSymbol],
     )
-    this.disposables?.add(unregister)
+    return this.disposables?.add(unregister) ?? unregister
   }
 
   batchExecuteCommand(
