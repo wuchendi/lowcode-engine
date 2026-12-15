@@ -1,8 +1,9 @@
 # @cdlab996/lowcode-shared
 
-Shared foundation of the LowCode Engine: the scheduler the engine's models
-queue their effects on, and the React bindings of `@vue/reactivity` the
-designer UI renders with. The models use `@vue/reactivity` directly.
+Shared foundation of the LowCode Engine: the container of an engine's
+services, the scheduler its models queue their effects on, and the React
+bindings of `@vue/reactivity` the designer UI renders with. The models use
+`@vue/reactivity` directly.
 
 ## Install
 
@@ -16,6 +17,12 @@ pnpm add @cdlab996/lowcode-shared
 
 `.`:
 
+- `Container`, `createToken<T>(name)`: typed services, created on their first
+  use. `provide(token, factory)`, `get(token)`; `dispose()` calls the
+  `dispose()` of the created services, each before the ones it uses.
+- `Disposables`: releases listeners and effects together, in reverse order.
+  `add(release)` returns a function that releases it early; `dispose()` goes
+  on when a release throws, and throws the error at the end.
 - `queueJob(job)`: runs `job` once in the next microtask, however often it
   is queued before then.
 - `nextTick()`: resolves after the queued jobs have run.
