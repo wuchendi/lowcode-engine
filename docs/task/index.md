@@ -1,6 +1,6 @@
 # lowcode-engine - Task List
 
-> Updated: 2026-12-14
+> Updated: 2026-12-15
 
 ## Usage
 
@@ -113,3 +113,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261214-0930-v4-runtime 4.0 phase 3: renderer-core, three adapters, createApp**](20261214-0930-v4-runtime.md) `P1`
 - [x] [**20261214-1058-v4-vue-runtime 4.0 phase 3, step 3: Vue on the shared runtime, computed and watch**](20261214-1058-v4-vue-runtime.md) `P1`
 - [x] [**20261215-0230-v4-engine-core 4.0 phase 4: engine-core, services, createEngine**](20261215-0230-v4-engine-core.md) `P1`
+- [ ] [**20261215-0531-v4-canvas-workbench 4.0 phase 5: canvas protocol, host split, workbench**](20261215-0531-v4-canvas-workbench.md) `P1`

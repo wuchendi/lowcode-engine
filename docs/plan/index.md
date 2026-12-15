@@ -1,6 +1,6 @@
 # lowcode-engine - Plan Index
 
-> Updated: 2026-12-14
+> Updated: 2026-12-15
 
 ## Usage
 
@@ -74,3 +74,4 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [ ] [**20261214-0320-incremental-history Incremental undo history**](20261214-0320-incremental-history.md) `2026-12-14`
 - [-] [**20261214-0344-v4-architecture 4.0: layered engine on an own reactive layer**](20261214-0344-v4-architecture.md) `2026-12-14`
 - [x] [**20261215-0230-v4-engine-core 4.0 phase 4: engine-core, services, createEngine**](20261215-0230-v4-engine-core.md) `2026-12-15`
+- [ ] [**20261215-0531-v4-canvas-workbench 4.0 phase 5: canvas protocol, host split, workbench**](20261215-0531-v4-canvas-workbench.md) `2026-12-15`
