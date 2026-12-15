@@ -14,7 +14,6 @@ import type {
   ILowCodePluginContextApiAssembler,
   ILowCodePluginManager,
   ILowCodePluginRuntime,
-  IPluginContextOptions,
   PluginPreference,
 } from './plugin-types'
 import { filterValidOptions, isLowCodeRegisterOptions } from './plugin-utils'
@@ -46,7 +45,8 @@ export class LowCodePluginManager implements ILowCodePluginManager {
   private plugins: ILowCodePluginRuntime[] = []
 
   pluginsMap: Map<string, ILowCodePluginRuntime> = new Map()
-  pluginContextMap: Map<string, LowCodePluginContext> = new Map()
+
+  private disposed = false
 
   private pluginPreference?: PluginPreference = new Map()
 
@@ -57,20 +57,6 @@ export class LowCodePluginManager implements ILowCodePluginManager {
     contextApiAssembler: ILowCodePluginContextApiAssembler,
   ) {
     this.contextApiAssembler = contextApiAssembler
-  }
-
-  _getLowCodePluginContext = (options: IPluginContextOptions) => {
-    const { pluginName } = options
-    let context = this.pluginContextMap.get(pluginName)
-    if (!context) {
-      context = new LowCodePluginContext(
-        options,
-        this.config,
-        this.contextApiAssembler,
-      )
-      this.pluginContextMap.set(pluginName, context)
-    }
-    return context
   }
 
   isEngineVersionMatched(versionExp: string): boolean {
@@ -111,7 +97,11 @@ export class LowCodePluginManager implements ILowCodePluginManager {
         `plugin ${pluginName} is trying to use ${eventPrefix} as event prefix, which is a reserved event prefix, please use another one`,
       )
     }
-    const ctx = this._getLowCodePluginContext({ pluginName, meta })
+    const ctx = new LowCodePluginContext(
+      { pluginName, meta },
+      this.config,
+      this.contextApiAssembler,
+    )
     const customFilterValidOptions = this.config.get(
       'customPluginFilterOptions',
       filterValidOptions,
@@ -141,7 +131,7 @@ export class LowCodePluginManager implements ILowCodePluginManager {
 
     ctx.setPreference(pluginName, preferenceDeclaration)
 
-    const plugin = new LowCodePluginRuntime(pluginName, this, config, meta)
+    const plugin = new LowCodePluginRuntime(pluginName, this, config, meta, ctx)
     if (original) {
       logger.log(
         'plugin override, originalPlugin with name ',
@@ -158,6 +148,10 @@ export class LowCodePluginManager implements ILowCodePluginManager {
     // after normal initialization by plugin-manager
     if (registerOptions?.autoInit) {
       await plugin.init()
+    }
+    if (this.disposed) {
+      await plugin.destroy()
+      return
     }
     if (!original) {
       this.plugins.push(plugin)
@@ -192,19 +186,22 @@ export class LowCodePluginManager implements ILowCodePluginManager {
     return this.pluginsMap.delete(pluginName)
   }
 
+  /** The plugins in the order of their dependencies */
+  private sequence() {
+    return sequencify(
+      Object.fromEntries(this.plugins.map((plugin) => [plugin.name, plugin])),
+      this.plugins.map(({ name }) => name),
+    )
+  }
+
   async init(pluginPreference?: PluginPreference) {
-    const pluginNames: string[] = []
-    const pluginObj: { [name: string]: ILowCodePluginRuntime } = {}
     this.pluginPreference = pluginPreference
-    this.plugins.forEach((plugin) => {
-      pluginNames.push(plugin.name)
-      pluginObj[plugin.name] = plugin
-    })
-    const { missingTasks, sequence } = sequencify(pluginObj, pluginNames)
+    const { missingTasks, sequence } = this.sequence()
     invariant(!missingTasks.length, 'plugin dependency missing', missingTasks)
     logger.log('load plugin sequence:', sequence)
 
     for (const pluginName of sequence) {
+      if (this.disposed) return
       try {
         await this.pluginsMap.get(pluginName)!.init()
       } catch (e) /* istanbul ignore next */ {
@@ -217,8 +214,15 @@ export class LowCodePluginManager implements ILowCodePluginManager {
   }
 
   async destroy() {
-    for (const plugin of this.plugins) {
-      await plugin.destroy()
+    // Dependents first; a plugin may delete those it registered
+    const plugins = this.sequence().sequence.map((name) => this.get(name))
+    for (const plugin of plugins.reverse()) {
+      try {
+        await plugin?.destroy()
+      } catch (e) {
+        logger.error(`Failed to destroy plugin:${plugin?.name}`)
+        logger.error(e)
+      }
     }
   }
 
@@ -257,6 +261,7 @@ export class LowCodePluginManager implements ILowCodePluginManager {
   }
 
   async dispose() {
+    this.disposed = true
     await this.destroy()
     this.plugins = []
     this.pluginsMap.clear()

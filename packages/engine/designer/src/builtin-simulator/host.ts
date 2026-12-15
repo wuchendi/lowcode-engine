@@ -7,6 +7,7 @@ import {
   HotkeyToken,
   TransactionsToken,
 } from '@cdlab996/lowcode-engine-core'
+import { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicModelNode,
   IPublicTypeComponentInstance,
@@ -54,7 +55,6 @@ import {
   isRowContainer,
   isShaken,
 } from '../designer'
-import { clipboard } from '../designer/clipboard'
 import type { IScroller } from '../designer/scroller'
 import type { INode, Node } from '../document'
 import { contains, isLowCodeComponent, isRootNode } from '../document'
@@ -337,6 +337,11 @@ export class BuiltinSimulatorHost
 
   private sensing = false
 
+  private readonly disposables = new Disposables()
+
+  /** What belongs to the content frame in use, released with it */
+  private frame = new Disposables()
+
   constructor(project: Project, designer: Designer) {
     this.project = project
     this.designer = designer
@@ -352,23 +357,37 @@ export class BuiltinSimulatorHost
       }
     })
 
-    this.designer.config.onGot('appHelper', (data) => {
-      // Fires the injectionConsumer.consume callback after appHelper is changed via config.set
-      this._appHelper.value = data
-    })
+    this.disposables.add(
+      this.designer.config.onGot('appHelper', (data) => {
+        // Fires the injectionConsumer.consume callback after appHelper is changed via config.set
+        this._appHelper.value = data
+      }),
+    )
 
     this.i18nConsumer = new ResourceConsumer(() => this.project.i18n)
+    for (const consumer of [
+      this.componentsConsumer,
+      this.injectionConsumer,
+      this.i18nConsumer,
+    ])
+      this.disposables.add(() => consumer.dispose())
 
     const transactions = this.designer.services.get(TransactionsToken)
-    transactions.onStartTransaction(() => {
-      this.stopAutoRepaintNode()
-    }, IPublicEnumTransitionType.REPAINT)
+    this.disposables.add(
+      transactions.onStartTransaction(() => {
+        this.stopAutoRepaintNode()
+      }, IPublicEnumTransitionType.REPAINT),
+    )
     // Avoid multiple rerenders when transaction is called in batches
     const rerender = debounce(this.rerender.bind(this), 28)
-    transactions.onEndTransaction(() => {
-      rerender()
-      this.enableAutoRepaintNode()
-    }, IPublicEnumTransitionType.REPAINT)
+    this.disposables.add(() => rerender.cancel())
+    this.disposables.add(
+      transactions.onEndTransaction(() => {
+        rerender()
+        this.enableAutoRepaintNode()
+      }, IPublicEnumTransitionType.REPAINT),
+    )
+    this.disposables.add(() => this.viewport.dispose())
   }
 
   stopAutoRepaintNode() {
@@ -420,11 +439,12 @@ export class BuiltinSimulatorHost
    */
   effect(fn: () => void): () => void {
     const runner = effect(fn)
-    return () => stop(runner)
+    return this.frame.add(() => stop(runner))
   }
 
-  purge(): void {
-    // todo
+  dispose(): void {
+    if (this._iframe) this.releaseContentFrame()
+    this.disposables.dispose()
   }
 
   mountViewport(viewport: HTMLElement | null) {
@@ -494,7 +514,7 @@ export class BuiltinSimulatorHost
   }
 
   async mountContentFrame(iframe: HTMLIFrameElement | null): Promise<void> {
-    if (!iframe || this._iframe === iframe) {
+    if (!iframe || this._iframe === iframe || this.disposables.disposed) {
       return
     }
     this._iframe = iframe
@@ -560,13 +580,9 @@ export class BuiltinSimulatorHost
     this.viewport.setScrollTarget(this._contentWindow.value)
     this.setupEvents()
 
-    // bind hotkey & clipboard
     const { services } = this.designer
-    services.get(HotkeyToken).mount(this._contentWindow.value)
-    services.get(FocusToken).mount(this._contentWindow.value)
-    clipboard.injectCopyPaster(this._contentDocument.value)
-
-    // TODO: dispose the bindings
+    this.frame.add(services.get(HotkeyToken).mount(this._contentWindow.value))
+    this.frame.add(services.get(FocusToken).mount(this._contentWindow.value))
   }
 
   /**
@@ -577,6 +593,11 @@ export class BuiltinSimulatorHost
     if (this._iframe !== iframe) {
       return
     }
+    this.releaseContentFrame()
+    this._frameKey.value += 1
+  }
+
+  private releaseContentFrame() {
     this._iframe = undefined
     this.liveEditing.saveAndDispose()
     const win = this._contentWindow.value as any
@@ -584,8 +605,9 @@ export class BuiltinSimulatorHost
       // The renderer disposes itself then; the browser is silent on a detach
       win.dispatchEvent(new Event('beforeunload'))
     }
+    this.frame.dispose()
+    this.frame = new Disposables()
     this.instancesMap.clear()
-    this._frameKey.value += 1
   }
 
   async setupComponents(library: LibraryItem[]) {

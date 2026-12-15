@@ -41,8 +41,8 @@ describe('BuiltinSimulatorHost', () => {
     project.unload()
     project.mountSimulator(undefined)
     designer._componentMetasMap.value.clear()
-    designer.purge()
-    host.purge()
+    designer.dispose()
+    host.dispose()
     designer = null
     project = null
     host = null
@@ -138,7 +138,7 @@ describe('BuiltinSimulatorHost', () => {
     })
 
     it('purge', () => {
-      host.purge()
+      host.dispose()
     })
 
     it('isEnter', () => {
@@ -200,6 +200,7 @@ describe('BuiltinSimulatorHost', () => {
       viewport.getBoundingClientRect = () => new DOMRect(10, 10, 90, 90)
       host.mountViewport(viewport)
       ;(host as any)._iframe = viewport.querySelector('iframe')
+      ;(host as any)._contentWindow.value = window
       // jsdom has no layout
       const elementFromPoint = vi.fn()
       document.elementFromPoint = elementFromPoint

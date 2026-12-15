@@ -22,7 +22,7 @@ describe('contract: undo / redo', () => {
 
   afterEach(() => {
     project.unload()
-    designer.purge()
+    designer.dispose()
     vi.useRealTimers()
   })
 

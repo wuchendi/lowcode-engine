@@ -78,10 +78,12 @@ export class BorderContainer extends Component<
     return this.props.host.viewport.scrollY
   }
 
+  private dispose?: () => void
+
   componentDidMount() {
     const { host } = this.props
 
-    host.designer.events.on(
+    this.dispose = host.designer.events.on(
       'designer.dropLocation.change',
       (loc: DropLocation) => {
         let { target } = this.state
@@ -91,6 +93,10 @@ export class BorderContainer extends Component<
         })
       },
     )
+  }
+
+  componentWillUnmount() {
+    this.dispose?.()
   }
 
   render() {

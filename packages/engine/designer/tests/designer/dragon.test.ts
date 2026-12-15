@@ -38,7 +38,7 @@ describe('Dragon', () => {
   afterEach(() => {
     project.unload()
     project.mountSimulator(undefined)
-    designer.purge()
+    designer.dispose()
     designer = null
     project = null
     dragon = null
@@ -357,6 +357,7 @@ describe('Dragon', () => {
       setNativeSelection: () => {},
       clearState: () => {},
       setDraggingState: () => {},
+      dispose: () => {},
     })
 
     const mockBoostFn = vi
@@ -430,7 +431,7 @@ describe('the end of a drag', () => {
 
   afterEach(() => {
     designer.project.unload()
-    designer.purge()
+    designer.dispose()
   })
 
   const ends = () => {
@@ -442,6 +443,14 @@ describe('the end of a drag', () => {
     release(inSensor)
     expect(dragend).toHaveBeenCalledTimes(1)
   }
+
+  it('ends nowhere when the designer is disposed', () => {
+    boost()
+    move(inSensor)
+    expect(dragon.dragging).toBe(true)
+    designer.dispose()
+    ends()
+  })
 
   it('drops over a sensor', () => {
     const before = buttons()
@@ -514,6 +523,7 @@ describe('the end of a drag', () => {
         setDraggingState: () => {},
         setCopyState: () => {},
         clearState: () => {},
+        dispose: () => {},
       } as any)
       boost({
         type: IPublicEnumDragObjectType.Node,

@@ -36,7 +36,7 @@ import {
 } from './types'
 import { Dock } from './widget/dock'
 import { isPanel, Panel } from './widget/panel'
-import { PanelDock } from './widget/panel-dock'
+import { isPanelDock, PanelDock } from './widget/panel-dock'
 import type { StageConfig } from './widget/stage'
 import { Stage } from './widget/stage'
 import type { IWidget } from './widget/widget'
@@ -236,7 +236,6 @@ export class Skeleton
     })
 
     this.setupEvents()
-    this.focusTracker.mount(window)
   }
 
   /**
@@ -324,6 +323,19 @@ export class Skeleton
     }
     this.widgets.push(widget)
     return widget
+  }
+
+  /** Takes a widget out of the workbench, a dock with its own panel. */
+  removeWidget(widget: IWidget) {
+    for (const container of this.containers.values()) {
+      if (container.items.includes(widget)) container.remove(widget)
+    }
+    const i = this.widgets.indexOf(widget)
+    if (i > -1) this.widgets.splice(i, 1)
+    if (isPanel(widget) && this.getPanel(widget.name) === widget)
+      this.panels.delete(widget.name)
+    if (isPanelDock(widget) && widget.config.content && widget.panel)
+      this.removeWidget(widget.panel)
   }
 
   getWidget(name: string): IWidget | undefined {
@@ -421,6 +433,10 @@ export class Skeleton
       this.configTransducers.push(transducer)
     } else {
       this.configTransducers.splice(i, 0, transducer)
+    }
+    return () => {
+      const index = this.configTransducers.indexOf(transducer)
+      if (index > -1) this.configTransducers.splice(index, 1)
     }
   }
 

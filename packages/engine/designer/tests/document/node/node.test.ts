@@ -34,7 +34,7 @@ describe('Node methods', () => {
 
   afterEach(() => {
     project.unload()
-    designer.purge()
+    designer.dispose()
     services = null
     designer = null
     project = null
@@ -501,6 +501,7 @@ describe('Node methods', () => {
       viewport: {
         contentBounds: { x: 1, y: 1 },
       },
+      dispose() {},
     })
 
     expect(root.getRect()).toEqual({ x: 1, y: 1 })

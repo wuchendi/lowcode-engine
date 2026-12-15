@@ -1,3 +1,4 @@
+import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiEvent,
   IPublicTypeDisposable,
@@ -17,7 +18,11 @@ export class Event implements IPublicApiEvent {
   private readonly [eventBusSymbol]: IEventBus
   private readonly options: EventOptions
 
-  constructor(eventBus: IEventBus, options: EventOptions) {
+  constructor(
+    eventBus: IEventBus,
+    options: EventOptions,
+    private readonly disposables?: Disposables,
+  ) {
     this[eventBusSymbol] = eventBus
     this.options = options
     if (!this.options.prefix) {
@@ -32,7 +37,8 @@ export class Event implements IPublicApiEvent {
    */
   on(event: string, listener: (...args: any[]) => void): IPublicTypeDisposable {
     if (isPluginEventName(event)) {
-      return this[eventBusSymbol].on(event, listener)
+      const off = this[eventBusSymbol].on(event, listener)
+      return this.disposables?.add(off) ?? off
     } else {
       logger.warn(
         `fail to monitor on event ${event}, event should have a prefix like 'somePrefix:eventName'`,
@@ -51,7 +57,8 @@ export class Event implements IPublicApiEvent {
     listener: (...args: any[]) => void,
   ): IPublicTypeDisposable {
     if (isPluginEventName(event)) {
-      return this[eventBusSymbol].prependListener(event, listener)
+      const off = this[eventBusSymbol].prependListener(event, listener)
+      return this.disposables?.add(off) ?? off
     } else {
       logger.warn(
         `fail to prependListener event ${event}, event should have a prefix like 'somePrefix:eventName'`,

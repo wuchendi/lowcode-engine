@@ -31,7 +31,7 @@ describe('contract: incremental history', () => {
 
   afterEach(() => {
     project.unload()
-    designer.purge()
+    designer.dispose()
     vi.useRealTimers()
   })
 

@@ -22,14 +22,14 @@ describe('Project methods', () => {
 
   afterEach(() => {
     project.unload()
-    designer.purge()
+    designer.dispose()
     services = null
     designer = null
     project = null
   })
 
   it('simulator', () => {
-    const mockSimulator = { isSimulator: true, a: 1 }
+    const mockSimulator = { isSimulator: true, dispose() {} }
     project.mountSimulator(mockSimulator)
     expect(project.simulator).toEqual(mockSimulator)
   })

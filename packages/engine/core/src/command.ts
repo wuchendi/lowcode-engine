@@ -22,7 +22,7 @@ export class Command
   registerCommand(
     command: IPublicTypeCommand,
     options?: ICommandOptions,
-  ): void {
+  ): IPublicTypeDisposable {
     if (!options?.commandScope) {
       throw new Error('plugin meta.commandScope is required.')
     }
@@ -30,10 +30,11 @@ export class Command
     if (this.commands.has(name)) {
       throw new Error(`Command '${command.name}' is already registered.`)
     }
-    this.commands.set(name, {
-      ...command,
-      name,
-    })
+    const registered = { ...command, name }
+    this.commands.set(name, registered)
+    return () => {
+      if (this.commands.get(name) === registered) this.commands.delete(name)
+    }
   }
 
   unregisterCommand(name: string): void {

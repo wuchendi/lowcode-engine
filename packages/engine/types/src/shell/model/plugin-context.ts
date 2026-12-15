@@ -88,4 +88,10 @@ export interface IPublicModelPluginContext {
   get commonUI(): IPublicApiCommonUI
 
   get command(): IPublicApiCommand
+
+  /**
+   * Runs `release` when the plugin is destroyed. What it registers through
+   * `event`, `hotkey`, `command` and `skeleton` is released without it.
+   */
+  onDispose(release: () => void): void
 }

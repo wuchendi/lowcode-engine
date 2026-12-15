@@ -193,10 +193,7 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
 
   rerender(): void
 
-  /**
-   * Destroy
-   */
-  purge(): void
+  dispose(): void
 
   setupComponents(library: IPublicTypePackage[]): Promise<void>
 }

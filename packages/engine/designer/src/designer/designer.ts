@@ -363,8 +363,8 @@ export class Designer {
     return new SettingTopEntry(nodes)
   }
 
-  setProps(nextProps: DesignerProps) {
-    const props = this.props ? { ...this.props, ...nextProps } : nextProps
+  setProps(nextProps: Partial<DesignerProps>) {
+    const props = { ...this.props, ...nextProps } as DesignerProps
     if (this.props) {
       // check hotkeys
       // TODO:
@@ -625,8 +625,11 @@ export class Designer {
     }
   }
 
-  purge() {
-    // TODO:
+  dispose() {
+    this.dragon.dispose()
+    this.contextMenuActions.dispose()
+    this.project.dispose()
+    for (const observer of this.oobxList.splice(0)) observer.purge()
   }
 }
 

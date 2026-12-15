@@ -26,13 +26,24 @@ export class ContextMenuActions {
 
   private releases: (() => void)[] = []
 
+  private readonly unwatch: () => void
+
   constructor(private readonly designer: IDesigner) {
-    designer.config.onGot('enableContextMenu', (enable) => {
+    this.unwatch = designer.config.onGot('enableContextMenu', (enable) => {
       if (this.enabled === Boolean(enable)) return
       this.enabled = Boolean(enable)
-      for (const release of this.releases.splice(0)) release()
+      this.release()
       if (enable) this.listen()
     })
+  }
+
+  private release() {
+    for (const release of this.releases.splice(0)) release()
+  }
+
+  dispose() {
+    this.unwatch()
+    this.release()
   }
 
   handleContextMenu = (nodes: INode[], event: MouseEvent) => {

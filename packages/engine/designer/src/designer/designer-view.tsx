@@ -2,35 +2,25 @@ import classNames from 'classnames'
 import { Component } from 'react'
 import { ProjectView } from '../project'
 import type { DesignerProps, IDesigner } from './designer'
-import { Designer } from './designer'
 import BuiltinDragGhostComponent from './drag-ghost'
 import './designer.css'
 
-// shellModelFactory is only needed when the view creates the designer
-type IProps = Omit<DesignerProps, 'shellModelFactory'> & {
-  shellModelFactory?: DesignerProps['shellModelFactory']
-  designer?: IDesigner
+type IProps = Omit<DesignerProps, 'services' | 'shellModelFactory'> & {
+  designer: IDesigner
 }
 
 export class DesignerView extends Component<IProps> {
   readonly designer: IDesigner
-  readonly viewName: string | undefined
 
   constructor(props: IProps) {
     super(props)
     const { designer, ...designerProps } = props
-    this.viewName = designer?.viewName
-    if (designer) {
-      this.designer = designer
-      designer.setProps(designerProps as DesignerProps)
-    } else {
-      this.designer = new Designer(designerProps as DesignerProps)
-    }
-    this.designer.purge()
+    this.designer = designer
+    designer.setProps(designerProps)
   }
 
   shouldComponentUpdate(nextProps: IProps) {
-    this.designer.setProps(nextProps as DesignerProps)
+    this.designer.setProps(nextProps)
     const { props } = this
     if (
       nextProps.className !== props.className ||

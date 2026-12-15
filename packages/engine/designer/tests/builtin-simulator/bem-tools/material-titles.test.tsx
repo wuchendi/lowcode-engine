@@ -60,7 +60,7 @@ beforeEach(() => {
 
 afterEach(() => {
   globalLocale.setLocale(previousLocale)
-  designer.purge()
+  designer.dispose()
 })
 
 const cases: [string, string, string][] = [

@@ -11,6 +11,7 @@ import {
 import type { PluginPreference } from '@cdlab996/lowcode-engine-core'
 import {
   ConfigToken,
+  FocusToken,
   globalLocale,
   HotkeyToken,
   PluginContextToken,
@@ -62,6 +63,7 @@ async function registryInnerPlugin(
 const services = createEngineServices()
 const engineConfig = services.get(ConfigToken)
 services.get(HotkeyToken).mount(window)
+services.get(FocusToken).mount(window)
 
 export const {
   canvas,

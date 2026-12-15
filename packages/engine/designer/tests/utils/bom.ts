@@ -71,6 +71,7 @@ export function getMockWindow(doc?: MockDocument) {
     addEventListener: mockAddEventListener,
     removeEventListener: mockRemoveEventListener,
     triggerEventListener: mockTriggerEventListener,
+    dispatchEvent() {},
     document: doc || getMockDocument(),
   }
 }

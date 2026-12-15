@@ -1,3 +1,4 @@
+import { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiHotkey,
   IPublicTypeDisposable,
@@ -357,6 +358,8 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
 
   private isActivate = true
 
+  private mounts = new Disposables()
+
   activate(activate: boolean): void {
     this.isActivate = activate
   }
@@ -367,11 +370,16 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
     document.addEventListener('keypress', handleKeyEvent, false)
     document.addEventListener('keydown', handleKeyEvent, false)
     document.addEventListener('keyup', handleKeyEvent, false)
-    return () => {
+    return this.mounts.add(() => {
       document.removeEventListener('keypress', handleKeyEvent, false)
       document.removeEventListener('keydown', handleKeyEvent, false)
       document.removeEventListener('keyup', handleKeyEvent, false)
-    }
+    })
+  }
+
+  dispose(): void {
+    clearTimeout(this.resetTimer)
+    this.mounts.dispose()
   }
 
   bind(
@@ -592,7 +600,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
     if (this.resetTimer) {
       clearTimeout(this.resetTimer)
     }
-    this.resetTimer = window.setTimeout(this.resetSequences, 1000)
+    this.resetTimer = window.setTimeout(() => this.resetSequences(), 1000)
   }
 
   private bindSequence(
@@ -617,7 +625,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
         this.ignoreNextKeyup = characterFromEvent(e)
       }
 
-      setTimeout(this.resetSequences, 10)
+      setTimeout(() => this.resetSequences(), 10)
     }
     for (let i = 0; i < keys.length; ++i) {
       const isFinal = i + 1 === keys.length

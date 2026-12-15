@@ -1,5 +1,9 @@
+import { Disposables } from '@cdlab996/lowcode-shared'
+
 export class FocusTracker {
   private actives: Focusable[] = []
+
+  private mounts = new Disposables()
 
   private modals: Array<{
     checkDown: (e: MouseEvent) => boolean
@@ -18,9 +22,13 @@ export class FocusTracker {
       }
     }
     win.document.addEventListener('click', checkDown, true)
-    return () => {
-      win.document.removeEventListener('click', checkDown, true)
-    }
+    return this.mounts.add(() =>
+      win.document.removeEventListener('click', checkDown, true),
+    )
+  }
+
+  dispose() {
+    this.mounts.dispose()
   }
 
   get first() {
