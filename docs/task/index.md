@@ -110,5 +110,5 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261213-0120-deps-latest Every dependency on its latest version**](20261213-0120-deps-latest.md) `P2`
 - [x] [**20261214-0320-incremental-history Incremental undo history**](20261214-0320-incremental-history.md) `P1`
 - [x] [**20261214-0344-v4-reactivity 4.0 phase 1: own reactive layer instead of MobX**](20261214-0344-v4-reactivity.md) `P1`
-- [-] [**20261214-0930-v4-runtime 4.0 phase 3: renderer-core, three adapters, createApp**](20261214-0930-v4-runtime.md) `P1`
+- [x] [**20261214-0930-v4-runtime 4.0 phase 3: renderer-core, three adapters, createApp**](20261214-0930-v4-runtime.md) `P1`
 - [x] [**20261214-1058-v4-vue-runtime 4.0 phase 3, step 3: Vue on the shared runtime, computed and watch**](20261214-1058-v4-vue-runtime.md) `P1`
