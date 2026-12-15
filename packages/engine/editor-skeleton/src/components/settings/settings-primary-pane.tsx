@@ -1,10 +1,9 @@
-import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
-import type { Editor } from '@cdlab996/lowcode-engine-core'
-import {
-  engineConfig,
-  globalContext,
-  Title,
-} from '@cdlab996/lowcode-engine-core'
+import type {
+  IDesigner,
+  INode,
+  ISettingField,
+} from '@cdlab996/lowcode-designer'
+import { Title } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import { createIcon, isSettingField } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
@@ -19,49 +18,35 @@ import { SettingsMain } from './main'
 import { SettingsPane } from './settings-pane'
 
 interface ISettingsPrimaryPaneProps {
-  engineEditor: Editor
+  designer: IDesigner
   config?: any
 }
 
-export class SettingsPrimaryPane extends Component<
-  ISettingsPrimaryPaneProps,
-  { shouldIgnoreRoot: boolean }
-> {
-  state = {
-    shouldIgnoreRoot: false,
-  }
-  private main = new SettingsMain(this.props.engineEditor)
+export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
+  private main = new SettingsMain(this.props.designer)
 
   private readonly _activeKey = shallowRef<any | undefined>()
 
+  private dispose?: () => void
+
   componentDidMount() {
-    this.setShouldIgnoreRoot()
-
-    const editor = this.props.engineEditor
-
-    editor.eventBus.on('designer.selection.change', () => {
-      if (!engineConfig.get('stayOnTheSameSettingTab', false)) {
+    const { config, events } = this.props.designer
+    this.dispose = events.on('designer.selection.change', () => {
+      if (!config.get('stayOnTheSameSettingTab', false)) {
         this._activeKey.value = null
       }
     })
   }
 
-  async setShouldIgnoreRoot() {
-    const designMode = await globalContext
-      .get<Editor>('editor')
-      .get('designMode')
-    this.setState({
-      shouldIgnoreRoot: designMode === 'live',
-    })
-  }
-
   componentWillUnmount() {
+    this.dispose?.()
     this.main.purge()
   }
 
   renderBreadcrumb() {
-    const { settings, editor, designer } = this.main
-    const { shouldIgnoreRoot } = this.state
+    const { settings, designer } = this.main
+    const { config, events } = designer
+    const shouldIgnoreRoot = config.get('designMode') === 'live'
     if (!settings) {
       return null
     }
@@ -79,7 +64,7 @@ export class SettingsPrimaryPane extends Component<
       )
     }
 
-    const current = designer?.currentSelection?.getNodes()?.[0]
+    const current = designer.currentSelection?.getNodes()?.[0]
     let node: INode | null = settings.first
     const focusNode = node?.document?.focusNode
 
@@ -117,7 +102,7 @@ export class SettingsPrimaryPane extends Component<
                 }
                 const selected = getName(current)
                 const target = getName(_node)
-                editor?.eventBus.emit('skeleton.settingsPane.Breadcrumb', {
+                events.emit('skeleton.settingsPane.Breadcrumb', {
                   selected,
                   target,
                 })
@@ -147,7 +132,7 @@ export class SettingsPrimaryPane extends Component<
 
   render() {
     const { settings } = this.main
-    const editor = this.props.engineEditor
+    const { config, events } = this.props.designer
     if (!settings || !settings.first) {
       // No node selected: prompt to select one, or show the root node settings
       return (
@@ -160,10 +145,7 @@ export class SettingsPrimaryPane extends Component<
     }
 
     // The node is locked and container props are not settable after locking
-    if (
-      settings.isLocked &&
-      !engineConfig.get('enableLockedNodeSetting', false)
-    ) {
+    if (settings.isLocked && !config.get('enableLockedNodeSetting', false)) {
       return (
         <div className="lc-settings-main">
           <div className="lc-settings-notice">
@@ -259,7 +241,7 @@ export class SettingsPrimaryPane extends Component<
     const className = classNames('lc-settings-main', {
       'lc-settings-hide-tabs':
         items.length === 1 &&
-        engineConfig.get('hideSettingsTabsWhenOnlyOneItem', false),
+        config.get('hideSettingsTabsWhenOnlyOneItem', false),
     })
     return (
       <div className={className}>
@@ -276,7 +258,7 @@ export class SettingsPrimaryPane extends Component<
             const field = (items as ISettingField[]).find(
               (item) => item.name === tabKey,
             )
-            editor?.eventBus.emit('skeleton.settingsPane.change', {
+            events.emit('skeleton.settingsPane.change', {
               name: field?.name,
               title: field?.title,
             })

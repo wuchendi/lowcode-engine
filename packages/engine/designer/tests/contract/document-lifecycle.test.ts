@@ -1,4 +1,3 @@
-import type { Editor } from '@cdlab996/lowcode-engine-core'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Designer } from '../../src/designer/designer'
 import type { Project } from '../../src/project/project'
@@ -9,13 +8,12 @@ import {
 } from './fixtures/setup'
 
 describe('contract: document lifecycle', () => {
-  let editor: Editor
   let designer: Designer
   let project: Project
 
   beforeEach(() => {
     vi.useFakeTimers()
-    ;({ editor, designer, project } = createDesigner())
+    ;({ designer, project } = createDesigner())
   })
 
   afterEach(() => {
@@ -61,7 +59,7 @@ describe('contract: document lifecycle', () => {
       const onChange = vi.fn()
       const onOpen = vi.fn()
       project.onCurrentDocumentChange(onChange)
-      editor.eventBus.on('designer.document-open', onOpen)
+      designer.events.on('designer.document-open', onOpen)
 
       const home = project.open(createPageSchema('home'))!
 
@@ -96,7 +94,7 @@ describe('contract: document lifecycle', () => {
 
     it('a document opened once is not reported as opened again', () => {
       const onOpen = vi.fn()
-      editor.eventBus.on('designer.document-open', onOpen)
+      designer.events.on('designer.document-open', onOpen)
       const home = project.open(createPageSchema('home'))!
       project.open(createPageSchema('about'))
       project.open(home)
@@ -109,7 +107,7 @@ describe('contract: document lifecycle', () => {
   describe('remove', () => {
     it('document.remove() unlinks the document, purges it and emits the removal', () => {
       const onRemove = vi.fn()
-      editor.eventBus.on('designer.document.remove', onRemove)
+      designer.events.on('designer.document.remove', onRemove)
       const home = project.open(createPageSchema('home'))!
       const about = project.open(createPageSchema('about'))!
       const { id } = about

@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, Setters as InnerSetters } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import type { DocumentModel } from 'designer/src/document'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
@@ -9,16 +9,13 @@ import { Node } from '../../../src/document/node/node'
 import divMeta from '../../fixtures/component-metadata/div'
 import settingSchema from '../../fixtures/schema/setting'
 
-const editor = new Editor()
+const services = createServices()
 
 describe('SettingPropEntry', () => {
   let designer: Designer
   let doc: DocumentModel
-  let setters: any
   beforeEach(() => {
-    setters = new InnerSetters()
-    editor.set('setters', setters)
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
     designer.createComponentMeta(divMeta)
     doc = designer.project.open(settingSchema)
   })
@@ -48,7 +45,7 @@ describe('SettingPropEntry', () => {
           },
         },
       })
-      mockTopEntry = new SettingTopEntry(editor, [mockNode])
+      mockTopEntry = new SettingTopEntry([mockNode])
     })
     afterEach(() => {
       mockNode = null

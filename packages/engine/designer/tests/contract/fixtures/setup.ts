@@ -1,6 +1,6 @@
 import { nextTick } from '@cdlab996/lowcode-shared'
 import '../../fixtures/window'
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicTypeComponentMetadata,
   IPublicTypeRootSchema,
@@ -52,10 +52,10 @@ export function createPageSchema(fileName = 'home'): IPublicTypeRootSchema {
 }
 
 export function createDesigner() {
-  const editor = new Editor()
-  const designer = new Designer({ editor, shellModelFactory })
+  const services = createServices()
+  const designer = new Designer({ services, shellModelFactory })
   designer.buildComponentMetasMap(componentMetadatas)
-  return { editor, designer, project: designer.project }
+  return { services, designer, project: designer.project }
 }
 
 /** Ends the active history session, so the next change becomes a new record. */

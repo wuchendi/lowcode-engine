@@ -11,8 +11,6 @@ import type {
   IPublicModelSettingField,
   IPublicTypeProjectSchema,
   IPublicTypeRootSchema,
-  PluginConfig,
-  PluginProps,
 } from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 import type { TreeProps } from 'antd'
@@ -85,10 +83,8 @@ interface VariableBindDialogOptions {
   maxTextSize?: number
 }
 
-type VariableBindDialogProps = PluginProps & {
-  config: PluginConfig & {
-    props: PluginConfig['props'] & VariableBindDialogOptions
-  }
+interface VariableBindDialogProps {
+  config: { props?: VariableBindDialogOptions }
   autoSave?: boolean
 }
 

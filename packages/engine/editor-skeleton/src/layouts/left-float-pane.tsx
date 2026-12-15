@@ -1,9 +1,7 @@
+import { DesignerToken } from '@cdlab996/lowcode-designer'
 import type { Focusable } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
-import type {
-  IPublicApiProject,
-  IPublicTypePanelConfig,
-} from '@cdlab996/lowcode-types'
+import type { IPublicTypePanelConfig } from '@cdlab996/lowcode-types'
 import classNames from 'classnames'
 import { Component } from 'react'
 import type { Area } from '../area'
@@ -34,14 +32,7 @@ export default class LeftFloatPane extends Component<{
       if (panelElem) return
       area.setVisible(false)
     }
-    area.skeleton.editor.eventBus.on('designer.drag', triggerClose)
-
-    this.dispose = () => {
-      area.skeleton.editor.removeListener('designer.drag', triggerClose)
-    }
-
-    const project: IPublicApiProject | undefined =
-      area.skeleton.editor.get('project')
+    this.dispose = area.skeleton.events.on('designer.drag', triggerClose)
 
     this.focusing = area.skeleton.focusTracker.create({
       range: (e) => {
@@ -54,18 +45,11 @@ export default class LeftFloatPane extends Component<{
         }
         // Clicking inside the iframe counts as losing focus
         if (
-          (
-            document.querySelector(
-              '.lc-simulator-content-frame',
-            ) as HTMLIFrameElement
-          )?.contentWindow?.document.documentElement.contains(target)
-        ) {
-          return false
-        }
-        if (
-          project?.simulatorHost?.contentWindow?.document.documentElement.contains(
-            target,
-          )
+          area.skeleton.services
+            .get(DesignerToken)
+            .project.simulator?.contentWindow?.document.documentElement.contains(
+              target,
+            )
         ) {
           return false
         }
@@ -125,8 +109,9 @@ export default class LeftFloatPane extends Component<{
 
   render() {
     const { area } = this.props
-    const width = hasStoredPaneSize('leftPaneWidth')
-      ? readPaneSizes().leftPaneWidth
+    const { config } = area.skeleton
+    const width = hasStoredPaneSize(config, 'leftPaneWidth')
+      ? readPaneSizes(config).leftPaneWidth
       : (area.current?.config.props?.width ?? LEFT_PANE_SIZE.default)
     return (
       <div

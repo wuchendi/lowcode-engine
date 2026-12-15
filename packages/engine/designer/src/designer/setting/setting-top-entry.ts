@@ -1,8 +1,10 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
-import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
+import {
+  createModuleEventBus,
+  SettersToken,
+} from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiSetters,
-  IPublicModelEditor,
   IPublicModelSettingTopEntry,
   IPublicTypeCustomView,
 } from '@cdlab996/lowcode-types'
@@ -84,23 +86,20 @@ export class SettingTopEntry
 
   private readonly _first = shallowRef<INode | null>(null)
 
-  readonly designer: IDesigner | undefined
+  readonly designer: IDesigner
 
   readonly setters: IPublicApiSetters
 
   disposeFunctions: any[] = []
 
-  constructor(
-    readonly editor: IPublicModelEditor,
-    readonly nodes: INode[],
-  ) {
+  constructor(readonly nodes: INode[]) {
     if (!Array.isArray(nodes) || nodes.length < 1) {
       throw new ReferenceError('nodes should not be empty')
     }
     this.id = generateSessionId(nodes)
     this._first.value = nodes[0]
-    this.designer = nodes[0].document?.designer
-    this.setters = editor.get('setters') as IPublicApiSetters
+    this.designer = nodes[0].document.designer
+    this.setters = this.designer.services.get(SettersToken)
 
     // setups
     this.setupComponentMeta()

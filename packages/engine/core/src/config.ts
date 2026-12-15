@@ -365,5 +365,3 @@ export class EngineConfig implements IEngineConfig {
     return this.preference
   }
 }
-
-export const engineConfig = new EngineConfig()

@@ -1,4 +1,4 @@
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { act, useEffect, useState } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
@@ -78,7 +78,7 @@ describe('top area', () => {
   })
 
   function setup() {
-    const skeleton = new Skeleton(new Editor())
+    const skeleton = new Skeleton(createServices())
     const add = (name: string, align: string, width: number, index = 0) =>
       skeleton.add({
         type: 'Widget',

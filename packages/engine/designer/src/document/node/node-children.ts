@@ -218,8 +218,8 @@ export class NodeChildren
     }
     const { document } = node
     /* istanbul ignore next */
-    const editor = node.document?.designer.editor
-    editor?.eventBus.emit('node.remove', { node, index: i })
+    const events = node.document?.designer.events
+    events?.emit('node.remove', { node, index: i })
     document?.unlinkNode(node)
     document?.selection.remove(node.id)
     document?.destroyNode(node)
@@ -257,8 +257,8 @@ export class NodeChildren
     const i = children.map((d) => d.id).indexOf(node.id)
 
     if (node.parent) {
-      const editor = node.document?.designer.editor
-      editor?.eventBus.emit('node.remove.topLevel', {
+      const events = node.document?.designer.events
+      events?.emit('node.remove.topLevel', {
         node,
         index: node.index,
       })
@@ -290,8 +290,8 @@ export class NodeChildren
     })
     this.emitter.emit('insert', node)
     /* istanbul ignore next */
-    const editor = node.document?.designer.editor
-    editor?.eventBus.emit('node.add', { node })
+    const events = node.document?.designer.events
+    events?.emit('node.add', { node })
     if (useMutator) {
       this.reportModified(node, this.owner, { type: 'insert' })
     }
@@ -452,8 +452,8 @@ export class NodeChildren
           node && this.children.push(node)
           node?.internalSetParent(this.owner)
           /* istanbul ignore next */
-          const editor = node?.document?.designer.editor
-          editor?.eventBus.emit('node.add', { node })
+          const events = node?.document?.designer.events
+          events?.emit('node.add', { node })
         })
         changed = true
       }

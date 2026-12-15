@@ -1,4 +1,4 @@
-import { engineConfig } from '@cdlab996/lowcode-engine-core'
+import type { EngineConfig } from '@cdlab996/lowcode-engine-core'
 
 export interface PaneSizeLimits {
   default: number
@@ -42,12 +42,15 @@ export function clampPaneSize(value: unknown, limits: PaneSizeLimits): number {
   return Math.min(limits.max, Math.max(limits.min, value))
 }
 
-export function hasStoredPaneSize(key: keyof PaneSizes): boolean {
-  return engineConfig.getPreference().contains(key, MODULE)
+export function hasStoredPaneSize(
+  config: EngineConfig,
+  key: keyof PaneSizes,
+): boolean {
+  return config.getPreference().contains(key, MODULE)
 }
 
-export function readPaneSizes(): PaneSizes {
-  const preference = engineConfig.getPreference()
+export function readPaneSizes(config: EngineConfig): PaneSizes {
+  const preference = config.getPreference()
   return {
     leftPaneWidth: clampPaneSize(
       preference.get('leftPaneWidth', MODULE),
@@ -60,8 +63,11 @@ export function readPaneSizes(): PaneSizes {
   }
 }
 
-export function writePaneSizes(sizes: Partial<PaneSizes>): void {
-  const preference = engineConfig.getPreference()
+export function writePaneSizes(
+  config: EngineConfig,
+  sizes: Partial<PaneSizes>,
+): void {
+  const preference = config.getPreference()
   for (const key of Object.keys(sizes) as (keyof PaneSizes)[]) {
     const value = sizes[key]
     if (value !== undefined) {

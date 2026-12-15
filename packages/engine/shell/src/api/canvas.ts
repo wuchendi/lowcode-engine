@@ -6,7 +6,6 @@ import type {
   IPublicModelClipboard,
   IPublicModelDragon,
   IPublicModelDropLocation,
-  IPublicModelEditor,
   IPublicModelScroller,
   IPublicModelScrollTarget,
   IPublicTypeLocationData,
@@ -18,17 +17,13 @@ import {
   Clipboard as ShellClipboard,
   Dragon as ShellDragon,
 } from '../model'
-import { designerSymbol, editorSymbol, nodeSymbol } from '../symbols'
+import { designerSymbol, nodeSymbol } from '../symbols'
 
 const clipboardInstanceSymbol = Symbol('clipboardInstace')
 
 export class Canvas implements IPublicApiCanvas {
-  private readonly [editorSymbol]: IPublicModelEditor
+  private readonly [designerSymbol]: IDesigner
   private readonly [clipboardInstanceSymbol]: IPublicModelClipboard
-
-  private get [designerSymbol](): IDesigner {
-    return this[editorSymbol].get('designer') as IDesigner
-  }
 
   get dragon(): IPublicModelDragon | null {
     return ShellDragon.create(this[designerSymbol].dragon)
@@ -43,8 +38,7 @@ export class Canvas implements IPublicApiCanvas {
 
   get isInLiveEditing(): boolean {
     return Boolean(
-      this[editorSymbol].get('designer')?.project?.simulator?.liveEditing
-        ?.editing,
+      (this[designerSymbol].project.simulator as any)?.liveEditing?.editing,
     )
   }
 
@@ -52,8 +46,8 @@ export class Canvas implements IPublicApiCanvas {
     return this[clipboardInstanceSymbol]
   }
 
-  constructor(editor: IPublicModelEditor) {
-    this[editorSymbol] = editor
+  constructor(designer: IDesigner) {
+    this[designerSymbol] = designer
     this[clipboardInstanceSymbol] = new ShellClipboard()
   }
 

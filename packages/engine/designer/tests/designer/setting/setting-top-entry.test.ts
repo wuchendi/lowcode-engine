@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, Setters } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { watch } from '@vue/reactivity'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
@@ -8,13 +8,12 @@ import type { Node } from '../../../src/document/node/node'
 import divMeta from '../../fixtures/component-metadata/div'
 import settingSchema from '../../fixtures/schema/setting'
 
-const editor = new Editor()
+const services = createServices()
 
 describe('SettingTopEntry', () => {
   let designer: Designer
   beforeEach(() => {
-    editor.set('setters', new Setters())
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
   })
   afterEach(() => {
     designer._componentMetasMap.value.clear()
@@ -130,10 +129,10 @@ describe('SettingTopEntry', () => {
 
     it('should notify when _first is set to null', () => {
       const nodes = [
-        { id: '1', propsData: {} },
+        { id: '1', propsData: {}, document: { designer } },
         { id: '2', propsData: {} },
       ]
-      const entry = new SettingTopEntry(editor as any, nodes as any)
+      const entry = new SettingTopEntry(nodes as any)
 
       const mockFn = vi.fn()
       const dispose = watch(() => entry.first, mockFn)

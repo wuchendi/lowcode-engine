@@ -310,12 +310,12 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
 
     this.isInited = true
     this.emitter = createModuleEventBus('Node')
-    const { editor } = this.document.designer
+    const { events } = this.document.designer
     this.onVisibleChange((visible: boolean) => {
-      editor?.eventBus.emit(EDITOR_EVENT.NODE_VISIBLE_CHANGE, this, visible)
+      events.emit(EDITOR_EVENT.NODE_VISIBLE_CHANGE, this, visible)
     })
     this.onChildrenChange((info?: { type: string; node: INode }) => {
-      editor?.eventBus.emit(EDITOR_EVENT.NODE_CHILDREN_CHANGE, {
+      events.emit(EDITOR_EVENT.NODE_CHILDREN_CHANGE, {
         type: info?.type,
         node: this,
       })
@@ -542,7 +542,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
   ) {
     if (this.parent) {
       if (!options.suppressRemoveEvent) {
-        this.document.designer.editor?.eventBus.emit('node.remove.topLevel', {
+        this.document.designer.events.emit('node.remove.topLevel', {
           node: this,
           index: this.parent?.children?.indexOf(this),
         })

@@ -2,11 +2,15 @@ import {
   createSettingFieldView,
   PopupContext,
 } from '@cdlab996/lowcode-editor-skeleton'
-import type { IEditor } from '@cdlab996/lowcode-engine-core'
-import { HelpTip, Title as InnerTitle } from '@cdlab996/lowcode-engine-core'
+import {
+  ConfigToken,
+  HelpTip,
+  Title as InnerTitle,
+  PluginContextToken,
+} from '@cdlab996/lowcode-engine-core'
+import type { Container } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiCommonUI,
-  IPublicModelPluginContext,
   IPublicModelSettingField,
   IPublicModelSettingTopEntry,
   IPublicTypeContextMenuAction,
@@ -43,15 +47,9 @@ import {
 } from 'antd'
 import type { ReactElement } from 'react'
 import { ContextMenu } from '../components/context-menu'
-import {
-  editorSymbol,
-  settingFieldSymbol,
-  settingTopEntrySymbol,
-} from '../symbols'
+import { settingFieldSymbol, settingTopEntrySymbol } from '../symbols'
 
 export class CommonUI implements IPublicApiCommonUI {
-  [editorSymbol]: IEditor
-
   Breadcrumb: IPublicApiCommonUI['Breadcrumb'] = Breadcrumb
   Button: IPublicApiCommonUI['Button'] = Button
   Card: IPublicApiCommonUI['Card'] = Card
@@ -90,24 +88,24 @@ export class CommonUI implements IPublicApiCommonUI {
     ): void
   }
 
-  constructor(editor: IEditor) {
-    this[editorSymbol] = editor
+  constructor(services: Container) {
+    const config = services.get(ConfigToken)
 
     const innerContextMenu = (props: any) => {
-      const pluginContext: IPublicModelPluginContext = editor.get(
-        'pluginContext',
-      ) as IPublicModelPluginContext
-      return <ContextMenu {...props} pluginContext={pluginContext} />
+      if (!config.get('enableContextMenu')) return <>{props.children}</>
+      return (
+        <ContextMenu
+          {...props}
+          pluginContext={services.get(PluginContextToken)}
+        />
+      )
     }
 
     innerContextMenu.create = (
       menus: IPublicTypeContextMenuAction[],
       event: MouseEvent,
     ) => {
-      const pluginContext: IPublicModelPluginContext = editor.get(
-        'pluginContext',
-      ) as IPublicModelPluginContext
-      return ContextMenu.create(pluginContext, menus, event)
+      return ContextMenu.create(services.get(PluginContextToken), menus, event)
     }
 
     this.ContextMenu = innerContextMenu

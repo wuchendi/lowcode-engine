@@ -10,7 +10,6 @@ import type {
 import { commandSymbol, pluginContextSymbol } from '../symbols'
 
 const optionsSymbol = Symbol('options')
-const commandScopeSet = new Set<string>()
 
 export class Command implements IPublicApiCommand {
   [commandSymbol]: ICommand;
@@ -25,10 +24,6 @@ export class Command implements IPublicApiCommand {
     this[commandSymbol] = innerCommand
     this[optionsSymbol] = options
     this[pluginContextSymbol] = pluginContext
-    const commandScope = options?.commandScope
-    if (commandScope && commandScopeSet.has(commandScope)) {
-      throw new Error(`Command scope "${commandScope}" has been registered.`)
-    }
   }
 
   registerCommand(command: IPublicTypeCommand): void {

@@ -1,9 +1,10 @@
+import type { Designer } from '@cdlab996/lowcode-designer'
 import { SettingsPrimaryPane } from '@cdlab996/lowcode-editor-skeleton'
 import DesignerPlugin from '@cdlab996/lowcode-plugin-designer'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 
 // Register the default panels
-export const defaultPanelRegistry = (editor: any) => {
+export const defaultPanelRegistry = (designer: Designer) => {
   const fun = (ctx: IPublicModelPluginContext) => {
     return {
       init() {
@@ -12,16 +13,14 @@ export const defaultPanelRegistry = (editor: any) => {
           area: 'mainArea',
           name: 'designer',
           type: 'Widget',
-          content: (
-            <DesignerPlugin engineConfig={config} engineEditor={editor} />
-          ),
+          content: <DesignerPlugin designer={designer} />,
         })
         if (!config.get('disableDefaultSettingPanel')) {
           skeleton.add({
             area: 'rightArea',
             name: 'settingsPane',
             type: 'Panel',
-            content: <SettingsPrimaryPane engineEditor={editor} />,
+            content: <SettingsPrimaryPane designer={designer} />,
             props: {
               ignoreRoot: true,
             },

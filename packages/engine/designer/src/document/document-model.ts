@@ -1,8 +1,8 @@
 import type { IDropLocation } from '@cdlab996/lowcode-designer'
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import {
+  AssetsToken,
   createModuleEventBus,
-  engineConfig,
   runWithGlobalEventOff,
   wrapWithEventSwitch,
 } from '@cdlab996/lowcode-engine-core'
@@ -141,7 +141,7 @@ export class DocumentModel
     if (this._drillDownNode.value) {
       return this._drillDownNode.value
     }
-    const selector = engineConfig.get('focusNodeSelector')
+    const selector = this.designer.config.get('focusNodeSelector')
     if (selector && typeof selector === 'function') {
       return selector(this.rootNode!)
     }
@@ -171,7 +171,7 @@ export class DocumentModel
   set dropLocation(loc: IDropLocation | null) {
     this._dropLocation.value = loc
     // pub event
-    this.designer.editor.eventBus.emit('document.dropLocation.changed', {
+    this.designer.events.emit('document.dropLocation.changed', {
       document: this,
       location: loc,
     })
@@ -259,16 +259,10 @@ export class DocumentModel
     const listener = (node: INode, visible: boolean) => {
       if (node.document === this) fn(node, visible)
     }
-    this.designer.editor?.eventBus.on(
-      EDITOR_EVENT.NODE_VISIBLE_CHANGE,
-      listener,
-    )
+    this.designer.events.on(EDITOR_EVENT.NODE_VISIBLE_CHANGE, listener)
 
     return () => {
-      this.designer.editor?.eventBus.off(
-        EDITOR_EVENT.NODE_VISIBLE_CHANGE,
-        listener,
-      )
+      this.designer.events.off(EDITOR_EVENT.NODE_VISIBLE_CHANGE, listener)
     }
   }
 
@@ -278,16 +272,10 @@ export class DocumentModel
     const listener = (info: IPublicTypeOnChangeOptions<INode>) => {
       if (info.node.document === this) fn(info)
     }
-    this.designer.editor?.eventBus.on(
-      EDITOR_EVENT.NODE_CHILDREN_CHANGE,
-      listener,
-    )
+    this.designer.events.on(EDITOR_EVENT.NODE_CHILDREN_CHANGE, listener)
 
     return () => {
-      this.designer.editor?.eventBus.off(
-        EDITOR_EVENT.NODE_CHILDREN_CHANGE,
-        listener,
-      )
+      this.designer.events.off(EDITOR_EVENT.NODE_CHILDREN_CHANGE, listener)
     }
   }
 
@@ -344,10 +332,10 @@ export class DocumentModel
     const listener = (payload: { node: INode }) => {
       if (payload.node.document === this) fn(payload)
     }
-    this.designer.editor.eventBus.on('node.add', listener as any)
+    this.designer.events.on('node.add', listener as any)
 
     return () => {
-      this.designer.editor.eventBus.off('node.add', listener as any)
+      this.designer.events.off('node.add', listener as any)
     }
   }
 
@@ -733,12 +721,14 @@ export class DocumentModel
    * @returns
    */
   getUtilsMap() {
-    return this.designer?.editor?.get('assets')?.utils?.map((item: any) => ({
-      name: item.name,
-      type: item.type || 'npm',
-      // TODO: only the npm type exists now, so content is set to item.npm directly; handle it once a function type exists
-      content: item.npm,
-    }))
+    return this.designer.services
+      .get(AssetsToken)
+      .value?.utils?.map((item: any) => ({
+        name: item.name,
+        type: item.type || 'npm',
+        // TODO: only the npm type exists now, so content is set to item.npm directly; handle it once a function type exists
+        content: item.npm,
+      }))
   }
 
   onNodeCreate(func: (node: INode) => void) {
@@ -758,9 +748,9 @@ export class DocumentModel
   }
 
   onReady(fn: (...args: any[]) => void) {
-    this.designer.editor.eventBus.on('document-open', fn)
+    this.designer.events.on('document-open', fn)
     return () => {
-      this.designer.editor.eventBus.off('document-open', fn)
+      this.designer.events.off('document-open', fn)
     }
   }
 

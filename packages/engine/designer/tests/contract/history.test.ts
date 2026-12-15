@@ -239,7 +239,7 @@ describe('contract: undo / redo', () => {
 
   it('notifies the designer when the current history changes state', async () => {
     const onHistoryChange = vi.fn()
-    designer.editor.eventBus.on('designer.history.change', onHistoryChange)
+    designer.events.on('designer.history.change', onHistoryChange)
 
     await record(() => doc.getNode('text')!.setPropValue('content', 'bye'))
 

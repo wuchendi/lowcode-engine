@@ -1,25 +1,19 @@
 import type { Designer } from '@cdlab996/lowcode-designer'
 import { DesignerView } from '@cdlab996/lowcode-designer'
-import type { Editor } from '@cdlab996/lowcode-engine-core'
-import { engineConfig } from '@cdlab996/lowcode-engine-core'
-import type { IPublicModelEngineConfig } from '@cdlab996/lowcode-types'
+import { AssetsToken } from '@cdlab996/lowcode-engine-core'
 import type { Asset } from '@cdlab996/lowcode-utils'
-import { getLogger } from '@cdlab996/lowcode-utils'
 import type React from 'react'
 import { PureComponent } from 'react'
 import './index.css'
 
-const logger = getLogger({ level: 'warn', bizName: 'plugin:plugin-designer' })
-
 export interface PluginProps {
-  engineEditor: Editor
-  engineConfig?: IPublicModelEngineConfig
+  designer: Designer
 }
 
 interface DesignerPluginState {
   componentMetadatas?: any[] | null
   library?: any[] | null
-  extraEnvironment?: any[] | null
+  extraEnvironment?: Asset | null
   renderEnv?: string
   device?: string
   locale?: string
@@ -49,82 +43,41 @@ export default class DesignerPlugin extends PureComponent<
     requestHandlersMap: null,
   }
 
-  private _mounted = true
+  private disposes: (() => void)[] = []
 
-  constructor(props: any) {
-    super(props)
-    this.setupAssets()
-  }
-
-  private async setupAssets() {
-    const editor = this.props.engineEditor
-    try {
-      const assets = await editor.onceGot('assets')
-      const renderEnv = engineConfig.get('renderEnv') || editor.get('renderEnv')
-      const device = engineConfig.get('device') || editor.get('device')
-      const locale = engineConfig.get('locale') || editor.get('locale')
-      const designMode =
-        engineConfig.get('designMode') || editor.get('designMode')
-      const deviceClassName =
-        engineConfig.get('deviceClassName') || editor.get('deviceClassName')
-      const simulatorUrl =
-        engineConfig.get('simulatorUrl') || editor.get('simulatorUrl')
-      // @TODO setting requestHandlersMap inside setupAssets is not ideal
-      const requestHandlersMap =
-        engineConfig.get('requestHandlersMap') ||
-        editor.get('requestHandlersMap')
-      if (!this._mounted) {
-        return
-      }
-      engineConfig.onGot('locale', (locale) => {
-        this.setState({
-          locale,
-        })
-      })
-      engineConfig.onGot('requestHandlersMap', (requestHandlersMap) => {
-        this.setState({
-          requestHandlersMap,
-        })
-      })
-      engineConfig.onGot('device', (device) => {
-        this.setState({
-          device,
-        })
-      })
-      const { components, packages, extraEnvironment } = assets
-      const state = {
+  componentDidMount() {
+    const { config, services } = this.props.designer
+    const assets = services.get(AssetsToken)
+    const setAssets = () => {
+      if (!assets.value || this.state.library) return
+      const { components, packages, extraEnvironment } = assets.value as any
+      this.setState({
         componentMetadatas: components || [],
         library: packages || [],
         extraEnvironment,
-        renderEnv,
-        device,
-        designMode,
-        deviceClassName,
-        simulatorUrl,
-        requestHandlersMap,
-        locale,
-      }
-      this.setState(state)
-    } catch (e) {
-      logger.error(e)
+        renderEnv: config.get('renderEnv'),
+        designMode: config.get('designMode'),
+        deviceClassName: config.get('deviceClassName'),
+        simulatorUrl: config.get('simulatorUrl'),
+      })
     }
+    this.disposes = [
+      assets.onChange(setAssets),
+      config.onGot('locale', (locale) => this.setState({ locale })),
+      config.onGot('device', (device) => this.setState({ device })),
+      config.onGot('requestHandlersMap', (requestHandlersMap) =>
+        this.setState({ requestHandlersMap }),
+      ),
+    ]
+    setAssets()
   }
 
   componentWillUnmount() {
-    this._mounted = false
-  }
-
-  private handleDesignerMount = (designer: Designer): void => {
-    const editor = this.props.engineEditor
-    editor.set('designer', designer)
-    editor.eventBus.emit('designer.ready', designer)
-    editor.onGot('schema', (schema) => {
-      designer.project.open(schema)
-    })
+    for (const dispose of this.disposes) dispose()
   }
 
   render(): React.ReactNode {
-    const editor: Editor = this.props.engineEditor
+    const { designer } = this.props
     const {
       componentMetadatas,
       library,
@@ -145,11 +98,8 @@ export default class DesignerPlugin extends PureComponent<
 
     return (
       <DesignerView
-        onMount={this.handleDesignerMount}
         className="lowcode-plugin-designer"
-        editor={editor}
-        name={editor.viewName}
-        designer={editor.get('designer')}
+        designer={designer}
         componentMetadatas={componentMetadatas}
         simulatorProps={{
           library,

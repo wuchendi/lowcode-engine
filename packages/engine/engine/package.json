@@ -43,6 +43,7 @@
     "@cdlab996/lowcode-plugin-command": "workspace:*",
     "@cdlab996/lowcode-plugin-designer": "workspace:*",
     "@cdlab996/lowcode-plugin-outline-pane": "workspace:*",
+    "@cdlab996/lowcode-shared": "workspace:*",
     "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*"

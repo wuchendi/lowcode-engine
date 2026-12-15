@@ -8,7 +8,7 @@ const engine = (path: string) =>
   import(
     new URL(`../../../engine/${path}/dist/index.mjs`, import.meta.url).href
   )
-const [{ Designer }, { Editor }, { Project, Node, SettingField }] =
+const [{ Designer }, { createServices }, { Project, Node, SettingField }] =
   await Promise.all(['designer', 'core', 'shell'].map(engine))
 
 const page = (rest: object = {}) =>
@@ -117,15 +117,14 @@ describe('preparePreset', () => {
   afterEach(() => vi.useRealTimers())
 
   function open() {
-    const editor = new Editor()
+    const services = createServices()
     const designer = new Designer({
-      editor,
+      services,
       shellModelFactory: {
         createNode: (node: unknown) => Node.create(node),
         createSettingField: (prop: unknown) => SettingField.create(prop),
       },
     })
-    editor.set('designer', designer)
     const doc = new Project(designer.project).openDocument({
       componentName: 'Page',
       id: 'page',

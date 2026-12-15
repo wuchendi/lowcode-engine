@@ -26,6 +26,8 @@ vi.mock('../../../src/designer/designer', () => {
         },
         createSettingEntry: mockCreateSettingEntry,
         postEvent() {},
+        config: { get() {} },
+        events: { on() {}, off() {}, emit() {} },
       }
     }),
   }

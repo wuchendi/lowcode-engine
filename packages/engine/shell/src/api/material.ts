@@ -1,9 +1,9 @@
 import type { IDesigner } from '@cdlab996/lowcode-designer'
 import { isComponentMeta } from '@cdlab996/lowcode-designer'
+import { AssetsToken } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiMaterial,
   IPublicModelComponentMeta,
-  IPublicModelEditor,
   IPublicTypeComponentAction,
   IPublicTypeComponentMetadata,
   IPublicTypeContextMenuAction,
@@ -15,22 +15,17 @@ import type {
 import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
 import type { ComponentType } from 'react'
 import { ComponentMeta as ShellComponentMeta } from '../model'
-import { designerSymbol, editorSymbol } from '../symbols'
+import { designerSymbol } from '../symbols'
 
-const innerEditorSymbol = Symbol('editor')
 export class Material implements IPublicApiMaterial {
-  private readonly [innerEditorSymbol]: IPublicModelEditor
+  private readonly [designerSymbol]: IDesigner
 
-  get [editorSymbol](): IPublicModelEditor {
-    return this[innerEditorSymbol]
+  constructor(designer: IDesigner) {
+    this[designerSymbol] = designer
   }
 
-  get [designerSymbol](): IDesigner {
-    return this[editorSymbol].get('designer')!
-  }
-
-  constructor(editor: IPublicModelEditor) {
-    this[innerEditorSymbol] = editor
+  private get assets() {
+    return this[designerSymbol].services.get(AssetsToken)
   }
 
   /**
@@ -48,7 +43,7 @@ export class Material implements IPublicApiMaterial {
    * @returns
    */
   async setAssets(assets: IPublicTypeAssetsJson) {
-    return await this[editorSymbol].setAssets(assets)
+    await this.assets.set(assets)
   }
 
   /**
@@ -56,7 +51,7 @@ export class Material implements IPublicApiMaterial {
    * @returns
    */
   getAssets(): IPublicTypeAssetsJson | undefined {
-    return this[editorSymbol].get('assets')
+    return this.assets.value
   }
 
   /**
@@ -184,9 +179,9 @@ export class Material implements IPublicApiMaterial {
   onChangeAssets(fn: () => void): IPublicTypeDisposable {
     const dispose = [
       // assets set via setAssets
-      this[editorSymbol].onChange('assets', fn),
+      this.assets.onChange(fn),
       // assets set incrementally via loadIncrementalAssets
-      this[editorSymbol].eventBus.on('designer.incrementalAssetsReady', fn),
+      this[designerSymbol].events.on('designer.incrementalAssetsReady', fn),
     ]
 
     return () => {

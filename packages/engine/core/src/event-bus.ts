@@ -114,6 +114,13 @@ export class EventBus implements IEventBus {
   }
 }
 
+/** The event bus of an engine, which every document and plugin listens on. */
+export const createEventBus = (): EventBus => {
+  const emitter = new EventEmitter()
+  emitter.setMaxListeners(200)
+  return new EventBus(emitter)
+}
+
 export const createModuleEventBus = (
   moduleName: string,
   maxListeners?: number,

@@ -3,7 +3,7 @@ import { Designer } from '@cdlab996/lowcode-designer'
 import type { ISkeleton } from '@cdlab996/lowcode-editor-skeleton'
 import { SkeletonEvents } from '@cdlab996/lowcode-editor-skeleton'
 import {
-  Editor,
+  createServices,
   EngineConfig,
   EventBus,
   globalLocale,
@@ -49,11 +49,11 @@ const shellModelFactory = {
 }
 
 function createDesignerEnv() {
-  const editor = new Editor()
-  const designer = new Designer({ editor, shellModelFactory } as any)
+  const services = createServices()
+  const designer = new Designer({ services, shellModelFactory } as any)
   const doc = designer.project.open(schema())!
   const shellDoc = DocumentModel.create(doc)!
-  return { editor, designer, project: designer.project, doc, shellDoc }
+  return { services, designer, project: designer.project, doc, shellDoc }
 }
 
 const innerOf = (shellNode: any) => shellNode?.[nodeSymbol]
@@ -84,10 +84,10 @@ const skeletonCase =
   ): CaseFactory =>
   () => {
     // A real Skeleton needs a mounted workbench; the shell only reads
-    // `editor.eventBus` from it, so a real EventBus carries the events.
+    // `events` from it, so a real EventBus carries the events.
     const eventBus = new EventBus(new EventEmitter())
     const skeleton = new Skeleton(
-      { editor: { eventBus } } as unknown as ISkeleton,
+      { events: eventBus } as unknown as ISkeleton,
       'test',
     )
     return {
@@ -228,20 +228,20 @@ const cases: Record<string, CaseFactory> = {
 
   // api/material.ts: two sources feed the same listener
   'Material.onChangeAssets': () => {
-    const editor = new Editor()
-    const material = new Material(editor)
+    const { designer } = createDesignerEnv()
+    const material = new Material(designer)
     return {
       subscribe: (listener) => material.onChangeAssets(listener),
-      trigger: () => editor.set('assets', { components: [] }) as Promise<void>,
+      trigger: () => material.setAssets({ version: '1', components: [] }),
     }
   },
   'Material.onChangeAssets (incremental assets)': () => {
-    const editor = new Editor()
-    const material = new Material(editor)
+    const { designer } = createDesignerEnv()
+    const material = new Material(designer)
     return {
       subscribe: (listener) => material.onChangeAssets(listener),
       trigger: () => {
-        editor.eventBus.emit('designer.incrementalAssetsReady')
+        designer.events.emit('designer.incrementalAssetsReady')
       },
     }
   },

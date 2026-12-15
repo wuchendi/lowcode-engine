@@ -1,11 +1,8 @@
 import { intl as intlData, Title } from '@cdlab996/lowcode-engine-core'
-import type {
-  IPublicModelEditor,
-  IPublicTypeTitleContent,
-} from '@cdlab996/lowcode-types'
+import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
 import classNames from 'classnames'
 import { isObject } from 'lodash'
-import type { ErrorInfo, MouseEvent, ReactNode } from 'react'
+import type { ErrorInfo, ReactNode } from 'react'
 import { Component } from 'react'
 import type { PopupPipe } from '../popup'
 import { PopupContext } from '../popup'
@@ -23,7 +20,6 @@ export interface FieldProps {
   className?: string
   meta?: { package: string; componentName: string } | string
   title?: IPublicTypeTitleContent | null
-  editor?: IPublicModelEditor
   defaultDisplay?:
     | 'accordion'
     | 'inline'
@@ -53,7 +49,6 @@ export class Field extends Component<FieldProps> {
   constructor(props: any) {
     super(props)
     this.handleClear = this.handleClear.bind(this)
-    this.clickHandler = this.clickHandler.bind(this)
   }
 
   private toggleExpand = () => {
@@ -147,16 +142,6 @@ export class Field extends Component<FieldProps> {
     )
   }
 
-  clickHandler(event?: MouseEvent) {
-    const { editor, name, title, meta } = this.props
-    editor?.eventBus.emit('setting.setter.field.click', {
-      name,
-      title,
-      meta,
-      event,
-    })
-  }
-
   render() {
     const { hasError } = this.state
     if (hasError) {
@@ -185,11 +170,7 @@ export class Field extends Component<FieldProps> {
     const head = (
       <div className="lc-field-title">
         {createValueState(valueState, this.handleClear)}
-        <Title
-          title={title || ''}
-          onClick={this.clickHandler}
-          ellipsis={display === 'inline'}
-        />
+        <Title title={title || ''} ellipsis={display === 'inline'} />
         <InlineTip position="top">{tipContent}</InlineTip>
       </div>
     )

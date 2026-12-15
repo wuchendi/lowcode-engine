@@ -1,7 +1,7 @@
 import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
 import { EventEmitter } from './event-emitter'
 
-class TransactionManager {
+export class TransactionManager {
   emitter = new EventEmitter()
 
   executeTransaction = (
@@ -33,5 +33,3 @@ class TransactionManager {
     }
   }
 }
-
-export const transactionManager = new TransactionManager()

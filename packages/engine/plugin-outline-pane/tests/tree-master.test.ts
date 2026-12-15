@@ -8,15 +8,15 @@ const count = (bus: unknown, name: string): number =>
 
 function setup() {
   const context = createContext()
-  const { designer, editor } = context
+  const { designer } = context
   // the subscriptions TreeMaster and its trees make, per event source
   const listeners = () => ({
     dragstart: count(designer.dragon.emitter, 'dragstart'),
     dragend: count(designer.dragon.emitter, 'dragend'),
     activeTracker: count((designer.activeTracker as any).emitter, 'change'),
-    documentRemove: count(editor.eventBus, 'designer.document.remove'),
-    importSchema: count(editor.eventBus, 'shell.document.importSchema'),
-    nodeProp: count(editor.eventBus, GlobalEvent.Node.Prop.InnerChange),
+    documentRemove: count(designer.events, 'designer.document.remove'),
+    importSchema: count(designer.events, 'shell.document.importSchema'),
+    nodeProp: count(designer.events, GlobalEvent.Node.Prop.InnerChange),
   })
   return { ...context, listeners }
 }

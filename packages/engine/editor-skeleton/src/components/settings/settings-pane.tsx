@@ -4,8 +4,8 @@ import type {
   ISettingField,
   ISettingTopEntry,
 } from '@cdlab996/lowcode-designer'
-import type { Skeleton, Stage } from '@cdlab996/lowcode-editor-skeleton'
-import { engineConfig, shallowIntl } from '@cdlab996/lowcode-engine-core'
+import type { Stage } from '@cdlab996/lowcode-editor-skeleton'
+import { SettersToken, shallowIntl } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type {
   IPublicApiSetters,
@@ -22,6 +22,8 @@ import type { MouseEvent, ReactNode } from 'react'
 import { Component, Fragment } from 'react'
 import { SkeletonContext } from '../../context'
 import { intl } from '../../locale'
+import type { ISkeleton } from '../../skeleton'
+import { SkeletonToken } from '../../skeleton'
 import { createField } from '../field'
 import PopupService, { PopupPipe } from '../popup'
 
@@ -47,10 +49,9 @@ class SettingFieldView extends Component<SettingFieldViewProps> {
     const { extraProps } = field
     const { display } = extraProps
 
-    const editor = field.designer?.editor
-    const skeleton = editor?.get('skeleton') as Skeleton
-    const { stages } = skeleton || {}
-    this.setters = editor?.get('setters')
+    const { services } = field.designer!
+    const { stages } = services.get(SkeletonToken)
+    this.setters = services.get(SettersToken)
     let stageName: string | undefined
     if (display === 'entry') {
       stageName = `${field.getNode().id}_${field.name?.toString()}`
@@ -146,7 +147,7 @@ class SettingFieldView extends Component<SettingFieldViewProps> {
     const supportVariable = this.field.extraProps?.supportVariable
     // supportVariableGlobally only applies to standard components; vc must be configured separately
     const supportVariableGlobally =
-      engineConfig.get('supportVariableGlobally', false) &&
+      this.field.designer!.config.get('supportVariableGlobally', false) &&
       isStandardComponent(componentMeta)
     const isUseVariableSetter = shouldUseVariableSetter(
       supportVariable,
@@ -215,7 +216,6 @@ class SettingFieldView extends Component<SettingFieldViewProps> {
           field?.componentMeta?.componentName ||
           '',
         title: field.title,
-        // editor: field.editor,
         collapsed: !field.expanded,
         valueState: field.isRequired ? 10 : field.valueState,
         onExpandChange: (expandState) => field.setExpanded(expandState),
@@ -274,8 +274,7 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
     const { field } = this.props
     const { extraProps } = field
     const { display } = extraProps
-    const editor = this.props.field.designer?.editor
-    const { stages } = editor?.get('skeleton') as Skeleton
+    const { stages } = field.designer!.services.get(SkeletonToken)
     // const items = field.items;
 
     let stageName: string | undefined
@@ -320,7 +319,6 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
         meta:
           field.componentMeta?.npm || field.componentMeta?.componentName || '',
         title: field.title,
-        // editor: field.editor,
         collapsed: !field.expanded,
         onExpandChange: (expandState) => field.setExpanded(expandState),
         // field: field,
@@ -390,7 +388,7 @@ export class SettingsPane extends Component<SettingsPaneProps> {
       return
     }
 
-    const skeleton = this.context as Skeleton
+    const skeleton = this.context as ISkeleton
     if (!skeleton || !skeleton.stages) {
       return
     }

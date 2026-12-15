@@ -59,13 +59,13 @@ export class LiveEditing {
     const targetElement = event.target as HTMLElement
     const { liveTextEditing } = node.componentMeta
 
-    const editor = node.document?.designer.editor
+    const events = node.document?.designer.events
     const npm = node?.componentMeta?.npm
     const selected =
       [npm?.package, npm?.componentName].filter((item) => !!item).join('-') ||
       node?.componentMeta?.componentName ||
       ''
-    editor?.eventBus.emit('designer.builtinSimulator.liveEditing', {
+    events?.emit('designer.builtinSimulator.liveEditing', {
       selected,
     })
 

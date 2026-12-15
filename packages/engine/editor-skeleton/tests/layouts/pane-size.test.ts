@@ -1,4 +1,4 @@
-import { engineConfig } from '@cdlab996/lowcode-engine-core'
+import { EngineConfig } from '@cdlab996/lowcode-engine-core'
 import {
   CENTER_MIN_SIZE,
   clampPaneSize,
@@ -8,6 +8,8 @@ import {
   readPaneSizes,
   writePaneSizes,
 } from '../../src/layouts/pane-size'
+
+const config = new EngineConfig()
 
 describe('pane sizes', () => {
   afterEach(() => {
@@ -35,35 +37,47 @@ describe('pane sizes', () => {
   })
 
   it('reads the defaults when nothing is stored', () => {
-    expect(readPaneSizes()).toEqual({ leftPaneWidth: 300, rightAreaWidth: 300 })
+    expect(readPaneSizes(config)).toEqual({
+      leftPaneWidth: 300,
+      rightAreaWidth: 300,
+    })
   })
 
   it('clamps invalid stored values', () => {
-    const preference = engineConfig.getPreference()
+    const preference = config.getPreference()
     preference.set('leftPaneWidth', 'wide', 'skeleton')
     preference.set('rightAreaWidth', 5000, 'skeleton')
-    expect(readPaneSizes()).toEqual({ leftPaneWidth: 300, rightAreaWidth: 600 })
+    expect(readPaneSizes(config)).toEqual({
+      leftPaneWidth: 300,
+      rightAreaWidth: 600,
+    })
   })
 
   it('persists sizes in the skeleton preferences', () => {
-    writePaneSizes({ leftPaneWidth: 420, rightAreaWidth: 10 })
-    const preference = engineConfig.getPreference()
+    writePaneSizes(config, { leftPaneWidth: 420, rightAreaWidth: 10 })
+    const preference = config.getPreference()
     expect(preference.get('leftPaneWidth', 'skeleton')).toBe(420)
     expect(preference.get('rightAreaWidth', 'skeleton')).toBe(280)
-    expect(readPaneSizes()).toEqual({ leftPaneWidth: 420, rightAreaWidth: 280 })
+    expect(readPaneSizes(config)).toEqual({
+      leftPaneWidth: 420,
+      rightAreaWidth: 280,
+    })
   })
 
   it('keeps the other size when writing one', () => {
-    writePaneSizes({ leftPaneWidth: 400, rightAreaWidth: 360 })
-    writePaneSizes({ rightAreaWidth: 320 })
-    expect(readPaneSizes()).toEqual({ leftPaneWidth: 400, rightAreaWidth: 320 })
+    writePaneSizes(config, { leftPaneWidth: 400, rightAreaWidth: 360 })
+    writePaneSizes(config, { rightAreaWidth: 320 })
+    expect(readPaneSizes(config)).toEqual({
+      leftPaneWidth: 400,
+      rightAreaWidth: 320,
+    })
   })
 
   it('tells whether a size is stored', () => {
-    expect(hasStoredPaneSize('leftPaneWidth')).toBe(false)
-    writePaneSizes({ leftPaneWidth: 400 })
-    expect(hasStoredPaneSize('leftPaneWidth')).toBe(true)
-    expect(hasStoredPaneSize('rightAreaWidth')).toBe(false)
+    expect(hasStoredPaneSize(config, 'leftPaneWidth')).toBe(false)
+    writePaneSizes(config, { leftPaneWidth: 400 })
+    expect(hasStoredPaneSize(config, 'leftPaneWidth')).toBe(true)
+    expect(hasStoredPaneSize(config, 'rightAreaWidth')).toBe(false)
   })
 
   it('round-trips without localStorage', () => {
@@ -78,7 +92,10 @@ describe('pane sizes', () => {
         throw new Error('unavailable')
       },
     })
-    writePaneSizes({ leftPaneWidth: 512, rightAreaWidth: 333 })
-    expect(readPaneSizes()).toEqual({ leftPaneWidth: 512, rightAreaWidth: 333 })
+    writePaneSizes(config, { leftPaneWidth: 512, rightAreaWidth: 333 })
+    expect(readPaneSizes(config)).toEqual({
+      leftPaneWidth: 512,
+      rightAreaWidth: 333,
+    })
   })
 })

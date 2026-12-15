@@ -6,7 +6,6 @@ import type {
   IPublicApiProject,
   IPublicApiSimulatorHost,
   IPublicModelDocumentModel,
-  IPublicModelEditor,
   IPublicTypeAppConfig,
   IPublicTypeDisposable,
   IPublicTypeProjectSchema,
@@ -15,12 +14,7 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { DocumentModel as ShellDocumentModel } from '../model'
-import {
-  documentSymbol,
-  editorSymbol,
-  projectSymbol,
-  simulatorHostSymbol,
-} from '../symbols'
+import { documentSymbol, projectSymbol, simulatorHostSymbol } from '../symbols'
 import { SimulatorHost } from './simulator-host'
 
 const innerProjectSymbol = Symbol('innerProject')
@@ -29,10 +23,6 @@ export class Project implements IPublicApiProject {
   private [simulatorHostSymbol]: BuiltinSimulatorHost
   get [projectSymbol](): InnerProject {
     return this[innerProjectSymbol]
-  }
-
-  get [editorSymbol](): IPublicModelEditor {
-    return this[projectSymbol]?.designer.editor
   }
 
   constructor(project: InnerProject) {
@@ -167,7 +157,7 @@ export class Project implements IPublicApiProject {
    * @returns
    */
   onRemoveDocument(fn: (data: { id: string }) => void): IPublicTypeDisposable {
-    return this[editorSymbol].eventBus.on(
+    return this[projectSymbol].designer.events.on(
       'designer.document.remove',
       (data: { id: string }) => fn(data),
     )

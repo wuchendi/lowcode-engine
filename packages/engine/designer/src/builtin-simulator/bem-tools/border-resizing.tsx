@@ -214,13 +214,13 @@ export class BoxResizingInstance extends Component<{
         )
       }
 
-      const editor = node.document?.designer.editor
+      const events = node.document?.designer.events
       const npm = node?.componentMeta?.npm
       const selected =
         [npm?.package, npm?.componentName].filter((item) => !!item).join('-') ||
         node?.componentMeta?.componentName ||
         ''
-      editor?.eventBus.emit('designer.border.resize', {
+      events?.emit('designer.border.resize', {
         selected,
         layout: node?.parent?.getPropValue('layout') || '',
       })

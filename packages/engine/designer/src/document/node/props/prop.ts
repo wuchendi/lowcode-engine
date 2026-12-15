@@ -1,4 +1,3 @@
-import { engineConfig } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelProp,
   IPublicTypeCompositeValue,
@@ -300,7 +299,9 @@ export class Prop implements IProp, IPropParent {
       this.key === '___condition___'
     ) {
       // In the designer every component is shown by default unless enableCondition is enabled
-      if (engineConfig?.get('enableCondition') !== true) {
+      if (
+        this.owner.document?.designer.config.get('enableCondition') !== true
+      ) {
         return true
       }
       return this._value.value
@@ -429,7 +430,7 @@ export class Prop implements IProp, IPropParent {
   }: {
     oldValue: IPublicTypeCompositeValue | UNSET
   }) => {
-    const editor = this.owner.document?.designer.editor
+    const events = this.owner.document?.designer.events
     const propsInfo = {
       key: this.key,
       prop: this,
@@ -437,7 +438,7 @@ export class Prop implements IProp, IPropParent {
       newValue: this.type === 'unset' ? undefined : this._value.value,
     }
 
-    editor?.eventBus.emit(GlobalEvent.Node.Prop.InnerChange, {
+    events?.emit(GlobalEvent.Node.Prop.InnerChange, {
       node: this.owner as any,
       ...propsInfo,
     })

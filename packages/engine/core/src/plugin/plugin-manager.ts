@@ -6,7 +6,7 @@ import type {
 import { getLogger } from '@cdlab996/lowcode-utils'
 import semverSatisfies from 'semver/functions/satisfies'
 // eslint-disable-next-line import/no-named-as-default
-import { engineConfig } from '../config'
+import type { EngineConfig } from '../config'
 import { invariant } from './invariant'
 import { LowCodePluginRuntime } from './plugin'
 import LowCodePluginContext from './plugin-context'
@@ -53,8 +53,8 @@ export class LowCodePluginManager implements ILowCodePluginManager {
   contextApiAssembler: ILowCodePluginContextApiAssembler
 
   constructor(
+    readonly config: EngineConfig,
     contextApiAssembler: ILowCodePluginContextApiAssembler,
-    readonly viewName = 'global',
   ) {
     this.contextApiAssembler = contextApiAssembler
   }
@@ -63,14 +63,18 @@ export class LowCodePluginManager implements ILowCodePluginManager {
     const { pluginName } = options
     let context = this.pluginContextMap.get(pluginName)
     if (!context) {
-      context = new LowCodePluginContext(options, this.contextApiAssembler)
+      context = new LowCodePluginContext(
+        options,
+        this.config,
+        this.contextApiAssembler,
+      )
       this.pluginContextMap.set(pluginName, context)
     }
     return context
   }
 
   isEngineVersionMatched(versionExp: string): boolean {
-    const engineVersion = engineConfig.get('ENGINE_VERSION')
+    const engineVersion = this.config.get('ENGINE_VERSION')
     // ref: https://github.com/npm/node-semver#functions
     // 1.0.1-beta should match '^1.0.0'
     return semverSatisfies(engineVersion, versionExp, {
@@ -108,11 +112,11 @@ export class LowCodePluginManager implements ILowCodePluginManager {
       )
     }
     const ctx = this._getLowCodePluginContext({ pluginName, meta })
-    const customFilterValidOptions = engineConfig.get(
+    const customFilterValidOptions = this.config.get(
       'customPluginFilterOptions',
       filterValidOptions,
     )
-    const pluginTransducer = engineConfig.get('customPluginTransducer', null)
+    const pluginTransducer = this.config.get('customPluginTransducer', null)
     const newPluginModel = pluginTransducer
       ? await pluginTransducer(pluginModel, ctx, options)
       : pluginModel
@@ -128,7 +132,7 @@ export class LowCodePluginManager implements ILowCodePluginManager {
     const engineVersionExp = engines && engines.lowcodeEngine
     if (engineVersionExp && !this.isEngineVersionMatched(engineVersionExp)) {
       throw new Error(
-        `plugin ${pluginName} skipped, engine check failed, current engine version is ${engineConfig.get('ENGINE_VERSION')}, meta.engines.lowcodeEngine is ${engineVersionExp}`,
+        `plugin ${pluginName} skipped, engine check failed, current engine version is ${this.config.get('ENGINE_VERSION')}, meta.engines.lowcodeEngine is ${engineVersionExp}`,
       )
     }
 

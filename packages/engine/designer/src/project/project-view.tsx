@@ -1,4 +1,3 @@
-import { engineConfig } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import { Spin } from 'antd'
 import { Component } from 'react'
@@ -29,7 +28,7 @@ export class ProjectView extends Component<{ designer: Designer }> {
     const { designer } = this.props
     const { project, projectSimulatorProps: simulatorProps } = designer
     const Simulator = designer.simulatorComponent || BuiltinSimulatorHostView
-    const Loading = engineConfig.get('loadingComponent', BuiltinLoading)
+    const Loading = designer.config.get('loadingComponent', BuiltinLoading)
 
     return (
       <div className="lc-project">

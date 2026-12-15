@@ -1,4 +1,4 @@
-import { Editor, engineConfig } from '@cdlab996/lowcode-engine-core'
+import { createServices, EngineConfig } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, createRef, useEffect } from 'react'
 import type { Root } from 'react-dom/client'
@@ -22,6 +22,9 @@ declare global {
 function Content() {
   return <div className="content" />
 }
+
+// Stored for the page: every config reads the same
+const preference = new EngineConfig().getPreference()
 
 describe('Workbench splitter', () => {
   let container: HTMLDivElement
@@ -56,9 +59,9 @@ describe('Workbench splitter', () => {
       | undefined
 
   it('opens the side panes at the stored sizes', async () => {
-    engineConfig.getPreference().set('leftPaneWidth', 420, 'skeleton')
-    engineConfig.getPreference().set('rightAreaWidth', 9999, 'skeleton')
-    const skeleton = new Skeleton(new Editor())
+    preference.set('leftPaneWidth', 420, 'skeleton')
+    preference.set('rightAreaWidth', 9999, 'skeleton')
+    const skeleton = new Skeleton(createServices())
     skeleton.add({
       type: 'Panel',
       name: 'settings',
@@ -103,7 +106,7 @@ describe('Workbench splitter', () => {
       }, [])
       return <div className="canvas" />
     }
-    const skeleton = new Skeleton(new Editor())
+    const skeleton = new Skeleton(createServices())
     skeleton.add({
       type: 'Widget',
       name: 'canvas',
@@ -147,9 +150,9 @@ describe('Workbench splitter', () => {
   })
 
   it('a hidden side pane keeps its width when the other one is resized', async () => {
-    engineConfig.getPreference().set('leftPaneWidth', 420, 'skeleton')
-    engineConfig.getPreference().set('rightAreaWidth', 400, 'skeleton')
-    const skeleton = new Skeleton(new Editor())
+    preference.set('leftPaneWidth', 420, 'skeleton')
+    preference.set('rightAreaWidth', 400, 'skeleton')
+    const skeleton = new Skeleton(createServices())
     skeleton.add({
       type: 'Panel',
       name: 'settings',
@@ -174,8 +177,8 @@ describe('Workbench splitter', () => {
         workbench.handleResizeEnd(sizes)
       })
     const stored = () => [
-      engineConfig.getPreference().get('leftPaneWidth', 'skeleton'),
-      engineConfig.getPreference().get('rightAreaWidth', 'skeleton'),
+      preference.get('leftPaneWidth', 'skeleton'),
+      preference.get('rightAreaWidth', 'skeleton'),
     ]
 
     await resize([0, 500, 350])

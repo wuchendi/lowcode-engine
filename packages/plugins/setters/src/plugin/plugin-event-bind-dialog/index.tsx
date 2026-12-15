@@ -1,7 +1,6 @@
 import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons'
 import { event, project, skeleton } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import type { PluginProps } from '@cdlab996/lowcode-types'
 import {
   Card,
   Flex,
@@ -67,7 +66,9 @@ const HelpTip = ({ children }: { children?: React.ReactNode }) => (
   </Tooltip>
 )
 
-export default class EventBindDialog extends Component<PluginProps> {
+export default class EventBindDialog extends Component<{
+  config: { pluginKey: string }
+}> {
   private eventList: any[] = []
 
   private relatedEventName = ''
@@ -247,7 +248,6 @@ export default class EventBindDialog extends Component<PluginProps> {
   }
 
   onOk = () => {
-    const { editor } = this.props
     const {
       setterName,
       eventName,

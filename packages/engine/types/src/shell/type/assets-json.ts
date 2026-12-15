@@ -1,6 +1,7 @@
 import type {
   IPublicTypeComponentDescription,
   IPublicTypeComponentSort,
+  IPublicTypeNpmInfo,
   IPublicTypePackage,
   IPublicTypeRemoteComponentDescription,
 } from './'
@@ -28,4 +29,12 @@ export interface IPublicTypeAssetsJson {
    * Describes the tabs and categories of the component panel
    */
   sort?: IPublicTypeComponentSort
+  /**
+   * Utils the schemas may use
+   */
+  utils?: Array<{
+    name: string
+    type?: 'npm' | 'function'
+    npm?: IPublicTypeNpmInfo
+  }>
 }

@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, Setters } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { effect, stop } from '@vue/reactivity'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
@@ -11,15 +11,14 @@ const expression = { type: 'JSExpression', value: 'this.a' }
 
 /** The setting entry of nodes with the given props. */
 function entry(...props: object[]) {
-  const editor = new Editor()
-  editor.set('setters', new Setters() as any)
-  const designer = new Designer({ editor, shellModelFactory } as any)
+  const services = createServices()
+  const designer = new Designer({ services, shellModelFactory } as any)
   const doc = designer.project.open(settingSchema as any)!
   const nodes = props.map((item) =>
     doc.createNode({ componentName: 'Button', props: item } as any),
   )
   return {
-    top: new SettingTopEntry(editor, nodes as any),
+    top: new SettingTopEntry(nodes as any),
     nodes: nodes as any[],
   }
 }

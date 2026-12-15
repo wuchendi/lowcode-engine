@@ -1,6 +1,6 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicTypeRootSchema,
   IShellModelFactory,
@@ -22,11 +22,10 @@ const pageSchema = (id: string): IPublicTypeRootSchema => ({
   children: [{ componentName: 'Div', id: `${id}-div`, props: {} }],
 })
 
-/** Two documents of one project, sharing one editor event bus. */
+/** Two documents of one project, sharing one event bus. */
 function setup() {
-  const editor = new Editor()
-  const designer = new Designer({ editor, shellModelFactory })
-  editor.set('designer' as any, designer)
+  const services = createServices()
+  const designer = new Designer({ services, shellModelFactory })
   const project = new Project(designer.project)
   const docA = project.openDocument(pageSchema('rootA'))!
   const docB = project.openDocument(pageSchema('rootB'))!
@@ -78,8 +77,8 @@ describe('DocumentModel.onChangeNodeProp', () => {
 
 describe('DocumentModel.onDropLocationChanged', () => {
   it('delivers the shell document model', () => {
-    const editor = new Editor()
-    const designer = new Designer({ editor, shellModelFactory })
+    const services = createServices()
+    const designer = new Designer({ services, shellModelFactory })
     const doc = designer.project.open(pageSchema('root'))!
     const shellDoc = DocumentModel.create(doc)!
     const onDrop = vi.fn()

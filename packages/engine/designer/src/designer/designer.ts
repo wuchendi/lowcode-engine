@@ -1,7 +1,14 @@
+import type { EngineConfig, EventBus } from '@cdlab996/lowcode-engine-core'
+import {
+  AssetsToken,
+  ConfigToken,
+  EventsToken,
+} from '@cdlab996/lowcode-engine-core'
+import type { Container } from '@cdlab996/lowcode-shared'
+import { createToken } from '@cdlab996/lowcode-shared'
 import type {
   IPublicEnumTransformStage,
   IPublicModelDragObject,
-  IPublicModelEditor,
   IPublicModelLocateEvent,
   IPublicModelScroller,
   IPublicTypeComponentAction,
@@ -50,9 +57,12 @@ import { SettingTopEntry } from './setting'
 
 const logger = new Logger({ level: 'warn', bizName: 'designer' })
 
+export const DesignerToken = createToken<Designer>('designer')
+
 export interface DesignerProps {
   [key: string]: any
-  editor: IPublicModelEditor
+  /** The services of the engine the designer belongs to */
+  services: Container
   shellModelFactory: IShellModelFactory
   className?: string
   style?: object
@@ -79,7 +89,7 @@ export class Designer {
 
   readonly viewName: string | undefined
 
-  readonly componentActions = new ComponentActions()
+  readonly componentActions: ComponentActions
 
   readonly contextMenuActions: IContextMenuActions
 
@@ -89,7 +99,11 @@ export class Designer {
 
   readonly project: IProject
 
-  readonly editor: IPublicModelEditor
+  readonly services: Container
+
+  readonly config: EngineConfig
+
+  readonly events: EventBus
 
   readonly bemToolsManager = new BemToolsManager(this)
 
@@ -137,8 +151,11 @@ export class Designer {
   }
 
   constructor(props: DesignerProps) {
-    const { editor, viewName, shellModelFactory } = props
-    this.editor = editor
+    const { services, viewName, shellModelFactory } = props
+    this.services = services
+    this.config = services.get(ConfigToken)
+    this.events = services.get(EventsToken)
+    this.componentActions = new ComponentActions(this.config)
     this.viewName = viewName
     this.shellModelFactory = shellModelFactory
     this.setProps(props)
@@ -274,7 +291,7 @@ export class Designer {
   }
 
   postEvent(event: string, ...args: any[]) {
-    this.editor.eventBus.emit(`designer.${event}`, ...args)
+    this.events.emit(`designer.${event}`, ...args)
   }
 
   get dropLocation() {
@@ -343,7 +360,7 @@ export class Designer {
   }
 
   createSettingEntry(nodes: INode[]): ISettingTopEntry {
-    return new SettingTopEntry(this.editor, nodes)
+    return new SettingTopEntry(nodes)
   }
 
   setProps(nextProps: DesignerProps) {
@@ -406,15 +423,19 @@ export class Designer {
 
     if (components) {
       // Merge assets
-      let assets = this.editor.get('assets') || {}
-      let newAssets = mergeAssets(assets, incrementalAssets)
+      const assets = this.services.get(AssetsToken)
       // Some assets need a second network download, so await completion before emitting the event
-      await this.editor.set('assets', newAssets)
+      await assets.set(
+        mergeAssets(
+          assets.value ?? ({ components: [] } as never),
+          incrementalAssets,
+        ),
+      )
     }
     // TODO: this touches prototype.view; remove it once the renderer changes how the vc view is obtained
     this.refreshComponentMetasMap()
     // Emit an event after the incremental assets are loaded so plugins can listen and react
-    this.editor.eventBus.emit('designer.incrementalAssetsReady')
+    this.events.emit('designer.incrementalAssetsReady')
   }
 
   /**
@@ -447,7 +468,6 @@ export class Designer {
     designer: this,
     onMount: (simulator: any) => {
       this.project.mountSimulator(simulator)
-      this.editor.set('simulator', simulator)
     },
   }))
 

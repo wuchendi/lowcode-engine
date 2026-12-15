@@ -14,15 +14,17 @@ import type {
   IPublicTypeNodeSchema,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
+import type { TransactionManager } from '@cdlab996/lowcode-utils'
 import {
   getNodeSchemaById as innerGetNodeSchemaById,
   isFormEvent as innerIsFormEvent,
   isNodeSchema as innerIsNodeSchema,
-  transactionManager,
 } from '@cdlab996/lowcode-utils'
 import type { ReactNode } from 'react'
 
 class Utils implements IPublicApiCommonUtils {
+  constructor(private readonly transactions: TransactionManager) {}
+
   isNodeSchema(data: any): data is IPublicTypeNodeSchema {
     return innerIsNodeSchema(data)
   }
@@ -50,7 +52,7 @@ class Utils implements IPublicApiCommonUtils {
     fn: () => void,
     type: IPublicEnumTransitionType = IPublicEnumTransitionType.REPAINT,
   ): void {
-    transactionManager.executeTransaction(fn, type)
+    this.transactions.executeTransaction(fn, type)
   }
 
   createIntl(instance: string | object): {
@@ -80,7 +82,11 @@ class Utils implements IPublicApiCommonUtils {
 }
 
 export class Common implements IPublicApiCommon {
-  private readonly __utils = new Utils()
+  private readonly __utils: Utils
+
+  constructor(transactions: TransactionManager) {
+    this.__utils = new Utils(transactions)
+  }
 
   get utils(): IPublicApiCommonUtils {
     return this.__utils

@@ -1,4 +1,3 @@
-import { getEvent } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicTypeTitleContent,
   IPublicTypeWidgetBaseConfig,
@@ -61,7 +60,6 @@ export class Widget implements IWidget {
     this._body = createContent(content, {
       ...contentProps,
       config: this.config,
-      editor: getEvent(this.skeleton.editor),
     })
     return this._body
   }

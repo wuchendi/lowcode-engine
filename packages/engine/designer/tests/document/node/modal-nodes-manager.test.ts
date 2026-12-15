@@ -1,5 +1,6 @@
+import type { Container } from '@cdlab996/lowcode-shared'
 import '../../fixtures/window'
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 import { DocumentModel } from '../../../src/document/document-model'
@@ -9,14 +10,14 @@ import type { Project } from '../../../src/project/project'
 import dlgMetadata from '../../fixtures/component-metadata/dialog'
 import formSchema from '../../fixtures/schema/form-with-modal'
 
-let editor: Editor
+let services: Container
 let designer: Designer
 let project: Project
 let doc: DocumentModel
 
 beforeEach(() => {
-  editor = new Editor()
-  designer = new Designer({ editor, shellModelFactory })
+  services = createServices()
+  designer = new Designer({ services, shellModelFactory })
   designer.createComponentMeta(dlgMetadata)
   project = designer.project
   doc = new DocumentModel(project, formSchema)
@@ -25,7 +26,7 @@ beforeEach(() => {
 afterEach(() => {
   project.unload()
   designer.purge()
-  editor = null
+  services = null
   designer = null
   project = null
 })

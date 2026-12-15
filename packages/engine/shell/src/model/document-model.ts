@@ -8,7 +8,6 @@ import type {
   IPublicModelDetecting,
   IPublicModelDocumentModel,
   IPublicModelDropLocation,
-  IPublicModelEditor,
   IPublicModelHistory,
   IPublicModelModalNodesManager,
   IPublicModelNode,
@@ -24,7 +23,7 @@ import type {
 import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { isDragNodeObject } from '@cdlab996/lowcode-utils'
 import { Project as ShellProject } from '../api'
-import { documentSymbol, editorSymbol, nodeSymbol } from '../symbols'
+import { documentSymbol, nodeSymbol } from '../symbols'
 import { Detecting as ShellDetecting } from './detecting'
 import { DropLocation as ShellDropLocation } from './drop-location'
 import { History as ShellHistory } from './history'
@@ -37,7 +36,6 @@ const shellDocSymbol = Symbol('shellDocSymbol')
 
 export class DocumentModel implements IPublicModelDocumentModel {
   private readonly [documentSymbol]: InnerDocumentModel
-  private readonly [editorSymbol]: IPublicModelEditor
   private _focusNode: IPublicModelNode | null
   selection: IPublicModelSelection
   detecting: IPublicModelDetecting
@@ -45,7 +43,6 @@ export class DocumentModel implements IPublicModelDocumentModel {
 
   constructor(document: InnerDocumentModel) {
     this[documentSymbol] = document
-    this[editorSymbol] = document.designer?.editor as IPublicModelEditor
     this.selection = new ShellSelection(document)
     this.detecting = new ShellDetecting(document)
     this.history = new ShellHistory(document)
@@ -101,10 +98,13 @@ export class DocumentModel implements IPublicModelDocumentModel {
 
   set focusNode(node: IPublicModelNode | null) {
     this._focusNode = node
-    this[editorSymbol].eventBus.emit('shell.document.focusNodeChanged', {
-      document: this,
-      focusNode: node,
-    })
+    this[documentSymbol].designer.events.emit(
+      'shell.document.focusNodeChanged',
+      {
+        document: this,
+        focusNode: node,
+      },
+    )
   }
 
   /**
@@ -149,7 +149,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
    */
   importSchema(schema: IPublicTypeRootSchema): void {
     this[documentSymbol].import(schema)
-    this[editorSymbol].eventBus.emit('shell.document.importSchema', {
+    this[documentSymbol].designer.events.emit('shell.document.importSchema', {
       document: this,
       schema,
     })
@@ -343,11 +343,10 @@ export class DocumentModel implements IPublicModelDocumentModel {
         node: ShellNode.create(info.node as any)!,
       })
     }
-    this[editorSymbol].on(GlobalEvent.Node.Prop.InnerChange, callback)
-
-    return () => {
-      this[editorSymbol].off(GlobalEvent.Node.Prop.InnerChange, callback)
-    }
+    return this[documentSymbol].designer.events.on(
+      GlobalEvent.Node.Prop.InnerChange,
+      callback,
+    )
   }
 
   /**
@@ -357,7 +356,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   onImportSchema(
     fn: (schema: IPublicTypeRootSchema) => void,
   ): IPublicTypeDisposable {
-    return this[editorSymbol].eventBus.on(
+    return this[documentSymbol].designer.events.on(
       'shell.document.importSchema',
       (payload) => {
         const { document, schema } = payload
@@ -376,7 +375,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
     if (!fn) {
       return () => {}
     }
-    return this[editorSymbol].eventBus.on(
+    return this[documentSymbol].designer.events.on(
       'shell.document.focusNodeChanged',
       (payload) => {
         const { document, focusNode } = payload
@@ -391,7 +390,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
     if (!fn) {
       return () => {}
     }
-    return this[editorSymbol].eventBus.on(
+    return this[documentSymbol].designer.events.on(
       'document.dropLocation.changed',
       (payload) => {
         const { document } = payload

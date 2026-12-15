@@ -5,7 +5,7 @@ import {
   LockOutlined,
   UnlockOutlined,
 } from '@ant-design/icons'
-import { engineConfig } from '@cdlab996/lowcode-engine-core'
+import type { EngineConfig } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelNode,
   IPublicTypeComponentAction,
@@ -116,7 +116,7 @@ export class ComponentActions {
       /* istanbul ignore next */
       condition: (node: IPublicModelNode) => {
         return (
-          engineConfig.get('enableCanvasLock', false) &&
+          this.config.get('enableCanvasLock', false) &&
           node.isContainerNode &&
           !node.isLocked
         )
@@ -136,7 +136,7 @@ export class ComponentActions {
       /* istanbul ignore next */
       condition: (node: IPublicModelNode) => {
         return (
-          engineConfig.get('enableCanvasLock', false) &&
+          this.config.get('enableCanvasLock', false) &&
           node.isContainerNode &&
           node.isLocked
         )
@@ -145,7 +145,7 @@ export class ComponentActions {
     },
   ]
 
-  constructor() {
+  constructor(private readonly config: EngineConfig) {
     this.registerMetadataTransducer(
       componentDefaults,
       100,

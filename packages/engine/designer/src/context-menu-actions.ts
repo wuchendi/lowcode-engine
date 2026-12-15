@@ -1,7 +1,6 @@
-import { engineConfig } from '@cdlab996/lowcode-engine-core'
+import { PluginContextToken } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiMaterial,
-  IPublicModelPluginContext,
   IPublicTypeContextMenuAction,
   IPublicTypeContextMenuItem,
 } from '@cdlab996/lowcode-types'
@@ -10,188 +9,69 @@ import {
   createContextMenu,
   parseContextMenuAsItems,
   parseContextMenuProperties,
-  uniqueId,
 } from '@cdlab996/lowcode-utils'
 import type { IDesigner, INode } from './designer'
 
-let adjustMenuLayoutFn: Function = (actions: IPublicTypeContextMenuAction[]) =>
-  actions
+type AdjustMenuLayout = (
+  actions: IPublicTypeContextMenuItem[],
+) => IPublicTypeContextMenuItem[]
 
-export class GlobalContextMenuActions {
-  enableContextMenu: boolean
-
-  dispose: Function[]
-
-  contextMenuActionsMap: Map<string, ContextMenuActions> = new Map()
-
-  constructor() {
-    this.dispose = []
-
-    engineConfig.onGot('enableContextMenu', (enable) => {
-      if (this.enableContextMenu === enable) {
-        return
-      }
-      this.enableContextMenu = enable
-      this.dispose.forEach((d) => d())
-      if (enable) {
-        this.initEvent()
-      }
-    })
-  }
-
-  handleContextMenu = (event: MouseEvent) => {
-    event.stopPropagation()
-    event.preventDefault()
-
-    const actions: IPublicTypeContextMenuAction[] = []
-    let contextMenu: ContextMenuActions = this.contextMenuActionsMap
-      .values()
-      .next().value!
-    this.contextMenuActionsMap.forEach((contextMenu) => {
-      actions.push(...contextMenu.actions)
-    })
-
-    let destroyFn: Function | undefined
-
-    const destroy = () => {
-      destroyFn?.()
-    }
-    const pluginContext: IPublicModelPluginContext =
-      contextMenu.designer.editor.get(
-        'pluginContext',
-      ) as IPublicModelPluginContext
-
-    const menus: IPublicTypeContextMenuItem[] = parseContextMenuProperties(
-      actions,
-      {
-        nodes: [],
-        destroy,
-        event,
-        pluginContext,
-      },
-    )
-
-    if (!menus.length) {
-      return
-    }
-
-    const layoutMenu = adjustMenuLayoutFn(menus)
-
-    const menuNode = parseContextMenuAsItems(layoutMenu, {
-      destroy,
-      nodes: [],
-      pluginContext,
-    })
-
-    destroyFn = createContextMenu(menuNode, { event })
-  }
-
-  initEvent() {
-    this.dispose.push(
-      (() => {
-        const handleContextMenu = (e: MouseEvent) => {
-          this.handleContextMenu(e)
-        }
-
-        document.addEventListener('contextmenu', handleContextMenu)
-
-        return () => {
-          document.removeEventListener('contextmenu', handleContextMenu)
-        }
-      })(),
-    )
-  }
-
-  registerContextMenuActions(contextMenu: ContextMenuActions) {
-    this.contextMenuActionsMap.set(contextMenu.id, contextMenu)
-  }
-}
-
-const globalContextMenuActions = new GlobalContextMenuActions()
-
+/** The context menu of the nodes on the canvas, and of the page around it. */
 export class ContextMenuActions {
   actions: IPublicTypeContextMenuAction[] = []
 
-  designer: IDesigner
+  private adjustLayout: AdjustMenuLayout = (actions) => actions
 
-  dispose: Function[]
+  private enabled = false
 
-  enableContextMenu: boolean
+  private releases: (() => void)[] = []
 
-  id: string = uniqueId('contextMenu')
-
-  constructor(designer: IDesigner) {
-    this.designer = designer
-    this.dispose = []
-
-    engineConfig.onGot('enableContextMenu', (enable) => {
-      if (this.enableContextMenu === enable) {
-        return
-      }
-      this.enableContextMenu = enable
-      this.dispose.forEach((d) => d())
-      if (enable) {
-        this.initEvent()
-      }
+  constructor(private readonly designer: IDesigner) {
+    designer.config.onGot('enableContextMenu', (enable) => {
+      if (this.enabled === Boolean(enable)) return
+      this.enabled = Boolean(enable)
+      for (const release of this.releases.splice(0)) release()
+      if (enable) this.listen()
     })
-
-    globalContextMenuActions.registerContextMenuActions(this)
   }
 
   handleContextMenu = (nodes: INode[], event: MouseEvent) => {
-    const designer = this.designer
+    const { left, top } = this.designer.project.simulator?.viewport.bounds ?? {
+      left: 0,
+      top: 0,
+    }
+    this.open(nodes, event, [left, top])
+  }
+
+  private open(nodes: INode[], event: MouseEvent, offset?: [number, number]) {
+    const { services, shellModelFactory } = this.designer
     event.stopPropagation()
     event.preventDefault()
 
-    const actions = designer.contextMenuActions.actions
-
-    const { bounds } = designer.project.simulator?.viewport || {
-      bounds: { left: 0, top: 0 },
+    let close: Function | undefined
+    const options = {
+      nodes: nodes.map((node) => shellModelFactory.createNode(node)!),
+      destroy: () => close?.(),
+      pluginContext: services.get(PluginContextToken),
     }
-    const { left: simulatorLeft, top: simulatorTop } = bounds
-
-    let destroyFn: Function | undefined
-
-    const destroy = () => {
-      destroyFn?.()
-    }
-
-    const pluginContext: IPublicModelPluginContext = this.designer.editor.get(
-      'pluginContext',
-    ) as IPublicModelPluginContext
-
     const menus: IPublicTypeContextMenuItem[] = parseContextMenuProperties(
-      actions,
-      {
-        nodes: nodes.map((d) => designer.shellModelFactory.createNode(d)!),
-        destroy,
-        event,
-        pluginContext,
-      },
+      this.actions,
+      { ...options, event },
     )
-
-    if (!menus.length) {
-      return
-    }
-
-    const layoutMenu = adjustMenuLayoutFn(menus)
-
-    const menuNode = parseContextMenuAsItems(layoutMenu, {
-      destroy,
-      nodes: nodes.map((d) => designer.shellModelFactory.createNode(d)!),
-      pluginContext,
-    })
-
-    destroyFn = createContextMenu(menuNode, {
-      event,
-      offset: [simulatorLeft, simulatorTop],
-    })
+    if (!menus.length) return
+    close = createContextMenu(
+      parseContextMenuAsItems(this.adjustLayout(menus), options),
+      { event, offset },
+    )
   }
 
-  initEvent() {
-    const designer = this.designer
-    this.dispose.push(
-      designer.editor.eventBus.on(
+  private listen() {
+    const { designer } = this
+    const onPage = (event: MouseEvent) => this.open([], event)
+    document.addEventListener('contextmenu', onPage)
+    this.releases.push(
+      () => document.removeEventListener('contextmenu', onPage),
+      designer.events.on(
         'designer.builtinSimulator.contextmenu',
         ({
           node,
@@ -200,14 +80,14 @@ export class ContextMenuActions {
           node: INode
           originalEvent: MouseEvent
         }) => {
-          originalEvent.stopPropagation()
-          originalEvent.preventDefault()
           // If the right-clicked node is not in the current selection, select it
           if (!designer.currentSelection?.has(node.id)) {
             designer.currentSelection?.select(node.id)
           }
-          const nodes = designer.currentSelection?.getNodes()
-          this.handleContextMenu(nodes!, originalEvent)
+          this.handleContextMenu(
+            designer.currentSelection?.getNodes() ?? [],
+            originalEvent,
+          )
         },
       ),
     )
@@ -232,9 +112,9 @@ export class ContextMenuActions {
   }
 
   adjustMenuLayout: IPublicApiMaterial['adjustContextMenuLayout'] = (
-    fn: (actions: IPublicTypeContextMenuItem[]) => IPublicTypeContextMenuItem[],
+    fn: AdjustMenuLayout,
   ) => {
-    adjustMenuLayoutFn = fn
+    this.adjustLayout = fn
   }
 }
 
