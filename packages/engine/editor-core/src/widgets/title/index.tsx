@@ -5,10 +5,10 @@ import type {
   IPublicTypeTitleProps,
 } from '@cdlab996/lowcode-types'
 import { createIcon, isI18nData, isTitleConfig } from '@cdlab996/lowcode-utils'
-import { Tooltip, Typography } from 'antd'
+import { Tooltip } from 'antd'
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
-import { Component, isValidElement } from 'react'
+import { Component, createRef, isValidElement } from 'react'
 import { intl } from '../../intl'
 import './title.css'
 
@@ -48,6 +48,8 @@ export class Title extends Component<
 > {
   state = { truncated: false }
 
+  private labelRef = createRef<HTMLSpanElement>()
+
   constructor(props: any) {
     super(props)
     this.handleClick = this.handleClick.bind(this)
@@ -63,6 +65,13 @@ export class Title extends Component<
     }
     // TODO: interaction conflict; currently only 2 setters registered by mixedSetter use onClick
     onClick && onClick(e)
+  }
+
+  /** The text stays whole in the DOM, CSS cuts it: measured when hovered */
+  handleMouseEnter = () => {
+    const label = this.labelRef.current
+    if (label)
+      this.setState({ truncated: label.scrollWidth > label.clientWidth })
   }
 
   renderLabel = (label: string | IPublicTypeI18nData | ReactNode) => {
@@ -90,14 +99,9 @@ export class Title extends Component<
 
     if (this.props.ellipsis) {
       return (
-        <Typography.Text
-          className="lc-title-txt"
-          ellipsis={{
-            onEllipsis: (truncated) => this.setState({ truncated }),
-          }}
-        >
+        <span ref={this.labelRef} className="lc-title-txt lc-title-ellipsis">
           {labelToRender}
-        </Typography.Text>
+        </span>
       )
     }
     return <span className="lc-title-txt">{labelToRender}</span>
@@ -105,7 +109,7 @@ export class Title extends Component<
 
   render() {
     // eslint-disable-next-line prefer-const
-    const { title, className } = this.props
+    const { title, className, ellipsis } = this.props
     let _title: IPublicTypeTitleConfig
     if (title == null) {
       return null
@@ -139,6 +143,7 @@ export class Title extends Component<
           'only-icon': !_title.label,
         })}
         onClick={this.handleClick}
+        onMouseEnter={ellipsis ? this.handleMouseEnter : undefined}
       >
         {icon ? <b className="lc-title-icon">{icon}</b> : null}
         {this.renderLabel(_title.label)}
@@ -146,10 +151,10 @@ export class Title extends Component<
     )
     // a cut label shows in full, above the tip
     const fullLabel =
-      this.props.ellipsis && this.state.truncated ? intl(_title.label) : null
+      ellipsis && this.state.truncated ? intl(_title.label) : null
     let tipContent = tip?.children ? intl(tip.children as ReactNode) : null
     if (fullLabel && tipContent === fullLabel) tipContent = null
-    if (!fullLabel && !tipContent) return content
+    if (!ellipsis && !tipContent) return content
     return (
       <Tooltip
         title={

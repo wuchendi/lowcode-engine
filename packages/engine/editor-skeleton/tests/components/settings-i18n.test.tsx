@@ -99,7 +99,7 @@ let previousLocale: string
 
 beforeAll(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
-  // antd Typography (ellipsis titles) observes its size
+  // antd (tabs, tooltips) observes sizes
   globalThis.ResizeObserver ??= class {
     observe() {}
     unobserve() {}
@@ -202,6 +202,20 @@ describe('settings pane material texts', () => {
     const { container } = await renderPrimaryPane('PlainButton', 'en-US')
     const title = container.querySelector('.lc-field-title .lc-title.has-tip')!
     expect(await hoverTip(title)).toContain('Plain tip')
+  })
+
+  it.each([
+    ['in full above the tip', 50, 'Plain textPlain tip'],
+    ['not again when it fits', 100, 'Plain tip'],
+  ])('shows a one-line title %s', async (_, clientWidth, tip) => {
+    const { container } = await renderPrimaryPane('PlainButton', 'en-US')
+    const title = container.querySelector('.lc-field-title .lc-title.has-tip')!
+    const label = title.querySelector('.lc-title-txt')!
+    Object.defineProperty(label, 'clientWidth', { value: clientWidth })
+    Object.defineProperty(label, 'scrollWidth', { value: 100 })
+    const shown = await hoverTip(title)
+    expect(shown.split('|').at(-1)).toBe(tip)
+    expect(label.textContent).toBe('Plain text')
   })
 
   it.each([

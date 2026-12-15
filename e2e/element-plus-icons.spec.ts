@@ -49,10 +49,7 @@ async function select(page: Page, id: string, prop: string) {
   )
   const field = page
     .locator('.lc-settings-main .lc-field', {
-      // long titles are cut off
-      has: page
-        .locator('.lc-field-title')
-        .getByText(new RegExp(`^(${title}|${title.slice(0, 5)}\\.\\.\\.)$`)),
+      has: page.locator('.lc-field-title').getByText(title, { exact: true }),
     })
     .first()
   await expect(field).toBeVisible()
