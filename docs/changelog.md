@@ -540,3 +540,13 @@ Dependencies on their latest releases (antd 6.7.3, react-router 8.5.4,
 vue-router 5.7.1, Playwright 1.66.0, pnpm 12.29.0, the tooling). Kept on
 purpose: the Vue 2 line, monaco-editor, and TypeScript 5.9 in the Vue
 templates (vue-tsc needs the TypeScript JS API, which TypeScript 7 lacks).
+
+## 2026-12-15 03:51 [decision]
+
+An engine is created (`createEngine`), not imported, and a page can have
+several. Page-wide on purpose: the locale, the clipboard, the cursor and the
+native selection during a drag, and antd's static configuration. The keyboard
+belongs to the engine last clicked or focused. antd's static calls
+(`Modal.confirm`) render outside the workbench, where `useEngine()` does not
+work: give them the engine as an argument. Load materials from a plugin or
+after `start()`: the built-in plugins complete the component metas.
