@@ -1,7 +1,7 @@
 import type { Designer } from '@cdlab996/lowcode-designer'
-import { SettingsPrimaryPane } from '@cdlab996/lowcode-editor-skeleton'
 import DesignerPlugin from '@cdlab996/lowcode-plugin-designer'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { SettingsPrimaryPane } from '@cdlab996/lowcode-workbench'
 
 // Register the default panels
 export const defaultPanelRegistry = (designer: Designer) => {

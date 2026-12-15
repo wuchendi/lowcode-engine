@@ -9,7 +9,7 @@ const VIEWPORTS = [
 /** Tolerance (px) of a dragged width */
 const TOLERANCE = 4
 
-/** Minimum width (px) of the center pane (editor-skeleton `CENTER_MIN_SIZE`) */
+/** Minimum width (px) of the center pane (workbench `CENTER_MIN_SIZE`) */
 const CENTER_MIN_WIDTH = 320
 
 const SPLITTER_BAR = '.lc-workbench-splitter > .ant-splitter-bar'

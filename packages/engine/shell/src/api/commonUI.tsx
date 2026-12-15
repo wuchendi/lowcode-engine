@@ -1,8 +1,4 @@
 import {
-  createSettingFieldView as innerCreateSettingFieldView,
-  PopupContext,
-} from '@cdlab996/lowcode-editor-skeleton'
-import {
   ConfigToken,
   HelpTip,
   Title as InnerTitle,
@@ -17,6 +13,10 @@ import type {
   IPublicTypeCustomView,
 } from '@cdlab996/lowcode-types'
 import { createIcon } from '@cdlab996/lowcode-utils'
+import {
+  createSettingFieldView as innerCreateSettingFieldView,
+  PopupContext,
+} from '@cdlab996/lowcode-workbench'
 import {
   Breadcrumb,
   Button,

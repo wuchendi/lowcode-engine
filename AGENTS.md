@@ -29,7 +29,7 @@ work on them.
 ```
 packages/
   engine/       designer engine (React): engine, core, designer,
-                editor-skeleton, shell, types, utils, plugin-command,
+                workbench, shell, types, utils, plugin-command,
                 plugin-designer, plugin-outline-pane
   plugins/      designer plugins and setters
   renderer/     core/ (framework-free runtime), react/ (renderer + React

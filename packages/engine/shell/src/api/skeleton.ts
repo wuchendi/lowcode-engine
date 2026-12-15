@@ -1,5 +1,3 @@
-import type { ISkeleton } from '@cdlab996/lowcode-editor-skeleton'
-import { SkeletonEvents } from '@cdlab996/lowcode-editor-skeleton'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiSkeleton,
@@ -9,6 +7,8 @@ import type {
   IPublicTypeSkeletonConfig,
   IPublicTypeWidgetConfigArea,
 } from '@cdlab996/lowcode-types'
+import type { AreaName, ISkeleton } from '@cdlab996/lowcode-workbench'
+import { findAreaName, SkeletonEvents } from '@cdlab996/lowcode-workbench'
 import { SkeletonItem } from '../model/skeleton-item'
 import { skeletonSymbol } from '../symbols'
 
@@ -61,17 +61,13 @@ export class Skeleton implements IPublicApiSkeleton {
    */
   remove(config: IPublicTypeSkeletonConfig): number | undefined {
     const { area, name } = config
-    const skeleton = this[skeletonSymbol]
-    if (!normalizeArea(area)) {
-      return
-    }
-    skeleton[normalizeArea(area)].container?.remove(name)
+    return this[skeletonSymbol].areas[areaNameOf(area)].remove(name)
   }
 
   getAreaItems(
     areaName: IPublicTypeWidgetConfigArea,
   ): IPublicModelSkeletonItem[] {
-    return this[skeletonSymbol][normalizeArea(areaName)].container.items?.map(
+    return this[skeletonSymbol].areas[areaNameOf(areaName)].container.items.map(
       (d) => new SkeletonItem(d),
     )
   }
@@ -138,7 +134,7 @@ export class Skeleton implements IPublicApiSkeleton {
    * @param areaName name of area
    */
   showArea(areaName: string) {
-    ;(this[skeletonSymbol] as any)[areaName]?.show()
+    this.findArea(areaName)?.show()
   }
 
   /**
@@ -146,7 +142,7 @@ export class Skeleton implements IPublicApiSkeleton {
    * @param areaName name of area
    */
   hideArea(areaName: string) {
-    ;(this[skeletonSymbol] as any)[areaName]?.hide()
+    this.findArea(areaName)?.hide()
   }
 
   /**
@@ -208,6 +204,11 @@ export class Skeleton implements IPublicApiSkeleton {
     this.disposables?.add(unregister)
   }
 
+  private findArea(areaName: string) {
+    const name = findAreaName(areaName)
+    return name && this[skeletonSymbol].areas[name]
+  }
+
   private listen(
     event: SkeletonEvents,
     listener: (name: string, item: IPublicModelSkeletonItem) => void,
@@ -220,48 +221,8 @@ export class Skeleton implements IPublicApiSkeleton {
   }
 }
 
-function normalizeArea(
-  area: IPublicTypeWidgetConfigArea | undefined,
-):
-  | 'leftArea'
-  | 'rightArea'
-  | 'topArea'
-  | 'toolbar'
-  | 'mainArea'
-  | 'bottomArea'
-  | 'leftFixedArea'
-  | 'leftFloatArea'
-  | 'stages'
-  | 'subTopArea' {
-  switch (area) {
-    case 'leftArea':
-    case 'left':
-      return 'leftArea'
-    case 'rightArea':
-    case 'right':
-      return 'rightArea'
-    case 'topArea':
-    case 'top':
-      return 'topArea'
-    case 'toolbar':
-      return 'toolbar'
-    case 'mainArea':
-    case 'main':
-    case 'center':
-    case 'centerArea':
-      return 'mainArea'
-    case 'bottomArea':
-    case 'bottom':
-      return 'bottomArea'
-    case 'leftFixedArea':
-      return 'leftFixedArea'
-    case 'leftFloatArea':
-      return 'leftFloatArea'
-    case 'stages':
-      return 'stages'
-    case 'subTopArea':
-      return 'subTopArea'
-    default:
-      throw new Error(`${area} not supported`)
-  }
+function areaNameOf(area: IPublicTypeWidgetConfigArea | undefined): AreaName {
+  const name = findAreaName(area)
+  if (!name) throw new Error(`${area} not supported`)
+  return name
 }
