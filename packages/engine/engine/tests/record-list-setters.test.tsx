@@ -7,8 +7,8 @@ import { globalLocale } from '@cdlab996/lowcode-engine-core'
 import { designerSymbol, skeletonSymbol } from '@cdlab996/lowcode-shell'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { act } from 'react'
-import { SettingsPane } from '../../editor-skeleton/src/components/settings/settings-pane'
-import { SkeletonContext } from '../../editor-skeleton/src/context'
+import { SettingsPane } from '../../workbench/src/components/settings/settings-pane'
+import { SkeletonContext } from '../../workbench/src/context'
 import { createEngine, EngineContext } from '../src'
 
 // Replaced by the engine's build

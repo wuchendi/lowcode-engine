@@ -11,7 +11,7 @@ export const setLocale = (locale: string): void =>
 export const onChangeLocale = (fn: (locale: string) => void): (() => void) =>
   globalLocale.onChangeLocale(fn)
 
-// Parts of a setter that depend on no engine either
-export { PopupContext } from '@cdlab996/lowcode-editor-skeleton'
 export { Title } from '@cdlab996/lowcode-engine-core'
 export { createSettingFieldView } from '@cdlab996/lowcode-shell'
+// Parts of a setter that depend on no engine either
+export { PopupContext } from '@cdlab996/lowcode-workbench'

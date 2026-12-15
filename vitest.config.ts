@@ -169,7 +169,7 @@ export default defineConfig({
     projects: [
       engine('designer', 'tests/**/*.test.{ts,tsx}'),
       engine('core', 'tests/**/*.test.{ts,tsx}'),
-      engine('editor-skeleton', 'tests/**/*.test.{ts,tsx}'),
+      engine('workbench', 'tests/**/*.test.{ts,tsx}'),
       engine('plugin-command', 'tests/**/*.test.{ts,tsx}'),
       engine('engine', 'tests/**/*.test.{ts,tsx}'),
       engine('plugin-outline-pane', 'tests/**/*.test.{ts,tsx}'),

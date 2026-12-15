@@ -38,7 +38,6 @@
   },
   "dependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",
-    "@cdlab996/lowcode-editor-skeleton": "workspace:*",
     "@cdlab996/lowcode-engine-core": "workspace:*",
     "@cdlab996/lowcode-plugin-command": "workspace:*",
     "@cdlab996/lowcode-plugin-designer": "workspace:*",
@@ -46,7 +45,8 @@
     "@cdlab996/lowcode-shared": "workspace:*",
     "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
-    "@cdlab996/lowcode-utils": "workspace:*"
+    "@cdlab996/lowcode-utils": "workspace:*",
+    "@cdlab996/lowcode-workbench": "workspace:*"
   },
   "devDependencies": {
     "@cdlab996/lowcode-material-builder": "workspace:*",

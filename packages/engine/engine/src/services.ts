@@ -1,8 +1,4 @@
 import { Designer, DesignerToken } from '@cdlab996/lowcode-designer'
-import {
-  Skeleton as InnerSkeleton,
-  SkeletonToken,
-} from '@cdlab996/lowcode-editor-skeleton'
 import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-engine-core'
 import {
   CommandToken,
@@ -37,6 +33,10 @@ import type {
   IPublicModelPluginContext,
   IPublicTypePluginMeta,
 } from '@cdlab996/lowcode-types'
+import {
+  Skeleton as InnerSkeleton,
+  SkeletonToken,
+} from '@cdlab996/lowcode-workbench'
 import { shellModelFactory } from './shell-model-factory'
 
 type Apis = Omit<IPublicModelPluginContext, 'pluginEvent' | 'onDispose'>

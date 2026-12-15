@@ -1,10 +1,5 @@
 import { DesignerToken } from '@cdlab996/lowcode-designer'
 import {
-  registerDefaults,
-  SkeletonToken,
-  Workbench,
-} from '@cdlab996/lowcode-editor-skeleton'
-import {
   ConfigToken,
   FocusToken,
   globalLocale,
@@ -21,6 +16,11 @@ import type {
   IPublicTypePlugin,
 } from '@cdlab996/lowcode-types'
 import { designerAntdConfig } from '@cdlab996/lowcode-utils'
+import {
+  registerDefaults,
+  SkeletonToken,
+  Workbench,
+} from '@cdlab996/lowcode-workbench'
 import type { ThemeConfig } from 'antd'
 import { App, ConfigProvider } from 'antd'
 import enUS from 'antd/es/locale/en_US'

@@ -1,7 +1,5 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
-import type { ISkeleton } from '@cdlab996/lowcode-editor-skeleton'
-import { SkeletonEvents } from '@cdlab996/lowcode-editor-skeleton'
 import {
   createServices,
   EngineConfig,
@@ -11,6 +9,8 @@ import {
 } from '@cdlab996/lowcode-engine-core'
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
 import { EventEmitter } from '@cdlab996/lowcode-utils'
+import type { ISkeleton } from '@cdlab996/lowcode-workbench'
+import { SkeletonEvents } from '@cdlab996/lowcode-workbench'
 import * as api from '../src/api'
 import {
   Command,

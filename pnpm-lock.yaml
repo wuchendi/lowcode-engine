@@ -607,72 +607,11 @@ importers:
         specifier: catalog:dev
         version: 0.23.10(@tsdown/css@0.23.10)(publint@0.3.25)(typescript@7.0.2)
 
-  packages/engine/editor-skeleton:
-    dependencies:
-      '@cdlab996/lowcode-designer':
-        specifier: workspace:*
-        version: link:../designer
-      '@cdlab996/lowcode-engine-core':
-        specifier: workspace:*
-        version: link:../core
-      '@cdlab996/lowcode-shared':
-        specifier: workspace:*
-        version: link:../../shared
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../utils
-      '@vue/reactivity':
-        specifier: catalog:shared
-        version: 3.5.47
-      classnames:
-        specifier: catalog:shared
-        version: 2.5.1
-      lodash:
-        specifier: catalog:shared
-        version: 4.18.1
-    devDependencies:
-      '@ant-design/icons':
-        specifier: catalog:ui
-        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@cdlab996/lowcode-tsconfig':
-        specifier: workspace:*
-        version: link:../../tsconfig
-      '@tsdown/css':
-        specifier: catalog:dev
-        version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
-      '@types/lodash':
-        specifier: catalog:shared
-        version: 4.17.28
-      '@types/react':
-        specifier: catalog:react
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
-      antd:
-        specifier: catalog:ui
-        version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: catalog:react
-        version: 19.3.1
-      react-dom:
-        specifier: catalog:react
-        version: 19.3.1(react@19.3.1)
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.10(@tsdown/css@0.23.10)(publint@0.3.25)(typescript@7.0.2)
-
   packages/engine/engine:
     dependencies:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../designer
-      '@cdlab996/lowcode-editor-skeleton':
-        specifier: workspace:*
-        version: link:../editor-skeleton
       '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
         version: link:../core
@@ -697,6 +636,9 @@ importers:
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../utils
+      '@cdlab996/lowcode-workbench':
+        specifier: workspace:*
+        version: link:../workbench
     devDependencies:
       '@cdlab996/lowcode-material-builder':
         specifier: workspace:*
@@ -833,9 +775,6 @@ importers:
       '@cdlab996/lowcode-designer':
         specifier: workspace:*
         version: link:../designer
-      '@cdlab996/lowcode-editor-skeleton':
-        specifier: workspace:*
-        version: link:../editor-skeleton
       '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
         version: link:../core
@@ -848,6 +787,9 @@ importers:
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../utils
+      '@cdlab996/lowcode-workbench':
+        specifier: workspace:*
+        version: link:../workbench
     devDependencies:
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
@@ -920,6 +862,64 @@ importers:
       '@types/react':
         specifier: catalog:react
         version: 19.3.3
+      antd:
+        specifier: catalog:ui
+        version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: catalog:react
+        version: 19.3.1
+      react-dom:
+        specifier: catalog:react
+        version: 19.3.1(react@19.3.1)
+      tsdown:
+        specifier: catalog:dev
+        version: 0.23.10(@tsdown/css@0.23.10)(publint@0.3.25)(typescript@7.0.2)
+
+  packages/engine/workbench:
+    dependencies:
+      '@cdlab996/lowcode-designer':
+        specifier: workspace:*
+        version: link:../designer
+      '@cdlab996/lowcode-engine-core':
+        specifier: workspace:*
+        version: link:../core
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
+      '@cdlab996/lowcode-types':
+        specifier: workspace:*
+        version: link:../types
+      '@cdlab996/lowcode-utils':
+        specifier: workspace:*
+        version: link:../utils
+      '@vue/reactivity':
+        specifier: catalog:shared
+        version: 3.5.47
+      classnames:
+        specifier: catalog:shared
+        version: 2.5.1
+      lodash:
+        specifier: catalog:shared
+        version: 4.18.1
+    devDependencies:
+      '@ant-design/icons':
+        specifier: catalog:ui
+        version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@cdlab996/lowcode-tsconfig':
+        specifier: workspace:*
+        version: link:../../tsconfig
+      '@tsdown/css':
+        specifier: catalog:dev
+        version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
+      '@types/lodash':
+        specifier: catalog:shared
+        version: 4.17.28
+      '@types/react':
+        specifier: catalog:react
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: catalog:react
+        version: 19.3.0(@types/react@19.3.3)
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
