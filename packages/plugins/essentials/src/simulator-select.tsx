@@ -3,6 +3,7 @@ import {
   MobileOutlined,
   TabletOutlined,
 } from '@ant-design/icons'
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { Flex, InputNumber, Segmented } from 'antd'
 import React from 'react'
@@ -126,32 +127,18 @@ export class SimulatorResizePane extends React.Component<{
   }
 }
 
-const plugin = (ctx: IPublicModelPluginContext) => {
-  const SimulatorResizePaneRef = React.createRef<SimulatorResizePane>()
-
-  return {
-    // Plugin init function, called right after the engine initializes
-    init() {
-      // Add a toolbar item to the engine
-      ctx.skeleton.add({
-        area: 'topArea',
-        name: 'SimulatorResizePane',
-        type: 'Widget',
-        props: {
-          description: intl('simulatorDescription'),
-          align: 'center',
-        },
-        content: (
-          <SimulatorResizePane
-            ref={SimulatorResizePaneRef}
-            pluginContext={ctx}
-          />
-        ),
-      })
-    },
-  }
-}
-
-plugin.pluginName = 'SimulatorResizePane'
-
-export default plugin
+export default definePlugin({
+  name: 'SimulatorResizePane',
+  setup(ctx) {
+    ctx.skeleton.add({
+      area: 'topArea',
+      name: 'SimulatorResizePane',
+      type: 'Widget',
+      props: {
+        description: intl('simulatorDescription'),
+        align: 'center',
+      },
+      content: <SimulatorResizePane pluginContext={ctx} />,
+    })
+  },
+})

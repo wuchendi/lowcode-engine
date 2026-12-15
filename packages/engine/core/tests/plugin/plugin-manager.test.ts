@@ -1,506 +1,265 @@
-import type {
-  IPublicApiPlugins,
-  IPublicModelPluginContext,
-} from '@cdlab996/lowcode-types'
-import { EngineConfig } from '../../src'
-import { LowCodePluginManager } from '../../src/plugin/plugin-manager'
-import type { ILowCodePluginContextPrivate } from '../../src/plugin/plugin-types'
+import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { definePlugin, PluginManager } from '../../src/plugin'
 
-let config: EngineConfig
-let contextApiAssembler: any
+/** A promise, and what settles it. */
+function deferred() {
+  let resolve = () => {}
+  const promise = new Promise<void>((fn) => {
+    resolve = fn
+  })
+  return { promise, resolve }
+}
 
-describe('LowCodePluginManager', () => {
-  let pluginManager: IPublicApiPlugins
+describe('PluginManager', () => {
+  let manager: PluginManager
+  let calls: string[]
+
   beforeEach(() => {
-    config = new EngineConfig()
-    contextApiAssembler = {
-      assembleApis(context: ILowCodePluginContextPrivate) {
-        context.plugins = pluginManager as IPublicApiPlugins
-        // mock set apis
-      },
-    }
-    pluginManager = new LowCodePluginManager(
-      config,
-      contextApiAssembler,
-    ).toProxy()
+    calls = []
+    manager = new PluginManager(
+      (name, disposables) =>
+        ({
+          name,
+          onDispose: (release: () => void) => void disposables.add(release),
+        }) as unknown as IPublicModelPluginContext,
+    )
   })
   afterEach(() => {
-    pluginManager.dispose()
+    manager.dispose()
   })
 
-  it('register calls the plugin factory with the right ctx', () => {
-    const mockFn = vi.fn()
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      mockFn(ctx)
-      return {
-        init: vi.fn(),
-      }
-    }
-    creator2.pluginName = 'demo1'
-    pluginManager.register(creator2)
-
-    const [expectedCtx] = mockFn.mock.calls[0]
-    expect(expectedCtx).toHaveProperty('project')
-    expect(expectedCtx).toHaveProperty('setters')
-    expect(expectedCtx).toHaveProperty('material')
-    expect(expectedCtx).toHaveProperty('hotkey')
-    expect(expectedCtx).toHaveProperty('plugins')
-    expect(expectedCtx).toHaveProperty('skeleton')
-    expect(expectedCtx).toHaveProperty('logger')
-    expect(expectedCtx).toHaveProperty('config')
-    expect(expectedCtx).toHaveProperty('event')
-  })
-
-  it('register, then init the plugin', async () => {
-    const mockFn = vi.fn()
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: mockFn,
-        exports() {
-          return {
-            x: 1,
-            y: 2,
-          }
-        },
-      }
-    }
-    creator2.pluginName = 'demo1'
-    pluginManager.register(creator2)
-    await pluginManager.init()
-    expect(pluginManager.size).toBe(1)
-    expect(pluginManager.has('demo1')).toBeTruthy()
-    expect(pluginManager.get('demo1')!.isInited()).toBeTruthy()
-    expect(pluginManager.demo1).toBeTruthy()
-    expect(pluginManager.demo1.x).toBe(1)
-    expect(pluginManager.demo1.y).toBe(2)
-    expect(pluginManager.demo1.z).toBeUndefined()
-    expect(mockFn).toHaveBeenCalled()
-  })
-
-  it('register, then setDisabled', async () => {
-    const mockFn = vi.fn()
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: mockFn,
-      }
-    }
-    creator2.pluginName = 'demo1'
-
-    pluginManager.register(creator2)
-    await pluginManager.init()
-    expect(pluginManager.demo1).toBeTruthy()
-    pluginManager.setDisabled('demo1', true)
-    expect(pluginManager.demo1).toBeUndefined()
-  })
-
-  it('register, then plugin.setDisabled', async () => {
-    const mockFn = vi.fn()
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: mockFn,
-      }
-    }
-    creator2.pluginName = 'demo1'
-
-    pluginManager.register(creator2)
-    await pluginManager.init()
-    expect(pluginManager.demo1).toBeTruthy()
-    pluginManager.get('demo1').setDisabled()
-    expect(pluginManager.demo1).toBeUndefined()
-  })
-
-  it('delete calls the plugin destroy', async () => {
-    const mockFn = vi.fn()
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: vi.fn(),
-        destroy: mockFn,
-      }
-    }
-    creator2.pluginName = 'demo1'
-    pluginManager.register(creator2)
-
-    await pluginManager.init()
-    await pluginManager.delete('demo1')
-    expect(mockFn).toHaveBeenCalled()
-    await pluginManager.delete('non-existing')
-  })
-
-  describe('dependencies', () => {
-    it('dependencies', async () => {
-      const mockFn = vi.fn()
-      const creator21 = (ctx: IPublicModelPluginContext) => {
-        return {
-          init: () => mockFn('demo1'),
-        }
-      }
-      creator21.pluginName = 'demo1'
-      creator21.meta = {
-        dependencies: ['demo2'],
-      }
-      pluginManager.register(creator21)
-      const creator22 = (ctx: IPublicModelPluginContext) => {
-        return {
-          init: () => mockFn('demo2'),
-        }
-      }
-      creator22.pluginName = 'demo2'
-      pluginManager.register(creator22)
-
-      await pluginManager.init()
-      expect(mockFn).toHaveBeenNthCalledWith(1, 'demo2')
-      expect(mockFn).toHaveBeenNthCalledWith(2, 'demo1')
-    })
-
-    it('dependencies as a string', async () => {
-      const mockFn = vi.fn()
-      const creator21 = (ctx: IPublicModelPluginContext) => {
-        return {
-          init: () => mockFn('demo1'),
-        }
-      }
-      creator21.pluginName = 'demo1'
-      creator21.meta = {
-        dependencies: 'demo2',
-      }
-      pluginManager.register(creator21)
-      const creator22 = (ctx: IPublicModelPluginContext) => {
-        return {
-          init: () => mockFn('demo2'),
-        }
-      }
-      creator22.pluginName = 'demo2'
-      pluginManager.register(creator22)
-
-      await pluginManager.init()
-      expect(mockFn).toHaveBeenNthCalledWith(1, 'demo2')
-      expect(mockFn).toHaveBeenNthCalledWith(2, 'demo1')
-    })
-  })
-
-  it('engine version dependency', async () => {
-    const mockFn = vi.fn()
-    const creator21 = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: () => mockFn('demo1'),
-      }
-    }
-    creator21.pluginName = 'demo1'
-    creator21.meta = {
-      engines: {
-        lowcodeEngine: '^1.1.0',
+  /** A plugin that logs its setup and its release. */
+  const logged = (name: string, dependencies?: string[]) =>
+    definePlugin({
+      name,
+      dependencies,
+      setup(ctx) {
+        calls.push(name)
+        ctx.onDispose(() => calls.push(`-${name}`))
       },
-    }
-    config.set('ENGINE_VERSION', '1.0.1')
-
-    console.log('version: ', config.get('ENGINE_VERSION'))
-    // not match should skip
-    pluginManager.register(creator21).catch((e) => {
-      expect(e).toEqual(
-        new Error(
-          'plugin demo1 skipped, engine check failed, current engine version is 1.0.1, meta.engines.lowcodeEngine is ^1.1.0',
-        ),
-      )
     })
 
-    expect(pluginManager.plugins.length).toBe(0)
-
-    const creator22 = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: () => mockFn('demo2'),
-      }
-    }
-    creator22.pluginName = 'demo2'
-    creator22.meta = {
-      engines: {
-        lowcodeEngine: '^1.0.1',
-      },
-    }
-
-    config.set('ENGINE_VERSION', '1.0.3')
-    pluginManager.register(creator22)
-    expect(pluginManager.plugins.length).toBe(1)
-
-    const creator23 = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: () => mockFn('demo3'),
-      }
-    }
-    creator23.pluginName = 'demo3'
-    creator23.meta = {
-      engines: {
-        lowcodeEngine: '1.x',
-      },
-    }
-    config.set('ENGINE_VERSION', '1.1.1')
-    pluginManager.register(creator23)
-    expect(pluginManager.plugins.length).toBe(2)
-  })
-
-  it('autoInit', async () => {
-    const mockFn = vi.fn()
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: mockFn,
-      }
-    }
-    creator2.pluginName = 'demo1'
-    await pluginManager.register(creator2, { autoInit: true })
-    expect(mockFn).toHaveBeenCalled()
-  })
-
-  it('a plugin inits once unless forced', async () => {
-    const mockFn = vi.fn()
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {
-        name: 'demo1',
-        init: mockFn,
-      }
-    }
-    creator2.pluginName = 'demo1'
-    pluginManager.register(creator2)
-    await pluginManager.init()
-    expect(mockFn).toHaveBeenCalledTimes(1)
-
-    pluginManager.get('demo1')!.init()
-    expect(mockFn).toHaveBeenCalledTimes(1)
-
-    pluginManager.get('demo1')!.init(true)
-    expect(mockFn).toHaveBeenCalledTimes(2)
-  })
-
-  it('rejects a duplicate registration by default', async () => {
-    const mockFn = vi.fn()
-    const mockPlugin = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: mockFn,
-      }
-    }
-    mockPlugin.pluginName = 'demoDuplicated'
-    pluginManager.register(mockPlugin)
-    pluginManager.register(mockPlugin).catch((e) => {
-      expect(e).toEqual(new Error('Plugin with name demoDuplicated exists'))
+  it('sets a plugin up at the start, with its context and options', async () => {
+    const setup = vi.fn()
+    const plugin = definePlugin({
+      name: 'own',
+      setup: (ctx, options: { size?: number } | undefined) =>
+        setup(ctx, options),
     })
-    await pluginManager.init()
+    const options = { size: 1, undeclared: null }
+    await manager.register(plugin.with(options))
+    expect(setup).not.toHaveBeenCalled()
+    await manager.start()
+    expect(setup).toHaveBeenCalledOnce()
+    expect(setup.mock.calls[0][0]).toMatchObject({ name: 'own' })
+    expect(setup.mock.calls[0][1]).toBe(options)
   })
 
-  it('override allows a duplicate registration', async () => {
-    const mockFn = vi.fn()
-    const mockPlugin = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: mockFn,
-      }
-    }
-    mockPlugin.pluginName = 'demoOverride'
-    pluginManager.register(mockPlugin)
-    pluginManager.register(mockPlugin, { override: true })
-    await pluginManager.init()
+  it('does not change a plugin that gets options', () => {
+    const plugin = definePlugin({ name: 'own', setup(_, size: number) {} })
+    const other = plugin.with(1)
+    expect(plugin.options).toBeUndefined()
+    expect(other.options).toBe(1)
+    expect(other.with(undefined).name).toBe('own')
   })
 
-  it('override destroys the replaced plugin if it was initialized', async () => {
-    const mockInitFn = vi.fn()
-    const mockDestroyFn = vi.fn()
-    const mockPlugin = (ctx: IPublicModelPluginContext) => {
-      return {
-        init: mockInitFn,
-        destroy: mockDestroyFn,
-      }
-    }
-    mockPlugin.pluginName = 'demoOverride'
-    await pluginManager.register(mockPlugin, { autoInit: true })
-    expect(mockInitFn).toHaveBeenCalledTimes(1)
-    await pluginManager.register(mockPlugin, { override: true })
-    expect(mockDestroyFn).toHaveBeenCalledTimes(1)
-    await pluginManager.init()
-  })
+  describe('order', () => {
+    it('is that of the list, after the dependencies', async () => {
+      await manager.register(logged('a', ['c']))
+      await manager.register(logged('b'))
+      await manager.register(logged('c', ['d']))
+      await manager.register(logged('d'))
+      await manager.start()
+      expect(calls).toEqual(['d', 'c', 'a', 'b'])
+    })
 
-  it('override leaves only the new plugin, deleted and destroyed', async () => {
-    const calls: string[] = []
-    const create = (id: string) =>
-      Object.assign(
-        () => ({
-          init: () => void calls.push(`init ${id}`),
-          destroy: () => void calls.push(`destroy ${id}`),
+    it('waits for a setup before the next', async () => {
+      const { promise, resolve } = deferred()
+      await manager.register(
+        definePlugin({
+          name: 'slow',
+          async setup() {
+            await promise
+            calls.push('slow')
+          },
         }),
-        { pluginName: 'demoOverride' },
       )
-    await pluginManager.register(create('1'), { autoInit: true })
-    await pluginManager.register(create('2'), {
-      autoInit: true,
-      override: true,
+      await manager.register(logged('next'))
+      const started = manager.start()
+      await Promise.resolve()
+      expect(calls).toEqual([])
+      resolve()
+      await started
+      expect(calls).toEqual(['slow', 'next'])
     })
-    expect(pluginManager.getAll()).toHaveLength(1)
-    await pluginManager.delete('demoOverride')
-    expect(calls).toEqual(['init 1', 'destroy 1', 'init 2', 'destroy 2'])
-    expect(pluginManager.getAll()).toHaveLength(0)
-    expect(pluginManager.has('demoOverride')).toBe(false)
+
+    it('needs every dependency', async () => {
+      await manager.register(logged('a', ['b']))
+      await expect(manager.start()).rejects.toThrow(
+        'The plugin "a" needs "b", which is missing',
+      )
+      expect(calls).toEqual([])
+    })
+
+    it('reports plugins that depend on each other', async () => {
+      await manager.register(logged('a', ['b']))
+      await manager.register(logged('b', ['a']))
+      await expect(manager.start()).rejects.toThrow('a > b > a')
+    })
   })
 
-  it('a rejected registration runs no factory and keeps the plugin', async () => {
-    const destroy = vi.fn()
-    const first = Object.assign(() => ({ init() {}, destroy }), {
-      pluginName: 'demoRejected',
+  describe('a running engine', () => {
+    it('sets a plugin up at once', async () => {
+      await manager.start()
+      await manager.register(logged('a'))
+      await manager.register(logged('b', ['a']))
+      expect(calls).toEqual(['a', 'b'])
+      await expect(manager.register(logged('c', ['x']))).rejects.toThrow('"x"')
+      expect(manager.has('c')).toBe(false)
     })
-    await pluginManager.register(first, { autoInit: true })
-    const factory = vi.fn(() => ({}))
-    const create = (meta = {}) =>
-      Object.assign((ctx: any) => factory(), {
-        pluginName: 'demoRejected',
-        meta,
-      })
-    await expect(pluginManager.register(create())).rejects.toThrow('exists')
-    config.set('ENGINE_VERSION', '3.0.0')
-    await expect(
-      pluginManager.register(
-        create({ engines: { lowcodeEngine: '^99.0.0' } }),
-        {
-          override: true,
+
+    it('rejects a plugin that fails, without what it registered', async () => {
+      await manager.start()
+      const failing = definePlugin({
+        name: 'failing',
+        setup(ctx) {
+          ctx.onDispose(() => calls.push('released'))
+          throw new Error('no')
         },
-      ),
-    ).rejects.toThrow('engine check failed')
-    expect(factory).not.toHaveBeenCalled()
-    expect(destroy).not.toHaveBeenCalled()
-    expect(pluginManager.get('demoRejected')?.isInited()).toBe(true)
+      })
+      await expect(manager.register(failing)).rejects.toThrow('no')
+      expect(calls).toEqual(['released'])
+      expect(manager.has('failing')).toBe(false)
+      // Its name is free again
+      await manager.register(logged('failing'))
+      expect(calls).toEqual(['released', 'failing'])
+    })
+
+    it('takes a plugin that another one registers', async () => {
+      await manager.register(
+        definePlugin({ name: 'outer', setup: () => manager.register(inner) }),
+      )
+      const inner = logged('inner')
+      await manager.register(logged('last'))
+      await manager.start()
+      expect(calls).toEqual(['inner', 'last'])
+    })
   })
 
-  it('dispose', async () => {
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {}
-    }
-    creator2.pluginName = 'demo1'
-    pluginManager.register(creator2)
-    await pluginManager.init()
-    const plugin = pluginManager.get('demo1')!
-    await plugin.dispose()
+  it('goes on after a plugin that fails, without its dependents', async () => {
+    await manager.register(logged('dependent', ['failing']))
+    await manager.register(
+      definePlugin({
+        name: 'failing',
+        async setup(ctx) {
+          ctx.onDispose(() => calls.push('released'))
+          throw new Error('no')
+        },
+      }),
+    )
+    await manager.register(logged('other'))
+    await manager.start()
+    expect(calls).toEqual(['released', 'other'])
+    expect(manager.has('failing')).toBe(false)
+    expect(manager.has('dependent')).toBe(false)
+    expect(manager.has('other')).toBe(true)
+  })
 
-    expect(pluginManager.has('demo1')).toBeFalsy()
+  it('takes every name once', async () => {
+    await manager.register(logged('a'))
+    await expect(manager.register(logged('a'))).rejects.toThrow('"a"')
+    await manager.start()
+    expect(calls).toEqual(['a'])
+  })
+
+  it('gives what a setup returned, once it is done', async () => {
+    const { promise, resolve } = deferred()
+    const plugin = definePlugin({
+      name: 'own',
+      async setup() {
+        await promise
+        return { open: () => 'opened' }
+      },
+    })
+    expect(manager.get(plugin)).toBeUndefined()
+    await manager.register(plugin)
+    const started = manager.start()
+    expect(manager.get(plugin)).toBeUndefined()
+    resolve()
+    await started
+    expect(manager.get(plugin)?.open()).toBe('opened')
+    manager.delete('own')
+    expect(manager.get(plugin)).toBeUndefined()
   })
 
   describe('release', () => {
-    const create = (name: string, config: object, meta = {}) =>
-      Object.assign(() => config, { pluginName: name, meta })
-
-    it('releases what a plugin added to its context with it', async () => {
-      const calls: string[] = []
-      const plugin = Object.assign(
-        (ctx: IPublicModelPluginContext) => {
-          ctx.onDispose(() => calls.push('created'))
-          return {
-            init: () => ctx.onDispose(() => calls.push('inited')),
-            destroy: () => void calls.push('destroy'),
-          }
-        },
-        { pluginName: 'release' },
-      )
-      await pluginManager.register(plugin, {}, { autoInit: true })
-      await pluginManager.delete('release')
-      expect(calls).toEqual(['destroy', 'inited', 'created'])
-    })
-
-    it('an override releases the old plugin only', async () => {
-      const released = vi.fn()
-      const plugin = (id: number) =>
-        Object.assign(
-          (ctx: IPublicModelPluginContext) => {
-            ctx.onDispose(() => released(id))
-            return {}
-          },
-          { pluginName: 'release' },
-        )
-      await pluginManager.register(plugin(1), {}, { autoInit: true })
-      await pluginManager.register(plugin(2), {}, { override: true })
-      expect(released.mock.calls).toEqual([[1]])
-    })
-
-    it('destroys dependents first, also after one that throws', async () => {
-      const calls: string[] = []
-      const error = vi.spyOn(console, 'error').mockImplementation(() => {})
-      const log = (id: string) => ({ destroy: () => void calls.push(id) })
-      await pluginManager.register(
-        create('dependent', log('dependent'), { dependencies: ['base'] }),
-      )
-      await pluginManager.register(create('base', log('base')))
-      await pluginManager.register(
-        create('broken', {
-          destroy() {
-            throw new Error('broken')
+    it('takes a plugin out with what it registered, the last first', async () => {
+      await manager.register(
+        definePlugin({
+          name: 'own',
+          setup(ctx) {
+            ctx.onDispose(() => calls.push('first'))
+            ctx.onDispose(() => calls.push('second'))
           },
         }),
       )
-      await pluginManager.init()
-      await pluginManager.dispose()
-      expect(calls).toEqual(['dependent', 'base'])
-      expect(pluginManager.size).toBe(0)
-      error.mockRestore()
+      await manager.start()
+      expect(manager.delete('own')).toBe(true)
+      expect(manager.delete('own')).toBe(false)
+      expect(calls).toEqual(['second', 'first'])
+      expect(manager.has('own')).toBe(false)
     })
 
-    it('a dispose during init destroys what starts after it', async () => {
-      const calls: string[] = []
-      let finish = () => {}
-      const plugin = Object.assign(
-        (ctx: IPublicModelPluginContext) => ({
-          async init() {
-            await new Promise<void>((resolve) => {
-              finish = resolve
+    it('does not set up a plugin deleted before the start', async () => {
+      await manager.register(logged('a'))
+      expect(manager.delete('a')).toBe(true)
+      await manager.start()
+      expect(calls).toEqual([])
+    })
+
+    it('releases dependents first, also after one that throws', async () => {
+      await manager.register(logged('dependent', ['base']))
+      await manager.register(logged('base'))
+      await manager.register(
+        definePlugin({
+          name: 'broken',
+          setup(ctx) {
+            ctx.onDispose(() => {
+              throw new Error('broken')
             })
-            ctx.onDispose(() => calls.push('released'))
           },
-          destroy: () => void calls.push('destroy'),
         }),
-        { pluginName: 'slow' },
       )
-      const init = vi.fn()
-      await pluginManager.register(plugin)
-      await pluginManager.register(create('next', { init }))
-      const started = pluginManager.init()
-      await pluginManager.dispose()
-      finish()
+      await manager.start()
+      calls = []
+      manager.dispose()
+      expect(calls).toEqual(['-dependent', '-base'])
+      expect(manager.has('base')).toBe(false)
+    })
+
+    it('a dispose during a setup releases what it registers later', async () => {
+      const { promise, resolve } = deferred()
+      const slow = definePlugin({
+        name: 'slow',
+        async setup(ctx) {
+          ctx.onDispose(() => calls.push('early'))
+          await promise
+          ctx.onDispose(() => calls.push('late'))
+          return {}
+        },
+      })
+      await manager.register(slow)
+      await manager.register(logged('next'))
+      const started = manager.start()
+      manager.dispose()
+      expect(calls).toEqual(['early'])
+      resolve()
       await started
-      expect(calls).toEqual(['released', 'destroy'])
-      expect(init).not.toHaveBeenCalled()
+      expect(calls).toEqual(['early', 'late'])
+      expect(manager.get(slow)).toBeUndefined()
+      // Nothing starts in a disposed engine
+      await manager.register(logged('after'))
+      expect(calls).toEqual(['early', 'late'])
     })
-  })
-
-  it('getAll', async () => {
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {}
-    }
-    creator2.pluginName = 'demo1'
-    pluginManager.register(creator2)
-    await pluginManager.init()
-
-    expect(pluginManager.getAll()).toHaveLength(1)
-  })
-
-  it('rejects a plugin without pluginName', async () => {
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {
-        name: 'xxx',
-        init: () => {},
-      }
-    }
-    await expect(pluginManager.register(creator2)).rejects.toThrow(
-      'pluginName required',
-    )
-    expect(pluginManager.get('xxx')).toBeUndefined()
-  })
-
-  it('custom plugin context', async () => {
-    const mockFn = vi.fn()
-    const mockFn2 = vi.fn()
-
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      mockFn2(ctx)
-      return {
-        init: () => mockFn('anonymous'),
-      }
-    }
-    creator2.pluginName = 'yyy'
-    config.set('enhancePluginContextHook', (originalContext) => {
-      originalContext.newProp = 1
-    })
-    await pluginManager.register(creator2)
-    const [expectedCtx] = mockFn2.mock.calls[0]
-    expect(expectedCtx).toHaveProperty('newProp')
   })
 })

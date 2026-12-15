@@ -142,9 +142,9 @@ export default class VariableBindDialog extends Component<
   }
 
   componentDidMount() {
-    this.off = this.context.event.on(
-      'common:variableBindDialog.openDialog',
-      ({ field }: { field: IPublicModelSettingField }) => {
+    this.off = this.context.events.on(
+      'variableBindDialog:open',
+      ({ field }) => {
         this.setState({ field }, () => {
           this.initCode()
           this.openDialog()

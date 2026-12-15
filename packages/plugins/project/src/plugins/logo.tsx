@@ -1,10 +1,11 @@
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import React from 'react'
 
 /** The logo at the left of the top bar, linking to `href`. */
 export function createLogoPlugin(logo: { src: string; href?: string }) {
-  const LogoPlugin = (ctx: IPublicModelPluginContext) => ({
-    init() {
+  return definePlugin({
+    name: 'LogoPlugin',
+    setup(ctx) {
       ctx.skeleton.add({
         area: 'topArea',
         type: 'Widget',
@@ -24,6 +25,4 @@ export function createLogoPlugin(logo: { src: string; href?: string }) {
       })
     },
   })
-  LogoPlugin.pluginName = 'LogoPlugin'
-  return LogoPlugin
 }

@@ -1,7 +1,7 @@
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelDocumentModel,
   IPublicModelNode,
-  IPublicModelPluginContext,
   IPublicTypeAssetsJson,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
@@ -15,8 +15,9 @@ const isComponentDocument = (doc: IPublicModelDocumentModel) =>
  * Registers every Component document of the project as a low-code component
  * of the components pane, and refreshes it when the document changes.
  */
-const LowCodeComponentsPlugin = (ctx: IPublicModelPluginContext) => ({
-  init() {
+export default definePlugin({
+  name: 'LowCodeComponentsPlugin',
+  setup(ctx) {
     const { project, material } = ctx
 
     const register = () => {
@@ -52,6 +53,7 @@ const LowCodeComponentsPlugin = (ctx: IPublicModelPluginContext) => ({
     }
 
     let timer: ReturnType<typeof setTimeout> | undefined
+    ctx.onDispose(() => clearTimeout(timer))
     const registerLater = () => {
       clearTimeout(timer)
       timer = setTimeout(register, 500)
@@ -60,8 +62,8 @@ const LowCodeComponentsPlugin = (ctx: IPublicModelPluginContext) => ({
     const watch = (doc: IPublicModelDocumentModel) => {
       if (watched.has(doc.id) || !isComponentDocument(doc)) return
       watched.add(doc.id)
-      doc.history.onChangeState(registerLater)
-      doc.onImportSchema(registerLater)
+      ctx.onDispose(doc.history.onChangeState(registerLater))
+      ctx.onDispose(doc.onImportSchema(registerLater))
     }
 
     project.onSimulatorRendererReady(() => {
@@ -74,7 +76,3 @@ const LowCodeComponentsPlugin = (ctx: IPublicModelPluginContext) => ({
     })
   },
 })
-
-LowCodeComponentsPlugin.pluginName = 'LowCodeComponentsPlugin'
-
-export default LowCodeComponentsPlugin

@@ -1,8 +1,7 @@
 import { getLocale } from '@cdlab996/lowcode-engine'
-import {
+import CodeEditor, {
   getFramework,
   insertBlockCode,
-  unsavedCode,
 } from '@cdlab996/lowcode-plugin-code-editor'
 import { createProjectPlugins } from '@cdlab996/lowcode-plugin-project'
 import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-types'
@@ -30,7 +29,7 @@ export const projectPlugins = createProjectPlugins({
     ),
     insertCode: ({ material }, root, name, code) =>
       insertBlockCode(getFramework(runtime), material, root, name, code),
-    unsavedCode: ({ project }) => unsavedCode(project),
+    unsavedCode: ({ plugins }) => plugins.get(CodeEditor)?.unsavedCode(),
   },
   logo: { src: logo },
   previewQuery: { runtime },

@@ -42,9 +42,6 @@ async function selectNode(page: Page, runtime: Runtime) {
           (item: { name: string }) => item.name === '#props',
         )
         metadata.docUrl ||= 'https://docs.example.test/'
-        group.items = group.items.filter(
-          (item: { name: string }) => item.name !== 'docUrl',
-        )
         if (!group.items.some((item: any) => item.name === 'items')) {
           group.items.push({
             name: 'items',
@@ -79,8 +76,8 @@ async function selectNode(page: Page, runtime: Runtime) {
         }
         return metadata
       },
-      1,
-      'locale-spec-items',
+      // After the groups are made, before the essentials add to them
+      100,
     )
     material.getComponentMeta(componentName).refreshMetadata()
   }, node.componentName)

@@ -1,26 +1,14 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
-import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-engine-core'
 import {
   createServices,
-  EngineConfig,
   Command as InnerCommand,
-  LowCodePluginManager,
+  PluginManager,
 } from '@cdlab996/lowcode-engine-core'
-import {
-  Command,
-  Node,
-  Plugins,
-  Project,
-  SettingField,
-} from '@cdlab996/lowcode-shell'
-import type {
-  IPublicModelPluginContext,
-  IPublicTypeNodeSchema,
-  IPublicTypePluginMeta,
-} from '@cdlab996/lowcode-types'
+import { Command, Node, Project, SettingField } from '@cdlab996/lowcode-shell'
+import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import { CommandPlugin } from '../src'
+import { historyCommands, nodeCommands } from '../src'
 
 const shellModelFactory = {
   createNode: (node: INode | null | undefined) => Node.create(node),
@@ -60,25 +48,19 @@ async function setup() {
 
   const innerCommand = new InnerCommand()
   const project = new Project(designer.project)
-  let plugins: Plugins
-  const manager = new LowCodePluginManager(new EngineConfig(), {
-    assembleApis(
-      context: ILowCodePluginContextPrivate,
-      _pluginName: string,
-      meta: IPublicTypePluginMeta,
-    ) {
-      context.project = project
-      context.plugins = plugins
-      context.command = new Command(
-        innerCommand,
-        context as IPublicModelPluginContext,
-        { commandScope: meta?.commandScope },
-        context.disposables,
-      )
-    },
+  const manager = new PluginManager((name, disposables) => {
+    const context = { project } as Record<string, unknown>
+    context.command = new Command(
+      innerCommand,
+      context as never,
+      { commandScope: name },
+      disposables,
+    )
+    return context as never
   })
-  plugins = new Plugins(manager)
-  await plugins.register(CommandPlugin, {}, { autoInit: true })
+  await manager.register(nodeCommands)
+  await manager.register(historyCommands)
+  await manager.start()
 
   project.openDocument(structuredClone(pageSchema))
   const document = project.currentDocument!
@@ -88,7 +70,7 @@ async function setup() {
   return {
     command: new Command(innerCommand),
     document,
-    plugins,
+    manager,
   }
 }
 
@@ -438,8 +420,9 @@ describe('plugin-command', () => {
     })
   })
 
-  it('unregisters its commands when the plugins are deleted', async () => {
-    await ctx.plugins.delete(CommandPlugin.pluginName)
+  it('unregisters its commands when the plugins are deleted', () => {
+    ctx.manager.delete(nodeCommands.name)
+    ctx.manager.delete(historyCommands.name)
     expect(ctx.command.listCommands()).toEqual([])
   })
 

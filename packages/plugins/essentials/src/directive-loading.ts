@@ -1,5 +1,5 @@
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicModelPluginContext,
   IPublicTypeFieldConfig,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
@@ -78,14 +78,9 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
   }
 }
 
-const directiveLoading = ({ material }: IPublicModelPluginContext) => {
-  return {
-    init() {
-      material.registerMetadataTransducer(addonCombine, 110)
-    },
-  }
-}
-
-directiveLoading.pluginName = 'register-directive-loading'
-
-export default directiveLoading
+export default definePlugin({
+  name: 'register-directive-loading',
+  setup({ material }) {
+    material.registerMetadataTransducer(addonCombine, 110)
+  },
+})

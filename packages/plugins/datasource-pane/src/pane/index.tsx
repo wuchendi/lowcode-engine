@@ -1,6 +1,5 @@
 import type { InterpretDataSourceConfig } from '@cdlab996/lowcode-protocol'
 import type {
-  IPublicApiEvent as Event,
   IPublicApiProject as Project,
   IPublicApiSetters as Setters,
 } from '@cdlab996/lowcode-types'
@@ -28,10 +27,7 @@ export interface DataSource {
   list: InterpretDataSourceConfig[]
 }
 
-const PLUGIN_NAME = 'dataSourcePane'
-
 export interface DataSourcePanePluginProps {
-  event: Event
   project: Project
   setters: Setters | null
   importPlugins?: DataSourcePaneImportPlugin[]
@@ -41,8 +37,6 @@ export interface DataSourcePanePluginProps {
 }
 
 export interface DataSourcePanePluginState {
-  /** Whether the pane is open */
-  active: boolean
   panelKey: number
   /** The document being edited */
   docId?: string
@@ -73,40 +67,22 @@ export default class DataSourcePanePlugin extends PureComponent<
   stateService = createStateService()
 
   state: DataSourcePanePluginState = {
-    active: false,
     panelKey: 1,
     docId: this.props.project.currentDocument?.id,
   }
 
-  private disposes: (() => void)[] = []
-
-  constructor(props: DataSourcePanePluginProps) {
-    super(props)
-    // The first active event does not trigger the listener
-    this.state.active = true
-  }
+  private offChangeDocument?: () => void
 
   componentDidMount() {
-    const { event, project } = this.props
     this.stateService.start()
-    this.disposes = [
-      event.on('skeleton.panel-dock.active', (pluginName: string) => {
-        if (pluginName === PLUGIN_NAME) {
-          this.setState({ active: true })
-        }
-      }),
-      event.on('skeleton.panel-dock.unactive', (pluginName: string) => {
-        if (pluginName === PLUGIN_NAME) {
-          this.setState({ active: false })
-        }
-      }),
-      project.onChangeDocument((doc) => this.setState({ docId: doc.id })),
-    ]
+    this.offChangeDocument = this.props.project.onChangeDocument((doc) =>
+      this.setState({ docId: doc.id }),
+    )
   }
 
   componentWillUnmount() {
     this.stateService.stop()
-    for (const dispose of this.disposes) dispose()
+    this.offChangeDocument?.()
   }
 
   /** Saves the data sources into the document being edited. */
@@ -132,9 +108,7 @@ export default class DataSourcePanePlugin extends PureComponent<
       onError,
       setters,
     } = this.props
-    const { active, panelKey, docId } = this.state
-
-    if (!active) return null
+    const { panelKey, docId } = this.state
 
     let schema = project.currentDocument?.exportSchema(
       IPublicEnumTransformStage.Save,

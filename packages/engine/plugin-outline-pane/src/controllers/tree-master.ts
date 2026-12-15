@@ -5,7 +5,7 @@ import type {
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
 import { EventEmitter, isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
-import type { ComponentType, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { enUS, zhCN } from '../locale'
 import { Tree } from './tree'
 import type TreeNode from './tree-node'
@@ -20,7 +20,6 @@ enum EVENT_NAMES {
 }
 
 export interface IOutlinePanelPluginContext extends IPublicModelPluginContext {
-  extraTitle?: ComponentType<{ node?: IPublicModelNode }>
   intlNode(id: string, params?: object): ReactNode
   intl(id: string, params?: object): string
 }
@@ -36,12 +35,7 @@ export class TreeMaster {
 
   event = new EventEmitter()
 
-  constructor(
-    pluginContext: IPublicModelPluginContext,
-    readonly options: {
-      extraTitle?: ComponentType<{ node?: IPublicModelNode }>
-    },
-  ) {
+  constructor(pluginContext: IPublicModelPluginContext) {
     this.setPluginContext(pluginContext)
   }
 
@@ -55,14 +49,13 @@ export class TreeMaster {
       'en-US': enUS,
       'zh-CN': zhCN,
     })
-    let _pluginContext: IOutlinePanelPluginContext = Object.assign(
+    const _pluginContext: IOutlinePanelPluginContext = Object.assign(
       pluginContext,
       {
         intl,
         intlNode,
       },
     )
-    _pluginContext.extraTitle = this.options && this.options['extraTitle']
     this.pluginContext = _pluginContext
     this.disposeEvent()
     this.initEvent()
@@ -78,7 +71,7 @@ export class TreeMaster {
 
   private initEvent() {
     let startTime: any
-    const { event, project, canvas } = this.pluginContext
+    const { events, project, canvas } = this.pluginContext
     const setExpandByActiveTracker = (target: IPublicTypeActiveTarget) => {
       const { node, detail } = target
       const tree = this.currentTree
@@ -105,7 +98,7 @@ export class TreeMaster {
       canvas.dragon?.onDragend(() => {
         const endTime: any = Date.now() / 1000
         const nodes = project.currentDocument?.selection?.getNodes()
-        event.emit('outlinePane.dragend', {
+        events.emit('outlinePane:dragend', {
           selected: nodes
             ?.map((n) => {
               if (!n) {

@@ -13,10 +13,7 @@ import React, {
   useState,
 } from 'react'
 import type { Framework } from '../../frameworks'
-import type { FunctionEventParams } from '../../frameworks/types'
 import { isFunction } from '../../utils'
-
-export type { FunctionEventParams } from '../../frameworks/types'
 
 export interface JsEditorProps {
   jsCode: string
@@ -27,19 +24,25 @@ export interface JsEditorProps {
 
 export interface JsEditorInst {
   monaco: MutableRefObject<Monaco>
-  addFunction(params: FunctionEventParams): void
+  /** Puts the cursor at a function, once the editor is there. */
   focusByFunctionName(name: string): void
 }
 
 const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
   const monacoRef = useRef<Monaco | undefined>(undefined)
   const editorRef = useRef<Editor.ICodeEditor | undefined>(undefined)
+  // The function to go to when the editor is there
+  const waitingRef = useRef<string | undefined>(undefined)
 
   const [instance] = useState<JsEditorInst>(() => ({
     monaco: monacoRef as MutableRefObject<Monaco>,
     focusByFunctionName(name: string) {
       const { current: monacoEditor } = editorRef
-      const model = monacoEditor?.getModel()
+      if (!monacoEditor) {
+        waitingRef.current = name
+        return
+      }
+      const model = monacoEditor.getModel()
       const matchedResult =
         model &&
         'findMatches' in model &&
@@ -53,22 +56,14 @@ const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
         )?.[0]
       if (matchedResult) {
         setTimeout(() => {
-          if (monacoEditor) {
-            monacoEditor.revealLineInCenter(matchedResult.range.startLineNumber)
-            monacoEditor.setPosition({
-              column: matchedResult.range.endColumn,
-              lineNumber: matchedResult.range.endLineNumber,
-            })
-            monacoEditor.focus()
-          }
+          monacoEditor.revealLineInCenter(matchedResult.range.startLineNumber)
+          monacoEditor.setPosition({
+            column: matchedResult.range.endColumn,
+            lineNumber: matchedResult.range.endLineNumber,
+          })
+          monacoEditor.focus()
         }, 100)
       }
-    },
-    addFunction(params: FunctionEventParams) {
-      const model = editorRef.current?.getModel()
-      if (!model) return
-      model.setValue(props.framework.insertFunction(model.getValue(), params))
-      params.functionName && this.focusByFunctionName(params.functionName)
     },
   }))
 
@@ -83,6 +78,10 @@ const JsEditor = forwardRef<JsEditorInst, JsEditorProps>((props, ref) => {
   const initEditor = useCallback((monaco: Monaco, editor: IEditorInstance) => {
     editorRef.current = editor as Editor.ICodeEditor
     monacoRef.current = monaco
+    if (waitingRef.current) {
+      instance.focusByFunctionName(waitingRef.current)
+      waitingRef.current = undefined
+    }
 
     monaco.typescript.typescriptDefaults.setDiagnosticsOptions({
       noSemanticValidation: false,

@@ -1,17 +1,13 @@
-import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-engine-core'
 import {
   createServices,
-  EngineConfig,
   Hotkey as InnerHotkey,
-  LowCodePluginManager,
 } from '@cdlab996/lowcode-engine-core'
 import 'designer/tests/fixtures/window'
 import { Designer } from '@cdlab996/lowcode-designer'
 import { Canvas, Logger, Project } from '@cdlab996/lowcode-shell'
-import type { IPublicApiPlugins } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import formSchema from 'designer/tests/fixtures/schema/form'
-import { builtinHotkey } from '../src/inner-plugins/builtin-hotkey'
+import { builtinHotkeys } from '../src/inner-plugins/builtin-hotkeys'
 import { shellModelFactory } from '../src/shell-model-factory'
 
 const services = createServices()
@@ -21,40 +17,22 @@ let designer: Designer
 // keyCode table: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode
 // The hotkey module works on keyCode, so key / code cannot be used yet
 describe('builtin hotkeys', () => {
-  let pluginManager: LowCodePluginManager
-  let project: any = {}
-  beforeAll(() => {
-    return new Promise((resolve, reject) => {
-      const hotkey: any = new InnerHotkey()
-      hotkey.mount(window)
-      const logger = new Logger({ level: 'warn', bizName: 'common' })
-      // The plugin keeps the canvas it gets in init(), each test has a new designer
-      const canvas: any = new Proxy(
-        {},
-        { get: (_, key) => Reflect.get(new Canvas(designer), key) },
-      )
-      const contextApiAssembler = {
-        assembleApis(context: ILowCodePluginContextPrivate) {
-          context.plugins = pluginManager as IPublicApiPlugins
-          context.hotkey = hotkey
-          context.logger = logger
-          context.project = project
-          context.canvas = canvas
-        },
-      }
-      pluginManager = new LowCodePluginManager(
-        new EngineConfig(),
-        contextApiAssembler,
-      ).toProxy()
-      pluginManager.register(builtinHotkey)
-      pluginManager.init().then(() => {
-        resolve({})
-      })
-    })
+  const hotkey: any = new InnerHotkey()
+  const project: any = {}
+  beforeAll(async () => {
+    hotkey.mount(window)
+    // The plugin keeps the canvas it gets, each test has a new designer
+    const canvas: any = new Proxy(
+      {},
+      { get: (_, key) => Reflect.get(new Canvas(designer), key) },
+    )
+    const logger = new Logger({ level: 'warn', bizName: 'common' })
+    await builtinHotkeys.setup(
+      { hotkey, logger, project, canvas } as never,
+      undefined,
+    )
   })
-  afterAll(() => {
-    pluginManager.dispose()
-  })
+  afterAll(() => hotkey.dispose())
   beforeEach(() => {
     // History sessions end on a timer: the undo / redo tests step through them
     vi.useFakeTimers()

@@ -161,6 +161,41 @@ test.describe('Event bindings', () => {
     expect(errors).toEqual([])
   })
 
+  test('opens the source at a bound function', async ({ page, runtime }) => {
+    const errors = collectErrors(page)
+    await openDesigner(page, runtime)
+    await selectNodeCalling(page, 'increase')
+    await settingsTab(page, '事件')
+    const pane = page.locator('.code-editor-pane')
+    await expect(pane).toHaveCount(0)
+    // The line the cursor is in, of the editor that is typed in
+    const line = () =>
+      page.evaluate(() => {
+        const editor = window.monaco?.editor
+          .getEditors()
+          .find((editor: any) => editor.hasTextFocus())
+        return editor
+          ?.getModel()
+          .getLineContent(editor.getPosition().lineNumber)
+      })
+
+    const row = eventRow(page, 'onClick')
+    await row.locator('.related-event-name').click()
+    await expect(pane).toBeVisible()
+    await expect.poll(line).toContain('increase(')
+
+    // A new function is added to the code first
+    await row.locator('.anticon-setting').click()
+    const dialog = page.locator('.ant-modal', { hasText: '事件绑定' })
+    await dialog.locator('.event-list .ant-menu-item').first().click()
+    await dialog.locator('.event-name-input').fill('onClickNew')
+    await dialogButton(page, '确定').click()
+    await expect(dialog).toBeHidden()
+    await expect(row.locator('.related-event-name')).toHaveText('onClickNew')
+    await expect.poll(line).toContain('onClickNew(')
+    expect(errors).toEqual([])
+  })
+
   test('binds and unbinds a component event', async ({ page, runtime }) => {
     const errors = collectErrors(page)
     await openDesigner(page, runtime)

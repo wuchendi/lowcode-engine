@@ -1,5 +1,5 @@
 import { BlockOutlined, DeleteOutlined } from '@ant-design/icons'
-import { intl as textOf } from '@cdlab996/lowcode-engine'
+import { definePlugin, intl as textOf } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelDocumentModel,
   IPublicModelNode,
@@ -115,7 +115,11 @@ function complete(
     writeCode()
     ctx.project.simulatorHost?.renderer?.rerender()
     // The source pane may have unsaved edits: they get the code too
-    ctx.event.emit('codeEditor.insertBlock', { documentId: doc.id, name, code })
+    ctx.events.emit('codeEditor:insertBlock', {
+      documentId: doc.id,
+      name,
+      code,
+    })
   }
   doc.selection.select(schema.id!)
 }
@@ -277,8 +281,9 @@ export function createBlocksPlugin(
   options?: BlocksOptions,
 ) {
   const store = createBlockStore(window.localStorage, `blocks:${runtime}`)
-  const BlocksPlugin = (ctx: IPublicModelPluginContext) => ({
-    init() {
+  return definePlugin({
+    name: 'BlocksPlugin',
+    setup(ctx) {
       ctx.material.addBuiltinComponentAction({
         name: 'saveAsBlock',
         content: {
@@ -305,7 +310,4 @@ export function createBlocksPlugin(
       ctx.project.onSimulatorRendererReady(() => pane?.enable?.())
     },
   })
-
-  BlocksPlugin.pluginName = 'BlocksPlugin'
-  return BlocksPlugin
 }

@@ -1,37 +1,23 @@
-import type { IPublicModelPluginInstance, IPublicTypePlugin } from '../model'
-import type { IPublicTypePluginRegisterOptions } from '../type/plugin-register-options'
-
-export type PluginOptionsType = string | number | boolean | object
+import type { Plugin } from '../type'
 
 export interface IPublicApiPlugins {
   /**
-   * Get what other plugins export through the plugin API
+   * Adds a plugin: to set up when the engine starts, or at once when it has
+   * started. Rejects when its name is taken, or when its setup fails.
    */
-  [key: string]: any
-
-  register(
-    pluginModel: IPublicTypePlugin,
-    options?: Record<string, PluginOptionsType>,
-    registerOptions?: IPublicTypePluginRegisterOptions,
-  ): Promise<void>
+  register(plugin: Plugin): Promise<void>
 
   /**
-   * get plugin instance by name
+   * What the setup of the plugin returned; `undefined` while it is not set up.
    */
-  get(pluginName: string): IPublicModelPluginInstance | null
+  get<Exports>(plugin: Plugin<any, Exports>): Exports | undefined
+
+  has(name: string): boolean
 
   /**
-   * get all plugin instances
+   * Removes a plugin with all it registered.
+   *
+   * @returns whether there was one
    */
-  getAll(): IPublicModelPluginInstance[]
-
-  /**
-   * check if plugin with certain name exists
-   */
-  has(pluginName: string): boolean
-
-  /**
-   * delete plugin instance by name
-   */
-  delete(pluginName: string): void
+  delete(name: string): boolean
 }

@@ -6,6 +6,7 @@ import { createContext } from 'react'
  */
 export function engineMock(engine: object = {}, locale = () => 'zh-CN') {
   return {
+    definePlugin: (plugin: object) => plugin,
     createIntl: (messages: Record<string, Record<string, string>>) => {
       const intl = (key: string, params: Record<string, unknown> = {}) =>
         messages[locale()][key].replace(/\{(\w+)\}/g, (_, name) =>

@@ -25,10 +25,9 @@ import DataSourcePanePlugin from '@cdlab996/lowcode-plugin-datasource-pane'
 const engine = createEngine({
   container,
   plugins: [
-    [
-      DataSourcePanePlugin,
-      { dataSourceTypes: [{ type: 'fetch' }, { type: 'jsonp' }] },
-    ],
+    DataSourcePanePlugin.with({
+      dataSourceTypes: [{ type: 'fetch' }, { type: 'jsonp' }],
+    }),
   ],
 })
 ```

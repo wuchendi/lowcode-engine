@@ -1,5 +1,5 @@
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import type { ProjectApis } from '@cdlab996/lowcode-plugin-project'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { Segmented } from 'antd'
 import React from 'react'
 import { intl } from '@/locale'
@@ -42,8 +42,9 @@ function RuntimeSwitch({ engine }: { engine: ProjectApis }) {
 }
 
 /** The runtime switch at the left of the top bar. */
-const RuntimeSwitchPlugin = (ctx: IPublicModelPluginContext) => ({
-  init() {
+export default definePlugin({
+  name: 'RuntimeSwitchPlugin',
+  setup(ctx) {
     ctx.skeleton.add({
       name: 'runtimeSwitch',
       area: 'topArea',
@@ -53,6 +54,3 @@ const RuntimeSwitchPlugin = (ctx: IPublicModelPluginContext) => ({
     })
   },
 })
-RuntimeSwitchPlugin.pluginName = 'RuntimeSwitchPlugin'
-
-export default RuntimeSwitchPlugin

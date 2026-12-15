@@ -25,8 +25,7 @@ export interface IPublicTypeCommandParameter {
 export interface IPublicTypeCommand {
   /**
    * Command name
-   * Naming: commandName
-   * Usage: commandScope:commandName (commandScope is defined in the plugin meta to tell commands of different plugins apart)
+   * In the plugin: `name`. To execute: `plugin:name`, after the name of the plugin
    */
   name: string
 

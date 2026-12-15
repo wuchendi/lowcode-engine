@@ -49,6 +49,7 @@
     "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*"
   },
   "devDependencies": {
+    "@cdlab996/lowcode-engine": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@types/react": "catalog:react",
@@ -57,6 +58,7 @@
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
+    "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
     "antd": "^6.7.3",
     "react": "^19.3.1"

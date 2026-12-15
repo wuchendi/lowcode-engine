@@ -78,19 +78,12 @@ export interface IPublicApiMaterial {
    * @param action
    * @example
    * ```ts
-   * import { plugins } from '@cdlab996/lowcode-engine';
-   * import { IPublicModelPluginContext } from '@cdlab996/lowcode-types';
-   *
-   * const removeCopyAction = (ctx: IPublicModelPluginContext) => {
-   *   return {
-   *     async init() {
-   *       const { removeBuiltinComponentAction } = ctx.material;
-   *       removeBuiltinComponentAction('copy');
-   *     }
-   *   }
-   * };
-   * removeCopyAction.pluginName = 'removeCopyAction';
-   * await plugins.register(removeCopyAction);
+   * definePlugin({
+   *   name: 'removeCopyAction',
+   *   setup(ctx) {
+   *     ctx.material.removeBuiltinComponentAction('copy')
+   *   },
+   * })
    * ```
    */
   addBuiltinComponentAction(

@@ -44,8 +44,7 @@
     "@vue/reactivity": "catalog:shared",
     "classnames": "catalog:shared",
     "intl-messageformat": "catalog:shared",
-    "lodash": "catalog:shared",
-    "semver": "catalog:shared"
+    "lodash": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
@@ -54,7 +53,6 @@
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
-    "@types/semver": "catalog:shared",
     "antd": "catalog:ui",
     "react": "catalog:react",
     "react-dom": "catalog:react",

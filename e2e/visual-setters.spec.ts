@@ -618,19 +618,13 @@ test.describe('Lists of records', () => {
       .locator('.ant-color-picker-trigger')
       .click()
     const palette = page.locator('.ant-color-picker-palette:visible')
-    // Not while the panel opens
-    await expect
-      .poll(() =>
-        palette.evaluate(
-          (element: HTMLElement) =>
-            element.getBoundingClientRect().width === element.offsetWidth,
-        ),
-      )
-      .toBe(true)
-    await palette.click({ position: { x: 40, y: 40 } })
-    await expect
-      .poll(value)
-      .toEqual([{ ...one, color: expect.stringMatching(/^#[\da-f]{6}$/) }])
+    // Again when the panel was still opening, and the click beside it
+    await expect(async () => {
+      await palette.click({ position: { x: 40, y: 40 } })
+      await expect
+        .poll(value, { timeout: 2000 })
+        .toEqual([{ ...one, color: expect.stringMatching(/^#[\da-f]{6}$/) }])
+    }).toPass()
     const { color } = (await value())[0]
     await expect(input(recordField(record, 'color'))).toHaveValue(color)
     // Closes the color panel, not the popup

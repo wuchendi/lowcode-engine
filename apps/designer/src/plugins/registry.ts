@@ -4,7 +4,6 @@
  * https://github.com/cdLab996/lowcode-engine-demo-vue?tab=readme-ov-file#-credits
  */
 
-import type { EngineOptions } from '@cdlab996/lowcode-engine'
 import CodeEditor from '@cdlab996/lowcode-plugin-code-editor'
 import CodeGenerator from '@cdlab996/lowcode-plugin-code-generator'
 // The pane of the 2.x plugin: registered here with our titles
@@ -18,22 +17,16 @@ import {
   SimulatorSelectPlugin,
   UndoRedoPlugin,
 } from '@cdlab996/lowcode-plugin-essentials'
-import Inject from '@cdlab996/lowcode-plugin-inject'
 import SchemaPlugin from '@cdlab996/lowcode-plugin-schema'
 import ZhEnPlugin from '@cdlab996/lowcode-plugin-zh-en'
 import Setters from '@cdlab996/lowcode-setters'
-import type { IPublicTypePlugin } from '@cdlab996/lowcode-types'
+import type { Plugin } from '@cdlab996/lowcode-types'
 import { intl } from '@/locale'
 import { projectPlugins } from '@/project'
 import { isVue, runtime } from '@/runtime'
 import RuntimeSwitch from './runtime-switch'
 
-const manual: [IPublicTypePlugin, object] = [
-  ManualPlugin,
-  { href: 'https://wcd.pages.dev/posts/lowcode-engine-vue-guide/' },
-]
-
-const dataSourceOptions = {
+const dataSourcePane = DataSourcePanePlugin.with({
   dataSourceTypes: [
     { type: 'fetch' },
     isVue
@@ -61,13 +54,10 @@ const dataSourceOptions = {
         }
       : { type: 'jsonp' },
   ],
-}
+})
 
 /** The plugins of the designer, in the order their panes and buttons appear. */
-export const plugins: EngineOptions['plugins'] = [
-  // Debugging support: replaces the plugins after it with injected ones
-  Inject,
-
+export const plugins: Plugin[] = [
   // Set ref-id in the advanced settings panel
   SetRefPropPlugin,
 
@@ -98,16 +88,22 @@ export const plugins: EngineOptions['plugins'] = [
   // Materials: load materials from an assets.json URL
   projectPlugins.materials,
 
-  [DataSourcePanePlugin, dataSourceOptions],
+  dataSourcePane,
 
   // The source code panel
-  [CodeEditor, { framework: runtime }],
+  CodeEditor.with({ framework: runtime }),
 
   // The schema panel
   SchemaPlugin,
 
   // The user guide (Vue runtime guide only)
-  ...(isVue ? [manual] : []),
+  ...(isVue
+    ? [
+        ManualPlugin.with({
+          href: 'https://wcd.pages.dev/posts/lowcode-engine-vue-guide/',
+        }),
+      ]
+    : []),
 
   // Canvas switching
   SimulatorSelectPlugin,
@@ -115,12 +111,11 @@ export const plugins: EngineOptions['plugins'] = [
   UndoRedoPlugin,
 
   // Generate a Vue / React project
-  [
-    CodeGenerator,
+  CodeGenerator.with(
     isVue
       ? { framework: 'vue', vue: runtime === 'vue2' ? 2 : 3 }
       : { framework: 'react' },
-  ],
+  ),
 
   // Chinese/English switching
   ZhEnPlugin,

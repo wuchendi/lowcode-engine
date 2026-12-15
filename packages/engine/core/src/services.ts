@@ -8,12 +8,12 @@ import type { EventBus } from './event-bus'
 import { createEventBus } from './event-bus'
 import { Host } from './host'
 import { Hotkey } from './hotkey'
-import type { ILowCodePluginManager } from './plugin'
+import type { PluginManager } from './plugin'
 import { Setters } from './setters'
 import { FocusTracker } from './utils/focus-tracker'
 
 export const ConfigToken = createToken<EngineConfig>('config')
-/** The events of the engine and, prefixed, those of its plugins */
+/** The events of the engine, and those of its plugins (`owner:event`) */
 export const EventsToken = createToken<EventBus>('events')
 export const HostToken = createToken<Host>('host')
 export const AssetsToken = createToken<Assets>('assets')
@@ -24,7 +24,7 @@ export const FocusToken = createToken<FocusTracker>('focus')
 export const TransactionsToken = createToken<TransactionManager>('transactions')
 
 /** Provided by the engine, which assembles the plugins' APIs */
-export const PluginsToken = createToken<ILowCodePluginManager>('plugins')
+export const PluginsToken = createToken<PluginManager>('plugins')
 /** The APIs a plugin gets, for the code of the engine that runs callbacks */
 export const PluginContextToken =
   createToken<IPublicModelPluginContext>('pluginContext')

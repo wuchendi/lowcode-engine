@@ -37,6 +37,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-engine-core": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
     "classnames": "catalog:shared"
@@ -44,7 +45,6 @@
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-designer": "workspace:*",
-    "@cdlab996/lowcode-engine-core": "workspace:*",
     "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@tsdown/css": "catalog:dev",

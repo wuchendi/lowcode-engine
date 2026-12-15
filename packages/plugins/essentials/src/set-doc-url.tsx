@@ -1,5 +1,5 @@
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicModelPluginContext,
   IPublicTypeFieldConfig,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
@@ -78,16 +78,10 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
   }
 }
 
-// Standalone plugin that registers addonCombine as a metadata transducer (priority 110),
-// adding the docUrl field to the props group of every non-root component.
-const registerDocProp = ({ material }: IPublicModelPluginContext) => {
-  return {
-    init() {
-      material.registerMetadataTransducer(addonCombine, 110)
-    },
-  }
-}
-
-registerDocProp.pluginName = 'register-doc-prop'
-
-export default registerDocProp
+/** Adds the docUrl field to the props group of every non-root component. */
+export default definePlugin({
+  name: 'register-doc-prop',
+  setup({ material }) {
+    material.registerMetadataTransducer(addonCombine, 110)
+  },
+})

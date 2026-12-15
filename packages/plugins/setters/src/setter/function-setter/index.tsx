@@ -16,8 +16,6 @@ import './index.css'
 import { intl } from '../../locale'
 import functionIcon from './function.png'
 
-const SETTER_NAME = 'function-setter'
-
 const defaultEditorOption = {
   width: '100%',
   height: '95%',
@@ -57,31 +55,10 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
 
   declare context: Engine
 
-  private emitEventName = ''
-
   private functionCode = ''
 
   state = {
     isShowDialog: false,
-  }
-
-  componentDidMount() {
-    this.emitEventName = `${SETTER_NAME}-${this.props.field.id}`
-    this.context.event.on(
-      `common:${this.emitEventName}.bindEvent`,
-      this.bindEvent,
-    )
-  }
-
-  bindEvent = (eventName: string, paramStr: string) => {
-    this.bindEventCallback(eventName, paramStr)
-  }
-
-  componentWillUnmount() {
-    this.context.event.off(
-      `common:${this.emitEventName}.bindEvent`,
-      this.bindEvent,
-    )
   }
 
   bindFunction = (isEdit = false) => {
@@ -95,15 +72,13 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
       functionName = this.parseFunctionName(value.value)
     }
 
-    this.context.event.emit(
-      'eventBindDialog.openDialog',
-      functionName || field.name,
-      this.emitEventName,
+    this.context.events.emit('eventBindDialog:open', {
+      functionName: functionName || String(field.name),
       paramStr,
       isEdit,
-      functionName || field.name,
-      { template },
-    )
+      template,
+      onBind: this.bindEventCallback,
+    })
   }
 
   openDialog = () => {
@@ -165,16 +140,6 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
     this.closeDialog()
   }
 
-  focusFunctionName = (functionName: string | undefined) => {
-    this.context.skeleton.showPanel('codeEditor')
-
-    setTimeout(() => {
-      this.context.event.emit('codeEditor.focusByFunction', {
-        functionName,
-      })
-    }, 300)
-  }
-
   /**
    * Render the bound function
    */
@@ -186,7 +151,12 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
         <img className="funtion-icon" src={functionIcon} />
         <span
           className="function-name"
-          onClick={() => this.focusFunctionName(functionName)}
+          onClick={() => {
+            if (!functionName) return
+            this.context.events.emit('codeEditor:showFunction', {
+              functionName,
+            })
+          }}
         >
           {functionName}
         </span>
@@ -219,7 +189,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
     )
   }
 
-  bindEventCallback = (eventName: string, paramStr: string) => {
+  bindEventCallback = (eventName: string, paramStr?: string) => {
     const { onChange } = this.props
 
     onChange({

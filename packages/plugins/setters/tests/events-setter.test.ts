@@ -7,27 +7,24 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const engineLocale = vi.hoisted(() => ({ current: 'zh-CN' }))
 
-const event = await vi.hoisted(async () => {
-  const { EventEmitter } = await import('node:events')
-  const bus = new EventEmitter()
-  return {
-    on: (name: string, listener: (...args: unknown[]) => void) =>
-      bus.on(name, listener),
-    off: (name: string, listener: (...args: unknown[]) => void) =>
-      bus.off(name, listener),
-    emit: (name: string, ...args: unknown[]) =>
-      bus.emit(`common:${name}`, ...args),
-  }
-})
+/** The binding the setter asked the dialog for last. */
+const dialog = vi.hoisted(() => ({
+  binding: undefined as
+    | undefined
+    | { onBind(functionName: string, paramStr?: string): void },
+}))
 
 // The engine resolves i18n data for its active locale
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const { engineMock } = await import('./engine-mock')
   return engineMock(
     {
-      event,
+      events: {
+        emit: (name: string, data: typeof dialog.binding) => {
+          if (name === 'eventBindDialog:open') dialog.binding = data
+        },
+      },
       project: { exportSchema: () => ({ componentsTree: [{}] }) },
-      skeleton: { showPanel() {} },
     },
     () => engineLocale.current,
   )
@@ -162,7 +159,7 @@ describe('EventsSetter bound events', () => {
     act(() => item.click())
     // The menu opens the bind dialog, the row appears once the dialog binds
     act(() => {
-      event.emit('event-setter.bindEvent', 'handleClick', undefined, 'onClick')
+      dialog.binding!.onBind('handleClick')
     })
     const row = container.querySelector('.event-table tbody .event-cell')
     expect(row?.textContent).toContain('onClick')
@@ -171,6 +168,22 @@ describe('EventsSetter bound events', () => {
     expect(table).not.toMatch(/[\u4e00-\u9fff]/)
   })
 })
+
+/** Chooses an event of the menu and a method in the dialog. */
+function bind(
+  container: HTMLElement,
+  name: string,
+  ...args: [functionName: string, paramStr?: string]
+) {
+  act(() =>
+    container.querySelector<HTMLInputElement>('input[type="radio"]')!.click(),
+  )
+  const item = [
+    ...container.querySelectorAll<HTMLElement>('.event-menu-item'),
+  ].find((item) => item.textContent?.includes(name))!
+  act(() => item.click())
+  act(() => dialog.binding!.onBind(...args))
+}
 
 const fn = (value: string) => ({ type: 'JSFunction', value })
 const setterForm = (name: string, paramStr = '') =>
@@ -279,13 +292,11 @@ describe('EventsSetter bound events', () => {
 
   it('writes only the event prop when binding', () => {
     engineLocale.current = 'en-US'
-    const { rows, setPropValue, clearPropValue } = renderSetter(
+    const { container, rows, setPropValue, clearPropValue } = renderSetter(
       componentEvents,
       {},
     )
-    act(() => {
-      event.emit('event-setter.bindEvent', 'handleClick', '{ a: 1 }', 'onClick')
-    })
+    bind(container, 'onClick', 'handleClick', '{ a: 1 }')
     expect(setPropValue.mock.calls).toEqual([
       ['onClick', fn(setterForm('handleClick', '{ a: 1 }'))],
     ])
@@ -335,11 +346,9 @@ describe('EventsSetter root lifecycles', () => {
   it('writes the lifecycle, not a prop, when binding it', () => {
     engineLocale.current = 'en-US'
     const created = fn('function () { this.init() }')
-    const { rows, clearPropValue, setPropValue, setExtraPropValue } =
+    const { container, rows, clearPropValue, setPropValue, setExtraPropValue } =
       renderSetter(lifeCycleEvents, {}, { lifeCycles: { created } })
-    act(() => {
-      event.emit('event-setter.bindEvent', 'load', undefined, 'mounted')
-    })
+    bind(container, 'mounted', 'load')
     expect(setExtraPropValue.mock.calls).toEqual([
       ['lifeCycles', { created, mounted: fn(setterForm('load')) }],
     ])

@@ -2,6 +2,7 @@ import './tailwind.css'
 import type { Engine } from '@cdlab996/lowcode-engine'
 import { createEngine } from '@cdlab996/lowcode-engine'
 import { setMonacoLoader } from '@cdlab996/lowcode-plugin-base-monaco-editor'
+import { injectPlugins } from '@cdlab996/lowcode-plugin-inject'
 import { setupDesignerEnvironment } from '@cdlab996/lowcode-vue3/designer'
 import { plugins } from './plugins/registry'
 import { isVue, runtimeFiles } from './runtime'
@@ -37,7 +38,8 @@ const engine = createEngine({
     device,
     simulatorUrl: runtimeFiles.simulator,
   },
-  plugins,
+  // Debugging support: `?debug` puts injected plugins into the list
+  plugins: await injectPlugins(plugins),
 })
 // For the console, and the E2E checks
 window.lowcodeEngine = engine

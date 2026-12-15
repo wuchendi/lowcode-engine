@@ -1,5 +1,5 @@
 import { DatabaseOutlined } from '@ant-design/icons'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import enUS from './locale/en-US.json'
 import zhCN from './locale/zh-CN.json'
 import DataSourcePanePlugin from './pane'
@@ -10,69 +10,37 @@ export interface Options {
   dataSourceTypes: DataSourceType[]
 }
 
-const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
-  return {
-    width: 300,
-    // Plugin dependencies (array of plugin names)
-    dep: [],
-    // Data and methods exposed by the plugin
-    exports() {
-      return {}
-    },
-    // Plugin init function, called right after the engine initializes
-    init() {
-      const schemaDock = ctx.skeleton.add({
-        area: 'leftArea',
-        name: 'dataSourcePane',
-        type: 'PanelDock',
-        props: {
-          icon: <DatabaseOutlined />,
-          description: {
-            type: 'i18n',
-            'zh-CN': zhCN.DataSources,
-            'en-US': enUS.DataSources,
-          },
+export default definePlugin({
+  name: 'DataSourcePane',
+  setup(ctx, options: Options) {
+    const schemaDock = ctx.skeleton.add({
+      area: 'leftArea',
+      name: 'dataSourcePane',
+      type: 'PanelDock',
+      props: {
+        icon: <DatabaseOutlined />,
+        description: {
+          type: 'i18n',
+          'zh-CN': zhCN.DataSources,
+          'en-US': enUS.DataSources,
         },
-        panelProps: {
-          width: '300px',
-          // title: 'Source panel',
-        },
-        content: DataSourcePanePlugin,
-        contentProps: {
-          importPlugins: options?.importPlugins,
-          dataSourceTypes: options?.dataSourceTypes,
-          event: ctx.event,
-          project: ctx.project,
-          logger: ctx.logger,
-          setters: ctx.setters,
-        },
-      })
-
-      schemaDock && schemaDock.disable()
-      ctx.project.onSimulatorRendererReady(() => {
-        schemaDock?.enable()
-      })
-    },
-  }
-}
-
-plugin.pluginName = 'DataSourcePane'
-plugin.meta = {
-  preferenceDeclaration: {
-    title: 'Data source pane plugin preferences',
-    properties: [
-      {
-        key: 'importPlugins',
-        type: 'array',
-        description: '',
       },
-      {
-        key: 'dataSourceTypes',
-        type: 'array',
-        description: 'Data source types',
+      panelProps: {
+        width: '300px',
       },
-    ],
+      content: DataSourcePanePlugin,
+      contentProps: {
+        importPlugins: options.importPlugins,
+        dataSourceTypes: options.dataSourceTypes,
+        project: ctx.project,
+        logger: ctx.logger,
+        setters: ctx.setters,
+      },
+    })
+
+    schemaDock && schemaDock.disable()
+    ctx.project.onSimulatorRendererReady(() => {
+      schemaDock?.enable()
+    })
   },
-}
-
-export default plugin
+})

@@ -1,4 +1,4 @@
 {
   "extends": "@cdlab996/lowcode-tsconfig/engine.json",
-  "include": ["./src", "./tsdown.config.ts"]
+  "include": ["./src", "./tests/plugin-types.test.ts", "./tsdown.config.ts"]
 }

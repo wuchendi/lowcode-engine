@@ -57,9 +57,9 @@ the `storage` in use and `save(engine)`. Options: `runtime`, `assets`, `sample`,
   called `<name>` and functions whose names start with `<name>`.
   `insertCode(engine, root, name, code)` returns the page with that code (throw to
   refuse: nothing is inserted and the user sees the message); nodes and code
-  are one history step. The designer uses `insertBlockCode` and `unsavedCode`
-  of `@cdlab996/lowcode-plugin-code-editor`, which also follows the
-  `codeEditor.insertBlock` event the plugin emits.
+  are one history step. The designer uses `insertBlockCode` of
+  `@cdlab996/lowcode-plugin-code-editor` and the `unsavedCode` of that plugin,
+  which also follows the `codeEditor:insertBlock` event this one emits.
 - `preview.html?page=<route>&locale=<locale>` (plus `previewQuery`) opens
   the current page; `@cdlab996/lowcode-plugin-project/runtime` has what a
   preview page needs (storage, `findPage`, `renderPreviewNav`) without the

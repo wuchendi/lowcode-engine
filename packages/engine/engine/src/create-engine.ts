@@ -8,16 +8,16 @@ import {
   PluginContextToken,
   PluginsToken,
 } from '@cdlab996/lowcode-engine-core'
-import { CommandPlugin } from '@cdlab996/lowcode-plugin-command'
+import { historyCommands, nodeCommands } from '@cdlab996/lowcode-plugin-command'
 import { OutlinePlugin } from '@cdlab996/lowcode-plugin-outline-pane'
 import type {
   IPublicModelPluginContext,
   IPublicTypeEngineOptions,
-  IPublicTypePlugin,
+  Plugin,
 } from '@cdlab996/lowcode-types'
 import { designerAntdConfig } from '@cdlab996/lowcode-utils'
 import {
-  registerDefaults,
+  metadataDefaults,
   SkeletonToken,
   Workbench,
 } from '@cdlab996/lowcode-workbench'
@@ -31,10 +31,10 @@ import { flushSync } from 'react-dom'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
 import { EngineContext } from './context'
-import { builtinHotkey } from './inner-plugins/builtin-hotkey'
-import { componentMetaParser } from './inner-plugins/component-meta-parser'
+import { builtinHotkeys } from './inner-plugins/builtin-hotkeys'
+import { componentMetas } from './inner-plugins/component-metas'
 import { defaultContextMenu } from './inner-plugins/default-context-menu'
-import { defaultPanelRegistry } from './inner-plugins/default-panel-registry'
+import { defaultPanels } from './inner-plugins/default-panels'
 import { createEngineServices } from './services'
 
 export const version: string = VERSION_PLACEHOLDER
@@ -45,13 +45,12 @@ export interface EngineOptions {
   /** Tells the stored layouts apart when the page has several engines */
   id?: string
   config?: IPublicTypeEngineOptions
-  /** In the order their panes appear; `[plugin, options]` for one with options */
-  plugins?: (IPublicTypePlugin | [plugin: IPublicTypePlugin, options: any])[]
+  /** In the order their panes appear; `plugin.with(options)` for one with options */
+  plugins?: Plugin[]
 }
 
 /** An engine: the APIs its plugins get too, and its life. */
-export interface Engine
-  extends Omit<IPublicModelPluginContext, 'pluginEvent' | 'onDispose'> {
+export interface Engine extends Omit<IPublicModelPluginContext, 'onDispose'> {
   /** Starts the plugins and renders the workbench. */
   start(): Promise<void>
   /** Releases everything; to call at any time, also during `start()`. */
@@ -116,7 +115,6 @@ function mount(container: HTMLElement, element: ReactElement): Root {
 export function createEngine(options: EngineOptions): Engine {
   const { container, id, config = {}, plugins = [] } = options
   const services = createEngineServices(id)
-  services.get(ConfigToken).set('ENGINE_VERSION', version)
   services.get(ConfigToken).setEngineOptions(config)
 
   let root: Root | undefined
@@ -125,20 +123,21 @@ export function createEngine(options: EngineOptions): Engine {
 
   const run = async () => {
     const designer = services.get(DesignerToken)
-    const builtin: IPublicTypePlugin[] = [
+    const manager = services.get(PluginsToken)
+    const builtin: Plugin[] = [
       OutlinePlugin,
-      componentMetaParser(designer),
-      defaultPanelRegistry(designer),
-      builtinHotkey,
-      registerDefaults,
+      componentMetas(designer),
+      defaultPanels(designer),
+      builtinHotkeys,
+      metadataDefaults,
       defaultContextMenu,
-      CommandPlugin,
+      nodeCommands,
+      historyCommands,
     ]
-    for (const entry of [...builtin, ...plugins]) {
-      const [plugin, pluginOptions] = Array.isArray(entry) ? entry : [entry]
-      await engine.plugins.register(plugin, pluginOptions)
+    for (const plugin of [...builtin, ...plugins]) {
+      await manager.register(plugin)
     }
-    await services.get(PluginsToken).init()
+    await manager.start()
     if (disposing) return
 
     services.get(HostToken).mount(container)
@@ -155,8 +154,8 @@ export function createEngine(options: EngineOptions): Engine {
     )
   }
 
-  const release = async () => {
-    await services.get(PluginsToken).dispose()
+  const release = () => {
+    services.get(PluginsToken).dispose()
     root?.unmount()
     services.dispose()
   }
@@ -168,7 +167,8 @@ export function createEngine(options: EngineOptions): Engine {
       return starting
     },
     dispose() {
-      disposing ??= release()
+      // Not while a caller in a plugin or a component still runs
+      disposing ??= Promise.resolve().then(release)
       return disposing
     },
   })

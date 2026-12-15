@@ -13,7 +13,7 @@ pnpm add @cdlab996/lowcode-plugin-code-generator
 ```
 
 Peer dependencies: `antd` (`^6.7.2`), `react` (`^19.3.1`),
-`@cdlab996/lowcode-types`.
+`@cdlab996/lowcode-engine`, `@cdlab996/lowcode-types`.
 
 ## Usage
 
@@ -23,9 +23,9 @@ import CodeGenerator from '@cdlab996/lowcode-plugin-code-generator'
 
 const engine = createEngine({
   container,
-  plugins: [[CodeGenerator, { framework: 'vue', vue: 3, name: 'my-app' }]],
+  plugins: [CodeGenerator.with({ framework: 'vue', vue: 3, name: 'my-app' })],
 })
-// or: [CodeGenerator, { framework: 'react' }]
+// or: CodeGenerator.with({ framework: 'react' })
 ```
 
 | Option      | Description                                    |

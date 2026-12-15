@@ -24,13 +24,13 @@ function setup() {
 describe('TreeMaster trees', () => {
   it('has no tree without a document', () => {
     const { ctx } = setup()
-    expect(new TreeMaster(ctx, {}).currentTree).toBeNull()
+    expect(new TreeMaster(ctx).currentTree).toBeNull()
   })
 
   it('keeps one tree per document and follows the current one', () => {
     const { ctx, project } = setup()
     const docA = project.openDocument(pageSchema('rootA'))!
-    const master = new TreeMaster(ctx, {})
+    const master = new TreeMaster(ctx)
     const treeA = master.currentTree!
     expect(treeA.id).toBe(docA.id)
     expect(master.currentTree).toBe(treeA)
@@ -49,7 +49,7 @@ describe('TreeMaster trees', () => {
   it('drops the tree of a removed document', () => {
     const { ctx, project } = setup()
     const docA = project.openDocument(pageSchema('rootA'))!
-    const master = new TreeMaster(ctx, {})
+    const master = new TreeMaster(ctx)
     const treeA = master.currentTree!
     project.openDocument(pageSchema('rootB'))
     const treeB = master.currentTree!
@@ -63,7 +63,7 @@ describe('TreeMaster trees', () => {
   it('keeps the tree nodes of a document when another one imports a schema', () => {
     const { ctx, project } = setup()
     project.openDocument(pageSchema('rootA'))
-    const master = new TreeMaster(ctx, {})
+    const master = new TreeMaster(ctx)
     const treeA = master.currentTree!
     const div = treeA.root!.children![0]
 
@@ -134,13 +134,13 @@ describe('TreeMaster following the canvas', () => {
 
   it('reports the dragged components when a drag ends', () => {
     const { designer, doc, innerDoc, ctx } = withDocument()
-    const emit = vi.spyOn(ctx.event, 'emit')
+    const emit = vi.spyOn(ctx.events, 'emit')
     doc.selection.selectAll(['text1', 'card'])
     const dragObject = dragNodes(innerDoc, 'text1', 'card')
 
     designer.dragon.emitter.emit('dragstart', { dragObject })
     designer.dragon.emitter.emit('dragend', { dragObject })
-    expect(emit).toHaveBeenCalledWith('outlinePane.dragend', {
+    expect(emit).toHaveBeenCalledWith('outlinePane:dragend', {
       selected: 'Text&Card',
       time: expect.stringMatching(/^\d+\.\d{2}$/),
     })
@@ -151,7 +151,7 @@ describe('TreeMaster subscriptions', () => {
   it('subscribes once to each event source', () => {
     const { ctx, listeners } = setup()
     const before = listeners()
-    new TreeMaster(ctx, {})
+    new TreeMaster(ctx)
     const after = listeners()
     expect(after.dragstart - before.dragstart).toBe(1)
     expect(after.dragend - before.dragend).toBe(1)
@@ -163,7 +163,7 @@ describe('TreeMaster subscriptions', () => {
     const { ctx, project, listeners } = setup()
     project.openDocument(pageSchema())
     const before = listeners()
-    const master = new TreeMaster(ctx, {})
+    const master = new TreeMaster(ctx)
     master.currentTree
 
     master.purge()
@@ -172,7 +172,7 @@ describe('TreeMaster subscriptions', () => {
 
   it('releases the subscriptions of a tree when its document is removed', () => {
     const { ctx, project, listeners } = setup()
-    const master = new TreeMaster(ctx, {})
+    const master = new TreeMaster(ctx)
     const before = listeners()
     const doc = project.openDocument(pageSchema())!
     master.currentTree

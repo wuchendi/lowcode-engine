@@ -1,9 +1,9 @@
 import type {
+  Events,
   IPublicApiCanvas,
   IPublicApiCommand,
   IPublicApiCommon,
   IPublicApiCommonUI,
-  IPublicApiEvent,
   IPublicApiHotkey,
   IPublicApiLogger,
   IPublicApiMaterial,
@@ -41,10 +41,9 @@ export interface IPublicModelPluginContext {
   get material(): IPublicApiMaterial
 
   /**
-   * event API
-   * this event works globally, can be used between plugins and engine.
+   * The events between the plugins of the engine
    */
-  get event(): IPublicApiEvent
+  get events(): Events
 
   /**
    * project API
@@ -67,11 +66,6 @@ export interface IPublicModelPluginContext {
   get logger(): IPublicApiLogger
 
   /**
-   * this event works within current plugin, on an emit locally.
-   */
-  get pluginEvent(): IPublicApiEvent
-
-  /**
    * canvas API
    */
   get canvas(): IPublicApiCanvas
@@ -84,8 +78,8 @@ export interface IPublicModelPluginContext {
   get command(): IPublicApiCommand
 
   /**
-   * Runs `release` when the plugin is destroyed. What it registers through
-   * `event`, `hotkey`, `command` and `skeleton` is released without it.
+   * Runs `release` when the plugin is removed or the engine disposed. What was
+   * registered through the context is released without it.
    */
   onDispose(release: () => void): void
 }

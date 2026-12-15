@@ -36,12 +36,12 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-engine-core": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*"
   },
   "devDependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",
-    "@cdlab996/lowcode-engine-core": "workspace:*",
     "@cdlab996/lowcode-shell": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "tsdown": "catalog:dev"

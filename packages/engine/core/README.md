@@ -4,7 +4,7 @@ Services of the LowCode Engine. `createServices()` builds a container with
 the configuration (`ConfigToken`), the event bus (`EventsToken`), the assets
 (`AssetsToken`), hotkeys (`HotkeyToken`), commands (`CommandToken`) and
 the setter registry (`SettersToken`); each engine has its own. Also the plugin
-manager (`LowCodePluginManager`), intl (`globalLocale`) and shared widgets.
+manager (`PluginManager`), intl (`globalLocale`) and shared widgets.
 Internal to the engine: applications use
 [`@cdlab996/lowcode-engine`](../engine) and its public API.
 

@@ -1,8 +1,10 @@
 # @cdlab996/lowcode-plugin-command
 
-Built-in commands of the LowCode Engine: `CommandPlugin` registers the node
-commands and the history commands (scope `common`). The engine registers it
-at startup, so applications do not install it themselves.
+Built-in commands of the LowCode Engine: `nodeCommands` (`node:add`,
+`node:move`, `node:remove`, `node:update`, `node:updateProps`,
+`node:removeProps`) and
+`historyCommands` (`history:undo`, `history:redo`). The engine registers both
+plugins at startup, so applications do not install them themselves.
 
 ```bash
 pnpm add @cdlab996/lowcode-plugin-command
@@ -12,7 +14,7 @@ No peer dependencies.
 
 ## Entries
 
-- `.`: `CommandPlugin` (also the default export)
+- `.`: `nodeCommands`, `historyCommands`
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).
 

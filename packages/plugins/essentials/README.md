@@ -36,7 +36,7 @@ const engine = createEngine({
   container,
   plugins: [
     UndoRedoPlugin,
-    [ManualPlugin, { href: 'https://example.com/guide' }],
+    ManualPlugin.with({ href: 'https://example.com/guide' }),
   ],
 })
 ```

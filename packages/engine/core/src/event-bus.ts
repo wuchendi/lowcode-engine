@@ -1,10 +1,14 @@
-import type { IPublicApiEvent } from '@cdlab996/lowcode-types'
 import { EventEmitter, Logger } from '@cdlab996/lowcode-utils'
 
 const logger = new Logger({ level: 'warn', bizName: 'event-bus' })
 const moduleLogger = new Logger({ level: 'warn', bizName: 'module-event-bus' })
 
-export interface IEventBus extends IPublicApiEvent {
+export interface IEventBus {
+  on(event: string, listener: (...args: any[]) => void): () => void
+  /** Like `on`, before the other listeners */
+  prependListener(event: string, listener: (...args: any[]) => void): () => void
+  off(event: string, listener: (...args: any[]) => void): void
+  emit(event: string, ...args: any[]): void
   removeListener(
     event: string | symbol,
     listener: (...args: any[]) => void,
