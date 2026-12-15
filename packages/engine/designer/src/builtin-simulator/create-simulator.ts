@@ -1,6 +1,5 @@
 import { PluginContextToken } from '@cdlab996/lowcode-engine-core'
-import type { CanvasHost } from '@cdlab996/lowcode-shared/canvas'
-import type { AssetList } from '@cdlab996/lowcode-utils'
+import type { AssetList } from '@cdlab996/lowcode-protocol'
 import {
   AssetLevel,
   AssetLevels,
@@ -9,7 +8,8 @@ import {
   isAssetBundle,
   isAssetItem,
   isCSSUrl,
-} from '@cdlab996/lowcode-utils'
+} from '@cdlab996/lowcode-protocol'
+import type { CanvasHost } from '@cdlab996/lowcode-shared/canvas'
 import type { BuiltinSimulatorHost } from './host'
 
 /** Writes the document of the frame; resolves when it has loaded. */

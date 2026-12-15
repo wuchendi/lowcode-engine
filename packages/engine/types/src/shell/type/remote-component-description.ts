@@ -1,4 +1,4 @@
-import type { Asset } from '../../assets'
+import type { Asset } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypeComponentMetadata, IPublicTypeReference } from './'
 
 /**

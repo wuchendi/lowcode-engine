@@ -4,6 +4,7 @@ import { AssetsToken } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiMaterial,
   IPublicModelComponentMeta,
+  IPublicTypeAssetsJson,
   IPublicTypeComponentAction,
   IPublicTypeComponentMetadata,
   IPublicTypeContextMenuAction,
@@ -12,7 +13,6 @@ import type {
   IPublicTypeMetadataTransducer,
   IPublicTypeNpmInfo,
 } from '@cdlab996/lowcode-types'
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
 import type { ComponentType } from 'react'
 import { ComponentMeta as ShellComponentMeta } from '../model'
 import { designerSymbol } from '../symbols'

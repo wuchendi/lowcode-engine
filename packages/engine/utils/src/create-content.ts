@@ -1,6 +1,6 @@
+import { isReactComponent } from '@cdlab996/lowcode-shared/react'
 import type { ComponentType, ReactNode } from 'react'
 import { cloneElement, createElement, isValidElement } from 'react'
-import { isReactComponent } from './is-react'
 
 export function createContent(
   content: ReactNode | ComponentType<any>,

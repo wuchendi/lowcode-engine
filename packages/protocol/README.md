@@ -26,6 +26,8 @@ No peer dependencies.
   `DataSourceRequestHandlers`, `RuntimeDataSourceStatus`, ...)
 - i18n message lookup (`getI18nMessage`; formatting is up to the renderer)
 - asset loading in the browser (`AssetLoader`, `loadScript`, `evaluateScript`)
+  and the lookup of components in the loaded libraries (`findComponent`,
+  `getSubComponent`, `componentSchemaOf`)
 
 `./data-source`: the data source core alone (`createDataSourceManager`,
 `request`, `jsonp`, `buildUrl`, `RequestError`, `Response` and the types),

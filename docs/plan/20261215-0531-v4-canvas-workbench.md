@@ -158,6 +158,8 @@ committed on its own.
 3. **React renderer without `utils`**, duplicated helpers merged.
    → verify: no `utils` source in the React bundles; their size is recorded
    before and after.
+   Result: no source of `utils` is left. `react.js` 79,267 → 72,150 bytes,
+   `react-simulator.js` 97,161 → 89,931 bytes (from the start of the phase).
 4. **Host split.**
    → verify: the present host tests pass against the modules; new unit tests
    for the drop geometry (row, inline, empty container, edge, locked, nested).

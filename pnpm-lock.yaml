@@ -493,6 +493,9 @@ importers:
 
   packages/engine/core:
     dependencies:
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-shared':
         specifier: workspace:*
         version: link:../../shared
@@ -557,6 +560,9 @@ importers:
       '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
         version: link:../core
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-shared':
         specifier: workspace:*
         version: link:../../shared
@@ -756,12 +762,12 @@ importers:
       '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
         version: link:../core
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../utils
     devDependencies:
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
@@ -883,6 +889,12 @@ importers:
 
   packages/engine/utils:
     dependencies:
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
@@ -1419,9 +1431,6 @@ importers:
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../../engine/utils
       '@types/lodash':
         specifier: catalog:shared
         version: 4.17.28
@@ -1641,12 +1650,6 @@ importers:
       '@cdlab996/lowcode-shared':
         specifier: workspace:*
         version: link:../../shared
-      '@cdlab996/lowcode-types':
-        specifier: workspace:*
-        version: link:../../engine/types
-      '@cdlab996/lowcode-utils':
-        specifier: workspace:*
-        version: link:../../engine/utils
       '@vue/reactivity':
         specifier: catalog:shared
         version: 3.5.47

@@ -18,7 +18,7 @@ Peer dependencies: `react` ^19.3.1, `react-dom` ^19.3.1.
 
 | Entry                          | Content                                                     |
 | ------------------------------ | ----------------------------------------------------------- |
-| `.`                            | `Renderer`                                                  |
+| `.`                            | `Renderer`, `buildComponents`, `appAdapter`                 |
 | `./simulator`                  | the designer canvas                                         |
 | `./index.css`                  | canvas styles                                               |
 | `dist/js/react.js`             | UMD bundle of `.` as `window.LowCodeReact`                  |
@@ -31,8 +31,7 @@ globals.
 ## Usage
 
 ```ts
-import { Renderer } from '@cdlab996/lowcode-react'
-import { buildComponents } from '@cdlab996/lowcode-utils'
+import { buildComponents, Renderer } from '@cdlab996/lowcode-react'
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -50,7 +49,7 @@ createRoot(document.getElementById('app')!).render(
 ```
 
 `buildComponents` reads the libraries from `window`, so load the material
-scripts first (`AssetLoader` of `@cdlab996/lowcode-utils`).
+scripts first (`AssetLoader` of `@cdlab996/lowcode-protocol`).
 [`apps/designer/src/preview/react.ts`](../../../apps/designer/src/preview/react.ts)
 is a complete preview page.
 

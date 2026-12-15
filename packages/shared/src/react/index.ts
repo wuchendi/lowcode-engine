@@ -2,6 +2,9 @@ import { ReactiveEffect } from '@vue/reactivity'
 import type { ComponentClass, FunctionComponent } from 'react'
 import { Component, memo, useEffect, useReducer, useRef } from 'react'
 import { queueJob } from '../scheduler'
+import { isReactClass } from './component-type'
+
+export { acceptsRef, isReactClass, isReactComponent } from './component-type'
 
 const EFFECT = Symbol('effect')
 const OBSERVED = Symbol('observed')
@@ -39,10 +42,6 @@ function shallowEqual(a: any, b: any): boolean {
   return keys.every(
     (k) => Object.prototype.hasOwnProperty.call(b, k) && Object.is(a[k], b[k]),
   )
-}
-
-function isClassComponent(c: any): c is ComponentClass {
-  return typeof c === 'function' && !!c.prototype?.isReactComponent
 }
 
 /**
@@ -127,7 +126,7 @@ export function observer<P extends object>(
   component: FunctionComponent<P>,
 ): FunctionComponent<P>
 export function observer(component: any): any {
-  return isClassComponent(component)
+  return isReactClass(component)
     ? observeClass(component)
     : observeFunction(component)
 }

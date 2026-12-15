@@ -7,25 +7,14 @@ import { buildComponents } from './build-components'
 import { lowCodeComponent } from './lowcode-component'
 import { Renderer } from './renderer'
 
-const NATIVE_TAG = /^[a-z][a-z0-9-]*$/
-
 /** Vue to `createApp` of `@cdlab996/lowcode-renderer-core`. */
 export const appAdapter: AppAdapter<VueComponent> = {
-  buildComponents(libraryMap, map, lowCode) {
-    const items: Record<string, unknown> = {}
-    for (const [name, item] of Object.entries(map)) {
-      // Entries without a package: native tags render as such
-      items[name] =
-        NATIVE_TAG.test(name) && !(item as { package?: string }).package
-          ? { componentName: name, package: name }
-          : item
-    }
-    return buildComponents(
+  buildComponents: (libraryMap, map, lowCode) =>
+    buildComponents(
       libraryMap,
-      items as Record<string, ComponentsMapItem>,
+      map as Record<string, ComponentsMapItem>,
       lowCode as (schema: IPublicTypeComponentSchema) => VueComponent,
-    )
-  },
+    ),
   lowCodeComponent: (schema, context) =>
     lowCodeComponent(schema as IPublicTypeComponentSchema, context),
   mount(el, props) {

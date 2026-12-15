@@ -1,4 +1,9 @@
-import { isESModule, isObject } from '@cdlab996/lowcode-protocol'
+import {
+  componentSchemaOf,
+  findComponent,
+  isObject,
+} from '@cdlab996/lowcode-protocol'
+import { isNativeTag } from '@cdlab996/lowcode-renderer-core'
 import type {
   IPublicTypeComponentSchema,
   IPublicTypeNpmInfo,
@@ -9,100 +14,17 @@ import { getAdapter } from '../adapter'
 export type ComponentsMapItem =
   IPublicTypeNpmInfo | VueComponent | IPublicTypeComponentSchema
 
-export function isComponentSchema(
-  val: unknown,
-): val is IPublicTypeComponentSchema {
-  return isObject(val) && val.componentName === 'Component'
-}
-
-/**
- * The Component root of a component-map entry: the root itself, or the first
- * root of a project schema (the `schema` of a `devMode: 'lowCode'` component
- * in the engine assets).
- */
-export function componentSchemaOf(
-  val: unknown,
-): IPublicTypeComponentSchema | undefined {
-  // `{ devMode: 'lowCode', componentName }` is a componentsMap entry, not a schema
-  if (isComponentSchema(val)) return 'devMode' in val ? undefined : val
-  const tree = isObject(val) ? val.componentsTree : undefined
-  const root = Array.isArray(tree) ? tree[0] : undefined
-  return isComponentSchema(root) ? root : undefined
-}
-
-/** A lower-case name without a library is a native tag. */
-const NATIVE_TAG = /^[a-z][a-z0-9-]*$/
-
 const nativeTags = new Map<string, VueComponent>()
 
 /** The component of a native tag, `undefined` for other names. */
 export function nativeTag(name: string): VueComponent | undefined {
-  if (!NATIVE_TAG.test(name)) return undefined
+  if (!isNativeTag(name)) return undefined
   let component = nativeTags.get(name)
   if (!component) {
     component = getAdapter().wrapTag(name)
     nativeTags.set(name, component)
   }
   return component
-}
-
-export function accessLibrary(library: string | Record<string, unknown>) {
-  if (typeof library !== 'string') {
-    return library
-  }
-  const found = (window as unknown as Record<string, unknown>)[library]
-  if (found) return found
-  return nativeTag(library)
-}
-
-export function getSubComponent(library: any, paths: string[]) {
-  const l = paths.length
-  if (l < 1 || !library) {
-    return library
-  }
-  let i = 0
-  let component: any
-  while (i < l) {
-    const key = paths[i]!
-    let ex: unknown
-    try {
-      component = library[key]
-    } catch (e) {
-      ex = e
-      component = null
-    }
-    if (i === 0 && component == null && key === 'default') {
-      if (ex) {
-        return l === 1 ? library : null
-      }
-      component = library
-    } else if (component == null) {
-      return null
-    }
-    library = component
-    i++
-  }
-  return component
-}
-
-export function findComponent(
-  libraryMap: Record<string, string>,
-  componentName: string,
-  npm?: IPublicTypeNpmInfo,
-) {
-  if (!npm) {
-    return accessLibrary(componentName)
-  }
-  const exportName = npm.exportName || npm.componentName || componentName
-  const libraryName = libraryMap[npm.package] || exportName
-  const library = accessLibrary(libraryName)
-  const paths = npm.exportName && npm.subName ? npm.subName.split('.') : []
-  if (npm.destructuring) {
-    paths.unshift(exportName)
-  } else if (isESModule(library)) {
-    paths.unshift('default')
-  }
-  return getSubComponent(library, paths)
 }
 
 /**
@@ -136,7 +58,7 @@ export function buildComponents(
     const schema = componentSchemaOf(component)
     if (schema) {
       if (createComponent) {
-        const created = createComponent(schema)
+        const created = createComponent(schema as IPublicTypeComponentSchema)
         if (created) components[componentName] = created
       }
     } else if (adapter.isComponent(component)) {

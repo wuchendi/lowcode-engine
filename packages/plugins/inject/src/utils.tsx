@@ -1,6 +1,5 @@
-import { jsonp } from '@cdlab996/lowcode-protocol'
+import { findComponent, jsonp } from '@cdlab996/lowcode-protocol'
 import type { IPublicTypePackage } from '@cdlab996/lowcode-types'
-import { buildComponents } from '@cdlab996/lowcode-utils'
 import { pascal } from 'case'
 import queryString from 'query-string'
 import { matchesInjectedResource, matchesInjectUrl } from './filter'
@@ -310,12 +309,11 @@ export async function injectComponents(
       componentsMap[item.componentName] = item.npm
     })
   })
-  const injectedComponentsForRenderer = await buildComponents(
-    libraryMap,
-    componentsMap,
-    // componentsMap only holds npm infos, so no schema component is created
-    () => null,
-  )
+  const injectedComponentsForRenderer = {}
+  Object.keys(componentsMap).forEach((name) => {
+    const component = findComponent(libraryMap, name, componentsMap[name])
+    if (component) injectedComponentsForRenderer[name] = component
+  })
   if (Object.keys(injectedComponents).length > 0) {
     notifyInjected(
       'injectedComponents',

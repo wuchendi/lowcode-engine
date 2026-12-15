@@ -40,7 +40,7 @@ export interface AssetItem {
 export interface AssetBundle {
   type: typeof AssetType.Bundle
   level?: AssetLevel
-  assets?: Asset | AssetList | null
+  assets?: Asset | null
 }
 
 export type AssetList = Array<Asset | undefined | null>
@@ -54,6 +54,13 @@ export function isAssetItem(obj: unknown): obj is AssetItem {
 
 export function isAssetBundle(obj: unknown): obj is AssetBundle {
   return isObject(obj) && obj.type === AssetType.Bundle
+}
+
+export function assetBundle(
+  assets?: Asset | null,
+  level?: AssetLevel,
+): AssetBundle | null {
+  return assets ? { type: AssetType.Bundle, assets, level } : null
 }
 
 export function assetItem(
@@ -217,6 +224,14 @@ export class StylePoint {
   }
 }
 
+/** A package whose global may be a promise of the library. */
+export interface AsyncLibrary {
+  library: string
+  async?: boolean
+  exportMode?: 'functionCall'
+  exportSourceLibrary?: string
+}
+
 export class AssetLoader {
   async load(asset: Asset) {
     const styles: AssetBuckets = {}
@@ -244,8 +259,8 @@ export class AssetLoader {
       ),
     )
     await Promise.all(
-      scriptQueue.map(({ content, type }) =>
-        this.loadScript(content, type === AssetType.JSUrl),
+      scriptQueue.map(({ content, type, scriptType }) =>
+        this.loadScript(content, type === AssetType.JSUrl, scriptType),
       ),
     )
   }
@@ -274,32 +289,34 @@ export class AssetLoader {
     return isUrl ? point.applyUrl(content) : point.applyText(content)
   }
 
-  private loadScript(content: string | undefined | null, isUrl?: boolean) {
+  private loadScript(
+    content: string | undefined | null,
+    isUrl?: boolean,
+    scriptType?: string,
+  ) {
     if (!content) {
       return
     }
-    return isUrl ? load(content) : evaluate(content)
+    return isUrl ? load(content, scriptType) : evaluate(content, scriptType)
   }
 
-  async loadAsyncLibrary(
-    asyncLibraryMap: Record<string, { async?: boolean; library: string }>,
-  ) {
-    const globals = window as unknown as Record<string, unknown>
-    const promiseList: unknown[] = []
-    const libraryKeyList: string[] = []
-    for (const key in asyncLibraryMap) {
-      if (asyncLibraryMap[key].async) {
-        promiseList.push(globals[asyncLibraryMap[key].library])
-        libraryKeyList.push(asyncLibraryMap[key].library)
-      }
-    }
-    await Promise.all(promiseList).then((mods) => {
-      if (mods.length > 0) {
-        mods.map((item, index) => {
-          globals[libraryKeyList[index]] = item
-          return item
-        })
-      }
-    })
+  /**
+   * Waits for the libraries whose global is a promise, and puts each in its
+   * place: the module, or what it returns for `exportMode: 'functionCall'`.
+   */
+  async loadAsyncLibrary(libraries: Record<string, AsyncLibrary>) {
+    const globals = window as unknown as Record<string, any>
+    await Promise.all(
+      Object.values(libraries)
+        .filter((item) => item.async)
+        .map(async ({ library, exportMode, exportSourceLibrary }) => {
+          const module = await globals[library]
+          // Another source library makes it from a script of the canvas
+          const called =
+            exportMode === 'functionCall' &&
+            (exportSourceLibrary == null || exportSourceLibrary === library)
+          globals[library] = called ? module() : module
+        }),
+    )
   }
 }

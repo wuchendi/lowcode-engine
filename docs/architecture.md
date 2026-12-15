@@ -61,21 +61,21 @@ the root read its `globals` Vite plugin); `create-lowcode` stands alone.
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `protocol`                           | —                                                                                                                                            |
 | `types`                              | protocol                                                                                                                                     |
-| `utils`                              | types                                                                                                                                        |
-| `engine-core`                        | shared, types, utils                                                                                                                         |
-| `designer`                           | engine-core, shared, types, utils                                                                                                            |
+| `utils`                              | protocol, shared, types                                                                                                                      |
+| `engine-core`                        | protocol, shared, types, utils                                                                                                               |
+| `designer`                           | engine-core, protocol, shared, types, utils                                                                                                  |
 | `editor-skeleton`                    | designer, engine-core, shared, types, utils                                                                                                  |
 | `shell`                              | designer, engine-core, editor-skeleton, shared, types, utils                                                                                 |
 | `plugin-command`                     | types, utils                                                                                                                                 |
-| `plugin-designer`                    | designer, engine-core, types, utils                                                                                                          |
+| `plugin-designer`                    | designer, engine-core, protocol, types                                                                                                       |
 | `plugin-outline-pane`                | types, utils                                                                                                                                 |
 | `engine`                             | designer, engine-core, editor-skeleton, plugin-command, plugin-designer, plugin-outline-pane, shared, shell, types, utils (material-builder) |
-| `shared`                             | —                                                                                                                                            |
+| `shared`                             | protocol                                                                                                                                     |
 | `renderer-core`                      | protocol, shared                                                                                                                             |
-| `react`                              | designer, protocol, renderer-core, shared, types, utils (material-builder)                                                                   |
-| `vue-core`                           | protocol, renderer-core, types (designer)                                                                                                    |
-| `vue2`                               | protocol, vue-core (designer)                                                                                                                |
-| `vue3`                               | vue-core (designer)                                                                                                                          |
+| `react`                              | protocol, renderer-core, shared (material-builder)                                                                                           |
+| `vue-core`                           | protocol, renderer-core, shared, types                                                                                                       |
+| `vue2`                               | protocol, vue-core                                                                                                                           |
+| `vue3`                               | vue-core                                                                                                                                     |
 | `code-generator`                     | protocol, types                                                                                                                              |
 | `plugin-*`, `setters`                | engine API, types, utils, protocol, base-monaco-editor, code-generator (see each `package.json`)                                             |
 | materials                            | (material-builder, types)                                                                                                                    |
@@ -128,8 +128,10 @@ on:
   `modelOf`, `eventNameOf`, `loopArgsOf`, `fileClassNameOf`,
   `withGlobalDataHandler`, ...);
 - expressions (`evaluateExpression`, `parseExpression`, `parseSchema`,
-  `rewriteThis`), i18n lookup (`getI18nMessage`) and asset loading
-  (`AssetLoader`, `loadScript`, `evaluateScript`);
+  `rewriteThis`), i18n lookup (`getI18nMessage`), asset loading
+  (`AssetLoader`, `loadScript`, `evaluateScript`) and the lookup of
+  components in the loaded libraries (`findComponent`, `getSubComponent`,
+  `componentSchemaOf`);
 - the data source core (`./data-source`).
 
 `@cdlab996/lowcode-types` builds the engine's protocol and API types on it.
@@ -158,8 +160,8 @@ The engine (`packages/engine/*`) is a React application; it does not render
 schemas itself.
 
 - `types`: protocol and public API types.
-- `utils`: helpers shared by the engine packages (schema checks, assets,
-  logger, context menu, `findDOMNode` as a fiber lookup).
+- `utils`: helpers shared by the engine packages (schema checks, logger,
+  context menu, `findDOMNode` as a fiber lookup).
 - `core` (`engine-core`): event bus, config, plugin manager, commands, setters
   registry, hotkeys, intl and shared widgets.
 - `designer`: document model (project, documents, nodes, props, history),

@@ -1,4 +1,4 @@
-import { AssetType } from '@cdlab996/lowcode-types'
+import { AssetType } from '@cdlab996/lowcode-protocol'
 import { afterEach, describe, expect, it } from 'vitest'
 import { defineComponent } from 'vue'
 import { createSimulatorRenderer } from '../../src/simulator/simulator'

@@ -36,7 +36,7 @@ describe('simulator.createComponent', () => {
     const simulator = createSimulatorRenderer(host)
     disposers.push(() => simulator.dispose())
     simulator.components = {
-      span: (await import('../../src')).accessLibrary('span') as object,
+      span: (await import('../../src')).nativeTag('span') as object,
     }
 
     const Greeting = simulator.createComponent(schema)!
@@ -57,7 +57,7 @@ describe('simulator.createComponent', () => {
     const simulator = createSimulatorRenderer(host)
     disposers.push(() => simulator.dispose())
     simulator.components = {
-      button: (await import('../../src')).accessLibrary('button') as object,
+      button: (await import('../../src')).nativeTag('button') as object,
     }
     const counter = createCounter()
     const Counter = simulator.createComponent(counter)!

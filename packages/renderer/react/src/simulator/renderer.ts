@@ -1,5 +1,10 @@
-import { buildUtils } from '@cdlab996/lowcode-protocol'
-import type { AppContext } from '@cdlab996/lowcode-renderer-core'
+import {
+  AssetLoader,
+  buildUtils,
+  getSubComponent,
+  isElement,
+} from '@cdlab996/lowcode-protocol'
+import type { AppContext, RootSchema } from '@cdlab996/lowcode-renderer-core'
 import {
   createDesignStore,
   vueReactivity,
@@ -16,18 +21,6 @@ import {
   setDragCursor,
   setNativeSelection,
 } from '@cdlab996/lowcode-shared/canvas'
-import type {
-  IPublicTypeComponentSchema,
-  IPublicTypeProjectSchema,
-} from '@cdlab996/lowcode-types'
-import type { Asset } from '@cdlab996/lowcode-utils'
-import {
-  AssetLoader,
-  buildComponents,
-  getSubComponent,
-  isElement,
-  isPlainObject,
-} from '@cdlab996/lowcode-utils'
 import { computed, shallowRef } from '@vue/reactivity'
 import { merge } from 'lodash'
 import type { ComponentType, ReactInstance } from 'react'
@@ -36,7 +29,7 @@ import { flushSync } from 'react-dom'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
 import type { DesignOptions, RendererProps } from '../runtime'
-import { Renderer } from '../runtime'
+import { buildComponents, Renderer } from '../runtime'
 import { canvasFrames } from './builtin-components/frame'
 import Leaf from './builtin-components/leaf'
 import Slot from './builtin-components/slot'
@@ -323,11 +316,13 @@ export class SimulatorRendererContainer implements CanvasRenderer {
   }
 
   async load(assets: Parameters<CanvasRenderer['load']>[0]) {
-    await loader.load(assets as Asset)
+    await loader.load(assets)
     this.buildComponents()
   }
 
-  async loadAsyncLibrary(asyncLibraryMap: Record<string, any>) {
+  async loadAsyncLibrary(
+    asyncLibraryMap: Parameters<CanvasRenderer['loadAsyncLibrary']>[0],
+  ) {
     await loader.loadAsyncLibrary(asyncLibraryMap)
     this.buildComponents()
   }
@@ -374,25 +369,16 @@ export class SimulatorRendererContainer implements CanvasRenderer {
     setDragCursor(state)
   }
 
+  /** A low-code component of its root; `entry` may have its messages. */
   createComponent(
-    schema: IPublicTypeProjectSchema<IPublicTypeComponentSchema>,
+    schema: RootSchema & { id?: string },
+    entry: { i18n?: AppContext['messages'] },
   ): ComponentType<any> {
-    const _schema: IPublicTypeProjectSchema<IPublicTypeComponentSchema> = {
-      ...schema,
-    }
-
-    const componentsTreeSchema = _schema.componentsTree[0]
-
-    if (
-      componentsTreeSchema.componentName === 'Component' &&
-      componentsTreeSchema.css
-    ) {
-      const doc = window.document
-      const s = doc.createElement('style')
-      s.setAttribute('type', 'text/css')
-      s.setAttribute('id', `Component-${componentsTreeSchema.id || ''}`)
-      s.appendChild(doc.createTextNode(componentsTreeSchema.css || ''))
-      doc.getElementsByTagName('head')[0].appendChild(s)
+    if (schema.css) {
+      const style = document.createElement('style')
+      style.id = `Component-${schema.id || ''}`
+      style.textContent = schema.css
+      document.head.appendChild(style)
     }
 
     const renderer = this
@@ -400,12 +386,12 @@ export class SimulatorRendererContainer implements CanvasRenderer {
     class LowCodeComp extends React.Component<any, any> {
       render() {
         return createElement(Renderer, {
-          schema: componentsTreeSchema as RendererProps['schema'],
+          schema,
           components: renderer.components,
           props: getLowCodeComponentProps(this.props),
           app: {
             locale: () => renderer.locale ?? 'zh-CN',
-            messages: _schema.i18n,
+            messages: entry.i18n,
             get utils() {
               return renderer.context?.utils
             },
@@ -545,9 +531,6 @@ function getNodeInstance(
 }
 
 function getLowCodeComponentProps(props: any) {
-  if (!props || !isPlainObject(props)) {
-    return props
-  }
   const newProps: any = {}
   Object.keys(props).forEach((k) => {
     if (

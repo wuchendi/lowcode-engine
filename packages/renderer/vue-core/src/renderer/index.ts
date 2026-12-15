@@ -1,12 +1,8 @@
 export { appAdapter } from './app'
 export {
-  accessLibrary,
   buildComponents,
   type ComponentsMapItem,
-  componentSchemaOf,
-  findComponent,
-  getSubComponent,
-  isComponentSchema,
+  nativeTag,
 } from './build-components'
 export { RendererConfig, rendererConfig } from './config'
 export { HtmlContent } from './html-content'

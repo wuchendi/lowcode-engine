@@ -11,6 +11,7 @@ import type {
   IPublicModelDragObject,
   IPublicModelLocateEvent,
   IPublicModelScroller,
+  IPublicTypeAssetsJson,
   IPublicTypeComponentAction,
   IPublicTypeComponentMetadata,
   IPublicTypeLocationData,
@@ -22,7 +23,6 @@ import type {
   IPublicTypeScrollable,
   IShellModelFactory,
 } from '@cdlab996/lowcode-types'
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-utils'
 import {
   isDragNodeDataObject,
   isDragNodeObject,

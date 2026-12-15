@@ -1,11 +1,11 @@
+import { isESModule } from '@cdlab996/lowcode-protocol'
+import { isReactComponent } from '@cdlab996/lowcode-shared/react'
 import type {
   IPublicTypeIconConfig,
   IPublicTypeIconType,
 } from '@cdlab996/lowcode-types'
 import type { CSSProperties, ReactNode } from 'react'
 import { cloneElement, createElement, isValidElement } from 'react'
-import { isESModule } from './is-es-module'
-import { isReactComponent } from './is-react'
 import './icon-font.css'
 
 const URL_RE = /^(https?:)\/\//i
@@ -54,7 +54,7 @@ export function createIcon(
     return null
   }
   if (isESModule(icon)) {
-    icon = icon.default
+    icon = icon.default as IPublicTypeIconType
   }
   if (typeof icon === 'string') {
     if (URL_RE.test(icon)) {

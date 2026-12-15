@@ -2,7 +2,11 @@ import type {
   DataSourceRequestHandlers,
   ProjectUtil,
 } from '@cdlab996/lowcode-protocol'
-import { AssetLoader, buildUtils } from '@cdlab996/lowcode-protocol'
+import {
+  AssetLoader,
+  buildUtils,
+  getSubComponent,
+} from '@cdlab996/lowcode-protocol'
 import type { AppContext } from '@cdlab996/lowcode-renderer-core'
 import { createDesignStore } from '@cdlab996/lowcode-renderer-core'
 import type {
@@ -23,12 +27,7 @@ import type {
   DesignOptions,
   RendererProps,
 } from '../renderer'
-import {
-  buildComponents,
-  getSubComponent,
-  lowCodeComponent,
-  rendererConfig,
-} from '../renderer'
+import { buildComponents, lowCodeComponent, rendererConfig } from '../renderer'
 import { vueReactivity } from '../renderer/reactivity'
 import { Leaf, Slot } from './builtin-components'
 import { canvasFrames } from './builtin-components/frame'

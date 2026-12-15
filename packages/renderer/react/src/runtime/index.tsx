@@ -451,4 +451,5 @@ export function Renderer({
   )
 }
 
+export { buildComponents } from './build-components'
 export { elementProps, htmlFrameProps } from './elements'

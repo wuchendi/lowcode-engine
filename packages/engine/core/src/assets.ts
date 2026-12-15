@@ -1,8 +1,8 @@
+import { AssetLoader } from '@cdlab996/lowcode-protocol'
 import type {
   IPublicTypeAssetsJson,
   IPublicTypeRemoteComponentDescription,
 } from '@cdlab996/lowcode-types'
-import { AssetLoader } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
 import { assetsTransform } from './utils/assets-transform'
 
@@ -27,8 +27,14 @@ async function loadRemote(
       return
     }
     if (!value?.components) return
-    const name = path.join('.')
-    const extra = path.length > 0 ? { exportName: name, subName: name } : {}
+    const [exportName, ...sub] = path
+    const extra = exportName
+      ? {
+          destructuring: true,
+          exportName,
+          subName: sub.join('.') || undefined,
+        }
+      : {}
     for (const component of [value.components].flat())
       result.push({ npm: { ...npm, ...extra }, ...component })
   }

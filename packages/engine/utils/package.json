@@ -37,6 +37,8 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@cdlab996/lowcode-protocol": "workspace:*",
+    "@cdlab996/lowcode-shared": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "classnames": "catalog:shared",
     "lodash": "catalog:shared"

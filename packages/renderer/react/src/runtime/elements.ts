@@ -1,6 +1,6 @@
 import { htmlContentProps } from '@cdlab996/lowcode-protocol'
 import { isNativeTag } from '@cdlab996/lowcode-renderer-core'
-import { isForwardRefType, isReactComponent } from '@cdlab996/lowcode-utils'
+import { isReactComponent } from '@cdlab996/lowcode-shared/react'
 import { createElement, forwardRef } from 'react'
 
 /** Props for a DOM element: `class` as `className`. */
@@ -29,9 +29,8 @@ HtmlContent.displayName = 'HtmlContent'
 
 /**
  * The component of a node: an override, the built-in `HtmlContent`, the
- * entry of the components map, or a native tag (a string). A native tag
- * also replaces an entry that is no component or a forwardRef wrapper of
- * the tag.
+ * entry of the components map, or a native tag (a string), also
+ * when the entry of a tag is no component.
  */
 export function resolveComponent(
   name: string,
@@ -41,11 +40,6 @@ export function resolveComponent(
   if (overrides?.[name]) return overrides[name]
   if (name === 'HtmlContent') return HtmlContent
   const entry = components[name]
-  if (
-    isNativeTag(name) &&
-    (!isReactComponent(entry) || isForwardRefType(entry))
-  ) {
-    return name
-  }
+  if (isNativeTag(name) && !isReactComponent(entry)) return name
   return entry ?? null
 }
