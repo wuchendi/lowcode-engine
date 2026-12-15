@@ -23,6 +23,7 @@ import {
   checkResultPage,
   checkSearchForm,
   choose,
+  clickInDialog,
   clickPreset,
   DIALOG,
   field,
@@ -313,7 +314,7 @@ test("works next to page code with the block's names", async ({
   await field(dialog, '姓名').locator('input').fill('钱多多')
   await field(dialog, '邮箱').locator('input').fill('qian@example.com')
   await choose(field(dialog, '角色'), '编辑')
-  await button(dialog, '保存').click()
+  await clickInDialog(dialog, '保存')
   await expect(preview.locator(ROWS).first()).toContainText('钱多多')
   await expect(own).toHaveText('mine 2')
 })
