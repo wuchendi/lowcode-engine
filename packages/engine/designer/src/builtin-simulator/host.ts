@@ -2,7 +2,6 @@ import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import {
   createModuleEventBus,
   FocusToken,
-  getPublicPath,
   globalLocale,
   HostToken,
   HotkeyToken,
@@ -82,9 +81,7 @@ export interface DeviceStyleProps {
 }
 
 export interface BuiltinSimulatorProps {
-  // Taken from the documentModel
-  // suspended?: boolean;
-  designMode?: 'live' | 'design' | 'preview' | 'extend' | 'border'
+  designMode?: 'live' | 'design' | 'preview'
   device?: 'mobile' | 'iphone' | string
   deviceClassName?: string
   environment?: Asset
@@ -99,30 +96,6 @@ export interface BuiltinSimulatorProps {
   // eslint-disable-next-line @typescript-eslint/member-ordering
   [key: string]: any
 }
-
-const defaultSimulatorUrl = (() => {
-  const publicPath = getPublicPath()
-  let urls: string[]
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [_, prefix = '', dev] = /^(.+?)(\/js)?\/?$/.exec(publicPath) || []
-  if (dev) {
-    urls = [
-      `${prefix}/css/react-simulator-renderer.css`,
-      `${prefix}/js/react-simulator-renderer.js`,
-    ]
-  } else if (process.env.NODE_ENV === 'production') {
-    urls = [
-      `${prefix}/react-simulator-renderer.css`,
-      `${prefix}/react-simulator-renderer.js`,
-    ]
-  } else {
-    urls = [
-      `${prefix}/react-simulator-renderer.css`,
-      `${prefix}/react-simulator-renderer.js`,
-    ]
-  }
-  return urls
-})()
 
 const defaultEnvironment = [
   assetItem(
@@ -167,14 +140,6 @@ export class BuiltinSimulatorHost
     return this.project.currentDocument
   }
 
-  private readonly _renderEnv = computed((): string => {
-    return this.get('renderEnv') || 'default'
-  })
-
-  get renderEnv(): string {
-    return this._renderEnv.value
-  }
-
   private readonly _device = computed((): string => {
     return this.get('device') || 'default'
   })
@@ -217,26 +182,6 @@ export class BuiltinSimulatorHost
 
   get requestHandlersMap(): any {
     return this._requestHandlersMap.value
-  }
-
-  get thisRequiredInJSE(): boolean {
-    return this.designer.config.get('thisRequiredInJSE') ?? true
-  }
-
-  get enableStrictNotFoundMode(): any {
-    return this.designer.config.get('enableStrictNotFoundMode') ?? false
-  }
-
-  get notFoundComponent(): any {
-    return this.designer.config.get('notFoundComponent') ?? null
-  }
-
-  get faultComponent(): any {
-    return this.designer.config.get('faultComponent') ?? null
-  }
-
-  get faultComponentMap(): any {
-    return this.designer.config.get('faultComponentMap') ?? null
   }
 
   private readonly _componentsAsset = computed((): Asset | undefined => {
@@ -314,18 +259,12 @@ export class BuiltinSimulatorHost
    */
   private addedLibrary: LibraryItem[] = []
 
-  private disableHovering?: () => void
-
-  private disableDetecting?: () => void
-
   readonly liveEditing = new LiveEditing()
 
   /** The instances of the nodes, by document */
   private readonly instancesMap = shallowReactive(
     new Map<string, Map<string, IPublicTypeComponentInstance[]>>(),
   )
-
-  private tryScrollAgain: number | null = null
 
   private _sensorAvailable = true
 
@@ -374,29 +313,16 @@ export class BuiltinSimulatorHost
       this.disposables.add(() => consumer.dispose())
 
     const transactions = this.designer.services.get(TransactionsToken)
-    this.disposables.add(
-      transactions.onStartTransaction(() => {
-        this.stopAutoRepaintNode()
-      }, IPublicEnumTransitionType.REPAINT),
-    )
     // Avoid multiple rerenders when transaction is called in batches
     const rerender = debounce(this.rerender.bind(this), 28)
     this.disposables.add(() => rerender.cancel())
     this.disposables.add(
-      transactions.onEndTransaction(() => {
-        rerender()
-        this.enableAutoRepaintNode()
-      }, IPublicEnumTransitionType.REPAINT),
+      transactions.onEndTransaction(
+        rerender,
+        IPublicEnumTransitionType.REPAINT,
+      ),
     )
     this.disposables.add(() => this.viewport.dispose())
-  }
-
-  stopAutoRepaintNode() {
-    this.renderer?.stopAutoRepaintNode()
-  }
-
-  enableAutoRepaintNode() {
-    this.renderer?.enableAutoRepaintNode()
   }
 
   /**
@@ -518,6 +444,12 @@ export class BuiltinSimulatorHost
     if (!iframe || this._iframe === iframe || this.disposables.disposed) {
       return
     }
+    const simulatorUrl = this.get('simulatorUrl')
+    if (!simulatorUrl) {
+      throw new Error(
+        'The canvas has no renderer: set the `simulatorUrl` option to the simulator bundle of a renderer package',
+      )
+    }
     this._iframe = iframe
 
     this._contentWindow.value = iframe.contentWindow!
@@ -542,10 +474,7 @@ export class BuiltinSimulatorHost
       // required & TODO: think of update
       assetBundle(this.theme, AssetLevel.Theme),
       // required & use once
-      assetBundle(
-        this.get('simulatorUrl') || defaultSimulatorUrl,
-        AssetLevel.Runtime,
-      ),
+      assetBundle(simulatorUrl, AssetLevel.Runtime),
     ]
 
     // wait for the iframe content and library injection
@@ -901,13 +830,6 @@ export class BuiltinSimulatorHost
       },
       true,
     )
-
-    // this.disableDetecting = () => {
-    //   detecting.leave(this.project.currentDocument);
-    //   doc.removeEventListener('mouseover', hover, true);
-    //   doc.removeEventListener('mouseleave', leave, false);
-    //   this.disableDetecting = undefined;
-    // };
   }
 
   setupLiveEditing() {
@@ -951,28 +873,6 @@ export class BuiltinSimulatorHost
       },
       true,
     )
-  }
-
-  /**
-   * @see ISimulator
-   */
-  setSuspense(/** _suspended: boolean */) {
-    return false
-    // if (suspended) {
-    //   /*
-    //   if (this.disableDetecting) {
-    //     this.disableDetecting();
-    //   }
-    //   */
-    //   // sleep some autorun reaction
-    // } else {
-    //   // weekup some autorun reaction
-    //   /*
-    //   if (!this.disableDetecting) {
-    //     this.setupDetecting();
-    //   }
-    //   */
-    // }
   }
 
   setupContextMenu() {
@@ -1045,13 +945,6 @@ export class BuiltinSimulatorHost
     return this.renderer?.getComponent(componentName) || null
   }
 
-  createComponent(
-    /** _schema: IPublicTypeComponentSchema */
-  ): Component | null {
-    return null
-    // return this.renderer?.createComponent(schema) || null;
-  }
-
   setInstance(
     docId: string,
     id: string,
@@ -1093,13 +986,6 @@ export class BuiltinSimulatorHost
         context.instance
       )
     })
-  }
-
-  /**
-   * @see ISimulator
-   */
-  getComponentContext(/* node: Node */): any {
-    throw new Error('Method not implemented.')
   }
 
   /**
@@ -1250,7 +1136,6 @@ export class BuiltinSimulatorHost
    */
   /* istanbul ignore next */
   scrollToNode(node: Node, detail?: any /* , tryTimes = 0 */) {
-    this.tryScrollAgain = null
     if (this.sensing) {
       // active sensor
       return
@@ -1675,9 +1560,6 @@ export class BuiltinSimulatorHost
     let upward: DropContainer | null = null
     while (container) {
       res = this.handleAccept(dropContainer, e)
-      // if (isLocationData(res)) {
-      //   return res;
-      // }
       if (res === true) {
         return dropContainer
       }
@@ -1705,10 +1587,6 @@ export class BuiltinSimulatorHost
     return null
   }
 
-  isAcceptable(_container?: INode): boolean {
-    return false
-  }
-
   /**
    * Control acceptance
    */
@@ -1722,53 +1600,12 @@ export class BuiltinSimulatorHost
 
     const meta = (container as Node).componentMeta
 
-    // FIXME: get containerInstance for accept logic use
-    const acceptable: boolean = this.isAcceptable(container)
-    if (!meta.isContainer && !acceptable) {
+    if (!meta.isContainer) {
       return false
     }
 
     // check nesting
     return document.checkNesting(container, dragObject as any)
-  }
-
-  /**
-   * Find the nearest container
-   */
-  getNearByContainer(
-    { container, instance }: DropContainer,
-    drillDownExcludes: Set<INode>,
-  ) {
-    const { children } = container
-    if (!children || children.isEmpty()) {
-      return null
-    }
-
-    const nearBy: any = null
-    for (let i = 0, l = children.size; i < l; i++) {
-      let child = children.get(i)
-
-      if (!child) {
-        continue
-      }
-      if (child.conditionGroup) {
-        const bn = child.conditionGroup
-        i = (bn.index || 0) + bn.length - 1
-        child = bn.visibleNode
-      }
-      if (!child.isParental() || drillDownExcludes.has(child)) {
-        continue
-      }
-      // TODO:
-      this.findDOMNodes(instance)
-      this.getComponentInstances(child)
-      const rect = this.computeRect(child)
-      if (!rect) {
-        continue
-      }
-    }
-
-    return nearBy
   }
   // #endregion
 }

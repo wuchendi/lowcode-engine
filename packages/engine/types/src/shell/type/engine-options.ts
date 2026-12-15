@@ -37,11 +37,6 @@ export interface IPublicTypeEngineOptions {
   locale?: string
 
   /**
-   * Renderer type. Default: 'react'
-   */
-  renderEnv?: 'react' | string
-
-  /**
    * Device mapper that maps devices between the designer and the renderer
    */
   deviceMapper?: {
@@ -113,7 +108,7 @@ export interface IPublicTypeEngineOptions {
   supportVariableGlobally?: boolean
 
   /**
-   * Simulator-related URLs. Default: undefined
+   * Files of the simulator bundle that renders the canvas, required
    */
   simulatorUrl?: string[]
 
@@ -132,18 +127,6 @@ export interface IPublicTypeEngineOptions {
    * Request handler map of the data source engine
    */
   requestHandlersMap?: RequestHandlersMap
-
-  /**
-   * @default true
-   * Whether JSExpression only accesses context variables through this; set to false to keep supporting the legacy 'state.xxx'
-   */
-  thisRequiredInJSE?: boolean
-
-  /**
-   * @default false
-   * In strict component-not-found mode, the renderer does not fall back to a container component
-   */
-  enableStrictNotFoundMode?: boolean
 
   /**
    * Nodes to use as the root component

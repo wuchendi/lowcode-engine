@@ -3,7 +3,6 @@ import type {
   IPublicTypeComponentInstance,
   IPublicTypeComponentMetadata,
   IPublicTypeNodeInstance,
-  IPublicTypeNodeSchema,
   IPublicTypePackage,
   IPublicTypeScrollable,
 } from '@cdlab996/lowcode-types'
@@ -100,21 +99,10 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
 
   readonly designer: IDesigner
 
-  // dependsAsset // like react jQuery lodash
-  // themesAsset
-  // componentsAsset
-  // simulatorUrl //
-  // utils, dataSource, constants simulation
-  //
-  // later:
-  // layout: ComponentName
-  // Get block code, passed via components, can be fetched asynchronously
   // Set simulator Props
   setProps(props: P): void
   // Set a single Prop
   set(key: string, value: any): void
-
-  setSuspense(suspensed: boolean): void
 
   // #region ========= drag and drop helpers =============
 
@@ -159,16 +147,6 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
    * Get the node's component instance
    */
   getComponentInstances(node: INode): IPublicTypeComponentInstance[] | null
-
-  /**
-   * Create a component class from a schema
-   */
-  createComponent(schema: IPublicTypeNodeSchema): Component | null
-
-  /**
-   * Get the node's component runtime context
-   */
-  getComponentContext(node: INode): object | null
 
   getClosestNodeInstance(
     from: IPublicTypeComponentInstance,

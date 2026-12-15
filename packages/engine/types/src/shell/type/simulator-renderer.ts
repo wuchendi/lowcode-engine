@@ -7,7 +7,6 @@ import type {
 
 export interface IPublicTypeSimulatorRenderer<Component, ComponentInstance> {
   readonly isSimulatorRenderer: true
-  autoRepaintNode?: boolean
   components: Record<string, Component>
   rerender: () => void
   createComponent(
@@ -25,8 +24,6 @@ export interface IPublicTypeSimulatorRenderer<Component, ComponentInstance> {
   setCopyState(state: boolean): void
   loadAsyncLibrary(asyncMap: { [index: string]: any }): void
   clearState(): void
-  stopAutoRepaintNode(): void
-  enableAutoRepaintNode(): void
   run(): void
   load(asset: Asset): Promise<any>
 }

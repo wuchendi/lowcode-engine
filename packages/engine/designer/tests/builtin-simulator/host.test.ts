@@ -35,6 +35,7 @@ describe('BuiltinSimulatorHost', () => {
     designer.createComponentMeta(pageMetadata)
     doc = project.createDocument(formSchema)
     host = new BuiltinSimulatorHost(designer.project, designer)
+    host.set('simulatorUrl', ['simulator.js'])
   })
 
   afterEach(() => {
@@ -51,12 +52,10 @@ describe('BuiltinSimulatorHost', () => {
   describe('basic methods', () => {
     it('setProps / get / set', async () => {
       expect(host.currentDocument).toBe(designer.project.currentDocument)
-      expect(host.renderEnv).toBe('default')
       expect(host.device).toBe('default')
       expect(host.deviceClassName).toBeUndefined()
       expect(host.requestHandlersMap).toBeNull()
       host.setProps({
-        renderEnv: 'react',
         device: 'mobile',
         deviceClassName: 'mobile-rocks',
         componentsAsset: [
@@ -75,7 +74,6 @@ describe('BuiltinSimulatorHost', () => {
         },
         requestHandlersMap: {},
       })
-      expect(host.renderEnv).toBe('react')
       expect(host.device).toBe('mobile')
       expect(host.deviceClassName).toBe('mobile-rocks')
       expect(host.componentsAsset).toEqual([
@@ -95,10 +93,8 @@ describe('BuiltinSimulatorHost', () => {
       expect(host.componentsMap).toEqual(designer.componentsMap)
       expect(host.requestHandlersMap).toEqual({})
 
-      host.set('renderEnv', 'vue')
-      expect(host.renderEnv).toBe('vue')
-
-      expect(host.getComponentContext).toThrow('Method not implemented.')
+      host.set('device', 'pc')
+      expect(host.device).toBe('pc')
     })
 
     it('connect', () => {
@@ -362,8 +358,6 @@ describe('BuiltinSimulatorHost', () => {
         () => {},
       )
       expect(host.getComponent()).toEqual({})
-      expect(host.createComponent()).toBeNull()
-      expect(host.setSuspense()).toBeFalsy()
     })
 
     it('setInstance', () => {
@@ -411,7 +405,7 @@ describe('BuiltinSimulatorHost', () => {
         }),
       ).toBeNull()
     })
-    it('notFoundComponent', () => {
+    it('locate without a drop container', () => {
       expect(
         host.locate({
           dragObject: {
@@ -587,6 +581,15 @@ describe('BuiltinSimulatorHost', () => {
       expect(write.mock.calls[0][0]).toContain('src="a.js"')
       expect(write.mock.calls[0][0]).toContain('src="b.js"')
     })
+  })
+
+  it('reports a missing simulatorUrl', async () => {
+    host.set('simulatorUrl', undefined)
+    const contentDocument = getMockDocument()
+    const contentWindow = getMockWindow(contentDocument)
+    await expect(
+      host.mountContentFrame({ contentWindow, contentDocument } as any),
+    ).rejects.toThrow('simulatorUrl')
   })
 
   it('mountContentFrame and canvas events', async () => {

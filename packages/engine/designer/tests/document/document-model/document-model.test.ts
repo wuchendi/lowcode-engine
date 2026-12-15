@@ -91,7 +91,6 @@ describe('DocumentModel', () => {
       getComponent() {
         return 'haha'
       },
-      setSuspense() {},
     }
     doc.project.mountSimulator(mockSimulator)
     expect(doc.simulator).toEqual(mockSimulator)

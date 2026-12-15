@@ -14,7 +14,6 @@ interface DesignerPluginState {
   componentMetadatas?: any[] | null
   library?: any[] | null
   extraEnvironment?: Asset | null
-  renderEnv?: string
   device?: string
   locale?: string
   designMode?: string
@@ -34,7 +33,6 @@ export default class DesignerPlugin extends PureComponent<
     componentMetadatas: null,
     library: null,
     extraEnvironment: null,
-    renderEnv: 'default',
     device: 'default',
     locale: '',
     designMode: 'live',
@@ -55,7 +53,6 @@ export default class DesignerPlugin extends PureComponent<
         componentMetadatas: components || [],
         library: packages || [],
         extraEnvironment,
-        renderEnv: config.get('renderEnv'),
         designMode: config.get('designMode'),
         deviceClassName: config.get('deviceClassName'),
         simulatorUrl: config.get('simulatorUrl'),
@@ -82,7 +79,6 @@ export default class DesignerPlugin extends PureComponent<
       componentMetadatas,
       library,
       extraEnvironment,
-      renderEnv,
       device,
       designMode,
       deviceClassName,
@@ -104,7 +100,6 @@ export default class DesignerPlugin extends PureComponent<
         simulatorProps={{
           library,
           extraEnvironment,
-          renderEnv,
           device,
           locale,
           designMode,

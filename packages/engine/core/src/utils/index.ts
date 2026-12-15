@@ -1,5 +1,4 @@
 export * from './control'
 export * from './focus-tracker'
-export * from './get-public-path'
 export * from './preference'
 export * from './request'

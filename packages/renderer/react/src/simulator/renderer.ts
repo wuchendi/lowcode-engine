@@ -243,11 +243,6 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
    */
   autoRender = true
 
-  /**
-   * Whether the canvas listens to events to redraw nodes automatically
-   */
-  autoRepaintNode = true
-
   private _running = false
 
   /** The React root of the canvas, created by `run()`. */
@@ -512,14 +507,6 @@ export class SimulatorRendererContainer implements BuiltinSimulatorRenderer {
     for (const instance of this.documentInstances)
       instance.design.store.dispose()
     this._renderKey.value++
-  }
-
-  stopAutoRepaintNode() {
-    this.autoRepaintNode = false
-  }
-
-  enableAutoRepaintNode() {
-    this.autoRepaintNode = true
   }
 
   dispose() {
