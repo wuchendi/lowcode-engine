@@ -26,14 +26,19 @@ Styles are injected on import (also exported as `./index.css`).
 ## Usage
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import {
   ManualPlugin,
   UndoRedoPlugin,
 } from '@cdlab996/lowcode-plugin-essentials'
 
-await plugins.register(UndoRedoPlugin)
-await plugins.register(ManualPlugin, { href: 'https://example.com/guide' })
+const engine = createEngine({
+  container,
+  plugins: [
+    UndoRedoPlugin,
+    [ManualPlugin, { href: 'https://example.com/guide' }],
+  ],
+})
 ```
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).

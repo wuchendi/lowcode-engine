@@ -5,15 +5,11 @@ const engineLocale = vi.hoisted(() => ({ current: 'zh-CN' }))
 
 // The engine resolves i18n data for its active locale
 vi.mock('@cdlab996/lowcode-engine', () => ({
-  common: {
-    utils: {
-      createIntl: () => ({ intl: (key: string) => key }),
-      intl: (data: unknown) =>
-        data && typeof data === 'object' && (data as any).type === 'i18n'
-          ? (data as Record<string, string>)[engineLocale.current]
-          : data,
-    },
-  },
+  createIntl: () => ({ intl: (key: string) => key }),
+  intl: (data: unknown) =>
+    data && typeof data === 'object' && (data as any).type === 'i18n'
+      ? (data as Record<string, string>)[engineLocale.current]
+      : data,
 }))
 
 const { defaultBlockName } = await import('../src/plugins/blocks')

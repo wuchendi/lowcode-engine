@@ -52,7 +52,7 @@ for (let part = 0; part < PARTS; part++) {
 const selected = (page: Page) =>
   page.evaluate(
     () =>
-      window.LowCodeEngine.project.currentDocument.selection
+      window.lowcodeEngine.project.currentDocument.selection
         .selected as string[],
   )
 
@@ -81,7 +81,7 @@ test('clicking components on the canvas changes nothing', async ({
   await expect(root.locator('.e2e-h2 h2')).toBeVisible()
   await page.waitForTimeout(1200)
   await page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.history.savePoint(),
+    window.lowcodeEngine.project.currentDocument.history.savePoint(),
   )
   const before = await pageState(page)
   const nodes = await pageNodes(page)
@@ -135,7 +135,7 @@ test('one undo reverts an edit, another node selected since', async ({
   const go = (method: 'back' | 'forward') =>
     page.evaluate(
       (method) =>
-        window.LowCodeEngine.project.currentDocument.history[method](),
+        window.lowcodeEngine.project.currentDocument.history[method](),
       method,
     )
   await go('back')

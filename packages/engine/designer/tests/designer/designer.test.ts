@@ -10,7 +10,7 @@ import {
   IPublicEnumTransformStage,
 } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
+import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
 import { Dragon } from '../../src/designer/dragon'
 import type { DocumentModel } from '../../src/document/document-model'

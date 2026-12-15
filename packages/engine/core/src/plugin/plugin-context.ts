@@ -1,7 +1,6 @@
 /* eslint-disable no-multi-assign */
 import { Disposables } from '@cdlab996/lowcode-shared'
 import type {
-  IPluginPreferenceMananger,
   IPublicApiCanvas,
   IPublicApiCommand,
   IPublicApiCommon,
@@ -16,8 +15,6 @@ import type {
   IPublicApiSkeleton,
   IPublicModelEngineConfig,
   IPublicModelPluginContext,
-  IPublicTypePluginDeclaration,
-  IPublicTypePreferenceValueType,
 } from '@cdlab996/lowcode-types'
 import type { EngineConfig } from '../config'
 import { createModuleEventBus } from '../event-bus'
@@ -26,7 +23,6 @@ import type {
   ILowCodePluginContextPrivate,
   IPluginContextOptions,
 } from './plugin-types'
-import { isValidPreferenceKey } from './plugin-utils'
 
 export default class PluginContext
   implements IPublicModelPluginContext, ILowCodePluginContextPrivate
@@ -41,7 +37,6 @@ export default class PluginContext
   common: IPublicApiCommon
   logger: IPublicApiLogger
   plugins: IPublicApiPlugins
-  preference: IPluginPreferenceMananger
   pluginEvent: IPublicApiEvent
   canvas: IPublicApiCanvas
   commonUI: IPublicApiCommonUI
@@ -71,32 +66,5 @@ export default class PluginContext
 
   dispose(): void {
     this.disposables.dispose()
-  }
-
-  setPreference(
-    pluginName: string,
-    preferenceDeclaration: IPublicTypePluginDeclaration | undefined,
-  ): void {
-    const getPreferenceValue = (
-      key: string,
-      defaultValue?: IPublicTypePreferenceValueType,
-    ): IPublicTypePreferenceValueType | undefined => {
-      if (!isValidPreferenceKey(key, preferenceDeclaration)) {
-        return undefined
-      }
-      const pluginPreference =
-        this.plugins.getPluginPreference(pluginName) || {}
-      if (
-        pluginPreference[key] === undefined ||
-        pluginPreference[key] === null
-      ) {
-        return defaultValue
-      }
-      return pluginPreference[key]
-    }
-
-    this.preference = {
-      getPreferenceValue,
-    }
   }
 }

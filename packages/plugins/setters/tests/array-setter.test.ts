@@ -9,14 +9,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const React = await import('react')
+  const { engineMock } = await import('./engine-mock')
   return {
-    common: {},
-    commonUI: {
-      Title: () => null,
-      PopupContext: React.createContext(null),
-      createSettingFieldView: (field: { id: string }) =>
-        React.createElement('span', { className: 'item', 'data-id': field.id }),
-    },
+    ...engineMock(),
+    createSettingFieldView: (field: { id: string }) =>
+      React.createElement('span', { className: 'item', 'data-id': field.id }),
   }
 })
 

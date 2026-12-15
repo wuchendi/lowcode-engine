@@ -117,7 +117,7 @@ test.describe('React designer', { tag: '@react' }, () => {
   test('sets the style of the page', async ({ page, runtime }) => {
     await openDesigner(page, runtime)
     await page.evaluate(() =>
-      window.LowCodeEngine.project.currentDocument.root.select(),
+      window.lowcodeEngine.project.currentDocument.root.select(),
     )
     const tabs = page.locator('.lc-right-area .ant-tabs-tab')
     await expect(tabs).toHaveText(['属性', '样式'])
@@ -135,7 +135,7 @@ test.describe('React designer', { tag: '@react' }, () => {
   }) => {
     await openDesigner(page, runtime)
     await page.evaluate(() =>
-      window.LowCodeEngine.project.currentDocument
+      window.lowcodeEngine.project.currentDocument
         .getNodeById('node_button')
         .select(),
     )
@@ -202,7 +202,7 @@ test.describe('React designer', { tag: '@react' }, () => {
   }) => {
     const frame = await openDesigner(page, runtime)
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       const node = doc.insertNode(doc.root, {
         componentName: 'Input',
         props: { placeholder: 'e2e input' },
@@ -217,7 +217,7 @@ test.describe('React designer', { tag: '@react' }, () => {
     await expect(settings).toContainText('placeholder')
     await page.evaluate(() => {
       const [node] =
-        window.LowCodeEngine.project.currentDocument.selection.getNodes()
+        window.lowcodeEngine.project.currentDocument.selection.getNodes()
       node.setPropValue('placeholder', 'edited')
     })
     await expect(frame.locator('input[placeholder="edited"]')).toBeVisible()

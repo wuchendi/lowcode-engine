@@ -92,8 +92,9 @@ playwright install chromium`, or the
 ### Engine (`packages/engine`)
 
 - The runtime contract of the browser bundle is fixed: global
-  `window.LowCodeEngine` (`dist/js/engine-core.js`; plugins use its public
-  API only: `common`, `commonUI`, `setters`, ...; no engine internals), page
+  `window.LowCodeEngine` (`dist/js/engine-core.js`, the module: `createEngine`,
+  `useEngine`, `createIntl`, ...; plugins use its exports and their `ctx`
+  only, no engine internals), page
   globals `React`, `ReactDOM`, `antd`, `icons` (`@ant-design/icons`),
   `dayjs`, `_` (lodash), and setters from `window.LowCodeEngineExt` (set by
   `@cdlab996/lowcode-setters`). The designer, the plugins and the simulator

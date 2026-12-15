@@ -7,7 +7,7 @@ export interface DesignerEnvironment {
 
 /**
  * Loads Vue into the designer canvas before the simulator starts. Call it in
- * the designer page before `init`.
+ * the designer page before the engine starts.
  */
 export function setupDesignerEnvironment(
   project: IPublicApiProject,

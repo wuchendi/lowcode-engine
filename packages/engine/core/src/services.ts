@@ -6,6 +6,7 @@ import { Command } from './command'
 import { EngineConfig } from './config'
 import type { EventBus } from './event-bus'
 import { createEventBus } from './event-bus'
+import { Host } from './host'
 import { Hotkey } from './hotkey'
 import type { ILowCodePluginManager } from './plugin'
 import { Setters } from './setters'
@@ -14,6 +15,7 @@ import { FocusTracker } from './utils/focus-tracker'
 export const ConfigToken = createToken<EngineConfig>('config')
 /** The events of the engine and, prefixed, those of its plugins */
 export const EventsToken = createToken<EventBus>('events')
+export const HostToken = createToken<Host>('host')
 export const AssetsToken = createToken<Assets>('assets')
 export const HotkeyToken = createToken<Hotkey>('hotkey')
 export const CommandToken = createToken<Command>('command')
@@ -27,13 +29,21 @@ export const PluginsToken = createToken<ILowCodePluginManager>('plugins')
 export const PluginContextToken =
   createToken<IPublicModelPluginContext>('pluginContext')
 
-/** A container with the services of one engine that need no other package. */
-export function createServices(): Container {
+/**
+ * A container with the services of one engine that need no other package.
+ *
+ * @param id tells the stored preferences of the engines on a page apart
+ */
+export function createServices(id?: string): Container {
   const services = new Container()
-  services.provide(ConfigToken, () => new EngineConfig())
+  services.provide(ConfigToken, () => new EngineConfig(id))
+  services.provide(HostToken, () => new Host())
   services.provide(EventsToken, () => createEventBus())
   services.provide(AssetsToken, () => new Assets())
-  services.provide(HotkeyToken, () => new Hotkey())
+  services.provide(HotkeyToken, () => {
+    const host = services.get(HostToken)
+    return new Hotkey(() => host.active)
+  })
   services.provide(CommandToken, () => new Command())
   services.provide(SettersToken, () => new Setters())
   services.provide(FocusToken, () => new FocusTracker())

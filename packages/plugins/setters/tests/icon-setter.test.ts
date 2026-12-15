@@ -14,19 +14,8 @@ const registered = (name: string) =>
 
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const React = await import('react')
-  const createIntl = (texts: Record<string, Record<string, string>>) => {
-    const intl = (id: string) => texts['zh-CN']![id]
-    return { intl, intlNode: intl, getLocale: () => 'zh-CN' }
-  }
-  return {
-    common: {
-      utils: {
-        createIntl,
-        getLocale: () => 'zh-CN',
-        intl: (value: unknown) => value,
-      },
-    },
-    commonUI: { Title: () => null, PopupContext: React.createContext(null) },
+  const { engineMock } = await import('./engine-mock')
+  return engineMock({
     setters: {
       getSetter: registered,
       getSettersMap: () =>
@@ -42,7 +31,7 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
                 React.createElement(registered(name), props),
             ),
     },
-  }
+  })
 })
 
 await import('../src/index')

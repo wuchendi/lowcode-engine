@@ -1,14 +1,5 @@
 import type { IPublicModelPluginInstance, IPublicTypePlugin } from '../model'
-import type { IPublicTypePreferenceValueType } from '../type'
 import type { IPublicTypePluginRegisterOptions } from '../type/plugin-register-options'
-
-export interface IPluginPreferenceMananger {
-  // eslint-disable-next-line max-len
-  getPreferenceValue: (
-    key: string,
-    defaultValue?: IPublicTypePreferenceValueType,
-  ) => IPublicTypePreferenceValueType | undefined
-}
 
 export type PluginOptionsType = string | number | boolean | object
 
@@ -23,13 +14,6 @@ export interface IPublicApiPlugins {
     options?: Record<string, PluginOptionsType>,
     registerOptions?: IPublicTypePluginRegisterOptions,
   ): Promise<void>
-
-  /**
-   * use this to get preference config for this plugin when engine.init() called
-   */
-  getPluginPreference(
-    pluginName: string,
-  ): Record<string, IPublicTypePreferenceValueType> | null | undefined
 
   /**
    * get plugin instance by name

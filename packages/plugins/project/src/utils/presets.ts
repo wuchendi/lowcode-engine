@@ -4,6 +4,7 @@ import type {
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import type { ProjectApis } from '../options'
 import { withoutIds } from './blocks'
 
 /** The page code a preset block brings. */
@@ -40,12 +41,13 @@ export interface BlocksOptions {
    * with a message for the user when its source cannot be extended.
    */
   insertCode(
+    engine: ProjectApis,
     root: IPublicTypeRootSchema,
     name: string,
     code: BlockCode,
   ): IPublicTypeRootSchema
   /** Code of the page that is being edited and not saved yet. */
-  unsavedCode?(): string | undefined
+  unsavedCode?(engine: ProjectApis): string | undefined
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -116,14 +118,15 @@ export interface PresetInsertion {
  */
 export function preparePreset(
   options: BlocksOptions,
+  engine: ProjectApis,
   doc: IPublicModelDocumentModel,
   preset: PresetBlock,
 ): PresetInsertion | null {
   const root = doc.exportSchema(IPublicEnumTransformStage.Save)
   if (!root) return null
-  const name = uniqueName(preset.name, root, options.unsavedCode?.())
+  const name = uniqueName(preset.name, root, options.unsavedCode?.(engine))
   const { schema, code } = preset.build(name)
-  const next = code && options.insertCode(root, name, code)
+  const next = code && options.insertCode(engine, root, name, code)
   return {
     name,
     code,

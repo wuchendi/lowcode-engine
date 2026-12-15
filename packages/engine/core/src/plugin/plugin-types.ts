@@ -17,13 +17,7 @@ import type {
   IPublicTypePluginConfig,
   IPublicTypePluginMeta,
   IPublicTypePluginRegisterOptions,
-  IPublicTypePreferenceValueType,
 } from '@cdlab996/lowcode-types'
-
-export type PluginPreference = Map<
-  string,
-  Record<string, IPublicTypePreferenceValueType>
->
 
 export interface ILowCodePluginRuntimeCore {
   name: string
@@ -83,12 +77,7 @@ export interface ILowCodePluginManagerCore {
     pluginOptions?: any,
     options?: IPublicTypePluginRegisterOptions,
   ): Promise<void>
-  init(
-    pluginPreference?: Map<
-      string,
-      Record<string, IPublicTypePreferenceValueType>
-    >,
-  ): Promise<void>
+  init(): Promise<void>
   get(pluginName: string): ILowCodePluginRuntime | undefined
   getAll(): ILowCodePluginRuntime[]
   has(pluginName: string): boolean

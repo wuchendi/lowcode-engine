@@ -116,7 +116,7 @@ const EDITS: Record<Runtime, Edit[]> = {
 async function fieldOf(page: Page, component: string, prop: string) {
   const title = await page.evaluate(
     ({ component, prop }) => {
-      const { title } = window.LowCodeEngine.material
+      const { title } = window.lowcodeEngine.material
         .getAssets()
         .components.find((c: any) => c.componentName === component)
         .configure.props.find((p: any) => p.name === prop)
@@ -181,7 +181,7 @@ test('edits icons, lists and colors with the setters of the materials', async ({
       await clearPage(page)
       const id = await page.evaluate(
         ({ component, node }) => {
-          const { project, material } = window.LowCodeEngine
+          const { project, material } = window.lowcodeEngine
           const doc = project.currentDocument
           const { schema } = material.getComponentMeta(component).getMetadata()
             .snippets[0]
@@ -197,7 +197,7 @@ test('edits icons, lists and colors with the setters of the materials', async ({
       const value = () =>
         page.evaluate(
           ({ id, prop }) =>
-            window.LowCodeEngine.project.currentDocument
+            window.lowcodeEngine.project.currentDocument
               .getNodeById(id)
               .exportSchema('save').props?.[prop],
           { id, prop },
@@ -231,7 +231,7 @@ test('selecting a select writes no wrong default', { tag: '@react' }, async ({
   const frame = await openDesigner(page, runtime)
   await clearPage(page)
   await page.evaluate(() => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc
       .insertNode(doc.root, {
         componentName: 'Select',

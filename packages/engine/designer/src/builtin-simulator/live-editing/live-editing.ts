@@ -1,6 +1,7 @@
 import type { IPublicTypeLiveTextEditingConfig } from '@cdlab996/lowcode-types'
 import { shallowRef } from '@vue/reactivity'
 import type { INode, IProp } from '../../document'
+import { expressionSaveHandler, textRule } from './rules'
 
 const EDITOR_KEY = 'data-setter-prop'
 
@@ -25,29 +26,11 @@ export interface EditingTarget {
   event: MouseEvent
 }
 
-let saveHandlers: SaveHandler[] = []
-function addLiveEditingSaveHandler(handler: SaveHandler) {
-  saveHandlers.push(handler)
-}
-function clearLiveEditingSaveHandler() {
-  saveHandlers = []
-}
+const saveHandlers: SaveHandler[] = [expressionSaveHandler]
 
-let specificRules: SpecificRule[] = []
-function addLiveEditingSpecificRule(rule: SpecificRule) {
-  specificRules.push(rule)
-}
-function clearLiveEditingSpecificRule() {
-  specificRules = []
-}
+const specificRules: SpecificRule[] = [textRule]
 
 export class LiveEditing {
-  static addLiveEditingSpecificRule = addLiveEditingSpecificRule
-  static clearLiveEditingSpecificRule = clearLiveEditingSpecificRule
-
-  static addLiveEditingSaveHandler = addLiveEditingSaveHandler
-  static clearLiveEditingSaveHandler = clearLiveEditingSaveHandler
-
   private readonly _editing = shallowRef<IProp | null>(null)
 
   private _dispose?: () => void

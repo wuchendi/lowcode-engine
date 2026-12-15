@@ -43,6 +43,8 @@ const createDocument = (id: string, js?: string, css?: string) => {
   }
 }
 
+let project: any
+
 const openDocument = (doc: typeof first) => act(async () => switchTo(doc))
 
 /** The open editors: of the code, of the css. */
@@ -74,7 +76,7 @@ beforeEach(async () => {
 
   first = createDocument('doc', saved.js, saved.css)
   importSchema = first.importSchema
-  const project = {
+  project = {
     currentDocument: first,
     onChangeDocument: (fn: (doc: typeof first) => void) => {
       onChangeDocument = fn
@@ -339,17 +341,17 @@ describe('source pane: the pages of a project', () => {
 
   it('tells the unsaved code of the page shown', async () => {
     const second = createDocument('second', saved.js, saved.css)
-    expect(unsavedCode()).toBeUndefined()
+    expect(unsavedCode(project)).toBeUndefined()
     typeInto('typescript', 'typed')
-    expect(unsavedCode()).toBe('typed')
+    expect(unsavedCode(project)).toBe('typed')
     // At once, before the editors are there
     await act(async () => {
       switchTo(second)
-      expect(unsavedCode()).toBeUndefined()
+      expect(unsavedCode(project)).toBeUndefined()
     })
-    expect(unsavedCode()).toBeUndefined()
+    expect(unsavedCode(project)).toBeUndefined()
     await openDocument(first)
-    expect(unsavedCode()).toBe('typed')
+    expect(unsavedCode(project)).toBe('typed')
   })
 
   it('merges into the page just opened, not into the one before', async () => {
@@ -383,6 +385,6 @@ describe('source pane: the pages of a project', () => {
     // The same id again, like a project imported anew
     await openDocument(createDocument('doc', saved.js, saved.css))
     expect(shown()).toEqual(saved)
-    expect(unsavedCode()).toBeUndefined()
+    expect(unsavedCode(project)).toBeUndefined()
   })
 })

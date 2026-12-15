@@ -1,7 +1,7 @@
 import '../../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
 import { effect, stop } from '@vue/reactivity'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { shellModelFactory } from '../../../../engine/src/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 import { SettingField } from '../../../src/designer/setting/setting-field'
 import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'

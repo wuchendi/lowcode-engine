@@ -5,13 +5,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const state = vi.hoisted(() => ({ locale: 'en-US', success: vi.fn() }))
 
 vi.mock('@cdlab996/lowcode-engine', () => ({
-  common: {
-    utils: {
-      createIntl: (maps: Record<string, Record<string, string>>) => ({
-        intl: (key: string) => maps[state.locale]?.[key] ?? `##intl@${key}##`,
-      }),
-    },
-  },
+  createIntl: (maps: Record<string, Record<string, string>>) => ({
+    intl: (key: string) => maps[state.locale]?.[key] ?? `##intl@${key}##`,
+  }),
 }))
 
 vi.mock('antd', () => ({ notification: { success: state.success } }))

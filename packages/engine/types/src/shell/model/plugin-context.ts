@@ -1,5 +1,4 @@
 import type {
-  IPluginPreferenceMananger,
   IPublicApiCanvas,
   IPublicApiCommand,
   IPublicApiCommon,
@@ -16,11 +15,6 @@ import type {
 import type { IPublicModelEngineConfig } from './'
 
 export interface IPublicModelPluginContext {
-  /**
-   * by using this, init options can be accessed from inside plugin
-   */
-  preference: IPluginPreferenceMananger
-
   /**
    * skeleton API
    */

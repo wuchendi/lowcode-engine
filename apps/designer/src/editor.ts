@@ -1,14 +1,15 @@
 import './tailwind.css'
-import { init, project } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import { setMonacoLoader } from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import { setupDesignerEnvironment } from '@cdlab996/lowcode-vue3/designer'
-import { intl } from './locale'
-import registerPlugins from './plugins/registry'
+import { plugins } from './plugins/registry'
 import { isVue, runtimeFiles } from './runtime'
 import './editor.css'
 
 declare global {
   interface Window {
+    lowcodeEngine?: Engine
     monaco?: typeof import('./monaco')
   }
 }
@@ -21,58 +22,26 @@ setMonacoLoader(async () => {
   return monaco
 })
 
-void (async () => {
-  const preference = new Map()
-  preference.set('DataSourcePane', {
-    importPlugins: [],
-    dataSourceTypes: [
-      { type: 'fetch' },
-      isVue
-        ? {
-            type: 'jsonp',
-            // The JSONP options of the Vue renderer and the generated code
-            schema: {
-              type: 'object',
-              properties: {
-                options: {
-                  type: 'object',
-                  properties: {
-                    jsonpCallback: {
-                      title: intl('JsonpCallbackParam'),
-                      type: 'string',
-                    },
-                    jsonpCallbackFunction: {
-                      title: intl('JsonpCallbackFunction'),
-                      type: 'string',
-                    },
-                  },
-                },
-              },
-            },
-          }
-        : { type: 'jsonp' },
-    ],
-  })
+// Vue: the mobile canvas unless `?client=pc`
+const client = new URLSearchParams(window.location.search).get('client')
+const device = !isVue || client === 'pc' ? 'default' : 'phone'
 
-  await registerPlugins()
+const engine = createEngine({
+  container: document.getElementById('lce-container')!,
+  config: {
+    enableCondition: true,
+    enableCanvasLock: true,
+    supportVariableGlobally: true,
+    // The engine's node menu (select, copy, paste, delete) on right click
+    enableContextMenu: true,
+    device,
+    simulatorUrl: runtimeFiles.simulator,
+  },
+  plugins,
+})
+// For the console, and the E2E checks
+window.lowcodeEngine = engine
 
-  // Vue: the mobile canvas unless `?client=pc`
-  const client = new URLSearchParams(window.location.search).get('client')
-  const device = !isVue || client === 'pc' ? 'default' : 'phone'
+if (isVue) setupDesignerEnvironment(engine.project, { vue: runtimeFiles.vue! })
 
-  if (isVue) setupDesignerEnvironment(project, { vue: runtimeFiles.vue! })
-
-  await init(
-    document.getElementById('lce-container')!,
-    {
-      enableCondition: true,
-      enableCanvasLock: true,
-      supportVariableGlobally: true,
-      // The engine's node menu (select, copy, paste, delete) on right click
-      enableContextMenu: true,
-      device,
-      simulatorUrl: runtimeFiles.simulator,
-    },
-    preference,
-  )
-})()
+void engine.start()

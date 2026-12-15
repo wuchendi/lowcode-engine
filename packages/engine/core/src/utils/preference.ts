@@ -43,9 +43,15 @@ function writeStorage(key: string, value: any): void {
  * save to local storage.
  */
 export default class Preference implements IPublicModelPreference {
+  /** @param id the engine, when the page has more than one */
+  constructor(private readonly id?: string) {}
+
   getStorageKey(key: string, module?: string): string {
     const moduleKey = module || '__inner__'
-    return `${STORAGE_KEY_PREFIX}_${moduleKey}.${key}`
+    const prefix = this.id
+      ? `${STORAGE_KEY_PREFIX}:${this.id}`
+      : STORAGE_KEY_PREFIX
+    return `${prefix}_${moduleKey}.${key}`
   }
 
   set(key: string, value: any, module?: string): void {

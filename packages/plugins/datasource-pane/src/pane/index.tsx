@@ -78,37 +78,35 @@ export default class DataSourcePanePlugin extends PureComponent<
     docId: this.props.project.currentDocument?.id,
   }
 
-  private disposeDocument?: () => void
+  private disposes: (() => void)[] = []
 
   constructor(props: DataSourcePanePluginProps) {
     super(props)
     // The first active event does not trigger the listener
     this.state.active = true
-
-    const { event } = this.props
-    // @todo pluginName, to unsubscribe
-    event.on('skeleton.panel-dock.active', (pluginName: string) => {
-      if (pluginName === PLUGIN_NAME) {
-        this.setState({ active: true })
-      }
-    })
-    event.on('skeleton.panel-dock.unactive', (pluginName: string) => {
-      if (pluginName === PLUGIN_NAME) {
-        this.setState({ active: false })
-      }
-    })
   }
 
   componentDidMount() {
+    const { event, project } = this.props
     this.stateService.start()
-    this.disposeDocument = this.props.project.onChangeDocument((doc) =>
-      this.setState({ docId: doc.id }),
-    )
+    this.disposes = [
+      event.on('skeleton.panel-dock.active', (pluginName: string) => {
+        if (pluginName === PLUGIN_NAME) {
+          this.setState({ active: true })
+        }
+      }),
+      event.on('skeleton.panel-dock.unactive', (pluginName: string) => {
+        if (pluginName === PLUGIN_NAME) {
+          this.setState({ active: false })
+        }
+      }),
+      project.onChangeDocument((doc) => this.setState({ docId: doc.id })),
+    ]
   }
 
   componentWillUnmount() {
     this.stateService.stop()
-    this.disposeDocument?.()
+    for (const dispose of this.disposes) dispose()
   }
 
   /** Saves the data sources into the document being edited. */

@@ -132,7 +132,7 @@ export const CodeEditorPane = ({
     const offChangeDocument = project.onChangeDocument(show)
     // After the plugin recorded the block
     const offInsertBlock = event.on('common:codeEditor.insertBlock', follow)
-    const offUnsaved = setUnsavedCode(() => {
+    const offUnsaved = setUnsavedCode(project, () => {
       const code = current.current?.code
       return code?.isEdited ? code.edited.js : undefined
     })

@@ -1,5 +1,11 @@
 import { DeleteOutlined, EditOutlined, HolderOutlined } from '@ant-design/icons'
-import { commonUI, config } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import {
+  createSettingFieldView,
+  EngineContext,
+  PopupContext,
+  Title,
+} from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelSettingField,
   IPublicTypeFieldConfig,
@@ -20,8 +26,6 @@ import './style.css'
 import { intl } from '../../locale'
 import { clone, isList, kindOf } from '../../value'
 import JsonFallback from '../json-setter/fallback'
-
-const { Title, PopupContext } = commonUI
 
 interface ArraySetterState {
   items: IPublicModelSettingField[]
@@ -151,6 +155,7 @@ const LITERAL_SETTERS = [
 function needsJson(
   itemSetter: IPublicTypeSetterType | undefined,
   item: unknown,
+  { config }: Engine,
 ) {
   const name = isSetterConfig(itemSetter)
     ? itemSetter.componentName
@@ -170,15 +175,15 @@ function needsJson(
 }
 
 export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
+  static contextType = EngineContext
+
+  declare context: Engine
+
   state: ArraySetterState = {
     items: [],
   }
 
   private scrollToLast = false
-
-  constructor(props: ArraySetterProps) {
-    super(props)
-  }
 
   static getDerivedStateFromProps(
     props: ArraySetterProps,
@@ -298,7 +303,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
                 scrollIntoView={scrollToLast && index === lastIndex}
                 field={field}
                 value={value[index]}
-                asJson={needsJson(itemSetter, value[index])}
+                asJson={needsJson(itemSetter, value[index], this.context)}
                 onRemove={this.onRemove.bind(this, field)}
               />
             ))}
@@ -370,7 +375,7 @@ class ArrayItem extends Component<{
           {asJson ? (
             <JsonFallback inline field={field} value={value} />
           ) : (
-            commonUI.createSettingFieldView(field, field.parent)
+            createSettingFieldView(field, field.parent)
           )}
         </div>
         <div className="lc-listitem-actions">

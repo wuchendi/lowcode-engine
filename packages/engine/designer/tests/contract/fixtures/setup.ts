@@ -5,7 +5,7 @@ import type {
   IPublicTypeComponentMetadata,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { shellModelFactory } from '../../../../engine/src/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 
 export const componentMetadatas: IPublicTypeComponentMetadata[] = [

@@ -97,14 +97,9 @@ export function plainAssets() {
 /** The engine module: `intl` resolves i18n data for `engineLocale`. */
 export function engineMock() {
   return {
-    common: {
-      utils: {
-        intl: (data: any) =>
-          data && typeof data === 'object' && data.type === 'i18n'
-            ? (data[engineLocale.current] ?? data['zh-CN'])
-            : data,
-        getLocale: () => engineLocale.current,
-      },
-    },
+    intl: (data: any) =>
+      data && typeof data === 'object' && data.type === 'i18n'
+        ? (data[engineLocale.current] ?? data['zh-CN'])
+        : data,
   }
 }

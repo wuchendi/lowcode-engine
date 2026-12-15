@@ -19,10 +19,13 @@ renderer is ready. Styles are injected on import (also exported as
 `./index.css`).
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import ComponentsPane from '@cdlab996/lowcode-plugin-components-pane'
 
-await plugins.register(ComponentsPane)
+const engine = createEngine({
+  container,
+  plugins: [ComponentsPane],
+})
 ```
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).

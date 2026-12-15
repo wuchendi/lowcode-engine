@@ -1,7 +1,7 @@
 import '../../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
 import type { DocumentModel } from 'designer/src/document'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { shellModelFactory } from '../../../../engine/src/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 import { SettingPropEntry } from '../../../src/designer/setting/setting-prop-entry'
 import { SettingTopEntry } from '../../../src/designer/setting/setting-top-entry'

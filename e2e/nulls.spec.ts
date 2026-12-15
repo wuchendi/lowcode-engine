@@ -113,7 +113,7 @@ function find(tree: any): any {
 /** The props of the node, as the page exports them. */
 async function exportedProps(page: Page) {
   const json = await page.evaluate(() =>
-    JSON.stringify(window.LowCodeEngine.project.exportSchema('save')),
+    JSON.stringify(window.lowcodeEngine.project.exportSchema('save')),
   )
   return find(JSON.parse(json).componentsTree)?.props
 }
@@ -138,7 +138,7 @@ const setting = (page: Page, name: string) =>
 
 const select = (page: Page) =>
   page.evaluate(() => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc.nodesMap.forEach((node: any) => {
       if (node.componentName === 'DemoNulls') node.select()
     })
@@ -146,7 +146,7 @@ const select = (page: Page) =>
 
 const history = (page: Page, step: 'back' | 'forward') =>
   page.evaluate(
-    (step) => window.LowCodeEngine.project.currentDocument.history[step](),
+    (step) => window.lowcodeEngine.project.currentDocument.history[step](),
     step,
   )
 

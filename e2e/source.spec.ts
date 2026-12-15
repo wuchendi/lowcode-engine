@@ -10,7 +10,7 @@ import {
 /** Opens the source panel and replaces the page code. */
 async function writeSource(page: Page, code: string) {
   await page.evaluate(() =>
-    window.LowCodeEngine.skeleton.showPanel('codeEditor'),
+    window.lowcodeEngine.skeleton.showPanel('codeEditor'),
   )
   await page.waitForFunction(() =>
     window.monaco?.editor
@@ -65,7 +65,7 @@ test.describe('React source panel', { tag: '@react' }, () => {
       .poll(() =>
         page.evaluate(() => {
           const root =
-            window.LowCodeEngine.project.currentDocument.exportSchema()
+            window.lowcodeEngine.project.currentDocument.exportSchema()
           return {
             state: root.state,
             methods: Object.keys(root.methods ?? {}),
@@ -83,7 +83,7 @@ test.describe('React source panel', { tag: '@react' }, () => {
 
     // A button showing the state and calling the method
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       doc.insertNode(doc.root, {
         componentName: 'Button',
         props: {
@@ -126,7 +126,7 @@ test.describe('React source panel', { tag: '@react' }, () => {
   }) => {
     await openDesigner(page, runtime)
     await page.evaluate(() =>
-      window.LowCodeEngine.skeleton.showPanel('codeEditor'),
+      window.lowcodeEngine.skeleton.showPanel('codeEditor'),
     )
     await page.waitForFunction(() =>
       window.monaco?.editor
@@ -138,7 +138,7 @@ test.describe('React source panel', { tag: '@react' }, () => {
 
     // What the schema panel does: import an edited schema
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       const schema = doc.exportSchema()
       doc.importSchema({
         ...schema,
@@ -170,7 +170,7 @@ test.describe('React source panel', { tag: '@react' }, () => {
       .poll(() =>
         page.evaluate(() => {
           const root =
-            window.LowCodeEngine.project.currentDocument.exportSchema()
+            window.lowcodeEngine.project.currentDocument.exportSchema()
           return {
             methods: Object.keys(root.methods ?? {}),
             css: root.css,
@@ -194,7 +194,7 @@ for (const tab of ['index.js', 'index.css']) {
     const errors = collectErrors(page)
     await openDesigner(page, runtime)
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       doc.importSchema({ ...doc.exportSchema(), css: '.saved { color: red; }' })
     })
     await showPanel(page, 'codeEditor')
@@ -219,7 +219,7 @@ for (const tab of ['index.js', 'index.css']) {
       await pane.getByRole('button', { name: '保存' }).click()
       return page.evaluate(() => {
         const { css, meta, ...root } =
-          window.LowCodeEngine.project.currentDocument.exportSchema()
+          window.lowcodeEngine.project.currentDocument.exportSchema()
         return { css, code: meta.originCode, page: { ...root, meta } }
       })
     }
@@ -304,7 +304,7 @@ for (const tab of ['index.js', 'index.css'] as const) {
     const saved = (page: Page, path: string): Promise<string | undefined> =>
       page.evaluate(
         ({ path, isJs }) => {
-          const root = window.LowCodeEngine.project
+          const root = window.lowcodeEngine.project
             .exportSchema()
             .componentsTree.find(
               (root: { fileName: string }) => root.fileName === path,
@@ -336,7 +336,7 @@ for (const tab of ['index.js', 'index.css'] as const) {
     /** Adds a page with the texts of the first one, which stays open. */
     async function copyPage(page: Page) {
       await page.evaluate(() => {
-        const { project } = window.LowCodeEngine
+        const { project } = window.lowcodeEngine
         const first = project.currentDocument
         first.importSchema({
           ...first.exportSchema(),
@@ -421,7 +421,7 @@ for (const tab of ['index.js', 'index.css'] as const) {
       // Both pages change while the other one is shown
       const change = (path: string) =>
         page.evaluate((path) => {
-          const doc = window.LowCodeEngine.project.documents.find(
+          const doc = window.lowcodeEngine.project.documents.find(
             (doc: { exportSchema(): { fileName: string } }) =>
               doc.exportSchema().fileName === path,
           )

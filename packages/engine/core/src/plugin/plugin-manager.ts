@@ -1,7 +1,6 @@
 import type {
   IPublicTypePlugin,
   IPublicTypePluginRegisterOptions,
-  IPublicTypePreferenceValueType,
 } from '@cdlab996/lowcode-types'
 import { getLogger } from '@cdlab996/lowcode-utils'
 import semverSatisfies from 'semver/functions/satisfies'
@@ -14,7 +13,6 @@ import type {
   ILowCodePluginContextApiAssembler,
   ILowCodePluginManager,
   ILowCodePluginRuntime,
-  PluginPreference,
 } from './plugin-types'
 import { filterValidOptions, isLowCodeRegisterOptions } from './plugin-utils'
 import sequencify from './sequencify'
@@ -47,8 +45,6 @@ export class LowCodePluginManager implements ILowCodePluginManager {
   pluginsMap: Map<string, ILowCodePluginRuntime> = new Map()
 
   private disposed = false
-
-  private pluginPreference?: PluginPreference = new Map()
 
   contextApiAssembler: ILowCodePluginContextApiAssembler
 
@@ -85,7 +81,7 @@ export class LowCodePluginManager implements ILowCodePluginManager {
       options = {}
     }
     const { pluginName, meta = {} } = pluginModel
-    const { preferenceDeclaration, engines } = meta
+    const { engines } = meta
     // filter invalid eventPrefix
     const { eventPrefix } = meta
     const isReservedPrefix = RESERVED_EVENT_PREFIX.find(
@@ -128,8 +124,6 @@ export class LowCodePluginManager implements ILowCodePluginManager {
 
     const config = newPluginModel(ctx, newOptions)
     invariant(pluginName, 'pluginConfigCreator.pluginName required', config)
-
-    ctx.setPreference(pluginName, preferenceDeclaration)
 
     const plugin = new LowCodePluginRuntime(pluginName, this, config, meta, ctx)
     if (original) {
@@ -194,8 +188,7 @@ export class LowCodePluginManager implements ILowCodePluginManager {
     )
   }
 
-  async init(pluginPreference?: PluginPreference) {
-    this.pluginPreference = pluginPreference
+  async init() {
     const { missingTasks, sequence } = this.sequence()
     invariant(!missingTasks.length, 'plugin dependency missing', missingTasks)
     logger.log('load plugin sequence:', sequence)
@@ -228,15 +221,6 @@ export class LowCodePluginManager implements ILowCodePluginManager {
 
   get size() {
     return this.pluginsMap.size
-  }
-
-  getPluginPreference(
-    pluginName: string,
-  ): Record<string, IPublicTypePreferenceValueType> | null | undefined {
-    if (!this.pluginPreference) {
-      return null
-    }
-    return this.pluginPreference.get(pluginName)
   }
 
   toProxy() {

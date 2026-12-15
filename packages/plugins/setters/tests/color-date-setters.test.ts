@@ -13,30 +13,9 @@ const registry = vi.hoisted(() => ({ setters: {} as Record<string, any> }))
 
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const React = await import('react')
+  const { engineMock } = await import('./engine-mock')
   const getSetter = (name: string) => registry.setters[name]
-  return {
-    common: {
-      utils: {
-        intl: (value: unknown) => value,
-        getLocale: () => 'en-US',
-        createIntl: () => ({
-          intl: (key: string) => key,
-          intlNode: (key: string) => key,
-          getLocale: () => 'en-US',
-        }),
-      },
-    },
-    commonUI: {
-      // The engine's Title, as far as the switch menu needs it
-      Title: ({ title }: any) =>
-        React.createElement(
-          'span',
-          null,
-          typeof title === 'string' ? title : (title['en-US'] ?? title.icon),
-        ),
-      PopupContext: React.createContext(null),
-      Tip: () => null,
-    },
+  const engine = {
     setters: {
       getSetter,
       getSettersMap: () => new Map(Object.entries(registry.setters)),
@@ -46,10 +25,22 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
       },
     },
     event: { on() {}, off() {} },
-    project: {},
-    skeleton: {},
-    material: {},
     config: { get() {} },
+  }
+  return {
+    ...engineMock(engine, () => 'en-US'),
+    createIntl: () => ({
+      intl: (key: string) => key,
+      intlNode: (key: string) => key,
+      getLocale: () => 'en-US',
+    }),
+    // The engine's Title, as far as the switch menu needs it
+    Title: ({ title }: any) =>
+      React.createElement(
+        'span',
+        null,
+        typeof title === 'string' ? title : (title['en-US'] ?? title.icon),
+      ),
   }
 })
 vi.mock('@cdlab996/lowcode-plugin-base-monaco-editor', () => ({

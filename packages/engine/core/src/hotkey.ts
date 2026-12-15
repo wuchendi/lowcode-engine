@@ -360,6 +360,9 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
 
   private mounts = new Disposables()
 
+  /** @param isInUse whether the key presses are for this instance now */
+  constructor(private readonly isInUse = () => true) {}
+
   activate(activate: boolean): void {
     this.isActivate = activate
   }
@@ -577,7 +580,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
   }
 
   private handleKeyEvent(e: KeyboardEvent): void {
-    if (!this.isActivate) {
+    if (!this.isActivate || !this.isInUse()) {
       return
     }
     const character = characterFromEvent(e)

@@ -3,7 +3,7 @@ import { createServices, globalLocale } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 import { act, render } from '@testing-library/react'
-import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
+import { shellModelFactory } from '../../../../engine/src/shell-model-factory'
 import {
   BorderContainerInstance,
   getTitle,

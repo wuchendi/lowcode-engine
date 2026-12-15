@@ -6,7 +6,7 @@ import { collectErrors, expect, openDesigner, test } from './designer'
 async function openStyle(page: Page, runtime: Runtime) {
   await openDesigner(page, runtime)
   await page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument
+    window.lowcodeEngine.project.currentDocument
       .getNodeById('node_button')
       .select(),
   )
@@ -19,7 +19,7 @@ async function openStyle(page: Page, runtime: Runtime) {
 function style(page: Page) {
   return page.evaluate(
     () =>
-      window.LowCodeEngine.project.currentDocument
+      window.lowcodeEngine.project.currentDocument
         .getNodeById('node_button')
         .getPropValue('style') ?? {},
   )

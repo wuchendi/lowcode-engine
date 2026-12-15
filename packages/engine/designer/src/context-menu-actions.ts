@@ -1,4 +1,4 @@
-import { PluginContextToken } from '@cdlab996/lowcode-engine-core'
+import { HostToken, PluginContextToken } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiMaterial,
   IPublicTypeContextMenuAction,
@@ -16,7 +16,7 @@ type AdjustMenuLayout = (
   actions: IPublicTypeContextMenuItem[],
 ) => IPublicTypeContextMenuItem[]
 
-/** The context menu of the nodes on the canvas, and of the page around it. */
+/** The context menu of the nodes on the canvas, and of the engine around it. */
 export class ContextMenuActions {
   actions: IPublicTypeContextMenuAction[] = []
 
@@ -78,10 +78,9 @@ export class ContextMenuActions {
 
   private listen() {
     const { designer } = this
-    const onPage = (event: MouseEvent) => this.open([], event)
-    document.addEventListener('contextmenu', onPage)
+    const onEngine = (event: MouseEvent) => this.open([], event)
     this.releases.push(
-      () => document.removeEventListener('contextmenu', onPage),
+      designer.services.get(HostToken).on('contextmenu', onEngine),
       designer.events.on(
         'designer.builtinSimulator.contextmenu',
         ({

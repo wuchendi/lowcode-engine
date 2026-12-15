@@ -15,10 +15,13 @@ Peer dependencies: `@ant-design/icons` (`^6.3.4`), `antd` (`^6.7.2`),
 ## Usage
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import CodeEditor from '@cdlab996/lowcode-plugin-code-editor'
 
-await plugins.register(CodeEditor, { framework: 'react' }) // or 'vue2', 'vue3'
+const engine = createEngine({
+  container,
+  plugins: [[CodeEditor, { framework: 'react' }]], // or 'vue2', 'vue3'
+})
 ```
 
 Exports: the plugin (default, plugin name `codeEditor`), `getFramework`,
@@ -46,8 +49,8 @@ that cannot be extended throws an `Error` for the user.
 
 Emit `codeEditor.insertBlock` with `{ documentId, name, code }` after saving
 such a page: the panel shows the new code, or adds the block to its unsaved
-edits (on save at the latest, when they cannot be read yet). `unsavedCode()`
-is the code of the panel while it has unsaved edits.
+edits (on save at the latest, when they cannot be read yet). `unsavedCode(project)`
+is the code of the panel in that project while it has unsaved edits.
 
 ## React
 

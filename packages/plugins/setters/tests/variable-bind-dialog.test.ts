@@ -1,11 +1,10 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@cdlab996/lowcode-engine', () => ({
-  common: {},
-  event: {},
-  project: {},
-}))
+vi.mock('@cdlab996/lowcode-engine', async () => {
+  const { engineMock } = await import('./engine-mock')
+  return engineMock()
+})
 vi.mock('@cdlab996/lowcode-plugin-base-monaco-editor', () => ({
   default: () => null,
 }))

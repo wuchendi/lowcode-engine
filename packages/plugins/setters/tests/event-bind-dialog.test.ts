@@ -1,58 +1,57 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { EventEmitter } from 'node:events'
 import * as React from 'react'
 import { act } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const engine = vi.hoisted(() => ({
-  emitted: [] as unknown[][],
-  panels: [] as string[],
-  // the engine locale the setters' createIntl reads
-  locale: 'zh-CN',
-}))
-
-vi.mock('@cdlab996/lowcode-engine', () => {
+const engine = await vi.hoisted(async () => {
+  const { EventEmitter } = await import('node:events')
   const bus = new EventEmitter()
+  const emitted: unknown[][] = []
   return {
-    common: {
-      utils: {
-        createIntl: (messages: Record<string, Record<string, string>>) => ({
-          intl: (key: string, params: Record<string, unknown> = {}) =>
-            messages[engine.locale][key].replace(/\{(\w+)\}/g, (_, name) =>
-              String(params[name]),
-            ),
-          getLocale: () => engine.locale,
-        }),
-      },
-    },
+    emitted,
+    panels: [] as string[],
+    // the engine locale the setters' createIntl reads
+    locale: 'zh-CN',
     event: {
-      on: (name: string, listener: (...args: unknown[]) => void) =>
-        bus.on(name, listener),
+      on: (name: string, listener: (...args: unknown[]) => void) => {
+        bus.on(name, listener)
+        return () => bus.off(name, listener)
+      },
       emit: (name: string, ...args: unknown[]) => {
-        engine.emitted.push([name, ...args])
+        emitted.push([name, ...args])
         bus.emit(name, ...args)
       },
     },
-    project: {
-      exportSchema: () => ({
-        componentsTree: [
-          {
-            componentName: 'Page',
-            methods: {
-              submit: { type: 'JSFunction', value: 'function () {}' },
-            },
-          },
-        ],
-      }),
-    },
-    skeleton: { showPanel: (name: string) => engine.panels.push(name) },
   }
 })
 
-const { event } = await import('@cdlab996/lowcode-engine')
+vi.mock('@cdlab996/lowcode-engine', async () => {
+  const { engineMock } = await import('./engine-mock')
+  return engineMock(
+    {
+      event: engine.event,
+      project: {
+        exportSchema: () => ({
+          componentsTree: [
+            {
+              componentName: 'Page',
+              methods: {
+                submit: { type: 'JSFunction', value: 'function () {}' },
+              },
+            },
+          ],
+        }),
+      },
+      skeleton: { showPanel: (name: string) => engine.panels.push(name) },
+    },
+    () => engine.locale,
+  )
+})
+
+const { event } = engine
 const { default: EventBindDialog } = await import(
   '../src/plugin/plugin-event-bind-dialog'
 )

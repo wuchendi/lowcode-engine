@@ -34,7 +34,7 @@ async function selectNode(page: Page, runtime: Runtime) {
   // No material has an array setter: add one to the component's props, and a
   // documentation link (the essentials add its field, React metas have none)
   await page.evaluate((componentName) => {
-    const { material } = window.LowCodeEngine
+    const { material } = window.lowcodeEngine
     material.registerMetadataTransducer(
       (metadata: any) => {
         if (metadata.componentName !== componentName) return metadata
@@ -89,7 +89,7 @@ async function selectNode(page: Page, runtime: Runtime) {
     props: { ...node.props, items: [{ label: 'a', value: '1' }] },
   })
   await page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.root.children.get(0).select(),
+    window.lowcodeEngine.project.currentDocument.root.children.get(0).select(),
   )
 }
 
@@ -209,7 +209,7 @@ test.describe('the designer in English', () => {
       .all()
     await page.waitForTimeout(1200)
     await page.evaluate(() =>
-      window.LowCodeEngine.project.currentDocument.selection
+      window.lowcodeEngine.project.currentDocument.selection
         .getNodes()[0]
         .setPropValue('items', []),
     )

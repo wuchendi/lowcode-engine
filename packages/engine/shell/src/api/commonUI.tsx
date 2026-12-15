@@ -1,5 +1,5 @@
 import {
-  createSettingFieldView,
+  createSettingFieldView as innerCreateSettingFieldView,
   PopupContext,
 } from '@cdlab996/lowcode-editor-skeleton'
 import {
@@ -48,6 +48,17 @@ import {
 import type { ReactElement } from 'react'
 import { ContextMenu } from '../components/context-menu'
 import { settingFieldSymbol, settingTopEntrySymbol } from '../symbols'
+
+/** The view of a setting field, or of a custom one, under its parent. */
+export function createSettingFieldView(
+  field: IPublicModelSettingField | IPublicTypeCustomView,
+  parent: IPublicModelSettingField | IPublicModelSettingTopEntry,
+  index?: number,
+) {
+  const inner = (target: any) =>
+    target?.[settingFieldSymbol] ?? target?.[settingTopEntrySymbol] ?? target
+  return innerCreateSettingFieldView(inner(field), inner(parent), index)
+}
 
 export class CommonUI implements IPublicApiCommonUI {
   Breadcrumb: IPublicApiCommonUI['Breadcrumb'] = Breadcrumb
@@ -119,15 +130,7 @@ export class CommonUI implements IPublicApiCommonUI {
     return InnerTitle
   }
 
-  createSettingFieldView(
-    field: IPublicModelSettingField | IPublicTypeCustomView,
-    parent: IPublicModelSettingField | IPublicModelSettingTopEntry,
-    index?: number,
-  ) {
-    const inner = (target: any) =>
-      target?.[settingFieldSymbol] ?? target?.[settingTopEntrySymbol] ?? target
-    return createSettingFieldView(inner(field), inner(parent), index)
-  }
+  createSettingFieldView = createSettingFieldView
 
   get PopupContext(): IPublicApiCommonUI['PopupContext'] {
     return PopupContext as never

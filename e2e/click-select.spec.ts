@@ -150,7 +150,7 @@ interface Component {
 function components(page: Page, groups: string[]): Promise<Component[]> {
   return page.evaluate(
     ([groups, OPEN, CONTENT, PARENTS]) => {
-      const metas = window.LowCodeEngine.material.getComponentMetasMap()
+      const metas = window.lowcodeEngine.material.getComponentMetasMap()
       const metadata = (name: string) => metas.get(name)?.getMetadata()
       const snippet = (name: string) => {
         const { configure, snippets } = metadata(name)
@@ -209,7 +209,7 @@ function components(page: Page, groups: string[]): Promise<Component[]> {
 const insertInto = (page: Page, schema: object, parent?: string) =>
   page.evaluate(
     ([schema, parent]) => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       const target = parent ? doc.getNodeById(parent) : doc.root
       return doc.insertNode(target, schema)?.id as string
     },
@@ -288,13 +288,13 @@ async function clickCanvas(page: Page, point: { x: number; y: number }) {
 
 const clearSelection = (page: Page) =>
   page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.selection.clear(),
+    window.lowcodeEngine.project.currentDocument.selection.clear(),
   )
 
 /** The selected nodes. */
 const selected = (page: Page): Promise<{ id: string; name: string }[]> =>
   page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.selection
+    window.lowcodeEngine.project.currentDocument.selection
       .getNodes()
       .map((node: any) => ({ id: node.id, name: node.componentName })),
   )
@@ -373,7 +373,7 @@ async function tryComponent(
     // They cover it: emptied, it shows itself
     async () => {
       await page.evaluate((added) => {
-        const doc = window.LowCodeEngine.project.currentDocument
+        const doc = window.lowcodeEngine.project.currentDocument
         for (const id of added) doc.getNodeById(id)?.remove()
       }, added)
       await settle(page, frame)

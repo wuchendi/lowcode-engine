@@ -11,11 +11,7 @@ const LOCALES: Locale[] = ['zh-CN', 'en-US']
 const engine = vi.hoisted(() => ({ locale: 'zh-CN' }))
 
 vi.mock('@cdlab996/lowcode-engine', () => ({
-  common: {
-    utils: {
-      intl: (text: any) => (text?.type === 'i18n' ? text[engine.locale] : text),
-    },
-  },
+  intl: (text: any) => (text?.type === 'i18n' ? text[engine.locale] : text),
 }))
 
 const { default: transform, t } = await import(

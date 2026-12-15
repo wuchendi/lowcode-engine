@@ -6,12 +6,7 @@ import type { Designer } from '@cdlab996/lowcode-designer'
 import { globalLocale } from '@cdlab996/lowcode-engine-core'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { act } from 'react'
-import {
-  config,
-  material,
-  setters,
-  skeleton,
-} from '../../../engine/src/engine-core'
+import { createEngine, EngineContext } from '../../../engine/src'
 import { designerSymbol, skeletonSymbol } from '../../../shell/src/symbols'
 import { SettingsPane } from '../../src/components/settings/settings-pane'
 import { SkeletonContext } from '../../src/context'
@@ -56,6 +51,9 @@ vi.mock(
 )
 
 const { default: ext } = await import('../../../../plugins/setters/src/index')
+
+const engine = createEngine({ container: document.createElement('div') })
+const { config, material, setters, skeleton } = engine
 
 const slot = { type: 'JSSlot', value: [{ componentName: 'Text', props: {} }] }
 const fn = { type: 'JSFunction', value: 'function () {}' }
@@ -180,7 +178,7 @@ const flush = () =>
 const schema = () => JSON.stringify(node.document.export('save'))
 const props = () => JSON.parse(JSON.stringify(node.export('save').props ?? {}))
 
-beforeAll(() => {
+beforeAll(async () => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
   globalThis.ResizeObserver ??= class {
     observe() {}
@@ -196,6 +194,7 @@ beforeAll(() => {
   })) as any
   Element.prototype.scrollIntoView ??= () => {}
   globalLocale.setLocale('en-US')
+  await act(() => engine.start())
   setters.registerSetter(ext.setters as any)
   designer = (material as any)[designerSymbol]
 })
@@ -229,9 +228,11 @@ async function open(names: string[], values: object = {}) {
   const changed = vi.fn()
   node.onPropChange(changed)
   const view = render(
-    <SkeletonContext.Provider value={(skeleton as any)[skeletonSymbol]}>
-      <SettingsPane target={node.settingEntry} />
-    </SkeletonContext.Provider>,
+    <EngineContext.Provider value={engine}>
+      <SkeletonContext.Provider value={(skeleton as any)[skeletonSymbol]}>
+        <SettingsPane target={node.settingEntry} />
+      </SkeletonContext.Provider>
+    </EngineContext.Provider>,
   )
   container = view.container
   await flush()

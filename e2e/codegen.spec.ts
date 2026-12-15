@@ -86,7 +86,7 @@ test('shows the current page when it is opened again', async ({
   const setText = (text: string) =>
     page.evaluate(
       ({ componentName, prop, text }) => {
-        const { children } = window.LowCodeEngine.project.currentDocument.root
+        const { children } = window.lowcodeEngine.project.currentDocument.root
         const last = children.get(children.size - 1)
         if (last.componentName !== componentName) throw new Error('Other node')
         last.setPropValue(prop, text)

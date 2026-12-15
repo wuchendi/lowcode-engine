@@ -18,7 +18,7 @@ Styles are injected on import (also exported as `./index.css`).
 ## Usage
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import { createProjectPlugins } from '@cdlab996/lowcode-plugin-project'
 
 const project = createProjectPlugins({
@@ -27,15 +27,20 @@ const project = createProjectPlugins({
   sample: { roots: [samplePage], i18n: sampleMessages },
   logo: { src: '/logo.svg' },
 })
-await plugins.register(project.init)
-await plugins.register(project.pages)
-// ... lowCodeComponents, blocks, materials, canvasLocale, actions
+const engine = createEngine({
+  container,
+  plugins: [
+    project.init,
+    project.pages,
+    // ... lowCodeComponents, blocks, materials, canvasLocale, actions
+  ],
+})
 ```
 
 `createProjectPlugins(options)` returns the plugins to register in this
 order: `init` first, then `logo` (when `options.logo` is set), `pages`,
 `lowCodeComponents`, `blocks`, `materials`, `canvasLocale`, `actions`; plus
-the `storage` in use and `save()`. Options: `runtime`, `assets`, `sample`,
+the `storage` in use and `save(engine)`. Options: `runtime`, `assets`, `sample`,
 `blocks?`, `logo?`, `previewQuery?`, `storage?` (`src/options.ts`).
 
 - The project is saved in localStorage (`options.storage` for a backend:
@@ -50,7 +55,7 @@ the `storage` in use and `save()`. Options: `runtime`, `assets`, `sample`,
   (`search`, `search2`, ...) and gets `{ schema, code? }`: the nodes, and the
   page code they need, `{ state, functions }`. The block owns one state entry
   called `<name>` and functions whose names start with `<name>`.
-  `insertCode(root, name, code)` returns the page with that code (throw to
+  `insertCode(engine, root, name, code)` returns the page with that code (throw to
   refuse: nothing is inserted and the user sees the message); nodes and code
   are one history step. The designer uses `insertBlockCode` and `unsavedCode`
   of `@cdlab996/lowcode-plugin-code-editor`, which also follows the

@@ -32,7 +32,7 @@ async function dragBy(page: Page, locator: Locator, dx: number) {
 /** Names of the visible top bar items, in their order. */
 function topAreaItems(page: Page) {
   return page.evaluate(() =>
-    window.LowCodeEngine.skeleton
+    window.lowcodeEngine.skeleton
       .getAreaItems('topArea')
       .filter((item: { visible: boolean }) => item.visible)
       .map((item: { name: string }) => item.name),

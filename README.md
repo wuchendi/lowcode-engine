@@ -48,49 +48,49 @@ See [docs/architecture.md](./docs/architecture.md).
 
 Every public package is released under the same version.
 
-| Package                                       | Path                                  | Role                                                                                          |
-| --------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `@cdlab996/lowcode-engine`                    | `packages/engine/engine`              | public API (`init`, `plugins`, `project`, ...) and `dist/js/engine-core.js` (`LowCodeEngine`) |
-| `@cdlab996/lowcode-designer`                  | `packages/engine/designer`            | document model, simulator host, drag and drop, settings                                       |
-| `@cdlab996/lowcode-engine-core`               | `packages/engine/core`                | config, events, plugins, setters, hotkeys, intl, shared widgets                               |
-| `@cdlab996/lowcode-editor-skeleton`           | `packages/engine/editor-skeleton`     | areas, panels, widgets, settings pane                                                         |
-| `@cdlab996/lowcode-shell`                     | `packages/engine/shell`               | public model layer handed to plugins                                                          |
-| `@cdlab996/lowcode-plugin-command`            | `packages/engine/plugin-command`      | built-in commands                                                                             |
-| `@cdlab996/lowcode-plugin-designer`           | `packages/engine/plugin-designer`     | the canvas plugin                                                                             |
-| `@cdlab996/lowcode-plugin-outline-pane`       | `packages/engine/plugin-outline-pane` | outline pane                                                                                  |
-| `@cdlab996/lowcode-types`                     | `packages/engine/types`               | protocol and API types                                                                        |
-| `@cdlab996/lowcode-utils`                     | `packages/engine/utils`               | utilities                                                                                     |
-| `@cdlab996/lowcode-protocol`                  | `packages/protocol`                   | schema helpers and the data source core (`./data-source`); no dependencies                    |
-| `@cdlab996/lowcode-shared`                    | `packages/shared`                     | job scheduler; `./react`: `observer`, the React bindings of `@vue/reactivity`                 |
-| `@cdlab996/lowcode-renderer-core`             | `packages/renderer/core`              | framework-free runtime the renderers share                                                    |
-| `@cdlab996/lowcode-react`                     | `packages/renderer/react`             | React runtime (`LowCodeReact`); `./simulator`: React canvas                                   |
-| `@cdlab996/lowcode-vue-core`                  | `packages/renderer/vue-core`          | Vue renderer and simulator core                                                               |
-| `@cdlab996/lowcode-vue2`                      | `packages/renderer/vue2`              | Vue 2.7 adapter, renderer and simulator bundles                                               |
-| `@cdlab996/lowcode-vue3`                      | `packages/renderer/vue3`              | Vue 3 adapter, renderer and simulator bundles                                                 |
-| `@cdlab996/lowcode-plugin-base-monaco-editor` | `packages/plugins/base-monaco-editor` | Monaco editor component of the plugins, loaded on demand                                      |
-| `@cdlab996/lowcode-plugin-code-editor`        | `packages/plugins/code-editor`        | page source panel (React function component, Vue component)                                   |
-| `@cdlab996/lowcode-plugin-code-generator`     | `packages/plugins/code-generator`     | generate and download a project from the current schema (Vue 2.7, Vue 3, React)               |
-| `@cdlab996/lowcode-plugin-components-pane`    | `packages/plugins/components-pane`    | components pane                                                                               |
-| `@cdlab996/lowcode-plugin-datasource-pane`    | `packages/plugins/datasource-pane`    | data source pane                                                                              |
-| `@cdlab996/lowcode-plugin-essentials`         | `packages/plugins/essentials`         | ref id, `v-loading`, doc / help links, device size, undo / redo                               |
-| `@cdlab996/lowcode-plugin-inject`             | `packages/plugins/inject`             | inject local materials, setters and plugins; `injectAssets`                                   |
-| `@cdlab996/lowcode-plugin-project`            | `packages/plugins/project`            | pages, blocks, materials, save / import / export / preview                                    |
-| `@cdlab996/lowcode-plugin-schema`             | `packages/plugins/schema`             | view and edit the page schema                                                                 |
-| `@cdlab996/lowcode-setters`                   | `packages/plugins/setters`            | setters and binding panels (`LowCodeEngineExt`)                                               |
-| `@cdlab996/lowcode-plugin-zh-en`              | `packages/plugins/zh-en`              | Chinese / English switch                                                                      |
-| `@cdlab996/lowcode-materials-antd`            | `packages/materials/antd`             | Ant Design 6 materials (React)                                                                |
-| `@cdlab996/lowcode-materials-antd-vue1`       | `packages/materials/antd-vue1`        | Ant Design Vue 1 materials (Vue 2.7)                                                          |
-| `@cdlab996/lowcode-materials-antd-vue4`       | `packages/materials/antd-vue4`        | Ant Design Vue 4 materials (Vue 3)                                                            |
-| `@cdlab996/lowcode-materials-element-plus`    | `packages/materials/element-plus`     | Element Plus materials (Vue 3)                                                                |
-| `@cdlab996/lowcode-materials-element-ui`      | `packages/materials/element-ui`       | Element UI materials (Vue 2.7)                                                                |
-| `@cdlab996/lowcode-materials-vant2`           | `packages/materials/vant2`            | Vant 2 materials (Vue 2.7)                                                                    |
-| `@cdlab996/lowcode-materials-vant4`           | `packages/materials/vant4`            | Vant 4 materials (Vue 3)                                                                      |
-| `@cdlab996/lowcode-code-generator`            | `packages/tools/code-generator`       | schema to Vite project (Vue 2.7, Vue 3, React); `lowcode-codegen` CLI                         |
-| `@cdlab996/create-lowcode`                    | `packages/tools/create-lowcode`       | scaffold a material project (`pnpm create @cdlab996/lowcode my-materials --vue 3`)            |
-| `@cdlab996/lowcode-material-builder`          | `packages/tools/material-builder`     | Vite-based build and dev server for materials; `lowcode-material` CLI                         |
-| `@cdlab996/lowcode-style`                     | `packages/style`                      | shared Tailwind entry of the designer UI (private)                                            |
-| `@cdlab996/lowcode-tsconfig`                  | `packages/tsconfig`                   | shared tsconfig presets (private)                                                             |
-| `@cdlab996/lowcode-designer-app`              | `apps/designer`                       | the designer, `?runtime=vue2\|vue3\|react` (private)                                          |
+| Package                                       | Path                                  | Role                                                                                         |
+| --------------------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `@cdlab996/lowcode-engine`                    | `packages/engine/engine`              | public API (`createEngine`, `useEngine`, ...) and `dist/js/engine-core.js` (`LowCodeEngine`) |
+| `@cdlab996/lowcode-designer`                  | `packages/engine/designer`            | document model, simulator host, drag and drop, settings                                      |
+| `@cdlab996/lowcode-engine-core`               | `packages/engine/core`                | config, events, plugins, setters, hotkeys, intl, shared widgets                              |
+| `@cdlab996/lowcode-editor-skeleton`           | `packages/engine/editor-skeleton`     | areas, panels, widgets, settings pane                                                        |
+| `@cdlab996/lowcode-shell`                     | `packages/engine/shell`               | public model layer handed to plugins                                                         |
+| `@cdlab996/lowcode-plugin-command`            | `packages/engine/plugin-command`      | built-in commands                                                                            |
+| `@cdlab996/lowcode-plugin-designer`           | `packages/engine/plugin-designer`     | the canvas plugin                                                                            |
+| `@cdlab996/lowcode-plugin-outline-pane`       | `packages/engine/plugin-outline-pane` | outline pane                                                                                 |
+| `@cdlab996/lowcode-types`                     | `packages/engine/types`               | protocol and API types                                                                       |
+| `@cdlab996/lowcode-utils`                     | `packages/engine/utils`               | utilities                                                                                    |
+| `@cdlab996/lowcode-protocol`                  | `packages/protocol`                   | schema helpers and the data source core (`./data-source`); no dependencies                   |
+| `@cdlab996/lowcode-shared`                    | `packages/shared`                     | job scheduler; `./react`: `observer`, the React bindings of `@vue/reactivity`                |
+| `@cdlab996/lowcode-renderer-core`             | `packages/renderer/core`              | framework-free runtime the renderers share                                                   |
+| `@cdlab996/lowcode-react`                     | `packages/renderer/react`             | React runtime (`LowCodeReact`); `./simulator`: React canvas                                  |
+| `@cdlab996/lowcode-vue-core`                  | `packages/renderer/vue-core`          | Vue renderer and simulator core                                                              |
+| `@cdlab996/lowcode-vue2`                      | `packages/renderer/vue2`              | Vue 2.7 adapter, renderer and simulator bundles                                              |
+| `@cdlab996/lowcode-vue3`                      | `packages/renderer/vue3`              | Vue 3 adapter, renderer and simulator bundles                                                |
+| `@cdlab996/lowcode-plugin-base-monaco-editor` | `packages/plugins/base-monaco-editor` | Monaco editor component of the plugins, loaded on demand                                     |
+| `@cdlab996/lowcode-plugin-code-editor`        | `packages/plugins/code-editor`        | page source panel (React function component, Vue component)                                  |
+| `@cdlab996/lowcode-plugin-code-generator`     | `packages/plugins/code-generator`     | generate and download a project from the current schema (Vue 2.7, Vue 3, React)              |
+| `@cdlab996/lowcode-plugin-components-pane`    | `packages/plugins/components-pane`    | components pane                                                                              |
+| `@cdlab996/lowcode-plugin-datasource-pane`    | `packages/plugins/datasource-pane`    | data source pane                                                                             |
+| `@cdlab996/lowcode-plugin-essentials`         | `packages/plugins/essentials`         | ref id, `v-loading`, doc / help links, device size, undo / redo                              |
+| `@cdlab996/lowcode-plugin-inject`             | `packages/plugins/inject`             | inject local materials, setters and plugins; `injectAssets`                                  |
+| `@cdlab996/lowcode-plugin-project`            | `packages/plugins/project`            | pages, blocks, materials, save / import / export / preview                                   |
+| `@cdlab996/lowcode-plugin-schema`             | `packages/plugins/schema`             | view and edit the page schema                                                                |
+| `@cdlab996/lowcode-setters`                   | `packages/plugins/setters`            | setters and binding panels (`LowCodeEngineExt`)                                              |
+| `@cdlab996/lowcode-plugin-zh-en`              | `packages/plugins/zh-en`              | Chinese / English switch                                                                     |
+| `@cdlab996/lowcode-materials-antd`            | `packages/materials/antd`             | Ant Design 6 materials (React)                                                               |
+| `@cdlab996/lowcode-materials-antd-vue1`       | `packages/materials/antd-vue1`        | Ant Design Vue 1 materials (Vue 2.7)                                                         |
+| `@cdlab996/lowcode-materials-antd-vue4`       | `packages/materials/antd-vue4`        | Ant Design Vue 4 materials (Vue 3)                                                           |
+| `@cdlab996/lowcode-materials-element-plus`    | `packages/materials/element-plus`     | Element Plus materials (Vue 3)                                                               |
+| `@cdlab996/lowcode-materials-element-ui`      | `packages/materials/element-ui`       | Element UI materials (Vue 2.7)                                                               |
+| `@cdlab996/lowcode-materials-vant2`           | `packages/materials/vant2`            | Vant 2 materials (Vue 2.7)                                                                   |
+| `@cdlab996/lowcode-materials-vant4`           | `packages/materials/vant4`            | Vant 4 materials (Vue 3)                                                                     |
+| `@cdlab996/lowcode-code-generator`            | `packages/tools/code-generator`       | schema to Vite project (Vue 2.7, Vue 3, React); `lowcode-codegen` CLI                        |
+| `@cdlab996/create-lowcode`                    | `packages/tools/create-lowcode`       | scaffold a material project (`pnpm create @cdlab996/lowcode my-materials --vue 3`)           |
+| `@cdlab996/lowcode-material-builder`          | `packages/tools/material-builder`     | Vite-based build and dev server for materials; `lowcode-material` CLI                        |
+| `@cdlab996/lowcode-style`                     | `packages/style`                      | shared Tailwind entry of the designer UI (private)                                           |
+| `@cdlab996/lowcode-tsconfig`                  | `packages/tsconfig`                   | shared tsconfig presets (private)                                                            |
+| `@cdlab996/lowcode-designer-app`              | `apps/designer`                       | the designer, `?runtime=vue2\|vue3\|react` (private)                                         |
 
 Every package has its own README.
 

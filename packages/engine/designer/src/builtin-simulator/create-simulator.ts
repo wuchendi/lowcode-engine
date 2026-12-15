@@ -23,7 +23,7 @@ export function createSimulator(
   const win: any = iframe.contentWindow
   const doc = iframe.contentDocument!
 
-  win.LowCodeEngine = host.designer.services.get(PluginContextToken)
+  win.lowcodeEngine = host.designer.services.get(PluginContextToken)
   win.LCSimulatorHost = host
   win._ = window._
 

@@ -1,5 +1,9 @@
 import { EditOutlined } from '@ant-design/icons'
-import { commonUI } from '@cdlab996/lowcode-engine'
+import {
+  createSettingFieldView,
+  PopupContext,
+  Title,
+} from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelSettingField,
   IPublicTypeCustomView,
@@ -17,8 +21,6 @@ import './index.css'
 import { intl } from '../../locale'
 import { isRecord, shownValue } from '../../value'
 import JsonFallback from '../json-setter/fallback'
-
-const { Title, PopupContext } = commonUI
 
 /** Title of the object: a prop name of the object, or a function. */
 type ObjectDescriptor =
@@ -245,7 +247,7 @@ class RowSetter extends Component<RowSetterProps, RowSetterState> {
             }}
           />
           <div className="lc-setter-object-row-body">
-            {items.map((item) => commonUI.createSettingFieldView(item, field))}
+            {items.map((item) => createSettingFieldView(item, field))}
           </div>
         </div>
       )
@@ -291,7 +293,7 @@ class FormSetter extends Component<FormSetterProps> {
     return (
       <div className="lc-setter-object lc-block-setter">
         {this.items.map((item, index) =>
-          commonUI.createSettingFieldView(item, field, index),
+          createSettingFieldView(item, field, index),
         )}
       </div>
     )

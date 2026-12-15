@@ -407,7 +407,7 @@ test.describe('React project', { tag: '@react' }, () => {
     await expect
       .poll(() =>
         page.evaluate(() =>
-          window.LowCodeEngine.material
+          window.lowcodeEngine.material
             .getAssets()
             .components.some(
               (c: { componentName: string }) => c.componentName === 'UserCard',

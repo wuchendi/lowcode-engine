@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { ProjectApis } from '../src/options'
 import type { BlocksOptions, PresetBlock } from '../src/utils/presets'
 import { preparePreset, uniqueName } from '../src/utils/presets'
 
@@ -98,7 +99,7 @@ const blocks = (insertCode?: BlocksOptions['insertCode']): BlocksOptions => ({
   presets: [preset],
   insertCode:
     insertCode ??
-    ((root, name) => ({
+    ((_engine, root, name) => ({
       ...root,
       state: { ...root.state, [name]: { n: 1 } },
       methods: {
@@ -111,6 +112,8 @@ const blocks = (insertCode?: BlocksOptions['insertCode']): BlocksOptions => ({
       },
     })),
 })
+
+const apis = {} as ProjectApis
 
 describe('preparePreset', () => {
   beforeEach(() => vi.useFakeTimers())
@@ -142,7 +145,7 @@ describe('preparePreset', () => {
   it('is one history step: nodes and code', () => {
     const { doc, settle, schema } = open()
     const before = schema()
-    const insertion = preparePreset(blocks(), doc, preset)!
+    const insertion = preparePreset(blocks(), apis, doc, preset)!
     expect(schema()).toEqual(before)
 
     const node = doc.insertNode(doc.root, insertion.schema, null, true)
@@ -167,7 +170,7 @@ describe('preparePreset', () => {
   it('builds under a new name each time', () => {
     const { doc, settle, schema } = open()
     for (let i = 0; i < 2; i++) {
-      const insertion = preparePreset(blocks(), doc, preset)!
+      const insertion = preparePreset(blocks(), apis, doc, preset)!
       doc.insertNode(doc.root, insertion.schema, null, true)
       insertion.writeCode()
       settle()
@@ -183,7 +186,8 @@ describe('preparePreset', () => {
   it('removes what the new code no longer has', () => {
     const { doc, schema } = open()
     const insertion = preparePreset(
-      blocks(({ lifeCycles: _, ...root }) => root as never),
+      blocks((_engine, { lifeCycles: _, ...root }) => root as never),
+      apis,
       doc,
       preset,
     )!
@@ -199,6 +203,7 @@ describe('preparePreset', () => {
         blocks(() => {
           throw new Error('no page')
         }),
+        apis,
         doc,
         preset,
       ),

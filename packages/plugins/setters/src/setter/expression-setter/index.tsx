@@ -1,4 +1,5 @@
-import { project } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { EngineContext } from '@cdlab996/lowcode-engine'
 import type { IPublicTypeJSExpression } from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 import { AutoComplete, Input, Tooltip } from 'antd'
@@ -39,6 +40,10 @@ export default class ExpressionView extends PureComponent<
   ExpressionSetterProps,
   ExpressionSetterState
 > {
+  static contextType = EngineContext
+
+  declare context: Engine
+
   static displayName = 'Expression'
 
   static defaultProps = {
@@ -94,7 +99,7 @@ export default class ExpressionView extends PureComponent<
    * @return {Array}
    */
   getDataSource(): string[] {
-    const root = currentRoot(project as never)
+    const root = currentRoot(this.context.project as never)
     const stateMap = rootState(root)
     const dataSource: string[] = []
 

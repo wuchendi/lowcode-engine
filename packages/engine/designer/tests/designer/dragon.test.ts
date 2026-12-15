@@ -3,7 +3,7 @@ import '../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
+import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
 import {
   Dragon,

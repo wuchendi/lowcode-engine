@@ -21,7 +21,7 @@ const MESSAGES = {
 async function i18nPage(page: Page) {
   await clearPage(page)
   await page.evaluate((messages) => {
-    const { project } = window.LowCodeEngine
+    const { project } = window.lowcodeEngine
     project.setI18n(messages)
     const doc = project.currentDocument
     doc.insertNode(doc.root, {
@@ -42,7 +42,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
     const frame = await openDesigner(page, runtime)
     await clearPage(page)
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       doc.insertNode(doc.root, {
         componentName: 'VanButton',
         props: { text: 'Loading' },
@@ -54,7 +54,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
     })
     const setLoading = (value: boolean) =>
       page.evaluate((value) => {
-        const doc = window.LowCodeEngine.project.currentDocument
+        const doc = window.lowcodeEngine.project.currentDocument
         doc.root.children.get(0).setPropValue('v-loading', value)
       }, value)
     // The directive of Element UI / Element Plus, on a Vant component that
@@ -79,7 +79,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
     const frame = await openDesigner(page, runtime)
     await clearPage(page)
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       doc.insertNode(doc.root, {
         componentName: 'VanTabs',
         children: [
@@ -96,7 +96,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
     // directives by index, so the vnode must not be patched in place
     for (const value of [true, false, true]) {
       await page.evaluate((value) => {
-        const doc = window.LowCodeEngine.project.currentDocument
+        const doc = window.lowcodeEngine.project.currentDocument
         const tab = doc.root.children.get(0).children.get(0)
         tab.setPropValue('v-loading', value)
       }, value)
@@ -113,7 +113,7 @@ test.describe('Vue canvas', { tag: '@vue' }, () => {
     const frame = await openDesigner(page, runtime)
     await clearPage(page)
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       doc.insertNode(doc.root, {
         componentName: 'VanButton',
         props: { text: 'Context' },

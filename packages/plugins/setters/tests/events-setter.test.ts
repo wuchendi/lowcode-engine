@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { EventEmitter } from 'node:events'
 import * as React from 'react'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -8,36 +7,32 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const engineLocale = vi.hoisted(() => ({ current: 'zh-CN' }))
 
-// The engine resolves i18n data for its active locale
-vi.mock('@cdlab996/lowcode-engine', () => {
+const event = await vi.hoisted(async () => {
+  const { EventEmitter } = await import('node:events')
   const bus = new EventEmitter()
   return {
-    common: {
-      utils: {
-        createIntl: (messages: Record<string, Record<string, string>>) => ({
-          intl: (key: string) => messages[engineLocale.current][key],
-          getLocale: () => engineLocale.current,
-        }),
-        intl: (data: unknown) =>
-          data && typeof data === 'object' && (data as any).type === 'i18n'
-            ? (data as Record<string, string>)[engineLocale.current]
-            : data,
-      },
-    },
-    event: {
-      on: (name: string, listener: (...args: unknown[]) => void) =>
-        bus.on(name, listener),
-      off: (name: string, listener: (...args: unknown[]) => void) =>
-        bus.off(name, listener),
-      emit: (name: string, ...args: unknown[]) =>
-        bus.emit(`common:${name}`, ...args),
-    },
-    project: { exportSchema: () => ({ componentsTree: [{}] }) },
-    skeleton: { showPanel() {} },
+    on: (name: string, listener: (...args: unknown[]) => void) =>
+      bus.on(name, listener),
+    off: (name: string, listener: (...args: unknown[]) => void) =>
+      bus.off(name, listener),
+    emit: (name: string, ...args: unknown[]) =>
+      bus.emit(`common:${name}`, ...args),
   }
 })
 
-const { event } = await import('@cdlab996/lowcode-engine')
+// The engine resolves i18n data for its active locale
+vi.mock('@cdlab996/lowcode-engine', async () => {
+  const { engineMock } = await import('./engine-mock')
+  return engineMock(
+    {
+      event,
+      project: { exportSchema: () => ({ componentsTree: [{}] }) },
+      skeleton: { showPanel() {} },
+    },
+    () => engineLocale.current,
+  )
+})
+
 const { default: EventsSetter } = await import('../src/setter/events-setter')
 const { parseEventFunction } = await import(
   '../src/setter/events-setter/parse-event-function'

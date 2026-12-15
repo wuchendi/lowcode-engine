@@ -171,7 +171,7 @@ const ICONS: Partial<Record<Runtime, string>> = { vue3: 'AIcon', react: 'Icon' }
 /** The parent a component is restricted to and the snippet of that parent. */
 function parentOf(page: Page, name: string) {
   return page.evaluate((name) => {
-    const metas = window.LowCodeEngine.material.getComponentMetasMap()
+    const metas = window.lowcodeEngine.material.getComponentMetasMap()
     const metadata = (name: string) => metas.get(name)?.getMetadata()
     const parents =
       metadata(name)?.configure?.component?.nestingRule?.parentWhitelist
@@ -199,7 +199,7 @@ async function expectSelected(
   await expect
     .poll(() =>
       page.evaluate(() =>
-        window.LowCodeEngine.project.currentDocument.selection
+        window.lowcodeEngine.project.currentDocument.selection
           .getNodes()
           .map((node: { id: string }) => node.id),
       ),
@@ -229,7 +229,7 @@ async function expectSelected(
 async function clickNode(page: Page, frame: Frame, name: string, id: string) {
   await page.evaluate(
     ([id, empty]) => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       const children: { remove(): void }[] = []
       if (empty)
         doc.getNodeById(id).children.forEach((child: any) => {
@@ -244,7 +244,7 @@ async function clickNode(page: Page, frame: Frame, name: string, id: string) {
   const dom = () =>
     frame.evaluateHandle(
       (id) =>
-        window.parent.LowCodeEngine.project.currentDocument
+        window.parent.lowcodeEngine.project.currentDocument
           .getNodeById(id)
           .getDOMNode() as Element | null,
       id,
@@ -417,13 +417,13 @@ test('drops into empty parents that take no placeholder', {
 
       // `insert` selects the node
       await page.evaluate(() =>
-        window.LowCodeEngine.project.currentDocument.selection.clear(),
+        window.lowcodeEngine.project.currentDocument.selection.clear(),
       )
       await target.click()
       await expect
         .poll(() =>
           page.evaluate(() =>
-            window.LowCodeEngine.project.currentDocument.selection
+            window.lowcodeEngine.project.currentDocument.selection
               .getNodes()
               .map((node: { componentName: string }) => node.componentName),
           ),
@@ -487,13 +487,13 @@ test('popups of Vant show their message and take children', {
       await expect(target).toContainText('The message')
 
       await page.evaluate(() =>
-        window.LowCodeEngine.project.currentDocument.selection.clear(),
+        window.lowcodeEngine.project.currentDocument.selection.clear(),
       )
       await target.getByText('The message').click()
       await expect
         .poll(() =>
           page.evaluate(() =>
-            window.LowCodeEngine.project.currentDocument.selection
+            window.lowcodeEngine.project.currentDocument.selection
               .getNodes()
               .map((node: { componentName: string }) => node.componentName),
           ),
@@ -515,7 +515,7 @@ test('popups of Vant show their message and take children', {
 function setProp(page: Page, name: string, prop: string, value: unknown) {
   return page.evaluate(
     ([name, prop, value]) => {
-      window.LowCodeEngine.project.currentDocument.nodesMap.forEach(
+      window.lowcodeEngine.project.currentDocument.nodesMap.forEach(
         (node: any) => {
           if (node.componentName === name) node.setPropValue(prop, value)
         },
@@ -554,7 +554,7 @@ for (const [name, content] of Object.entries(POPUPS))
       await expect(frame.locator(content)).toContainText('弹出框')
 
     await page.evaluate(() =>
-      window.LowCodeEngine.project.currentDocument.selection.clear(),
+      window.lowcodeEngine.project.currentDocument.selection.clear(),
     )
     await frame.locator(content).click({ position: { x: 4, y: 30 } })
     const [node] = await nodesOf(page, name)
@@ -589,7 +589,7 @@ test('opens the dropdown menu in the slot of a dropdown and generates its code',
     await expect(frame.locator('.el-dropdown')).toBeVisible()
     // Its slot has no place on the canvas before it holds a menu
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       doc.nodesMap.forEach((node: any) => {
         if (node.componentName === 'ElDropdown')
           doc.insertNode(node.getProp('dropdown').slotNode, {
@@ -608,14 +608,14 @@ test('opens the dropdown menu in the slot of a dropdown and generates its code',
   await expect(menu.locator('.lc-container-placeholder')).toBeVisible()
 
   await page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.selection.clear(),
+    window.lowcodeEngine.project.currentDocument.selection.clear(),
   )
   await menu.click()
   const [node] = await nodesOf(page, 'ElDropdownMenu')
   await expectSelected(page, node.id, menu)
 
   await page.evaluate(() => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc.nodesMap.forEach((node: any) => {
       if (node.componentName === 'ElDropdownMenu')
         doc.insertNode(node, {

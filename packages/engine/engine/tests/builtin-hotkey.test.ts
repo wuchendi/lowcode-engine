@@ -12,7 +12,7 @@ import type { IPublicApiPlugins } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import formSchema from 'designer/tests/fixtures/schema/form'
 import { builtinHotkey } from '../src/inner-plugins/builtin-hotkey'
-import { shellModelFactory } from '../src/modules/shell-model-factory'
+import { shellModelFactory } from '../src/shell-model-factory'
 
 const services = createServices()
 

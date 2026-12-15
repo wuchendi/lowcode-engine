@@ -18,15 +18,14 @@ Peer dependencies: `antd` (`^6.7.2`), `react` (`^19.3.1`),
 ## Usage
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import CodeGenerator from '@cdlab996/lowcode-plugin-code-generator'
 
-await plugins.register(CodeGenerator, {
-  framework: 'vue',
-  vue: 3,
-  name: 'my-app',
+const engine = createEngine({
+  container,
+  plugins: [[CodeGenerator, { framework: 'vue', vue: 3, name: 'my-app' }]],
 })
-// or: await plugins.register(CodeGenerator, { framework: 'react' })
+// or: [CodeGenerator, { framework: 'react' }]
 ```
 
 | Option      | Description                                    |

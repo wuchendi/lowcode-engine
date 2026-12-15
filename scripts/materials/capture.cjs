@@ -80,7 +80,7 @@ const folderOf = (name, prefix) =>
         '.lc-borders, .lc-bem-tools, .lc-insertion, .lc-ghost-group { display: none !important; }',
     })
     await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       const list = []
       doc.root.children.forEach((c) => list.push(c))
       for (const c of list) c.remove()
@@ -91,7 +91,7 @@ const folderOf = (name, prefix) =>
   const metas = await page.evaluate(
     ([groups, only]) => {
       const out = []
-      const all = window.LowCodeEngine.material.getComponentMetasMap()
+      const all = window.lowcodeEngine.material.getComponentMetasMap()
       // a child of one parent only: some throw outside of it
       const inParent = (m) => {
         const schema = m.snippets[0].schema
@@ -158,7 +158,7 @@ const folderOf = (name, prefix) =>
           }
     const id = await page
       .evaluate((schema) => {
-        const d = window.LowCodeEngine.project.currentDocument
+        const d = window.lowcodeEngine.project.currentDocument
         return d.insertNode(d.root, schema, undefined, true)?.id
       }, boxed)
       .catch(() => null)
@@ -261,7 +261,7 @@ const folderOf = (name, prefix) =>
     await page
       .evaluate(
         (id) =>
-          window.LowCodeEngine.project.currentDocument
+          window.lowcodeEngine.project.currentDocument
             .getNodeById(id)
             ?.remove(),
         id,

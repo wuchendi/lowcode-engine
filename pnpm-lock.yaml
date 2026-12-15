@@ -1589,6 +1589,9 @@ importers:
       '@types/react':
         specifier: catalog:react
         version: 19.3.3
+      antd:
+        specifier: catalog:ui
+        version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: catalog:react
         version: 19.3.1

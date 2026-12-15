@@ -20,10 +20,13 @@ bottom of the left area that switches the engine locale between `zh-CN` and
 as `./index.css`).
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import ZhEnPlugin from '@cdlab996/lowcode-plugin-zh-en'
 
-await plugins.register(ZhEnPlugin)
+const engine = createEngine({
+  container,
+  plugins: [ZhEnPlugin],
+})
 ```
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).

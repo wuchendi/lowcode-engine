@@ -44,6 +44,7 @@
     "@cdlab996/lowcode-utils": "workspace:*",
     "@tsdown/css": "catalog:dev",
     "@types/react": "catalog:react",
+    "antd": "catalog:ui",
     "react": "catalog:react",
     "tsdown": "catalog:dev"
   },
@@ -52,6 +53,7 @@
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
     "@cdlab996/lowcode-utils": "workspace:^",
+    "antd": "^6.7.3",
     "react": "^19.3.1"
   },
   "publishConfig": {

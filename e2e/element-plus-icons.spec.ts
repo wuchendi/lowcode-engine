@@ -27,7 +27,7 @@ const slot = (...value: Json[]) => ({ type: 'JSSlot', value })
 /** Inserts a node at the end of the page. */
 const insertNode = (page: Page, schema: Json): Promise<string> =>
   page.evaluate((schema) => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     return doc.insertNode(doc.root, schema).id
   }, schema)
 
@@ -35,7 +35,7 @@ const insertNode = (page: Page, schema: Json): Promise<string> =>
 async function select(page: Page, id: string, prop: string) {
   const title = await page.evaluate(
     ({ id, prop }) => {
-      const { project, material } = window.LowCodeEngine
+      const { project, material } = window.lowcodeEngine
       const node = project.currentDocument.getNodeById(id)
       node.select()
       return material
@@ -60,7 +60,7 @@ async function select(page: Page, id: string, prop: string) {
 const propOf = (page: Page, id: string, prop: string): Promise<any> =>
   page.evaluate(
     ({ id, prop }) =>
-      window.LowCodeEngine.project.currentDocument
+      window.lowcodeEngine.project.currentDocument
         .getNodeById(id)
         .exportSchema('save').props?.[prop],
     { id, prop },
@@ -294,7 +294,7 @@ test.describe('Element Plus icons', { tag: '@vue3' }, () => {
       })
       await page.evaluate(
         (id) =>
-          window.LowCodeEngine.project.currentDocument.getNodeById(id).select(),
+          window.lowcodeEngine.project.currentDocument.getNodeById(id).select(),
         id,
       )
       // the only select: the cut titles of the fields are the same
@@ -346,16 +346,16 @@ test.describe('Element Plus icons', { tag: '@vue3' }, () => {
     await expectIcon(shown, await drawing(frame, 'StarFilled'))
 
     await page.evaluate(() =>
-      window.LowCodeEngine.project.currentDocument.selection.clear(),
+      window.lowcodeEngine.project.currentDocument.selection.clear(),
     )
     // The pane covers the left of the canvas, where the icon is
     await page.evaluate(() =>
-      window.LowCodeEngine.skeleton.hidePanel('componentsPane'),
+      window.lowcodeEngine.skeleton.hidePanel('componentsPane'),
     )
     await shown.locator('svg').click()
     const selected = () =>
       page.evaluate(() =>
-        window.LowCodeEngine.project.currentDocument.selection
+        window.lowcodeEngine.project.currentDocument.selection
           .getNodes()
           .map((node: any) => node.componentName as string),
       )

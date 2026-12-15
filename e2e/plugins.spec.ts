@@ -49,7 +49,7 @@ test('creates a data source in the data source pane', async ({
   ).toContainText(['users'])
   const list = await page.evaluate(
     () =>
-      window.LowCodeEngine.project.exportSchema().componentsTree[0].dataSource
+      window.lowcodeEngine.project.exportSchema().componentsTree[0].dataSource
         .list,
   )
   expect(list.find((item: { id: string }) => item.id === 'users')).toEqual({
@@ -87,7 +87,7 @@ test('resets the exported data sources, not another editor', async ({
   const errors = collectErrors(page)
   await openDesigner(page, runtime)
   await page.evaluate(() => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc.importSchema({
       ...doc.exportSchema(),
       dataSource: {

@@ -5,18 +5,19 @@ type Transducer = (metadata: any) => any
 const transducers = vi.hoisted(() => [] as Transducer[])
 
 vi.mock('@cdlab996/lowcode-engine', () => ({
-  common: { utils: { createIntl: () => ({ intl: (key: string) => key }) } },
-  material: {
-    registerMetadataTransducer: (transducer: Transducer) =>
-      transducers.push(transducer),
-  },
+  createIntl: () => ({ intl: (key: string) => key }),
 }))
 
 import SetRefPropPlugin from '../src/set-ref-prop'
 
 /** The ref field the plugin adds to the settings of a component. */
 function refField(configure?: object) {
-  SetRefPropPlugin().init()
+  SetRefPropPlugin({
+    material: {
+      registerMetadataTransducer: (transducer: Transducer) =>
+        transducers.push(transducer),
+    },
+  } as never).init()
   const result = transducers[0]({ componentName: 'Button', configure })
   const advanced = result.configure.combined.find(
     (group: any) => group.name === '#advanced',

@@ -12,27 +12,24 @@ const setters: Record<string, React.ComponentType<any>> = vi.hoisted(() => ({}))
 
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const React = await import('react')
+  const { engineMock } = await import('./engine-mock')
   return {
-    common: {},
-    config: { get: () => false },
-    commonUI: {
-      Title: () => null,
-      PopupContext: React.createContext({
-        create: () => ({ send() {}, show() {}, close() {} }),
-      }),
-      createSettingFieldView: (field: any) => {
-        const { setter } = field.config
-        const { componentName, props } =
-          typeof setter === 'string' ? { componentName: setter } : setter
-        return React.createElement(setters[componentName], {
-          ...props,
-          key: field.id,
-          field,
-          value: field.getValue(),
-          forceInline: field.config.forceInline,
-          onChange: field.setValue,
-        })
-      },
+    ...engineMock({ config: { get: () => false } }),
+    PopupContext: React.createContext({
+      create: () => ({ send() {}, show() {}, close() {} }),
+    }),
+    createSettingFieldView: (field: any) => {
+      const { setter } = field.config
+      const { componentName, props } =
+        typeof setter === 'string' ? { componentName: setter } : setter
+      return React.createElement(setters[componentName], {
+        ...props,
+        key: field.id,
+        field,
+        value: field.getValue(),
+        forceInline: field.config.forceInline,
+        onChange: field.setValue,
+      })
     },
   }
 })

@@ -86,7 +86,8 @@ the root read its `globals` Vite plugin); `create-lowcode` stands alone.
   imports its own entry at runtime (Biome sorts imports, so initialization
   must not depend on import order).
 - Plugins use the public engine API (`@cdlab996/lowcode-engine`, a peer or
-  dev dependency) and receive it at runtime as `window.LowCodeEngine`; they
+  dev dependency; `window.LowCodeEngine` at runtime) and reach the engine
+  they are in through their context (`ctx`, `useEngine()`); they
   never import engine internals and never import Vue.
 - Packages depend on each other with `workspace:*` (peers `workspace:^`);
   only the browser bundles inline other packages. Every public package is
@@ -170,8 +171,8 @@ schemas itself.
   `material`, `setters`, `common`, `commonUI`, ...).
 - `plugin-command`, `plugin-designer`, `plugin-outline-pane`: built-in
   plugins (commands, canvas, outline tree).
-- `engine`: `init()`, the inner plugins and the public exports. Its UMD
-  bundle is the whole engine as `window.LowCodeEngine`;
+- `engine`: `createEngine()`, the inner plugins and the public exports. Its
+  UMD bundle is the module as `window.LowCodeEngine`;
   `window.LowCodeEngine.version` is the package version
   (`VERSION_PLACEHOLDER`).
 
@@ -190,8 +191,9 @@ reloads with another runtime.
 designer page (index.html)
 │  /runtime/vendor/{react,react-dom,lodash,dayjs,antd,antd-icons,engine-core}.js
 │  /runtime/setters/setters.js                       window.LowCodeEngineExt
-│  src/editor.ts: plugins, setupDesignerEnvironment (Vue only),
-│                 init(container, { simulatorUrl: runtimeFiles.simulator })
+│  src/editor.ts: createEngine({ container, config, plugins }),
+│                 setupDesignerEnvironment (Vue only), engine.start();
+│                 the engine is window.lowcodeEngine
 │  plugin-project init: material.setAssets(assets-<runtime>.json)
 ▼
 canvas iframe (the engine's simulator host)
