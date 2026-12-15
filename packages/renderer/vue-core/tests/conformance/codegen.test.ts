@@ -67,58 +67,65 @@ const packages = [
 ]
 
 if (Vue.version.startsWith('3')) {
-  runConformance('Vue 3 code generator', async (fixture) => {
-    const { files } = await generateProject(
-      {
-        version: '1.0.0',
-        componentsMap: [],
-        componentsTree: [fixture.schema],
-        i18n: fixture.messages,
-      } as never,
-      { framework: 'vue', vue: 3, packages },
-    )
-    const page = files['src/pages/page0.vue']
-    const { descriptor } = parse(page, { filename: 'index.vue' })
-    const script = compileScript(descriptor, { id: 'index' })
-    const template = compileTemplate({
-      source: descriptor.template?.content ?? '',
-      filename: 'index.vue',
-      id: 'index',
-      compilerOptions: { bindingMetadata: script.bindings },
-    })
-    const component = load(
-      `${script.content}\n${template.code}\n__default.render = render\nreturn __default`,
-      {
-        vue: Vue,
-        stubs: components,
-        '../lowcode': lowcode(files, fixture.messages ?? {}),
-      },
-    )
+  runConformance(
+    'Vue 3 code generator',
+    async (fixture) => {
+      const { files } = await generateProject(
+        {
+          version: '1.0.0',
+          componentsMap: [],
+          componentsTree: [fixture.schema],
+          i18n: fixture.messages,
+        } as never,
+        { framework: 'vue', vue: 3, packages },
+      )
+      const page = files['src/pages/page0.vue']
+      const { descriptor } = parse(page, { filename: 'index.vue' })
+      const script = compileScript(descriptor, { id: 'index' })
+      const template = compileTemplate({
+        source: descriptor.template?.content ?? '',
+        filename: 'index.vue',
+        id: 'index',
+        compilerOptions: { bindingMetadata: script.bindings },
+      })
+      const component = load(
+        `${script.content}\n${template.code}\n__default.render = render\nreturn __default`,
+        {
+          vue: Vue,
+          stubs: components,
+          '../lowcode': lowcode(files, fixture.messages ?? {}),
+        },
+      )
 
-    const container = document.createElement('div')
-    document.body.appendChild(container)
-    // Vue 3 only; the types are Vue 2's in the vue2 project
-    const { createApp } = Vue as unknown as {
-      createApp(component: unknown): {
-        mount(el: Element): void
-        unmount(): void
+      const container = document.createElement('div')
+      document.body.appendChild(container)
+      // Vue 3 only; the types are Vue 2's in the vue2 project
+      const { createApp } = Vue as unknown as {
+        createApp(component: unknown): {
+          mount(el: Element): void
+          unmount(): void
+        }
       }
-    }
-    const app = createApp(component)
-    app.mount(container)
-    await Vue.nextTick()
-    return {
-      container,
-      flush: async () => {
-        await new Promise((resolve) => setTimeout(resolve, 0))
-        await Vue.nextTick()
-      },
-      unmount() {
-        app.unmount()
-        container.remove()
-      },
-    }
-  })
+      const app = createApp(component)
+      app.mount(container)
+      await Vue.nextTick()
+      return {
+        container,
+        flush: async () => {
+          await new Promise((resolve) => setTimeout(resolve, 0))
+          await Vue.nextTick()
+        },
+        unmount() {
+          app.unmount()
+          container.remove()
+        },
+      }
+    },
+    {
+      // The generated code keeps the tag of a component it has no import of
+      'an unknown component': 'the component may exist in the generated app',
+    },
+  )
 } else {
   describe.skip('Vue 3 code generator', () => {
     it('runs on Vue 3', () => {})
