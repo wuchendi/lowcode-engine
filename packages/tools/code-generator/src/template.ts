@@ -150,7 +150,7 @@ export class TemplateBuilder {
       this.warn(
         `Component "${componentName}" has no import: it is not in the material manifests`,
       )
-      return null
+      return { tag: componentName }
     }
     if (!resolved.importFrom) return resolved
     const component = RESERVED_TAG.has(resolved.tag.toLowerCase())
@@ -294,17 +294,11 @@ export class TemplateBuilder {
       schema.componentName === 'Fragment'
         ? splitNodeSchema(schema).children
         : []
-    const resolved =
-      fragment.length || schema.componentName === HTML_CONTENT
-        ? undefined
-        : this.resolve(schema.componentName)
-    // Like the renderer: a component not found shows its name
-    const unknown = resolved === null
     const tag = fragment.length
       ? 'template'
       : schema.componentName === HTML_CONTENT
         ? 'iframe'
-        : (resolved?.tag ?? 'div')
+        : this.resolve(schema.componentName).tag
     const directives: string[] = []
     const loop: string[] = []
     const hasCondition =
@@ -343,16 +337,7 @@ export class TemplateBuilder {
     this.nestedSlots = []
     const { attrs, slots, children } = fragment.length
       ? { attrs: [], slots: [], children: fragment }
-      : unknown
-        ? {
-            attrs: [],
-            slots: [],
-            children: [
-              `component not found: ${schema.componentName}`,
-              ...splitNodeSchema(schema).children,
-            ],
-          }
-        : this.props(schema, innerDepth + 1)
+      : this.props(schema, innerDepth + 1)
     const nestedSlots = this.nestedSlots
     this.nestedSlots = outer
     let element: string

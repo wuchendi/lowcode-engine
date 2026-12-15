@@ -19,10 +19,12 @@ export interface Mounted {
 export function runConformance(
   name: string,
   mount: (fixture: Fixture) => Mounted | Promise<Mounted>,
+  /** Fixtures that do not apply, by name, with the reason. */
+  skip: Record<string, string> = {},
 ) {
   describe(`conformance: ${name}`, () => {
     for (const fixture of fixtures) {
-      it(fixture.name, async () => {
+      it.skipIf(fixture.name in skip)(fixture.name, async () => {
         const mounted = await mount(fixture)
         try {
           await mounted.flush()
