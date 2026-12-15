@@ -46,6 +46,15 @@ export const button = (scope: Scope, text: string) =>
     })
     .filter({ visible: true })
 
+/**
+ * Clicks a button of a dialog once it has opened: antd's dialog zooms in,
+ * and a button that grows under the pointer gets no click.
+ */
+export async function clickInDialog(dialog: Locator, text: string) {
+  await expect(dialog).not.toHaveClass(/ant-zoom-/)
+  await button(dialog, text).click()
+}
+
 const FORM_ITEM = '.ant-form-item, .el-form-item'
 export const ROWS =
   '.ant-table-tbody tr.ant-table-row, .el-table__body tr.el-table__row'
@@ -118,18 +127,18 @@ export async function checkCrudTable(block: Locator) {
   // Add: validated, then in the rows
   await button(block, '新增').click()
   await expect(dialog).toBeVisible()
-  await button(dialog, '保存').click()
+  await clickInDialog(dialog, '保存')
   for (const text of ['请输入姓名', '请输入正确的邮箱', '请选择角色']) {
     await expect(dialog.getByText(text, { exact: true }).last()).toBeVisible()
   }
   await field(dialog, '姓名').locator('input').fill('钱多多')
   await field(dialog, '邮箱').locator('input').fill('nowhere')
   await choose(field(dialog, '角色'), '访客')
-  await button(dialog, '保存').click()
+  await clickInDialog(dialog, '保存')
   await expect(dialog.getByText('请输入正确的邮箱')).toBeVisible()
   await field(dialog, '邮箱').locator('input').fill('qian@example.com')
   await expect(dialog.getByText('请输入正确的邮箱')).toHaveCount(0)
-  await button(dialog, '保存').click()
+  await clickInDialog(dialog, '保存')
   await expect(dialog).toHaveCount(0)
   await expect(rows.first()).toContainText('钱多多')
   await expect(rows.first()).toContainText('访客')
@@ -139,13 +148,13 @@ export async function checkCrudTable(block: Locator) {
   const name = field(dialog, '姓名').locator('input')
   await expect(name).toHaveValue('张伟')
   await name.fill('不保存')
-  await button(dialog, '取消').click()
+  await clickInDialog(dialog, '取消')
   await expect(dialog).toHaveCount(0)
   await expect(rows.nth(1)).toContainText('张伟')
   await button(rows.nth(1), '编辑').click()
   await expect(name).toHaveValue('张伟')
   await name.fill('张伟伟')
-  await button(dialog, '保存').click()
+  await clickInDialog(dialog, '保存')
   await expect(dialog).toHaveCount(0)
   await expect(rows.nth(1)).toContainText('张伟伟')
 
@@ -221,7 +230,7 @@ export async function checkIndependentCrudTables(
 
   await button(first.locator(ROWS).first(), '编辑').click()
   await field(dialog, '姓名').locator('input').fill('第一个')
-  await button(dialog, '保存').click()
+  await clickInDialog(dialog, '保存')
   await expect(dialog).toHaveCount(0)
   await expect(first.locator(ROWS).first()).toContainText('第一个')
 
