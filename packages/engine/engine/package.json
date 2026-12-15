@@ -53,6 +53,7 @@
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
+    "@vue/reactivity": "catalog:shared",
     "antd": "catalog:ui",
     "react": "catalog:react",
     "react-dom": "catalog:react",

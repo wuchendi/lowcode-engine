@@ -112,6 +112,10 @@ export class EventBus implements IEventBus {
       ? this.eventEmitter.removeAllListeners()
       : this.eventEmitter.removeAllListeners(event)
   }
+
+  dispose(): void {
+    this.removeAllListeners()
+  }
 }
 
 /** The event bus of an engine, which every document and plugin listens on. */

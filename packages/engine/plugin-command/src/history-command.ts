@@ -35,10 +35,6 @@ export const historyCommand: IPublicTypePlugin = (
         },
       })
     },
-    destroy() {
-      command.unregisterCommand('history:undo')
-      command.unregisterCommand('history:redo')
-    },
   }
 }
 

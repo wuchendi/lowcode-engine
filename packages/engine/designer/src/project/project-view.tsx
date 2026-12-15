@@ -16,14 +16,21 @@ export class BuiltinLoading extends Component {
 }
 
 export class ProjectView extends Component<{ designer: Designer }> {
+  private dispose?: () => void
+
   componentDidMount() {
     const { designer } = this.props
     const { project } = designer
 
-    project.onRendererReady(() => {
+    this.dispose = project.onRendererReady(() => {
       this.forceUpdate()
     })
   }
+
+  componentWillUnmount() {
+    this.dispose?.()
+  }
+
   render() {
     const { designer } = this.props
     const { project, projectSimulatorProps: simulatorProps } = designer

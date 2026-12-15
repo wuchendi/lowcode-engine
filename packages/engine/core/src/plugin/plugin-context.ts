@@ -1,4 +1,5 @@
 /* eslint-disable no-multi-assign */
+import { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPluginPreferenceMananger,
   IPublicApiCanvas,
@@ -46,6 +47,8 @@ export default class PluginContext
   commonUI: IPublicApiCommonUI
   command: IPublicApiCommand
 
+  readonly disposables = new Disposables()
+
   constructor(
     options: IPluginContextOptions,
     config: EngineConfig,
@@ -53,11 +56,21 @@ export default class PluginContext
   ) {
     const { pluginName = 'anonymous', meta = {} } = options
     contextApiAssembler.assembleApis(this, pluginName, meta)
-    this.pluginEvent = createModuleEventBus(pluginName, 200)
+    const pluginEvent = createModuleEventBus(pluginName, 200)
+    this.pluginEvent = pluginEvent
+    this.onDispose(() => pluginEvent.removeAllListeners())
     const enhancePluginContextHook = config.get('enhancePluginContextHook')
     if (enhancePluginContextHook) {
       enhancePluginContextHook(this)
     }
+  }
+
+  onDispose(release: () => void): void {
+    this.disposables.add(release)
+  }
+
+  dispose(): void {
+    this.disposables.dispose()
   }
 
   setPreference(

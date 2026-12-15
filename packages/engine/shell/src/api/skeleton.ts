@@ -1,5 +1,6 @@
 import type { ISkeleton } from '@cdlab996/lowcode-editor-skeleton'
 import { SkeletonEvents } from '@cdlab996/lowcode-editor-skeleton'
+import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiSkeleton,
   IPublicModelSkeletonItem,
@@ -21,7 +22,11 @@ export class Skeleton implements IPublicApiSkeleton {
     return this[innerSkeletonSymbol]
   }
 
-  constructor(skeleton: ISkeleton, pluginName: string) {
+  constructor(
+    skeleton: ISkeleton,
+    pluginName: string,
+    private readonly disposables?: Disposables,
+  ) {
     this[innerSkeletonSymbol] = skeleton
     this.pluginName = pluginName
   }
@@ -42,6 +47,9 @@ export class Skeleton implements IPublicApiSkeleton {
     }
     const item = this[skeletonSymbol].add(configWithName, extraConfig)
     if (item) {
+      // An item of that name may be there already, from another plugin
+      if (item.config?.pluginName === this.pluginName)
+        this.disposables?.add(() => this[skeletonSymbol].removeWidget(item))
       return new SkeletonItem(item)
     }
   }
@@ -149,24 +157,15 @@ export class Skeleton implements IPublicApiSkeleton {
   onShowPanel(
     listener: (paneName: string, panel: IPublicModelSkeletonItem) => void,
   ): IPublicTypeDisposable {
-    const { events } = this[skeletonSymbol]
-    return events.on(SkeletonEvents.PANEL_SHOW, (name: any, panel: any) => {
-      listener(name, new SkeletonItem(panel))
-    })
+    return this.listen(SkeletonEvents.PANEL_SHOW, listener)
   }
 
   onDisableWidget(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { events } = this[skeletonSymbol]
-    return events.on(SkeletonEvents.WIDGET_DISABLE, (name: any, panel: any) => {
-      listener(name, new SkeletonItem(panel))
-    })
+    return this.listen(SkeletonEvents.WIDGET_DISABLE, listener)
   }
 
   onEnableWidget(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { events } = this[skeletonSymbol]
-    return events.on(SkeletonEvents.WIDGET_ENABLE, (name: any, panel: any) => {
-      listener(name, new SkeletonItem(panel))
-    })
+    return this.listen(SkeletonEvents.WIDGET_ENABLE, listener)
   }
 
   /**
@@ -175,10 +174,7 @@ export class Skeleton implements IPublicApiSkeleton {
    * @returns
    */
   onHidePanel(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { events } = this[skeletonSymbol]
-    return events.on(SkeletonEvents.PANEL_HIDE, (name: any, panel: any) => {
-      listener(name, new SkeletonItem(panel))
-    })
+    return this.listen(SkeletonEvents.PANEL_HIDE, listener)
   }
 
   /**
@@ -187,10 +183,7 @@ export class Skeleton implements IPublicApiSkeleton {
    * @returns
    */
   onShowWidget(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { events } = this[skeletonSymbol]
-    return events.on(SkeletonEvents.WIDGET_SHOW, (name: any, panel: any) => {
-      listener(name, new SkeletonItem(panel))
-    })
+    return this.listen(SkeletonEvents.WIDGET_SHOW, listener)
   }
 
   /**
@@ -199,10 +192,7 @@ export class Skeleton implements IPublicApiSkeleton {
    * @returns
    */
   onHideWidget(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { events } = this[skeletonSymbol]
-    return events.on(SkeletonEvents.WIDGET_HIDE, (name: any, panel: any) => {
-      listener(name, new SkeletonItem(panel))
-    })
+    return this.listen(SkeletonEvents.WIDGET_HIDE, listener)
   }
 
   registerConfigTransducer(
@@ -210,7 +200,23 @@ export class Skeleton implements IPublicApiSkeleton {
     level: number,
     id?: string,
   ) {
-    this[skeletonSymbol].registerConfigTransducer(fn, level, id)
+    const unregister = this[skeletonSymbol].registerConfigTransducer(
+      fn,
+      level,
+      id,
+    )
+    this.disposables?.add(unregister)
+  }
+
+  private listen(
+    event: SkeletonEvents,
+    listener: (name: string, item: IPublicModelSkeletonItem) => void,
+  ): IPublicTypeDisposable {
+    const off = this[skeletonSymbol].events.on(
+      event,
+      (name: string, item: any) => listener(name, new SkeletonItem(item)),
+    )
+    return this.disposables?.add(off) ?? off
   }
 }
 

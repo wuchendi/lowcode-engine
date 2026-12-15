@@ -29,7 +29,7 @@ describe('contract: document events', () => {
     for (const count of Object.values(callsB)) expect(count).toBeGreaterThan(0)
 
     project.unload()
-    designer.purge()
+    designer.dispose()
     vi.useRealTimers()
   })
 })

@@ -30,7 +30,7 @@ describe('Scroller', () => {
   afterEach(() => {
     project.unload()
     project.mountSimulator(undefined)
-    designer.purge()
+    designer.dispose()
     designer = null
     project = null
     dragon = null

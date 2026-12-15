@@ -118,6 +118,9 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
 
   emitter: IEventBus = createModuleEventBus('Dragon')
 
+  /** Ends the drag in progress, nowhere */
+  private cancel?: () => void
+
   constructor(readonly designer: IDesigner) {
     this.viewName = designer.viewName
   }
@@ -374,9 +377,11 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       designer.clearLocation()
       over()
     }
+    this.cancel = cancel
 
     // end-tail drag process
     const over = (e?: any) => {
+      this.cancel = undefined
       // Prevent the dragged element from blocking events
       if (this.nodeInstPointerEvents) {
         const nodeInst = dragObject.nodes![0]!.getDOMNode()
@@ -628,6 +633,10 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
     })
   }
   // #endregion
+
+  dispose() {
+    this.cancel?.()
+  }
 
   /**
    * Add a drop sensor

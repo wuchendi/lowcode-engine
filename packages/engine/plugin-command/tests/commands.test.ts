@@ -73,6 +73,7 @@ async function setup() {
         innerCommand,
         context as IPublicModelPluginContext,
         { commandScope: meta?.commandScope },
+        context.disposables,
       )
     },
   })

@@ -704,6 +704,9 @@ importers:
       '@types/react-dom':
         specifier: catalog:react
         version: 19.3.0(@types/react@19.3.3)
+      '@vue/reactivity':
+        specifier: catalog:shared
+        version: 3.5.47
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

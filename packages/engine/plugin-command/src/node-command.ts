@@ -215,14 +215,6 @@ export const nodeCommand: IPublicTypePlugin = (
         ],
       })
     },
-    destroy() {
-      command.unregisterCommand('node:add')
-      command.unregisterCommand('node:move')
-      command.unregisterCommand('node:remove')
-      command.unregisterCommand('node:update')
-      command.unregisterCommand('node:updateProps')
-      command.unregisterCommand('node:removeProps')
-    },
   }
 }
 

@@ -1,4 +1,5 @@
 import type { ICommand, ICommandOptions } from '@cdlab996/lowcode-engine-core'
+import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiCommand,
   IPublicModelPluginContext,
@@ -20,6 +21,7 @@ export class Command implements IPublicApiCommand {
     innerCommand: ICommand,
     pluginContext?: IPublicModelPluginContext,
     options?: ICommandOptions,
+    private readonly disposables?: Disposables,
   ) {
     this[commandSymbol] = innerCommand
     this[optionsSymbol] = options
@@ -27,7 +29,11 @@ export class Command implements IPublicApiCommand {
   }
 
   registerCommand(command: IPublicTypeCommand): void {
-    this[commandSymbol].registerCommand(command, this[optionsSymbol])
+    const unregister = this[commandSymbol].registerCommand(
+      command,
+      this[optionsSymbol],
+    )
+    this.disposables?.add(unregister)
   }
 
   batchExecuteCommand(
@@ -54,6 +60,7 @@ export class Command implements IPublicApiCommand {
   onCommandError(
     callback: (name: string, error: Error) => void,
   ): IPublicTypeDisposable {
-    return this[commandSymbol].onCommandError(callback)
+    const off = this[commandSymbol].onCommandError(callback)
+    return this.disposables?.add(off) ?? off
   }
 }

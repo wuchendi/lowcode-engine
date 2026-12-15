@@ -1,3 +1,4 @@
+import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiCanvas,
   IPublicApiCommand,
@@ -18,7 +19,6 @@ import type {
   IPublicTypePluginRegisterOptions,
   IPublicTypePreferenceValueType,
 } from '@cdlab996/lowcode-types'
-import type PluginContext from './plugin-context'
 
 export type PluginPreference = Map<
   string,
@@ -48,6 +48,8 @@ export type ILowCodePluginRuntime = ILowCodePluginRuntimeCore &
   ILowCodePluginRuntimeExportsAccessor
 
 export interface ILowCodePluginContextPrivate {
+  /** What the plugin registers, released with it */
+  readonly disposables: Disposables
   set hotkey(hotkey: IPublicApiHotkey)
   set project(project: IPublicApiProject)
   set skeleton(skeleton: IPublicApiSkeleton)
@@ -93,7 +95,6 @@ export interface ILowCodePluginManagerCore {
   delete(pluginName: string): any
   setDisabled(pluginName: string, flag: boolean): void
   dispose(): void
-  _getLowCodePluginContext(options: IPluginContextOptions): PluginContext
 }
 
 export type ILowCodePluginManager = ILowCodePluginManagerCore &

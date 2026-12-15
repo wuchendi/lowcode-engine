@@ -31,7 +31,7 @@ describe('DragResizeEngine', () => {
   afterEach(() => {
     project.unload()
     project.mountSimulator(undefined)
-    designer.purge()
+    designer.dispose()
     resizeEngine = null
     designer = null
     project = null

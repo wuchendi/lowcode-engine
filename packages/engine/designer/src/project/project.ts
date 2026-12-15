@@ -56,6 +56,8 @@ export interface IProject
 
   mountSimulator(simulator: ISimulatorHost): void
 
+  dispose(): void
+
   open(
     doc?: string | IDocumentModel | IPublicTypeRootSchema,
   ): IDocumentModel | null
@@ -400,6 +402,11 @@ export class Project implements IProject {
     // TODO: multi-device simulator support
     this._simulator = simulator
     this.emitter.emit('lowcode_engine_simulator_ready', simulator)
+  }
+
+  dispose() {
+    this.simulator?.dispose()
+    this.unload()
   }
 
   setRendererReady(renderer: any) {

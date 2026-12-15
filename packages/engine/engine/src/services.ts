@@ -17,7 +17,7 @@ import {
   SettersToken,
   TransactionsToken,
 } from '@cdlab996/lowcode-engine-core'
-import type { Container } from '@cdlab996/lowcode-shared'
+import type { Container, Disposables } from '@cdlab996/lowcode-shared'
 import { createToken } from '@cdlab996/lowcode-shared'
 import {
   Canvas,
@@ -39,7 +39,10 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from './modules/shell-model-factory'
 
-type Apis = Omit<IPublicModelPluginContext, 'preference' | 'pluginEvent'>
+type Apis = Omit<
+  IPublicModelPluginContext,
+  'preference' | 'pluginEvent' | 'onDispose'
+>
 
 /** The APIs every plugin shares */
 const SharedApisToken = createToken<ReturnType<typeof sharedApis>>('apis')
@@ -51,7 +54,6 @@ function sharedApis(services: Container) {
     material: new Material(designer),
     canvas: new Canvas(designer),
     setters: new Setters(services.get(SettersToken)),
-    hotkey: new Hotkey(services.get(HotkeyToken)),
     config: new Config(services.get(ConfigToken)),
     common: new Common(services.get(TransactionsToken)),
     commonUI: new CommonUI(services),
@@ -59,18 +61,29 @@ function sharedApis(services: Container) {
   }
 }
 
-/** Puts the APIs on `target`, those of one plugin under its name and scope. */
+/**
+ * Puts the APIs on `target`, those of one plugin under its name and scope;
+ * what is registered through them is released with `disposables`.
+ */
 function assignApis(
   services: Container,
   target: object,
   name?: string,
   meta?: IPublicTypePluginMeta,
+  disposables?: Disposables,
 ): Apis {
   const apis = Object.assign(target, services.get(SharedApisToken), {
-    skeleton: new Skeleton(services.get(SkeletonToken), name ?? 'any'),
-    event: new Event(services.get(EventsToken), {
-      prefix: meta?.eventPrefix || 'common',
-    }),
+    skeleton: new Skeleton(
+      services.get(SkeletonToken),
+      name ?? 'any',
+      disposables,
+    ),
+    event: new Event(
+      services.get(EventsToken),
+      { prefix: meta?.eventPrefix || 'common' },
+      disposables,
+    ),
+    hotkey: new Hotkey(services.get(HotkeyToken), disposables),
     logger: new Logger({
       level: 'warn',
       bizName: name ? `plugin:${name}` : 'common',
@@ -79,9 +92,12 @@ function assignApis(
   // A batch of commands runs in a transaction of the context
   const context = apis as unknown as IPublicModelPluginContext
   return Object.assign(apis, {
-    command: new Command(services.get(CommandToken), context, {
-      commandScope: meta?.commandScope,
-    }),
+    command: new Command(
+      services.get(CommandToken),
+      context,
+      { commandScope: meta?.commandScope },
+      disposables,
+    ),
   })
 }
 
@@ -102,7 +118,7 @@ export function createEngineServices(): Container {
           name: string,
           meta: IPublicTypePluginMeta,
         ) => {
-          assignApis(services, context, name, meta)
+          assignApis(services, context, name, meta, context.disposables)
         },
       }),
   )

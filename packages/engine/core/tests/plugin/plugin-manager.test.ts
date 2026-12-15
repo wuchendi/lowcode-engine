@@ -377,6 +377,91 @@ describe('LowCodePluginManager', () => {
     expect(pluginManager.has('demo1')).toBeFalsy()
   })
 
+  describe('release', () => {
+    const create = (name: string, config: object, meta = {}) =>
+      Object.assign(() => config, { pluginName: name, meta })
+
+    it('releases what a plugin added to its context with it', async () => {
+      const calls: string[] = []
+      const plugin = Object.assign(
+        (ctx: IPublicModelPluginContext) => {
+          ctx.onDispose(() => calls.push('created'))
+          return {
+            init: () => ctx.onDispose(() => calls.push('inited')),
+            destroy: () => void calls.push('destroy'),
+          }
+        },
+        { pluginName: 'release' },
+      )
+      await pluginManager.register(plugin, {}, { autoInit: true })
+      await pluginManager.delete('release')
+      expect(calls).toEqual(['destroy', 'inited', 'created'])
+    })
+
+    it('an override releases the old plugin only', async () => {
+      const released = vi.fn()
+      const plugin = (id: number) =>
+        Object.assign(
+          (ctx: IPublicModelPluginContext) => {
+            ctx.onDispose(() => released(id))
+            return {}
+          },
+          { pluginName: 'release' },
+        )
+      await pluginManager.register(plugin(1), {}, { autoInit: true })
+      await pluginManager.register(plugin(2), {}, { override: true })
+      expect(released.mock.calls).toEqual([[1]])
+    })
+
+    it('destroys dependents first, also after one that throws', async () => {
+      const calls: string[] = []
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+      const log = (id: string) => ({ destroy: () => void calls.push(id) })
+      await pluginManager.register(
+        create('dependent', log('dependent'), { dependencies: ['base'] }),
+      )
+      await pluginManager.register(create('base', log('base')))
+      await pluginManager.register(
+        create('broken', {
+          destroy() {
+            throw new Error('broken')
+          },
+        }),
+      )
+      await pluginManager.init()
+      await pluginManager.dispose()
+      expect(calls).toEqual(['dependent', 'base'])
+      expect(pluginManager.size).toBe(0)
+      error.mockRestore()
+    })
+
+    it('a dispose during init destroys what starts after it', async () => {
+      const calls: string[] = []
+      let finish = () => {}
+      const plugin = Object.assign(
+        (ctx: IPublicModelPluginContext) => ({
+          async init() {
+            await new Promise<void>((resolve) => {
+              finish = resolve
+            })
+            ctx.onDispose(() => calls.push('released'))
+          },
+          destroy: () => void calls.push('destroy'),
+        }),
+        { pluginName: 'slow' },
+      )
+      const init = vi.fn()
+      await pluginManager.register(plugin)
+      await pluginManager.register(create('next', { init }))
+      const started = pluginManager.init()
+      await pluginManager.dispose()
+      finish()
+      await started
+      expect(calls).toEqual(['released', 'destroy'])
+      expect(init).not.toHaveBeenCalled()
+    })
+  })
+
   it('getAll', async () => {
     const creator2 = (ctx: IPublicModelPluginContext) => {
       return {}

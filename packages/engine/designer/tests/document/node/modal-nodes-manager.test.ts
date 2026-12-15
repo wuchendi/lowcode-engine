@@ -25,7 +25,7 @@ beforeEach(() => {
 
 afterEach(() => {
   project.unload()
-  designer.purge()
+  designer.dispose()
   services = null
   designer = null
   project = null

@@ -5,6 +5,7 @@ import type {
 import type { Logger } from '@cdlab996/lowcode-utils'
 import { getLogger } from '@cdlab996/lowcode-utils'
 import { invariant } from './invariant'
+import type PluginContext from './plugin-context'
 import type {
   ILowCodePluginManager,
   ILowCodePluginRuntime,
@@ -17,7 +18,9 @@ export class LowCodePluginRuntime implements ILowCodePluginRuntime {
 
   private manager: ILowCodePluginManager
 
-  private _inited: boolean
+  private _inited = false
+
+  private destroyed = false
 
   private pluginName: string
 
@@ -33,6 +36,7 @@ export class LowCodePluginRuntime implements ILowCodePluginRuntime {
     manager: ILowCodePluginManager,
     config: IPublicTypePluginConfig,
     meta: IPublicTypePluginMeta,
+    private context: PluginContext,
   ) {
     this.manager = manager
     this.config = config
@@ -61,17 +65,29 @@ export class LowCodePluginRuntime implements ILowCodePluginRuntime {
   }
 
   async init(forceInit?: boolean) {
-    if (this._inited && !forceInit) return
+    if (this.destroyed || (this._inited && !forceInit)) return
     this.logger.log('method init called')
     await this.config.init?.call(undefined)
     this._inited = true
+    // Destroyed meanwhile
+    if (this.destroyed) await this.release()
   }
 
+  /** For good: what the plugin registered through its context goes too. */
   async destroy() {
-    if (!this._inited) return
-    this.logger.log('method destroy called')
-    await this.config?.destroy?.call(undefined)
+    if (this.destroyed) return
+    this.destroyed = true
+    await this.release()
+  }
+
+  private async release() {
+    const inited = this._inited
     this._inited = false
+    try {
+      if (inited) await this.config.destroy?.call(undefined)
+    } finally {
+      this.context.dispose()
+    }
   }
 
   setDisabled(flag = true) {

@@ -42,7 +42,7 @@ describe('null values of a page', () => {
 
   afterEach(() => {
     project.unload()
-    designer.purge()
+    designer.dispose()
   })
 
   it.each([Save, Render, Serilize, Clone])(

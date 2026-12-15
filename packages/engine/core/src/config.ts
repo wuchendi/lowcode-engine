@@ -336,6 +336,10 @@ export class EngineConfig implements IEngineConfig {
     }
   }
 
+  dispose(): void {
+    this.waits.clear()
+  }
+
   setWait(key: string, resolve: (data: any) => void, once?: boolean) {
     const waits = this.waits.get(key)
     if (waits) {

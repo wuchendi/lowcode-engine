@@ -18,7 +18,7 @@ describe('contract: document lifecycle', () => {
 
   afterEach(() => {
     project.unload()
-    designer.purge()
+    designer.dispose()
     vi.useRealTimers()
   })
 

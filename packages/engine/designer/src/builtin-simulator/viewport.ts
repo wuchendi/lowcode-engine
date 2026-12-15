@@ -47,6 +47,10 @@ export default class Viewport implements IViewport {
     this.touch()
   }
 
+  dispose() {
+    this.resizeObserver?.disconnect()
+  }
+
   touch() {
     if (this.viewportElement) {
       this.rect.value = this.bounds

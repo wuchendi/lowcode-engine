@@ -21,7 +21,7 @@ describe('contract: modal nodes', () => {
 
   afterEach(() => {
     project.unload()
-    designer.purge()
+    designer.dispose()
     vi.useRealTimers()
   })
 
