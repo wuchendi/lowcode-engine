@@ -1,6 +1,6 @@
 # 20261215-0531-v4-canvas-workbench 4.0 phase 5: canvas protocol, host split, workbench
 
-- **status**: approved
+- **status**: completed
 - **createdAt**: 2026-12-15 05:31
 - **approvedAt**: 2026-12-15 05:32
 - **relatedTask**: 20261215-0531-v4-canvas-workbench
@@ -170,6 +170,9 @@ committed on its own.
    1237 → 1253 ms, drag 5740 → 5778 ms.
 5. **Workbench**: rename and reduction, docs.
    → verify: full E2E on the three runtimes, `engines.spec.ts` included.
+   Result: `skeleton.ts` 505 → 309 lines. The checks written first found two
+   bugs, now fixed: hiding a widget was announced as showing it, and showing
+   an open area closed it. Full E2E: 506 passed, 3 skipped.
 
 ## Risks
 
