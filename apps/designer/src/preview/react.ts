@@ -5,21 +5,14 @@ import {
   LOCALES,
   renderPreviewNav,
 } from '@cdlab996/lowcode-plugin-project/runtime'
-import type { ProjectUtil } from '@cdlab996/lowcode-protocol'
-import { buildUtils } from '@cdlab996/lowcode-protocol'
-import type { Renderer as ReactRenderer } from '@cdlab996/lowcode-react'
-import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
-import { AssetLoader, buildComponents } from '@cdlab996/lowcode-utils'
-import { createElement } from 'react'
-import { createRoot } from 'react-dom/client'
+import type { appAdapter } from '@cdlab996/lowcode-react'
+import { createApp } from '@cdlab996/lowcode-renderer-core'
 
 declare global {
   interface Window {
-    LowCodeReact: { Renderer: typeof ReactRenderer }
+    LowCodeReact: { appAdapter: typeof appAdapter }
   }
 }
-
-const ROOT_NAMES = ['Page', 'Block', 'Component']
 
 /**
  * Renders the page of `?page=` (the first one by default) of the saved
@@ -30,66 +23,26 @@ void (async () => {
     window.localStorage,
     'react',
   ).load()
-  const schema: Partial<IPublicTypeProjectSchema> = saved?.schema ?? {}
-  const packages = saved?.packages ?? []
-  const libraryMap: Record<string, string> = {}
-  const urls: string[] = []
-  for (const pkg of packages ?? []) {
-    if (pkg.package && pkg.library) libraryMap[pkg.package] = pkg.library
-    // The page already loads React and lodash
-    if (pkg.urls && pkg.package !== 'lodash') {
-      urls.push(...([] as string[]).concat(pkg.urls as string))
-    }
-  }
-  await new AssetLoader().load(urls)
-
-  const { componentsTree = [], componentsMap = [] } = schema
+  const schema = saved?.schema ?? {}
+  // The page already loads React and lodash
+  const packages = (saved?.packages ?? []).filter(
+    (pkg) => pkg.package !== 'lodash',
+  )
   const params = new URLSearchParams(window.location.search)
-  const pages = componentsTree.filter(
-    (root) => root.componentName !== 'Component',
-  )
-  const page = findPage(pages, params.get('page'))
-  const messages = (schema.i18n ?? {}) as Record<string, Record<string, string>>
   const locale = params.get('locale') ?? DEFAULT_LOCALE
-  const locales = LOCALES.filter(({ value }) => value in messages)
-  renderPreviewNav(pages, page, locales, locale, params)
-
-  const { Renderer } = window.LowCodeReact
-  const app = {
-    utils: buildUtils(libraryMap, schema.utils as ProjectUtil[] | undefined),
-    constants: schema.constants ?? {},
-    messages,
-    locale: () => locale,
-  }
-  const map: Record<string, unknown> = {}
-  for (const item of componentsMap) {
-    // The map also lists the root names (Page, Component)
-    if (item.componentName && !ROOT_NAMES.includes(item.componentName)) {
-      map[item.componentName] = item
-    }
-  }
-  // Low-code components: the Component roots of the project
-  for (const root of componentsTree) {
-    if (root.componentName === 'Component' && root.fileName) {
-      map[root.fileName] = root
-    }
-  }
-  const components: Record<string, unknown> = {}
-  Object.assign(
-    components,
-    buildComponents(libraryMap, map as never, (component) => {
-      const root = component.componentsTree[0]
-      const LowCodeComponent = (props: Record<string, unknown>) =>
-        createElement(Renderer, {
-          schema: root as never,
-          components,
-          props,
-          app,
-        })
-      return LowCodeComponent as never
-    }),
+  const app = createApp(window.LowCodeReact.appAdapter, {
+    schema: schema as never,
+    packages: packages as never,
+    locale,
+  })
+  const page = params.get('page')
+  const messages = saved?.schema?.i18n ?? {}
+  renderPreviewNav(
+    app.pages,
+    findPage(app.pages, page),
+    LOCALES.filter(({ value }) => value in messages),
+    locale,
+    params,
   )
-  createRoot(document.getElementById('lce-container')!).render(
-    createElement(Renderer, { schema: page as never, components, app }),
-  )
+  await app.mount(document.getElementById('lce-container')!, { page })
 })()

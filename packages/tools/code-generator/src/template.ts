@@ -1,6 +1,7 @@
 import type { SchemaSlot } from '@cdlab996/lowcode-protocol'
 import {
   eventNameOf,
+  fileClassNameOf,
   HTML_CONTENT,
   htmlContentProps,
   isEventKey,
@@ -12,6 +13,7 @@ import type { ComponentResolver, ResolvedComponent } from './components'
 import { templateExpression } from './expression'
 import { APP_DIRECTIVES } from './project'
 import type { VueVersion } from './types'
+import type { JSSlot } from './value'
 import {
   isI18nData,
   isJSExpression,
@@ -63,6 +65,16 @@ const RESERVED_TAG = new Set(
     'tspan,unknown,use,view'
   ).split(','),
 )
+const NAMESPACES: Record<string, string> = {
+  Page: 'page',
+  Block: 'block',
+  Component: 'component',
+}
+/** The component giving its default slot its other slots (`src/lowcode`). */
+const LC_SLOTS: ResolvedComponent = {
+  tag: 'LcSlots',
+  importFrom: { source: '../lowcode', imported: 'LcSlots', local: 'LcSlots' },
+}
 const BUILTIN_DIRECTIVES = ['v-show', 'v-html', 'v-text', 'v-model', 'v-once']
 /** `this.<method>.apply(...)` handlers written by the event binding dialog. */
 export const BOUND_HANDLER =
@@ -101,6 +113,9 @@ const inline = (lines: string[]) => lines.map((line) => line.trim()).join('')
 export class TemplateBuilder {
   private readonly components = new Map<string, ResolvedComponent>()
   private readonly directives = new Set<string>()
+  /** Slots in the prop values of the node being written (`LcSlots`). */
+  private nestedSlots: { name: string; slot: JSSlot }[] = []
+  private slotCount = 0
 
   constructor(
     private readonly resolver: ComponentResolver,
@@ -121,6 +136,11 @@ export class TemplateBuilder {
     return toCode(value, {
       expression: (code) => this.expr(code),
       fn: (code) => this.expr(code),
+      slot: (slot) => {
+        const name = `lcSlot${this.slotCount++}`
+        this.nestedSlots.push({ name, slot })
+        return name
+      },
     })
   }
 
@@ -130,7 +150,7 @@ export class TemplateBuilder {
       this.warn(
         `Component "${componentName}" has no import: it is not in the material manifests`,
       )
-      return { tag: componentName }
+      return null
     }
     if (!resolved.importFrom) return resolved
     const component = RESERVED_TAG.has(resolved.tag.toLowerCase())
@@ -230,7 +250,7 @@ export class TemplateBuilder {
 
   private slot(name: string, slot: SchemaSlot, depth: number) {
     const pad = INDENT.repeat(depth)
-    const scope = slot.params?.[0] ? `="${slot.params[0]}"` : ''
+    const scope = slot.params?.length ? `="${slot.params.join(', ')}"` : ''
     const children = this.children(slot.children, depth + 1)
     if (!children.length) return `${pad}<template #${name}${scope} />`
     return hasText(children)
@@ -274,11 +294,17 @@ export class TemplateBuilder {
       schema.componentName === 'Fragment'
         ? splitNodeSchema(schema).children
         : []
+    const resolved =
+      fragment.length || schema.componentName === HTML_CONTENT
+        ? undefined
+        : this.resolve(schema.componentName)
+    // Like the renderer: a component not found shows its name
+    const unknown = resolved === null
     const tag = fragment.length
       ? 'template'
       : schema.componentName === HTML_CONTENT
         ? 'iframe'
-        : this.resolve(schema.componentName).tag
+        : (resolved?.tag ?? 'div')
     const directives: string[] = []
     const loop: string[] = []
     const hasCondition =
@@ -313,18 +339,50 @@ export class TemplateBuilder {
 
     const innerDepth = nested ? depth + 1 : depth
     const innerPad = INDENT.repeat(innerDepth)
+    const outer = this.nestedSlots
+    this.nestedSlots = []
     const { attrs, slots, children } = fragment.length
       ? { attrs: [], slots: [], children: fragment }
-      : this.props(schema, innerDepth + 1)
-    const open = [tag, ...directives, ...attrs].join(' ')
-    const body = [...this.children(children, innerDepth + 1), ...slots]
+      : unknown
+        ? {
+            attrs: [],
+            slots: [],
+            children: [
+              `component not found: ${schema.componentName}`,
+              ...splitNodeSchema(schema).children,
+            ],
+          }
+        : this.props(schema, innerDepth + 1)
+    const nestedSlots = this.nestedSlots
+    this.nestedSlots = outer
     let element: string
-    if (body.length === 0) {
-      element = `${innerPad}<${open} />`
-    } else if (hasText(body)) {
-      element = `${innerPad}<${open}>${inline(body)}</${tag}>`
+    if (nestedSlots.length) {
+      // Its own slots given to its default slot, where the props use them
+      this.components.set('LcSlots', LC_SLOTS)
+      const slotDepth = innerDepth + 1
+      const slotPad = INDENT.repeat(slotDepth)
+      const own = nestedSlots.map(({ name, slot }) =>
+        this.slot(
+          name,
+          { params: slot.params ?? [], children: slot.value } as SchemaSlot,
+          slotDepth,
+        ),
+      )
+      const inner = this.element(
+        tag,
+        attrs,
+        [...this.children(children, slotDepth + 2), ...slots],
+        slotDepth + 1,
+      )
+      const names = nestedSlots.map(({ name }) => name).join(', ')
+      element = `${innerPad}<${['LcSlots', ...directives].join(' ')}>\n${own.join('\n')}\n${slotPad}<template #default="{ ${names} }">\n${inner}\n${slotPad}</template>\n${innerPad}</LcSlots>`
     } else {
-      element = `${innerPad}<${open}>\n${body.join('\n')}\n${innerPad}</${tag}>`
+      element = this.element(
+        tag,
+        [...directives, ...attrs],
+        [...this.children(children, innerDepth + 1), ...slots],
+        innerDepth,
+      )
     }
     return [
       nested
@@ -333,34 +391,48 @@ export class TemplateBuilder {
     ]
   }
 
-  /** Template of a root (Page, Block, Component). */
-  root(root: NodeSchema & { props?: Record<string, unknown> }): TemplateResult {
-    const children = this.children(root.children, 2)
-    let body: string
-    if (root.componentName === 'Page') {
-      const className = ['lce-page', root.props?.className]
-        .filter((c) => typeof c === 'string' && c)
-        .join(' ')
-      const open = `<div class="${className}" style="height: 100%">`
-      body = !children.length
-        ? `  <div class="${className}" style="height: 100%" />`
-        : hasText(children)
-          ? `  ${open}${inline(children)}</div>`
-          : `  ${open}\n${children.join('\n')}\n  </div>`
-    } else if (this.vue === 2 || children.length !== 1) {
-      // Vue 2 needs one root element
-      const top = this.children(root.children, 1)
-      body =
-        this.vue === 2
-          ? hasText(children)
-            ? `  <div>${inline(children)}</div>`
-            : `  <div>\n${children.join('\n')}\n  </div>`
-          : hasText(top)
-            ? `  ${inline(top)}`
-            : top.join('\n')
-    } else {
-      body = this.children(root.children, 1).join('\n')
+  /** An element with its attributes and child lines at `depth`. */
+  private element(tag: string, attrs: string[], body: string[], depth: number) {
+    const pad = INDENT.repeat(depth)
+    const open = [tag, ...attrs].join(' ')
+    if (body.length === 0) return `${pad}<${open} />`
+    if (hasText(body)) return `${pad}<${open}>${inline(body)}</${tag}>`
+    return `${pad}<${open}>\n${body.join('\n')}\n${pad}</${tag}>`
+  }
+
+  /**
+   * Template of a root (Page, Block, Component): a `div` like the
+   * renderer's (`lce-page lce-<file>`, the root's class and style).
+   */
+  root(
+    root: NodeSchema & {
+      fileName?: string
+      props?: Record<string, unknown>
+    },
+  ): TemplateResult {
+    const base = [
+      `lce-${NAMESPACES[root.componentName] ?? 'component'}`,
+      fileClassNameOf(root.fileName),
+    ]
+      .filter(Boolean)
+      .join(' ')
+    const { className, style } = root.props ?? {}
+    const attrs = [`class="${escapeAttr(base)}"`]
+    if (typeof className === 'string' && className) {
+      attrs[0] = `class="${escapeAttr(`${base} ${className}`)}"`
+    } else if (className != null && typeof className !== 'string') {
+      attrs.push(`:class="${escapeAttr(this.value(className))}"`)
     }
+    if (style !== undefined) {
+      attrs.push(`:style="${escapeAttr(this.value(style))}"`)
+    }
+    const open = `<div ${attrs.join(' ')}`
+    const children = this.children(root.children, 2)
+    const body = !children.length
+      ? `  ${open} />`
+      : hasText(children)
+        ? `  ${open}>${inline(children)}</div>`
+        : `  ${open}>\n${children.join('\n')}\n  </div>`
     return {
       template: `<template>\n${body}\n</template>`,
       components: this.components,

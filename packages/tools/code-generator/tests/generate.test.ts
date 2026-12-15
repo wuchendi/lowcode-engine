@@ -129,7 +129,8 @@ describe('generateProject (Vue 3)', async () => {
   })
 
   it('renders the node tree as a template', () => {
-    expect(home).toContain('<div class="lce-page home" style="height: 100%">')
+    // The root as the renderer renders it
+    expect(home).toContain('<div class="lce-page lce-home home">')
     expect(home).toMatch(
       /<VanButton[^>]*type="primary"[^>]*:round="true"[^>]*:text="state.text"/,
     )
@@ -260,9 +261,9 @@ describe('generateProject (Vue 2.7)', async () => {
     expect(files['src/router.js']).toContain('Vue.use(Router)')
   })
 
-  it('wraps a block in one root element', () => {
+  it('wraps a block in its root element', () => {
     expect(files['src/components/card.vue']).toMatch(
-      /<template>\s*<div>\s*<span>card<\/span>\s*<\/div>/,
+      /<template>\s*<div class="lce-block lce-card">\s*<span>card<\/span>\s*<\/div>/,
     )
   })
 })

@@ -4,7 +4,7 @@
  * core (`./data-source`, copied from @cdlab996/lowcode-protocol), like in
  * the renderer. Plain JavaScript: it is copied as it is.
  */
-import { onMounted, reactive, shallowReactive } from 'vue'
+import { defineComponent, onMounted, reactive, shallowReactive } from 'vue'
 import { createDataSourceManager } from './data-source'
 import { constants, locale, messages, utils } from './project'
 
@@ -48,7 +48,7 @@ export function i18n(key, params = {}) {
 /**
  * The page of a component, called in `setup()`: its `state`, `setState`,
  * `props` and context (`dataSourceMap`, `reloadDataSource`, `utils`,
- * `constants`, `i18n`), the `this` of the data source functions. `state`
+ * `constants`, `i18n`, `currentLocale`), the `this` of the data source functions. `state`
  * holds the data source results and, once `bind` is called, the refs and
  * reactive objects of `setup()` (read and written unwrapped); its keys are
  * declared up front (`config.state` and the data source ids), as Vue 2
@@ -64,7 +64,15 @@ export function usePage(config = {}, props = {}) {
   const setState = (partial) => {
     Object.assign(state, partial)
   }
-  const page = { state, setState, props, utils, constants, i18n }
+  const page = {
+    state,
+    setState,
+    props,
+    utils,
+    constants,
+    i18n,
+    currentLocale: locale,
+  }
   const { dataSourceMap, reloadDataSource } = createDataSourceManager(
     { list: dataSource },
     {
@@ -87,3 +95,13 @@ export function usePage(config = {}, props = {}) {
   })
   return page
 }
+
+/**
+ * Renders its default slot with its other slots as its props: the slots in
+ * prop values (`:columns="[{ render: lcSlot0 }]"`) of the template.
+ */
+export const LcSlots = defineComponent({
+  setup(_, { slots }) {
+    return () => slots.default?.({ ...slots })
+  },
+})

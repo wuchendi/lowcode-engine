@@ -93,14 +93,21 @@ function createMount(config, page, rerender) {
         }),
     },
   )
-  mount.context = { dataSourceMap, reloadDataSource, utils, constants, i18n }
+  mount.context = {
+    dataSourceMap,
+    reloadDataSource,
+    utils,
+    constants,
+    i18n,
+    currentLocale: locale,
+  }
   Object.assign(page, mount.context)
   return mount
 }
 
 /**
  * The page context: `dataSourceMap`, `reloadDataSource`, `utils`,
- * `constants` and `i18n`. `config.dataSource` is the page's data source list;
+ * `constants`, `i18n` and `currentLocale`. `config.dataSource` is the page's data source list;
  * its functions and expressions run with the page (`this`): the `scope` of
  * the latest render (`state`, `setState`, `props`) and the context. Loaded
  * data goes to `scope.setState`; data sources with `isInit` load on mount.

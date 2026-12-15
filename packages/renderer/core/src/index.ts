@@ -1,3 +1,11 @@
+export type {
+  App,
+  AppAdapter,
+  AppOptions,
+  AppPackage,
+  AppSchema,
+} from './app'
+export { createApp } from './app'
 export { mountCss } from './css'
 export type { DesignNode, DesignStore } from './design'
 export { createDesignStore } from './design'

@@ -124,7 +124,7 @@ function vueProject(input: FrameworkInput, vue: VueVersion) {
       contextImport: '../lowcode',
       warn: fileWarn,
     })
-    usesContext ||= pageUsesContext
+    usesContext ||= pageUsesContext || template.components.has('LcSlots')
     for (const directive of template.directives) directives.add(directive)
     for (const component of template.components.values()) {
       if (component.library) libraries.add(component.library)

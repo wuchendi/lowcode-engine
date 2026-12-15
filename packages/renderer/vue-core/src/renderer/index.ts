@@ -1,3 +1,4 @@
+export { appAdapter } from './app'
 export {
   accessLibrary,
   buildComponents,
