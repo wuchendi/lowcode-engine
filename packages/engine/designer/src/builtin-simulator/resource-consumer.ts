@@ -1,16 +1,5 @@
-import type { IEventBus } from '@cdlab996/lowcode-engine-core'
-import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type { ComputedRef } from '@vue/reactivity'
 import { computed, effect, stop } from '@vue/reactivity'
-import type { BuiltinSimulatorHost } from './host'
-import type { BuiltinSimulatorRenderer } from './renderer'
-import { isSimulatorRenderer } from './renderer'
-
-export type MasterProvider = (master: BuiltinSimulatorHost) => any
-export type RendererConsumer<T> = (
-  renderer: BuiltinSimulatorRenderer,
-  data: T,
-) => Promise<any>
 
 // master process
 //  0. initialize this object, since changes must be handled in the master process
@@ -25,8 +14,6 @@ export type RendererConsumer<T> = (
 //  2. the consumption mechanism (defined by the renderer process and passed in)
 
 export default class ResourceConsumer<T = any> {
-  private emitter: IEventBus = createModuleEventBus('ResourceConsumer')
-
   private readonly data: ComputedRef<T>
 
   private _consuming?: () => void
@@ -35,26 +22,11 @@ export default class ResourceConsumer<T = any> {
 
   private resolveFirst?: (resolve?: any) => void
 
-  constructor(
-    provider: () => T,
-    private consumer?: RendererConsumer<T>,
-  ) {
+  constructor(provider: () => T) {
     this.data = computed(provider)
   }
 
-  consume(consumerOrRenderer: BuiltinSimulatorRenderer | ((data: T) => any)) {
-    let consumer: (data: T) => any
-    if (isSimulatorRenderer(consumerOrRenderer)) {
-      if (!this.consumer) {
-        // TODO: throw error
-        return
-      }
-      const rendererConsumer = this.consumer!
-
-      consumer = (data) => rendererConsumer(consumerOrRenderer, data)
-    } else {
-      consumer = consumerOrRenderer
-    }
+  consume(consumer: (data: T) => any) {
     // The renderer of a reloaded canvas takes over from the previous one
     this._consuming?.()
     this._firstConsumed = false
@@ -73,10 +45,7 @@ export default class ResourceConsumer<T = any> {
   }
 
   dispose() {
-    if (this._consuming) {
-      this._consuming()
-    }
-    this.emitter.removeAllListeners()
+    this._consuming?.()
   }
 
   waitFirstConsume(): Promise<any> {

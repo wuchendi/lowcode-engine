@@ -57,8 +57,9 @@ HelloPlugin.pluginName = 'HelloPlugin'
 const engine = createEngine({
   container: document.getElementById('lce-container')!,
   config: {
-    // the canvas renderer: e.g. the simulator bundle of a renderer package
-    simulatorUrl: ['/js/react-simulator-renderer.js'],
+    // required: the simulator bundle of a renderer package, here
+    // dist/js/react-simulator.js of @cdlab996/lowcode-react
+    simulatorUrl: ['/js/react-simulator.js'],
   },
   plugins: [HelloPlugin], // [plugin, options] for one with options
 })

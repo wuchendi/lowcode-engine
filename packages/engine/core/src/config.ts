@@ -45,12 +45,6 @@ const VALID_ENGINE_OPTIONS = {
     default: 'zh-CN',
     description: 'Locale',
   },
-  renderEnv: {
-    type: 'string',
-    enum: ['react', 'any string value'],
-    default: 'react',
-    description: 'Renderer type',
-  },
   deviceMapper: {
     type: 'object',
     description:
@@ -123,7 +117,8 @@ const VALID_ENGINE_OPTIONS = {
   },
   simulatorUrl: {
     type: 'array',
-    description: 'Custom simulatorUrl addresses',
+    description:
+      'Files of the simulator bundle that renders the canvas, required',
   },
   // same shape as the renderer's appHelper
   appHelper: {
@@ -133,16 +128,6 @@ const VALID_ENGINE_OPTIONS = {
   requestHandlersMap: {
     type: 'object',
     description: 'Request handler map of the data source engine',
-  },
-  thisRequiredInJSE: {
-    type: 'boolean',
-    description:
-      'Whether a JSExpression may only access context variables through this',
-  },
-  enableStrictNotFoundMode: {
-    type: 'boolean',
-    description:
-      'In the strict not-found mode the renderer does not fall back to a container component for missing components',
   },
   focusNodeSelector: {
     type: 'function',

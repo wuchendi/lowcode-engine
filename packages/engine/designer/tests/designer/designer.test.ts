@@ -315,7 +315,6 @@ describe('Designer', () => {
     const initialProps = {
       simulatorComponent: { isSimulatorComp: true },
       simulatorProps: { designMode: 'design' },
-      suspensed: true,
       componentMetadatas: [buttonMetadata, divMetadata],
     }
     designer = new Designer({
@@ -326,7 +325,6 @@ describe('Designer', () => {
 
     expect(designer.simulatorComponent).toEqual({ isSimulatorComp: true })
     expect(designer.simulatorProps).toEqual({ designMode: 'design' })
-    expect(designer.suspensed).toBeTruthy()
     expect((designer as any)._componentMetasMap.value.has('Div')).toBeTruthy()
     expect(
       (designer as any)._componentMetasMap.value.has('Button'),
@@ -338,21 +336,18 @@ describe('Designer', () => {
     } = (designer as any).props
     expect(others).toEqual(initialProps)
     expect(designer.get('simulatorProps')).toEqual({ designMode: 'design' })
-    expect(designer.get('suspensed')).toBeTruthy()
     expect(designer.get('xxx')).toBeUndefined()
 
     // Second props update
     const updatedProps = {
       simulatorComponent: { isSimulatorComp2: true },
       simulatorProps: { designMode: 'live' },
-      suspensed: false,
       componentMetadatas: [buttonMetadata],
     }
     designer.setProps(updatedProps)
 
     expect(designer.simulatorComponent).toEqual({ isSimulatorComp2: true })
     expect(designer.simulatorProps).toEqual({ designMode: 'live' })
-    expect(designer.suspensed).toBeFalsy()
     expect(
       (designer as any)._componentMetasMap.value.has('Button'),
     ).toBeTruthy()
@@ -370,7 +365,6 @@ describe('Designer', () => {
 
     expect(designer.simulatorComponent).toEqual({ isSimulatorComp2: true })
     expect(designer.simulatorProps).toEqual({ designMode: 'live' })
-    expect(designer.suspensed).toBeFalsy()
     expect(
       (designer as any)._componentMetasMap.value.has('Button'),
     ).toBeTruthy()
@@ -493,13 +487,6 @@ describe('Designer', () => {
 
     designer.clearLocation()
     expect(designer.dropLocation).toBeUndefined()
-  })
-
-  it('suspensed', () => {
-    designer.suspensed = true
-    expect(designer.suspensed).toBeTruthy()
-    designer.suspensed = false
-    expect(designer.suspensed).toBeFalsy()
   })
 
   it('schema', () => {

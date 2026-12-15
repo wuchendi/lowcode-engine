@@ -555,7 +555,6 @@ export class DocumentModel
       return
     }
     this._suspensed.value = flag
-    this.simulator?.setSuspense(flag)
     if (!flag) {
       this.project.checkExclusive(this)
     }

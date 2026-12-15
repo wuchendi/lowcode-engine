@@ -56,7 +56,7 @@ function track() {
 async function start() {
   const engine = createEngine({
     container: document.body.appendChild(document.createElement('div')),
-    config: { enableContextMenu: true },
+    config: { enableContextMenu: true, simulatorUrl: ['simulator.js'] },
   })
   await act(async () => {
     await engine.start()

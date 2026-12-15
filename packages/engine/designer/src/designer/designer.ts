@@ -72,7 +72,6 @@ export interface DesignerProps {
   simulatorProps?: Record<string, any> | ((document: DocumentModel) => object)
   simulatorComponent?: ComponentType<any>
   dragGhostComponent?: ComponentType<{ designer: IDesigner }>
-  suspensed?: boolean
   componentMetadatas?: IPublicTypeComponentMetadata[]
   globalComponentActions?: IPublicTypeComponentAction[]
   onMount?: (designer: Designer) => void
@@ -135,8 +134,6 @@ export class Designer {
   private readonly _simulatorProps = shallowRef<
     Record<string, any> | ((project: IProject) => object) | undefined
   >()
-
-  private readonly _suspensed = shallowRef(false)
 
   get currentDocument() {
     return this.project.currentDocument
@@ -382,9 +379,6 @@ export class Designer {
           this.setupSelection()
         }
       }
-      if (props.suspensed !== this.props.suspensed && props.suspensed != null) {
-        this.suspensed = props.suspensed
-      }
       if (
         props.componentMetadatas !== this.props.componentMetadatas &&
         props.componentMetadatas != null
@@ -400,10 +394,6 @@ export class Designer {
       }
       if (props.simulatorProps) {
         this._simulatorProps.value = props.simulatorProps
-      }
-      // init suspensed
-      if (props.suspensed != null) {
-        this.suspensed = props.suspensed
       }
       if (props.componentMetadatas != null) {
         this.buildComponentMetasMap(props.componentMetadatas)
@@ -476,18 +466,6 @@ export class Designer {
    */
   get projectSimulatorProps(): any {
     return this._projectSimulatorProps.value
-  }
-
-  get suspensed(): boolean {
-    return this._suspensed.value
-  }
-
-  set suspensed(flag: boolean) {
-    this._suspensed.value = flag
-    // Todo afterwards...
-    if (flag) {
-      // this.project.suspensed = true?
-    }
   }
 
   get schema(): IPublicTypeProjectSchema {
