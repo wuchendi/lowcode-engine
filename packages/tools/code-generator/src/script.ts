@@ -304,7 +304,8 @@ export function pageScript(input: ScriptInput): ScriptResult {
           : `props: ${propsName ?? '{}'}`
         : `${name}: ${page}.${name}`,
     )
-    const last = (returnedObject.properties as AstNode[]).at(-1)
+    const properties = returnedObject.properties as AstNode[]
+    const last = properties[properties.length - 1]
     if (last) s.appendLeft(last.end, `, ${added.join(', ')}`)
     else
       s.overwrite(

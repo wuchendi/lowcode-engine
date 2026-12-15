@@ -114,7 +114,7 @@ describe('generated Vue pages', async () => {
       return new Function(
         'Vue',
         'log',
-        `const { onMounted, reactive, shallowReactive } = Vue
+        `const { defineComponent, onMounted, reactive, shallowReactive } = Vue
 const utils = { log }, constants = {}, locale = 'zh-CN', messages = { 'zh-CN': { 'card.title': '标题' } }
 ${strip(files['src/lowcode/data-source.js'])}
 ${strip(files['src/lowcode/index.js'])}

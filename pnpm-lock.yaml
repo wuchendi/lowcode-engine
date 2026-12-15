@@ -439,6 +439,9 @@ importers:
       '@cdlab996/lowcode-react':
         specifier: workspace:*
         version: link:../../packages/renderer/react
+      '@cdlab996/lowcode-renderer-core':
+        specifier: workspace:*
+        version: link:../../packages/renderer/core
       '@cdlab996/lowcode-setters':
         specifier: workspace:*
         version: link:../../packages/plugins/setters

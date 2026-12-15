@@ -74,4 +74,5 @@ export const CONTEXT_KEYS = [
   'utils',
   'constants',
   'i18n',
+  'currentLocale',
 ]

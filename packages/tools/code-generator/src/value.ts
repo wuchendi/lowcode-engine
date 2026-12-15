@@ -42,6 +42,8 @@ export interface CodeOptions {
   expression?: (code: string) => string
   /** Code of a schema function. */
   fn?: (code: string) => string
+  /** Code of a slot in a value (a render function); default `undefined`. */
+  slot?: (slot: JSSlot) => string
 }
 
 /** A schema value as JavaScript code. */
@@ -49,6 +51,7 @@ export function toCode(value: unknown, options: CodeOptions = {}): string {
   const { expression = (code) => code, fn = (code) => code } = options
   if (isJSExpression(value)) return expression(value.value)
   if (isJSFunction(value)) return fn(value.value)
+  if (isJSSlot(value)) return options.slot?.(value) ?? 'undefined'
   if (isI18nData(value)) {
     const params = value.params ? `, ${toCode(value.params, options)}` : ''
     const key = value.key.replace(/\\/g, '\\\\').replace(/'/g, "\\'")

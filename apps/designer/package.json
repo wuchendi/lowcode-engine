@@ -39,6 +39,7 @@
     "@cdlab996/lowcode-materials-vant2": "workspace:*",
     "@cdlab996/lowcode-materials-vant4": "workspace:*",
     "@cdlab996/lowcode-react": "workspace:*",
+    "@cdlab996/lowcode-renderer-core": "workspace:*",
     "@cdlab996/lowcode-setters": "workspace:*",
     "@cdlab996/lowcode-style": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
