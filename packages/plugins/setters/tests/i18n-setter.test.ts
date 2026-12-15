@@ -7,15 +7,17 @@ import { describe, expect, it, vi } from 'vitest'
 
 const engine = vi.hoisted(() => ({ i18n: undefined as unknown }))
 
-vi.mock('@cdlab996/lowcode-engine', () => ({
-  common: {},
-  project: {
-    exportSchema: () => ({ i18n: {} }),
-    setI18n: (i18n: unknown) => {
-      engine.i18n = i18n
+vi.mock('@cdlab996/lowcode-engine', async () => {
+  const { engineMock } = await import('./engine-mock')
+  return engineMock({
+    project: {
+      exportSchema: () => ({ i18n: {} }),
+      setI18n: (i18n: unknown) => {
+        engine.i18n = i18n
+      },
     },
-  },
-}))
+  })
+})
 
 const { default: I18nSetter } = await import('../src/setter/i18n-setter')
 

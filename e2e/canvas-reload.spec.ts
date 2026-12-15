@@ -25,7 +25,7 @@ async function editSecondPage(page: Page, runtime: Runtime) {
   const prop = Object.keys(kept.props)[0]
   await page.evaluate(
     ({ path, node, text }) => {
-      const { project } = window.LowCodeEngine
+      const { project } = window.lowcodeEngine
       const messages = { kept: text }
       project.setI18n({ 'zh-CN': messages, 'en-US': messages })
       project.openDocument({
@@ -48,7 +48,7 @@ async function editSecondPage(page: Page, runtime: Runtime) {
   await page.waitForTimeout(HISTORY_GAP)
   await page.evaluate(
     (schema) => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       doc.insertNode(doc.root, schema)
     },
     textNode(runtime, EDIT),
@@ -66,7 +66,7 @@ const undoButton = (page: Page) =>
 /** The designer's project: its documents, the current page and its schema. */
 function projectState(page: Page) {
   return page.evaluate(() => {
-    const { project } = window.LowCodeEngine
+    const { project } = window.lowcodeEngine
     const current = project.currentDocument
     return {
       documents: project.documents.map((doc: { id: string }) => doc.id),
@@ -130,7 +130,7 @@ test('panes and canvas reloads keep the edits, the page and undo', async ({
   }
   const area = (method: 'hideArea' | 'showArea') =>
     page.evaluate(
-      (method) => window.LowCodeEngine.skeleton[method]('rightArea'),
+      (method) => window.lowcodeEngine.skeleton[method]('rightArea'),
       method,
     )
   const steps: [string, () => Promise<void>][] = [
@@ -224,7 +224,7 @@ test('panes and canvas reloads keep the edits, the page and undo', async ({
     await expect
       .poll(() =>
         page.evaluate(() =>
-          window.LowCodeEngine.project.currentDocument.selection
+          window.lowcodeEngine.project.currentDocument.selection
             .getNodes()
             .map((node: { componentName: string }) => node.componentName),
         ),

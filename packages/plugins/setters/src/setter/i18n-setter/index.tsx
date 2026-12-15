@@ -1,5 +1,6 @@
 import { PlusOutlined, SearchOutlined } from '@ant-design/icons'
-import { project } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { EngineContext } from '@cdlab996/lowcode-engine'
 import type { IPublicTypeI18nMap } from '@cdlab996/lowcode-types'
 import { Button, Input, Popover } from 'antd'
 import React, { Component } from 'react'
@@ -53,6 +54,10 @@ function langName(langKey: string) {
 }
 
 class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
+  static contextType = EngineContext
+
+  declare context: Engine
+
   state: I18nSetterState = {
     isShowSearchPopUp: false,
     isShowBindDataPopUp: false,
@@ -65,7 +70,9 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
     // Get the schema
     const { value } = this.props
 
-    const i18nPageDataList = this.transfromI18nData(project.exportSchema().i18n)
+    const i18nPageDataList = this.transfromI18nData(
+      this.context.project.exportSchema().i18n,
+    )
     let i18nValue: I18nValue = {}
     if (value && value.key) {
       i18nValue = this.setI18nValue(value.key, i18nPageDataList)
@@ -137,7 +144,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
 
   createNewI18nItemData = () => {
     const { onChange } = this.props
-    const i18nSchema = project.exportSchema().i18n ?? {}
+    const i18nSchema = this.context.project.exportSchema().i18n ?? {}
     const newI18nKey = this.uniqueId('i18n')
     // Add the new key to i18nSchema
     for (const langKey in i18nSchema) {
@@ -155,7 +162,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
 
     onChange(this.parseI18nValue2PropsValue(i18nValue))
 
-    project.setI18n(i18nSchema)
+    this.context.project.setI18n(i18nSchema)
 
     this.setState({
       i18nPageDataList,
@@ -258,14 +265,14 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
   /** Writes the texts of the bound key to the project i18n. */
   updateI18nSchema = (i18nValue: I18nValue) => {
     const { key } = i18nValue
-    const i18nSchema = project.exportSchema().i18n ?? {}
+    const i18nSchema = this.context.project.exportSchema().i18n ?? {}
     for (const i18nDataItem of i18nValue.i18nDataList ?? []) {
       const schemaLangData = i18nSchema[i18nDataItem.langKey]
       if (key && schemaLangData && key in schemaLangData) {
         schemaLangData[key] = i18nDataItem.i18nData
       }
     }
-    project.setI18n(i18nSchema)
+    this.context.project.setI18n(i18nSchema)
   }
 
   render() {

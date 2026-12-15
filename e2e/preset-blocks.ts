@@ -18,7 +18,7 @@ export const presetItem = (page: Page, id: string) =>
 /** What the page consists of: its topmost nodes and its code. */
 export function pageState(page: Page) {
   return page.evaluate(() => {
-    const root = window.LowCodeEngine.project.currentDocument.exportSchema()
+    const root = window.lowcodeEngine.project.currentDocument.exportSchema()
     return {
       nodes: (root.children ?? []).length as number,
       code: (root.meta?.originCode ?? '') as string,

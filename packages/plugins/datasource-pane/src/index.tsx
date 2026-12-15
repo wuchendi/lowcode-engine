@@ -21,12 +21,6 @@ const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
     },
     // Plugin init function, called right after the engine initializes
     init() {
-      const dataSourceTypes =
-        ctx.preference.getPreferenceValue('dataSourceTypes') ||
-        options?.dataSourceTypes
-      const importPlugins =
-        ctx.preference.getPreferenceValue('importPlugins') ||
-        options?.importPlugins
       const schemaDock = ctx.skeleton.add({
         area: 'leftArea',
         name: 'dataSourcePane',
@@ -45,8 +39,8 @@ const plugin = (ctx: IPublicModelPluginContext, options?: Options) => {
         },
         content: DataSourcePanePlugin,
         contentProps: {
-          importPlugins,
-          dataSourceTypes,
+          importPlugins: options?.importPlugins,
+          dataSourceTypes: options?.dataSourceTypes,
           event: ctx.event,
           project: ctx.project,
           logger: ctx.logger,

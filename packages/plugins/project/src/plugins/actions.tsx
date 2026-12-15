@@ -1,11 +1,10 @@
-import { material, project } from '@cdlab996/lowcode-engine'
 import { filterPackages } from '@cdlab996/lowcode-plugin-inject'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { Button, Modal, message } from 'antd'
 import React from 'react'
 import { intl } from '../locale'
-import type { ProjectOptions } from '../options'
+import type { ProjectApis, ProjectOptions } from '../options'
 import type { ProjectRecord, ProjectStorage } from '../utils/storage'
 import {
   ProjectFileError,
@@ -17,17 +16,24 @@ import { canvasLocale } from './canvas-locale'
 import { projectMaterials } from './materials'
 
 /** The project being designed and the packages of its materials. */
-async function currentProject(): Promise<ProjectRecord> {
+async function currentProject({
+  material,
+  project,
+}: ProjectApis): Promise<ProjectRecord> {
+  const materials = projectMaterials(material)
   return {
     schema: project.exportSchema(IPublicEnumTransformStage.Save),
     packages: await filterPackages(material.getAssets()?.packages),
-    ...(projectMaterials().length ? { materials: projectMaterials() } : {}),
+    ...(materials.length ? { materials } : {}),
   }
 }
 
 /** Saves the project being designed into `storage`. */
-export async function saveProject(storage: ProjectStorage) {
-  await storage.save(await currentProject())
+export async function saveProject(
+  engine: ProjectApis,
+  storage: ProjectStorage,
+) {
+  await storage.save(await currentProject(engine))
 }
 
 /**
@@ -42,7 +48,7 @@ export function createActionsPlugin(
   const label = RUNTIME_LABELS[runtime]
 
   const ProjectActions = (ctx: IPublicModelPluginContext) => {
-    const save = () => saveProject(storage)
+    const save = () => saveProject(ctx, storage)
 
     const preview = async () => {
       await save()
@@ -59,7 +65,7 @@ export function createActionsPlugin(
     }
 
     const exportProject = async () => {
-      const text = serializeProject(await currentProject(), runtime)
+      const text = serializeProject(await currentProject(ctx), runtime)
       const url = URL.createObjectURL(
         new Blob([text], { type: 'application/json' }),
       )

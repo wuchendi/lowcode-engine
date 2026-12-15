@@ -2,10 +2,19 @@
 
 The LowCode Engine: wires the designer, the engine core, the skeleton, the
 shell API and the built-in plugins (outline pane, commands, canvas) into one
-designer, and exposes its public API (`init`, `destroy`, `plugins`,
-`project`, `skeleton`, `setters`, `material`, `event`, `hotkey`,
-`config`, `common`, `commonUI`, `canvas`, `logger`, `command`,
-`version`). This is the package applications and plugins use.
+designer. This is the package applications and plugins use:
+
+- `createEngine({ container, id?, config?, plugins? })` returns an engine: its
+  APIs (`plugins`, `project`, `skeleton`, `setters`, `material`, `event`,
+  `hotkey`, `config`, `common`, `commonUI`, `canvas`, `logger`, `command`),
+  `start()` and `dispose()`. A page can have several; `id` tells their
+  stored layouts apart.
+- `useEngine()` and `EngineContext` give a React component the engine whose
+  workbench it is in.
+- `createIntl`, `intl`, `getLocale`, `setLocale`, `onChangeLocale`: the locale
+  is the page's, not an engine's.
+- `Title`, `PopupContext`, `createSettingFieldView`: parts for setters.
+- `version`.
 
 ```bash
 pnpm add @cdlab996/lowcode-engine antd react react-dom
@@ -32,7 +41,7 @@ and `_` (lodash).
 ## Usage
 
 ```ts
-import { init, plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelPluginContext,
   IPublicTypePlugin,
@@ -45,12 +54,23 @@ const HelloPlugin: IPublicTypePlugin = (ctx: IPublicModelPluginContext) => ({
 })
 HelloPlugin.pluginName = 'HelloPlugin'
 
-await plugins.register(HelloPlugin)
-await init(document.getElementById('lce-container')!, {
-  // the canvas renderer: e.g. the simulator bundle of a renderer package
-  simulatorUrl: ['/js/react-simulator-renderer.js'],
+const engine = createEngine({
+  container: document.getElementById('lce-container')!,
+  config: {
+    // the canvas renderer: e.g. the simulator bundle of a renderer package
+    simulatorUrl: ['/js/react-simulator-renderer.js'],
+  },
+  plugins: [HelloPlugin], // [plugin, options] for one with options
 })
+await engine.start()
+// later
+await engine.dispose()
 ```
+
+`createEngine()` does not touch the page, `start()` renders the workbench into
+`container`. `dispose()` can be called at any time, also during `start()`. It
+releases everything, also what the plugins registered through their context;
+`ctx.onDispose(fn)` is for the rest.
 
 [`apps/designer/src/editor.ts`](../../../apps/designer/src/editor.ts) is a
 complete designer page.

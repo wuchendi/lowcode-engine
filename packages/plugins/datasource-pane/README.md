@@ -19,17 +19,22 @@ The default export is the plugin (plugin name `DataSourcePane`); styles are
 injected on import (also exported as `./index.css`).
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import DataSourcePanePlugin from '@cdlab996/lowcode-plugin-datasource-pane'
 
-await plugins.register(DataSourcePanePlugin, {
-  dataSourceTypes: [{ type: 'fetch' }, { type: 'jsonp' }],
+const engine = createEngine({
+  container,
+  plugins: [
+    [
+      DataSourcePanePlugin,
+      { dataSourceTypes: [{ type: 'fetch' }, { type: 'jsonp' }] },
+    ],
+  ],
 })
 ```
 
-The options (`dataSourceTypes`, `importPlugins`) can also come from the
-engine preference of `DataSourcePane`, which takes precedence (the designer
-app of this repository passes them that way, `apps/designer/src/editor.ts`).
+Options: `dataSourceTypes` and `importPlugins`. The designer app of this
+repository has an example (`apps/designer/src/plugins/registry.ts`).
 
 ## Data source types
 

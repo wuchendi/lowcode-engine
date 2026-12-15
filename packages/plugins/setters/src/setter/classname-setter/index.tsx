@@ -1,4 +1,5 @@
-import { project } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { EngineContext } from '@cdlab996/lowcode-engine'
 import { Select } from 'antd'
 import React, { PureComponent } from 'react'
 import { currentRoot } from '../../utils'
@@ -17,10 +18,14 @@ export default class ClassNameView extends PureComponent<
   ClassNameSetterProps,
   ClassNameSetterState
 > {
+  static contextType = EngineContext
+
+  declare context: Engine
+
   static display = 'ClassName'
 
-  constructor(props: ClassNameSetterProps) {
-    super(props)
+  constructor(props: ClassNameSetterProps, context: Engine) {
+    super(props, context)
     const { value } = props
     this.state = {
       dataSource: this.getClassNameList().map((item) => ({
@@ -32,7 +37,7 @@ export default class ClassNameView extends PureComponent<
   }
 
   getClassNameList = () => {
-    const css = currentRoot(project as never)?.css
+    const css = currentRoot(this.context.project as never)?.css
     const classNameList: string[] = []
     if (css) {
       const re = /\.?\w+[^{]+\{[^}]*\}/g

@@ -4,7 +4,7 @@ import { clearPage, expect } from './designer'
 /** The exported project and the undo state of its current page. */
 export function pageState(page: Page) {
   return page.evaluate(() => {
-    const { project } = window.LowCodeEngine
+    const { project } = window.lowcodeEngine
     const { history } = project.currentDocument
     return {
       // 1: can undo, 2: can redo, 4: modified
@@ -18,7 +18,7 @@ export function pageState(page: Page) {
 export function pageNodes(page: Page) {
   return page.evaluate(() => {
     const nodes: { id: string; name: string }[] = []
-    window.LowCodeEngine.project.currentDocument.nodesMap.forEach((node: any) =>
+    window.lowcodeEngine.project.currentDocument.nodesMap.forEach((node: any) =>
       nodes.push({ id: node.id, name: node.componentName }),
     )
     return nodes
@@ -32,7 +32,7 @@ export function pageNodes(page: Page) {
 export function lookAtSettings(page: Page, id: string, select = true) {
   return page.evaluate(
     async ({ id, select }) => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       const frames = async () => {
         for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
       }
@@ -115,7 +115,7 @@ export async function expectLookingChangesNothing(page: Page) {
   await page.waitForTimeout(1200)
   // from a saved page on, any further step of the history shows in its state
   await page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.history.savePoint(),
+    window.lowcodeEngine.project.currentDocument.history.savePoint(),
   )
   const before = await pageState(page)
   const nodes = await pageNodes(page)
@@ -148,7 +148,7 @@ const SLOTS: Record<string, [parent: string, slot: string]> = {
  */
 export function allSnippets(page: Page): Promise<Snippet[]> {
   return page.evaluate((slots) => {
-    const metas = window.LowCodeEngine.material.getComponentMetasMap()
+    const metas = window.lowcodeEngine.material.getComponentMetasMap()
     const inParent = (name: string, schema: any): any => {
       if (slots[name]) {
         const [parent, slot] = slots[name]
@@ -181,7 +181,7 @@ export function allSnippets(page: Page): Promise<Snippet[]> {
 export async function insertSnippets(page: Page, snippets: Snippet[]) {
   await clearPage(page)
   await page.evaluate((snippets) => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     for (const { name, schema } of snippets) {
       const node = doc.insertNode(doc.root, schema, undefined, true)
       if (!node) throw new Error(`${name} was not inserted`)

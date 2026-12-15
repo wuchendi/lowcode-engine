@@ -80,7 +80,7 @@ const variants: { name: string; word: string; texts: SampleTexts }[] = [
 async function setSampleTexts(page: Page, name: string, texts: SampleTexts) {
   await page.evaluate(
     async ({ name, texts }) => {
-      const { material } = window.LowCodeEngine
+      const { material } = window.lowcodeEngine
       // Before the props are combined: setting the assets rebuilds the metas
       material.registerMetadataTransducer(
         (metadata: any) => {
@@ -132,7 +132,7 @@ async function insertSample(page: Page, runtime: Runtime): Promise<string> {
   await insert(page, textNode(runtime, 'Text'))
   return page.evaluate(() => {
     const node =
-      window.LowCodeEngine.project.currentDocument.root.children.get(0)
+      window.lowcodeEngine.project.currentDocument.root.children.get(0)
     node.select()
     return node.id
   })
@@ -240,7 +240,7 @@ test.describe('material texts in English', () => {
       const zh = (text: any) =>
         typeof text === 'string' ? text : text?.['zh-CN']
       return groups.flatMap((group) =>
-        window.LowCodeEngine.material
+        window.lowcodeEngine.material
           .getAssets()
           .components.filter(
             (item: any) =>
@@ -291,7 +291,7 @@ test.describe('material texts in English', () => {
       await clearPage(page)
       await insert(page, sample.schema)
       await page.evaluate(() =>
-        window.LowCodeEngine.project.currentDocument.root.children
+        window.lowcodeEngine.project.currentDocument.root.children
           .get(0)
           .select(),
       )

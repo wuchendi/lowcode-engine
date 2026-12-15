@@ -5,7 +5,7 @@ import pkg from './package.json' with { type: 'json' }
 // (package.json "exports"); "publishConfig" points the published package at
 // this output. Dependencies and peers stay external.
 export default defineConfig({
-  entry: { index: './src/engine-core.ts' },
+  entry: { index: './src/index.ts' },
   format: ['esm'],
   platform: 'browser',
   fixedExtension: true,

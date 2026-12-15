@@ -17,7 +17,7 @@ function row(page: Page, id: string) {
 /** The ids and names of the page's children. */
 function children(page: Page) {
   return page.evaluate(() => {
-    const { root } = window.LowCodeEngine.project.currentDocument
+    const { root } = window.lowcodeEngine.project.currentDocument
     const list: { id: string; componentName: string }[] = []
     root.children.forEach((child: { id: string; componentName: string }) =>
       list.push({ id: child.id, componentName: child.componentName }),
@@ -42,7 +42,7 @@ test.describe('React outline', { tag: '@react' }, () => {
     await expect
       .poll(() =>
         page.evaluate(() =>
-          window.LowCodeEngine.project.currentDocument.selection.selected.join(),
+          window.lowcodeEngine.project.currentDocument.selection.selected.join(),
         ),
       )
       .toBe(last.id)
@@ -58,7 +58,7 @@ test.describe('React outline', { tag: '@react' }, () => {
     const hidden = () =>
       page.evaluate(
         (id) =>
-          !window.LowCodeEngine.project.currentDocument.getNodeById(id).visible,
+          !window.lowcodeEngine.project.currentDocument.getNodeById(id).visible,
         first.id,
       )
 

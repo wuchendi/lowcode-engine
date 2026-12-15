@@ -8,7 +8,7 @@ for (const locale of ['zh-CN', 'en-US'] as const) {
   test(`the components pane order in ${locale}`, async ({ page, runtime }) => {
     await openDesigner(page, runtime, locale)
     const { groupList, categoryList } = await page.evaluate((locale) => {
-      const { sort } = window.LowCodeEngine.material.getAssets()
+      const { sort } = window.lowcodeEngine.material.getAssets()
       const texts = (list: any[]): string[] => [
         ...new Set(list.map((item) => item[locale])),
       ]

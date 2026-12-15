@@ -18,9 +18,10 @@ import StringSetter from '../src/setter/string-setter'
 import StyleSetter from '../src/setter/style-setter'
 import TextAreaSetter from '../src/setter/textarea-setter'
 
-vi.mock('@cdlab996/lowcode-engine', () => ({
-  common: { utils: { getLocale: () => 'zh-CN' } },
-}))
+vi.mock('@cdlab996/lowcode-engine', async () => {
+  const { engineMock } = await import('./engine-mock')
+  return engineMock()
+})
 
 let container: HTMLDivElement | undefined
 

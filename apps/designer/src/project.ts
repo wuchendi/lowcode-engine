@@ -1,4 +1,4 @@
-import { common, material } from '@cdlab996/lowcode-engine'
+import { getLocale } from '@cdlab996/lowcode-engine'
 import {
   getFramework,
   insertBlockCode,
@@ -26,11 +26,11 @@ export const projectPlugins = createProjectPlugins({
   blocks: {
     library: PRESET_LIBRARIES[runtime],
     presets: presetBlocks(runtime, () =>
-      common.utils.getLocale() === 'en-US' ? 'en-US' : 'zh-CN',
+      getLocale() === 'en-US' ? 'en-US' : 'zh-CN',
     ),
-    insertCode: (root, name, code) =>
+    insertCode: ({ material }, root, name, code) =>
       insertBlockCode(getFramework(runtime), material, root, name, code),
-    unsavedCode,
+    unsavedCode: ({ project }) => unsavedCode(project),
   },
   logo: { src: logo },
   previewQuery: { runtime },

@@ -3,7 +3,8 @@ import {
   LinkOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
-import { common, event, skeleton } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { EngineContext, intl as textOf } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelNode,
   IPublicModelSettingField,
@@ -85,6 +86,10 @@ export default class EventsSetter extends Component<
   EventsSetterProps,
   EventsSetterState
 > {
+  static contextType = EngineContext
+
+  declare context: Engine
+
   state: EventsSetterState = {
     eventBtns: [],
     eventList: [],
@@ -101,7 +106,7 @@ export default class EventsSetter extends Component<
     this.initEventBtns()
 
     this.initEventList()
-    event.on(`common:${SETTER_NAME}.bindEvent`, this.bindEvent)
+    this.context.event.on(`common:${SETTER_NAME}.bindEvent`, this.bindEvent)
     this.watchSelected()
   }
 
@@ -113,7 +118,7 @@ export default class EventsSetter extends Component<
   }
 
   componentWillUnmount() {
-    event.off(`common:${SETTER_NAME}.bindEvent`, this.bindEvent)
+    this.context.event.off(`common:${SETTER_NAME}.bindEvent`, this.bindEvent)
     this.disposePropChange?.()
   }
 
@@ -349,9 +354,9 @@ export default class EventsSetter extends Component<
     if (/(this\.)?props\./.test(eventName)) {
       return
     }
-    skeleton.showPanel('codeEditor')
+    this.context.skeleton.showPanel('codeEditor')
     setTimeout(() => {
-      event.emit('codeEditor.focusByFunction', {
+      this.context.event.emit('codeEditor.focusByFunction', {
         functionName: eventName,
       })
     })
@@ -400,7 +405,7 @@ export default class EventsSetter extends Component<
       }
       return item
     })
-    event.emit(
+    this.context.event.emit(
       'eventBindDialog.openDialog',
 
       relatedEventName,
@@ -481,7 +486,7 @@ export default class EventsSetter extends Component<
                   <span>{item.name}</span>
                   {item.description && (
                     <span className="event-menu-helper">
-                      {common.utils.intl(item.description)}
+                      {textOf(item.description)}
                     </span>
                   )}
                 </div>

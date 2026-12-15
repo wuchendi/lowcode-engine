@@ -1,5 +1,6 @@
 import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons'
-import { event, project, skeleton } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { EngineContext } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import {
   Card,
@@ -69,6 +70,12 @@ const HelpTip = ({ children }: { children?: React.ReactNode }) => (
 export default class EventBindDialog extends Component<{
   config: { pluginKey: string }
 }> {
+  static contextType = EngineContext
+
+  declare context: Engine
+
+  private off?: () => void
+
   private eventList: any[] = []
 
   private relatedEventName = ''
@@ -102,7 +109,7 @@ export default class EventBindDialog extends Component<{
 
   componentDidMount() {
     const { config } = this.props
-    event.on(
+    this.off = this.context.event.on(
       `common:${config.pluginKey}.openDialog`,
       (
         relatedEventName: string,
@@ -119,7 +126,7 @@ export default class EventBindDialog extends Component<{
           useParams: !!paramStr,
         })
 
-        const methods = rootMethods(currentRoot(project as never))
+        const methods = rootMethods(currentRoot(this.context.project as never))
         if (methods.length > 0) {
           this.eventList = methods.map((name) => ({ name }))
         }
@@ -127,6 +134,10 @@ export default class EventBindDialog extends Component<{
         this.openDialog(bindEventName, relatedEventName, isEdit)
       },
     )
+  }
+
+  componentWillUnmount() {
+    this.off?.()
   }
 
   initEventName = (isEdit?: boolean) => {
@@ -263,7 +274,7 @@ export default class EventBindDialog extends Component<{
       return
     }
 
-    event.emit(
+    this.context.event.emit(
       `${setterName}.bindEvent`,
       formatEventName,
       useParams ? paramStr : undefined,
@@ -276,14 +287,14 @@ export default class EventBindDialog extends Component<{
       !propEventsReg.test(formatEventName)
     ) {
       // Check whether the panel is active
-      skeleton.showPanel('codeEditor')
+      this.context.skeleton.showPanel('codeEditor')
       const formatTemp = this.formatTemplate(
         configEventData.template,
         formatEventName,
         useParams,
       )
       setTimeout(() => {
-        event.emit('codeEditor.addFunction', {
+        this.context.event.emit('codeEditor.addFunction', {
           functionName: formatEventName,
           template: formatTemp,
         })

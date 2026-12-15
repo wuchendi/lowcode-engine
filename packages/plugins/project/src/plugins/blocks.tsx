@@ -1,5 +1,5 @@
 import { BlockOutlined, DeleteOutlined } from '@ant-design/icons'
-import { common } from '@cdlab996/lowcode-engine'
+import { intl as textOf } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelDocumentModel,
   IPublicModelNode,
@@ -30,7 +30,7 @@ const changed = () => {
 
 /** The node title in the designer locale, or its component name. */
 export function defaultBlockName(node: IPublicModelNode) {
-  const title = common.utils.intl(node.title)
+  const title = textOf(node.title)
   return typeof title === 'string' && title ? title : node.componentName
 }
 
@@ -89,11 +89,12 @@ function insertNodes(
 /** Prepares the insertion of a preset; tells the user when that fails. */
 function prepare(
   options: BlocksOptions,
+  ctx: IPublicModelPluginContext,
   doc: IPublicModelDocumentModel,
   preset: PresetBlock,
 ) {
   try {
-    return preparePreset(options, doc, preset)
+    return preparePreset(options, ctx, doc, preset)
   } catch (error) {
     message.error({
       // Pressing the mouse prepares a drag, releasing it a click
@@ -124,7 +125,7 @@ const ITEM_CLASS =
 
 /** The title of a preset in the designer locale. */
 const presetTitle = (preset: PresetBlock) =>
-  common.utils.intl({ ...preset.title, type: 'i18n' }) as string
+  textOf({ ...preset.title, type: 'i18n' }) as string
 
 function BlocksPane({
   ctx,
@@ -162,7 +163,7 @@ function BlocksPane({
       const block = store.list().find((b) => b.id === blockId)
       const preset = options?.presets.find((p) => p.id === presetId)
       const doc = ctx.project.currentDocument
-      if (options && preset && doc) dragged = prepare(options, doc, preset)
+      if (options && preset && doc) dragged = prepare(options, ctx, doc, preset)
       const schema = dragged?.schema ?? block?.schema
       return schema
         ? { type: IPublicEnumDragObjectType.NodeData, data: schema }
@@ -190,7 +191,7 @@ function BlocksPane({
 
   const insertPreset = (preset: PresetBlock) => {
     const doc = ctx.project.currentDocument
-    const insertion = doc && options && prepare(options, doc, preset)
+    const insertion = doc && options && prepare(options, ctx, doc, preset)
     if (insertion && insertNodes(doc, insertion.schema)) {
       complete(ctx, doc, insertion)
     }

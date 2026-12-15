@@ -1,4 +1,4 @@
-import { common } from '@cdlab996/lowcode-engine'
+import { intl } from '@cdlab996/lowcode-engine'
 import React from 'react'
 
 interface I18nString {
@@ -157,7 +157,7 @@ export default function transform(raw: any) {
 
 /** `input` in the current designer language. */
 export function t(input?: Text): string {
-  const text = common.utils.intl(input as never)
+  const text = intl(input as never)
   return typeof text === 'string' ? text : ''
 }
 

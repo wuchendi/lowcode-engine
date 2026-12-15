@@ -71,7 +71,7 @@ export async function openDesigner(
   if (!frame) throw new Error('No simulator frame')
   await frame.waitForSelector(PAGE)
   await page.waitForFunction(
-    () => window.LowCodeEngine?.project.currentDocument?.root,
+    () => window.lowcodeEngine?.project.currentDocument?.root,
   )
   return frame
 }
@@ -79,7 +79,7 @@ export async function openDesigner(
 /** Removes every node of the current page. */
 export async function clearPage(page: Page) {
   await page.evaluate(() => {
-    const { root } = window.LowCodeEngine.project.currentDocument
+    const { root } = window.lowcodeEngine.project.currentDocument
     const children: { remove(): void }[] = []
     root.children.forEach((child: { remove(): void }) => children.push(child))
     for (const child of children) child.remove()
@@ -89,7 +89,7 @@ export async function clearPage(page: Page) {
 /** Inserts a node at the end of the current page. */
 export function insert(page: Page, schema: object) {
   return page.evaluate((schema) => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc.insertNode(doc.root, schema)
   }, schema)
 }
@@ -97,7 +97,7 @@ export function insert(page: Page, schema: object) {
 /** Shows a panel of the designer skeleton. */
 export function showPanel(page: Page, name: string) {
   return page.evaluate(
-    (name) => window.LowCodeEngine.skeleton.showPanel(name),
+    (name) => window.lowcodeEngine.skeleton.showPanel(name),
     name,
   )
 }
@@ -106,7 +106,7 @@ export function showPanel(page: Page, name: string) {
 export function nodesOf(page: Page, name: string) {
   return page.evaluate((name) => {
     const nodes: any[] = []
-    window.LowCodeEngine.project.currentDocument.nodesMap.forEach(
+    window.lowcodeEngine.project.currentDocument.nodesMap.forEach(
       (node: any) => {
         if (node.componentName === name) nodes.push(node)
       },
@@ -262,7 +262,7 @@ export function dialogButton(page: Page, text: string) {
 declare global {
   interface Window {
     // The engine's and Monaco's global APIs, the Vue canvas' Vue
-    LowCodeEngine: any
+    lowcodeEngine: any
     monaco: any
     Vue?: { version: string }
   }

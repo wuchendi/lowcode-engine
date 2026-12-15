@@ -177,7 +177,7 @@ test('inserts every preset in the designer language', async ({
   expect(await root.innerText()).not.toMatch(CJK)
   const schema = await page.evaluate(() =>
     JSON.stringify(
-      window.LowCodeEngine.project.currentDocument.exportSchema().children,
+      window.lowcodeEngine.project.currentDocument.exportSchema().children,
     ),
   )
   expect(schema).not.toMatch(CJK)
@@ -331,7 +331,7 @@ test('undo removes a preset with its code', async ({ page, runtime }) => {
 
   const history = (step: 'back' | 'forward') =>
     page.evaluate(
-      (step) => window.LowCodeEngine.project.currentDocument.history[step](),
+      (step) => window.lowcodeEngine.project.currentDocument.history[step](),
       step,
     )
   await history('back')
@@ -422,7 +422,7 @@ test('keeps the unsaved edits of the source pane', async ({
 test('goes into a page saved without source', async ({ page, runtime }) => {
   const root = await openEmpty(page, runtime)
   await page.evaluate(() => {
-    const { project } = window.LowCodeEngine
+    const { project } = window.lowcodeEngine
     project.currentDocument.importSchema({
       componentName: 'Page',
       id: 'node_page',

@@ -63,7 +63,7 @@ for (const { tag, button, icon, library, file } of MATERIALS) {
 
       // The icon of a type edited in the designer
       await page.evaluate(() =>
-        window.LowCodeEngine.project.currentDocument.root.children
+        window.lowcodeEngine.project.currentDocument.root.children
           .get(1)
           .setPropValue('type', 'StarFilled'),
       )
@@ -122,7 +122,7 @@ for (const { tag, button, icon, library, file } of MATERIALS) {
       expect(
         await page.evaluate(
           () =>
-            window.LowCodeEngine.project.currentDocument.root.children.get(0)
+            window.lowcodeEngine.project.currentDocument.root.children.get(0)
               .componentName,
         ),
       ).toBe(icon)

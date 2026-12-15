@@ -13,6 +13,7 @@ import {
   SimulatorHost,
   Skeleton,
 } from './api'
+import { createSettingFieldView } from './api/commonUI'
 import {
   Clipboard,
   Detecting,
@@ -44,6 +45,7 @@ export {
   Common,
   CommonUI,
   Config,
+  createSettingFieldView,
   Detecting,
   DocumentModel,
   Dragon,

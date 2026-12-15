@@ -19,10 +19,14 @@ before the plugins it may replace: it wraps `plugins.register`, so a plugin
 registered later is swapped for an injected plugin of the same name.
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import Inject, { injectAssets } from '@cdlab996/lowcode-plugin-inject'
 
-await plugins.register(Inject) // option: { injectServerHost } (default 127.0.0.1)
+// option: { injectServerHost } (default 127.0.0.1)
+const engine = createEngine({
+  container,
+  plugins: [Inject, ...plugins],
+})
 const assets = await injectAssets(defaultAssets) // adds the injected materials
 ```
 

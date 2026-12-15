@@ -222,7 +222,7 @@ async function drop(page: Page, { x, y }: Point, where?: 'around' | Locator) {
 /** The id and title of the children of the only node of `name`. */
 const childrenOf = (page: Page, name: string) =>
   page.evaluate((name) => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     const result: { id: string; title: unknown }[] = []
     doc.nodesMap.forEach((node: any) => {
       if (node.componentName === name)
@@ -235,7 +235,7 @@ const childrenOf = (page: Page, name: string) =>
 
 const selected = (page: Page) =>
   page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.selection
+    window.lowcodeEngine.project.currentDocument.selection
       .getNodes()
       .map((node: { componentName: string }) => node.componentName),
   )
@@ -313,7 +313,7 @@ for (const framework of ['vue2', 'react'] as const)
       // closed: the page
       await page.evaluate(
         ([name, open]) => {
-          const { nodesMap } = window.LowCodeEngine.project.currentDocument
+          const { nodesMap } = window.lowcodeEngine.project.currentDocument
           nodesMap.forEach((node: any) => {
             if (node.componentName === name) node.setPropValue(open, false)
           })

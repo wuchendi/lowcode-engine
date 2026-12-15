@@ -39,7 +39,7 @@ async function canvasPoint(page: Page, id: string): Promise<Point> {
     .locator('iframe.lc-simulator-content-frame')
     .boundingBox()
   const rect = await page.evaluate((id) => {
-    const { x, y, width, height } = window.LowCodeEngine.project.currentDocument
+    const { x, y, width, height } = window.lowcodeEngine.project.currentDocument
       .getNodeById(id)
       .getRect()
     return { x, y, width, height }
@@ -54,12 +54,12 @@ async function canvasPoint(page: Page, id: string): Promise<Point> {
 
 const schemaOf = (page: Page) =>
   page.evaluate(() =>
-    JSON.stringify(window.LowCodeEngine.project.currentDocument.exportSchema()),
+    JSON.stringify(window.lowcodeEngine.project.currentDocument.exportSchema()),
   )
 
 const childrenOf = (page: Page) =>
   page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.root.children.map(
+    window.lowcodeEngine.project.currentDocument.root.children.map(
       (child: { id: string }) => child.id,
     ),
   ) as Promise<string[]>
@@ -87,7 +87,7 @@ async function open(page: Page, runtime: Runtime, pin?: string) {
     await expect(canvas.locator(PAGE)).toBeVisible()
     await clearPage(page)
     ids = await page.evaluate(() => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       const texts = ['first', 'second'].map((text) => {
         const props = { children: text, style: { height: '60px' } }
         return doc.insertNode(doc.root, { componentName: 'p', props }).id
@@ -197,7 +197,7 @@ for (const [name, source] of Object.entries(SOURCES)) {
     await expect(page.locator(`${OUTLINE} .insertion`)).toHaveCount(0)
     await expect(page.locator('html[class*="lc-cursor"]')).toHaveCount(0)
     expect(
-      await page.evaluate(() => window.LowCodeEngine.canvas.dragon.dragging),
+      await page.evaluate(() => window.lowcodeEngine.canvas.dragon.dragging),
     ).toBe(false)
     expect(await schemaOf(page)).toBe(before)
   }

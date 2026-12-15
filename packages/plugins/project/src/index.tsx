@@ -1,5 +1,5 @@
 import type { IPublicTypePlugin } from '@cdlab996/lowcode-types'
-import type { ProjectOptions } from './options'
+import type { ProjectApis, ProjectOptions } from './options'
 import { createActionsPlugin, saveProject } from './plugins/actions'
 import { createBlocksPlugin } from './plugins/blocks'
 import CanvasLocalePlugin from './plugins/canvas-locale'
@@ -12,7 +12,7 @@ import type { ProjectStorage } from './utils/storage'
 import { createLocalProjectStorage } from './utils/storage'
 import './index.css'
 
-export type { ProjectOptions } from './options'
+export type { ProjectApis, ProjectOptions } from './options'
 export * from './runtime'
 export type { BlockCode, BlocksOptions, PresetBlock } from './utils/presets'
 
@@ -24,7 +24,7 @@ export type { BlockCode, BlocksOptions, PresetBlock } from './utils/presets'
 export interface ProjectPlugins {
   storage: ProjectStorage
   /** Saves the project being designed. */
-  save(): Promise<void>
+  save(engine: ProjectApis): Promise<void>
   init: IPublicTypePlugin
   logo?: IPublicTypePlugin
   pages: IPublicTypePlugin
@@ -41,7 +41,7 @@ export function createProjectPlugins(options: ProjectOptions): ProjectPlugins {
     createLocalProjectStorage(window.localStorage, options.runtime)
   return {
     storage,
-    save: () => saveProject(storage),
+    save: (engine) => saveProject(engine, storage),
     init: createInitPlugin(options, storage),
     logo: options.logo ? createLogoPlugin(options.logo) : undefined,
     pages: PagesPlugin,

@@ -4,7 +4,8 @@ import {
   MinusOutlined,
   SearchOutlined,
 } from '@ant-design/icons'
-import { event, project } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { EngineContext } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
 import type {
@@ -110,6 +111,10 @@ export default class VariableBindDialog extends Component<
   VariableBindDialogProps,
   VariableBindDialogState
 > {
+  static contextType = EngineContext
+
+  declare context: Engine
+
   state: VariableBindDialogState = {
     visiable: false,
     isOverFlowMaxSize: false,
@@ -128,6 +133,8 @@ export default class VariableBindDialog extends Component<
 
   private monocoEditor: CodeEditor | null = null
 
+  private off?: () => void
+
   private matchedKeys: string[] | null = null
 
   get extraDataMap() {
@@ -135,7 +142,7 @@ export default class VariableBindDialog extends Component<
   }
 
   componentDidMount() {
-    event.on(
+    this.off = this.context.event.on(
       'common:variableBindDialog.openDialog',
       ({ field }: { field: IPublicModelSettingField }) => {
         this.setState({ field }, () => {
@@ -146,10 +153,16 @@ export default class VariableBindDialog extends Component<
     )
   }
 
+  componentWillUnmount() {
+    this.off?.()
+  }
+
   /** The root being edited; `getSchema` of the config can replace it. */
   rootSchema = (): IPublicTypeRootSchema | undefined => {
     const custom = this.props.config?.props?.getSchema?.()
-    return custom ? custom.componentsTree[0] : currentRoot(project as never)
+    return custom
+      ? custom.componentsTree[0]
+      : currentRoot(this.context.project as never)
   }
 
   initCode = () => {

@@ -1,11 +1,10 @@
-import { plugins } from '@cdlab996/lowcode-engine'
-
 /**
  * More plugins can be found here
  *
  * https://github.com/cdLab996/lowcode-engine-demo-vue?tab=readme-ov-file#-credits
  */
 
+import type { EngineOptions } from '@cdlab996/lowcode-engine'
 import CodeEditor from '@cdlab996/lowcode-plugin-code-editor'
 import CodeGenerator from '@cdlab996/lowcode-plugin-code-generator'
 // The pane of the 2.x plugin: registered here with our titles
@@ -23,83 +22,114 @@ import Inject from '@cdlab996/lowcode-plugin-inject'
 import SchemaPlugin from '@cdlab996/lowcode-plugin-schema'
 import ZhEnPlugin from '@cdlab996/lowcode-plugin-zh-en'
 import Setters from '@cdlab996/lowcode-setters'
+import type { IPublicTypePlugin } from '@cdlab996/lowcode-types'
+import { intl } from '@/locale'
 import { projectPlugins } from '@/project'
 import { isVue, runtime } from '@/runtime'
 import RuntimeSwitch from './runtime-switch'
 
-export default async function registerPlugins() {
-  // Inject: debugging support
-  await plugins.register(Inject)
+const manual: [IPublicTypePlugin, object] = [
+  ManualPlugin,
+  { href: 'https://wcd.pages.dev/posts/lowcode-engine-vue-guide/' },
+]
+
+const dataSourceOptions = {
+  dataSourceTypes: [
+    { type: 'fetch' },
+    isVue
+      ? {
+          type: 'jsonp',
+          // The JSONP options of the Vue renderer and the generated code
+          schema: {
+            type: 'object',
+            properties: {
+              options: {
+                type: 'object',
+                properties: {
+                  jsonpCallback: {
+                    title: intl('JsonpCallbackParam'),
+                    type: 'string',
+                  },
+                  jsonpCallbackFunction: {
+                    title: intl('JsonpCallbackFunction'),
+                    type: 'string',
+                  },
+                },
+              },
+            },
+          },
+        }
+      : { type: 'jsonp' },
+  ],
+}
+
+/** The plugins of the designer, in the order their panes and buttons appear. */
+export const plugins: EngineOptions['plugins'] = [
+  // Debugging support: replaces the plugins after it with injected ones
+  Inject,
 
   // Set ref-id in the advanced settings panel
-  await plugins.register(SetRefPropPlugin)
+  SetRefPropPlugin,
 
   // Set the v-loading directive in the advanced panel
-  if (isVue) await plugins.register(DirectiveLoadingPlugin)
+  ...(isVue ? [DirectiveLoadingPlugin] : []),
 
   // Inject a docUrl into every component
-  await plugins.register(SetDocUrlPlugin)
+  SetDocUrlPlugin,
 
   // Load the default asset package and schema
-  await plugins.register(projectPlugins.init)
+  projectPlugins.init,
 
   // Logo and runtime switching
-  if (projectPlugins.logo) await plugins.register(projectPlugins.logo)
-  await plugins.register(RuntimeSwitch)
+  ...(projectPlugins.logo ? [projectPlugins.logo] : []),
+  RuntimeSwitch,
 
-  await plugins.register(ComponentsPane)
+  ComponentsPane,
 
   // Page management: create, switch and delete pages
-  await plugins.register(projectPlugins.pages)
+  projectPlugins.pages,
 
   // Register component docs as low-code components
-  await plugins.register(projectPlugins.lowCodeComponents)
+  projectPlugins.lowCodeComponents,
 
   // Blocks: save a node tree, then insert it from the panel
-  await plugins.register(projectPlugins.blocks)
+  projectPlugins.blocks,
 
   // Materials: load materials from an assets.json URL
-  await plugins.register(projectPlugins.materials)
+  projectPlugins.materials,
 
-  // Register the data source panel
-  await plugins.register(DataSourcePanePlugin)
+  [DataSourcePanePlugin, dataSourceOptions],
 
-  // Register the source code panel
-  await plugins.register(CodeEditor, { framework: runtime })
+  // The source code panel
+  [CodeEditor, { framework: runtime }],
 
-  // Register the schema panel
-  await plugins.register(SchemaPlugin)
+  // The schema panel
+  SchemaPlugin,
 
-  // Register the user guide (Vue runtime guide only)
-  if (isVue) {
-    await plugins.register(ManualPlugin, {
-      href: 'https://wcd.pages.dev/posts/lowcode-engine-vue-guide/',
-    })
-  }
+  // The user guide (Vue runtime guide only)
+  ...(isVue ? [manual] : []),
 
   // Canvas switching
-  await plugins.register(SimulatorSelectPlugin)
+  SimulatorSelectPlugin,
 
-  // Register undo/redo
-  await plugins.register(UndoRedoPlugin)
+  UndoRedoPlugin,
 
-  // Code generation: generate a Vue / React project
-  await plugins.register(
+  // Generate a Vue / React project
+  [
     CodeGenerator,
     isVue
       ? { framework: 'vue', vue: runtime === 'vue2' ? 2 : 3 }
       : { framework: 'react' },
-  )
+  ],
 
   // Chinese/English switching
-  await plugins.register(ZhEnPlugin)
+  ZhEnPlugin,
 
   // Canvas locale switching (project i18n copy)
-  await plugins.register(projectPlugins.canvasLocale)
+  projectPlugins.canvasLocale,
 
-  // Register action buttons (save, export, import, reset, preview)
-  await plugins.register(projectPlugins.actions)
+  // Action buttons (save, export, import, reset, preview)
+  projectPlugins.actions,
 
-  // Register setters
-  await plugins.register(Setters.plugin)
-}
+  Setters.plugin,
+]

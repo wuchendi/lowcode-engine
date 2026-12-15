@@ -1,6 +1,6 @@
 import { RedoOutlined, UndoOutlined } from '@ant-design/icons'
-import { project } from '@cdlab996/lowcode-engine'
 import type {
+  IPublicApiProject,
   IPublicModelPluginContext,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
@@ -13,13 +13,17 @@ export interface IState {
   redoEnable: boolean
 }
 
-class UndoRedo extends PureComponent<object, IState> {
+interface UndoRedoProps {
+  project: IPublicApiProject
+}
+
+class UndoRedo extends PureComponent<UndoRedoProps, IState> {
   static displayName = 'LowcodeUndoRedo'
 
   private history: any
   private changeDocumentDispose?: IPublicTypeDisposable
   private changeStateDispose?: IPublicTypeDisposable
-  constructor(props: object) {
+  constructor(props: UndoRedoProps) {
     super(props)
     this.state = {
       undoEnable: false,
@@ -29,7 +33,7 @@ class UndoRedo extends PureComponent<object, IState> {
   }
 
   init = (): void => {
-    this.changeDocumentDispose = project.onChangeDocument((doc) => {
+    this.changeDocumentDispose = this.props.project.onChangeDocument((doc) => {
       this.history = doc.history
       this.updateState(this.history?.getState() || 0)
       this.changeStateDispose?.()
@@ -96,6 +100,7 @@ const plugin = (ctx: IPublicModelPluginContext) => {
         type: 'Widget',
         name: 'undoRedo',
         content: UndoRedo,
+        contentProps: { project: ctx.project },
         props: {
           align: 'right',
           width: 64,

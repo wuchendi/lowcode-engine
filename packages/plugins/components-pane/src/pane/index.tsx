@@ -17,8 +17,6 @@ import type {
 import transform, { i18n, t } from '../utils/transform'
 import '../index.css'
 
-const store = new ComponentManager()
-
 interface ComponentPaneProps {
   pluginContext: IPublicModelPluginContext
 }
@@ -41,7 +39,7 @@ export default class ComponentPane extends React.Component<
     keyword: '',
   }
 
-  store = store
+  store = new ComponentManager()
 
   getKeyToSearch(c: StandardComponentMeta | SnippetMeta) {
     const strTitle = t(c.title)

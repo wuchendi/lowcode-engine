@@ -8,14 +8,12 @@ import React, { useState } from 'react'
 import { i18nTitle, intl } from '../locale'
 import { fetchMaterialAssets, MaterialError } from '../utils/materials'
 
+/** The URLs by the material API of their engine */
+const urls = new WeakMap<IPublicApiMaterial, string[]>()
+
 /** `assets.json` URLs of the materials added to the project (saved with it). */
-let urls: string[] = []
-
-export const projectMaterials = () => urls
-
-function setMaterials(next: string[]) {
-  urls = next
-}
+export const projectMaterials = (material: IPublicApiMaterial) =>
+  urls.get(material) ?? []
 
 /** Loads a material into the designer (components pane and canvas). */
 export async function loadMaterial(material: IPublicApiMaterial, url: string) {
@@ -31,7 +29,7 @@ export async function restoreMaterials(
   material: IPublicApiMaterial,
   saved: string[] = [],
 ) {
-  setMaterials(saved)
+  urls.set(material, saved)
   for (const url of saved) {
     try {
       await loadMaterial(material, url)
@@ -42,24 +40,28 @@ export async function restoreMaterials(
   }
 }
 
-function MaterialsPane({ ctx }: { ctx: IPublicModelPluginContext }) {
-  const [list, setList] = useState(projectMaterials)
+function MaterialsPane({
+  ctx: { material },
+}: {
+  ctx: IPublicModelPluginContext
+}) {
+  const [list, setList] = useState(() => projectMaterials(material))
   const [url, setUrl] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const refresh = () => setList([...projectMaterials()])
+  const refresh = () => setList([...projectMaterials(material)])
 
   const add = async () => {
     const next = url.trim()
     if (!next) return
-    if (projectMaterials().includes(next)) {
+    if (projectMaterials(material).includes(next)) {
       message.warning(intl('MaterialAdded'))
       return
     }
     setLoading(true)
     try {
-      await loadMaterial(ctx.material, next)
-      setMaterials([...projectMaterials(), next])
+      await loadMaterial(material, next)
+      urls.set(material, [...projectMaterials(material), next])
       setUrl('')
       refresh()
       message.success(intl('MaterialLoaded'))
@@ -75,7 +77,10 @@ function MaterialsPane({ ctx }: { ctx: IPublicModelPluginContext }) {
   }
 
   const remove = (item: string) => {
-    setMaterials(projectMaterials().filter((u) => u !== item))
+    urls.set(
+      material,
+      projectMaterials(material).filter((u) => u !== item),
+    )
     refresh()
     // The engine keeps loaded components until the designer reloads
     message.info(intl('MaterialRemoved'))

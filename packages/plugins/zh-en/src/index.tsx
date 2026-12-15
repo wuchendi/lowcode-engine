@@ -1,21 +1,19 @@
 import { TranslationOutlined } from '@ant-design/icons'
-import { common, commonUI } from '@cdlab996/lowcode-engine'
+import { getLocale, onChangeLocale, setLocale } from '@cdlab996/lowcode-engine'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { Tooltip } from 'antd'
 import { PureComponent } from 'react'
 import { intl } from './locale'
 import './index.css'
-
-const { utils } = common
-const { Tooltip } = commonUI
 
 class ZhEn extends PureComponent {
   static displayName = 'LowcodeZhEn'
 
   state = {
-    locale: utils.getLocale(),
+    locale: getLocale(),
   }
 
-  private dispose = utils.onChangeLocale((locale) => {
+  private dispose = onChangeLocale((locale) => {
     this.setState({
       locale,
     })
@@ -33,7 +31,7 @@ class ZhEn extends PureComponent {
         <div
           className="lowcode-plugin-zh-en"
           onClick={() => {
-            utils.setLocale(isZh ? 'en-US' : 'zh-CN')
+            setLocale(isZh ? 'en-US' : 'zh-CN')
           }}
         >
           <TranslationOutlined style={{ fontSize: 20 }} />

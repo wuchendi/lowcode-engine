@@ -1,12 +1,8 @@
-import type {
-  Node as DocNode,
-  EditingTarget,
-  SaveHandler,
-} from '@cdlab996/lowcode-designer'
-import { LiveEditing } from '@cdlab996/lowcode-designer'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
+import type { INode } from '../../document'
+import type { EditingTarget, SaveHandler } from './live-editing'
 
-function getText(node: DocNode, prop: string) {
+function getText(node: INode, prop: string) {
   const p = node.getProp(prop, false)
   if (!p || p.isUnset()) {
     return null
@@ -24,7 +20,8 @@ function getText(node: DocNode, prop: string) {
   return Symbol.for('not-literal')
 }
 
-export function liveEditingRule(target: EditingTarget) {
+/** The prop whose text is all the text of the element clicked */
+export function textRule(target: EditingTarget) {
   const { node, event } = target
 
   const targetElement = event.target as HTMLElement
@@ -61,7 +58,8 @@ function equalText(v: any, innerText: string) {
   return v.trim() === innerText
 }
 
-export const liveEditingSaveHander: SaveHandler = {
+/** Edits the mock of an expression */
+export const expressionSaveHandler: SaveHandler = {
   condition: (prop) => {
     return prop.type === 'expression'
   },
@@ -87,6 +85,3 @@ export const liveEditingSaveHander: SaveHandler = {
 // Non-text editing
 //  i18n data: change the current locale
 //  JSExpression: change the mock or open variable binding
-
-LiveEditing.addLiveEditingSpecificRule(liveEditingRule)
-LiveEditing.addLiveEditingSaveHandler(liveEditingSaveHander)

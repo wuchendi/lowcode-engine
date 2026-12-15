@@ -208,9 +208,9 @@ export class EngineConfig implements IEngineConfig {
    */
   readonly preference: IPublicModelPreference
 
-  constructor(config?: { [key: string]: any }) {
-    this.config = config || {}
-    this.preference = new Preference()
+  /** @param id the engine, for its stored preferences */
+  constructor(id?: string) {
+    this.preference = new Preference(id)
   }
 
   /**

@@ -6,7 +6,7 @@ test('selects a node in the canvas and edits it with a setter', {
   const frame = await openDesigner(page, runtime)
   await clearPage(page)
   await page.evaluate(() => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc.insertNode(doc.root, {
       componentName: 'VanButton',
       props: { text: 'Before' },
@@ -20,7 +20,7 @@ test('selects a node in the canvas and edits it with a setter', {
   await expect
     .poll(() =>
       page.evaluate(() =>
-        window.LowCodeEngine.project.currentDocument.selection
+        window.lowcodeEngine.project.currentDocument.selection
           .getNodes()
           .map((node: { componentName: string }) => node.componentName),
       ),
@@ -39,7 +39,7 @@ test('selects a node in the canvas and edits it with a setter', {
 
   // Undo restores it
   await page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.history.back(),
+    window.lowcodeEngine.project.currentDocument.history.back(),
   )
   await expect(button).toContainText('Before')
 })
@@ -51,7 +51,7 @@ test('picks a Vant icon with the icon setter', { tag: '@vue' }, async ({
   const frame = await openDesigner(page, runtime)
   await clearPage(page)
   await page.evaluate(() => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     const node = doc.insertNode(doc.root, {
       componentName: 'VanButton',
       props: { text: 'Icon' },

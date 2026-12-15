@@ -1,7 +1,7 @@
 import '../../../fixtures/window'
 import { createServices, EngineConfig } from '@cdlab996/lowcode-engine-core'
 import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
-import { shellModelFactory } from '../../../../../engine/src/modules/shell-model-factory'
+import { shellModelFactory } from '../../../../../engine/src/shell-model-factory'
 import { Designer } from '../../../../src/designer/designer'
 import { DocumentModel } from '../../../../src/document/document-model'
 import {

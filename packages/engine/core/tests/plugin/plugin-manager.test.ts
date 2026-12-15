@@ -49,7 +49,6 @@ describe('LowCodePluginManager', () => {
     expect(expectedCtx).toHaveProperty('logger')
     expect(expectedCtx).toHaveProperty('config')
     expect(expectedCtx).toHaveProperty('event')
-    expect(expectedCtx).toHaveProperty('preference')
   })
 
   it('register, then init the plugin', async () => {
@@ -471,126 +470,6 @@ describe('LowCodePluginManager', () => {
     await pluginManager.init()
 
     expect(pluginManager.getAll()).toHaveLength(1)
-  })
-
-  it('getPluginPreference without a preference', async () => {
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {}
-    }
-    creator2.pluginName = 'demo1'
-    pluginManager.register(creator2)
-    await pluginManager.init()
-
-    expect(pluginManager.getPluginPreference()).toBeNull()
-  })
-
-  it('getPluginPreference', async () => {
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      return {}
-    }
-    const preference = new Map()
-    preference.set('demo1', { a: 1, b: 2 })
-    creator2.pluginName = 'demo1'
-    pluginManager.register(creator2)
-    await pluginManager.init(preference)
-
-    expect(pluginManager.getPluginPreference('demo1')).toEqual({ a: 1, b: 2 })
-  })
-
-  it('init passes the preference to the plugin', async () => {
-    const mockFn = vi.fn()
-    const mockFnForCtx = vi.fn()
-    const mockFnForCtx2 = vi.fn()
-    const mockPreference = new Map()
-    mockPreference.set('demo1', {
-      key1: 'value for key1',
-      key2: false,
-      key3: 123,
-      key5: 'value for key5, but declared, should not work',
-    })
-
-    const creator2 = (ctx: IPublicModelPluginContext) => {
-      mockFnForCtx(ctx)
-      return {
-        init: vi.fn(),
-      }
-    }
-    creator2.pluginName = 'demo1'
-    creator2.meta = {
-      preferenceDeclaration: {
-        title: 'demo1的的参数定义',
-        properties: [
-          {
-            key: 'key1',
-            type: 'string',
-            description: 'this is description for key1',
-          },
-          {
-            key: 'key2',
-            type: 'boolean',
-            description: 'this is description for key2',
-          },
-          {
-            key: 'key3',
-            type: 'number',
-            description: 'this is description for key3',
-          },
-          {
-            key: 'key4',
-            type: 'string',
-            description: 'this is description for key4',
-          },
-        ],
-      },
-    }
-    const creator22 = (ctx: IPublicModelPluginContext) => {
-      mockFnForCtx2(ctx)
-      return {
-        init: vi.fn(),
-      }
-    }
-    creator22.pluginName = 'demo2'
-    creator22.meta = {
-      preferenceDeclaration: {
-        title: 'demo1的的参数定义',
-        properties: [
-          {
-            key: 'key1',
-            type: 'string',
-            description: 'this is description for key1',
-          },
-        ],
-      },
-    }
-    pluginManager.register(creator2)
-    pluginManager.register(creator22)
-    expect(mockFnForCtx).toHaveBeenCalledTimes(1)
-
-    await pluginManager.init(mockPreference)
-    // creator2 only get excuted once
-    expect(mockFnForCtx).toHaveBeenCalledTimes(1)
-
-    const [expectedCtx, expectedOptions] = mockFnForCtx.mock.calls[0]
-    expect(expectedCtx).toHaveProperty('preference')
-
-    // test normal case
-    expect(expectedCtx.preference.getPreferenceValue('key1', 'default')).toBe(
-      'value for key1',
-    )
-
-    // test default value logic
-    expect(
-      expectedCtx.preference.getPreferenceValue('key4', 'default for key4'),
-    ).toBe('default for key4')
-
-    // test undeclared key
-    expect(
-      expectedCtx.preference.getPreferenceValue('key5', 'default for key5'),
-    ).toBeUndefined()
-
-    // no preference defined
-    const [expectedCtx2] = mockFnForCtx2.mock.calls[0]
-    expect(expectedCtx2.preference.getPreferenceValue('key1')).toBeUndefined()
   })
 
   it('rejects a plugin without pluginName', async () => {

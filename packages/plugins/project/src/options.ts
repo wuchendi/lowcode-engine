@@ -1,9 +1,16 @@
 import type {
+  IPublicModelPluginContext,
   IPublicTypeAssetsJson,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
 import type { BlocksOptions } from './utils/presets'
 import type { ProjectRuntime, ProjectStorage } from './utils/storage'
+
+/** The APIs of the engine whose project is designed */
+export type ProjectApis = Pick<
+  IPublicModelPluginContext,
+  'material' | 'project'
+>
 
 export interface ProjectOptions {
   /** The renderer of the designer: storage keys and project files per runtime. */

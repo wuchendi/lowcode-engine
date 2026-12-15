@@ -48,7 +48,7 @@ async function emptyCanvas(
 /** Component names of the selected nodes. */
 const selected = (page: Page) =>
   page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.selection
+    window.lowcodeEngine.project.currentDocument.selection
       .getNodes()
       .map((node: { componentName: string }) => node.componentName),
   )
@@ -56,7 +56,7 @@ const selected = (page: Page) =>
 const setProp = (page: Page, index: number, name: string, value: unknown) =>
   page.evaluate(
     ({ index, name, value }) =>
-      window.LowCodeEngine.project.currentDocument.root.children
+      window.lowcodeEngine.project.currentDocument.root.children
         .get(index)
         .setPropValue(name, value),
     { index, name, value },
@@ -265,7 +265,7 @@ const snippetOf = (page: Page, name: string): Promise<ElementSchema> =>
     (name) =>
       JSON.parse(
         JSON.stringify(
-          window.LowCodeEngine.material
+          window.lowcodeEngine.material
             .getAssets()
             .components.find((item: any) => item.componentName === name)
             .snippets[0].schema,
@@ -329,7 +329,7 @@ for (const [index, locale] of (['zh-CN', 'en-US'] as const).entries()) {
       await clearPage(page)
       await insertSnippet(page, name, 'e2e')
       await page.evaluate(() =>
-        window.LowCodeEngine.project.currentDocument.root.children
+        window.lowcodeEngine.project.currentDocument.root.children
           .get(0)
           .select(),
       )
@@ -414,7 +414,7 @@ test('edits, previews and generates the elements', async ({
   const select = (name: string) =>
     page.evaluate(
       (index) =>
-        window.LowCodeEngine.project.currentDocument.root.children
+        window.lowcodeEngine.project.currentDocument.root.children
           .get(index)
           .select(),
       NAMES.indexOf(name),

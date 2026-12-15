@@ -1,5 +1,5 @@
-import { material } from '@cdlab996/lowcode-engine'
 import type {
+  IPublicModelPluginContext,
   IPublicTypeFieldConfig,
   IPublicTypeTransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
@@ -78,7 +78,7 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
   }
 }
 
-const directiveLoading = () => {
+const directiveLoading = ({ material }: IPublicModelPluginContext) => {
   return {
     init() {
       material.registerMetadataTransducer(

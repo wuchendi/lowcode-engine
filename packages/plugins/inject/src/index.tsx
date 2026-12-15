@@ -1,4 +1,3 @@
-import { plugins, setters } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelPluginContext,
   IPublicTypePlugin,
@@ -15,33 +14,13 @@ import {
   setInjectServerHost,
 } from './utils'
 
-let injectedPluginConfigMap: Record<string, IPublicTypePlugin | null> | null =
-  null
-let injectedPlugins: InjectedResource[] = []
-
-export async function getInjectedPlugin(
-  name: string | undefined,
-  injectOptions?: InjectOptions,
-) {
-  if (!injectedPluginConfigMap) {
-    const configMap: Record<string, IPublicTypePlugin | null> = {}
-    injectedPlugins = await getInjectedResource('plugin', injectOptions)
-    injectedPlugins.forEach((item) => {
-      const plugin: IPublicTypePlugin = item.module
-      configMap[plugin.pluginName] = plugin
-    })
-    injectedPluginConfigMap = configMap
-  }
-  if (name === undefined) return undefined
-  return injectedPluginConfigMap[name]
-}
-
 interface IOptions extends InjectOptions {
   injectServerHost?: string
 }
 
 const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
   const { injectServerHost, ...injectOptions } = options
+  const { plugins, setters } = ctx
   if (!needInject) {
     return {
       init() {},
@@ -50,6 +29,19 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
 
   if (options?.injectServerHost) {
     setInjectServerHost(options.injectServerHost)
+  }
+
+  let configMap: Record<string, IPublicTypePlugin | null> | null = null
+  let injectedPlugins: InjectedResource[] = []
+
+  async function injectedPlugin(name: string) {
+    if (!configMap) {
+      injectedPlugins = await getInjectedResource('plugin', injectOptions)
+      configMap = Object.fromEntries(
+        injectedPlugins.map(({ module }) => [module.pluginName, module]),
+      )
+    }
+    return configMap?.[name]
   }
 
   // Inject the already registered designer plugins
@@ -61,12 +53,9 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
     registerOptions?: IPublicTypePluginRegisterOptions,
   ) {
     const { pluginName } = plugin
-    const injectedSameNamePlugin = await getInjectedPlugin(
-      pluginName,
-      injectOptions,
-    )
-    if (injectedSameNamePlugin && injectedPluginConfigMap) {
-      injectedPluginConfigMap[pluginName] = null
+    const injectedSameNamePlugin = await injectedPlugin(pluginName)
+    if (injectedSameNamePlugin && configMap) {
+      configMap[pluginName] = null
       return originalRegister.call(
         this,
         injectedSameNamePlugin,
@@ -81,11 +70,11 @@ const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
     // Plugin init function, called right after the engine initializes
     async init() {
       // Inject new designer plugins
-      const configMap = injectedPluginConfigMap
-      if (configMap) {
+      const injected = configMap
+      if (injected) {
         // TODO switch to the engine's onInit event
         setTimeout(async () => {
-          for (const plugin of Object.values(configMap)) {
+          for (const plugin of Object.values(injected)) {
             if (plugin) {
               await plugins.register(plugin, undefined, { autoInit: true })
             }

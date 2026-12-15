@@ -1,6 +1,6 @@
-import { material } from '@cdlab996/lowcode-engine'
 import type {
   IPublicTypeFieldConfig as FieldConfig,
+  IPublicModelPluginContext,
   IPublicTypeTransformedComponentMetadata as TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import { intl } from './locale'
@@ -69,7 +69,7 @@ function addonCombine(metadata: TransformedComponentMetadata) {
   }
 }
 
-const SetRefPropPlugin = () => {
+const SetRefPropPlugin = ({ material }: IPublicModelPluginContext) => {
   return {
     init() {
       material.registerMetadataTransducer(

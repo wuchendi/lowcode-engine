@@ -15,7 +15,7 @@ import {
 async function selectButton(page: Page) {
   await clearPage(page)
   await page.evaluate(() => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc
       .insertNode(doc.root, {
         componentName: 'VanButton',
@@ -29,7 +29,7 @@ async function selectButton(page: Page) {
 function selectedProp(page: Page, name: string) {
   return page.evaluate(
     (name) =>
-      window.LowCodeEngine.project.currentDocument.selection
+      window.lowcodeEngine.project.currentDocument.selection
         .getNodes()[0]
         .exportSchema().props?.[name],
     name,
@@ -46,7 +46,7 @@ function settingsTab(page: Page, name: string) {
 /** The exported project schema, as a string. */
 function exportedProject(page: Page) {
   return page.evaluate(() =>
-    JSON.stringify(window.LowCodeEngine.project.exportSchema()),
+    JSON.stringify(window.lowcodeEngine.project.exportSchema()),
   )
 }
 
@@ -54,7 +54,7 @@ function exportedProject(page: Page) {
 function exportedNode(page: Page, id: string) {
   return page.evaluate(
     (id) =>
-      window.LowCodeEngine.project.currentDocument
+      window.lowcodeEngine.project.currentDocument
         .getNodeById(id)
         .exportSchema(),
     id,
@@ -76,7 +76,7 @@ function selectNodeCalling(page: Page, method: string) {
         if (found) return found
       }
     }
-    const node = find(window.LowCodeEngine.project.currentDocument.root)
+    const node = find(window.lowcodeEngine.project.currentDocument.root)
     node.select()
     return node.id as string
   }, method)
@@ -88,7 +88,7 @@ function selectNodeCalling(page: Page, method: string) {
  */
 function declarePageLifeCycle(page: Page, lifeCycle: string) {
   return page.evaluate(async (lifeCycle) => {
-    const { material } = window.LowCodeEngine
+    const { material } = window.lowcodeEngine
     const meta = material
       .getAssets()
       .components.find((c: any) => c.componentName === 'Page')
@@ -168,7 +168,7 @@ test.describe('Event bindings', () => {
     await insert(page, { componentName: buttonComponent(runtime), props: {} })
     const id = await page.evaluate(() => {
       const node =
-        window.LowCodeEngine.project.currentDocument.root.children.get(0)
+        window.lowcodeEngine.project.currentDocument.root.children.get(0)
       node.select()
       return node.id as string
     })
@@ -201,7 +201,7 @@ test.describe('Event bindings', () => {
     const lifeCycle = unusedLifeCycle(runtime)
     await declarePageLifeCycle(page, lifeCycle)
     const id = await page.evaluate(() => {
-      const { root } = window.LowCodeEngine.project.currentDocument
+      const { root } = window.lowcodeEngine.project.currentDocument
       root.select()
       return root.id as string
     })

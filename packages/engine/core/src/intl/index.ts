@@ -91,31 +91,21 @@ export function createIntl(instance: string | object): {
   getLocale(): string
   setLocale(locale: string): void
 } {
-  // TODO: make reactive
-  const data = (() => {
-    const locale = globalLocale.getLocale()
-    if (typeof instance === 'string') {
-      if ((window as any)[instance]) {
-        return (window as any)[instance][locale] || {}
-      }
-      const key = `${instance}_${locale.toLocaleLowerCase()}`
-      return (window as any)[key] || {}
-    }
-    if (instance && typeof instance === 'object') {
-      return (instance as any)[locale] || {}
-    }
-    return {}
-  })()
+  /** The texts of a locale: its own object, or a global of the page */
+  const textsOf = (locale: string): Record<string, string> => {
+    if (typeof instance !== 'string') return (instance as any)?.[locale] ?? {}
+    const page = window as any
+    return (
+      (page[instance]
+        ? page[instance][locale]
+        : page[`${instance}_${locale.toLocaleLowerCase()}`]) ?? {}
+    )
+  }
 
   function intl(key: string, params?: object): string {
-    // TODO: tries lost language
-    const str = data[key]
-
-    if (str == null) {
-      return `##intl@${key}##`
-    }
-
-    return injectVars(str, params, globalLocale.getLocale())
+    const locale = globalLocale.getLocale()
+    const str = textsOf(locale)[key]
+    return str == null ? `##intl@${key}##` : injectVars(str, params, locale)
   }
 
   class IntlElement extends Component<{ id: string; params?: object }> {

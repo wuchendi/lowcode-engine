@@ -1,3 +1,4 @@
+import type { ProjectApis } from '@cdlab996/lowcode-plugin-project'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { Segmented } from 'antd'
 import React from 'react'
@@ -13,16 +14,16 @@ const runtimes: { label: string; value: Runtime }[] = [
 ]
 
 /** Saves the current project, then reloads the designer with `?runtime=`. */
-async function switchTo(next: Runtime) {
+async function switchTo(engine: ProjectApis, next: Runtime) {
   if (next === runtime) return
-  await projectPlugins.save()
+  await projectPlugins.save(engine)
   const url = new URL(window.location.href)
   url.searchParams.set('runtime', next)
   window.location.assign(url)
 }
 
 /** The runtime of the canvas, switched by reloading the designer. */
-function RuntimeSwitch() {
+function RuntimeSwitch({ engine }: { engine: ProjectApis }) {
   return (
     <div
       title={intl('SwitchRuntime')}
@@ -33,7 +34,7 @@ function RuntimeSwitch() {
         options={runtimes}
         value={runtime}
         onChange={(value) => {
-          switchTo(value).catch((error) => console.error(error))
+          switchTo(engine, value).catch((error) => console.error(error))
         }}
       />
     </div>
@@ -48,7 +49,7 @@ const RuntimeSwitchPlugin = (ctx: IPublicModelPluginContext) => ({
       area: 'topArea',
       type: 'Widget',
       props: { align: 'left' },
-      content: <RuntimeSwitch />,
+      content: <RuntimeSwitch engine={ctx} />,
     })
   },
 })

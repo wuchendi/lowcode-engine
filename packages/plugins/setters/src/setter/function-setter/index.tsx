@@ -3,7 +3,8 @@ import {
   EditOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
-import { event, skeleton } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { EngineContext } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type {
   IPublicModelSettingField,
@@ -52,6 +53,10 @@ interface FunctionSetterProps {
 }
 
 export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
+  static contextType = EngineContext
+
+  declare context: Engine
+
   private emitEventName = ''
 
   private functionCode = ''
@@ -62,7 +67,10 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
 
   componentDidMount() {
     this.emitEventName = `${SETTER_NAME}-${this.props.field.id}`
-    event.on(`common:${this.emitEventName}.bindEvent`, this.bindEvent)
+    this.context.event.on(
+      `common:${this.emitEventName}.bindEvent`,
+      this.bindEvent,
+    )
   }
 
   bindEvent = (eventName: string, paramStr: string) => {
@@ -70,7 +78,10 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
   }
 
   componentWillUnmount() {
-    event.off(`common:${this.emitEventName}.bindEvent`, this.bindEvent)
+    this.context.event.off(
+      `common:${this.emitEventName}.bindEvent`,
+      this.bindEvent,
+    )
   }
 
   bindFunction = (isEdit = false) => {
@@ -84,7 +95,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
       functionName = this.parseFunctionName(value.value)
     }
 
-    event.emit(
+    this.context.event.emit(
       'eventBindDialog.openDialog',
       functionName || field.name,
       this.emitEventName,
@@ -155,10 +166,10 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
   }
 
   focusFunctionName = (functionName: string | undefined) => {
-    skeleton.showPanel('codeEditor')
+    this.context.skeleton.showPanel('codeEditor')
 
     setTimeout(() => {
-      event.emit('codeEditor.focusByFunction', {
+      this.context.event.emit('codeEditor.focusByFunction', {
         functionName,
       })
     }, 300)

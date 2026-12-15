@@ -4,7 +4,6 @@ import type {
   IPublicModelPluginInstance,
   IPublicTypePlugin,
   IPublicTypePluginRegisterOptions,
-  IPublicTypePreferenceValueType,
 } from '@cdlab996/lowcode-types'
 import { PluginInstance as ShellPluginInstance } from '../model'
 import { pluginsSymbol } from '../symbols'
@@ -28,14 +27,8 @@ export class Plugins implements IPublicApiPlugins {
     await this[pluginsSymbol].register(pluginModel, options, registerOptions)
   }
 
-  async init(registerOptions: any) {
-    await this[pluginsSymbol].init(registerOptions)
-  }
-
-  getPluginPreference(
-    pluginName: string,
-  ): Record<string, IPublicTypePreferenceValueType> | null | undefined {
-    return this[pluginsSymbol].getPluginPreference(pluginName)
+  async init() {
+    await this[pluginsSymbol].init()
   }
 
   get(pluginName: string): IPublicModelPluginInstance | null {

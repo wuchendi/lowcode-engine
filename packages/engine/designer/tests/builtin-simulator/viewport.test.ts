@@ -1,7 +1,7 @@
 import type { Container } from '@cdlab996/lowcode-shared'
 import '../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
-import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
+import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import Viewport from '../../src/builtin-simulator/viewport'
 import { Designer } from '../../src/designer/designer'
 import type { DocumentModel } from '../../src/document/document-model'

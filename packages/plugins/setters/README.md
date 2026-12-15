@@ -26,11 +26,15 @@ Serve the two files from your own origin and load them after the engine:
 <script src="/runtime/setters/setters.js"></script>
 ```
 
-Register its plugin (`EngineExtPlugin`), which registers the setters and the
-event / variable binding dialogs:
+Give its plugin (`EngineExtPlugin`) to the engine; it registers the setters
+and the event / variable binding dialogs:
 
 ```js
-await LowCodeEngine.plugins.register(LowCodeEngineExt.plugin)
+const engine = LowCodeEngine.createEngine({
+  container,
+  plugins: [LowCodeEngineExt.plugin],
+})
+await engine.start()
 ```
 
 `LowCodeEngineExt` is `{ name, version, setters, plugin }`; `setters` is the

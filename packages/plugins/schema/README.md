@@ -18,12 +18,15 @@ a panel at the bottom of the left area with a JSON editor (Monaco, through
 `@cdlab996/lowcode-plugin-base-monaco-editor`).
 
 ```ts
-import { plugins } from '@cdlab996/lowcode-engine'
+import { createEngine } from '@cdlab996/lowcode-engine'
 import SchemaPlugin from '@cdlab996/lowcode-plugin-schema'
 
-await plugins.register(SchemaPlugin)
+const engine = createEngine({
+  container,
+  plugins: [SchemaPlugin],
+})
 // the whole project schema instead of the page's:
-// await plugins.register(SchemaPlugin, { isProjectSchema: true })
+// [SchemaPlugin, { isProjectSchema: true }]
 ```
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).

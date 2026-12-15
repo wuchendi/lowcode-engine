@@ -4,6 +4,7 @@ import {
   FocusToken,
   getPublicPath,
   globalLocale,
+  HostToken,
   HotkeyToken,
   TransactionsToken,
 } from '@cdlab996/lowcode-engine-core'
@@ -581,6 +582,9 @@ export class BuiltinSimulatorHost
     this.setupEvents()
 
     const { services } = this.designer
+    this.frame.add(
+      services.get(HostToken).watch(this._contentWindow.value.document),
+    )
     this.frame.add(services.get(HotkeyToken).mount(this._contentWindow.value))
     this.frame.add(services.get(FocusToken).mount(this._contentWindow.value))
   }

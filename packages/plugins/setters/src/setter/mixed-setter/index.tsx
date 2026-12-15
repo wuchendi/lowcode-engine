@@ -1,6 +1,8 @@
 import { FunctionOutlined, SwapOutlined } from '@ant-design/icons'
-import { common, commonUI, setters } from '@cdlab996/lowcode-engine'
+import type { Engine } from '@cdlab996/lowcode-engine'
+import { EngineContext, intl, Title } from '@cdlab996/lowcode-engine'
 import type {
+  IPublicApiSetters,
   IPublicModelSettingField,
   IPublicTypeCustomView,
   IPublicTypeDynamicProps,
@@ -22,13 +24,10 @@ import { intlNode } from './locale'
 
 import './index.css'
 
-const { Title } = commonUI
-const { getSetter, getSettersMap, createSetterContent } = setters
-
 /** Translates the i18n values of setter props. */
 function shallowIntl(data: object): Record<string, unknown> {
   return Object.fromEntries(
-    Object.entries(data).map(([key, value]) => [key, common.utils.intl(value)]),
+    Object.entries(data).map(([key, value]) => [key, intl(value as never)]),
   )
 }
 type SetterType = string | IPublicTypeDynamicSetter | IPublicTypeCustomView
@@ -116,12 +115,14 @@ const JSON_FALLBACK = ['ArraySetter', 'ObjectSetter', 'JsonSetter']
 
 interface VariableSetter {
   isPopup?: boolean
-  show(params: object): void
+  show(params: { prop: unknown; engine: Engine }): void
 }
 
 /** The registered VariableSetter, when it is a popup. */
-function popupVariableSetter(): VariableSetter | undefined {
-  const component = getSetter('VariableSetter')?.component as
+function popupVariableSetter(
+  registry: IPublicApiSetters,
+): VariableSetter | undefined {
+  const component = registry.getSetter('VariableSetter')?.component as
     | Partial<VariableSetter>
     | undefined
   return component?.isPopup && component.show
@@ -129,10 +130,13 @@ function popupVariableSetter(): VariableSetter | undefined {
     : undefined
 }
 
-function nomalizeSetters(setters?: MixedSetterSetters): SetterItem[] {
+function nomalizeSetters(
+  registry: IPublicApiSetters,
+  setters?: MixedSetterSetters,
+): SetterItem[] {
   if (!setters) {
     const normalized: SetterItem[] = []
-    getSettersMap().forEach((setter, name) => {
+    registry.getSettersMap().forEach((setter, name) => {
       // CIconSetter takes any string, or none: only a meta can ask for icons
       if (name === 'MixedSetter' || name === 'CIconSetter') {
         return
@@ -178,7 +182,7 @@ function nomalizeSetters(setters?: MixedSetterSetters): SetterItem[] {
     if (typeof config.setter === 'string') {
       config.name = config.setter
       names.push(config.name)
-      const info = getSetter(config.setter)
+      const info = registry.getSetter(config.setter)
       if (!config.title) {
         config.title = info?.title || config.setter
       }
@@ -222,25 +226,36 @@ interface MixedSetterState {
   held?: string
 }
 
+interface MixedSetterProps {
+  field: IPublicModelSettingField
+  setters?: MixedSetterSetters
+  onSetterChange?: (field: IPublicModelSettingField, name: string) => void
+  onChange?: (val: unknown) => void
+  value?: unknown
+  className?: string
+}
+
 export default class MixedSetter extends Component<
-  {
-    field: IPublicModelSettingField
-    setters?: MixedSetterSetters
-    onSetterChange?: (field: IPublicModelSettingField, name: string) => void
-    onChange?: (val: unknown) => void
-    value?: unknown
-    className?: string
-  },
+  MixedSetterProps,
   MixedSetterState
 > {
+  static contextType = EngineContext
+
+  declare context: Engine
+
   private fromMixedSetterSelect = false
 
-  private setters = nomalizeSetters(this.props.setters)
+  private readonly setters: ReturnType<typeof nomalizeSetters>
 
   // set name ,used in setting Transducer
   static displayName = 'MixedSetter'
 
   state: MixedSetterState = { used: chosenSetter(this.props.field) }
+
+  constructor(props: MixedSetterProps, context: Engine) {
+    super(props, context)
+    this.setters = nomalizeSetters(context.setters, props.setters)
+  }
 
   /** Whether the chosen setter still shows the value it was chosen over. */
   private get isHeld() {
@@ -280,9 +295,9 @@ export default class MixedSetter extends Component<
   }
 
   // A popup VariableSetter replaces the inline setter switch.
-  private hasVariableSetter = this.setters.some(
-    (item) => item.name === 'VariableSetter',
-  )
+  private get hasVariableSetter() {
+    return this.setters.some((item) => item.name === 'VariableSetter')
+  }
 
   /**
    * Switches to a setter. The value is written only to bind it to a variable
@@ -297,9 +312,9 @@ export default class MixedSetter extends Component<
     if (!target) return
 
     if (name === 'VariableSetter') {
-      const setterComponent = popupVariableSetter()
+      const setterComponent = popupVariableSetter(this.context.setters)
       if (setterComponent) {
-        setterComponent.show({ prop: field })
+        setterComponent.show({ prop: field, engine: this.context })
         return
       }
     }
@@ -389,7 +404,7 @@ export default class MixedSetter extends Component<
     }
     const setterProps = typeof props === 'function' ? props(field) : props || {}
 
-    return createSetterContent(setterType, {
+    return this.context.setters.createSetterContent(setterType, {
       fromMixedSetterSelect: this.fromMixedSetterSelect,
       ...shallowIntl(setterProps),
       field,
@@ -431,7 +446,7 @@ export default class MixedSetter extends Component<
         setterContent = (
           <a
             onClick={() => {
-              setterComponent.show({ prop: field })
+              setterComponent.show({ prop: field, engine: this.context })
             }}
           >
             {tipContent}
@@ -458,7 +473,7 @@ export default class MixedSetter extends Component<
             tip: tipContent,
           }}
           onClick={() => {
-            setterComponent.show({ prop: field })
+            setterComponent.show({ prop: field, engine: this.context })
           }}
         />
       )
@@ -472,7 +487,7 @@ export default class MixedSetter extends Component<
         setterContent = (
           <a
             onClick={() => {
-              setterComponent.show({ prop: field })
+              setterComponent.show({ prop: field, engine: this.context })
             }}
           >
             {intlNode('Binded: {expr}', {
@@ -535,7 +550,7 @@ export default class MixedSetter extends Component<
       | undefined
 
     if (this.hasVariableSetter) {
-      const setterComponent = popupVariableSetter()
+      const setterComponent = popupVariableSetter(this.context.setters)
       if (setterComponent) {
         contents = this.contentsFromPolyfill(setterComponent)
       }

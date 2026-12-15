@@ -9,7 +9,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import { act } from 'react'
 import { SettingsPane } from '../../editor-skeleton/src/components/settings/settings-pane'
 import { SkeletonContext } from '../../editor-skeleton/src/context'
-import { config, material, setters, skeleton } from '../src/engine-core'
+import { createEngine, EngineContext } from '../src'
 
 // Replaced by the engine's build
 vi.hoisted(() => Object.assign(globalThis, { VERSION_PLACEHOLDER: 'test' }))
@@ -28,6 +28,9 @@ vi.mock(
 )
 
 const { default: ext } = await import('../../../plugins/setters/src/index')
+
+const engine = createEngine({ container: document.createElement('div') })
+const { config, material, setters, skeleton } = engine
 
 const objectSetter = (items: object[], initialValue?: object) => ({
   componentName: 'ObjectSetter',
@@ -120,7 +123,7 @@ const schema = () => node.document.export('save' as any)
 const props = () => node.export('save' as any).props ?? {}
 const prop = (name: string) => JSON.parse(JSON.stringify(props()[name] ?? null))
 
-beforeAll(() => {
+beforeAll(async () => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
   globalThis.ResizeObserver ??= class {
     observe() {}
@@ -136,6 +139,7 @@ beforeAll(() => {
   })) as any
   Element.prototype.scrollIntoView ??= () => {}
   globalLocale.setLocale('en-US')
+  await act(() => engine.start())
   setters.registerSetter(ext.setters as any)
   designer = (material as any)[designerSymbol]
 })
@@ -172,9 +176,11 @@ async function open(name: string, value: unknown) {
 async function show() {
   cleanup()
   container = render(
-    <SkeletonContext.Provider value={(skeleton as any)[skeletonSymbol]}>
-      <SettingsPane target={node.settingEntry} />
-    </SkeletonContext.Provider>,
+    <EngineContext.Provider value={engine}>
+      <SkeletonContext.Provider value={(skeleton as any)[skeletonSymbol]}>
+        <SettingsPane target={node.settingEntry} />
+      </SkeletonContext.Provider>
+    </EngineContext.Provider>,
   ).container.querySelector<HTMLElement>('.lc-field')!
   await flush()
 }

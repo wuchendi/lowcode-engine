@@ -26,7 +26,7 @@ test('switches between the runtimes, each with its own project', {
   const errors = collectErrors(page)
   const vue = await openDesigner(page, 'vue3')
   await page.evaluate((text) => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc.insertNode(doc.root, { componentName: 'VanButton', props: { text } })
   }, MARK)
   await expect(vue.locator('.lce-page')).toContainText(MARK)

@@ -117,7 +117,7 @@ const below = (page: Page, name: string, ancestor: string) =>
   page.evaluate(
     ([name, ancestor]) => {
       let count = 0
-      window.LowCodeEngine.project.currentDocument.nodesMap.forEach(
+      window.lowcodeEngine.project.currentDocument.nodesMap.forEach(
         (node: any) => {
           if (node.componentName !== name) return
           for (let up = node.parent; up; up = up.parent)
@@ -197,7 +197,7 @@ const KNOWN = '[Vue warn]: Failed to resolve directive: ant-portal'
 /** Every container of the libraries, empty, inside the parents it is restricted to. */
 function containers(page: Page) {
   return page.evaluate((OPEN) => {
-    const metas = window.LowCodeEngine.material.getComponentMetasMap()
+    const metas = window.lowcodeEngine.material.getComponentMetasMap()
     const metadata = (name: string) => metas.get(name)?.getMetadata()
     const nest = (name: string, children: object[]): any => {
       const { configure, snippets } = metadata(name)

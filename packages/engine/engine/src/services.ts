@@ -37,12 +37,9 @@ import type {
   IPublicModelPluginContext,
   IPublicTypePluginMeta,
 } from '@cdlab996/lowcode-types'
-import { shellModelFactory } from './modules/shell-model-factory'
+import { shellModelFactory } from './shell-model-factory'
 
-type Apis = Omit<
-  IPublicModelPluginContext,
-  'preference' | 'pluginEvent' | 'onDispose'
->
+type Apis = Omit<IPublicModelPluginContext, 'pluginEvent' | 'onDispose'>
 
 /** The APIs every plugin shares */
 const SharedApisToken = createToken<ReturnType<typeof sharedApis>>('apis')
@@ -101,9 +98,9 @@ function assignApis(
   })
 }
 
-/** The services of one engine. */
-export function createEngineServices(): Container {
-  const services = createServices()
+/** The services of one engine, `id` as in `createServices`. */
+export function createEngineServices(id?: string): Container {
+  const services = createServices(id)
   services.provide(
     DesignerToken,
     () => new Designer({ services, shellModelFactory }),

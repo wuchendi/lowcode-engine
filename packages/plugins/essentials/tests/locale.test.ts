@@ -4,13 +4,9 @@ const locale = vi.hoisted(() => ({ current: 'en-US' }))
 
 // The engine's createIntl picks the map of the designer locale.
 vi.mock('@cdlab996/lowcode-engine', () => ({
-  common: {
-    utils: {
-      createIntl: (maps: Record<string, Record<string, string>>) => ({
-        intl: (key: string) => maps[locale.current]?.[key] ?? `##intl@${key}##`,
-      }),
-    },
-  },
+  createIntl: (maps: Record<string, Record<string, string>>) => ({
+    intl: (key: string) => maps[locale.current]?.[key] ?? `##intl@${key}##`,
+  }),
 }))
 
 async function load(current: string) {

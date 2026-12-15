@@ -67,7 +67,7 @@ async function overrideSetter(
   const field = { name, title: TITLE, setter, supportVariable: true }
   await page.evaluate(
     async ({ component, field }) => {
-      const { material } = window.LowCodeEngine
+      const { material } = window.lowcodeEngine
       const meta = material
         .getAssets()
         .components.find((c: any) => c.componentName === component)
@@ -105,7 +105,7 @@ async function edit(
   await overrideSetter(page, node.componentName, name, setter)
   await clearPage(page)
   const id = await page.evaluate((node) => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     return doc.insertNode(doc.root, node).id as string
   }, node)
   const value = async () => {
@@ -115,7 +115,7 @@ async function edit(
   const select = () =>
     page.evaluate(
       (id) =>
-        window.LowCodeEngine.project.currentDocument.getNodeById(id).select(),
+        window.lowcodeEngine.project.currentDocument.getNodeById(id).select(),
       id,
     )
   const before = await value()
@@ -137,7 +137,7 @@ function exportedNodes(page: Page): Promise<Json[]> {
       nodes.push(node)
       if (Array.isArray(node.children)) node.children.forEach(visit)
     }
-    window.LowCodeEngine.project
+    window.lowcodeEngine.project
       .exportSchema('save')
       .componentsTree.forEach(visit)
     return nodes
@@ -147,7 +147,7 @@ function exportedNodes(page: Page): Promise<Json[]> {
 /** No error, and no state of the setters in the exported schema. */
 async function expectClean(page: Page, errors: string[]) {
   const schema = await page.evaluate(() =>
-    JSON.stringify(window.LowCodeEngine.project.exportSchema('save')),
+    JSON.stringify(window.lowcodeEngine.project.exportSchema('save')),
   )
   expect(schema).not.toContain('_unsafe_MixedSetter_')
   expect(errors).toEqual([])
@@ -219,7 +219,7 @@ const jsonButton = (root: Locator) => root.locator('.lc-setter-json-edit')
 
 const undo = (page: Page) =>
   page.evaluate(() =>
-    window.LowCodeEngine.project.currentDocument.history.back(),
+    window.lowcodeEngine.project.currentDocument.history.back(),
   )
 
 const table = (runtime: Runtime, columns: unknown) => ({
@@ -241,7 +241,7 @@ test('selects and edits a table with the meta of its materials @react', async ({
   await clearPage(page)
   const id = await page.evaluate(
     (node) => {
-      const doc = window.LowCodeEngine.project.currentDocument
+      const doc = window.lowcodeEngine.project.currentDocument
       return doc.insertNode(doc.root, node).id as string
     },
     table(runtime, [{ title: 'Name', dataIndex: 'name' }]),
@@ -258,13 +258,13 @@ test('selects and edits a table with the meta of its materials @react', async ({
   await expect(page.locator('.lc-borders-selecting')).toBeVisible()
   expect(
     await page.evaluate(
-      () => window.LowCodeEngine.project.currentDocument.selection.selected,
+      () => window.lowcodeEngine.project.currentDocument.selection.selected,
     ),
   ).toEqual([id])
 
   // Measure
   const rect = await page.evaluate((id) => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     const { width, height } = doc.getNodeById(id).getRect()
     return { width, height }
   }, id)
@@ -287,7 +287,7 @@ test('selects and edits a table with the meta of its materials @react', async ({
 
   // Alive: the next node can be selected, the table removed
   await page.evaluate((id) => {
-    const doc = window.LowCodeEngine.project.currentDocument
+    const doc = window.lowcodeEngine.project.currentDocument
     doc.root.select()
     doc.getNodeById(id).select()
   }, id)
@@ -296,7 +296,7 @@ test('selects and edits a table with the meta of its materials @react', async ({
   ).toBeVisible()
   await page.evaluate(
     (id) =>
-      window.LowCodeEngine.project.currentDocument.getNodeById(id).remove(),
+      window.lowcodeEngine.project.currentDocument.getNodeById(id).remove(),
     id,
   )
   await expect(shown).toHaveCount(0)
