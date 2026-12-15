@@ -15,6 +15,11 @@
   height: 16px;
   filter: brightness(0) invert(1);
 }
+.lc-title .lc-title-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .lc-title.only-icon .lc-title-icon {
   margin-right: 0;
 }

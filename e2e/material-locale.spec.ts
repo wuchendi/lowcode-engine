@@ -206,7 +206,8 @@ test.describe('material texts in English', () => {
       await expectNoChinese(field)
       await page.mouse.move(0, 0)
       await field.locator('.lc-field-title .lc-title.has-tip').hover()
-      await expect(page.locator(TOOLTIP)).toHaveText(tip)
+      // a title that is cut shows in full above the tip
+      await expect(page.locator(TOOLTIP)).toContainText(tip)
       await expectNoChinese(page.locator(TOOLTIP))
       await page.mouse.move(0, 0)
 
