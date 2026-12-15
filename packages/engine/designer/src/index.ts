@@ -1,4 +1,4 @@
-export * from './builtin-simulator'
+export * from './canvas'
 export * from './component-meta'
 export * from './context-menu-actions'
 export * from './designer'

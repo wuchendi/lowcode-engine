@@ -33,7 +33,7 @@ import {
 } from '@cdlab996/lowcode-utils'
 import { computed, shallowRef, triggerRef } from '@vue/reactivity'
 import type { ComponentType } from 'react'
-import { BemToolsManager } from '../builtin-simulator/bem-tools/manager'
+import { BemToolsManager } from '../canvas/bem-tools/manager'
 import { ComponentActions } from '../component-actions'
 import type { IComponentMeta } from '../component-meta'
 import { ComponentMeta } from '../component-meta'

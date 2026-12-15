@@ -165,7 +165,7 @@ schemas itself.
 - `core` (`engine-core`): event bus, config, plugin manager, commands, setters
   registry, hotkeys, intl and shared widgets.
 - `designer`: document model (project, documents, nodes, props, history),
-  drag and drop, selection, settings fields and the built-in simulator host.
+  drag and drop, selection, settings fields and the canvas (`src/canvas`).
 - `editor-skeleton`: areas, panels and widgets of the designer page,
   including the settings pane.
 - `shell`: the public models handed to plugins (`project`, `skeleton`,
@@ -197,7 +197,7 @@ designer page (index.html)
 │                 the engine is window.lowcodeEngine
 │  plugin-project init: material.setAssets(assets-<runtime>.json)
 ▼
-canvas iframe (the engine's simulator host)
+canvas iframe (the engine's `CanvasController`)
    environment     React: window.React / ReactDOM from the parent page
                    Vue:   /runtime/vue{2,3}/vue.js (setupDesignerEnvironment)
    simulator       /runtime/react/simulator.{js,css}     react-simulator
@@ -205,7 +205,7 @@ canvas iframe (the engine's simulator host)
    assets          packages of the asset package, e.g. /materials/<name>/index.js
 ```
 
-- The simulator host sets `window.lowcodeCanvas` in the iframe and loads
+- The designer sets `window.lowcodeCanvas` in the iframe and loads
   the environment, the asset packages and the simulator bundle. The bundle
   calls `lowcodeCanvas.connect(create)`; the canvas it creates renders the
   current document, reports the component instances of the nodes and finds

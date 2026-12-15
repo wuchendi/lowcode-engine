@@ -191,7 +191,7 @@ playwright install chromium`, or the
 - The canvases know the designer only by `@cdlab996/lowcode-shared/canvas`.
   A change of that protocol gets a case in
   `shared/tests/canvas/renderer-contract.ts` (run by all three canvases) or
-  `designer/tests/builtin-simulator/canvas-host.test.ts`.
+  `designer/tests/canvas/canvas-host.test.ts`.
 
 ### Code generator (`packages/tools/code-generator`)
 

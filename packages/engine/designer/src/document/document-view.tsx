@@ -1,7 +1,7 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
 import classNames from 'classnames'
 import { Component } from 'react'
-import { BuiltinSimulatorHostView } from '../builtin-simulator'
+import { CanvasView } from '../canvas'
 import type { IDocumentModel } from './document-model'
 
 export class DocumentView extends Component<{ document: IDocumentModel }> {
@@ -11,8 +11,7 @@ export class DocumentView extends Component<{ document: IDocumentModel }> {
     const { simulatorProps } = document as IDocumentModel & {
       simulatorProps?: Record<string, unknown>
     }
-    const Simulator =
-      document.designer.simulatorComponent || BuiltinSimulatorHostView
+    const Simulator = document.designer.simulatorComponent || CanvasView
     return (
       <div
         className={classNames('lc-document', {

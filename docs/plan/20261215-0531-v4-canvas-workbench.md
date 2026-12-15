@@ -164,6 +164,10 @@ committed on its own.
    → verify: the present host tests pass against the modules; new unit tests
    for the drop geometry (row, inline, empty container, edge, locked, nested).
    Open, select and drag timings on a 1000-node page no worse. Full E2E.
+   Result: the timings are equal within the noise. CPU time with 1000 nodes,
+   before → after, the better of two runs: React open 1023 → 1025 ms, select
+   1260 → 1231 ms, drag 6217 → 6195 ms; Vue 3 open 1111 → 1132 ms, select
+   1237 → 1253 ms, drag 5740 → 5778 ms.
 5. **Workbench**: rename and reduction, docs.
    → verify: full E2E on the three runtimes, `engines.spec.ts` included.
 

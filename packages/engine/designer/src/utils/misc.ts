@@ -1,4 +1,4 @@
-import type Viewport from '../builtin-simulator/viewport'
+import type Viewport from '../canvas/viewport'
 import type { ISimulatorHost } from '../simulator'
 
 export function isElementNode(domNode: Element) {
