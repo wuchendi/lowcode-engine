@@ -12,10 +12,9 @@ const engine = await vi.hoisted(async () => {
   const emitted: unknown[][] = []
   return {
     emitted,
-    panels: [] as string[],
     // the engine locale the setters' createIntl reads
     locale: 'zh-CN',
-    event: {
+    events: {
       on: (name: string, listener: (...args: unknown[]) => void) => {
         bus.on(name, listener)
         return () => bus.off(name, listener)
@@ -32,7 +31,7 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
   const { engineMock } = await import('./engine-mock')
   return engineMock(
     {
-      event: engine.event,
+      events: engine.events,
       project: {
         exportSchema: () => ({
           componentsTree: [
@@ -45,13 +44,13 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
           ],
         }),
       },
-      skeleton: { showPanel: (name: string) => engine.panels.push(name) },
     },
     () => engine.locale,
   )
 })
 
-const { event } = engine
+const { events } = engine
+const onBind = vi.fn()
 const { default: EventBindDialog } = await import(
   '../src/plugin/plugin-event-bind-dialog'
 )
@@ -61,17 +60,15 @@ const TEMPLATE = 'onClick(event,${extParams}){\n  console.log(event)\n}'
 let container: HTMLDivElement
 let root: Root
 
-function open(isEdit = false, configEventData: object = {}) {
+function open(isEdit = false) {
   act(() => {
-    event.emit(
-      'common:eventBindDialog.openDialog',
-      'onClick',
-      'event-setter',
-      '',
+    events.emit('eventBindDialog:open', {
+      functionName: 'onClick',
+      paramStr: '',
       isEdit,
-      'onClick',
-      { template: TEMPLATE, ...configEventData },
-    )
+      template: TEMPLATE,
+      onBind,
+    })
   })
 }
 
@@ -86,27 +83,20 @@ function ok() {
 }
 
 beforeEach(() => {
-  // The dialog adds the new function to the code editor after a delay
-  vi.useFakeTimers()
   engine.emitted.length = 0
   engine.locale = 'zh-CN'
-  engine.panels.length = 0
+  onBind.mockClear()
   container = document.createElement('div')
   document.body.appendChild(container)
   root = createRoot(container)
   act(() => {
-    root.render(
-      React.createElement(EventBindDialog, {
-        config: { pluginKey: 'eventBindDialog' },
-      } as never),
-    )
+    root.render(React.createElement(EventBindDialog))
   })
 })
 
 afterEach(() => {
   act(() => root.unmount())
   document.body.innerHTML = ''
-  vi.useRealTimers()
 })
 
 describe('EventBindDialog', () => {
@@ -130,16 +120,9 @@ describe('EventBindDialog', () => {
   it('binds a new method and adds it to the source panel', () => {
     open()
     ok()
+    expect(onBind.mock.calls).toEqual([['onClick', undefined]])
     expect(engine.emitted).toContainEqual([
-      'event-setter.bindEvent',
-      'onClick',
-      undefined,
-      'onClick',
-    ])
-    expect(engine.panels).toEqual(['codeEditor'])
-    vi.advanceTimersByTime(250)
-    expect(engine.emitted).toContainEqual([
-      'codeEditor.addFunction',
+      'codeEditor:addFunction',
       {
         functionName: 'onClick',
         template: 'onClick(event){\n  console.log(event)\n}',
@@ -154,26 +137,15 @@ describe('EventBindDialog', () => {
     ].find((item) => item.textContent === 'submit') as HTMLElement
     act(() => submit.click())
     ok()
-    expect(engine.emitted).toContainEqual([
-      'event-setter.bindEvent',
-      'submit',
-      undefined,
-      'onClick',
+    expect(onBind.mock.calls).toEqual([['submit', undefined]])
+    expect(engine.emitted.map(([name]) => name)).toEqual([
+      'eventBindDialog:open',
     ])
-    vi.advanceTimersByTime(250)
-    expect(engine.panels).toEqual([])
-    expect(
-      engine.emitted.some(([name]) => name === 'codeEditor.addFunction'),
-    ).toBe(false)
   })
 
   it('renders only en-US texts in English', () => {
     engine.locale = 'en-US'
-    // the dialog shows no material text: the event description stays out
-    open(false, {
-      name: 'onClick',
-      description: { type: 'i18n', 'zh-CN': '点击时', 'en-US': 'On Click' },
-    })
+    open()
     const modal = document
       .querySelector('.ant-modal')!
       .cloneNode(true) as Element

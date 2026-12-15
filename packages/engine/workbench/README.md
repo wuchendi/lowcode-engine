@@ -2,7 +2,7 @@
 
 Workbench of the LowCode Engine designer: the layout, its areas (`AREAS`),
 panels and widgets (`Skeleton`), the settings pane with its fields, and
-`registerDefaults` (the built-in settings panel plugin). Internal to the
+`metadataDefaults` (the plugin that completes component metas). Internal to the
 engine: applications add panels through the `skeleton` API of
 [`@cdlab996/lowcode-engine`](../engine).
 
@@ -15,7 +15,7 @@ Peer dependencies: `@ant-design/icons` ^6.3.4, `antd` ^6.7.3, `react` ^19.3.1,
 
 ## Entries
 
-- `.`: `Skeleton`, `Workbench`, areas, widgets, settings components, `registerDefaults`
+- `.`: `Skeleton`, `Workbench`, areas, widgets, settings components, `metadataDefaults`
 - `./index.css`: styles of the workbench and the settings pane
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).

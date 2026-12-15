@@ -33,11 +33,11 @@ const DEFINITION_EVENT_TYPE = {
   LIFE_CYCLE_EVENT: 'lifeCycleEvent',
 } as const
 
-const SETTER_NAME = 'event-setter'
-
 interface EventItem {
   name: string
   description?: string | IPublicTypeI18nData
+  /** The code of a method for it, see `EventBinding` */
+  template?: string
 }
 
 interface NativeEventGroup {
@@ -106,7 +106,6 @@ export default class EventsSetter extends Component<
     this.initEventBtns()
 
     this.initEventList()
-    this.context.event.on(`common:${SETTER_NAME}.bindEvent`, this.bindEvent)
     this.watchSelected()
   }
 
@@ -118,7 +117,6 @@ export default class EventsSetter extends Component<
   }
 
   componentWillUnmount() {
-    this.context.event.off(`common:${SETTER_NAME}.bindEvent`, this.bindEvent)
     this.disposePropChange?.()
   }
 
@@ -354,11 +352,8 @@ export default class EventsSetter extends Component<
     if (/(this\.)?props\./.test(eventName)) {
       return
     }
-    this.context.skeleton.showPanel('codeEditor')
-    setTimeout(() => {
-      this.context.event.emit('codeEditor.focusByFunction', {
-        functionName: eventName,
-      })
+    this.context.events.emit('codeEditor:showFunction', {
+      functionName: eventName,
     })
   }
 
@@ -390,31 +385,16 @@ export default class EventsSetter extends Component<
     isEdit = false,
   ) => {
     const { eventDataList, eventList } = this.state
-    let paramStr: string | undefined
-    let configEventData: EventItem | undefined // Configured event info
-    eventDataList.map((item) => {
-      if (item.name == eventName) {
-        paramStr = item.paramStr
-      }
-      return item
-    })
-
-    eventList.map((item) => {
-      if (item.name == eventName) {
-        configEventData = item
-      }
-      return item
-    })
-    this.context.event.emit(
-      'eventBindDialog.openDialog',
-
-      relatedEventName,
-      SETTER_NAME,
-      paramStr,
+    const bound = eventDataList.find((item) => item.name === eventName)
+    const event = eventList.find((item) => item.name === eventName)
+    this.context.events.emit('eventBindDialog:open', {
+      functionName: relatedEventName,
+      paramStr: bound?.paramStr,
       isEdit,
-      eventName,
-      configEventData,
-    )
+      template: event?.template,
+      onBind: (functionName, paramStr) =>
+        this.bindEvent(functionName, paramStr, eventName),
+    })
   }
 
   bindEvent = (

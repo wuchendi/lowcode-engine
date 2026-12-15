@@ -1,70 +1,26 @@
-import type { ILowCodePluginManager } from '@cdlab996/lowcode-engine-core'
-import type {
-  IPublicApiPlugins,
-  IPublicModelPluginInstance,
-  IPublicTypePlugin,
-  IPublicTypePluginRegisterOptions,
-} from '@cdlab996/lowcode-types'
-import { PluginInstance as ShellPluginInstance } from '../model'
-import { pluginsSymbol } from '../symbols'
+import type { PluginManager } from '@cdlab996/lowcode-engine-core'
+import type { IPublicApiPlugins, Plugin } from '@cdlab996/lowcode-types'
 
-const innerPluginsSymbol = Symbol('plugin')
 export class Plugins implements IPublicApiPlugins {
-  private readonly [innerPluginsSymbol]: ILowCodePluginManager
-  get [pluginsSymbol](): ILowCodePluginManager {
-    return this[innerPluginsSymbol]
+  readonly #manager: PluginManager
+
+  constructor(manager: PluginManager) {
+    this.#manager = manager
   }
 
-  constructor(plugins: ILowCodePluginManager) {
-    this[innerPluginsSymbol] = plugins
+  register(plugin: Plugin): Promise<void> {
+    return this.#manager.register(plugin)
   }
 
-  async register(
-    pluginModel: IPublicTypePlugin,
-    options?: any,
-    registerOptions?: IPublicTypePluginRegisterOptions,
-  ): Promise<void> {
-    await this[pluginsSymbol].register(pluginModel, options, registerOptions)
+  get<Exports>(plugin: Plugin<any, Exports>): Exports | undefined {
+    return this.#manager.get(plugin)
   }
 
-  async init() {
-    await this[pluginsSymbol].init()
+  has(name: string): boolean {
+    return this.#manager.has(name)
   }
 
-  get(pluginName: string): IPublicModelPluginInstance | null {
-    const instance = this[pluginsSymbol].get(pluginName)
-    if (instance) {
-      return new ShellPluginInstance(instance)
-    }
-
-    return null
-  }
-
-  getAll() {
-    return this[pluginsSymbol].getAll()?.map((d) => new ShellPluginInstance(d))
-  }
-
-  has(pluginName: string) {
-    return this[pluginsSymbol].has(pluginName)
-  }
-
-  async delete(pluginName: string) {
-    return await this[pluginsSymbol].delete(pluginName)
-  }
-
-  toProxy() {
-    return new Proxy(this, {
-      get(target, prop, receiver) {
-        const _target = target[pluginsSymbol]
-        if (_target.pluginsMap.has(prop as string)) {
-          // Disabled plugins return undefined
-          if (_target.pluginsMap.get(prop as string)!.disabled) {
-            return undefined
-          }
-          return _target.pluginsMap.get(prop as string)?.toProxy()
-        }
-        return Reflect.get(target, prop, receiver)
-      },
-    })
+  delete(name: string): boolean {
+    return this.#manager.delete(name)
   }
 }

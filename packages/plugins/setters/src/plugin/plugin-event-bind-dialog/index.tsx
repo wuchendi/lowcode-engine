@@ -15,6 +15,7 @@ import {
 } from 'antd'
 import * as React from 'react'
 import { Component } from 'react'
+import type { EventBinding } from '../../events'
 import { intl } from '../../locale'
 import { currentRoot, rootMethods } from '../../utils'
 
@@ -67,9 +68,7 @@ const HelpTip = ({ children }: { children?: React.ReactNode }) => (
   </Tooltip>
 )
 
-export default class EventBindDialog extends Component<{
-  config: { pluginKey: string }
-}> {
+export default class EventBindDialog extends Component {
   static contextType = EngineContext
 
   declare context: Engine
@@ -79,26 +78,15 @@ export default class EventBindDialog extends Component<{
   private eventList: any[] = []
 
   private relatedEventName = ''
-  private bindEventName = ''
+  private onBind?: EventBinding['onBind']
 
   state: any = {
     visiable: false,
-    setterName: 'event-setter',
     selectedEventName: '',
     eventName: '',
     paramStr: '',
-    configEventData: null,
+    template: undefined,
     useParams: false,
-  }
-
-  openDialog = (
-    bindEventName: string,
-    relatedEventName: string,
-    isEdit: boolean,
-  ) => {
-    this.relatedEventName = relatedEventName
-    this.bindEventName = bindEventName
-    this.initEventName(isEdit)
   }
 
   closeDialog = () => {
@@ -108,32 +96,23 @@ export default class EventBindDialog extends Component<{
   }
 
   componentDidMount() {
-    const { config } = this.props
-    this.off = this.context.event.on(
-      `common:${config.pluginKey}.openDialog`,
-      (
-        relatedEventName: string,
-        setterName: string,
-        paramStr: string,
-        isEdit: boolean,
-        bindEventName: string,
-        configEventData: object,
-      ) => {
-        this.setState({
-          setterName,
-          paramStr: this.formatParmaStr(paramStr),
-          configEventData,
-          useParams: !!paramStr,
-        })
+    this.off = this.context.events.on('eventBindDialog:open', (binding) => {
+      const { functionName, paramStr, isEdit, template, onBind } = binding
+      this.setState({
+        paramStr: this.formatParmaStr(paramStr),
+        template,
+        useParams: !!paramStr,
+      })
 
-        const methods = rootMethods(currentRoot(this.context.project as never))
-        if (methods.length > 0) {
-          this.eventList = methods.map((name) => ({ name }))
-        }
+      const methods = rootMethods(currentRoot(this.context.project as never))
+      if (methods.length > 0) {
+        this.eventList = methods.map((name) => ({ name }))
+      }
 
-        this.openDialog(bindEventName, relatedEventName, isEdit)
-      },
-    )
+      this.relatedEventName = functionName
+      this.onBind = onBind
+      this.initEventName(isEdit)
+    })
   }
 
   componentWillUnmount() {
@@ -191,7 +170,7 @@ export default class EventBindDialog extends Component<{
   /**
    * Wrap paramStr into a JS object so monaco does not report format errors
    */
-  formatParmaStr = (paramStr: string) => {
+  formatParmaStr = (paramStr?: string | null) => {
     if (!paramStr) {
       return defaultParams
     } else {
@@ -208,7 +187,7 @@ export default class EventBindDialog extends Component<{
   }
 
   formatTemplate = (
-    template: string,
+    template: string | undefined,
     eventName: string,
     useParams: boolean,
   ) => {
@@ -259,13 +238,7 @@ export default class EventBindDialog extends Component<{
   }
 
   onOk = () => {
-    const {
-      setterName,
-      eventName,
-      paramStr,
-      configEventData = {},
-      useParams,
-    } = this.state
+    const { eventName, paramStr, template, useParams } = this.state
 
     const formatEventName = this.formatEventName(eventName)
 
@@ -274,31 +247,17 @@ export default class EventBindDialog extends Component<{
       return
     }
 
-    this.context.event.emit(
-      `${setterName}.bindEvent`,
-      formatEventName,
-      useParams ? paramStr : undefined,
-      this.bindEventName,
-    )
+    this.onBind?.(formatEventName, useParams ? paramStr : undefined)
 
-    // A new event is selected && the sourceEditor panel is registered
+    // A new function
     if (
       this.state.selectedEventName == '' &&
       !propEventsReg.test(formatEventName)
     ) {
-      // Check whether the panel is active
-      this.context.skeleton.showPanel('codeEditor')
-      const formatTemp = this.formatTemplate(
-        configEventData.template,
-        formatEventName,
-        useParams,
-      )
-      setTimeout(() => {
-        this.context.event.emit('codeEditor.addFunction', {
-          functionName: formatEventName,
-          template: formatTemp,
-        })
-      }, 200)
+      this.context.events.emit('codeEditor:addFunction', {
+        functionName: formatEventName,
+        template: this.formatTemplate(template, formatEventName, useParams),
+      })
     }
 
     this.closeDialog()
@@ -318,6 +277,8 @@ export default class EventBindDialog extends Component<{
         open={visiable}
         centered
         width={848}
+        // The code editor has the focus when a function is added
+        focusable={{ focusTriggerAfterClose: false }}
         title={intl('EventBinding')}
         okText={intl('Ok')}
         cancelText={intl('Cancel')}

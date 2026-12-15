@@ -1,7 +1,7 @@
 import { RedoOutlined, UndoOutlined } from '@ant-design/icons'
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
   IPublicApiProject,
-  IPublicModelPluginContext,
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
 import { Button, Space, Tooltip } from 'antd'
@@ -86,30 +86,19 @@ class UndoRedo extends PureComponent<UndoRedoProps, IState> {
   }
 }
 
-const plugin = (ctx: IPublicModelPluginContext) => {
-  return {
-    // Plugin name, unique within the registry
-    name: 'PluginUndoRedo',
-    // Plugin dependencies (array of plugin names)
-    dep: [],
-    // Plugin init function, called right after the engine initializes
-    init() {
-      // Add a panel to the engine
-      ctx.skeleton.add({
-        area: 'topArea',
-        type: 'Widget',
-        name: 'undoRedo',
-        content: UndoRedo,
-        contentProps: { project: ctx.project },
-        props: {
-          align: 'right',
-          width: 64,
-        },
-      })
-    },
-  }
-}
-
-plugin.pluginName = 'PluginUndoRedo'
-
-export default plugin
+export default definePlugin({
+  name: 'PluginUndoRedo',
+  setup(ctx) {
+    ctx.skeleton.add({
+      area: 'topArea',
+      type: 'Widget',
+      name: 'undoRedo',
+      content: UndoRedo,
+      contentProps: { project: ctx.project },
+      props: {
+        align: 'right',
+        width: 64,
+      },
+    })
+  },
+})

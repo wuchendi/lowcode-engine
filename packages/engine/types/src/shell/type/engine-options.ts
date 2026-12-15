@@ -44,12 +44,6 @@ export interface IPublicTypeEngineOptions {
   }
 
   /**
-   * enable strict plugin mode, default value: false
-   * under strict mode, customed engineOption is not accepted.
-   */
-  enableStrictPluginMode?: boolean
-
-  /**
    * Show visual feedback on the target container while dragging a component. Default: false
    */
   enableReactiveContainer?: boolean

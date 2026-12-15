@@ -12,7 +12,8 @@ vi.mock(
 
 const { setMonacoLoader } = await import('../../base-monaco-editor/src')
 const { CodeEditorPane } = await import('../src/pane')
-const { createBlockMerge, unsavedCode } = await import('../src/pane/sync')
+const { createFunctionRequests } = await import('../src/pane/requests')
+const { createBlockMerge, createUnsavedCode } = await import('../src/pane/sync')
 
 const saved = { js: 'code', css: '.saved {}' }
 
@@ -21,7 +22,8 @@ let importSchema: (next: object) => void
 let first: ReturnType<typeof createDocument>
 let switchTo: (doc: ReturnType<typeof createDocument>) => void
 let insertBlock: (doc: ReturnType<typeof createDocument>) => void
-let addFunction: () => void
+let requests: ReturnType<typeof createFunctionRequests>
+let unsaved: ReturnType<typeof createUnsavedCode>
 
 /** The text of a page: what a page without any starts with, if empty. */
 const createDocument = (id: string, js?: string, css?: string) => {
@@ -94,7 +96,13 @@ beforeEach(async () => {
     globals: {},
     initialCode: () => 'initial',
     transform: () => ({ state: {}, methods: {}, lifeCycles: {}, meta: {} }),
-    insertFunction: (code: string) => `${code} fn`,
+    insertFunction: (
+      code: string,
+      { functionName }: { functionName: string },
+    ) => {
+      if (code === 'unreadable') throw new Error(code)
+      return `${code}\n${functionName}() {}`
+    },
     insertBlock: (code: string, name: string) => `${code} ${name}`,
     loadTypes: async () => [],
   }
@@ -104,22 +112,24 @@ beforeEach(async () => {
     root.meta.originCode = `${root.meta.originCode} block`
     doc.importSchema(root)
     blocks.add(doc.id, 'block', { state: '', functions: [] })
-    on['common:codeEditor.insertBlock']()
+    on['codeEditor:insertBlock']()
   }
-  addFunction = () => on['common:codeEditor.addFunction']({ functionName: '' })
+  requests = createFunctionRequests()
+  unsaved = createUnsavedCode()
   render(
     createElement(CodeEditorPane, {
       project,
       material: { getAssets: () => ({ packages: [] }) },
-      event: {
+      events: {
         on: (name: string, fn: () => void) => {
           on[name] = fn
           return () => {}
         },
       },
-      skeleton: {},
       framework,
       blocks,
+      requests,
+      unsaved,
     } as never),
   )
   await act(async () => {})
@@ -341,17 +351,17 @@ describe('source pane: the pages of a project', () => {
 
   it('tells the unsaved code of the page shown', async () => {
     const second = createDocument('second', saved.js, saved.css)
-    expect(unsavedCode(project)).toBeUndefined()
+    expect(unsaved.read()).toBeUndefined()
     typeInto('typescript', 'typed')
-    expect(unsavedCode(project)).toBe('typed')
+    expect(unsaved.read()).toBe('typed')
     // At once, before the editors are there
     await act(async () => {
       switchTo(second)
-      expect(unsavedCode(project)).toBeUndefined()
+      expect(unsaved.read()).toBeUndefined()
     })
-    expect(unsavedCode(project)).toBeUndefined()
+    expect(unsaved.read()).toBeUndefined()
     await openDocument(first)
-    expect(unsavedCode(project)).toBe('typed')
+    expect(unsaved.read()).toBe('typed')
   })
 
   it('merges into the page just opened, not into the one before', async () => {
@@ -368,16 +378,50 @@ describe('source pane: the pages of a project', () => {
     expect(shown().js).toBe('other')
   })
 
-  it('leaves a page alone that opens while a function is added', async () => {
+  it('adds a function to the code and goes to it', async () => {
     vi.useFakeTimers()
     try {
-      addFunction()
-      await openDocument(createDocument('second', saved.js, saved.css))
-      act(() => vi.advanceTimersByTime(1000))
-      expect(shown()).toEqual(saved)
+      typeInto('typescript', 'typed')
+      act(() =>
+        requests.send({
+          doc: project.currentDocument,
+          add: true,
+          functionName: 'load',
+        }),
+      )
+      expect(shown()).toEqual({ ...saved, js: 'typed\nload() {}' })
+      expect(unsaved.read()).toBe('typed\nload() {}')
+      // Only to show: the code stays
+      act(() =>
+        requests.send({
+          doc: project.currentDocument,
+          add: false,
+          functionName: 'load',
+        }),
+      )
+      expect(unsaved.read()).toBe('typed\nload() {}')
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('keeps code that takes no function', async () => {
+    typeInto('typescript', 'unreadable')
+    await act(async () =>
+      requests.send({
+        doc: project.currentDocument,
+        add: true,
+        functionName: 'load',
+      }),
+    )
+    expect(shown().js).toBe('unreadable')
+  })
+
+  it('leaves a page alone that a function was not added to', async () => {
+    const doc = project.currentDocument
+    await openDocument(createDocument('second', saved.js, saved.css))
+    act(() => requests.send({ doc, add: true, functionName: 'load' }))
+    expect(shown()).toEqual(saved)
   })
 
   it('forgets the text of a removed page', async () => {
@@ -385,6 +429,6 @@ describe('source pane: the pages of a project', () => {
     // The same id again, like a project imported anew
     await openDocument(createDocument('doc', saved.js, saved.css))
     expect(shown()).toEqual(saved)
-    expect(unsavedCode(project)).toBeUndefined()
+    expect(unsaved.read()).toBeUndefined()
   })
 })

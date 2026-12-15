@@ -1,7 +1,8 @@
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import { isJSExpression, isJSFunction, isJSSlot } from '@cdlab996/lowcode-utils'
 import packagesInfo from '../package.json'
 import { intl } from './locale'
+import './events'
 import EventBindDialog from './plugin/plugin-event-bind-dialog'
 import VariableBindDialog from './plugin/plugin-variable-bind-dialog'
 import ArraySetter from './setter/array-setter'
@@ -217,8 +218,9 @@ const setters = {
 }
 
 /** Registers the setters and the event / variable binding dialogs. */
-const plugin = (ctx: IPublicModelPluginContext) => ({
-  init() {
+const plugin = definePlugin({
+  name: 'EngineExtPlugin',
+  setup(ctx) {
     // React's ComponentClass<any> does not accept classes with a typed
     // getDerivedStateFromProps, hence `never`
     ctx.setters.registerSetter(setters as never)
@@ -238,7 +240,6 @@ const plugin = (ctx: IPublicModelPluginContext) => ({
     })
   },
 })
-plugin.pluginName = 'EngineExtPlugin'
 
 const engineExt = {
   name: packagesInfo.name,

@@ -3,6 +3,7 @@ import {
   FolderOpenOutlined,
   PlusOutlined,
 } from '@ant-design/icons'
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelDocumentModel,
   IPublicModelPluginContext,
@@ -207,8 +208,9 @@ function PagesPane({ project }: { project: Project }) {
 }
 
 /** Left panel listing the project's pages and low-code components. */
-const PagesPlugin = (ctx: IPublicModelPluginContext) => ({
-  init() {
+export default definePlugin({
+  name: 'PagesPlugin',
+  setup(ctx) {
     const pane = ctx.skeleton.add({
       area: 'leftArea',
       type: 'PanelDock',
@@ -225,7 +227,3 @@ const PagesPlugin = (ctx: IPublicModelPluginContext) => ({
     ctx.project.onSimulatorRendererReady(() => pane?.enable?.())
   },
 })
-
-PagesPlugin.pluginName = 'PagesPlugin'
-
-export default PagesPlugin

@@ -1,4 +1,5 @@
 import { AppstoreAddOutlined, DeleteOutlined } from '@ant-design/icons'
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
   IPublicApiMaterial,
   IPublicModelPluginContext,
@@ -8,12 +9,10 @@ import React, { useState } from 'react'
 import { i18nTitle, intl } from '../locale'
 import { fetchMaterialAssets, MaterialError } from '../utils/materials'
 
-/** The URLs by the material API of their engine */
-const urls = new WeakMap<IPublicApiMaterial, string[]>()
-
-/** `assets.json` URLs of the materials added to the project (saved with it). */
-export const projectMaterials = (material: IPublicApiMaterial) =>
-  urls.get(material) ?? []
+/** The `assets.json` URLs of the materials added to the project. */
+export interface ProjectMaterials {
+  urls: string[]
+}
 
 /** Loads a material into the designer (components pane and canvas). */
 export async function loadMaterial(material: IPublicApiMaterial, url: string) {
@@ -27,9 +26,10 @@ export async function loadMaterial(material: IPublicApiMaterial, url: string) {
  */
 export async function restoreMaterials(
   material: IPublicApiMaterial,
+  materials: ProjectMaterials,
   saved: string[] = [],
 ) {
-  urls.set(material, saved)
+  materials.urls = saved
   for (const url of saved) {
     try {
       await loadMaterial(material, url)
@@ -42,26 +42,28 @@ export async function restoreMaterials(
 
 function MaterialsPane({
   ctx: { material },
+  materials,
 }: {
   ctx: IPublicModelPluginContext
+  materials: ProjectMaterials
 }) {
-  const [list, setList] = useState(() => projectMaterials(material))
+  const [list, setList] = useState(materials.urls)
   const [url, setUrl] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const refresh = () => setList([...projectMaterials(material)])
+  const refresh = () => setList(materials.urls)
 
   const add = async () => {
     const next = url.trim()
     if (!next) return
-    if (projectMaterials(material).includes(next)) {
+    if (materials.urls.includes(next)) {
       message.warning(intl('MaterialAdded'))
       return
     }
     setLoading(true)
     try {
       await loadMaterial(material, next)
-      urls.set(material, [...projectMaterials(material), next])
+      materials.urls = [...materials.urls, next]
       setUrl('')
       refresh()
       message.success(intl('MaterialLoaded'))
@@ -77,10 +79,7 @@ function MaterialsPane({
   }
 
   const remove = (item: string) => {
-    urls.set(
-      material,
-      projectMaterials(material).filter((u) => u !== item),
-    )
+    materials.urls = materials.urls.filter((u) => u !== item)
     refresh()
     // The engine keeps loaded components until the designer reloads
     message.info(intl('MaterialRemoved'))
@@ -132,25 +131,24 @@ function MaterialsPane({
 }
 
 /** Left panel adding materials by the URL of their assets.json. */
-const MaterialsPlugin = (ctx: IPublicModelPluginContext) => ({
-  init() {
-    const pane = ctx.skeleton.add({
-      area: 'leftArea',
-      type: 'PanelDock',
-      name: 'materialsPane',
-      content: () => <MaterialsPane ctx={ctx} />,
-      props: {
-        align: 'top',
-        icon: <AppstoreAddOutlined />,
-        description: i18nTitle('物料', 'Materials'),
-      },
-      panelProps: { width: '280px', title: i18nTitle('物料', 'Materials') },
-    })
-    pane?.disable?.()
-    ctx.project.onSimulatorRendererReady(() => pane?.enable?.())
-  },
-})
-
-MaterialsPlugin.pluginName = 'MaterialsPlugin'
-
-export default MaterialsPlugin
+export function createMaterialsPlugin(materials: ProjectMaterials) {
+  return definePlugin({
+    name: 'MaterialsPlugin',
+    setup(ctx) {
+      const pane = ctx.skeleton.add({
+        area: 'leftArea',
+        type: 'PanelDock',
+        name: 'materialsPane',
+        content: () => <MaterialsPane ctx={ctx} materials={materials} />,
+        props: {
+          align: 'top',
+          icon: <AppstoreAddOutlined />,
+          description: i18nTitle('物料', 'Materials'),
+        },
+        panelProps: { width: '280px', title: i18nTitle('物料', 'Materials') },
+      })
+      pane?.disable?.()
+      ctx.project.onSimulatorRendererReady(() => pane?.enable?.())
+    },
+  })
+}

@@ -1,4 +1,4 @@
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import { Select } from 'antd'
 import { createElement as h } from 'react'
 import { intl } from '../locale'
@@ -11,8 +11,9 @@ export const canvasLocale = () =>
   window.localStorage.getItem(STORAGE_KEY) ?? DEFAULT_LOCALE
 
 /** Switches the locale of the canvas, independently of the designer's. */
-const CanvasLocalePlugin = (ctx: IPublicModelPluginContext) => ({
-  init() {
+export default definePlugin({
+  name: 'CanvasLocalePlugin',
+  setup(ctx) {
     const { project, skeleton } = ctx
     const apply = (locale: string) =>
       project.simulatorHost?.set('locale', locale)
@@ -39,7 +40,3 @@ const CanvasLocalePlugin = (ctx: IPublicModelPluginContext) => ({
     })
   },
 })
-
-CanvasLocalePlugin.pluginName = 'CanvasLocalePlugin'
-
-export default CanvasLocalePlugin

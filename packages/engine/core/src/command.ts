@@ -10,6 +10,7 @@ import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
 export interface ICommand extends Command {}
 
 export interface ICommandOptions {
+  /** The name of the plugin */
   commandScope?: string
 }
 
@@ -24,7 +25,7 @@ export class Command
     options?: ICommandOptions,
   ): IPublicTypeDisposable {
     if (!options?.commandScope) {
-      throw new Error('plugin meta.commandScope is required.')
+      throw new Error('Only a plugin can register a command.')
     }
     const name = `${options.commandScope}:${command.name}`
     if (this.commands.has(name)) {

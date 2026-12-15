@@ -10,11 +10,7 @@ import Preference from './utils/preference'
 
 const logger = getLogger({ level: 'log', bizName: 'config' })
 
-// this default behavior will be different later
-const STRICT_PLUGIN_MODE_DEFAULT = true
-
-// used in strict mode, when only options in this VALID_ENGINE_OPTIONS can be accepted
-// type and description are only used for developer`s assistance, won`t affect runtime
+// The options `setEngineOptions` takes; their type and description only inform
 const VALID_ENGINE_OPTIONS = {
   enableCondition: {
     type: 'boolean',
@@ -49,12 +45,6 @@ const VALID_ENGINE_OPTIONS = {
     type: 'object',
     description:
       'Device mapper, maps the device between the designer and the renderer',
-  },
-  enableStrictPluginMode: {
-    type: 'boolean',
-    default: STRICT_PLUGIN_MODE_DEFAULT,
-    description:
-      'Enable the strict plugin mode (default: STRICT_PLUGIN_MODE_DEFAULT); in strict mode plugins cannot pass custom options through engineOptions',
   },
   enableReactiveContainer: {
     type: 'boolean',
@@ -145,27 +135,9 @@ const VALID_ENGINE_OPTIONS = {
   },
 }
 
-const getStrictModeValue = (
-  engineOptions: IPublicTypeEngineOptions,
-  defaultValue: boolean,
-): boolean => {
-  if (!engineOptions || !isPlainObject(engineOptions)) {
-    return defaultValue
-  }
-  if (
-    engineOptions.enableStrictPluginMode === undefined ||
-    engineOptions.enableStrictPluginMode === null
-  ) {
-    return defaultValue
-  }
-  return engineOptions.enableStrictPluginMode
-}
-
 export interface IEngineConfig extends IPublicModelEngineConfig {
   /**
-   * if engineOptions.strictPluginMode === true, only accept propertied predefined in EngineOptions.
-   *
-   * @param {IPublicTypeEngineOptions} engineOptions
+   * Sets the options of the engine; others are reported and left out.
    */
   setEngineOptions(engineOptions: IPublicTypeEngineOptions): void
 
@@ -238,33 +210,15 @@ export class EngineConfig implements IEngineConfig {
   }
 
   /**
-   * if engineOptions.strictPluginMode === true, only accept propertied predefined in EngineOptions.
-   *
-   * @param {IPublicTypeEngineOptions} engineOptions
+   * Sets the options of the engine; others are reported and left out.
    */
   setEngineOptions(engineOptions: IPublicTypeEngineOptions) {
     if (!engineOptions || !isPlainObject(engineOptions)) {
       return
     }
-    const strictMode =
-      getStrictModeValue(engineOptions, STRICT_PLUGIN_MODE_DEFAULT) === true
-    if (strictMode) {
-      const isValidKey = (key: string) => {
-        const result = (VALID_ENGINE_OPTIONS as any)[key]
-        return !(result === undefined || result === null)
-      }
-      Object.keys(engineOptions).forEach((key) => {
-        if (isValidKey(key)) {
-          this.set(key, (engineOptions as any)[key])
-        } else {
-          logger.warn(
-            `failed to config ${key} to engineConfig, only predefined options can be set under strict mode, predefined options: `,
-            VALID_ENGINE_OPTIONS,
-          )
-        }
-      })
-    } else {
-      this.setConfig(engineOptions as any)
+    for (const [key, value] of Object.entries(engineOptions)) {
+      if (key in VALID_ENGINE_OPTIONS) this.set(key, value)
+      else logger.warn(`There is no engine option "${key}"`)
     }
   }
 

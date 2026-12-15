@@ -1,9 +1,8 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type {
-  IPublicApiEvent,
+  Events,
   IPublicApiMaterial,
   IPublicApiProject,
-  IPublicApiSkeleton,
   IPublicModelDocumentModel,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
@@ -21,21 +20,18 @@ import type { JsEditorInst } from '../components/JsEditor/JsEditor'
 import type { Framework } from '../frameworks'
 import { intl } from '../locale'
 import { pageCode, withPageCode } from '../page-code'
-import type { BlockMerge, PaneCode } from './sync'
-import {
-  mergePaneSchema,
-  onDocumentReplaced,
-  paneDocument,
-  setUnsavedCode,
-} from './sync'
+import type { FunctionRequests } from './requests'
+import type { BlockMerge, PaneCode, UnsavedCode } from './sync'
+import { mergePaneSchema, onDocumentReplaced, paneDocument } from './sync'
 
 interface CodeEditorPaneProps {
   project: IPublicApiProject
-  event: IPublicApiEvent
-  skeleton: IPublicApiSkeleton
+  events: Events
   material: IPublicApiMaterial
   framework: Framework
   blocks: BlockMerge
+  requests: FunctionRequests
+  unsaved: UnsavedCode
 }
 
 enum TAB_KEY {
@@ -46,9 +42,11 @@ enum TAB_KEY {
 export const CodeEditorPane = ({
   project,
   material,
-  event,
+  events,
   framework,
   blocks,
+  requests,
+  unsaved,
 }: CodeEditorPaneProps) => {
   const editor = useRef<JsEditorInst | null>(null)
   const [currentTab, setCurrentTab] = useState(TAB_KEY.JS)
@@ -131,8 +129,8 @@ export const CodeEditorPane = ({
     if (project.currentDocument) show(project.currentDocument)
     const offChangeDocument = project.onChangeDocument(show)
     // After the plugin recorded the block
-    const offInsertBlock = event.on('common:codeEditor.insertBlock', follow)
-    const offUnsaved = setUnsavedCode(project, () => {
+    const offInsertBlock = events.on('codeEditor:insertBlock', follow)
+    const offUnsaved = unsaved.from(() => {
       const code = current.current?.code
       return code?.isEdited ? code.edited.js : undefined
     })
@@ -144,15 +142,31 @@ export const CodeEditorPane = ({
     }
   }, [project])
 
+  // The function to go to, once the editor has the code with it
+  const [shown, setShown] = useState<{ functionName: string }>()
+  useEffect(
+    () =>
+      requests.handle((request) => {
+        // Another page is open by now
+        if (!current.current || current.current.doc !== request.doc) return
+        const { code } = current.current
+        if (request.add) {
+          try {
+            const js = framework.insertFunction(code.edited.js, request)
+            code.give({ js })
+          } catch (error) {
+            // The edited code cannot be read
+            message.error((error as Error).message)
+          }
+        }
+        setCurrentTab(TAB_KEY.JS)
+        setShown({ functionName: request.functionName })
+      }),
+    [requests],
+  )
   useEffect(() => {
-    return event.on('common:codeEditor.addFunction', (data) => {
-      setCurrentTab(TAB_KEY.JS)
-      const doc = current.current?.doc
-      setTimeout(() => {
-        if (current.current?.doc === doc) editor.current?.addFunction(data)
-      }, 100)
-    })
-  }, [event])
+    if (shown) editor.current?.focusByFunctionName(shown.functionName)
+  }, [shown])
 
   // Every document has editors of its own
   const code = current.current?.code

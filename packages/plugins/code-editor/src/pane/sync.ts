@@ -1,5 +1,4 @@
 import type {
-  IPublicApiProject,
   IPublicModelDocumentModel,
   IPublicTypeDisposable,
   IPublicTypeRootSchema,
@@ -173,20 +172,20 @@ export function createBlockMerge(insertBlock: Framework['insertBlock']) {
 
 export type BlockMerge = ReturnType<typeof createBlockMerge>
 
-/** What reads the unsaved code of the source pane, by the project it is in */
-const readers = new WeakMap<IPublicApiProject, () => string | undefined>()
-
-/** The code of the project's source pane, when it has unsaved edits. */
-export const unsavedCode = (project: IPublicApiProject) =>
-  readers.get(project)?.()
-
-/** Tells where the unsaved code is; returns the disposer. */
-export function setUnsavedCode(
-  project: IPublicApiProject,
-  read: () => string | undefined,
-) {
-  readers.set(project, read)
-  return () => {
-    if (readers.get(project) === read) readers.delete(project)
+/** The unsaved code of the source pane, for outside of it. */
+export function createUnsavedCode() {
+  let reader: (() => string | undefined) | undefined
+  return {
+    /** The code, when it has unsaved edits. */
+    read: () => reader?.(),
+    /** Tells where the code is; returns the disposer. */
+    from(read: () => string | undefined) {
+      reader = read
+      return () => {
+        if (reader === read) reader = undefined
+      }
+    },
   }
 }
+
+export type UnsavedCode = ReturnType<typeof createUnsavedCode>

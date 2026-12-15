@@ -420,6 +420,19 @@ test('keeps the unsaved edits of the source pane', async ({
   await expect(preview.locator('body')).toContainText('申请已撤回')
 })
 
+test('avoids the names of unsaved code', async ({ page, runtime }) => {
+  const root = await openEmpty(page, runtime)
+  await openSource(page)
+  const marker = 'function increase() {'
+  await editSource(
+    page,
+    (await source(page)).replace(marker, `${marker}\n    // resultPage`),
+  )
+  await clickPreset(page, 'resultPage')
+  await expect(root).toContainText('提交成功')
+  expect((await pageState(page)).methods).toContain('resultPage2Show')
+})
+
 test('goes into a page saved without source', async ({ page, runtime }) => {
   const root = await openEmpty(page, runtime)
   await page.evaluate(() => {

@@ -1,11 +1,12 @@
+import { definePlugin } from '@cdlab996/lowcode-engine'
 import { injectAssets } from '@cdlab996/lowcode-plugin-inject'
 import type {
-  IPublicModelPluginContext,
   IPublicTypeAssetsJson,
   IPublicTypeRootSchema,
 } from '@cdlab996/lowcode-types'
 import type { ProjectOptions } from '../options'
 import type { ProjectStorage } from '../utils/storage'
+import type { ProjectMaterials } from './materials'
 import { restoreMaterials } from './materials'
 
 /**
@@ -15,9 +16,11 @@ import { restoreMaterials } from './materials'
 export function createInitPlugin(
   options: ProjectOptions,
   storage: ProjectStorage,
+  materials: ProjectMaterials,
 ) {
-  const ProjectInit = (ctx: IPublicModelPluginContext) => ({
-    async init() {
+  return definePlugin({
+    name: 'ProjectInit',
+    async setup(ctx) {
       const { material, project } = ctx
       const assets = (await injectAssets(
         options.assets,
@@ -27,7 +30,7 @@ export function createInitPlugin(
 
       const saved = await storage.load()
       // The materials the project added, before its pages render
-      await restoreMaterials(material, saved?.materials)
+      await restoreMaterials(material, materials, saved?.materials)
       const projectSchema = saved?.schema
       // The other fields of the project, kept in its exported schema
       const {
@@ -61,6 +64,4 @@ export function createInitPlugin(
       })
     },
   })
-  ProjectInit.pluginName = 'ProjectInit'
-  return ProjectInit
 }

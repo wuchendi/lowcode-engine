@@ -1,4 +1,5 @@
 import { ApartmentOutlined } from '@ant-design/icons'
+import { definePlugin } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelDocumentModel,
   IPublicModelPluginContext,
@@ -14,14 +15,11 @@ export function OutlinePaneContext(props: {
 
   pluginContext: IPublicModelPluginContext
 
-  options: any
-
   paneName: string
 
   hideFilter?: boolean
 }) {
-  const treeMaster =
-    props.treeMaster || new TreeMaster(props.pluginContext, props.options)
+  const treeMaster = props.treeMaster || new TreeMaster(props.pluginContext)
   const [masterPaneController, setMasterPaneController] = useState(
     () => new PaneController(props.paneName || MasterPaneName, treeMaster),
   )
@@ -53,138 +51,126 @@ export function OutlinePaneContext(props: {
   )
 }
 
-export const OutlinePlugin = (ctx: IPublicModelPluginContext, options: any) => {
-  const { skeleton, config, canvas, project } = ctx
+/** The outline pane, and its copy at the right while something is dragged. */
+export const OutlinePlugin = definePlugin({
+  name: 'OutlinePlugin',
+  setup(ctx) {
+    const { skeleton, config, canvas, project } = ctx
 
-  let isInFloatArea = true
-  const hasPreferenceForOutline = config
-    .getPreference()
-    .contains('outline-pane-pinned-status-isFloat', 'skeleton')
-  if (hasPreferenceForOutline) {
-    isInFloatArea = config
+    let isInFloatArea = true
+    const hasPreferenceForOutline = config
       .getPreference()
-      .get('outline-pane-pinned-status-isFloat', 'skeleton')
-  }
-  const showingPanes = {
-    masterPane: false,
-    backupPane: false,
-  }
-  const treeMaster = new TreeMaster(ctx, options)
-  return {
-    async init() {
-      skeleton.add({
-        area: 'leftArea',
-        name: 'outlinePane',
-        type: 'PanelDock',
-        index: -1,
-        content: {
-          name: MasterPaneName,
-          props: {
-            icon: ApartmentOutlined,
-            description: treeMaster.pluginContext.intlNode('Outline Tree'),
-          },
-          content: OutlinePaneContext,
-        },
-        panelProps: {
-          area: isInFloatArea ? 'leftFloatArea' : 'leftFixedArea',
-          keepVisibleWhileDragging: true,
-          ...config.get('defaultOutlinePaneProps'),
-        },
-        contentProps: {
-          treeTitleExtra: config.get('treeTitleExtra'),
-          treeMaster,
-          paneName: MasterPaneName,
-          pluginContext: ctx,
-          options,
-        },
-      })
+      .contains('outline-pane-pinned-status-isFloat', 'skeleton')
+    if (hasPreferenceForOutline) {
+      isInFloatArea = config
+        .getPreference()
+        .get('outline-pane-pinned-status-isFloat', 'skeleton')
+    }
+    const showingPanes = {
+      masterPane: false,
+      backupPane: false,
+    }
+    const treeMaster = new TreeMaster(ctx)
+    ctx.onDispose(() => treeMaster.purge())
 
-      skeleton.add({
-        area: 'rightArea',
-        name: BackupPaneName,
-        type: 'Panel',
+    skeleton.add({
+      area: 'leftArea',
+      name: 'outlinePane',
+      type: 'PanelDock',
+      index: -1,
+      content: {
+        name: MasterPaneName,
         props: {
-          hiddenWhenInit: true,
+          icon: ApartmentOutlined,
+          description: treeMaster.pluginContext.intlNode('Outline Tree'),
         },
         content: OutlinePaneContext,
-        contentProps: {
-          paneName: BackupPaneName,
-          treeMaster,
-          pluginContext: ctx,
-          options,
-        },
-        index: 1,
-      })
+      },
+      panelProps: {
+        area: isInFloatArea ? 'leftFloatArea' : 'leftFixedArea',
+        keepVisibleWhileDragging: true,
+        ...config.get('defaultOutlinePaneProps'),
+      },
+      contentProps: {
+        treeMaster,
+        paneName: MasterPaneName,
+        pluginContext: ctx,
+      },
+    })
 
-      // Handle switching between the master pane and the backup pane
-      const switchPanes = () => {
-        const isDragging = canvas.dragon?.dragging
-        const hasVisibleTreeBoard =
-          showingPanes.backupPane || showingPanes.masterPane
-        const shouldShowBackupPane = isDragging && !hasVisibleTreeBoard
+    skeleton.add({
+      area: 'rightArea',
+      name: BackupPaneName,
+      type: 'Panel',
+      props: {
+        hiddenWhenInit: true,
+      },
+      content: OutlinePaneContext,
+      contentProps: {
+        paneName: BackupPaneName,
+        treeMaster,
+        pluginContext: ctx,
+      },
+      index: 1,
+    })
 
-        if (shouldShowBackupPane) {
-          skeleton.showPanel(BackupPaneName)
-        } else {
-          skeleton.hidePanel(BackupPaneName)
-        }
+    // Handle switching between the master pane and the backup pane
+    const switchPanes = () => {
+      const isDragging = canvas.dragon?.dragging
+      const hasVisibleTreeBoard =
+        showingPanes.backupPane || showingPanes.masterPane
+      const shouldShowBackupPane = isDragging && !hasVisibleTreeBoard
+
+      if (shouldShowBackupPane) {
+        skeleton.showPanel(BackupPaneName)
+      } else {
+        skeleton.hidePanel(BackupPaneName)
       }
-      canvas.dragon?.onDragstart(() => {
+    }
+    for (const off of [
+      canvas.dragon?.onDragstart(switchPanes),
+      canvas.dragon?.onDragend(switchPanes),
+    ]) {
+      if (off) ctx.onDispose(off)
+    }
+    skeleton.onShowPanel((key?: string) => {
+      if (key === MasterPaneName) {
+        showingPanes.masterPane = true
+      }
+      if (key === BackupPaneName) {
+        showingPanes.backupPane = true
+      }
+    })
+    skeleton.onHidePanel((key?: string) => {
+      if (key === MasterPaneName) {
+        showingPanes.masterPane = false
         switchPanes()
-      })
-      canvas.dragon?.onDragend(() => {
-        switchPanes()
-      })
-      skeleton.onShowPanel((key?: string) => {
-        if (key === MasterPaneName) {
-          showingPanes.masterPane = true
-        }
-        if (key === BackupPaneName) {
-          showingPanes.backupPane = true
-        }
-      })
-      skeleton.onHidePanel((key?: string) => {
-        if (key === MasterPaneName) {
-          showingPanes.masterPane = false
-          switchPanes()
-        }
-        if (key === BackupPaneName) {
-          showingPanes.backupPane = false
-        }
-      })
-      project.onChangeDocument((document: IPublicModelDocumentModel) => {
-        if (!document) {
+      }
+      if (key === BackupPaneName) {
+        showingPanes.backupPane = false
+      }
+    })
+    let offSelection: (() => void) | undefined
+    ctx.onDispose(() => offSelection?.())
+    project.onChangeDocument((document: IPublicModelDocumentModel) => {
+      offSelection?.()
+      if (!document) {
+        return
+      }
+
+      const { selection } = document
+
+      offSelection = selection?.onSelectionChange(() => {
+        const selectedNodes = selection?.getNodes()
+        if (!selectedNodes || selectedNodes.length === 0) {
           return
         }
-
-        const { selection } = document
-
-        selection?.onSelectionChange(() => {
-          const selectedNodes = selection?.getNodes()
-          if (!selectedNodes || selectedNodes.length === 0) {
-            return
-          }
-          const tree = treeMaster.currentTree
-          selectedNodes.forEach((node) => {
-            const treeNode = tree?.getTreeNodeById(node.id)
-            tree?.expandAllAncestors(treeNode)
-          })
+        const tree = treeMaster.currentTree
+        selectedNodes.forEach((node) => {
+          const treeNode = tree?.getTreeNodeById(node.id)
+          tree?.expandAllAncestors(treeNode)
         })
       })
-    },
-  }
-}
-OutlinePlugin.meta = {
-  eventPrefix: 'OutlinePlugin',
-  preferenceDeclaration: {
-    title: 'Outline tree plugin preferences',
-    properties: [
-      {
-        key: 'extraTitle',
-        type: 'object',
-        description: 'Extra title',
-      },
-    ],
+    })
   },
-}
-OutlinePlugin.pluginName = 'OutlinePlugin'
+})

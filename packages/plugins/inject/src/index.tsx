@@ -1,10 +1,7 @@
-import type {
-  IPublicModelPluginContext,
-  IPublicTypePlugin,
-  IPublicTypePluginRegisterOptions,
-} from '@cdlab996/lowcode-types'
+import { definePlugin } from '@cdlab996/lowcode-engine'
+import type { Plugin } from '@cdlab996/lowcode-types'
 import { notifyInjected } from './notify'
-import type { InjectedResource, InjectOptions } from './utils'
+import type { InjectOptions } from './utils'
 import {
   filterPackages,
   getInjectedResource,
@@ -14,108 +11,55 @@ import {
   setInjectServerHost,
 } from './utils'
 
-interface IOptions extends InjectOptions {
+export interface InjectPluginsOptions extends InjectOptions {
+  /** Host of the server that serves the injected resources */
   injectServerHost?: string
 }
 
-const Inject = (ctx: IPublicModelPluginContext, options: IOptions = {}) => {
-  const { injectServerHost, ...injectOptions } = options
-  const { plugins, setters } = ctx
-  if (!needInject) {
-    return {
-      init() {},
-    }
-  }
+/**
+ * The plugins with the injected ones: one of the same name is replaced, and
+ * its options go to the injected one; others follow. A last plugin registers
+ * the injected setters. Without injection, `plugins` as they are.
+ */
+export async function injectPlugins(
+  plugins: Plugin[],
+  { injectServerHost, ...options }: InjectPluginsOptions = {},
+): Promise<Plugin[]> {
+  if (!needInject) return plugins
+  if (injectServerHost) setInjectServerHost(injectServerHost)
 
-  if (options?.injectServerHost) {
-    setInjectServerHost(options.injectServerHost)
-  }
+  const resources = await getInjectedResource('plugin', options)
+  const injected = new Map<string, Plugin>(
+    resources.map(({ module }) => [module.name, module]),
+  )
+  const result = plugins.map((plugin) => {
+    const other = injected.get(plugin.name)
+    injected.delete(plugin.name)
+    return other ? { ...other, options: plugin.options } : plugin
+  })
+  const setters = await getInjectedResource('vs', options)
 
-  let configMap: Record<string, IPublicTypePlugin | null> | null = null
-  let injectedPlugins: InjectedResource[] = []
-
-  async function injectedPlugin(name: string) {
-    if (!configMap) {
-      injectedPlugins = await getInjectedResource('plugin', injectOptions)
-      configMap = Object.fromEntries(
-        injectedPlugins.map(({ module }) => [module.pluginName, module]),
-      )
-    }
-    return configMap?.[name]
-  }
-
-  // Inject the already registered designer plugins
-  // Override the subsequent registration logic, so only plugins registered after this one support injection
-  const originalRegister = plugins.register
-  plugins.register = async function (
-    plugin: IPublicTypePlugin,
-    pluginOptions?: any,
-    registerOptions?: IPublicTypePluginRegisterOptions,
-  ) {
-    const { pluginName } = plugin
-    const injectedSameNamePlugin = await injectedPlugin(pluginName)
-    if (injectedSameNamePlugin && configMap) {
-      configMap[pluginName] = null
-      return originalRegister.call(
-        this,
-        injectedSameNamePlugin,
-        pluginOptions,
-        registerOptions,
-      )
-    }
-    return originalRegister.call(this, plugin, pluginOptions, registerOptions)
-  }
-
-  return {
-    // Plugin init function, called right after the engine initializes
-    async init() {
-      // Inject new designer plugins
-      const injected = configMap
-      if (injected) {
-        // TODO switch to the engine's onInit event
-        setTimeout(async () => {
-          for (const plugin of Object.values(injected)) {
-            if (plugin) {
-              await plugins.register(plugin, undefined, { autoInit: true })
-            }
-          }
-        })
-      }
-      const injectedSetters = await getInjectedResource('vs', injectOptions)
-      injectedSetters.forEach((item) => {
-        setters.registerSetter(item.module.displayName, item.module)
-      })
-      if (injectedPlugins.length > 0 || injectedSetters.length > 0) {
-        notifyInjected('injectedPlugins', [
-          ...injectedPlugins.map((item): ['designerPlugin', string] => [
-            'designerPlugin',
-            item.name,
-          ]),
-          ...injectedSetters.map((item): ['setter', string] => [
-            'setter',
-            item.name,
-          ]),
-        ])
-      }
-    },
-  }
-}
-
-Inject.pluginName = 'LowcodePluginInjectAlt'
-
-export default Inject
-Inject.meta = {
-  dependencies: [],
-  preferenceDeclaration: {
-    title: 'Inject server host',
-    properties: [
-      {
-        key: 'injectServerHost',
-        type: 'string',
-        description: 'Host of the server that serves the injected resources',
+  return [
+    ...result,
+    ...injected.values(),
+    definePlugin({
+      name: 'injectedSetters',
+      setup(ctx) {
+        for (const { module } of setters) {
+          ctx.setters.registerSetter(module.displayName, module)
+        }
+        if (resources.length > 0 || setters.length > 0) {
+          notifyInjected('injectedPlugins', [
+            ...resources.map((item): ['designerPlugin', string] => [
+              'designerPlugin',
+              item.name,
+            ]),
+            ...setters.map((item): ['setter', string] => ['setter', item.name]),
+          ])
+        }
       },
-    ],
-  },
+    }),
+  ]
 }
 
 export { filterPackages, injectAssets, injectComponents }

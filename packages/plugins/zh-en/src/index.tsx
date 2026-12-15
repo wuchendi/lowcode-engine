@@ -1,6 +1,10 @@
 import { TranslationOutlined } from '@ant-design/icons'
-import { getLocale, onChangeLocale, setLocale } from '@cdlab996/lowcode-engine'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import {
+  definePlugin,
+  getLocale,
+  onChangeLocale,
+  setLocale,
+} from '@cdlab996/lowcode-engine'
 import { Tooltip } from 'antd'
 import { PureComponent } from 'react'
 import { intl } from './locale'
@@ -41,29 +45,18 @@ class ZhEn extends PureComponent {
   }
 }
 
-const plugin = (ctx: IPublicModelPluginContext) => {
-  return {
-    // Plugin name, unique within the registry
-    name: 'PluginZhEn',
-    // Plugin dependencies (array of plugin names)
-    dep: [],
-    // Plugin init function, called right after the engine initializes
-    init() {
-      // Add a panel to the engine
-      ctx.skeleton.add({
-        area: 'leftArea',
-        type: 'Widget',
-        name: 'zhEn',
-        content: ZhEn,
-        contentProps: {},
-        props: {
-          align: 'bottom',
-        },
-      })
-    },
-  }
-}
-
-plugin.pluginName = 'PluginZhEn'
-
-export default plugin
+export default definePlugin({
+  name: 'PluginZhEn',
+  setup(ctx) {
+    ctx.skeleton.add({
+      area: 'leftArea',
+      type: 'Widget',
+      name: 'zhEn',
+      content: ZhEn,
+      contentProps: {},
+      props: {
+        align: 'bottom',
+      },
+    })
+  },
+})

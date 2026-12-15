@@ -1,10 +1,7 @@
 import { DesignerToken } from '@cdlab996/lowcode-designer'
-import { PluginsToken } from '@cdlab996/lowcode-engine-core'
+import { definePlugin, PluginsToken } from '@cdlab996/lowcode-engine-core'
 import type { Container } from '@cdlab996/lowcode-shared'
-import type {
-  IPublicModelPluginContext,
-  IPublicTypePlugin,
-} from '@cdlab996/lowcode-types'
+import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { createEngineServices } from '../src/services'
 
@@ -150,9 +147,11 @@ const registrations: Record<string, Registration> = {
       command.registerCommand({ name: 'probe', handler() {} }),
     probe: ({ command }) => command.listCommands().map(({ name }) => name),
   },
-  'event.on': {
-    register: ({ event }) => event.on('common:probe', listener),
-    probe: callsOf(({ event }) => event.emit('probe')),
+  'events.on': {
+    register: ({ events }) => events.on('codeEditor:showFunction', listener),
+    probe: callsOf(({ events }) =>
+      events.emit('codeEditor:showFunction', { functionName: '' }),
+    ),
   },
   'hotkey.bind': {
     register: ({ hotkey }) => hotkey.bind('ctrl+p', listener),
@@ -165,21 +164,19 @@ const registrations: Record<string, Registration> = {
   },
 }
 
-const plugin = (name: string, init: (ctx: Context) => unknown) => {
-  const result: IPublicTypePlugin = (ctx) => ({
-    init() {
-      init(ctx)
+const plugin = (name: string, register: (ctx: Context) => unknown) =>
+  definePlugin({
+    name,
+    setup(ctx) {
+      register(ctx)
     },
   })
-  result.pluginName = name
-  result.meta = { commandScope: name }
-  return result
-}
 
 describe('a plugin that is removed takes along what it registered with', () => {
   it.each(Object.entries(registrations))('%s', async (_, item) => {
     const services = createEngineServices()
     const plugins = services.get(PluginsToken)
+    await plugins.start()
     let observer!: Context
     await plugins.register(
       plugin('observer', (ctx) => {
@@ -190,8 +187,6 @@ describe('a plugin that is removed takes along what it registered with', () => {
         })
         ctx.material.addContextMenuOption({ name: 'own', title: 'own' })
       }),
-      {},
-      { autoInit: true },
     )
     await observer.material.setAssets({
       version: '1',
@@ -201,13 +196,9 @@ describe('a plugin that is removed takes along what it registered with', () => {
     observer.project.openDocument({ componentName: 'Page' })
 
     const before = item.probe(observer, services)
-    await plugins.register(
-      plugin('probe', item.register),
-      {},
-      { autoInit: true },
-    )
+    await plugins.register(plugin('probe', item.register))
     expect(item.probe(observer, services)).not.toEqual(before)
-    await plugins.delete('probe')
+    plugins.delete('probe')
     expect(item.probe(observer, services)).toEqual(before)
     await services.dispose()
   })

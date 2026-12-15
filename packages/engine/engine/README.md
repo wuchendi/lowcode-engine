@@ -5,10 +5,11 @@ shell API and the built-in plugins (outline pane, commands, canvas) into one
 designer. This is the package applications and plugins use:
 
 - `createEngine({ container, id?, config?, plugins? })` returns an engine: its
-  APIs (`plugins`, `project`, `skeleton`, `setters`, `material`, `event`,
+  APIs (`plugins`, `project`, `skeleton`, `setters`, `material`, `events`,
   `hotkey`, `config`, `common`, `commonUI`, `canvas`, `logger`, `command`),
   `start()` and `dispose()`. A page can have several; `id` tells their
   stored layouts apart.
+- `definePlugin({ name, dependencies?, setup })` makes a plugin.
 - `useEngine()` and `EngineContext` give a React component the engine whose
   workbench it is in.
 - `createIntl`, `intl`, `getLocale`, `setLocale`, `onChangeLocale`: the locale
@@ -41,18 +42,14 @@ and `_` (lodash).
 ## Usage
 
 ```ts
-import { createEngine } from '@cdlab996/lowcode-engine'
-import type {
-  IPublicModelPluginContext,
-  IPublicTypePlugin,
-} from '@cdlab996/lowcode-types'
+import { createEngine, definePlugin } from '@cdlab996/lowcode-engine'
 
-const HelloPlugin: IPublicTypePlugin = (ctx: IPublicModelPluginContext) => ({
-  init() {
-    ctx.logger.info('designer ready')
+const Hello = definePlugin({
+  name: 'hello',
+  setup(ctx, options: { greeting: string }) {
+    ctx.logger.info(options.greeting)
   },
 })
-HelloPlugin.pluginName = 'HelloPlugin'
 
 const engine = createEngine({
   container: document.getElementById('lce-container')!,
@@ -61,7 +58,7 @@ const engine = createEngine({
     // dist/js/react-simulator.js of @cdlab996/lowcode-react
     simulatorUrl: ['/js/react-simulator.js'],
   },
-  plugins: [HelloPlugin], // [plugin, options] for one with options
+  plugins: [Hello.with({ greeting: 'designer ready' })],
 })
 await engine.start()
 // later
@@ -72,6 +69,30 @@ await engine.dispose()
 `container`. `dispose()` can be called at any time, also during `start()`. It
 releases everything, also what the plugins registered through their context;
 `ctx.onDispose(fn)` is for the rest.
+
+## Plugins
+
+`setup(ctx, options)` runs once, at `start()` in the order of the list and the
+`dependencies` (names of plugins), or at once for `plugins.register(plugin)` on
+a running engine. It may be async; the next plugin waits for it. One that
+throws is reported and taken out, with the plugins that depend on it.
+
+- Options are typed by `setup`. A plugin whose options are required goes into
+  the list as `Plugin.with(options)`.
+- What `setup` returns is for other plugins: `ctx.plugins.get(Plugin)`.
+- `ctx.command.registerCommand({ name })` registers `<plugin name>:<name>`.
+- `ctx.events` has the events between plugins, typed by `EngineEvents`:
+
+  ```ts
+  declare module '@cdlab996/lowcode-types' {
+    interface EngineEvents {
+      'todo:done': { id: string }
+    }
+  }
+
+  ctx.events.on('todo:done', ({ id }) => remove(id))
+  ctx.events.emit('todo:done', { id: '1' })
+  ```
 
 [`apps/designer/src/editor.ts`](../../../apps/designer/src/editor.ts) is a
 complete designer page.

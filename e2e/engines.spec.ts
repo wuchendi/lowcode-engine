@@ -48,15 +48,15 @@ async function openPage(page: Page, runtime: Runtime) {
         container.id = name
         container.style.cssText = 'position: relative; height: 440px'
         document.body.append(container)
-        const plugin = (ctx: any) => ({
-          init() {
-            ctx.event.on('common:ping', () =>
+        const plugin = window.LowCodeEngine.definePlugin({
+          name: 'Probe',
+          setup(ctx: any) {
+            ctx.events.on('probe:ping', () =>
               window.received.push(`${name}:ping`),
             )
             ctx.hotkey.bind('x', () => window.received.push(`${name}:x`))
           },
         })
-        plugin.pluginName = 'Probe'
         const engine = window.LowCodeEngine.createEngine({
           container,
           id: name,
@@ -141,7 +141,7 @@ test('two engines on one page do not touch each other', async ({
   await expect(page.locator('#two .lc-settings-main .lc-field')).toHaveCount(0)
   const prop = isVue(runtime) ? 'text' : 'children'
   await page.evaluate((prop) => {
-    const { project, config, event, skeleton } = window.engines.one
+    const { project, config, events, skeleton } = window.engines.one
     const doc = project.currentDocument
     doc.getNodeById('text-one').setPropValue(prop, 'after')
     config.set('enableCondition', false)
@@ -151,7 +151,7 @@ test('two engines on one page do not touch each other', async ({
       name: 'own',
       content: 'own',
     })
-    event.emit('ping')
+    events.emit('probe:ping')
   }, prop)
   await expect(one).toContainText('after')
   await expect(two).toContainText('before')

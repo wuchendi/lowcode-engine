@@ -33,7 +33,7 @@ describe('Command', () => {
 
       expect(() => {
         commandInstance.registerCommand(command)
-      }).toThrow('plugin meta.commandScope is required.')
+      }).toThrow('Only a plugin can register a command.')
     })
 
     it('should throw an error if command is already registered', () => {

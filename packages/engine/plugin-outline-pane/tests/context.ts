@@ -2,7 +2,7 @@ import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
 import {
   createServices,
-  Event,
+  PluginEvents,
   TransactionsToken,
 } from '@cdlab996/lowcode-engine-core'
 import {
@@ -42,7 +42,7 @@ export function createContext(extraMetas: IPublicTypeComponentMetadata[] = []) {
     project,
     canvas: new Canvas(designer),
     common: new Common(services.get(TransactionsToken)),
-    event: new Event(designer.events, { prefix: 'OutlinePlugin' }),
+    events: new PluginEvents(designer.events),
   } as unknown as IPublicModelPluginContext
   return { services, designer, project, ctx }
 }
@@ -75,7 +75,7 @@ export function createTree(
 ) {
   const context = createContext(extraMetas)
   const doc = context.project.openDocument(schema)!
-  const master = new TreeMaster(context.ctx, {})
+  const master = new TreeMaster(context.ctx)
   const tree = master.currentTree!
   const nodeOf = (id: string) => doc.getNodeById(id)!
   const treeNodeOf = (id: string) => tree.getTreeNode(nodeOf(id))

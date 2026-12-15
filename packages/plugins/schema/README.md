@@ -9,7 +9,7 @@ pnpm add @cdlab996/lowcode-plugin-schema
 ```
 
 Peer dependencies: `@ant-design/icons` (`^6.3.4`), `antd` (`^6.7.2`),
-`react` (`^19.3.1`), `@cdlab996/lowcode-types`.
+`react` (`^19.3.1`), `@cdlab996/lowcode-engine`, `@cdlab996/lowcode-types`.
 
 ## Usage
 
@@ -26,7 +26,7 @@ const engine = createEngine({
   plugins: [SchemaPlugin],
 })
 // the whole project schema instead of the page's:
-// [SchemaPlugin, { isProjectSchema: true }]
+// SchemaPlugin.with({ isProjectSchema: true })
 ```
 
 Part of [lowcode-engine](https://github.com/wuchendi/lowcode-engine).

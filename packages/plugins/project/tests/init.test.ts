@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createInitPlugin } from '../src/plugins/init'
 
+vi.mock('@cdlab996/lowcode-engine', () => ({
+  definePlugin: (plugin: object) => plugin,
+}))
 vi.mock('@cdlab996/lowcode-plugin-inject', () => ({
   injectAssets: async (assets: unknown) => assets,
 }))
@@ -40,11 +43,12 @@ async function init(ready: boolean, saved: unknown = null) {
   const plugin = createInitPlugin(
     { assets: {}, sample: { roots: ROOTS } } as never,
     { load: async () => saved } as never,
+    { urls: [] },
   )
-  await plugin({
-    project,
-    material: { setAssets: async () => {} },
-  } as never).init()
+  await plugin.setup(
+    { project, material: { setAssets: async () => {} } } as never,
+    undefined,
+  )
   return { opened, fields, fireReady: () => fireReady() }
 }
 

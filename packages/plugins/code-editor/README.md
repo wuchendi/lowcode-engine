@@ -10,7 +10,7 @@ pnpm add @cdlab996/lowcode-plugin-code-editor
 ```
 
 Peer dependencies: `@ant-design/icons` (`^6.3.4`), `antd` (`^6.7.2`),
-`react` (`^19.3.1`), `@cdlab996/lowcode-types`.
+`react` (`^19.3.1`), `@cdlab996/lowcode-engine`, `@cdlab996/lowcode-types`.
 
 ## Usage
 
@@ -20,19 +20,22 @@ import CodeEditor from '@cdlab996/lowcode-plugin-code-editor'
 
 const engine = createEngine({
   container,
-  plugins: [[CodeEditor, { framework: 'react' }]], // or 'vue2', 'vue3'
+  plugins: [CodeEditor.with({ framework: 'react' })], // or 'vue2', 'vue3'
 })
 ```
 
 Exports: the plugin (default, plugin name `codeEditor`), `getFramework`,
-`insertBlockCode`, `unsavedCode` and the `BlockCode`, `Framework`,
+`insertBlockCode` and the `BlockCode`, `Framework`,
 `FrameworkName`, `SourceResult` types; `./style.css` holds the panel styles
 (the entry imports it).
 
 On save, the code is read into the root schema (`state`, `methods`,
 `lifeCycles`, `css`) and kept in `meta.originCode`. Code that cannot be read
-is not saved; the panel shows why. Event handlers created from the designer
-(event binding dialog) are added to the code.
+is not saved; the panel shows why.
+
+Two events open the panel: `codeEditor:addFunction` with `{ functionName,
+template? }` adds a function to the code (the event binding dialog emits it),
+`codeEditor:showFunction` with `{ functionName }` goes to one.
 
 ## Blocks
 
@@ -47,10 +50,11 @@ that cannot be extended throws an `Error` for the user.
 - Vue: `const <name> = reactive(state)` and the functions go into `setup()`,
   before its `return { ... }`, which gets their names.
 
-Emit `codeEditor.insertBlock` with `{ documentId, name, code }` after saving
+Emit `codeEditor:insertBlock` with `{ documentId, name, code }` after saving
 such a page: the panel shows the new code, or adds the block to its unsaved
-edits (on save at the latest, when they cannot be read yet). `unsavedCode(project)`
-is the code of the panel in that project while it has unsaved edits.
+edits (on save at the latest, when they cannot be read yet).
+`ctx.plugins.get(CodeEditor)?.unsavedCode()` is the code of the panel while it
+has unsaved edits.
 
 ## React
 

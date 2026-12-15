@@ -1,9 +1,8 @@
 import 'designer/tests/fixtures/window'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { act, fireEvent } from '@testing-library/react'
 import { ReactiveEffect } from '@vue/reactivity'
 import formSchema from 'designer/tests/fixtures/schema/form'
-import { createEngine } from '../src'
+import { createEngine, definePlugin } from '../src'
 
 // Replaced by the engine's build
 vi.hoisted(() => Object.assign(globalThis, { VERSION_PLACEHOLDER: 'test' }))
@@ -103,10 +102,11 @@ describe('createEngine', () => {
 
   it('a deleted plugin takes what it registered with it', async () => {
     const engine = await start()
-    const { event, plugins, skeleton, command } = engine
+    const { events, plugins, skeleton, command } = engine
     const called = vi.fn()
-    const plugin = (ctx: IPublicModelPluginContext) => ({
-      init() {
+    const plugin = definePlugin({
+      name: 'own',
+      setup(ctx) {
         ctx.skeleton.add({
           area: 'leftArea',
           type: 'PanelDock',
@@ -114,15 +114,13 @@ describe('createEngine', () => {
           content: 'own',
         })
         ctx.hotkey.bind('x', () => called('hotkey'), 'keydown')
-        ctx.event.on('common:own', () => called('event'))
+        ctx.events.on('codeEditor:showFunction', () => called('event'))
         ctx.command.registerCommand({ name: 'run', handler() {} })
       },
     })
-    plugin.pluginName = 'own'
-    plugin.meta = { commandScope: 'own' }
     const use = () => {
       fireEvent.keyDown(document, { keyCode: 88 })
-      event.emit('own')
+      events.emit('codeEditor:showFunction', { functionName: '' })
       return [
         skeleton.getAreaItems('leftArea')!.some(({ name }) => name === 'own'),
         Boolean(skeleton.getPanel('own')),
@@ -130,11 +128,11 @@ describe('createEngine', () => {
       ]
     }
 
-    await act(() => plugins.register(plugin, {}, { autoInit: true }))
+    await act(() => plugins.register(plugin))
     expect(use()).toEqual([true, true, true])
     expect(called.mock.calls).toEqual([['hotkey'], ['event']])
 
-    await act(() => plugins.delete('own'))
+    act(() => void plugins.delete('own'))
     expect(use()).toEqual([false, false, false])
     expect(called).toHaveBeenCalledTimes(2)
     await act(() => engine.dispose())
@@ -153,16 +151,19 @@ describe('createEngine', () => {
   it('disposes while it starts, and more than once', async () => {
     const { listeners } = track()
     const container = document.createElement('div')
-    const destroy = vi.fn()
+    const released = vi.fn()
     let go = () => {}
-    const slow = () => ({
-      init: () => new Promise<void>((resolve) => (go = resolve)),
-      destroy,
+    const slow = definePlugin({
+      name: 'slow',
+      setup(ctx) {
+        ctx.onDispose(released)
+        return new Promise<void>((resolve) => {
+          go = resolve
+        })
+      },
     })
-    slow.pluginName = 'slow'
     const late = vi.fn()
-    const after = () => ({ init: late })
-    after.pluginName = 'after'
+    const after = definePlugin({ name: 'after', setup: () => late() })
 
     const engine = createEngine({ container, plugins: [slow, after] })
     const starting = engine.start()
@@ -172,7 +173,7 @@ describe('createEngine', () => {
     expect(engine.dispose()).toBe(disposing)
     go()
     await Promise.all([starting, disposing])
-    expect(destroy).toHaveBeenCalledTimes(1)
+    expect(released).toHaveBeenCalledTimes(1)
     expect(late).not.toHaveBeenCalled()
     expect(container.childNodes).toHaveLength(0)
     expect([...listeners]).toEqual([])
@@ -182,23 +183,14 @@ describe('createEngine', () => {
   it('gives its options to the plugins, in order', async () => {
     const calls: unknown[] = []
     const plugin = (name: string) =>
-      Object.assign(
-        (_ctx: IPublicModelPluginContext, options: unknown) => ({
-          init: () => void calls.push([name, options]),
-        }),
-        {
-          pluginName: name,
-          meta: {
-            preferenceDeclaration: {
-              title: name,
-              properties: [{ key: 'of', type: 'string', description: '' }],
-            },
-          },
-        },
-      )
+      definePlugin({
+        name,
+        setup: (_ctx, options: object | undefined) =>
+          void calls.push([name, options]),
+      })
     const engine = createEngine({
       container: document.createElement('div'),
-      plugins: [plugin('a'), [plugin('b'), { of: 'b' }]],
+      plugins: [plugin('a'), plugin('b').with({ of: 'b' })],
     })
     await act(() => engine.start())
     expect(calls.map(([name]: any) => name)).toEqual(['a', 'b'])

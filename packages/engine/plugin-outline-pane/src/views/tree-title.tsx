@@ -10,7 +10,7 @@ import {
   SettingOutlined,
   UnlockOutlined,
 } from '@ant-design/icons'
-import type { IPublicApiEvent } from '@cdlab996/lowcode-types'
+import type { IPublicModelNode } from '@cdlab996/lowcode-types'
 import { createIcon } from '@cdlab996/lowcode-utils'
 import { Input, Tooltip } from 'antd'
 import classNames from 'classnames'
@@ -18,22 +18,14 @@ import type { FocusEvent, KeyboardEvent } from 'react'
 import { Fragment, PureComponent } from 'react'
 import type TreeNode from '../controllers/tree-node'
 
-export function emitOutlineEvent(
-  event: IPublicApiEvent,
-  type: string,
-  treeNode: TreeNode,
-  rest?: Record<string, unknown>,
-) {
-  const node = treeNode?.node
+/** The component of a node, as the outline events name it. */
+export function componentOf(node: IPublicModelNode | null | undefined) {
   const npm = node?.componentMeta?.npm
-  const selected =
+  return (
     [npm?.package, npm?.componentName].filter((item) => !!item).join('-') ||
     node?.componentMeta?.componentName ||
     ''
-  event.emit(`outlinePane.${type}`, {
-    selected,
-    ...rest,
-  })
+  )
 }
 
 export default class TreeTitle extends PureComponent<{
@@ -78,12 +70,10 @@ export default class TreeTitle extends PureComponent<{
     const { treeNode } = this.props
     const value = (e.target as HTMLInputElement).value || ''
     treeNode.setTitleLabel(value)
-    emitOutlineEvent(
-      this.props.treeNode.pluginContext.event,
-      'rename',
-      treeNode,
-      { value },
-    )
+    treeNode.pluginContext.events.emit('outlinePane:rename', {
+      selected: componentOf(treeNode.node),
+      value,
+    })
     this.cancelEdit()
   }
 
@@ -161,7 +151,6 @@ export default class TreeTitle extends PureComponent<{
       : []
     const isNodeParent = node.isParentalNode
     const isContainer = node.isContainerNode
-    const Extra = pluginContext.extraTitle
     const { intlNode, commonUI, config } = pluginContext
     const { Title } = commonUI
     const couldHide = availableActions.includes('hide')
@@ -233,7 +222,6 @@ export default class TreeTitle extends PureComponent<{
                 match={filterWorking && matchSelf}
                 keywords={keywords}
               />
-              {Extra && <Extra node={treeNode?.node} />}
               {node.slotFor && (
                 <Tooltip
                   title={intlNode('Slot for {prop}', {
@@ -350,10 +338,9 @@ class HideBtn extends PureComponent<
           className="tree-node-hide-btn"
           onClick={(e) => {
             e.stopPropagation()
-            emitOutlineEvent(
-              treeNode.pluginContext.event,
-              hidden ? 'show' : 'hide',
-              treeNode,
+            treeNode.pluginContext.events.emit(
+              hidden ? 'outlinePane:show' : 'outlinePane:hide',
+              { selected: componentOf(treeNode.node) },
             )
             treeNode.setHidden(!hidden)
           }}

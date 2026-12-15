@@ -9,7 +9,7 @@ import type { ProjectRuntime, ProjectStorage } from './utils/storage'
 /** The APIs of the engine whose project is designed */
 export type ProjectApis = Pick<
   IPublicModelPluginContext,
-  'material' | 'project'
+  'material' | 'plugins' | 'project'
 >
 
 export interface ProjectOptions {

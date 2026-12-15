@@ -14,7 +14,7 @@ import { Component, createRef } from 'react'
 import type { Tree } from '../controllers/tree'
 import type TreeNode from '../controllers/tree-node'
 import Insertion from './insertion'
-import TreeTitle, { emitOutlineEvent } from './tree-title'
+import TreeTitle, { componentOf } from './tree-title'
 
 /** A row of the outline: a node, or a heading grouping nodes. */
 interface OutlineRow extends TreeDataNode {
@@ -108,7 +108,7 @@ export default class TreeView extends Component<{ tree: Tree }> {
     const { node } = treeNode
     if (!canClickNode(node, e)) return
 
-    const { project, event, canvas } = this.props.tree.pluginContext
+    const { project, events, canvas } = this.props.tree.pluginContext
     const doc = project.currentDocument
     const selection = doc?.selection
     const focusNode = doc?.focusNode
@@ -125,12 +125,9 @@ export default class TreeView extends Component<{ tree: Tree }> {
     } else {
       selection?.select(id)
       const selectedNode = selection?.getNodes()?.[0]
-      const npm = selectedNode?.componentMeta?.npm
-      const selected =
-        [npm?.package, npm?.componentName].filter((item) => !!item).join('-') ||
-        selectedNode?.componentMeta?.componentName ||
-        ''
-      event.emit('outlinePane.select', { selected })
+      events.emit('outlinePane:select', {
+        selected: componentOf(selectedNode),
+      })
     }
   }
 
@@ -364,10 +361,9 @@ export default class TreeView extends Component<{ tree: Tree }> {
           onExpand={(_keys, { node, expanded }) => {
             const { treeNode } = node as OutlineRow
             if (!treeNode) return
-            emitOutlineEvent(
-              tree.pluginContext.event,
-              expanded ? 'expand' : 'collapse',
-              treeNode,
+            tree.pluginContext.events.emit(
+              expanded ? 'outlinePane:expand' : 'outlinePane:collapse',
+              { selected: componentOf(treeNode.node) },
             )
             treeNode.setExpanded(expanded)
           }}
