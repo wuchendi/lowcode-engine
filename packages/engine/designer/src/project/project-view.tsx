@@ -1,7 +1,7 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
 import { Spin } from 'antd'
 import { Component } from 'react'
-import { BuiltinSimulatorHostView } from '../builtin-simulator'
+import { CanvasView } from '../canvas'
 import type { Designer } from '../designer'
 import './project.css'
 
@@ -34,7 +34,7 @@ export class ProjectView extends Component<{ designer: Designer }> {
   render() {
     const { designer } = this.props
     const { project, projectSimulatorProps: simulatorProps } = designer
-    const Simulator = designer.simulatorComponent || BuiltinSimulatorHostView
+    const Simulator = designer.simulatorComponent || CanvasView
     const Loading = designer.config.get('loadingComponent', BuiltinLoading)
 
     return (

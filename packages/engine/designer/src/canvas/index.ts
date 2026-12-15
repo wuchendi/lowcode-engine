@@ -1,0 +1,5 @@
+export * from './canvas-view'
+export * from './controller'
+export * from './live-editing/live-editing'
+export type { CanvasProps } from './options'
+export type { LibraryItem } from './resources'

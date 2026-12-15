@@ -14,8 +14,5 @@ export default defineConfig({
   // The package's styles, compiled into one stylesheet
   css: { fileName: 'index.css' },
   // The device frames its `url()`s point at, next to the stylesheet
-  copy: [
-    'src/builtin-simulator/iphonex.png',
-    'src/builtin-simulator/iphone6.png',
-  ],
+  copy: ['src/canvas/iphonex.png', 'src/canvas/iphone6.png'],
 })

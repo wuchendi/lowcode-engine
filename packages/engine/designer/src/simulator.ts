@@ -78,7 +78,7 @@ export interface IViewport extends IScrollable {
 
 export interface DropContainer {
   container: INode
-  instance: IPublicTypeComponentInstance
+  instance: IPublicTypeComponentInstance | null
 }
 
 /**
@@ -156,8 +156,6 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
   ): Array<Element | Text> | null
 
   getDropContainer(e: ILocateEvent): DropContainer | null
-
-  postEvent(evtName: string, evtData: any): void
 
   rerender(): void
 

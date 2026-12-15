@@ -1,5 +1,5 @@
 import type {
-  BuiltinSimulatorHost,
+  CanvasController,
   IProject as InnerProject,
 } from '@cdlab996/lowcode-designer'
 import type {
@@ -20,7 +20,7 @@ import { SimulatorHost } from './simulator-host'
 const innerProjectSymbol = Symbol('innerProject')
 export class Project implements IPublicApiProject {
   private readonly [innerProjectSymbol]: InnerProject
-  private [simulatorHostSymbol]: BuiltinSimulatorHost
+  private [simulatorHostSymbol]: CanvasController
   get [projectSymbol](): InnerProject {
     return this[innerProjectSymbol]
   }
@@ -185,7 +185,7 @@ export class Project implements IPublicApiProject {
     fn: (host: IPublicApiSimulatorHost) => void,
   ): IPublicTypeDisposable {
     const offFn = this[projectSymbol].onSimulatorReady((simulator) => {
-      fn(SimulatorHost.create(simulator as BuiltinSimulatorHost)!)
+      fn(SimulatorHost.create(simulator as CanvasController)!)
     })
     return offFn
   }

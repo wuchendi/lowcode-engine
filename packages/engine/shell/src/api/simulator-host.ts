@@ -1,4 +1,4 @@
-import type { BuiltinSimulatorHost } from '@cdlab996/lowcode-designer'
+import type { CanvasController } from '@cdlab996/lowcode-designer'
 import type {
   IPublicApiSimulatorHost,
   IPublicModelNode,
@@ -8,13 +8,13 @@ import { SimulatorRender } from '../model/simulator-render'
 import { nodeSymbol, simulatorHostSymbol } from '../symbols'
 
 export class SimulatorHost implements IPublicApiSimulatorHost {
-  private readonly [simulatorHostSymbol]: BuiltinSimulatorHost
+  private readonly [simulatorHostSymbol]: CanvasController
 
-  constructor(simulator: BuiltinSimulatorHost) {
+  constructor(simulator: CanvasController) {
     this[simulatorHostSymbol] = simulator
   }
 
-  static create(host: BuiltinSimulatorHost): IPublicApiSimulatorHost | null {
+  static create(host: CanvasController): IPublicApiSimulatorHost | null {
     if (!host) return null
     return new SimulatorHost(host)
   }

@@ -15,7 +15,7 @@ that switches between them.
 
 ## What is in it
 
-- **The engine** (`packages/engine`): document model, simulator host, drag
+- **The engine** (`packages/engine`): document model, canvas, drag
   and drop, the skeleton with its panels and settings pane, the plugin
   system and the public API, also as a browser bundle
   (`window.LowCodeEngine`). Its models are reactive on `@vue/reactivity`;
@@ -51,7 +51,7 @@ Every public package is released under the same version.
 | Package                                       | Path                                  | Role                                                                                         |
 | --------------------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `@cdlab996/lowcode-engine`                    | `packages/engine/engine`              | public API (`createEngine`, `useEngine`, ...) and `dist/js/engine-core.js` (`LowCodeEngine`) |
-| `@cdlab996/lowcode-designer`                  | `packages/engine/designer`            | document model, simulator host, drag and drop, settings                                      |
+| `@cdlab996/lowcode-designer`                  | `packages/engine/designer`            | document model, canvas, drag and drop, settings                                              |
 | `@cdlab996/lowcode-engine-core`               | `packages/engine/core`                | config, events, plugins, setters, hotkeys, intl, shared widgets                              |
 | `@cdlab996/lowcode-editor-skeleton`           | `packages/engine/editor-skeleton`     | areas, panels, widgets, settings pane                                                        |
 | `@cdlab996/lowcode-shell`                     | `packages/engine/shell`               | public model layer handed to plugins                                                         |
