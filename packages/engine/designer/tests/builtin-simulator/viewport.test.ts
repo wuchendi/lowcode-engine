@@ -1,5 +1,6 @@
+import type { Container } from '@cdlab996/lowcode-shared'
 import '../fixtures/window'
-import { Editor, globalContext } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
 import Viewport from '../../src/builtin-simulator/viewport'
 import { Designer } from '../../src/designer/designer'
@@ -8,7 +9,7 @@ import type { Project } from '../../src/project/project'
 import { delay, getMockElement, getMockWindow } from '../utils'
 
 describe('Viewport', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   let project: Project
   let doc: DocumentModel
@@ -16,8 +17,7 @@ describe('Viewport', () => {
   let viewportElem: any
 
   beforeAll(() => {
-    editor = new Editor()
-    !globalContext.has(Editor) && globalContext.register(editor, Editor)
+    services = createServices()
 
     window.DOMRect = class {
       constructor(top, left, width, height) {
@@ -27,7 +27,7 @@ describe('Viewport', () => {
   })
 
   beforeEach(() => {
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
     project = designer.project
     // doc = project.createDocument(formSchema);
   })

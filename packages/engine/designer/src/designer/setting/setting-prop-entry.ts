@@ -2,7 +2,6 @@ import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiSetters,
-  IPublicModelEditor,
   IPublicModelSettingField,
   IPublicTypeFieldExtraProps,
   IPublicTypeSetValueOptions,
@@ -58,8 +57,6 @@ export interface ISettingPropEntry extends ISettingEntry {
 
 export class SettingPropEntry implements ISettingPropEntry {
   // === static properties ===
-  readonly editor: IPublicModelEditor
-
   readonly isSameComponent: boolean
 
   readonly isMultiple: boolean
@@ -121,7 +118,6 @@ export class SettingPropEntry implements ISettingPropEntry {
     this.isGroup = this.type === 'group'
 
     // copy parent static properties
-    this.editor = parent.editor
     this.nodes = parent.nodes
     this.setters = parent.setters
     this.componentMeta = parent.componentMeta
@@ -345,7 +341,7 @@ export class SettingPropEntry implements ISettingPropEntry {
   }
 
   notifyValueChange(oldValue: any, newValue: any) {
-    this.editor.eventBus.emit(GlobalEvent.Node.Prop.Change, {
+    this.designer?.events.emit(GlobalEvent.Node.Prop.Change, {
       node: this.getNode(),
       prop: this,
       oldValue,

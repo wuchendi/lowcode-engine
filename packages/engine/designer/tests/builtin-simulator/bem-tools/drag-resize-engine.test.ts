@@ -1,5 +1,6 @@
+import type { Container } from '@cdlab996/lowcode-shared'
 import '../../fixtures/window'
-import { Editor, globalContext } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { createEvent, fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import DragResizeEngine from '../../../src/builtin-simulator/bem-tools/drag-resize-engine'
@@ -9,19 +10,18 @@ import type { Project } from '../../../src/project/project'
 import formSchema from '../../fixtures/schema/form'
 
 describe('DragResizeEngine', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   let project: Project
   let doc: DocumentModel
   let resizeEngine: DragResizeEngine
 
   beforeAll(() => {
-    editor = new Editor()
-    !globalContext.has(Editor) && globalContext.register(editor, Editor)
+    services = createServices()
   })
 
   beforeEach(() => {
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
     project = designer.project
     doc = project.createDocument(formSchema)
     doc.open()

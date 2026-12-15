@@ -1,10 +1,7 @@
 import type { INode } from '@cdlab996/lowcode-designer'
-import { Designer } from '@cdlab996/lowcode-designer'
-import {
-  Editor,
-  globalContext,
-  globalLocale,
-} from '@cdlab996/lowcode-engine-core'
+import { Designer, DesignerToken } from '@cdlab996/lowcode-designer'
+import { createServices, globalLocale } from '@cdlab996/lowcode-engine-core'
+import type { Container } from '@cdlab996/lowcode-shared'
 import type {
   IPublicTypeComponentMetadata,
   IShellModelFactory,
@@ -13,7 +10,7 @@ import { act, fireEvent, render } from '@testing-library/react'
 import { Field } from '../../src/components/field'
 import { SettingsPrimaryPane } from '../../src/components/settings/settings-primary-pane'
 import { SkeletonContext } from '../../src/context'
-import { Skeleton } from '../../src/skeleton'
+import { Skeleton, SkeletonToken } from '../../src/skeleton'
 
 const i18n = (zh: string, en: string) => ({
   type: 'i18n' as const,
@@ -93,7 +90,7 @@ const metas: IPublicTypeComponentMetadata[] = [
   } as IPublicTypeComponentMetadata,
 ]
 
-let editor: Editor
+let services: Container
 let designer: Designer
 let previousLocale: string
 
@@ -105,16 +102,13 @@ beforeAll(() => {
     unobserve() {}
     disconnect() {}
   } as any
-  if (!globalContext.has('editor')) {
-    globalContext.register(new Editor(), 'editor')
-  }
 })
 
 beforeEach(() => {
   previousLocale = globalLocale.getLocale()
-  editor = new Editor()
-  designer = new Designer({ editor, shellModelFactory })
-  editor.set('designer' as any, designer)
+  services = createServices()
+  designer = new Designer({ services, shellModelFactory })
+  services.provide(DesignerToken, () => designer)
   designer.buildComponentMetasMap(metas)
 })
 
@@ -136,11 +130,11 @@ function openNode(componentName: string): INode {
 async function renderPrimaryPane(componentName: string, locale: string) {
   globalLocale.setLocale(locale)
   const node = openNode(componentName)
-  const skeleton = new Skeleton(editor)
-  editor.set('skeleton' as any, skeleton)
+  const skeleton = new Skeleton(services)
+  services.provide(SkeletonToken, () => skeleton)
   const view = render(
     <SkeletonContext.Provider value={skeleton}>
-      <SettingsPrimaryPane engineEditor={editor} />
+      <SettingsPrimaryPane designer={designer} />
     </SkeletonContext.Provider>,
   )
   await act(async () => {

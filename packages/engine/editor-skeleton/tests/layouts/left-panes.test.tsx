@@ -1,4 +1,4 @@
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, useEffect, useState } from 'react'
 import type { Root } from 'react-dom/client'
@@ -56,7 +56,7 @@ describe('left float and fixed panes', () => {
   })
 
   it('keeps the panel content mounted when it is pinned and unpinned', async () => {
-    const skeleton = new Skeleton(new Editor())
+    const skeleton = new Skeleton(createServices())
     const panel = skeleton.add({
       type: 'Panel',
       name: 'counterPanel',

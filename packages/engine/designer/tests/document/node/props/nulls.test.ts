@@ -1,5 +1,5 @@
 import '../../../fixtures/window'
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from '../../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../../src/designer/designer'
@@ -35,9 +35,8 @@ describe('null values of a page', () => {
   const button = (doc: any) => doc.getNode('button')
 
   beforeEach(() => {
-    const editor = new Editor()
-    designer = new Designer({ editor, shellModelFactory } as any)
-    editor.set('designer', designer)
+    const services = createServices()
+    designer = new Designer({ services, shellModelFactory } as any)
     project = designer.project as Project
   })
 

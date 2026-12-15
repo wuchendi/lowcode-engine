@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, globalContext } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import { reactive } from '@vue/reactivity'
 import { History } from '../../../src/document/history'
@@ -40,9 +40,7 @@ afterEach(() => {
 
 describe('History', () => {
   beforeAll(() => {
-    const editor = new Editor()
-    globalContext.register(editor, Editor)
-    globalContext.register(editor, 'editor')
+    const services = createServices()
   })
 
   it('data function & records', async () => {
@@ -349,11 +347,9 @@ describe('History', () => {
 })
 
 describe('History - errors', () => {
-  beforeAll(() => {
-    globalContext.replace(Editor, null)
-  })
+  beforeAll(() => {})
 
-  it('no editor', () => {
+  it('no document', () => {
     const history = new History<Node>(
       () => {
         const data = tree.toObject()

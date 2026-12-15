@@ -1,7 +1,6 @@
 import cloneDeep from 'lodash/cloneDeep'
 import set from 'lodash/set'
 import '../fixtures/window'
-import { Editor } from '@cdlab996/lowcode-engine-core'
 import { Designer } from '../../src/designer/designer'
 import { Project } from '../../src/project/project'
 import formSchema from '../fixtures/schema/form'
@@ -27,6 +26,8 @@ vi.mock('../../src/designer/designer', () => {
         },
         createSettingEntry: mockCreateSettingEntry,
         postEvent() {},
+        config: { get() {} },
+        events: { on() {}, off() {}, emit() {} },
       }
     }),
   }
@@ -35,7 +36,6 @@ vi.mock('../../src/designer/designer', () => {
 let designer = null
 beforeAll(() => {
   designer = new Designer({})
-  designer.editor = new Editor()
 })
 
 describe('node model built from schema', () => {

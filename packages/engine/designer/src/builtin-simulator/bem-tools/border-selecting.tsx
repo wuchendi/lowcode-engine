@@ -1,4 +1,4 @@
-import { engineConfig, intl } from '@cdlab996/lowcode-engine-core'
+import { intl } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicTypeActionContentObject } from '@cdlab996/lowcode-types'
 import {
@@ -50,7 +50,9 @@ export class BorderSelectingInstance extends Component<{
     })
 
     const { hideSelectTools } = observed.node.componentMeta.advanced
-    const hideComponentAction = engineConfig.get('hideComponentAction')
+    const hideComponentAction = observed.node.document.designer.config.get(
+      'hideComponentAction',
+    )
 
     if (hideSelectTools) {
       return null
@@ -147,7 +149,7 @@ function createAction(
           className="lc-borders-action"
           onClick={() => {
             action && action(node.internalToShellNode()!)
-            const editor = node.document?.designer.editor
+            const events = node.document?.designer.events
             const npm = node?.componentMeta?.npm
             const selected =
               [npm?.package, npm?.componentName]
@@ -155,7 +157,7 @@ function createAction(
                 .join('-') ||
               node?.componentMeta?.componentName ||
               ''
-            editor?.eventBus.emit('designer.border.action', {
+            events?.emit('designer.border.action', {
               name: key,
               selected,
             })

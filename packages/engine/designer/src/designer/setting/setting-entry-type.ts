@@ -1,7 +1,4 @@
-import type {
-  IPublicApiSetters,
-  IPublicModelEditor,
-} from '@cdlab996/lowcode-types'
+import type { IPublicApiSetters } from '@cdlab996/lowcode-types'
 import type { INode } from '../../document'
 import type { IDesigner } from '../designer'
 import type { ISettingField } from './setting-field'
@@ -25,11 +22,6 @@ export interface ISettingEntry {
    * Multiple
    */
   readonly isMultiple: boolean
-
-  /**
-   * Editor reference
-   */
-  readonly editor: IPublicModelEditor
 
   readonly setters: IPublicApiSetters
 

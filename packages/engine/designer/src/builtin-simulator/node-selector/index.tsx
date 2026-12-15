@@ -69,13 +69,13 @@ export default class InstanceNodeSelector extends React.Component<
 
     if (canClick && typeof node.select === 'function') {
       node.select()
-      const editor = node.document?.designer.editor
+      const events = node.document?.designer.events
       const npm = node?.componentMeta?.npm
       const selected =
         [npm?.package, npm?.componentName].filter((item) => !!item).join('-') ||
         node?.componentMeta?.componentName ||
         ''
-      editor?.eventBus.emit('designer.border.action', {
+      events?.emit('designer.border.action', {
         name: 'select',
         selected,
       })

@@ -149,33 +149,24 @@ export class Skeleton implements IPublicApiSkeleton {
   onShowPanel(
     listener: (paneName: string, panel: IPublicModelSkeletonItem) => void,
   ): IPublicTypeDisposable {
-    const { editor } = this[skeletonSymbol]
-    return editor.eventBus.on(
-      SkeletonEvents.PANEL_SHOW,
-      (name: any, panel: any) => {
-        listener(name, new SkeletonItem(panel))
-      },
-    )
+    const { events } = this[skeletonSymbol]
+    return events.on(SkeletonEvents.PANEL_SHOW, (name: any, panel: any) => {
+      listener(name, new SkeletonItem(panel))
+    })
   }
 
   onDisableWidget(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { editor } = this[skeletonSymbol]
-    return editor.eventBus.on(
-      SkeletonEvents.WIDGET_DISABLE,
-      (name: any, panel: any) => {
-        listener(name, new SkeletonItem(panel))
-      },
-    )
+    const { events } = this[skeletonSymbol]
+    return events.on(SkeletonEvents.WIDGET_DISABLE, (name: any, panel: any) => {
+      listener(name, new SkeletonItem(panel))
+    })
   }
 
   onEnableWidget(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { editor } = this[skeletonSymbol]
-    return editor.eventBus.on(
-      SkeletonEvents.WIDGET_ENABLE,
-      (name: any, panel: any) => {
-        listener(name, new SkeletonItem(panel))
-      },
-    )
+    const { events } = this[skeletonSymbol]
+    return events.on(SkeletonEvents.WIDGET_ENABLE, (name: any, panel: any) => {
+      listener(name, new SkeletonItem(panel))
+    })
   }
 
   /**
@@ -184,13 +175,10 @@ export class Skeleton implements IPublicApiSkeleton {
    * @returns
    */
   onHidePanel(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { editor } = this[skeletonSymbol]
-    return editor.eventBus.on(
-      SkeletonEvents.PANEL_HIDE,
-      (name: any, panel: any) => {
-        listener(name, new SkeletonItem(panel))
-      },
-    )
+    const { events } = this[skeletonSymbol]
+    return events.on(SkeletonEvents.PANEL_HIDE, (name: any, panel: any) => {
+      listener(name, new SkeletonItem(panel))
+    })
   }
 
   /**
@@ -199,13 +187,10 @@ export class Skeleton implements IPublicApiSkeleton {
    * @returns
    */
   onShowWidget(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { editor } = this[skeletonSymbol]
-    return editor.eventBus.on(
-      SkeletonEvents.WIDGET_SHOW,
-      (name: any, panel: any) => {
-        listener(name, new SkeletonItem(panel))
-      },
-    )
+    const { events } = this[skeletonSymbol]
+    return events.on(SkeletonEvents.WIDGET_SHOW, (name: any, panel: any) => {
+      listener(name, new SkeletonItem(panel))
+    })
   }
 
   /**
@@ -214,13 +199,10 @@ export class Skeleton implements IPublicApiSkeleton {
    * @returns
    */
   onHideWidget(listener: (...args: any[]) => void): IPublicTypeDisposable {
-    const { editor } = this[skeletonSymbol]
-    return editor.eventBus.on(
-      SkeletonEvents.WIDGET_HIDE,
-      (name: any, panel: any) => {
-        listener(name, new SkeletonItem(panel))
-      },
-    )
+    const { events } = this[skeletonSymbol]
+    return events.on(SkeletonEvents.WIDGET_HIDE, (name: any, panel: any) => {
+      listener(name, new SkeletonItem(panel))
+    })
   }
 
   registerConfigTransducer(

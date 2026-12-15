@@ -1,16 +1,10 @@
-import type {
-  ILowCodePluginContextApiAssembler,
-  ILowCodePluginContextPrivate,
-} from '@cdlab996/lowcode-engine-core'
-import { LowCodePluginManager } from '@cdlab996/lowcode-engine-core'
-import type { IPublicTypePluginMeta } from './../../../../lib/packages/types/src/shell/type/plugin-meta.d'
 import '../fixtures/window'
 import {
-  Editor,
-  globalContext,
-  Hotkey as InnerHotkey,
-  Setters as InnerSetters,
+  createServices,
+  EventsToken,
+  PluginContextToken,
 } from '@cdlab996/lowcode-engine-core'
+import type { Container } from '@cdlab996/lowcode-shared'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
 import { AssetType } from '@cdlab996/lowcode-utils'
 import { fireEvent } from '@testing-library/react'
@@ -24,36 +18,19 @@ import formSchema from '../fixtures/schema/form'
 import { getMockDocument, getMockEvent, getMockWindow } from '../utils'
 
 describe('BuiltinSimulatorHost', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   let project: Project
   let doc: DocumentModel
   let host: BuiltinSimulatorHost
 
   beforeAll(() => {
-    editor = new Editor()
-    const pluginContextApiAssembler: ILowCodePluginContextApiAssembler = {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      assembleApis: (
-        context: ILowCodePluginContextPrivate,
-        pluginName: string,
-        meta: IPublicTypePluginMeta,
-      ) => {
-        context.project = project
-        const eventPrefix = meta?.eventPrefix || 'common'
-      },
-    }
-    const innerPlugins = new LowCodePluginManager(pluginContextApiAssembler)
-    // The host mounts the skeleton's focus tracker on the canvas window
-    editor.set('skeleton' as any, { focusTracker: { mount() {} } })
-    editor.set('innerHotkey', new InnerHotkey())
-    editor.set('setters', new InnerSetters())
-    editor.set('innerPlugins' as any, innerPlugins)
-    !globalContext.has(Editor) && globalContext.register(editor, Editor)
+    services = createServices()
+    services.provide(PluginContextToken, () => ({ project }) as any)
   })
 
   beforeEach(() => {
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
     project = designer.project
     designer.createComponentMeta(pageMetadata)
     doc = project.createDocument(formSchema)
@@ -460,7 +437,9 @@ describe('BuiltinSimulatorHost', () => {
       const node = doc.getNode('node_k1ow3cbd')
       host.getNodeInstanceFromElement = () => ({ node }) as any
       const selectMockFn = vi.fn()
-      editor.eventBus.on('designer.builtinSimulator.select', selectMockFn)
+      services
+        .get(EventsToken)
+        .on('designer.builtinSimulator.select', selectMockFn)
       host.setupDragAndClick()
 
       const { body } = contentDocument
@@ -483,7 +462,9 @@ describe('BuiltinSimulatorHost', () => {
 
       expect(doc.selection.selected).toEqual(['node_k1ow3cbd'])
       expect(selectMockFn).toHaveBeenCalledWith({ selected: 'PageHeader' })
-      editor.eventBus.off('designer.builtinSimulator.select', selectMockFn)
+      services
+        .get(EventsToken)
+        .off('designer.builtinSimulator.select', selectMockFn)
     })
     it('setupContextMenu', async () => {
       const mockDocument = getMockDocument()
@@ -521,7 +502,7 @@ describe('BuiltinSimulatorHost', () => {
         }
       }
       const mockFn = vi.fn()
-      host.designer.editor.on('designer.builtinSimulator.contextmenu', mockFn)
+      host.designer.events.on('designer.builtinSimulator.contextmenu', mockFn)
       fireEvent.contextMenu(document, {})
       // TODO:
       // expect(mockFn).toHaveBeenCalledWith({ selected: 'Button' });

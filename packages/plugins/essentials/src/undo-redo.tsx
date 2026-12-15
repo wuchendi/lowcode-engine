@@ -3,28 +3,23 @@ import { project } from '@cdlab996/lowcode-engine'
 import type {
   IPublicModelPluginContext,
   IPublicTypeDisposable,
-  PluginProps,
 } from '@cdlab996/lowcode-types'
 import { Button, Space, Tooltip } from 'antd'
 import React, { PureComponent } from 'react'
 import { intl } from './locale'
-
-export interface IProps extends PluginProps {
-  logo?: string
-}
 
 export interface IState {
   undoEnable: boolean
   redoEnable: boolean
 }
 
-class UndoRedo extends PureComponent<IProps, IState> {
+class UndoRedo extends PureComponent<object, IState> {
   static displayName = 'LowcodeUndoRedo'
 
   private history: any
   private changeDocumentDispose?: IPublicTypeDisposable
   private changeStateDispose?: IPublicTypeDisposable
-  constructor(props: any) {
+  constructor(props: object) {
     super(props)
     this.state = {
       undoEnable: false,

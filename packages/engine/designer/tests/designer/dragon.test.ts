@@ -1,5 +1,6 @@
+import type { Container } from '@cdlab996/lowcode-shared'
 import '../fixtures/window'
-import { Editor, globalContext } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/modules/shell-model-factory'
@@ -17,19 +18,18 @@ import type { Project } from '../../src/project/project'
 import formSchema from '../fixtures/schema/form'
 
 describe('Dragon', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   let project: Project
   let doc: DocumentModel
   let dragon: Dragon
 
   beforeAll(() => {
-    editor = new Editor()
-    !globalContext.has(Editor) && globalContext.register(editor, Editor)
+    services = createServices()
   })
 
   beforeEach(() => {
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
     project = designer.project
     doc = project.createDocument(formSchema)
     dragon = new Dragon(designer)
@@ -376,7 +376,7 @@ describe('Dragon', () => {
 })
 
 describe('the end of a drag', () => {
-  const editor = new Editor()
+  const services = createServices()
   let designer: Designer
   let doc: DocumentModel
   let dragon: Dragon
@@ -404,8 +404,7 @@ describe('the end of a drag', () => {
   const buttons = () => schema().split('"Button"').length
 
   beforeEach(() => {
-    if (!globalContext.has(Editor)) globalContext.register(editor, Editor)
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
     doc = designer.project.createDocument(formSchema)
     dragon = designer.dragon
     dragend = vi.fn()

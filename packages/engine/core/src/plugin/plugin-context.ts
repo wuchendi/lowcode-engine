@@ -18,7 +18,7 @@ import type {
   IPublicTypePluginDeclaration,
   IPublicTypePreferenceValueType,
 } from '@cdlab996/lowcode-types'
-import { engineConfig } from '../config'
+import type { EngineConfig } from '../config'
 import { createModuleEventBus } from '../event-bus'
 import type {
   ILowCodePluginContextApiAssembler,
@@ -48,14 +48,13 @@ export default class PluginContext
 
   constructor(
     options: IPluginContextOptions,
+    config: EngineConfig,
     contextApiAssembler: ILowCodePluginContextApiAssembler,
   ) {
     const { pluginName = 'anonymous', meta = {} } = options
     contextApiAssembler.assembleApis(this, pluginName, meta)
     this.pluginEvent = createModuleEventBus(pluginName, 200)
-    const enhancePluginContextHook = engineConfig.get(
-      'enhancePluginContextHook',
-    )
+    const enhancePluginContextHook = config.get('enhancePluginContextHook')
     if (enhancePluginContextHook) {
       enhancePluginContextHook(this)
     }

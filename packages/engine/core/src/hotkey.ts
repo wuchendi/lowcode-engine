@@ -6,8 +6,6 @@ import type {
   IPublicTypeHotkeyCallbacks,
 } from '@cdlab996/lowcode-types'
 import { isEqual } from 'lodash'
-import { globalContext } from './di'
-import type { IEditor } from './editor'
 
 interface KeyMap {
   [key: number]: string
@@ -329,28 +327,12 @@ function fireCallback(
   callback: IPublicTypeHotkeyCallback,
   e: KeyboardEvent,
   combo?: string,
-  sequence?: string,
 ): void {
   try {
-    const editor = globalContext.get<IEditor>('editor')
-    const designer = editor?.get('designer')
-    const node = designer?.currentSelection?.getNodes()?.[0]
-    const npm = node?.componentMeta?.npm
-    const selected =
-      [npm?.package, npm?.componentName].filter((item) => !!item).join('-') ||
-      node?.componentMeta?.componentName ||
-      ''
     if (callback(e, combo) === false) {
       e.preventDefault()
       e.stopPropagation()
     }
-    editor?.eventBus.emit('hotkey.callback.call', {
-      callback,
-      e,
-      combo,
-      sequence,
-      selected,
-    })
   } catch (err) {
     console.error((err as Error).message)
   }
@@ -374,10 +356,6 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
   private nextExpectedAction: boolean | string = false
 
   private isActivate = true
-
-  constructor(readonly viewName: string = 'global') {
-    this.mount(window)
-  }
 
   activate(activate: boolean): void {
     this.isActivate = activate
@@ -567,12 +545,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
 
         // keep a list of which sequences were matches for later
         doNotReset[callbacks[i].seq || ''] = 1
-        fireCallback(
-          callbacks[i].callback,
-          e,
-          callbacks[i].combo,
-          callbacks[i].seq,
-        )
+        fireCallback(callbacks[i].callback, e, callbacks[i].combo)
         continue
       }
 

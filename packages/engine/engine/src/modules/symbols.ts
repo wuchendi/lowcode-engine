@@ -1,7 +1,6 @@
 import {
   designerSymbol,
   documentSymbol,
-  editorSymbol,
   nodeChildrenSymbol,
   nodeSymbol,
   projectSymbol,
@@ -20,7 +19,6 @@ export default {
   nodeSymbol,
   nodeChildrenSymbol,
   skeletonSymbol,
-  editorSymbol,
   designerSymbol,
   settingPropEntrySymbol: settingFieldSymbol,
   settingTopEntrySymbol,

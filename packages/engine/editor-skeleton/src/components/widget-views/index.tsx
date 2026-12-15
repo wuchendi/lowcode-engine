@@ -141,9 +141,9 @@ export class TitledPanelView extends Component<{
     if (!panel.inited) {
       return null
     }
-    const editor = panel.skeleton.editor
+    const { events } = panel.skeleton
     const panelName = area ? `${area}-${panel.name}` : panel.name
-    editor?.eventBus.emit('skeleton.panel.toggle', {
+    events.emit('skeleton.panel.toggle', {
       name: panelName || '',
       status: panel.visible ? 'show' : 'hide',
     })
@@ -199,9 +199,9 @@ export class PanelView extends Component<{
     if (!panel.inited) {
       return null
     }
-    const editor = panel.skeleton.editor
+    const { events } = panel.skeleton
     const panelName = area ? `${area}-${panel.name}` : panel.name
-    editor?.eventBus.emit('skeleton.panel.toggle', {
+    events.emit('skeleton.panel.toggle', {
       name: panelName || '',
       status: panel.visible ? 'show' : 'hide',
     })

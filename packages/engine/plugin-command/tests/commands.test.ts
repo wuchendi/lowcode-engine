@@ -2,7 +2,8 @@ import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
 import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-engine-core'
 import {
-  Editor,
+  createServices,
+  EngineConfig,
   Command as InnerCommand,
   LowCodePluginManager,
 } from '@cdlab996/lowcode-engine-core'
@@ -49,8 +50,8 @@ const pageSchema = {
  * one shell Command per plugin over a shared command registry.
  */
 async function setup() {
-  const editor = new Editor()
-  const designer = new Designer({ editor, shellModelFactory } as any)
+  const services = createServices()
+  const designer = new Designer({ services, shellModelFactory } as any)
   designer.createComponentMeta({
     componentName: 'Div',
     configure: { component: { isContainer: true } },
@@ -60,7 +61,7 @@ async function setup() {
   const innerCommand = new InnerCommand()
   const project = new Project(designer.project)
   let plugins: Plugins
-  const manager = new LowCodePluginManager({
+  const manager = new LowCodePluginManager(new EngineConfig(), {
     assembleApis(
       context: ILowCodePluginContextPrivate,
       _pluginName: string,

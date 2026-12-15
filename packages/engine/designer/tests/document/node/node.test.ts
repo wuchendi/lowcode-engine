@@ -1,10 +1,7 @@
+import type { Container } from '@cdlab996/lowcode-shared'
 // @ts-nocheck
 import '../../fixtures/window'
-import {
-  Editor,
-  globalContext,
-  Setters as InnerSetters,
-} from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { isNode } from '@cdlab996/lowcode-utils'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
@@ -23,24 +20,22 @@ import formMetadata from '../../fixtures/component-metadata/form'
 import formSchema from '../../fixtures/schema/form'
 
 describe('Node methods', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   let project: Project
   let doc: DocumentModel
 
   beforeEach(() => {
-    editor = new Editor()
-    designer = new Designer({ editor, shellModelFactory })
+    services = createServices()
+    designer = new Designer({ services, shellModelFactory })
     project = designer.project
     doc = new DocumentModel(project, formSchema)
-    editor.set('setters', new InnerSetters())
-    !globalContext.has(Editor) && globalContext.register(editor, Editor)
   })
 
   afterEach(() => {
     project.unload()
     designer.purge()
-    editor = null
+    services = null
     designer = null
     project = null
   })

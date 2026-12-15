@@ -81,7 +81,7 @@ export class BorderContainer extends Component<
   componentDidMount() {
     const { host } = this.props
 
-    host.designer.editor.eventBus.on(
+    host.designer.events.on(
       'designer.dropLocation.change',
       (loc: DropLocation) => {
         let { target } = this.state

@@ -679,6 +679,9 @@ importers:
       '@cdlab996/lowcode-plugin-outline-pane':
         specifier: workspace:*
         version: link:../plugin-outline-pane
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
       '@cdlab996/lowcode-shell':
         specifier: workspace:*
         version: link:../shell
@@ -827,6 +830,9 @@ importers:
       '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
         version: link:../core
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types

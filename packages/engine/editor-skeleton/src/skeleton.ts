@@ -1,14 +1,21 @@
-import type { IEditor } from '@cdlab996/lowcode-engine-core'
-import { engineConfig, FocusTracker } from '@cdlab996/lowcode-engine-core'
 import type {
-  EditorConfig,
+  EngineConfig,
+  EventBus,
+  FocusTracker,
+} from '@cdlab996/lowcode-engine-core'
+import {
+  ConfigToken,
+  EventsToken,
+  FocusToken,
+} from '@cdlab996/lowcode-engine-core'
+import type { Container } from '@cdlab996/lowcode-shared'
+import { createToken } from '@cdlab996/lowcode-shared'
+import type {
   IPublicApiSkeleton,
   IPublicTypeConfigTransducer,
   IPublicTypePanelConfig,
   IPublicTypeSkeletonConfig,
   IPublicTypeWidgetBaseConfig,
-  IPublicTypeWidgetConfigArea,
-  PluginClassSet,
 } from '@cdlab996/lowcode-types'
 import { isPlainObject, Logger, uniqueId } from '@cdlab996/lowcode-utils'
 import { Divider } from 'antd'
@@ -50,6 +57,8 @@ export enum SkeletonEvents {
 }
 
 export interface ISkeleton extends Skeleton {}
+
+export const SkeletonToken = createToken<Skeleton>('skeleton')
 
 export class Skeleton
   implements
@@ -108,12 +117,16 @@ export class Skeleton
 
   readonly widgets: IWidget[] = []
 
-  readonly focusTracker = new FocusTracker()
+  readonly config: EngineConfig
 
-  constructor(
-    readonly editor: IEditor,
-    readonly viewName: string = 'global',
-  ) {
+  readonly events: EventBus
+
+  readonly focusTracker: FocusTracker
+
+  constructor(readonly services: Container) {
+    this.config = services.get(ConfigToken)
+    this.events = services.get(EventsToken)
+    this.focusTracker = services.get(FocusToken)
     this.leftArea = new Area(
       this,
       'leftArea',
@@ -222,7 +235,6 @@ export class Skeleton
       return new Stage(this, config)
     })
 
-    this.setupPlugins()
     this.setupEvents()
     this.focusTracker.mount(window)
   }
@@ -234,13 +246,13 @@ export class Skeleton
    */
   setupEvents() {
     // adjust pinned status when panel shown
-    this.editor.eventBus.on(SkeletonEvents.PANEL_SHOW, (panelName, panel) => {
+    this.events.on(SkeletonEvents.PANEL_SHOW, (panelName, panel) => {
       const panelNameKey = `${panelName}-pinned-status-isFloat`
-      const isInFloatAreaPreferenceExists = engineConfig
+      const isInFloatAreaPreferenceExists = this.config
         .getPreference()
         ?.contains(panelNameKey, 'skeleton')
       if (isInFloatAreaPreferenceExists) {
-        const isInFloatAreaFromPreference = engineConfig
+        const isInFloatAreaFromPreference = this.config
           .getPreference()
           ?.get(panelNameKey, 'skeleton')
         const isCurrentInFloatArea = panel?.isChildOfFloatArea()
@@ -268,72 +280,13 @@ export class Skeleton
       this.leftFloatArea.add(panel)
       this.leftFloatArea.container.active(panel)
     }
-    engineConfig
+    this.config
       .getPreference()
       .set(`${panel.name}-pinned-status-isFloat`, !isFloat, 'skeleton')
   }
 
-  buildFromConfig(config?: EditorConfig, components: PluginClassSet = {}) {
-    if (config) {
-      this.editor.init(config, components)
-    }
-    this.setupPlugins()
-  }
-
-  private setupPlugins() {
-    const { config, components = {} } = this.editor
-    if (!config) {
-      return
-    }
-
-    const { plugins } = config
-    if (!plugins) {
-      return
-    }
-    Object.keys(plugins).forEach((area) => {
-      plugins[area].forEach((item) => {
-        const { pluginKey, type, props = {}, pluginProps } = item
-        const config: IPublicTypeWidgetBaseConfig = {
-          area: area as IPublicTypeWidgetConfigArea,
-          type: 'Widget',
-          name: pluginKey,
-          contentProps: pluginProps,
-        }
-        const {
-          dialogProps,
-          balloonProps,
-          panelProps,
-          linkProps,
-          ...restProps
-        } = props
-        config.props = restProps
-        if (dialogProps) {
-          config.dialogProps = dialogProps
-        }
-        if (balloonProps) {
-          config.balloonProps = balloonProps
-        }
-        if (panelProps) {
-          config.panelProps = panelProps
-        }
-        if (linkProps) {
-          config.linkProps = linkProps
-        }
-        if (type === 'TabPanel') {
-          config.type = 'Panel'
-        } else if (/Icon$/.test(type)) {
-          config.type = type.replace('Icon', 'Dock')
-        }
-        if (pluginKey in components) {
-          config.content = components[pluginKey]
-        }
-        this.add(config)
-      })
-    })
-  }
-
   postEvent(event: SkeletonEvents, ...args: any[]) {
-    this.editor.eventBus.emit(event, ...args)
+    this.events.emit(event, ...args)
   }
 
   createWidget(config: IPublicTypeWidgetBaseConfig | IWidget) {

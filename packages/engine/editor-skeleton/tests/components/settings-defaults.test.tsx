@@ -3,14 +3,16 @@
  * setters and the history of the real engine.
  */
 import type { Designer } from '@cdlab996/lowcode-designer'
-import {
-  engineConfig,
-  globalContext,
-  globalLocale,
-} from '@cdlab996/lowcode-engine-core'
+import { globalLocale } from '@cdlab996/lowcode-engine-core'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { act } from 'react'
-import { setters } from '../../../engine/src/engine-core'
+import {
+  config,
+  material,
+  setters,
+  skeleton,
+} from '../../../engine/src/engine-core'
+import { designerSymbol, skeletonSymbol } from '../../../shell/src/symbols'
 import { SettingsPane } from '../../src/components/settings/settings-pane'
 import { SkeletonContext } from '../../src/context'
 
@@ -195,14 +197,14 @@ beforeAll(() => {
   Element.prototype.scrollIntoView ??= () => {}
   globalLocale.setLocale('en-US')
   setters.registerSetter(ext.setters as any)
-  designer = globalContext.get('editor').get('designer')
+  designer = (material as any)[designerSymbol]
 })
 
 afterEach(() => {
   cleanup()
   document.body.innerHTML = ''
   editors.length = 0
-  engineConfig.set('supportVariableGlobally', false)
+  config.set('supportVariableGlobally', false)
 })
 
 /** Shows fields of a node holding `values`. */
@@ -227,9 +229,7 @@ async function open(names: string[], values: object = {}) {
   const changed = vi.fn()
   node.onPropChange(changed)
   const view = render(
-    <SkeletonContext.Provider
-      value={globalContext.get('editor').get('skeleton')}
-    >
+    <SkeletonContext.Provider value={(skeleton as any)[skeletonSymbol]}>
       <SettingsPane target={node.settingEntry} />
     </SkeletonContext.Provider>,
   )
@@ -273,7 +273,7 @@ describe('looking at the settings', () => {
       [name, true],
     ]),
   )('writes nothing: %s (variables everywhere: %s)', async (name, globally) => {
-    engineConfig.set('supportVariableGlobally', globally)
+    config.set('supportVariableGlobally', globally)
     const expectUnchanged = await open([name as string])
     expectUnchanged()
   })
@@ -328,7 +328,7 @@ describe('looking at the settings', () => {
 describe.each([false, true])(
   'defaults (variables everywhere: %s)',
   (globally) => {
-    beforeEach(() => engineConfig.set('supportVariableGlobally', globally))
+    beforeEach(() => config.set('supportVariableGlobally', globally))
 
     it.each([
       ['string', () => values('input')[0], 'text'],
@@ -455,7 +455,7 @@ describe.each([false, true])(
 describe.each([false, true])(
   'emptying (variables everywhere: %s)',
   (globally) => {
-    beforeEach(() => engineConfig.set('supportVariableGlobally', globally))
+    beforeEach(() => config.set('supportVariableGlobally', globally))
 
     it.each([
       ['string', 'input', 'text', 'new'],

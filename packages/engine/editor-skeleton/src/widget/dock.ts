@@ -1,4 +1,3 @@
-import { getEvent } from '@cdlab996/lowcode-engine-core'
 import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
 import type { ReactNode } from 'react'
@@ -50,7 +49,6 @@ export class Dock implements IWidget {
       this._body = createContent(content, {
         ...contentProps,
         config: this.config,
-        editor: getEvent(this.skeleton.editor),
       })
     } else {
       this._body = createElement(DockView, props)

@@ -1,9 +1,11 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import {
   createModuleEventBus,
-  engineConfig,
+  FocusToken,
   getPublicPath,
   globalLocale,
+  HotkeyToken,
+  TransactionsToken,
 } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelNode,
@@ -31,7 +33,6 @@ import {
   isElement,
   isFormEvent,
   isLocationData,
-  transactionManager,
 } from '@cdlab996/lowcode-utils'
 import {
   computed,
@@ -218,23 +219,23 @@ export class BuiltinSimulatorHost
   }
 
   get thisRequiredInJSE(): boolean {
-    return engineConfig.get('thisRequiredInJSE') ?? true
+    return this.designer.config.get('thisRequiredInJSE') ?? true
   }
 
   get enableStrictNotFoundMode(): any {
-    return engineConfig.get('enableStrictNotFoundMode') ?? false
+    return this.designer.config.get('enableStrictNotFoundMode') ?? false
   }
 
   get notFoundComponent(): any {
-    return engineConfig.get('notFoundComponent') ?? null
+    return this.designer.config.get('notFoundComponent') ?? null
   }
 
   get faultComponent(): any {
-    return engineConfig.get('faultComponent') ?? null
+    return this.designer.config.get('faultComponent') ?? null
   }
 
   get faultComponentMap(): any {
-    return engineConfig.get('faultComponentMap') ?? null
+    return this.designer.config.get('faultComponentMap') ?? null
   }
 
   private readonly _componentsAsset = computed((): Asset | undefined => {
@@ -340,8 +341,8 @@ export class BuiltinSimulatorHost
     this.project = project
     this.designer = designer
     this.scroller = this.designer.createScroller(this.viewport)
-    this.autoRender = !engineConfig.get('disableAutoRender', false)
-    this._appHelper.value = engineConfig.get('appHelper')
+    this.autoRender = !this.designer.config.get('disableAutoRender', false)
+    this._appHelper.value = this.designer.config.get('appHelper')
     this.componentsConsumer = new ResourceConsumer<Asset | undefined>(
       () => this.componentsAsset,
     )
@@ -351,19 +352,20 @@ export class BuiltinSimulatorHost
       }
     })
 
-    engineConfig.onGot('appHelper', (data) => {
+    this.designer.config.onGot('appHelper', (data) => {
       // Fires the injectionConsumer.consume callback after appHelper is changed via config.set
       this._appHelper.value = data
     })
 
     this.i18nConsumer = new ResourceConsumer(() => this.project.i18n)
 
-    transactionManager.onStartTransaction(() => {
+    const transactions = this.designer.services.get(TransactionsToken)
+    transactions.onStartTransaction(() => {
       this.stopAutoRepaintNode()
     }, IPublicEnumTransitionType.REPAINT)
     // Avoid multiple rerenders when transaction is called in batches
     const rerender = debounce(this.rerender.bind(this), 28)
-    transactionManager.onEndTransaction(() => {
+    transactions.onEndTransaction(() => {
       rerender()
       this.enableAutoRepaintNode()
     }, IPublicEnumTransitionType.REPAINT)
@@ -395,8 +397,8 @@ export class BuiltinSimulatorHost
   get(key: string): any {
     if (key === 'device') {
       return (
-        this.designer?.editor
-          ?.get('deviceMapper')
+        this.designer.config
+          .get('deviceMapper')
           ?.transform?.(this._props.value.device) || this._props.value.device
       )
     }
@@ -559,10 +561,9 @@ export class BuiltinSimulatorHost
     this.setupEvents()
 
     // bind hotkey & clipboard
-    const hotkey = this.designer.editor.get('innerHotkey')
-    hotkey.mount(this._contentWindow.value)
-    const innerSkeleton = this.designer.editor.get('skeleton')
-    innerSkeleton.focusTracker.mount(this._contentWindow.value)
+    const { services } = this.designer
+    services.get(HotkeyToken).mount(this._contentWindow.value)
+    services.get(FocusToken).mount(this._contentWindow.value)
     clipboard.injectCopyPaster(this._contentDocument.value)
 
     // TODO: dispose the bindings
@@ -715,7 +716,7 @@ export class BuiltinSimulatorHost
               }
 
               // dirty code should refector
-              const editor = this.designer?.editor
+              const events = this.designer.events
               const npm = node?.componentMeta?.npm
               const selected =
                 [npm?.package, npm?.componentName]
@@ -723,7 +724,7 @@ export class BuiltinSimulatorHost
                   .join('-') ||
                 node?.componentMeta?.componentName ||
                 ''
-              editor?.eventBus.emit('designer.builtinSimulator.select', {
+              events.emit('designer.builtinSimulator.select', {
                 selected,
               })
             }
@@ -779,7 +780,7 @@ export class BuiltinSimulatorHost
         this._iframe?.dispatchEvent(x)
         const target = e.target as Element | null
 
-        const customizeIgnoreSelectors = engineConfig.get(
+        const customizeIgnoreSelectors = this.designer.config.get(
           'customizeIgnoreSelectors',
         )
         // TODO: need more elegant solution to ignore click events of components in designer
@@ -841,7 +842,10 @@ export class BuiltinSimulatorHost
         detecting.capture(null)
       }
       if (
-        !engineConfig.get('enableMouseEventPropagationInCanvas', false) ||
+        !this.designer.config.get(
+          'enableMouseEventPropagationInCanvas',
+          false,
+        ) ||
         dragon.dragging
       ) {
         e.stopPropagation()
@@ -860,7 +864,10 @@ export class BuiltinSimulatorHost
       'mousemove',
       (e: Event) => {
         if (
-          !engineConfig.get('enableMouseEventPropagationInCanvas', false) ||
+          !this.designer.config.get(
+            'enableMouseEventPropagationInCanvas',
+            false,
+          ) ||
           dragon.dragging
         ) {
           e.stopPropagation()
@@ -947,16 +954,16 @@ export class BuiltinSimulatorHost
     doc.addEventListener('contextmenu', (e: MouseEvent) => {
       const targetElement = e.target as HTMLElement
       const nodeInst = this.getNodeInstanceFromElement(targetElement)
-      const editor = this.designer?.editor
+      const events = this.designer.events
       if (!nodeInst) {
-        editor?.eventBus.emit('designer.builtinSimulator.contextmenu', {
+        events.emit('designer.builtinSimulator.contextmenu', {
           originalEvent: e,
         })
         return
       }
       const node = nodeInst.node || this.project.currentDocument?.focusNode
       if (!node) {
-        editor?.eventBus.emit('designer.builtinSimulator.contextmenu', {
+        events.emit('designer.builtinSimulator.contextmenu', {
           originalEvent: e,
         })
         return
@@ -968,7 +975,7 @@ export class BuiltinSimulatorHost
         [npm?.package, npm?.componentName].filter((item) => !!item).join('-') ||
         node?.componentMeta?.componentName ||
         ''
-      editor?.eventBus.emit('designer.builtinSimulator.contextmenu', {
+      events.emit('designer.builtinSimulator.contextmenu', {
         selected,
         ...nodeInst,
         instanceRect: this.computeComponentInstanceRect(nodeInst.instance),

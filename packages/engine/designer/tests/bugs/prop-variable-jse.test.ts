@@ -1,4 +1,5 @@
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
+import type { Container } from '@cdlab996/lowcode-shared'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { isPlainObject } from '@cdlab996/lowcode-utils'
 import '../fixtures/window'
@@ -39,14 +40,14 @@ function upgradePropsReducer(props: any): any {
 }
 
 describe('Variable prop to JSExpression', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   let project: Project
   let doc: DocumentModel
 
   it('a propsReducer turns a variable prop value into a JSExpression', () => {
-    editor = new Editor()
-    designer = new Designer({ editor, shellModelFactory })
+    services = createServices()
+    designer = new Designer({ services, shellModelFactory })
     designer.addPropsReducer(
       upgradePropsReducer,
       IPublicEnumTransformStage.Upgrade,

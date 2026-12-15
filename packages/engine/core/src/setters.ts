@@ -27,8 +27,6 @@ export class Setters implements ISetters {
     }
   >()
 
-  constructor(readonly viewName: string = 'global') {}
-
   getSetter = (type: string): IPublicTypeRegisteredSetter | null => {
     return this.settersMap.get(type) || null
   }

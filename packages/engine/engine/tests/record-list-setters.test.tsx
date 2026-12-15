@@ -3,16 +3,13 @@
  * history, the settings pane and its popups.
  */
 import type { Designer } from '@cdlab996/lowcode-designer'
-import {
-  engineConfig,
-  globalContext,
-  globalLocale,
-} from '@cdlab996/lowcode-engine-core'
+import { globalLocale } from '@cdlab996/lowcode-engine-core'
+import { designerSymbol, skeletonSymbol } from '@cdlab996/lowcode-shell'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { act } from 'react'
 import { SettingsPane } from '../../editor-skeleton/src/components/settings/settings-pane'
 import { SkeletonContext } from '../../editor-skeleton/src/context'
-import { setters } from '../src/engine-core'
+import { config, material, setters, skeleton } from '../src/engine-core'
 
 // Replaced by the engine's build
 vi.hoisted(() => Object.assign(globalThis, { VERSION_PLACEHOLDER: 'test' }))
@@ -140,13 +137,13 @@ beforeAll(() => {
   Element.prototype.scrollIntoView ??= () => {}
   globalLocale.setLocale('en-US')
   setters.registerSetter(ext.setters as any)
-  designer = globalContext.get('editor').get('designer')
+  designer = (material as any)[designerSymbol]
 })
 
 afterEach(() => {
   cleanup()
   document.body.innerHTML = ''
-  engineConfig.set('supportVariableGlobally', false)
+  config.set('supportVariableGlobally', false)
   columnsSetValue.mockReset()
 })
 
@@ -174,9 +171,8 @@ async function open(name: string, value: unknown) {
 
 async function show() {
   cleanup()
-  const skeleton = globalContext.get('editor').get('skeleton')
   container = render(
-    <SkeletonContext.Provider value={skeleton}>
+    <SkeletonContext.Provider value={(skeleton as any)[skeletonSymbol]}>
       <SettingsPane target={node.settingEntry} />
     </SkeletonContext.Provider>,
   ).container.querySelector<HTMLElement>('.lc-field')!
@@ -225,8 +221,8 @@ async function switchTo(title: string, root: ParentNode = container) {
 /** Edits the value in the JSON dialog. */
 async function editJson(value: unknown, root?: ParentNode) {
   await click(jsonButton(root))
-  const editor = document.querySelector('textarea.monaco')!
-  await type(editor, JSON.stringify(value))
+  const services = document.querySelector('textarea.monaco')!
+  await type(services, JSON.stringify(value))
   const buttons = document.querySelectorAll('.ant-modal-footer button')
   await click(buttons[buttons.length - 1])
 }
@@ -246,7 +242,7 @@ describe('mounting', () => {
   it.each([false, true])(
     'writes nothing (variables everywhere: %s)',
     async (globally) => {
-      engineConfig.set('supportVariableGlobally', globally)
+      config.set('supportVariableGlobally', globally)
       await open('columns', [{ title: 'a', render: fn }, { title: 'b' }])
       const before = JSON.stringify(schema())
       const history = node.document.history
@@ -287,7 +283,7 @@ describe('editing records', () => {
   it.each([false, true])(
     'keeps the keys the config does not list (variables everywhere: %s)',
     async (globally) => {
-      engineConfig.set('supportVariableGlobally', globally)
+      config.set('supportVariableGlobally', globally)
       await open('columns', rich())
       await type(inputs()[0], 'a1')
       await type(inputs()[1], 'b1')

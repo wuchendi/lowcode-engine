@@ -1,12 +1,12 @@
 import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-engine-core'
-import { LowCodePluginManager } from '@cdlab996/lowcode-engine-core'
+import {
+  createServices,
+  EngineConfig,
+  Hotkey as InnerHotkey,
+  LowCodePluginManager,
+} from '@cdlab996/lowcode-engine-core'
 import 'designer/tests/fixtures/window'
 import { Designer } from '@cdlab996/lowcode-designer'
-import {
-  Editor,
-  globalContext,
-  Hotkey as InnerHotkey,
-} from '@cdlab996/lowcode-engine-core'
 import { Canvas, Logger, Project } from '@cdlab996/lowcode-shell'
 import type { IPublicApiPlugins } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
@@ -14,7 +14,7 @@ import formSchema from 'designer/tests/fixtures/schema/form'
 import { builtinHotkey } from '../src/inner-plugins/builtin-hotkey'
 import { shellModelFactory } from '../src/modules/shell-model-factory'
 
-const editor = new Editor()
+const services = createServices()
 
 let designer: Designer
 
@@ -26,20 +26,27 @@ describe('builtin hotkeys', () => {
   beforeAll(() => {
     return new Promise((resolve, reject) => {
       const hotkey: any = new InnerHotkey()
+      hotkey.mount(window)
       const logger = new Logger({ level: 'warn', bizName: 'common' })
+      // The plugin keeps the canvas it gets in init(), each test has a new designer
+      const canvas: any = new Proxy(
+        {},
+        { get: (_, key) => Reflect.get(new Canvas(designer), key) },
+      )
       const contextApiAssembler = {
         assembleApis(context: ILowCodePluginContextPrivate) {
           context.plugins = pluginManager as IPublicApiPlugins
           context.hotkey = hotkey
           context.logger = logger
           context.project = project
-          context.canvas = new Canvas(editor)
+          context.canvas = canvas
         },
       }
-      pluginManager = new LowCodePluginManager(contextApiAssembler).toProxy()
+      pluginManager = new LowCodePluginManager(
+        new EngineConfig(),
+        contextApiAssembler,
+      ).toProxy()
       pluginManager.register(builtinHotkey)
-      globalContext.register(editor, Editor)
-      globalContext.register(editor, 'editor')
       pluginManager.init().then(() => {
         resolve({})
       })
@@ -51,8 +58,7 @@ describe('builtin hotkeys', () => {
   beforeEach(() => {
     // History sessions end on a timer: the undo / redo tests step through them
     vi.useFakeTimers()
-    designer = new Designer({ editor, shellModelFactory })
-    editor.set('designer', designer)
+    designer = new Designer({ services, shellModelFactory })
     designer.project.open(formSchema)
     project.__proto__ = new Project(designer.project)
   })
@@ -244,7 +250,6 @@ describe('builtin hotkeys', () => {
           editing: {},
         },
       })
-      editor.set('designer', designer)
       designer.currentDocument?.selection.select('page')
       // nothing happened
       fireEvent.keyDown(document, { keyCode: 39 })

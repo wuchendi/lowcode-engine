@@ -2,23 +2,27 @@ import type {
   IPublicApiPlugins,
   IPublicModelPluginContext,
 } from '@cdlab996/lowcode-types'
-import { Editor, engineConfig } from '../../src'
+import { EngineConfig } from '../../src'
 import { LowCodePluginManager } from '../../src/plugin/plugin-manager'
 import type { ILowCodePluginContextPrivate } from '../../src/plugin/plugin-types'
 
-const editor = new Editor()
+let config: EngineConfig
 let contextApiAssembler: any
 
 describe('LowCodePluginManager', () => {
   let pluginManager: IPublicApiPlugins
   beforeEach(() => {
+    config = new EngineConfig()
     contextApiAssembler = {
       assembleApis(context: ILowCodePluginContextPrivate) {
         context.plugins = pluginManager as IPublicApiPlugins
         // mock set apis
       },
     }
-    pluginManager = new LowCodePluginManager(contextApiAssembler).toProxy()
+    pluginManager = new LowCodePluginManager(
+      config,
+      contextApiAssembler,
+    ).toProxy()
   })
   afterEach(() => {
     pluginManager.dispose()
@@ -188,9 +192,9 @@ describe('LowCodePluginManager', () => {
         lowcodeEngine: '^1.1.0',
       },
     }
-    engineConfig.set('ENGINE_VERSION', '1.0.1')
+    config.set('ENGINE_VERSION', '1.0.1')
 
-    console.log('version: ', engineConfig.get('ENGINE_VERSION'))
+    console.log('version: ', config.get('ENGINE_VERSION'))
     // not match should skip
     pluginManager.register(creator21).catch((e) => {
       expect(e).toEqual(
@@ -214,7 +218,7 @@ describe('LowCodePluginManager', () => {
       },
     }
 
-    engineConfig.set('ENGINE_VERSION', '1.0.3')
+    config.set('ENGINE_VERSION', '1.0.3')
     pluginManager.register(creator22)
     expect(pluginManager.plugins.length).toBe(1)
 
@@ -229,7 +233,7 @@ describe('LowCodePluginManager', () => {
         lowcodeEngine: '1.x',
       },
     }
-    engineConfig.set('ENGINE_VERSION', '1.1.1')
+    config.set('ENGINE_VERSION', '1.1.1')
     pluginManager.register(creator23)
     expect(pluginManager.plugins.length).toBe(2)
   })
@@ -346,7 +350,7 @@ describe('LowCodePluginManager', () => {
         meta,
       })
     await expect(pluginManager.register(create())).rejects.toThrow('exists')
-    engineConfig.set('ENGINE_VERSION', '3.0.0')
+    config.set('ENGINE_VERSION', '3.0.0')
     await expect(
       pluginManager.register(
         create({ engines: { lowcodeEngine: '^99.0.0' } }),
@@ -528,7 +532,7 @@ describe('LowCodePluginManager', () => {
       }
     }
     creator2.pluginName = 'yyy'
-    editor.set('enhancePluginContextHook', (originalContext) => {
+    config.set('enhancePluginContextHook', (originalContext) => {
       originalContext.newProp = 1
     })
     await pluginManager.register(creator2)

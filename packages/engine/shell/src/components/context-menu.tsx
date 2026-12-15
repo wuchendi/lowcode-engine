@@ -1,4 +1,3 @@
-import { engineConfig } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelPluginContext,
   IPublicTypeContextMenuAction,
@@ -44,10 +43,6 @@ export function ContextMenu({
     },
     [menus],
   )
-
-  if (!engineConfig.get('enableContextMenu')) {
-    return <>{children}</>
-  }
 
   if (!menus) {
     return <>{children}</>

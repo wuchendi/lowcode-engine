@@ -1,5 +1,5 @@
 import '../../../fixtures/window'
-import { Editor, engineConfig } from '@cdlab996/lowcode-engine-core'
+import { createServices, EngineConfig } from '@cdlab996/lowcode-engine-core'
 import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from '../../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../../src/designer/designer'
@@ -29,11 +29,8 @@ const mockOwner = {
       }
     },
     designer: {
-      editor: {
-        eventBus: {
-          emit: vi.fn(),
-        },
-      },
+      events: { emit: vi.fn() },
+      config: new EngineConfig(),
     },
   },
   isInited: true,
@@ -171,7 +168,7 @@ describe('Prop class', () => {
           IPublicEnumTransformStage.Render,
         ),
       ).toBeTruthy()
-      engineConfig.set('enableCondition', true)
+      mockOwner.document.designer.config.set('enableCondition', true)
       expect(
         new Prop(mockPropsInst, false, '___condition___').export(
           IPublicEnumTransformStage.Render,
@@ -489,8 +486,8 @@ describe('Prop class', () => {
   })
 
   it('slotNode / setAsSlot', () => {
-    const editor = new Editor()
-    const designer = new Designer({ editor, shellModelFactory })
+    const services = createServices()
+    const designer = new Designer({ services, shellModelFactory })
     const doc = new DocumentModel(designer.project, {
       componentName: 'Page',
       children: [
@@ -530,8 +527,8 @@ describe('Prop class', () => {
   })
 
   it('rebuilds the slots of a list set again with the same items', () => {
-    const editor = new Editor()
-    const designer = new Designer({ editor, shellModelFactory })
+    const services = createServices()
+    const designer = new Designer({ services, shellModelFactory })
     const doc = new DocumentModel(designer.project, {
       componentName: 'Page',
       children: [{ id: 'table', componentName: 'Div' }],
@@ -553,8 +550,8 @@ describe('Prop class', () => {
   })
 
   it('slotNode-value / setAsSlot', () => {
-    const editor = new Editor()
-    const designer = new Designer({ editor, shellModelFactory })
+    const services = createServices()
+    const designer = new Designer({ services, shellModelFactory })
     const doc = new DocumentModel(designer.project, {
       componentName: 'Page',
       children: [
@@ -638,18 +635,14 @@ describe('setValue with event', () => {
     propInstance.owner = {
       document: {
         designer: {
-          editor: {
-            eventBus: {
-              emit: vi.fn(),
-            },
-          },
+          events: { emit: vi.fn() },
         },
       },
       emitPropChange: vi.fn(),
       delete() {},
     }
     mockEventBusEmit = vi.spyOn(
-      propInstance.owner.document.designer.editor.eventBus,
+      propInstance.owner.document.designer.events,
       'emit',
     )
     mockEmitPropChange = vi.spyOn(propInstance.owner, 'emitPropChange')

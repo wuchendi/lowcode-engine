@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, globalLocale } from '@cdlab996/lowcode-engine-core'
+import { createServices, globalLocale } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 import { act, render } from '@testing-library/react'
@@ -37,8 +37,8 @@ beforeAll(() => {
 
 beforeEach(() => {
   previousLocale = globalLocale.getLocale()
-  const editor = new Editor()
-  designer = new Designer({ editor, shellModelFactory })
+  const services = createServices()
+  designer = new Designer({ services, shellModelFactory })
   designer.buildComponentMetasMap(metas)
   const doc = designer.project.createDocument({
     componentName: 'Page',

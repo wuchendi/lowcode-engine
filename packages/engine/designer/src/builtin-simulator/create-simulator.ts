@@ -1,5 +1,6 @@
 // NOTE: for type annotations only; never use it as a value
 
+import { PluginContextToken } from '@cdlab996/lowcode-engine-core'
 import type { AssetList } from '@cdlab996/lowcode-utils'
 import {
   AssetLevel,
@@ -21,9 +22,8 @@ export function createSimulator(
 ): Promise<BuiltinSimulatorRenderer> {
   const win: any = iframe.contentWindow
   const doc = iframe.contentDocument!
-  const innerPlugins = host.designer.editor.get('innerPlugins')
 
-  win.LowCodeEngine = innerPlugins._getLowCodePluginContext({})
+  win.LowCodeEngine = host.designer.services.get(PluginContextToken)
   win.LCSimulatorHost = host
   win._ = window._
 

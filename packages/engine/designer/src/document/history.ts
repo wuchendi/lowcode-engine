@@ -138,11 +138,7 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
     }
     const cursor = this.session.cursor - 1
     this.go(cursor)
-    const editor = this.document?.designer.editor
-    if (!editor) {
-      return
-    }
-    editor.eventBus.emit('history.back', cursor)
+    this.document?.designer.events.emit('history.back', cursor)
   }
 
   forward() {
@@ -151,11 +147,7 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
     }
     const cursor = this.session.cursor + 1
     this.go(cursor)
-    const editor = this.document?.designer.editor
-    if (!editor) {
-      return
-    }
-    editor.eventBus.emit('history.forward', cursor)
+    this.document?.designer.events.emit('history.forward', cursor)
   }
 
   savePoint() {

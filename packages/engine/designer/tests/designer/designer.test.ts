@@ -1,5 +1,10 @@
+import type { Container } from '@cdlab996/lowcode-shared'
 import '../fixtures/window'
-import { Editor, globalContext, Setters } from '@cdlab996/lowcode-engine-core'
+import {
+  AssetsToken,
+  createServices,
+  EventsToken,
+} from '@cdlab996/lowcode-engine-core'
 import {
   IPublicEnumDragObjectType,
   IPublicEnumTransformStage,
@@ -21,21 +26,18 @@ const mockNode = {
 }
 
 describe('Designer', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   let project: Project
   let doc: DocumentModel
   let dragon: Dragon
 
   beforeAll(() => {
-    editor = new Editor()
-    const setters = new Setters()
-    editor.set('setters', setters)
-    !globalContext.has(Editor) && globalContext.register(editor, Editor)
+    services = createServices()
   })
 
   beforeEach(() => {
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
     project = designer.project
     doc = project.createDocument(formSchema)
     dragon = new Dragon(designer)
@@ -60,15 +62,15 @@ describe('Designer', () => {
       const dragEndMockFn2 = vi.fn()
 
       const designer = new Designer({
-        editor,
+        services,
         shellModelFactory,
         onDragstart: dragStartMockFn,
         onDrag: dragMockFn,
         onDragend: dragEndMockFn,
       })
-      editor.on('designer.dragstart', dragStartMockFn2)
-      editor.on('designer.drag', dragMockFn2)
-      editor.on('designer.dragend', dragEndMockFn2)
+      services.get(EventsToken).on('designer.dragstart', dragStartMockFn2)
+      services.get(EventsToken).on('designer.drag', dragMockFn2)
+      services.get(EventsToken).on('designer.dragend', dragEndMockFn2)
       const { dragon } = designer
 
       dragon.boost(
@@ -132,15 +134,15 @@ describe('Designer', () => {
       const dragEndMockFn2 = vi.fn()
 
       const designer = new Designer({
-        editor,
+        services,
         shellModelFactory,
         onDragstart: dragStartMockFn,
         onDrag: dragMockFn,
         onDragend: dragEndMockFn,
       })
-      editor.on('designer.dragstart', dragStartMockFn2)
-      editor.on('designer.drag', dragMockFn2)
-      editor.on('designer.dragend', dragEndMockFn2)
+      services.get(EventsToken).on('designer.dragstart', dragStartMockFn2)
+      services.get(EventsToken).on('designer.drag', dragMockFn2)
+      services.get(EventsToken).on('designer.dragend', dragEndMockFn2)
       const { dragon } = designer
 
       dragon.boost(
@@ -317,7 +319,7 @@ describe('Designer', () => {
       componentMetadatas: [buttonMetadata, divMetadata],
     }
     designer = new Designer({
-      editor,
+      services,
       shellModelFactory,
       ...initialProps,
     })
@@ -330,7 +332,7 @@ describe('Designer', () => {
       (designer as any)._componentMetasMap.value.has('Button'),
     ).toBeTruthy()
     const {
-      editor: editorFromDesigner,
+      services: servicesFromDesigner,
       shellModelFactory: shellModelFactoryFromDesigner,
       ...others
     } = (designer as any).props
@@ -356,7 +358,7 @@ describe('Designer', () => {
     ).toBeTruthy()
     expect((designer as any)._componentMetasMap.value.has('Div')).toBeTruthy()
     const {
-      editor: editorFromDesigner2,
+      services: servicesFromDesigner2,
       shellModelFactory: shellModelFactoryFromDesigner2,
       ...others2
     } = (designer as any).props
@@ -374,7 +376,7 @@ describe('Designer', () => {
     ).toBeTruthy()
     expect((designer as any)._componentMetasMap.value.has('Div')).toBeTruthy()
     const {
-      editor: editorFromDesigner3,
+      services: servicesFromDesigner3,
       shellModelFactory: shellModelFactoryFromDesigner3,
       ...others3
     } = (designer as any).props
@@ -411,7 +413,7 @@ describe('Designer', () => {
 
   describe('loadIncrementalAssets', () => {
     it('components && packages', async () => {
-      editor.set('assets', { components: [], packages: [] })
+      await services.get(AssetsToken).set({ components: [], packages: [] })
       const fn = vi.fn()
 
       project.mountSimulator({
@@ -430,13 +432,13 @@ describe('Designer', () => {
         packages: [],
       })
 
-      const comps = editor.get('assets').components
+      const comps = services.get(AssetsToken).value.components
       expect(comps).toHaveLength(1)
       expect(fn).toHaveBeenCalled()
     })
 
     it('no components && packages', async () => {
-      editor.set('assets', { components: [], packages: [] })
+      await services.get(AssetsToken).set({ components: [], packages: [] })
       const fn = vi.fn()
 
       project.mountSimulator({

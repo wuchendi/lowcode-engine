@@ -1,6 +1,6 @@
 // @ts-nocheck
 import '../../fixtures/window'
-import { Editor, Setters as InnerSetters } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import type { DocumentModel } from 'designer/src/document'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
@@ -10,16 +10,13 @@ import buttonMeta from '../../fixtures/component-metadata/button'
 import settingSchema from '../../fixtures/schema/setting'
 import { delayObxTick } from '../../utils'
 
-const editor = new Editor()
+const services = createServices()
 
 describe('SettingField', () => {
   let designer: Designer
   let doc: DocumentModel
-  let setters: InnerSetters
   beforeEach(() => {
-    setters = new InnerSetters()
-    editor.set('setters', setters)
-    designer = new Designer({ editor, shellModelFactory })
+    designer = new Designer({ services, shellModelFactory })
     designer.createComponentMeta(buttonMeta)
     doc = designer.project.open(settingSchema)
   })
@@ -49,7 +46,7 @@ describe('SettingField', () => {
           // }
         },
       })
-      // mockTopEntry = new SettingTopEntry(editor, [mockNode]);
+      // mockTopEntry = new SettingTopEntry([mockNode]);
     })
     afterEach(() => {
       mockNode = null

@@ -3,7 +3,6 @@ import type {
   IPublicTypeDisposable,
 } from '@cdlab996/lowcode-types'
 import { getLogger, isPluginEventName } from '@cdlab996/lowcode-utils'
-import type { IEditor } from './editor'
 import type { IEventBus } from './event-bus'
 
 const logger = getLogger({ level: 'warn', bizName: 'shell-event' })
@@ -92,8 +91,4 @@ export class Event implements IPublicApiEvent {
   __internalEmit__(event: string, ...args: unknown[]) {
     this[eventBusSymbol].emit(event, ...args)
   }
-}
-
-export function getEvent(editor: IEditor, options: any = { prefix: 'common' }) {
-  return new Event(editor.eventBus, options)
 }

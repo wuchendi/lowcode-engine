@@ -1,5 +1,5 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
-import { createModuleEventBus, getEvent } from '@cdlab996/lowcode-engine-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicTypeHelpTipConfig,
   IPublicTypePanelConfig,
@@ -66,7 +66,6 @@ export class Panel implements IWidget {
     const { content, contentProps } = this.config
     return createContent(content as ComponentType<any> | ReactNode, {
       ...contentProps,
-      editor: getEvent(this.skeleton.editor),
       config: this.config,
       panel: this,
       pane: this,

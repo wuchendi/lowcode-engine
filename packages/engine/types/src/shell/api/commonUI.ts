@@ -39,6 +39,7 @@ import type {
   IPublicTypeIconConfig,
   IPublicTypeTipConfig,
   IPublicTypeTitleContent,
+  IPublicTypeTitleProps,
 } from '../type'
 
 /** Opens content next to the settings pane (`commonUI.PopupContext`). */
@@ -111,11 +112,11 @@ export interface IPublicApiCommonUI {
   /**
    * Title component: a title whose `tip` is shown with an antd Tooltip
    */
-  get Title(): React.ComponentClass<{
-    title: IPublicTypeTitleContent | undefined
-    match?: boolean
-    keywords?: string | null
-  }>
+  get Title(): React.ComponentClass<
+    Omit<IPublicTypeTitleProps, 'title'> & {
+      title: IPublicTypeTitleContent | undefined
+    }
+  >
 
   /**
    * The view of a setting field as the settings pane renders it: setters

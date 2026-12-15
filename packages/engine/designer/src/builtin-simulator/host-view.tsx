@@ -82,23 +82,17 @@ class Content extends Component<{ host: BuiltinSimulatorHost }> {
   private dispose?: () => void
 
   componentDidMount() {
-    const editor = this.props.host.designer.editor
+    const events = this.props.host.designer.events
     const onEnableEvents = (type: boolean) => {
       this.setState({
         disabledEvents: type,
       })
     }
 
-    editor.eventBus.on(
-      'designer.builtinSimulator.disabledEvents',
-      onEnableEvents,
-    )
+    events.on('designer.builtinSimulator.disabledEvents', onEnableEvents)
 
     this.dispose = () => {
-      editor.removeListener(
-        'designer.builtinSimulator.disabledEvents',
-        onEnableEvents,
-      )
+      events.off('designer.builtinSimulator.disabledEvents', onEnableEvents)
     }
   }
 

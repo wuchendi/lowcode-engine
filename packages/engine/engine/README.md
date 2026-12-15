@@ -1,6 +1,6 @@
 # @cdlab996/lowcode-engine
 
-The LowCode Engine: wires the designer, the editor core, the skeleton, the
+The LowCode Engine: wires the designer, the engine core, the skeleton, the
 shell API and the built-in plugins (outline pane, commands, canvas) into one
 designer, and exposes its public API (`init`, `destroy`, `plugins`,
 `project`, `skeleton`, `setters`, `material`, `event`, `hotkey`,

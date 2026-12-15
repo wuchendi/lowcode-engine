@@ -1,9 +1,6 @@
 import { TranslationOutlined } from '@ant-design/icons'
 import { common, commonUI } from '@cdlab996/lowcode-engine'
-import type {
-  IPublicModelPluginContext,
-  PluginProps,
-} from '@cdlab996/lowcode-types'
+import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { PureComponent } from 'react'
 import { intl } from './locale'
 import './index.css'
@@ -11,7 +8,7 @@ import './index.css'
 const { utils } = common
 const { Tooltip } = commonUI
 
-class ZhEn extends PureComponent<PluginProps> {
+class ZhEn extends PureComponent {
   static displayName = 'LowcodeZhEn'
 
   state = {

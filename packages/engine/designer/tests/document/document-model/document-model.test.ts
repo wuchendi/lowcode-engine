@@ -1,5 +1,6 @@
+import type { Container } from '@cdlab996/lowcode-shared'
 import '../../fixtures/window'
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 import {
@@ -15,13 +16,13 @@ import pageMeta from '../../fixtures/component-metadata/page'
 import formSchema from '../../fixtures/schema/form'
 
 describe('DocumentModel', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   let project: Project
 
   beforeEach(() => {
-    editor = new Editor()
-    designer = new Designer({ editor, shellModelFactory })
+    services = createServices()
+    designer = new Designer({ services, shellModelFactory })
     project = designer.project
   })
 
@@ -136,7 +137,7 @@ describe('DocumentModel', () => {
 
   it('focusNode - using focusNodeSelector', () => {
     const doc = new DocumentModel(project, formSchema)
-    editor.set('focusNodeSelector', (rootNode) => {
+    designer.config.set('focusNodeSelector', (rootNode) => {
       return rootNode.children.get(1)
     })
     expect(doc.focusNode.id).toBe('node_k1ow3cbb')

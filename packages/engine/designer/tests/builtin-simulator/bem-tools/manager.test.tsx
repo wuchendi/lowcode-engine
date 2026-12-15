@@ -1,19 +1,20 @@
+import type { Container } from '@cdlab996/lowcode-shared'
 import '../../fixtures/window'
-import { Editor } from '@cdlab996/lowcode-engine-core'
+import { createServices } from '@cdlab996/lowcode-engine-core'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { BemToolsManager } from '../../../src/builtin-simulator/bem-tools/manager'
 import { Designer } from '../../../src/designer/designer'
 
 describe('BemToolsManager', () => {
-  let editor: Editor
+  let services: Container
   let designer: Designer
   // let project: Project;
   // let doc: DocumentModel;
   let manager: BemToolsManager
 
   beforeEach(() => {
-    editor = new Editor()
-    designer = new Designer({ editor, shellModelFactory })
+    services = createServices()
+    designer = new Designer({ services, shellModelFactory })
     // project = designer.project;
     // doc = new DocumentModel(project, formSchema);
     manager = new BemToolsManager(designer)
@@ -22,7 +23,7 @@ describe('BemToolsManager', () => {
   afterEach(() => {
     // project.unload();
     designer.purge()
-    editor = null
+    services = null
     designer = null
     // project = null;
   })

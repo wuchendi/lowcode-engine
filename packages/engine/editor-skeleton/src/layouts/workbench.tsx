@@ -20,14 +20,11 @@ import RightArea from './right-area'
 import Toolbar from './toolbar'
 import TopArea from './top-area'
 import './workbench.css'
-import type { EditorConfig, PluginClassSet } from '@cdlab996/lowcode-types'
 import { SkeletonContext } from '../context'
 
 export class Workbench extends Component<
   {
     skeleton: ISkeleton
-    config?: EditorConfig
-    components?: PluginClassSet
     className?: string
     topAreaItemClassName?: string
   },
@@ -35,9 +32,7 @@ export class Workbench extends Component<
 > {
   constructor(props: any) {
     super(props)
-    const { config, components, skeleton } = this.props
-    skeleton.buildFromConfig(config, components)
-    this.state = readPaneSizes()
+    this.state = readPaneSizes(this.props.skeleton.config)
   }
 
   private get showLeft() {
@@ -58,7 +53,7 @@ export class Workbench extends Component<
   }
 
   private setDraggingEvents(disabled: boolean) {
-    this.props.skeleton.editor.eventBus.emit(
+    this.props.skeleton.events.emit(
       'designer.builtinSimulator.disabledEvents',
       disabled,
     )
@@ -74,7 +69,7 @@ export class Workbench extends Component<
 
   private handleResizeEnd = (sizes: number[]) => {
     this.setDraggingEvents(false)
-    writePaneSizes(this.toPaneSizes(sizes))
+    writePaneSizes(this.props.skeleton.config, this.toPaneSizes(sizes))
   }
 
   render() {

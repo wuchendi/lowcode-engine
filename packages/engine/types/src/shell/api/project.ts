@@ -66,7 +66,7 @@ export interface IBaseApiProject<DocumentModel> {
    * export project to schema
    * @returns
    */
-  exportSchema(stage: IPublicEnumTransformStage): IPublicTypeProjectSchema
+  exportSchema(stage?: IPublicEnumTransformStage): IPublicTypeProjectSchema
 
   /**
    * import schema to project
