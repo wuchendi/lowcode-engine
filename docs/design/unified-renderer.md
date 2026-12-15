@@ -69,12 +69,13 @@ Both take the same `Renderer` props: `schema`, `components`, `app`
 and `design` (the canvas). A root without a component of its own renders
 `div.lce-<root>` with the class of its file name.
 
-Both simulators implement the engine's `BuiltinSimulatorRenderer` contract
-(types from `@cdlab996/lowcode-designer`): the bundle installs
-`window.SimulatorRenderer`, reads the host from `window.LCSimulatorHost`,
-renders each document of the project as a route of an in-memory router,
-reports component instances with `host.setInstance` and answers
-`getClosestNodeInstance` / `findDOMNodes` for selection and outlines. A
+Both simulators implement `CanvasRenderer` of
+`@cdlab996/lowcode-shared/canvas`, whose suite
+(`shared/tests/canvas/renderer-contract.ts`) runs against React, Vue 2.7 and
+Vue 3. The bundle connects to the designer with `connectCanvas(create)`,
+reads `host.state` inside `host.effect`, reports component instances with
+`host.setInstances` and answers `getClosestNodeInstance` / `findDOMNodes`
+for selection and outlines. A
 change of the page's code (state, methods, lifecycles, data sources, CSS,
 computed values, watchers) renders the page anew.
 

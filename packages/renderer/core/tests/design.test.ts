@@ -1,6 +1,6 @@
+import type { CanvasNode } from '@cdlab996/lowcode-shared/canvas'
 import { effect } from '@vue/reactivity'
 import { describe, expect, it } from 'vitest'
-import type { DesignNode } from '../src'
 import { createDesignStore, vueReactivity } from '../src'
 
 function fakeNode(id: string) {
@@ -8,11 +8,15 @@ function fakeNode(id: string) {
   const children: Array<() => void> = []
   const listen = (list: Array<() => void>) => (listener: () => void) => {
     list.push(listener)
-    return () => list.splice(list.indexOf(listener), 1)
+    return () => void list.splice(list.indexOf(listener), 1)
   }
   let title = 'a'
-  const node: DesignNode = {
+  const node: CanvasNode = {
     id,
+    isContainer: false,
+    isLocked: false,
+    noPlaceholder: false,
+    export: () => ({ id, componentName: 'X', props: { title } }),
     onPropChange: listen(props),
     onChildrenChange: listen(children),
   }
@@ -23,14 +27,13 @@ function fakeNode(id: string) {
       title = value
       props.forEach((listener) => listener())
     },
-    schema: () => ({ id, componentName: 'X', props: { title } }),
   }
 }
 
 describe('createDesignStore', () => {
   it('follows the changes of a node', () => {
-    const { node, listeners, setTitle, schema } = fakeNode('n')
-    const store = createDesignStore(vueReactivity, schema)
+    const { node, listeners, setTitle } = fakeNode('n')
+    const store = createDesignStore(vueReactivity)
     const seen: unknown[] = []
     effect(() => seen.push(store.schemaOf(node).props?.title))
     setTitle('b')

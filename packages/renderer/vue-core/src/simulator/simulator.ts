@@ -1,18 +1,19 @@
 import type {
-  BuiltinSimulatorHost,
-  BuiltinSimulatorRenderer,
-  Node as DesignerNode,
-  DocumentModel,
-} from '@cdlab996/lowcode-designer'
-import type {
   DataSourceRequestHandlers,
   ProjectUtil,
 } from '@cdlab996/lowcode-protocol'
 import { AssetLoader, buildUtils } from '@cdlab996/lowcode-protocol'
 import type { AppContext } from '@cdlab996/lowcode-renderer-core'
 import { createDesignStore } from '@cdlab996/lowcode-renderer-core'
+import type {
+  CanvasDocument,
+  CanvasHost,
+} from '@cdlab996/lowcode-shared/canvas'
+import {
+  setDragCursor,
+  setNativeSelection,
+} from '@cdlab996/lowcode-shared/canvas'
 import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { Ref } from 'vue'
 import { computed, markRaw, reactive, ref, shallowRef } from 'vue'
 import type { VueComponent } from '../adapter'
@@ -31,7 +32,6 @@ import {
 import { vueReactivity } from '../renderer/reactivity'
 import { Leaf, Slot } from './builtin-components'
 import { canvasFrames } from './builtin-components/frame'
-import { getHost } from './host'
 import type {
   ComponentInstance,
   DocumentInstance,
@@ -42,18 +42,15 @@ import { DocumentView, SimulatorRendererView } from './simulator-view'
 import type { CompRootData, CompRootHTMLElement } from './utils'
 import {
   ComponentRecord,
-  cursor,
   deepMerge,
   getClientRects,
   getClosestNodeInstance,
   getClosestNodeInstanceByComponent,
   getCompRootData,
   installLinkGuard,
-  installNativeSelectionGuard,
   isComponentRecord,
   isCompRootHTMLElement,
   setCompRootData,
-  setNativeSelection,
 } from './utils'
 
 const builtinComponents = { Slot, Leaf }
@@ -71,9 +68,9 @@ export interface ProjectContext {
 }
 
 export function createDocumentInstance(
-  document: DocumentModel,
+  document: CanvasDocument,
   context: ProjectContext,
-  host: BuiltinSimulatorHost,
+  host: CanvasHost,
 ): DocumentInstance {
   /** Component instances of each node */
   const instancesMap = new Map<string, ComponentInstance[]>()
@@ -98,7 +95,7 @@ export function createDocumentInstance(
           (inst) =>
             new ComponentRecord(docId, nodeId, adapter.instanceId(inst)),
         )
-    host.setInstance(docId, nodeId, instanceRecords)
+    host.setInstances(docId, nodeId, instanceRecords)
   }
 
   const getComponentInstance = (id: number) => {
@@ -229,15 +226,13 @@ export function createDocumentInstance(
   }
 
   const design: DesignOptions = {
-    store: createDesignStore(vueReactivity(), (node) =>
-      (node as DesignerNode).export(IPublicEnumTransformStage.Render),
-    ),
+    store: createDesignStore(vueReactivity()),
     nodeOf: (id) => document.getNode(id),
     onInstance: mountInstance,
   }
 
   const rootSchema = () => {
-    const root = document.rootNode
+    const { root } = document
     return root
       ? (design.store.schemaOf(root) as RendererProps['schema'])
       : null
@@ -247,17 +242,14 @@ export function createDocumentInstance(
     void renderKey.value
     return {
       ...context.appHelper.utils,
-      ...buildUtils(
-        host.libraryMap,
-        host.project.get('utils') as ProjectUtil[] | undefined,
-      ),
+      ...buildUtils(host.state.libraryMap, host.state.utils),
     }
   })
   const constants = computed(() => {
     void renderKey.value
     return {
       ...context.appHelper.constants,
-      ...(host.project.get('constants') as object | undefined),
+      ...host.state.constants,
     }
   })
   const app: AppContext = {
@@ -311,21 +303,18 @@ function getDesignerQuery(): Record<string, string> {
 }
 
 export function createSimulatorRenderer(
-  host: BuiltinSimulatorHost = getHost(),
+  host: CanvasHost,
 ): VueSimulatorRenderer {
+  const { state } = host
   const adapter = getAdapter()
   const loader = new AssetLoader()
   const layout: Ref<SimulatorViewLayout> = shallowRef({})
   const device: Ref<string> = shallowRef('default')
   const locale: Ref<string | undefined> = shallowRef()
-  const autoRender = shallowRef(host.autoRender)
   const designMode: Ref<string> = shallowRef('design')
   const libraryMap: Ref<Record<string, string>> = shallowRef({})
   const components: Ref<Record<string, VueComponent>> = shallowRef({})
   const componentsMap: Ref<Record<string, ComponentsMapItem>> = shallowRef({})
-  const requestHandlersMap: Ref<Record<string, CallableFunction>> = shallowRef(
-    {},
-  )
   const documentInstances: Ref<DocumentInstance[]> = shallowRef([])
 
   // Every key up front: Vue 2 tracks no added key
@@ -340,7 +329,6 @@ export function createSimulatorRenderer(
   })
 
   const disposeFunctions: Array<() => void> = []
-  disposeFunctions.push(installNativeSelectionGuard())
   disposeFunctions.push(installLinkGuard(() => designMode.value === 'design'))
   rendererConfig.setBuiltins(canvasFrames)
 
@@ -376,11 +364,8 @@ export function createSimulatorRenderer(
     designMode,
     libraryMap,
     components,
-    autoRender,
     componentsMap,
     documentInstances,
-    requestHandlersMap,
-    isSimulatorRenderer: true,
   }) as unknown as VueSimulatorRenderer
 
   simulator.getComponent = (componentName) => {
@@ -434,10 +419,8 @@ export function createSimulatorRenderer(
   }
 
   simulator.getClientRects = (element) => getClientRects(element)
-  simulator.setNativeSelection = (enable) => setNativeSelection(enable)
-  simulator.setDraggingState = (state) => cursor.setDragging(state)
-  simulator.setCopyState = (state) => cursor.setCopy(state)
-  simulator.clearState = () => cursor.release()
+  simulator.setNativeSelection = setNativeSelection
+  simulator.setDragging = setDragCursor
 
   const componentApp: AppContext = {
     locale: () => context.locale ?? 'zh-CN',
@@ -458,8 +441,10 @@ export function createSimulatorRenderer(
       app: componentApp,
     }))
 
-  // Incremental assets: the host loads a library, then refreshes the metas
-  simulator.load = (asset) => loader.load(asset)
+  simulator.load = async (assets) => {
+    await loader.load(assets)
+    _buildComponents()
+  }
   simulator.loadAsyncLibrary = async (asyncLibraryMap) => {
     await loader.loadAsyncLibrary(asyncLibraryMap)
     _buildComponents()
@@ -473,12 +458,12 @@ export function createSimulatorRenderer(
     for (const fn of disposeFunctions) fn()
   }
   simulator.getCurrentDocument = () => {
-    const crr = host.project.currentDocument
+    const crr = state.currentDocument
     const docs = documentInstances.value
     return crr ? docs.find((doc) => doc.id === crr.id) : undefined
   }
 
-  simulator.run = () => {
+  simulator.render = () => {
     if (simulator.app) return
     const containerId = 'app'
     let container = document.getElementById(containerId)
@@ -492,40 +477,36 @@ export function createSimulatorRenderer(
     simulator.app = markRaw(
       adapter.mount(SimulatorRendererView, { simulator }, container, router),
     )
-    host.project.setRendererReady(
-      simulator as unknown as BuiltinSimulatorRenderer,
-    )
   }
 
   disposeFunctions.push(
-    // The host is typed for React components; see VueSimulatorRenderer.
-    host.connect(simulator as unknown as BuiltinSimulatorRenderer, () => {
-      layout.value = host.project.get('config')?.layout ?? {}
+    host.effect(() => {
+      layout.value = (state.layout as SimulatorViewLayout | undefined) ?? {}
 
       if (
-        libraryMap.value !== host.libraryMap ||
-        componentsMap.value !== host.designer.componentsMap
+        libraryMap.value !== state.libraryMap ||
+        componentsMap.value !== state.componentsMap
       ) {
-        libraryMap.value = host.libraryMap || {}
-        componentsMap.value = host.designer.componentsMap as Record<
+        libraryMap.value = state.libraryMap
+        componentsMap.value = state.componentsMap as Record<
           string,
           ComponentsMapItem
         >
         _buildComponents()
       }
 
-      locale.value = host.locale
-      device.value = host.device
-      designMode.value = host.designMode
-      requestHandlersMap.value = host.requestHandlersMap
-      context.locale = host.locale
-      context.requestHandlers = host.requestHandlersMap
+      locale.value = state.locale
+      device.value = state.device
+      designMode.value = state.designMode
+      context.locale = state.locale
+      context.requestHandlers = state.requestHandlers
     }),
   )
 
   disposeFunctions.push(
     host.effect(() => {
-      const liveIds = new Set(host.project.documents.map((doc) => doc.id))
+      const { documents } = state
+      const liveIds = new Set(documents.map((doc) => doc.id))
       for (const id of [...documentInstanceMap.keys()]) {
         if (!liveIds.has(id)) {
           documentInstanceMap.delete(id)
@@ -533,7 +514,7 @@ export function createSimulatorRenderer(
         }
       }
 
-      documentInstances.value = host.project.documents.map((doc) => {
+      documentInstances.value = documents.map((doc) => {
         let documentInstance = documentInstanceMap.get(doc.id)
         if (!documentInstance) {
           const created = createDocumentInstance(doc, context, host)
@@ -556,30 +537,23 @@ export function createSimulatorRenderer(
     }),
   )
 
-  host.componentsConsumer.consume(async (componentsAsset) => {
-    if (componentsAsset) {
-      await loader.load(componentsAsset)
-      _buildComponents()
-    }
-  })
-
-  host.injectionConsumer.consume((data) => {
-    if (data.appHelper) {
-      const { utils, constants, ...others } = data.appHelper
+  disposeFunctions.push(
+    host.effect(() => {
+      const { appHelper } = state
+      if (!appHelper) return
+      const { utils, constants, ...others } = appHelper
       Object.assign(context.appHelper, {
         utils: Array.isArray(utils)
-          ? buildUtils(host.libraryMap, utils as ProjectUtil[])
+          ? buildUtils(state.libraryMap, utils as ProjectUtil[])
           : (utils ?? {}),
         constants: constants ?? {},
         ...others,
       })
-    }
-  })
-
-  // The project messages (`project.i18n`; the injection carries `appHelper` only)
-  host.i18nConsumer.consume((messages) => {
-    context.i18n = (messages as ProjectContext['i18n'] | undefined) ?? {}
-  })
+    }),
+    host.effect(() => {
+      context.i18n = state.messages
+    }),
+  )
 
   return simulator
 }

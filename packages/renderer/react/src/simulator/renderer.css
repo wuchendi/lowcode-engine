@@ -8,17 +8,13 @@ html {
 html.engine-design-mode {
   padding-bottom: 0;
 }
-html.engine-cursor-move,
-html.engine-cursor-move * {
-  cursor: grabbing !important;
+html.lc-cursor-dragging,
+html.lc-cursor-dragging * {
+  cursor: move !important;
 }
-html.engine-cursor-copy,
-html.engine-cursor-copy * {
+html.lc-cursor-copy,
+html.lc-cursor-copy * {
   cursor: copy !important;
-}
-html.engine-cursor-ew-resize,
-html.engine-cursor-ew-resize * {
-  cursor: ew-resize !important;
 }
 ::-webkit-scrollbar {
   width: 5px;

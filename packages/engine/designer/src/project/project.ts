@@ -1,11 +1,11 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
+import type { CanvasRenderer } from '@cdlab996/lowcode-shared/canvas'
 import type {
   IBaseApiProject,
   IPublicTypeComponentsMap,
   IPublicTypeProjectSchema,
   IPublicTypeRootSchema,
-  IPublicTypeSimulatorRenderer,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import {
@@ -98,7 +98,7 @@ export interface IProject
 
   checkExclusive(activeDoc: DocumentModel): void
 
-  setRendererReady(renderer: IPublicTypeSimulatorRenderer<any, any>): void
+  setRendererReady(renderer: CanvasRenderer): void
 }
 
 export class Project implements IProject {
@@ -409,7 +409,7 @@ export class Project implements IProject {
     this.unload()
   }
 
-  setRendererReady(renderer: any) {
+  setRendererReady(renderer: CanvasRenderer) {
     this.isRendererReady = true
     this.emitter.emit('lowcode_engine_renderer_ready', renderer)
   }

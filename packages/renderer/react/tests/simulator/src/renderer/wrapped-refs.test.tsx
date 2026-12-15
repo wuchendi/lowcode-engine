@@ -1,10 +1,8 @@
 import { cleanup, render } from '@testing-library/react'
 import type { ReactNode, Ref } from 'react'
 import { useImperativeHandle, useRef } from 'react'
-import { host } from '../../../../src/simulator/host'
-import rendererContainer, {
-  DocumentInstance,
-} from '../../../../src/simulator/renderer'
+import { DocumentInstance } from '../../../../src/simulator/renderer'
+import { host, rendererContainer } from '../../utils/host'
 
 /**
  * antd's `useProxyImperativeHandle`. A browser's DOM methods refuse a proxy;
@@ -61,7 +59,7 @@ let refs: Map<string, (ref: unknown) => void>
 
 beforeEach(() => {
   doc = new DocumentInstance(rendererContainer, { id: 'doc' } as any)
-  setInstance = vi.spyOn(host, 'setInstance')
+  setInstance = vi.spyOn(host, 'setInstances')
   refs = new Map()
 })
 

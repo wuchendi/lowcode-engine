@@ -65,15 +65,21 @@ export function getMockDocument(): MockDocument {
   }
 }
 
-export function getMockWindow(doc?: MockDocument) {
-  return {
-    SimulatorRenderer: getMockRenderer(),
+/** A frame's window; its document connects `renderer` as it is written. */
+export function getMockWindow(
+  doc = getMockDocument(),
+  renderer = getMockRenderer(),
+) {
+  const win: any = {
+    renderer,
     addEventListener: mockAddEventListener,
     removeEventListener: mockRemoveEventListener,
     triggerEventListener: mockTriggerEventListener,
     dispatchEvent() {},
-    document: doc || getMockDocument(),
+    document: doc,
   }
+  doc.close = () => win.lowcodeCanvas?.connect(() => win.renderer)
+  return win
 }
 
 export function clearEventsMap() {

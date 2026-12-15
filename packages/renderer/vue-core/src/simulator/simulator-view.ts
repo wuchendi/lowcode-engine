@@ -67,7 +67,6 @@ export const DocumentView = defineComponent({
     const { h } = getAdapter()
     return () => {
       const { documentInstance, simulator } = props
-      if (!simulator.autoRender) return null
       const schema = documentInstance.rootSchema
       if (!schema) return null
       const { state, methods, lifeCycles, dataSource, css, computed, watch } =

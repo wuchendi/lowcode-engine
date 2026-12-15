@@ -1,4 +1,3 @@
-import type { DocumentModel } from '@cdlab996/lowcode-designer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as Vue from 'vue'
 import { defineComponent, h, nextTick, ref } from 'vue'
@@ -24,12 +23,10 @@ const Item = defineComponent({
 
 function setup() {
   const doc = createStubDocument({ id: 'doc', fileName: 'index' })
+  // The tests mount the schemas they give
+  doc.getNode = () => null
   const host = createStubHost({ documents: [doc], currentDocument: doc })
-  const docInst = createDocumentInstance(
-    doc as unknown as DocumentModel,
-    { i18n: {}, appHelper: {} },
-    host,
-  )
+  const docInst = createDocumentInstance(doc, { i18n: {}, appHelper: {} }, host)
   return { doc, host, docInst }
 }
 
@@ -54,7 +51,7 @@ async function mountLoop(docInst: DocumentInstance) {
 const idOf = (inst: ComponentInstance) => getAdapter().instanceId(inst)
 
 function lastItemRecords(host: ReturnType<typeof createStubHost>) {
-  const calls = host.setInstance.mock.calls.filter(
+  const calls = host.setInstances.mock.calls.filter(
     (call: unknown[]) => call[1] === 'item',
   )
   return calls[calls.length - 1]?.[2] as unknown[] | null
@@ -229,7 +226,7 @@ describe('createDocumentInstance', () => {
       mounted.destroy()
       mounted = undefined
       expect(docInst.instancesMap.has('link')).toBe(false)
-      expect(host.setInstance).toHaveBeenCalledWith('doc', 'link', null)
+      expect(host.setInstances).toHaveBeenCalledWith('doc', 'link', null)
     })
   }
 
@@ -273,14 +270,16 @@ describe('createDocumentInstance', () => {
   }
 
   it('rerender() exports the root anew', () => {
-    const { doc, docInst } = setup()
-    const calls = () => doc.rootNode.export.mock.calls.length
-    void docInst.rootSchema
-    const before = calls()
-    void docInst.rootSchema
-    expect(calls()).toBe(before)
+    const doc = createStubDocument({ id: 'doc', fileName: 'index' })
+    const docInst = createDocumentInstance(
+      doc,
+      { i18n: {}, appHelper: {} },
+      createStubHost(),
+    )
+    const before = docInst.rootSchema
+    doc.schema = { componentName: 'Page', id: 'page', title: 'changed' }
+    expect(docInst.rootSchema).toBe(before)
     docInst.rerender()
-    void docInst.rootSchema
-    expect(calls()).toBe(before + 1)
+    expect(docInst.rootSchema).toEqual(doc.schema)
   })
 })

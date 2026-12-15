@@ -1,5 +1,6 @@
 import type { AppContext, Scope } from '@cdlab996/lowcode-renderer-core'
 import { createDesignStore } from '@cdlab996/lowcode-renderer-core'
+import type { CanvasNode } from '@cdlab996/lowcode-shared/canvas'
 import type { IPublicTypeNpmInfo } from '@cdlab996/lowcode-types'
 import type {
   DesignOptions,
@@ -239,43 +240,32 @@ export async function mountRender(render: () => object | null) {
   }
 }
 
-/** A designer node as the canvas reads it, for tests. */
-export interface TestNode {
-  id: string
-  isLocked?: boolean
-  parent?: TestNode | null
-  componentMeta?: object
-  export(): Record<string, unknown>
-  isContainer(): boolean
-  onPropChange(listener: () => void): () => void
-  onChildrenChange(listener: () => void): () => void
-}
-
 /**
  * A node of the canvas exporting `schema`; `change` replaces its schema
  * and tells the canvas, as a prop change of the designer does.
  */
 export function testNode(
   schema: Record<string, unknown>,
-  options: { container?: boolean; locked?: boolean; meta?: object } = {},
+  options: {
+    container?: boolean
+    locked?: boolean
+    noPlaceholder?: boolean
+  } = {},
 ) {
   const listeners = new Set<() => void>()
-  const node: TestNode & { change(next: Record<string, unknown>): void } = {
+  const node: CanvasNode & { change(next: Record<string, unknown>): void } = {
     id: schema.id as string,
+    isContainer: !!options.container,
     isLocked: !!options.locked,
-    parent: null,
-    componentMeta: options.meta && {
-      getMetadata: () => ({ configure: { component: options.meta } }),
-    },
+    noPlaceholder: !!options.noPlaceholder,
     export: () => schema,
-    isContainer: () => !!options.container,
     onPropChange(listener) {
       listeners.add(listener)
-      return () => listeners.delete(listener)
+      return () => void listeners.delete(listener)
     },
     onChildrenChange(listener) {
       listeners.add(listener)
-      return () => listeners.delete(listener)
+      return () => void listeners.delete(listener)
     },
     change(next) {
       schema = next
@@ -290,15 +280,12 @@ export function testNode(
  * instances the canvas gets.
  */
 export function testDesign(
-  nodes: Record<string, TestNode>,
+  nodes: Record<string, CanvasNode>,
   onInstance: DesignOptions['onInstance'] = () => {},
 ): DesignOptions {
   return {
-    store: createDesignStore(
-      vueReactivity(),
-      (node) => (node as unknown as TestNode).export() as never,
-    ),
-    nodeOf: (id) => (nodes[id] ?? null) as never,
+    store: createDesignStore(vueReactivity()),
+    nodeOf: (id) => nodes[id] ?? null,
     onInstance,
   }
 }

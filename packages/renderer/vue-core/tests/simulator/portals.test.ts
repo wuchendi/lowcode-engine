@@ -157,7 +157,7 @@ describe('components showing elsewhere than in their place', () => {
     expect(nodeAt('dialog')).toBe('dialog')
     expect(rectsOf('dialog')).toEqual([byId('dialog')])
     // the instance the node has without the mouse
-    const { calls } = host.setInstance.mock
+    const { calls } = host.setInstances.mock
     const [record] = calls.find((call) => call[1] === 'dialog')?.[2] as never[]
     expect(simulator.findDOMNodes(record)).toEqual([byId('dialog')])
   })

@@ -55,15 +55,14 @@ describe('a component taking no placeholder', () => {
     mounted = undefined
   })
 
-  /** Mounts a container in the canvas, its meta with `component`. */
-  async function mountContainer(component?: object) {
+  async function mountContainer(noPlaceholder: boolean) {
     const schema = (children: object[]) => ({
       componentName: 'XMenu',
       id: 'menu',
       props: { class: 'own' },
       children,
     })
-    const node = testNode(schema([]), { container: true, meta: component })
+    const node = testNode(schema([]), { container: true, noPlaceholder })
     let renders = 0
     const XMenu = testComponent({
       name: 'XMenu',
@@ -108,17 +107,14 @@ describe('a component taking no placeholder', () => {
   }
 
   it('gets no slot when it is empty', async () => {
-    const { received, placeholder } = await mountContainer({
-      noPlaceholder: true,
-    })
+    const { received, placeholder } = await mountContainer(true)
     expect(placeholder()).toBeNull()
     expect(received()).toBe('no slot')
   })
 
   it('gets its children as they come and go', async () => {
-    const { menu, received, placeholder, setChildren } = await mountContainer({
-      noPlaceholder: true,
-    })
+    const { menu, received, placeholder, setChildren } =
+      await mountContainer(true)
     await setChildren([{ componentName: 'li', id: 'item', children: 'Item' }])
     expect(received()).toBe('1')
     expect(menu().textContent).toBe('Item')
@@ -128,7 +124,7 @@ describe('a component taking no placeholder', () => {
   })
 
   it('is marked while it is empty', async () => {
-    const { menu, setChildren } = await mountContainer({ noPlaceholder: true })
+    const { menu, setChildren } = await mountContainer(true)
     expect(menu().className).toBe('own lc-container-empty')
     await setChildren([{ componentName: 'li', id: 'item', children: 'Item' }])
     expect(menu().className).toBe('own')
@@ -137,15 +133,13 @@ describe('a component taking no placeholder', () => {
   })
 
   it('gets no placeholder for children that render nothing', async () => {
-    const { menu, setChildren } = await mountContainer({
-      noPlaceholder: true,
-    })
+    const { menu, setChildren } = await mountContainer(true)
     await setChildren([{ componentName: 'li', id: 'item', condition: false }])
     expect(menu().innerHTML).toBe('')
   })
 
   it('is not updated by a render of its parent', async () => {
-    const { renders } = await mountContainer({ noPlaceholder: true })
+    const { renders } = await mountContainer(true)
     expect(renders()).toBe(1)
     mounted!.scope.state.title = 'b'
     await settle()
@@ -153,12 +147,9 @@ describe('a component taking no placeholder', () => {
     expect(renders()).toBe(1)
   })
 
-  it.each([undefined, {}, { isContainer: true }])(
-    'others keep the placeholder (%o)',
-    async (component) => {
-      const { received, placeholder } = await mountContainer(component)
-      expect(placeholder()).not.toBeNull()
-      expect(received()).toBe('1')
-    },
-  )
+  it('others keep the placeholder', async () => {
+    const { received, placeholder } = await mountContainer(false)
+    expect(placeholder()).not.toBeNull()
+    expect(received()).toBe('1')
+  })
 })

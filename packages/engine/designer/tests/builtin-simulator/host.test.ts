@@ -97,16 +97,6 @@ describe('BuiltinSimulatorHost', () => {
       expect(host.device).toBe('pc')
     })
 
-    it('connect', () => {
-      const mockFn = vi.fn()
-      const mockRenderer = { isSimulatorRenderer: true }
-      host.connect(mockRenderer, mockFn)
-      expect(host.renderer).toEqual(mockRenderer)
-
-      // await delayObxTick();
-      expect(mockFn).toHaveBeenCalled()
-    })
-
     it('mountViewport', () => {
       const mockBounds = {
         top: 10,
@@ -221,25 +211,19 @@ describe('BuiltinSimulatorHost', () => {
     })
 
     it('findDOMNodes', () => {
-      host.connect(
-        {
-          findDOMNodes: () => {
-            return null
-          },
+      host._renderer = {
+        findDOMNodes: () => {
+          return null
         },
-        () => {},
-      )
+      }
       expect(host.findDOMNodes()).toBeNull()
 
       const mockElems = [document.createElement('div')]
-      host.connect(
-        {
-          findDOMNodes: () => {
-            return mockElems
-          },
+      host._renderer = {
+        findDOMNodes: () => {
+          return mockElems
         },
-        () => {},
-      )
+      }
       expect(host.findDOMNodes({})).toBe(mockElems)
       expect(host.findDOMNodes({}, 'xxx')).toBeNull()
       expect(host.findDOMNodes({}, 'div')).toEqual(mockElems)
@@ -253,12 +237,9 @@ describe('BuiltinSimulatorHost', () => {
           docId: 'docId',
         }
       })
-      host.connect(
-        {
-          getClosestNodeInstance: mockFn,
-        },
-        () => {},
-      )
+      host._renderer = {
+        getClosestNodeInstance: mockFn,
+      }
       expect(host.getClosestNodeInstance()).toEqual({
         node: {},
         nodeId: 'id',
@@ -318,46 +299,10 @@ describe('BuiltinSimulatorHost', () => {
       ).toEqual([{ comp: true }, { comp2: true }])
     })
 
-    it('setNativeSelection / setDraggingState / setCopyState / clearState', () => {
-      const mockFn1 = vi.fn()
-      const mockFn2 = vi.fn()
-      const mockFn3 = vi.fn()
-      const mockFn4 = vi.fn()
-      host.connect(
-        {
-          setNativeSelection: mockFn1,
-          setDraggingState: mockFn2,
-          setCopyState: mockFn3,
-          clearState: mockFn4,
-        },
-        () => {},
-      )
-      host.setNativeSelection(true)
-      expect(mockFn1).toHaveBeenCalledWith(true)
-      host.setDraggingState(false)
-      expect(mockFn2).toHaveBeenCalledWith(false)
-      host.setCopyState(true)
-      expect(mockFn3).toHaveBeenCalledWith(true)
-      host.clearState()
-      expect(mockFn4).toHaveBeenCalled()
-    })
-
     it('sensorAvailable / deactiveSensor', () => {
       expect(host.sensorAvailable).toBeTruthy()
       host.deactiveSensor()
       expect(host.sensing).toBeFalsy()
-    })
-
-    it('getComponent', () => {
-      host.connect(
-        {
-          getComponent: () => {
-            return {}
-          },
-        },
-        () => {},
-      )
-      expect(host.getComponent()).toEqual({})
     })
 
     it('setInstance', () => {
@@ -478,8 +423,6 @@ describe('BuiltinSimulatorHost', () => {
         },
       ])
 
-      host.componentsConsumer.consume(() => {})
-      host.injectionConsumer.consume(() => {})
       await host.mountContentFrame(mockIframe)
 
       host.setupContextMenu()
@@ -510,33 +453,26 @@ describe('BuiltinSimulatorHost', () => {
       const events = new EventTarget()
       const contentDocument = getMockDocument()
       const write = vi.spyOn(contentDocument, 'write')
-      const contentWindow = {
-        ...getMockWindow(contentDocument),
+      const contentWindow = Object.assign(getMockWindow(contentDocument), {
         addEventListener: events.addEventListener.bind(events),
         removeEventListener: events.removeEventListener.bind(events),
         dispatchEvent: events.dispatchEvent.bind(events),
-      }
+      })
       const frame: any = { contentWindow, contentDocument, dispatchEvent() {} }
       return { frame, contentWindow, write }
     }
 
-    beforeEach(() => {
-      host.componentsConsumer.consume(() => {})
-      host.injectionConsumer.consume(() => {})
-    })
-
     it('is replaced, its renderer disposed', async () => {
       const { frame, contentWindow } = createFrame()
       await host.mountContentFrame(frame)
-      const dispose = vi.fn(() => {
-        contentWindow.SimulatorRenderer = null
-      })
-      contentWindow.addEventListener('beforeunload', dispose)
+      const { dispose } = contentWindow.renderer
       host.setInstance('doc', 'node', [{} as any])
       const key = host.frameKey
 
       contentWindow.dispatchEvent(new Event('pagehide'))
       expect(dispose).toHaveBeenCalledTimes(1)
+      expect(host.renderer).toBeUndefined()
+      expect(contentWindow.lowcodeCanvas).toBeUndefined()
       expect((host as any).instancesMap.size).toBe(0)
       expect(host.frameKey).not.toBe(key)
 
@@ -549,16 +485,6 @@ describe('BuiltinSimulatorHost', () => {
       contentWindow.dispatchEvent(new Event('pagehide'))
       expect(host.frameKey).toBe(nextKey)
       expect(host.contentWindow).toBe(next.contentWindow)
-    })
-
-    it('does not dispose a renderer that did so itself', async () => {
-      const { frame, contentWindow } = createFrame()
-      await host.mountContentFrame(frame)
-      const dispose = vi.fn()
-      contentWindow.addEventListener('beforeunload', dispose)
-      contentWindow.SimulatorRenderer = null as any
-      contentWindow.dispatchEvent(new Event('pagehide'))
-      expect(dispose).not.toHaveBeenCalled()
     })
 
     it('the next one gets the environment set before the props change', async () => {
@@ -613,8 +539,6 @@ describe('BuiltinSimulatorHost', () => {
       },
     ])
 
-    host.componentsConsumer.consume(() => {})
-    host.injectionConsumer.consume(() => {})
     await host.mountContentFrame(mockIframe)
 
     expect(host.contentWindow).toBe(mockWindow)

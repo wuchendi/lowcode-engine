@@ -1632,9 +1632,6 @@ importers:
 
   packages/renderer/react:
     dependencies:
-      '@cdlab996/lowcode-designer':
-        specifier: workspace:*
-        version: link:../../engine/designer
       '@cdlab996/lowcode-protocol':
         specifier: workspace:*
         version: link:../../protocol
@@ -1702,13 +1699,13 @@ importers:
       '@cdlab996/lowcode-renderer-core':
         specifier: workspace:*
         version: link:../core
+      '@cdlab996/lowcode-shared':
+        specifier: workspace:*
+        version: link:../../shared
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../../engine/types
     devDependencies:
-      '@cdlab996/lowcode-designer':
-        specifier: workspace:*
-        version: link:../../engine/designer
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
@@ -1728,9 +1725,6 @@ importers:
         specifier: workspace:*
         version: link:../vue-core
     devDependencies:
-      '@cdlab996/lowcode-designer':
-        specifier: workspace:*
-        version: link:../../engine/designer
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
@@ -1750,9 +1744,6 @@ importers:
         specifier: workspace:*
         version: link:../vue-core
     devDependencies:
-      '@cdlab996/lowcode-designer':
-        specifier: workspace:*
-        version: link:../../engine/designer
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig
@@ -1768,6 +1759,9 @@ importers:
 
   packages/shared:
     dependencies:
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../protocol
       '@vue/reactivity':
         specifier: catalog:shared
         version: 3.5.47

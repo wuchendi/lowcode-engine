@@ -43,7 +43,7 @@ export default defineConfig([
     clean: true,
     deps: {
       dts: {
-        neverBundle: [/^@cdlab996\/lowcode-(?:types|utils|designer|engine)$/],
+        neverBundle: [/^@cdlab996\/lowcode-(?:types|utils|engine)$/],
       },
     },
     // Kept as `<package>/simulator.css` for the designer setups using it
@@ -51,6 +51,6 @@ export default defineConfig([
   },
   // Preview pages: the renderer API as `window.LCVueRenderer`
   umd('./src/umd/renderer.ts', 'renderer.umd.js'),
-  // Designer canvas: also installs `window.SimulatorRenderer`
+  // Designer canvas: also connects to the designer of the page
   umd('./src/umd/simulator.ts', 'simulator.umd.js'),
 ])

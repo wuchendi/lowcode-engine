@@ -37,7 +37,7 @@ describe('elements in the canvas', () => {
   async function canvas() {
     const doc = createStubDocument({ id: 'doc', fileName: 'index', schema })
     const host = createStubHost({ documents: [doc], currentDocument: doc })
-    host.designer.componentsMap = {
+    host.state.componentsMap = {
       iframe: { componentName: 'iframe', package: 'iframe' },
     } as never
     const simulator = createSimulatorRenderer(host)

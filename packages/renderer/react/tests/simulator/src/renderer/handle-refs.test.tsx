@@ -8,9 +8,8 @@ import {
   useState,
 } from 'react'
 import { createPortal } from 'react-dom'
-import rendererContainer from '../../../../src/simulator/renderer'
 import SimulatorRendererView from '../../../../src/simulator/renderer-view'
-import host from '../../utils/host'
+import { doc, host, rendererContainer } from '../../utils/host'
 
 type Props = { ref?: Ref<any>; children?: ReactNode; className?: string }
 
@@ -81,7 +80,7 @@ let unmount: () => void
 
 /** Each test has ids of its own: the renderer caches its nodes by id. */
 function show(children: object[]) {
-  host.mockSchema({ componentName: 'Page', id: 'page', props: {}, children })
+  doc.update({ componentName: 'Page', id: 'page', props: {}, children })
   ;({ unmount } = render(
     <SimulatorRendererView rendererContainer={rendererContainer} />,
   ))
@@ -97,7 +96,6 @@ beforeEach(() => {
     Changing,
     Plain,
   } as any)
-  host.project.documents[0].getNode = (id: string) => host.fakeNode(id)
 })
 
 afterEach(() => {
@@ -242,7 +240,7 @@ it('follows the elements of a component as they change', () => {
 })
 
 it('forgets a node as it unmounts', () => {
-  const setInstance = vi.spyOn(host, 'setInstance')
+  const setInstance = vi.spyOn(host, 'setInstances')
   show([{ componentName: 'Handle', id: 'gone' }])
   const [instance] = instancesOf('gone')
   unmount()

@@ -9,7 +9,6 @@
  */
 import type {
   AppContext,
-  DesignNode,
   DesignStore,
   NodeData,
   NodeSchema,
@@ -29,6 +28,7 @@ import {
   textOf,
   vueReactivity,
 } from '@cdlab996/lowcode-renderer-core'
+import type { CanvasNode } from '@cdlab996/lowcode-shared/canvas'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type { ComputedRef } from '@vue/reactivity'
 import { computed, shallowReactive } from '@vue/reactivity'
@@ -51,7 +51,7 @@ import { resolveComponent } from './elements'
 export interface DesignOptions {
   store: DesignStore
   /** The designer node of a schema node. */
-  nodeOf(id: string): DesignNode | null
+  nodeOf(id: string): CanvasNode | null
   /**
    * An instance of a node is mounted or unmounted: the view of the node, or
    * what its `ref` got when a parent rendered it out of its props.

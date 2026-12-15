@@ -46,12 +46,9 @@ describe('simulator router', () => {
     const { host, simulator, raw, docA, docB } = setup()
     disposers.push(() => simulator.dispose())
     const docC = createStubDocument({ id: 'docC', fileName: 'c' })
-    host.project.documents = [docA]
-    host.runEffects()
-    host.project.documents = [docA, docC]
-    host.runEffects()
-    host.project.documents = [docA, docB, docC]
-    host.runEffects()
+    host.state.documents = [docA]
+    host.state.documents = [docA, docC]
+    host.state.documents = [docA, docB, docC]
 
     // Let the initial navigation to the current document finish
     await settle()
@@ -96,8 +93,7 @@ describe('simulator router', () => {
     disposers.push(() => simulator.dispose())
     expect(matched('/b')).toHaveLength(1)
 
-    host.project.documents = [docA]
-    host.runEffects()
+    host.state.documents = [docA]
 
     expect(matched('/b')).toHaveLength(0)
     expect(simulator.router.getRouteNames()).not.toContain('docB')
@@ -110,11 +106,9 @@ describe('simulator router', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     vi.spyOn(console, 'error').mockImplementation(() => {})
 
-    host.project.documents = [docA]
-    host.runEffects()
+    host.state.documents = [docA]
     const docB2 = createStubDocument({ id: docB.id, fileName: 'b' })
-    host.project.documents = [docA, docB2]
-    host.runEffects()
+    host.state.documents = [docA, docB2]
 
     const messages = warn.mock.calls.map((args) => args.join(' '))
     expect(messages.some((m) => m.includes('Duplicate named routes'))).toBe(

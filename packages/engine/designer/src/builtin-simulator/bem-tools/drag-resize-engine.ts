@@ -1,6 +1,5 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
-import { cursor } from '@cdlab996/lowcode-utils'
 import type { Designer, Point } from '../../designer'
 import type { ISimulatorHost } from '../../simulator'
 import { makeEventsHandler } from '../../utils/misc'
@@ -71,7 +70,6 @@ export default class DragResizeEngine {
 
       this.dragResizing = false
       this.designer.detecting.enable = true
-      cursor.release()
 
       this.emitter.emit('resizeEnd', e, direction, node)
     }
@@ -88,7 +86,6 @@ export default class DragResizeEngine {
       this.emitter.emit('resizeStart', e, direction, node)
       this.dragResizing = true
       this.designer.detecting.enable = false
-      cursor.addState('ew-resize')
     }
     shell.addEventListener('mousedown', mousedown as EventListener)
     return () => {

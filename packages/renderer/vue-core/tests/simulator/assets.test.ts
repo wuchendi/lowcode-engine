@@ -35,8 +35,8 @@ describe('simulator assets', () => {
     const simulator = createSimulatorRenderer(host)
     disposers.push(() => simulator.dispose())
     const XButton = defineComponent({ name: 'XButton', render: () => null })
-    host.libraryMap.lib = 'AsyncLib'
-    host.designer.componentsMap.XButton = {
+    host.state.libraryMap.lib = 'AsyncLib'
+    host.state.componentsMap.XButton = {
       package: 'lib',
       exportName: 'XButton',
       destructuring: true,

@@ -1,9 +1,9 @@
 import { nextTick } from '@cdlab996/lowcode-shared'
 import { render } from '@testing-library/react'
 import { act } from 'react'
-import rendererContainer from '../../../../src/simulator/renderer'
 import SimulatorRendererView from '../../../../src/simulator/renderer-view'
 import { Text } from '../../utils/components'
+import { rendererContainer } from '../../utils/host'
 
 describe('Base', () => {
   const renderView = () =>

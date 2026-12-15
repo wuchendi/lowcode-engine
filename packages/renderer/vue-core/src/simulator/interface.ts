@@ -1,8 +1,9 @@
-import type {
-  BuiltinSimulatorRenderer,
-  DocumentModel,
-} from '@cdlab996/lowcode-designer'
 import type { AppContext } from '@cdlab996/lowcode-renderer-core'
+import type {
+  CanvasDocument,
+  CanvasInstance,
+  CanvasRenderer,
+} from '@cdlab996/lowcode-shared/canvas'
 import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
 import type {
   ComponentInstance,
@@ -16,7 +17,7 @@ import type {
   RendererConfig,
   RendererProps,
 } from '../renderer'
-import type { CompRootData, NodeOwners } from './utils'
+import type { ComponentRecord, CompRootData, NodeOwners } from './utils'
 
 export type { ComponentInstance }
 
@@ -26,13 +27,13 @@ export interface SimulatorViewLayout {
   props?: Record<string, unknown>
 }
 
-// The designer types `createComponent` and `getComponent` with React
-// components; this simulator works with Vue components, so both members are
-// redeclared with Vue types.
-export interface VueSimulatorRenderer
-  extends Omit<BuiltinSimulatorRenderer, 'createComponent' | 'getComponent'> {
+export interface VueSimulatorRenderer extends CanvasRenderer {
   createComponent(schema: IPublicTypeComponentSchema): VueComponent | null
   getComponent(componentName: string): VueComponent | null
+  getClosestNodeInstance(
+    from: unknown,
+    nodeId?: string,
+  ): CanvasInstance<ComponentRecord> | null
   app: MountedApp | null
   config: RendererConfig
   router: MemoryRouter
@@ -42,12 +43,8 @@ export interface VueSimulatorRenderer
   designMode: string
   libraryMap: Record<string, string>
   components: Record<string, VueComponent>
-  autoRender: boolean
   componentsMap: Record<string, ComponentsMapItem>
   documentInstances: DocumentInstance[]
-  requestHandlersMap: Record<string, CallableFunction>
-  dispose(): void
-  rerender(): void
   getCurrentDocument(): DocumentInstance | undefined
 }
 
@@ -55,7 +52,7 @@ export interface DocumentInstance {
   readonly id: string
   readonly key: string
   readonly path: string
-  readonly document: DocumentModel
+  readonly document: CanvasDocument
   readonly instancesMap: Map<string, ComponentInstance[]>
   /** The live schema of the root node. */
   readonly rootSchema: RendererProps['schema'] | null

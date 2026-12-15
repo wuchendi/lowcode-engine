@@ -1,11 +1,10 @@
 import { act, render } from '@testing-library/react'
-import rendererContainer from '../../../../src/simulator/renderer'
 import SimulatorRendererView from '../../../../src/simulator/renderer-view'
-import host from '../../utils/host'
+import { doc, rendererContainer } from '../../utils/host'
 
 describe('elements in the canvas', () => {
   const show = () => {
-    host.mockSchema({
+    doc.update({
       componentName: 'Page',
       id: 'page',
       props: {},
@@ -28,8 +27,6 @@ describe('elements in the canvas', () => {
         },
       ],
     })
-    host.project.documents[0].getNode = (id: string) =>
-      host.fakeNode(id, id === 'link' ? 'a' : id)
     const view = render(
       <SimulatorRendererView rendererContainer={rendererContainer} />,
     )

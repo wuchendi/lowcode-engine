@@ -123,7 +123,7 @@ class Content extends Component<{ host: BuiltinSimulatorHost }> {
           className="lc-simulator-content-frame"
           style={frameStyle}
           ref={(frame) => {
-            sim.mountContentFrame(frame)
+            sim.mountContentFrame(frame).catch(console.error)
           }}
         />
       </div>
