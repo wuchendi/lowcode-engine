@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor } from '@cdlab996/lowcode-editor-core'
+import { Editor } from '@cdlab996/lowcode-engine-core'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 import {

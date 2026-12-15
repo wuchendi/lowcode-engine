@@ -1,11 +1,12 @@
+import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-engine-core'
+import { LowCodePluginManager } from '@cdlab996/lowcode-engine-core'
 import 'designer/tests/fixtures/window'
-import type { ILowCodePluginContextPrivate } from '@cdlab996/lowcode-designer'
-import { Designer, LowCodePluginManager } from '@cdlab996/lowcode-designer'
+import { Designer } from '@cdlab996/lowcode-designer'
 import {
   Editor,
   globalContext,
   Hotkey as InnerHotkey,
-} from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import { Canvas, Logger, Project } from '@cdlab996/lowcode-shell'
 import type { IPublicApiPlugins } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'

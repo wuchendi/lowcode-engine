@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, Setters } from '@cdlab996/lowcode-editor-core'
+import { Editor, Setters } from '@cdlab996/lowcode-engine-core'
 import { watch } from '@vue/reactivity'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'

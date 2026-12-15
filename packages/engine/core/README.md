@@ -1,4 +1,4 @@
-# @cdlab996/lowcode-editor-core
+# @cdlab996/lowcode-engine-core
 
 Editor core of the LowCode Engine: the `Editor` context, the engine
 configuration (`engineConfig`), the IoC container (`globalContext`), the
@@ -7,7 +7,7 @@ event bus, intl (`globalLocale`) and shared widgets. Internal to the engine:
 applications use [`@cdlab996/lowcode-engine`](../engine) and its public API.
 
 ```bash
-pnpm add @cdlab996/lowcode-editor-core antd @ant-design/icons react react-dom
+pnpm add @cdlab996/lowcode-engine-core antd @ant-design/icons react react-dom
 ```
 
 Peer dependencies: `@ant-design/icons` ^6.3.4, `antd` ^6.7.3, `react` ^19.3.1,

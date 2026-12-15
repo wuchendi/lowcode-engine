@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, globalContext } from '@cdlab996/lowcode-editor-core'
+import { Editor, globalContext } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import { reactive } from '@vue/reactivity'
 import { History } from '../../../src/document/history'

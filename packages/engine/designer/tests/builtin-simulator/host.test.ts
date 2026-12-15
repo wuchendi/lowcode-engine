@@ -1,16 +1,16 @@
-import type { IPublicTypePluginMeta } from './../../../../lib/packages/types/src/shell/type/plugin-meta.d'
-import '../fixtures/window'
 import type {
   ILowCodePluginContextApiAssembler,
   ILowCodePluginContextPrivate,
-} from '@cdlab996/lowcode-designer'
-import { LowCodePluginManager } from '@cdlab996/lowcode-designer'
+} from '@cdlab996/lowcode-engine-core'
+import { LowCodePluginManager } from '@cdlab996/lowcode-engine-core'
+import type { IPublicTypePluginMeta } from './../../../../lib/packages/types/src/shell/type/plugin-meta.d'
+import '../fixtures/window'
 import {
   Editor,
   globalContext,
   Hotkey as InnerHotkey,
   Setters as InnerSetters,
-} from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
 import { AssetType } from '@cdlab996/lowcode-utils'
 import { fireEvent } from '@testing-library/react'

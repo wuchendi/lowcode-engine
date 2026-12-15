@@ -52,7 +52,7 @@ Every public package is released under the same version.
 | --------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `@cdlab996/lowcode-engine`                    | `packages/engine/engine`              | public API (`init`, `plugins`, `project`, ...) and `dist/js/engine-core.js` (`LowCodeEngine`) |
 | `@cdlab996/lowcode-designer`                  | `packages/engine/designer`            | document model, simulator host, drag and drop, settings                                       |
-| `@cdlab996/lowcode-editor-core`               | `packages/engine/editor-core`         | editor, setters, hotkeys, intl, shared widgets                                                |
+| `@cdlab996/lowcode-engine-core`               | `packages/engine/core`                | config, events, plugins, setters, hotkeys, intl, shared widgets                               |
 | `@cdlab996/lowcode-editor-skeleton`           | `packages/engine/editor-skeleton`     | areas, panels, widgets, settings pane                                                         |
 | `@cdlab996/lowcode-shell`                     | `packages/engine/shell`               | public model layer handed to plugins                                                          |
 | `@cdlab996/lowcode-plugin-command`            | `packages/engine/plugin-command`      | built-in commands                                                                             |

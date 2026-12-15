@@ -1,6 +1,6 @@
 import { nextTick } from '@cdlab996/lowcode-shared'
 import '../../fixtures/window'
-import { Editor } from '@cdlab996/lowcode-editor-core'
+import { Editor } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicTypeComponentMetadata,
   IPublicTypeRootSchema,

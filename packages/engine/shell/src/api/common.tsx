@@ -6,7 +6,7 @@ import {
   globalLocale,
   createIntl as innerCreateIntl,
   intl as innerIntl,
-} from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicApiCommon,
   IPublicApiCommonUtils,

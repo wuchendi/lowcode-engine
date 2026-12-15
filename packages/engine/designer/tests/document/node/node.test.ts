@@ -4,7 +4,7 @@ import {
   Editor,
   globalContext,
   Setters as InnerSetters,
-} from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import { isNode } from '@cdlab996/lowcode-utils'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'

@@ -1,5 +1,5 @@
 import '../fixtures/window'
-import { Editor, globalContext, Setters } from '@cdlab996/lowcode-editor-core'
+import { Editor, globalContext, Setters } from '@cdlab996/lowcode-engine-core'
 import {
   IPublicEnumDragObjectType,
   IPublicEnumTransformStage,

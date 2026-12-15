@@ -1,9 +1,8 @@
-import '../fixtures/window'
-import { Editor, engineConfig } from '@cdlab996/lowcode-editor-core'
 import type {
   IPublicApiPlugins,
   IPublicModelPluginContext,
 } from '@cdlab996/lowcode-types'
+import { Editor, engineConfig } from '../../src'
 import { LowCodePluginManager } from '../../src/plugin/plugin-manager'
 import type { ILowCodePluginContextPrivate } from '../../src/plugin/plugin-types'
 

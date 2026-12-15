@@ -1,4 +1,4 @@
-import { engineConfig, intl } from '@cdlab996/lowcode-editor-core'
+import { engineConfig, intl } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type { IPublicTypeActionContentObject } from '@cdlab996/lowcode-types'
 import {

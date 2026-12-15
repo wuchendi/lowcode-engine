@@ -1,5 +1,5 @@
-import type { IEditor } from '@cdlab996/lowcode-editor-core'
-import { engineConfig, FocusTracker } from '@cdlab996/lowcode-editor-core'
+import type { IEditor } from '@cdlab996/lowcode-engine-core'
+import { engineConfig, FocusTracker } from '@cdlab996/lowcode-engine-core'
 import type {
   EditorConfig,
   IPublicApiSkeleton,

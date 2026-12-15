@@ -1,4 +1,4 @@
-import { HelpTip, intl, Title } from '@cdlab996/lowcode-editor-core'
+import { HelpTip, intl, Title } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type {
   IPublicTypeTipConfig,

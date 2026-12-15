@@ -1,4 +1,4 @@
-import { getEvent } from '@cdlab996/lowcode-editor-core'
+import { getEvent } from '@cdlab996/lowcode-engine-core'
 import { createContent, uniqueId } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
 import type { ReactNode } from 'react'

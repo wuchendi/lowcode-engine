@@ -1,4 +1,3 @@
-import '../fixtures/window'
 import {
   filterValidOptions,
   isValidPreferenceKey,

@@ -38,8 +38,8 @@
   },
   "dependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",
-    "@cdlab996/lowcode-editor-core": "workspace:*",
     "@cdlab996/lowcode-editor-skeleton": "workspace:*",
+    "@cdlab996/lowcode-engine-core": "workspace:*",
     "@cdlab996/lowcode-plugin-command": "workspace:*",
     "@cdlab996/lowcode-plugin-designer": "workspace:*",
     "@cdlab996/lowcode-plugin-outline-pane": "workspace:*",

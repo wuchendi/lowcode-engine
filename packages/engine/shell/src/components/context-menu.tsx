@@ -1,4 +1,4 @@
-import { engineConfig } from '@cdlab996/lowcode-editor-core'
+import { engineConfig } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelPluginContext,
   IPublicTypeContextMenuAction,

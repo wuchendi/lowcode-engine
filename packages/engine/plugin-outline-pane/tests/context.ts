@@ -1,6 +1,6 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
-import { commonEvent, Editor, Event } from '@cdlab996/lowcode-editor-core'
+import { commonEvent, Editor, Event } from '@cdlab996/lowcode-engine-core'
 import {
   Canvas,
   Common,

@@ -1,4 +1,4 @@
-import type { Focusable } from '@cdlab996/lowcode-editor-core'
+import type { Focusable } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type {
   IPublicApiProject,

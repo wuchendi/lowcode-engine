@@ -1,4 +1,4 @@
-import { globalLocale, intl } from '@cdlab996/lowcode-editor-core'
+import { globalLocale, intl } from '@cdlab996/lowcode-engine-core'
 
 let addonCombine: typeof import('../../src/transducers/addon-combine').default
 

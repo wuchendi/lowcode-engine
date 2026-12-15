@@ -1,7 +1,6 @@
 import type { ComponentType } from 'react'
 import type { BuiltinSimulatorHost } from '../../builtin-simulator/host'
 import type { Designer } from '../../designer'
-import { invariant } from '../../utils'
 
 export type BemToolsData = {
   name: string
@@ -21,7 +20,7 @@ export class BemToolsManager {
     const found = this.toolsContainer.find(
       (item) => item.name === toolsData.name,
     )
-    invariant(!found, `${toolsData.name} already exists`)
+    if (found) throw new Error(`${toolsData.name} already exists`)
 
     this.toolsContainer.push(toolsData)
   }

@@ -14,7 +14,7 @@ A pnpm monorepo (`pnpm-workspace.yaml`). Every published package is named
 
 ```
 packages/protocol        schema helpers and the data source core (no dependencies)
-packages/engine/*        the designer engine (React): types, utils, editor-core,
+packages/engine/*        the designer engine (React): types, utils, core,
                          designer, editor-skeleton, shell, plugin-command,
                          plugin-designer, plugin-outline-pane, engine
 packages/renderer/*      react (React 19), vue-core + vue2 (Vue 2.7) / vue3 (Vue 3)
@@ -31,7 +31,8 @@ packages/tsconfig        tsconfig presets: base / engine / vue / react / node (p
 | Directory                         | Package                                                                                                                                                                               |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/protocol`               | `@cdlab996/lowcode-protocol`                                                                                                                                                          |
-| `packages/engine/<name>`          | `@cdlab996/lowcode-<name>` (`types`, `utils`, `editor-core`, `designer`, `editor-skeleton`, `shell`, `plugin-command`, `plugin-designer`, `plugin-outline-pane`, `engine`)            |
+| `packages/engine/<name>`          | `@cdlab996/lowcode-<name>` (`types`, `utils`, `designer`, `editor-skeleton`, `shell`, `plugin-command`, `plugin-designer`, `plugin-outline-pane`, `engine`)                           |
+| `packages/engine/core`            | `@cdlab996/lowcode-engine-core`                                                                                                                                                       |
 | `packages/shared`                 | `@cdlab996/lowcode-shared`                                                                                                                                                            |
 | `packages/renderer/core`          | `@cdlab996/lowcode-renderer-core`                                                                                                                                                     |
 | `packages/renderer/react`         | `@cdlab996/lowcode-react`                                                                                                                                                             |
@@ -61,14 +62,14 @@ the root read its `globals` Vite plugin); `create-lowcode` stands alone.
 | `protocol`                           | —                                                                                                                                    |
 | `types`                              | protocol                                                                                                                             |
 | `utils`                              | types                                                                                                                                |
-| `editor-core`                        | types, utils                                                                                                                         |
-| `designer`                           | editor-core, types, utils                                                                                                            |
-| `editor-skeleton`                    | designer, editor-core, types, utils                                                                                                  |
-| `shell`                              | designer, editor-core, editor-skeleton, types, utils                                                                                 |
+| `engine-core`                        | types, utils                                                                                                                         |
+| `designer`                           | engine-core, types, utils                                                                                                            |
+| `editor-skeleton`                    | designer, engine-core, types, utils                                                                                                  |
+| `shell`                              | designer, engine-core, editor-skeleton, types, utils                                                                                 |
 | `plugin-command`                     | types, utils                                                                                                                         |
-| `plugin-designer`                    | designer, editor-core, types, utils                                                                                                  |
+| `plugin-designer`                    | designer, engine-core, types, utils                                                                                                  |
 | `plugin-outline-pane`                | types, utils                                                                                                                         |
-| `engine`                             | designer, editor-core, editor-skeleton, plugin-command, plugin-designer, plugin-outline-pane, shell, types, utils (material-builder) |
+| `engine`                             | designer, engine-core, editor-skeleton, plugin-command, plugin-designer, plugin-outline-pane, shell, types, utils (material-builder) |
 | `shared`                             | —                                                                                                                                    |
 | `renderer-core`                      | protocol, shared                                                                                                                     |
 | `react`                              | designer, protocol, renderer-core, shared, types, utils (material-builder)                                                           |
@@ -159,8 +160,8 @@ schemas itself.
 - `types`: protocol and public API types.
 - `utils`: helpers shared by the engine packages (schema checks, assets,
   logger, context menu, `findDOMNode` as a fiber lookup).
-- `editor-core`: event bus, config, DI, setters registry, hotkeys, intl and
-  shared widgets.
+- `core` (`engine-core`): event bus, config, plugin manager, commands, setters
+  registry, hotkeys, intl and shared widgets.
 - `designer`: document model (project, documents, nodes, props, history),
   drag and drop, selection, settings fields and the built-in simulator host.
 - `editor-skeleton`: areas, panels and widgets of the designer page,

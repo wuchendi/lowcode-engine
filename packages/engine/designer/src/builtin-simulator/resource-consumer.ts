@@ -1,5 +1,5 @@
-import type { IEventBus } from '@cdlab996/lowcode-editor-core'
-import { createModuleEventBus } from '@cdlab996/lowcode-editor-core'
+import type { IEventBus } from '@cdlab996/lowcode-engine-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type { ComputedRef } from '@vue/reactivity'
 import { computed, effect, stop } from '@vue/reactivity'
 import type { BuiltinSimulatorHost } from './host'

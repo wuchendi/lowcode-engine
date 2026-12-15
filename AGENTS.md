@@ -28,7 +28,7 @@ work on them.
 
 ```
 packages/
-  engine/       designer engine (React): engine, designer, editor-core,
+  engine/       designer engine (React): engine, core, designer,
                 editor-skeleton, shell, types, utils, plugin-command,
                 plugin-designer, plugin-outline-pane
   plugins/      designer plugins and setters

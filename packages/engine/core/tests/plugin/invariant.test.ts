@@ -1,6 +1,6 @@
 // @vitest-environment node
 // @ts-nocheck
-import { invariant } from '../../src/utils/invariant'
+import { invariant } from '../../src/plugin/invariant'
 
 it('invariant', () => {
   expect(() => invariant(true)).not.toThrow()

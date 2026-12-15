@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, globalLocale } from '@cdlab996/lowcode-editor-core'
+import { Editor, globalLocale } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
 import { act, render } from '@testing-library/react'

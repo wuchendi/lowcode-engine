@@ -1,5 +1,5 @@
 import '../../fixtures/window'
-import { Editor, Setters as InnerSetters } from '@cdlab996/lowcode-editor-core'
+import { Editor, Setters as InnerSetters } from '@cdlab996/lowcode-engine-core'
 import type { DocumentModel } from 'designer/src/document'
 import { shellModelFactory } from '../../../../engine/src/modules/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'

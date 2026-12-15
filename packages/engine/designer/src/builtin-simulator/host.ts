@@ -1,10 +1,10 @@
-import type { IEventBus } from '@cdlab996/lowcode-editor-core'
+import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import {
   createModuleEventBus,
   engineConfig,
   getPublicPath,
   globalLocale,
-} from '@cdlab996/lowcode-editor-core'
+} from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelNode,
   IPublicTypeComponentInstance,

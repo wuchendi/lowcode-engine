@@ -1,19 +1,19 @@
 {
-  "name": "@cdlab996/lowcode-editor-core",
+  "name": "@cdlab996/lowcode-engine-core",
   "version": "3.1.0",
-  "description": "Editor core of the LowCode Engine: editor, setters, hotkeys, intl and shared widgets.",
+  "description": "Services of the LowCode Engine: config, events, hotkeys, commands, setters, plugins, intl and shared widgets.",
   "keywords": [
     "lowcode",
     "lowcode-engine"
   ],
-  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/engine/editor-core",
+  "homepage": "https://github.com/wuchendi/lowcode-engine/tree/main/packages/engine/core",
   "bugs": {
     "url": "https://github.com/wuchendi/lowcode-engine/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wuchendi/lowcode-engine.git",
-    "directory": "packages/engine/editor-core"
+    "directory": "packages/engine/core"
   },
   "license": "AGPL-3.0-only",
   "author": "wudi <wuchendi96@gmail.com>",
@@ -43,7 +43,8 @@
     "@vue/reactivity": "catalog:shared",
     "classnames": "catalog:shared",
     "intl-messageformat": "catalog:shared",
-    "lodash": "catalog:shared"
+    "lodash": "catalog:shared",
+    "semver": "catalog:shared"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
@@ -52,6 +53,7 @@
     "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
+    "@types/semver": "catalog:shared",
     "antd": "catalog:ui",
     "react": "catalog:react",
     "react-dom": "catalog:react",

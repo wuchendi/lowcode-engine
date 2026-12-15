@@ -1,4 +1,4 @@
-import { createIntl } from '@cdlab996/lowcode-editor-core'
+import { createIntl } from '@cdlab996/lowcode-engine-core'
 import enUS from './en-US.json'
 import zhCN from './zh-CN.json'
 
