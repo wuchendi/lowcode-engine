@@ -73,4 +73,4 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [x] [**20261213-0120-deps-latest Every dependency on its latest version**](20261213-0120-deps-latest.md) `2026-12-13`
 - [ ] [**20261214-0320-incremental-history Incremental undo history**](20261214-0320-incremental-history.md) `2026-12-14`
 - [-] [**20261214-0344-v4-architecture 4.0: layered engine on an own reactive layer**](20261214-0344-v4-architecture.md) `2026-12-14`
-- [ ] [**20261215-0230-v4-engine-core 4.0 phase 4: engine-core, services, createEngine**](20261215-0230-v4-engine-core.md) `2026-12-15`
+- [-] [**20261215-0230-v4-engine-core 4.0 phase 4: engine-core, services, createEngine**](20261215-0230-v4-engine-core.md) `2026-12-15`
