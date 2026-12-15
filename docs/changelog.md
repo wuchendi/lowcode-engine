@@ -550,3 +550,18 @@ belongs to the engine last clicked or focused. antd's static calls
 (`Modal.confirm`) render outside the workbench, where `useEngine()` does not
 work: give them the engine as an argument. Load materials from a plugin or
 after `start()`: the built-in plugins complete the component metas.
+
+## 2026-12-15 07:36 [decision]
+
+A canvas and the designer know each other only through
+`@cdlab996/lowcode-shared/canvas`: no renderer depends on `designer` or
+`utils`. A canvas reads designer state inside `host.effect`, as its frame has
+its own copy of the reactive layer. The areas of the workbench are the table
+`AREAS` in `packages/engine/workbench/src/areas.ts`; the plugin-facing names
+(`skeleton`, `simulatorHost`) and the CSS classes are unchanged so far.
+
+## 2026-12-15 07:36 [pitfall]
+
+antd's dialog zooms in, and Playwright can take its first frame for a stable
+position: the click then misses the button, which grows under the pointer.
+E2E checks click in a dialog with `clickInDialog`.

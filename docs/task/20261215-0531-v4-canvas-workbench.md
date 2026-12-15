@@ -1,6 +1,6 @@
 # 20261215-0531-v4-canvas-workbench 4.0 phase 5: canvas protocol, host split, workbench
 
-- **status**: in_progress
+- **status**: completed
 - **priority**: P1
 - **owner**: main/v4-canvas
 - **createdAt**: 2026-12-15 05:31
@@ -27,3 +27,5 @@ Moving the canvas onto its own protocol
 - **blocks**: (none)
 
 ## Notes
+
+- complete: All five steps committed; full E2E 506 passed, 3 skipped
