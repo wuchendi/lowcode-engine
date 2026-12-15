@@ -1,4 +1,4 @@
-import rendererContainer from '../../../../src/simulator/renderer'
+import { rendererContainer } from '../../utils/host'
 
 /** An element at `rect`. */
 function element(

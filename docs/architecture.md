@@ -110,8 +110,7 @@ the `globals()` Vite plugin of `@cdlab996/lowcode-material-builder/globals`
 | `LowCodeReact`                | `react.js` of `@cdlab996/lowcode-react` (preview)                                             |
 | `LCVueRenderer`               | `renderer.umd.js` / `simulator.umd.js` of `@cdlab996/lowcode-vue2` / `-vue3`                  |
 | `Vue`                         | Vue's runtime build, loaded into the canvas and the preview                                   |
-| `SimulatorRenderer`           | the simulator bundle, inside the canvas iframe                                                |
-| `LCSimulatorHost`             | the engine's simulator host, set on the canvas iframe for the simulator                       |
+| `lowcodeCanvas`               | the engine, in the canvas iframe: the simulator bundle calls its `connect`                    |
 
 Materials are UMD bundles too: each exposes its `library` global (for
 example `Cdlab996LowcodeMaterialsAntd`) and reads `Vue`, `React`,
@@ -204,10 +203,15 @@ canvas iframe (the engine's simulator host)
    assets          packages of the asset package, e.g. /materials/<name>/index.js
 ```
 
-- The simulator host sets `window.LCSimulatorHost` in the iframe and loads
-  the environment, the simulator bundle and the asset packages; the bundle
-  installs `window.SimulatorRenderer`, which renders every document of the
-  project and reports component instances and DOM nodes back to the host.
+- The simulator host sets `window.lowcodeCanvas` in the iframe and loads
+  the environment, the asset packages and the simulator bundle. The bundle
+  calls `lowcodeCanvas.connect(create)`; the canvas it creates renders the
+  current document, reports the component instances of the nodes and finds
+  their DOM nodes. Both sides know each other only by the types of
+  `@cdlab996/lowcode-shared/canvas` (`CanvasHost`, `CanvasState`,
+  `CanvasRenderer`). The host waits for the libraries, then calls
+  `render()`, and `dispose()` before the frame goes. A bundle that does not
+  connect, and a missing `simulatorUrl`, are errors on the console.
 - Materials are listed in the asset package: `packages` (URL and `library`
   global of each bundle) and `components` (inline metas or a `meta.js` URL
   with its `exportName`). `@cdlab996/lowcode-plugin-project` loads the

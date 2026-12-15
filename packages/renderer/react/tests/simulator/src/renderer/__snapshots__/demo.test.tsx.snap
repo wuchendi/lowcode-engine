@@ -2,9 +2,7 @@
 
 exports[`Base > should be render NotFoundComponent 1`] = `
 <DocumentFragment>
-  <div
-    class="lce-page page_kvuu9hym"
-  >
+  <div>
     <div>
       component not found: Div
       <div>
@@ -17,9 +15,7 @@ exports[`Base > should be render NotFoundComponent 1`] = `
 
 exports[`Base > should be render Text 1`] = `
 <DocumentFragment>
-  <div
-    class="lce-page page_kvuu9hym"
-  >
+  <div>
     <div>
       component not found: Div
       <div

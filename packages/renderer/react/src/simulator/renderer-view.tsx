@@ -66,7 +66,7 @@ class DocumentView extends Component<{ documentInstance: DocumentInstance }> {
   render() {
     const { documentInstance } = this.props
     const { container } = documentInstance
-    if (!container.autoRender || isRendererDetached()) return null
+    if (isRendererDetached()) return null
     const schema = documentInstance.rootSchema
     if (!schema) return null
     const { state, methods, lifeCycles, dataSource, css, computed, watch } =

@@ -1,14 +1,6 @@
-import renderer from './renderer'
+import { connectCanvas } from '@cdlab996/lowcode-shared/canvas'
+import { SimulatorRendererContainer } from './renderer'
 
-if (typeof window !== 'undefined') {
-  ;(window as any).SimulatorRenderer = renderer
-}
+connectCanvas((host) => new SimulatorRendererContainer(host))
 
-window.addEventListener('beforeunload', () => {
-  ;(window as any).LCSimulatorHost = null
-  renderer.dispose?.()
-  ;(window as any).SimulatorRenderer = null
-  renderer.root?.unmount()
-})
-
-export default renderer
+export { SimulatorRendererContainer }

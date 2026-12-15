@@ -5,9 +5,10 @@ import { createStubDocument, createStubHost } from './stub-host'
 describe('project utils and constants in the canvas', () => {
   it('come from the project schema, over the engine appHelper', () => {
     const doc = createStubDocument({ id: 'doc', fileName: 'index' })
-    const host = createStubHost({ documents: [doc], currentDocument: doc })
-    const fields: Record<string, unknown> = {
-      config: { layout: {} },
+    const host = createStubHost({
+      documents: [doc],
+      currentDocument: doc,
+      appHelper: { utils: { double: () => 0, kept: () => 1 } },
       utils: [
         {
           name: 'double',
@@ -16,11 +17,11 @@ describe('project utils and constants in the canvas', () => {
         },
       ],
       constants: { API: '/api' },
-    }
-    host.project.get = (key: string) => fields[key] as never
+    })
     const simulator = createSimulatorRenderer(host)
     const { app } = simulator.documentInstances[0]
     expect((app.utils!.double as (v: number) => number)(2)).toBe(4)
+    expect((app.utils!.kept as () => number)()).toBe(1)
     expect(app.constants).toEqual({ API: '/api' })
     simulator.dispose()
   })

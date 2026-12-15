@@ -154,7 +154,7 @@ playwright install chromium`, or the
 
 - One package, `@cdlab996/lowcode-react`: `src/runtime` is the React
   adapter of `@cdlab996/lowcode-renderer-core`, `src/simulator` (the
-  `./simulator` entry) renders the canvas (`window.SimulatorRenderer`). The
+  `./simulator` entry) renders the canvas. The
   two browser bundles (`dist/js/react.js`, global `LowCodeReact`, and
   `dist/js/react-simulator.js`) read React and lodash from page globals; the
   canvas gets antd from the materials (`@cdlab996/lowcode-materials-antd`,
@@ -186,8 +186,12 @@ playwright install chromium`, or the
   `core/tests/conformance`, which `vue-core/tests/conformance` renders on
   both versions.
 - The browser bundles (`dist/renderer.umd.js`, `dist/simulator.umd.js`)
-  expose `window.LCVueRenderer`; the simulator bundle also installs
-  `window.SimulatorRenderer`.
+  expose `window.LCVueRenderer`; the simulator bundle also connects the
+  canvas to the designer.
+- The canvases know the designer only by `@cdlab996/lowcode-shared/canvas`.
+  A change of that protocol gets a case in
+  `shared/tests/canvas/renderer-contract.ts` (run by all three canvases) or
+  `designer/tests/builtin-simulator/canvas-host.test.ts`.
 
 ### Code generator (`packages/tools/code-generator`)
 

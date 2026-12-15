@@ -1,20 +1,13 @@
+import type { CanvasNode } from '@cdlab996/lowcode-shared/canvas'
 import type { NodeSchema } from './node'
 import type { Reactivity } from './reactivity'
-
-/** The designer node of a schema node, as the canvas sees it. */
-export interface DesignNode {
-  readonly id: string
-  /** Listeners return their disposer. */
-  onPropChange(listener: () => void): unknown
-  onChildrenChange(listener: () => void): unknown
-}
 
 export interface DesignStore {
   /**
    * The current schema of a node, read reactively: the canvas renders it
    * again when the node's props or children change.
    */
-  schemaOf(node: DesignNode): NodeSchema
+  schemaOf(node: CanvasNode): NodeSchema
   /** Forgets the nodes: a later read exports a node anew. */
   dispose(): void
 }
@@ -24,12 +17,10 @@ export interface DesignStore {
  * lives in another frame, so the canvas follows the node events and keeps
  * each node's exported schema in its own reactive state.
  */
-export function createDesignStore(
-  reactivity: Reactivity,
-  exportSchema: (node: DesignNode) => NodeSchema,
-): DesignStore {
-  const entries = new Map<DesignNode, { schema: NodeSchema }>()
-  const disposers: unknown[] = []
+export function createDesignStore(reactivity: Reactivity): DesignStore {
+  const exportSchema = (node: CanvasNode) => node.export() as NodeSchema
+  const entries = new Map<CanvasNode, { schema: NodeSchema }>()
+  const disposers: Array<() => void> = []
   return {
     schemaOf(node) {
       let entry = entries.get(node)
@@ -47,9 +38,7 @@ export function createDesignStore(
       return entry.schema
     },
     dispose() {
-      for (const dispose of disposers) {
-        if (typeof dispose === 'function') dispose()
-      }
+      for (const dispose of disposers) dispose()
       disposers.length = 0
       entries.clear()
     },

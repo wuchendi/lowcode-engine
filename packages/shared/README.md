@@ -1,8 +1,9 @@
 # @cdlab996/lowcode-shared
 
 Shared foundation of the LowCode Engine: the container of an engine's
-services, the scheduler its models queue their effects on, and the React
-bindings of `@vue/reactivity` the designer UI renders with. The models use
+services, the scheduler its models queue their effects on, the protocol of
+the canvas, and the React bindings of `@vue/reactivity` the designer UI
+renders with. The models use
 `@vue/reactivity` directly.
 
 ## Install
@@ -26,6 +27,16 @@ pnpm add @cdlab996/lowcode-shared
 - `queueJob(job)`: runs `job` once in the next microtask, however often it
   is queued before then.
 - `nextTick()`: resolves after the queued jobs have run.
+
+`./canvas`: the protocol between the designer and the canvas in its iframe.
+
+- `CanvasHost`, `CanvasState`, `CanvasDocument`, `CanvasNode`: what the
+  designer offers. The state is read inside `host.effect(fn)`, which runs
+  `fn` again after a change.
+- `CanvasRenderer`: what a canvas offers. A simulator bundle calls
+  `connectCanvas((host) => renderer)` as it loads.
+- `setDragCursor(state)`, `setNativeSelection(enabled)`: for the document
+  that calls them.
 
 `./react`:
 

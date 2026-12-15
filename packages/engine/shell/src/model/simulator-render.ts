@@ -1,17 +1,15 @@
-import type { BuiltinSimulatorRenderer } from '@cdlab996/lowcode-designer'
+import type { CanvasRenderer } from '@cdlab996/lowcode-shared/canvas'
 import type { IPublicModelSimulatorRender } from '@cdlab996/lowcode-types'
 import { simulatorRenderSymbol } from '../symbols'
 
 export class SimulatorRender implements IPublicModelSimulatorRender {
-  private readonly [simulatorRenderSymbol]: BuiltinSimulatorRenderer
+  private readonly [simulatorRenderSymbol]: CanvasRenderer
 
-  constructor(simulatorRender: BuiltinSimulatorRenderer) {
+  constructor(simulatorRender: CanvasRenderer) {
     this[simulatorRenderSymbol] = simulatorRender
   }
 
-  static create(
-    simulatorRender: BuiltinSimulatorRenderer,
-  ): IPublicModelSimulatorRender {
+  static create(simulatorRender: CanvasRenderer): IPublicModelSimulatorRender {
     return new SimulatorRender(simulatorRender)
   }
 

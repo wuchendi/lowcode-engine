@@ -1,8 +1,7 @@
 import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, cleanup, render } from '@testing-library/react'
-import rendererContainer from '../../../../src/simulator/renderer'
 import SimulatorRendererView from '../../../../src/simulator/renderer-view'
-import host from '../../utils/host'
+import { doc, rendererContainer } from '../../utils/host'
 
 afterEach(cleanup)
 
@@ -20,13 +19,7 @@ const rerender = () =>
   })
 
 it('renders the schemas anew, changed without node events', async () => {
-  host.mockSchema(page('before'))
-  // The designer keeps one node per id
-  const nodes = new Map<string, unknown>()
-  host.project.documents[0].getNode = (id: string) => {
-    if (!nodes.has(id)) nodes.set(id, host.fakeNode(id))
-    return nodes.get(id)
-  }
+  doc.update(page('before'))
   const { container } = render(
     <SimulatorRendererView rendererContainer={rendererContainer} />,
   )
@@ -34,7 +27,7 @@ it('renders the schemas anew, changed without node events', async () => {
   expect(container.querySelector('p')?.textContent).toBe('before')
 
   // As an undo does: the nodes change with their events off
-  host.schema = page('after')
+  doc.schema = page('after')
   await rerender()
   expect(container.querySelector('p')?.textContent).toBe('after')
 })

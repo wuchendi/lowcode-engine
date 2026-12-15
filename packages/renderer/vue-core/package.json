@@ -37,10 +37,10 @@
   "dependencies": {
     "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-renderer-core": "workspace:*",
+    "@cdlab996/lowcode-shared": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*"
   },
   "devDependencies": {
-    "@cdlab996/lowcode-designer": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "tsdown": "catalog:dev",
     "vue": "catalog:vue3"

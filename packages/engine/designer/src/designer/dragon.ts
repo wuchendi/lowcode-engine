@@ -1,5 +1,10 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
+import type { DragState } from '@cdlab996/lowcode-shared/canvas'
+import {
+  setDragCursor,
+  setNativeSelection,
+} from '@cdlab996/lowcode-shared/canvas'
 import type {
   IPublicModelDragObject,
   IPublicModelDragon,
@@ -9,17 +14,14 @@ import type {
   IPublicTypeDragNodeObject,
   IPublicTypeDragObject,
 } from '@cdlab996/lowcode-types'
-import {
-  cursor,
-  isDragNodeObject,
-  setNativeSelection,
-} from '@cdlab996/lowcode-utils'
+import { isDragNodeObject } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
 import type { INode } from '../document'
 import type { ISimulatorHost } from '../simulator'
 import { isSimulatorHost } from '../simulator'
 import { makeEventsHandler } from '../utils/misc'
 import type { IDesigner } from './designer'
+import './dragon.css'
 
 /** What can be dragged: the shell's drag objects or the designer's own nodes. */
 export type IDragObjectInput =
@@ -209,7 +211,6 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
 
       if (e.altKey || e.ctrlKey) {
         copy = true
-        this.setCopyState(true)
         /* istanbul ignore next */
         if (isDragEvent(e) && e.dataTransfer) {
           e.dataTransfer.dropEffect = 'copy'
@@ -217,12 +218,14 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       } else {
         copy = false
         if (!forceCopyState) {
-          this.setCopyState(false)
           /* istanbul ignore next */
           if (isDragEvent(e) && e.dataTransfer) {
             e.dataTransfer.dropEffect = 'move'
           }
         }
+      }
+      if (this._dragging.value) {
+        this.setDragging(copy || forceCopyState ? 'copy' : 'move')
       }
     }
 
@@ -253,7 +256,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
         this.emitter.emit('rgl.sleeping', false)
         if (fromRglNode && fromRglNode.id === rglNode!.id) {
           designer.clearLocation()
-          this.clearState()
+          this.setDragging(null)
           return locateEvent
         }
         this._canDrop.value = !!sensor?.locate(locateEvent)
@@ -265,7 +268,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
             event: e,
           })
           designer.clearLocation()
-          this.clearState()
+          this.setDragging(null)
           return locateEvent
         }
       } else {
@@ -292,12 +295,11 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       this._dragging.value = true
       setShaken(boostEvent)
       const locateEvent = createLocateEvent(boostEvent)
-      if (newBie || forceCopyState) {
-        this.setCopyState(true)
-      } else {
+      const copying = newBie || forceCopyState
+      if (!copying) {
         chooseSensor(locateEvent)
       }
-      this.setDraggingState(true)
+      this.setDragging(copying || copy ? 'copy' : 'move')
       // ESC cancel drag
       if (!isBoostFromDragAPI) {
         handleEvents((doc) => {
@@ -427,7 +429,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       } else {
         this.setNativeSelection(true)
       }
-      this.clearState()
+      this.setDragging(null)
 
       let exception: unknown
       if (this._dragging.value) {
@@ -603,33 +605,10 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
     })
   }
 
-  /**
-   * Set the dragging state
-   */
-  private setDraggingState(state: boolean) {
-    cursor.setDragging(state)
+  private setDragging(state: DragState) {
+    setDragCursor(state)
     this.getSimulators().forEach((sim) => {
-      sim?.setDraggingState(state)
-    })
-  }
-
-  /**
-   * Set the copy state
-   */
-  private setCopyState(state: boolean) {
-    cursor.setCopy(state)
-    this.getSimulators().forEach((sim) => {
-      sim?.setCopyState(state)
-    })
-  }
-
-  /**
-   * Clear all states: dragging and copy
-   */
-  private clearState() {
-    cursor.release()
-    this.getSimulators().forEach((sim) => {
-      sim?.clearState()
+      sim?.setDragging(state)
     })
   }
   // #endregion

@@ -1,5 +1,4 @@
-import type { INode } from '@cdlab996/lowcode-designer'
-import { getClosestNode } from '@cdlab996/lowcode-utils'
+import type { CanvasNode } from '@cdlab996/lowcode-shared/canvas'
 import cn from 'classnames'
 import type { ReactNode } from 'react'
 import { createIntl } from './locale'
@@ -9,21 +8,18 @@ import { createIntl } from './locale'
  * or size it could be neither selected nor dropped into.
  */
 export function placeholderOf(
-  node: INode | null,
+  node: CanvasNode | null,
   props: Record<string, any>,
   locale: string | undefined,
 ): ReactNode {
-  if (!node?.isContainer() || props.dataSource) return null
+  if (!node?.isContainer || node.noPlaceholder || props.dataSource) return null
   if (props.style && Object.keys(props.style).length) return null
   const { intl } = createIntl(locale)
-  const locked = getClosestNode(
-    node,
-    (item) => item?.getExtraProp('isLocked')?.getValue() === true,
-  )
+  const locked = node.isLocked
   return (
     <div
       className={cn('lc-container-placeholder', {
-        'lc-container-locked': !!locked,
+        'lc-container-locked': locked,
       })}
       style={props.placeholderStyle}
     >

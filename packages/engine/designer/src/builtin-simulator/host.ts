@@ -8,6 +8,7 @@ import {
   TransactionsToken,
 } from '@cdlab996/lowcode-engine-core'
 import { Disposables } from '@cdlab996/lowcode-shared'
+import type { CanvasRenderer, DragState } from '@cdlab996/lowcode-shared/canvas'
 import type {
   IPublicModelNode,
   IPublicTypeComponentInstance,
@@ -41,6 +42,7 @@ import {
   shallowReactive,
   shallowRef,
   stop,
+  watch,
 } from '@vue/reactivity'
 import { debounce } from 'lodash'
 import type {
@@ -61,10 +63,9 @@ import { contains, isLowCodeComponent, isRootNode } from '../document'
 import type { IProject, Project } from '../project'
 import type { Component, DropContainer, ISimulatorHost } from '../simulator'
 import { isDOMNodeVisible, isElementNode } from '../utils/misc'
+import { createCanvasHost } from './canvas-host'
 import { createSimulator } from './create-simulator'
 import { LiveEditing } from './live-editing/live-editing'
-import type { BuiltinSimulatorRenderer } from './renderer'
-import ResourceConsumer from './resource-consumer'
 import { getClosestClickableNode } from './utils/clickable'
 import Viewport from './viewport'
 
@@ -81,7 +82,7 @@ export interface DeviceStyleProps {
 }
 
 export interface BuiltinSimulatorProps {
-  designMode?: 'live' | 'design' | 'preview'
+  designMode?: 'live' | 'design'
   device?: 'mobile' | 'iphone' | string
   deviceClassName?: string
   environment?: Asset
@@ -125,16 +126,11 @@ export class BuiltinSimulatorHost
 
   readonly emitter: IEventBus = createModuleEventBus('BuiltinSimulatorHost')
 
-  readonly componentsConsumer: ResourceConsumer
+  /** Whether the canvas shows its pages once it is ready */
+  private autoRender: boolean
 
-  readonly injectionConsumer: ResourceConsumer
-
-  readonly i18nConsumer: ResourceConsumer
-
-  /**
-   * Whether the canvas renders automatically
-   */
-  autoRender = true
+  /** Whether the frame in use is ready to show the pages */
+  private ready = false
 
   get currentDocument() {
     return this.project.currentDocument
@@ -164,19 +160,15 @@ export class BuiltinSimulatorHost
     return this._deviceClassName.value
   }
 
-  private readonly _designMode = computed((): 'live' | 'design' | 'preview' => {
-    // renderer dependency
-    // TODO: switch mouse handling according to the design mode
+  private readonly _designMode = computed((): 'live' | 'design' => {
     return this.get('designMode') || 'design'
   })
 
-  get designMode(): 'live' | 'design' | 'preview' {
+  get designMode(): 'live' | 'design' {
     return this._designMode.value
   }
 
   private readonly _requestHandlersMap = computed((): any => {
-    // renderer dependency
-    // TODO: switch mouse handling according to the design mode
     return this.get('requestHandlersMap') || null
   })
 
@@ -201,7 +193,6 @@ export class BuiltinSimulatorHost
   }
 
   private readonly _componentsMap = computed(() => {
-    // renderer dependency
     return this.designer.componentsMap
   })
 
@@ -229,17 +220,21 @@ export class BuiltinSimulatorHost
 
   private readonly _appHelper = shallowRef<any | undefined>()
 
+  get appHelper() {
+    return this._appHelper.value
+  }
+
   get contentDocument() {
     return this._contentDocument.value
   }
 
-  private _renderer?: BuiltinSimulatorRenderer
+  private _renderer?: CanvasRenderer
 
   get renderer() {
     return this._renderer
   }
 
-  readonly asyncLibraryMap: { [key: string]: {} } = {}
+  readonly asyncLibraryMap: { [key: string]: LibraryItem } = {}
 
   readonly libraryMap: { [key: string]: string } = {}
 
@@ -288,29 +283,11 @@ export class BuiltinSimulatorHost
     this.scroller = this.designer.createScroller(this.viewport)
     this.autoRender = !this.designer.config.get('disableAutoRender', false)
     this._appHelper.value = this.designer.config.get('appHelper')
-    this.componentsConsumer = new ResourceConsumer<Asset | undefined>(
-      () => this.componentsAsset,
-    )
-    this.injectionConsumer = new ResourceConsumer(() => {
-      return {
-        appHelper: this._appHelper.value,
-      }
-    })
-
     this.disposables.add(
       this.designer.config.onGot('appHelper', (data) => {
-        // Fires the injectionConsumer.consume callback after appHelper is changed via config.set
         this._appHelper.value = data
       }),
     )
-
-    this.i18nConsumer = new ResourceConsumer(() => this.project.i18n)
-    for (const consumer of [
-      this.componentsConsumer,
-      this.injectionConsumer,
-      this.i18nConsumer,
-    ])
-      this.disposables.add(() => consumer.dispose())
 
     const transactions = this.designer.services.get(TransactionsToken)
     // Avoid multiple rerenders when transaction is called in batches
@@ -349,14 +326,6 @@ export class BuiltinSimulatorHost
       )
     }
     return this._props.value[key]
-  }
-
-  /**
-   * A Renderer process has connected; set up synchronization
-   */
-  connect(renderer: BuiltinSimulatorRenderer, fn: () => void): () => void {
-    this._renderer = renderer
-    return this.effect(fn)
   }
 
   /**
@@ -437,7 +406,9 @@ export class BuiltinSimulatorHost
 
   rerender() {
     this.designer.refreshComponentMetasMap()
-    this.renderer?.rerender?.()
+    this.autoRender = true
+    if (this.ready) this.renderer?.render()
+    this.renderer?.rerender()
   }
 
   async mountContentFrame(iframe: HTMLIFrameElement | null): Promise<void> {
@@ -478,33 +449,42 @@ export class BuiltinSimulatorHost
     ]
 
     // wait for the iframe content and library injection
-    const simulator = createSimulator(this, iframe, vendors)
+    const canvasHost = createCanvasHost(this, (create) => {
+      this._renderer = create(canvasHost)
+    })
+    const loaded = createSimulator(this, canvasHost, iframe, vendors)
     this._contentWindow.value.addEventListener('pagehide', () =>
       this.replaceContentFrame(iframe),
     )
-    const renderer = await simulator
-
-    // wait for the first consumption of business components, otherwise rendering fails
-    await this.componentsConsumer.waitFirstConsume()
-
-    // wait for the runtime context
-    await this.injectionConsumer.waitFirstConsume()
-
-    if (Object.keys(this.asyncLibraryMap).length > 0) {
-      // Load async libraries
-      await renderer.loadAsyncLibrary(this.asyncLibraryMap)
-      Object.keys(this.asyncLibraryMap).forEach((key) => {
-        delete this.asyncLibraryMap[key]
-      })
-    }
+    await loaded
 
     // The frame was replaced meanwhile
     if (this._iframe !== iframe) {
       return
     }
+    const renderer = this._renderer
+    if (!renderer) {
+      throw new Error(
+        `The simulator bundle did not connect to the designer (lowcodeCanvas.connect): ${JSON.stringify(simulatorUrl)}`,
+      )
+    }
 
-    // step 5 ready & render
-    renderer.run()
+    this.frame.add(
+      watch(
+        () => this.componentsAsset,
+        (asset) => asset && renderer.load(asset),
+      ),
+    )
+    if (this.componentsAsset) await renderer.load(this.componentsAsset)
+    await this.loadAsyncLibraries(renderer)
+
+    if (this._iframe !== iframe) {
+      return
+    }
+
+    this.ready = true
+    if (this.autoRender) renderer.render()
+    this.project.setRendererReady(renderer)
 
     // init events, overlays
     this.viewport.setScrollTarget(this._contentWindow.value)
@@ -533,11 +513,10 @@ export class BuiltinSimulatorHost
   private releaseContentFrame() {
     this._iframe = undefined
     this.liveEditing.saveAndDispose()
-    const win = this._contentWindow.value as any
-    if (win.SimulatorRenderer) {
-      // The renderer disposes itself then; the browser is silent on a detach
-      win.dispatchEvent(new Event('beforeunload'))
-    }
+    this.ready = false
+    this._renderer?.dispose()
+    this._renderer = undefined
+    this._contentWindow.value!.lowcodeCanvas = undefined
     this.frame.dispose()
     this.frame = new Disposables()
     this.instancesMap.clear()
@@ -551,14 +530,17 @@ export class BuiltinSimulatorHost
       ...library,
     ]
     const libraryAsset: AssetList = this.buildLibrary(library)
-    await this.renderer?.load(libraryAsset)
-    if (Object.keys(this.asyncLibraryMap).length > 0) {
-      // Load async libraries
-      await this.renderer?.loadAsyncLibrary(this.asyncLibraryMap)
-      Object.keys(this.asyncLibraryMap).forEach((key) => {
-        delete this.asyncLibraryMap[key]
-      })
-    }
+    const { renderer } = this
+    if (!renderer) return
+    await renderer.load(libraryAsset)
+    await this.loadAsyncLibraries(renderer)
+  }
+
+  private async loadAsyncLibraries(renderer: CanvasRenderer) {
+    if (Object.keys(this.asyncLibraryMap).length === 0) return
+    await renderer.loadAsyncLibrary(this.asyncLibraryMap)
+    for (const key of Object.keys(this.asyncLibraryMap))
+      delete this.asyncLibraryMap[key]
   }
 
   setupEvents() {
@@ -995,7 +977,8 @@ export class BuiltinSimulatorHost
     from: IPublicTypeComponentInstance,
     specId?: string,
   ): IPublicTypeNodeInstance<IPublicTypeComponentInstance> | null {
-    return this.renderer?.getClosestNodeInstance(from, specId) || null
+    return (this.renderer?.getClosestNodeInstance(from, specId) ||
+      null) as IPublicTypeNodeInstance<IPublicTypeComponentInstance> | null
   }
 
   /**
@@ -1175,22 +1158,8 @@ export class BuiltinSimulatorHost
   /**
    * @see ISimulator
    */
-  setDraggingState(state: boolean) {
-    this.renderer?.setDraggingState(state)
-  }
-
-  /**
-   * @see ISimulator
-   */
-  setCopyState(state: boolean) {
-    this.renderer?.setCopyState(state)
-  }
-
-  /**
-   * @see ISimulator
-   */
-  clearState() {
-    this.renderer?.clearState()
+  setDragging(state: DragState) {
+    this.renderer?.setDragging(state)
   }
 
   /**

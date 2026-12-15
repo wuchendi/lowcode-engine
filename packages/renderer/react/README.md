@@ -5,8 +5,8 @@ React 19 runtime of the LowCode Engine, on
 Component schema with the given components. Each node's element carries its
 evaluated props, and each is a computed of `@vue/reactivity`: a state change
 re-renders the nodes that read it. The `./simulator` entry is the designer
-canvas for React materials: importing it installs `window.SimulatorRenderer`,
-which the engine's simulator host looks for.
+canvas for React materials: importing it in the canvas connects it to the
+designer.
 
 ```bash
 pnpm add @cdlab996/lowcode-react react react-dom
@@ -19,7 +19,7 @@ Peer dependencies: `react` ^19.3.1, `react-dom` ^19.3.1.
 | Entry                          | Content                                                     |
 | ------------------------------ | ----------------------------------------------------------- |
 | `.`                            | `Renderer`                                                  |
-| `./simulator`                  | the designer canvas renderer (default export)               |
+| `./simulator`                  | the designer canvas                                         |
 | `./index.css`                  | canvas styles                                               |
 | `dist/js/react.js`             | UMD bundle of `.` as `window.LowCodeReact`                  |
 | `dist/js/react-simulator.js`   | UMD bundle of `./simulator` for the engine's `simulatorUrl` |

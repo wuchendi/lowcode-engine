@@ -1,6 +1,5 @@
-// NOTE: for type annotations only; never use it as a value
-
 import { PluginContextToken } from '@cdlab996/lowcode-engine-core'
+import type { CanvasHost } from '@cdlab996/lowcode-shared/canvas'
 import type { AssetList } from '@cdlab996/lowcode-utils'
 import {
   AssetLevel,
@@ -13,18 +12,18 @@ import {
 } from '@cdlab996/lowcode-utils'
 import type { BuiltinSimulatorHost } from './host'
 
-import type { BuiltinSimulatorRenderer } from './renderer'
-
+/** Writes the document of the frame; resolves when it has loaded. */
 export function createSimulator(
   host: BuiltinSimulatorHost,
+  canvasHost: CanvasHost,
   iframe: HTMLIFrameElement,
   vendors: AssetList = [],
-): Promise<BuiltinSimulatorRenderer> {
+): Promise<void> {
   const win: any = iframe.contentWindow
   const doc = iframe.contentDocument!
 
   win.lowcodeEngine = host.designer.services.get(PluginContextToken)
-  win.LCSimulatorHost = host
+  win.lowcodeCanvas = canvasHost
   win._ = window._
 
   const styles: any = {}
@@ -105,12 +104,11 @@ export function createSimulator(
   doc.close()
 
   return new Promise((resolve) => {
-    const renderer = win.SimulatorRenderer
-    if (renderer) {
-      return resolve(renderer)
+    if (host.renderer) {
+      return resolve()
     }
     const loaded = () => {
-      resolve(win.SimulatorRenderer || host.renderer)
+      resolve()
       win.removeEventListener('load', loaded)
     }
     win.addEventListener('load', loaded)

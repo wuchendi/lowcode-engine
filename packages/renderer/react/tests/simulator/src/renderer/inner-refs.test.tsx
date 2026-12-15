@@ -2,9 +2,8 @@ import { cleanup, render } from '@testing-library/react'
 import type { ReactNode, Ref } from 'react'
 import { Children, cloneElement, useImperativeHandle, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import rendererContainer from '../../../../src/simulator/renderer'
 import SimulatorRendererView from '../../../../src/simulator/renderer-view'
-import host from '../../utils/host'
+import { doc, rendererContainer } from '../../utils/host'
 
 type Props = { ref?: Ref<any>; children?: ReactNode }
 
@@ -49,7 +48,7 @@ beforeEach(() => {
     Popup,
     Passing,
   } as any)
-  host.mockSchema({
+  doc.update({
     componentName: 'Page',
     id: 'page',
     props: {},
@@ -65,7 +64,6 @@ beforeEach(() => {
       },
     ],
   })
-  host.project.documents[0].getNode = (id: string) => host.fakeNode(id)
   container = render(
     <SimulatorRendererView rendererContainer={rendererContainer} />,
   ).container

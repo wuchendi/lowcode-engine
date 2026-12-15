@@ -4,4 +4,4 @@ The designer-side host of the canvas simulator. It creates the simulator iframe,
 
 - `host.ts`: `BuiltinSimulatorHost`, the host model.
 - `host-view.tsx`: `BuiltinSimulatorHostView`, the React view that mounts the iframe.
-- `renderer.ts`: the `BuiltinSimulatorRenderer` contract the in-iframe renderer implements.
+- `canvas-host.ts`: what the renderer in the iframe gets of the designer (`CanvasHost` of `@cdlab996/lowcode-shared/canvas`).

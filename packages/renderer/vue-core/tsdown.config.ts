@@ -17,7 +17,7 @@ export default defineConfig({
   clean: true,
   // Type-only: the designer page provides it
   deps: {
-    neverBundle: [/^@cdlab996\/lowcode-(?:types|utils|designer|engine)$/],
+    neverBundle: [/^@cdlab996\/lowcode-(?:types|utils|engine)$/],
   },
   copy: [{ from: './src/simulator/simulator.css', to: 'dist' }],
 })

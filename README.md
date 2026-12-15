@@ -96,14 +96,14 @@ Every package has its own README.
 
 ### Browser bundles
 
-| Bundle                                                                      | Global                                                    |
-| --------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `@cdlab996/lowcode-engine/dist/js/engine-core.js` (+ `css/engine-core.css`) | `LowCodeEngine`                                           |
-| `@cdlab996/lowcode-setters/dist/setters.js`                                 | `LowCodeEngineExt`                                        |
-| `@cdlab996/lowcode-react-renderer/dist/js/react-renderer.js`                | `LowCodeReactRenderer`                                    |
-| `@cdlab996/lowcode-react-renderer/dist/js/react-simulator-renderer.js`      | `SimulatorRenderer` (designer canvas)                     |
-| `@cdlab996/lowcode-vue2` / `-vue3` `dist/renderer.umd.js`                   | `LCVueRenderer` (the `./runtime` API)                     |
-| `@cdlab996/lowcode-vue2` / `-vue3` `dist/simulator.umd.js`                  | `LCVueRenderer` and `SimulatorRenderer` (designer canvas) |
+| Bundle                                                                      | Global                                    |
+| --------------------------------------------------------------------------- | ----------------------------------------- |
+| `@cdlab996/lowcode-engine/dist/js/engine-core.js` (+ `css/engine-core.css`) | `LowCodeEngine`                           |
+| `@cdlab996/lowcode-setters/dist/setters.js`                                 | `LowCodeEngineExt`                        |
+| `@cdlab996/lowcode-react/dist/js/react.js`                                  | `LowCodeReact`                            |
+| `@cdlab996/lowcode-react/dist/js/react-simulator.js`                        | none (designer canvas)                    |
+| `@cdlab996/lowcode-vue2` / `-vue3` `dist/renderer.umd.js`                   | `LCVueRenderer` (the `./runtime` API)     |
+| `@cdlab996/lowcode-vue2` / `-vue3` `dist/simulator.umd.js`                  | `LCVueRenderer` (and the designer canvas) |
 
 The engine bundle reads `React`, `ReactDOM`, `antd`, `icons`
 (`@ant-design/icons`), `dayjs` and `_` (lodash) from page globals; React 19

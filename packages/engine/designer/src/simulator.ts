@@ -1,3 +1,4 @@
+import type { CanvasRenderer, DragState } from '@cdlab996/lowcode-shared/canvas'
 import type {
   IPublicModelSensor,
   IPublicTypeComponentInstance,
@@ -7,7 +8,6 @@ import type {
   IPublicTypeScrollable,
 } from '@cdlab996/lowcode-types'
 import type { ComponentType } from 'react'
-import type { BuiltinSimulatorRenderer } from './builtin-simulator/renderer'
 import type { IDesigner, ILocateEvent, Point, ScrollTarget } from './designer'
 import type { INode } from './document'
 import type { IProject } from './project'
@@ -93,7 +93,7 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
   readonly viewport: IViewport
   readonly contentWindow?: Window
   readonly contentDocument?: Document
-  readonly renderer?: BuiltinSimulatorRenderer
+  readonly renderer?: CanvasRenderer
 
   readonly project: IProject
 
@@ -112,19 +112,9 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
   setNativeSelection(enableFlag: boolean): void
 
   /**
-   * Set the dragging state
+   * Show what a drag does; `null` ends it
    */
-  setDraggingState(state: boolean): void
-
-  /**
-   * Set the copy state
-   */
-  setCopyState(state: boolean): void
-
-  /**
-   * Clear all states: dragging and copy
-   */
-  clearState(): void
+  setDragging(state: DragState): void
 
   // #endregion
 

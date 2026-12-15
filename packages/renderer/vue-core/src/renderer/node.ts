@@ -1,4 +1,3 @@
-import type { Node } from '@cdlab996/lowcode-designer'
 import {
   ensureArray,
   HTML_CONTENT,
@@ -26,6 +25,7 @@ import {
   slotScope,
   textOf,
 } from '@cdlab996/lowcode-renderer-core'
+import type { CanvasNode } from '@cdlab996/lowcode-shared/canvas'
 import type {
   ComponentInstance,
   Slot,
@@ -41,7 +41,7 @@ import { nativeTag } from './build-components'
 export interface DesignOptions {
   store: DesignStore
   /** The designer node of a schema node. */
-  nodeOf(id: string): Node | null
+  nodeOf(id: string): CanvasNode | null
   /** An instance of a node is mounted (`null`: one of them is gone). */
   onInstance(id: string, instance: ComponentInstance | null): void
 }
@@ -126,23 +126,10 @@ function vueSchemaOf(schema: NodeSchema, component: unknown): NodeSchema {
   return result
 }
 
-/** Whether a designer node or one of its ancestors is locked. */
-function isLocked(node: Node | null): boolean {
-  for (let cur = node; cur; cur = cur.parent as Node | null) {
-    if (cur.isLocked) return true
-  }
-  return false
-}
-
-/** Whether the meta of a container says it takes no placeholder. */
-const optsOutOfPlaceholder = (node: Node | null) =>
-  !!node?.isContainer() &&
-  !!node.componentMeta?.getMetadata().configure.component?.noPlaceholder
-
 /** An empty container's placeholder on the canvas, to drop into it. */
-function placeholder(node: Node, scope: Scope): VNode {
+function placeholder(node: CanvasNode, scope: Scope): VNode {
   const adapter = getAdapter()
-  const locked = isLocked(node)
+  const locked = node.isLocked
   const text = createIntl(scope.currentLocale)(
     locked
       ? 'Locked elements and child elements cannot be edited'
@@ -263,7 +250,7 @@ export function renderNode(
       const content = node.children
       slots.default = () => renderChildren(content, scope, ctx)
     }
-    if (designNode?.isContainer() && !optsOutOfPlaceholder(designNode)) {
+    if (designNode?.isContainer && !designNode.noPlaceholder) {
       const content = slots.default
       slots.default = (...args: unknown[]) => {
         const vnodes = content?.(...args) ?? []
@@ -272,7 +259,7 @@ export function renderNode(
     }
   }
   // The canvas gives it a size to select it and drop into it
-  if (!slots.default && optsOutOfPlaceholder(designNode)) {
+  if (!slots.default && designNode?.isContainer && designNode.noPlaceholder) {
     props.class = [props.class, 'lc-container-empty']
   }
   return [

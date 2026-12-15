@@ -235,28 +235,53 @@ describe('Dragon', () => {
     expect(dragon.designer.dropLocation).toBeUndefined()
   })
 
-  it('mouse Node & copy', () => {
-    const dragStartMockFn = vi.fn()
-    const dragMockFn = vi.fn()
-    const dragEndMockFn = vi.fn()
+  it('shows whether a drag moves or copies', () => {
+    const setDragging = vi.fn()
+    project.mountSimulator({
+      setDragging,
+      setNativeSelection: () => {},
+      dispose: () => {},
+    } as any)
+    const shown = () => setDragging.mock.lastCall?.[0]
+    const start = () =>
+      dragon.boost(
+        {
+          type: IPublicEnumDragObjectType.Node,
+          nodes: [doc.getNode('node_k1ow3cbn')],
+        },
+        new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
+      )
+    const move = (init: object = {}) =>
+      fireEvent.mouseMove(document, {
+        buttons: 1,
+        clientX: 108,
+        clientY: 108,
+        ...init,
+      })
+    const { classList } = document.documentElement
 
-    const offDragStart = dragon.onDragstart(dragStartMockFn)
-    const offDrag = dragon.onDrag(dragMockFn)
-    const offDragEnd = dragon.onDragend(dragEndMockFn)
-
-    dragon.boost(
-      {
-        type: IPublicEnumDragObjectType.Node,
-        nodes: [doc.getNode('node_k1ow3cbn')],
-      },
-      new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
-    )
-
-    const mockFn1 = vi.fn()
-    project.mountSimulator({ setCopyState: mockFn1 })
-    expect(dragon.getSimulators().size).toBe(1)
+    start()
     fireEvent.keyDown(document, { ctrlKey: true })
-    expect(mockFn1).toHaveBeenCalled()
+    expect(setDragging).not.toHaveBeenCalled()
+    fireEvent.keyUp(document)
+    move()
+    expect(shown()).toBe('move')
+    expect(classList.contains('lc-cursor-dragging')).toBe(true)
+    fireEvent.keyDown(document, { ctrlKey: true })
+    expect(shown()).toBe('copy')
+    expect(classList.contains('lc-cursor-copy')).toBe(true)
+    fireEvent.keyUp(document)
+    expect(shown()).toBe('move')
+    fireEvent.mouseUp(document, { clientX: 108, clientY: 108 })
+    expect(shown()).toBeNull()
+    expect(classList.contains('lc-cursor-dragging')).toBe(false)
+
+    start()
+    fireEvent.keyDown(document, { ctrlKey: true })
+    move({ ctrlKey: true })
+    expect(shown()).toBe('copy')
+    fireEvent.mouseUp(document, { clientX: 108, clientY: 108 })
+    expect(shown()).toBeNull()
   })
 
   it('from', () => {
@@ -353,10 +378,8 @@ describe('Dragon', () => {
       contentDocument: mockDoc,
     })
     project.mountSimulator({
-      setCopyState: mockFn1,
+      setDragging: mockFn1,
       setNativeSelection: () => {},
-      clearState: () => {},
-      setDraggingState: () => {},
       dispose: () => {},
     })
 
@@ -520,9 +543,7 @@ describe('the end of a drag', () => {
         isSimulator: true,
         scrollToNode: () => {},
         setNativeSelection: () => {},
-        setDraggingState: () => {},
-        setCopyState: () => {},
-        clearState: () => {},
+        setDragging: () => {},
         dispose: () => {},
       } as any)
       boost({
