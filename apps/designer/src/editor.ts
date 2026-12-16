@@ -23,10 +23,6 @@ setMonacoLoader(async () => {
   return monaco
 })
 
-// Vue: the mobile canvas unless `?client=pc`
-const client = new URLSearchParams(window.location.search).get('client')
-const device = !isVue || client === 'pc' ? 'default' : 'phone'
-
 const engine = createEngine({
   container: document.getElementById('lce-container')!,
   config: {
@@ -35,7 +31,6 @@ const engine = createEngine({
     supportVariableGlobally: true,
     // The engine's node menu (select, copy, paste, delete) on right click
     enableContextMenu: true,
-    device,
     simulatorUrl: runtimeFiles.simulator,
   },
   // Debugging support: `?debug` puts injected plugins into the list
