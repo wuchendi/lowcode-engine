@@ -65,6 +65,8 @@ jobs:
       # in the repository, and provenance is attached automatically. Each
       # package must list this workflow as a trusted publisher on npmjs.com.
       # Dependencies are published before their dependents; versions already on
-      # the registry are skipped.
+      # the registry are skipped. `--ignore-scripts` publishes the files checked
+      # above: `prepack` would build every package again, unchecked, and a build
+      # can drop the declarations of an entry that another entry imports.
       - name: Publish to npm
-        run: pnpm publish -r --filter "./packages/**" --access public --no-git-checks
+        run: pnpm publish -r --filter "./packages/**" --access public --no-git-checks --ignore-scripts
