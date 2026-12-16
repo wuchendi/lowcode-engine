@@ -48,3 +48,10 @@ test('switches between the runtimes, each with its own project', {
   await expect(back.locator('.lce-page')).toContainText(MARK)
   expect(errors).toEqual([])
 })
+
+test('opens on the desktop canvas', async ({ page, runtime }) => {
+  await openDesigner(page, runtime)
+  await expect(page.locator('.lc-simulator-canvas')).toHaveClass(
+    /lc-simulator-device-default/,
+  )
+})

@@ -18,7 +18,7 @@ syntax and the code generation target (`src/runtime.ts`, `src/project.ts`,
 `src/plugins/registry.ts`). Vue-only: the `v-loading` setting and the help
 button of the left bar, which opens the
 [usage guide](https://wcd.pages.dev/posts/lowcode-engine-vue-guide/)
-(Chinese). Add `client=pc` for the desktop Vue canvas (mobile by default).
+(Chinese).
 
 ## Run, build, preview
 
