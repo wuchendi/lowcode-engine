@@ -55,15 +55,20 @@ export class LeftFloatPane extends Component<{ workbench: Workbench }> {
           return false
         }
         // Clicked the settings area
-        if (document.querySelector('.lc-right-area')?.contains(target)) {
+        if (target.closest('.lc-right-area')) {
           return false
         }
         // Clicking a popup/dialog outside the editing area, the left plugin bar, etc. does not blur
-        if (!document.querySelector('.lc-workbench')?.contains(target)) {
+        const clicked = target.closest('.lc-workbench')
+        if (!clicked) {
           return true
         }
+        // The workbench of another engine
+        if (clicked !== this.shell?.closest('.lc-workbench')) {
+          return false
+        }
         // Apart from the settings area and the iframe, nothing counts as losing focus
-        if (document.querySelector('.lc-workbench-body')?.contains(target)) {
+        if (target.closest('.lc-workbench-body')) {
           return true
         }
         // Its own button toggles it
