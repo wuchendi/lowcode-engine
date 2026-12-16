@@ -70,19 +70,6 @@ describe('node model built from schema', () => {
       expect(mockCreateSettingEntry).toBeCalledTimes(expectedNodeCnt)
     })
 
-    it('onSimulatorReady works', () => {
-      const project = new Project(designer, {
-        componentsTree: [formSchema],
-      })
-      project.open()
-      expect(project).toBeTruthy()
-      const mockCallback = vi.fn()
-      const removeListener = project.onSimulatorReady(mockCallback)
-      project.mountSimulator(undefined)
-      expect(mockCallback).toBeCalled()
-      removeListener()
-    })
-
     it('open doc when doc is blank', () => {
       const project = new Project(designer)
       project.open()

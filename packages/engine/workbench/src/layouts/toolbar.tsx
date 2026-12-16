@@ -1,49 +1,28 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
-import classNames from 'classnames'
-import { Component, Fragment } from 'react'
-import type { Area } from '../area'
+import { WidgetView } from '../components/item-views'
+import type { Workbench } from '../workbench'
 
-export default class Toolbar extends Component<{ area: Area }> {
-  render() {
-    const { area } = this.props
-    if (area.isEmpty()) {
-      return null
-    }
-    return (
-      <div
-        className={classNames('lc-toolbar', {
-          'lc-area-visible': area.visible,
-        })}
-      >
-        <Contents area={area} />
-      </div>
-    )
-  }
-}
-observer(Toolbar)
+const SIDES = ['left', 'center', 'right'] as const
 
-class Contents extends Component<{ area: Area }> {
-  render() {
-    const { area } = this.props
-    const left: any[] = []
-    const center: any[] = []
-    const right: any[] = []
-    area.container.items.forEach((item) => {
-      if (item.align === 'center') {
-        center.push(item.content)
-      } else if (item.align === 'right') {
-        right.push(item.content)
-      } else {
-        left.push(item.content)
-      }
-    })
-    return (
-      <Fragment>
-        <div className="lc-toolbar-left">{left}</div>
-        <div className="lc-toolbar-center">{center}</div>
-        <div className="lc-toolbar-right">{right}</div>
-      </Fragment>
-    )
-  }
-}
-observer(Contents)
+/** The bar above the canvas; its widgets are at the left by default. */
+export const Toolbar = observer(function Toolbar({
+  workbench,
+}: {
+  workbench: Workbench
+}) {
+  const widgets = workbench.widgetsOf('toolbar').filter((item) => item.visible)
+  if (!widgets.length) return null
+  return (
+    <div className="lc-toolbar lc-area-visible">
+      {SIDES.map((side) => (
+        <div key={side} className={`lc-toolbar-${side}`}>
+          {widgets
+            .filter(({ config }) => (config.align ?? 'left') === side)
+            .map((widget) => (
+              <WidgetView key={widget.id} widget={widget} />
+            ))}
+        </div>
+      ))}
+    </div>
+  )
+})

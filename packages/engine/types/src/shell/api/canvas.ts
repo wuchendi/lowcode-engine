@@ -1,18 +1,54 @@
+import type { Asset } from '@cdlab996/lowcode-protocol'
+import type { CSSProperties } from 'react'
 import type {
   IPublicModelActiveTracker,
   IPublicModelClipboard,
   IPublicModelDragon,
   IPublicModelDropLocation,
+  IPublicModelNode,
   IPublicModelScroller,
   IPublicModelScrollTarget,
 } from '../model'
 import type { IPublicTypeLocationData, IPublicTypeScrollable } from '../type'
+
+/** The engine options of the same name are the defaults. */
+export interface CanvasOptions {
+  /** `default`, `mobile`, or a key of `deviceMapper` or of your own styles */
+  device?: string
+  deviceClassName?: string
+  deviceStyle?: { canvas?: CSSProperties; viewport?: CSSProperties }
+  /** The locale of the page, the one of the designer if not given */
+  locale?: string
+  designMode?: 'live' | 'design'
+  /** Loaded into the canvas before the renderer */
+  environment?: Asset
+}
 
 /**
  * canvas - canvas API
  * @since v1.1.0
  */
 export interface IPublicApiCanvas {
+  /** Of the canvas frame, while there is one; another one once it reloads */
+  readonly window: Window | undefined
+
+  readonly document: Document | undefined
+
+  /** Renders the components and the page again. */
+  rerender(): void
+
+  /** Scrolls to a node that is out of view. */
+  scrollToNode(node: IPublicModelNode): void
+
+  /**
+   * Changes some options, also before there is a canvas: `environment` has to
+   * be set then.
+   */
+  setOptions(options: CanvasOptions): void
+
+  /** Calls `listener` when the canvas is ready, now and after each reload. */
+  onReady(listener: () => void): () => void
+
   /**
    * a Scroller is a controller that gives a view (IPublicTypeScrollable) the ability scrolling
    * to some cordination by api scrollTo.

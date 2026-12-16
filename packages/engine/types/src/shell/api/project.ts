@@ -7,7 +7,6 @@ import type {
   IPublicTypePropsTransducer,
   IPublicTypeRootSchema,
 } from '../type'
-import type { IPublicApiSimulatorHost } from './'
 
 export interface IBaseApiProject<DocumentModel> {
   /**
@@ -20,11 +19,6 @@ export interface IBaseApiProject<DocumentModel> {
    * @returns
    */
   get documents(): DocumentModel[]
-
-  /**
-   * get simulator host
-   */
-  get simulatorHost(): IPublicApiSimulatorHost | null
 
   /**
    * open a document
@@ -101,18 +95,6 @@ export interface IBaseApiProject<DocumentModel> {
    * set callback for event onDocumentChanged
    */
   onChangeDocument(fn: (doc: DocumentModel) => void): IPublicTypeDisposable
-
-  /**
-   * set callback for event onSimulatorHostReady
-   */
-  onSimulatorHostReady(
-    fn: (host: IPublicApiSimulatorHost) => void,
-  ): IPublicTypeDisposable
-
-  /**
-   * set callback for event onSimulatorRendererReady
-   */
-  onSimulatorRendererReady(fn: () => void): IPublicTypeDisposable
 
   /**
    * Data shape: { [locale]: { [key]: message } },

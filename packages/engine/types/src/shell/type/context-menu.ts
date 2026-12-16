@@ -1,7 +1,7 @@
 import type { IPublicEnumContextMenuType } from '../enum'
 import type { IPublicModelNode } from '../model'
+import type { IPublicTypeHelpTipConfig } from './help-tip-config'
 import type { IPublicTypeI18nData } from './i8n-data'
-import type { IPublicTypeHelpTipConfig } from './widget-base-config'
 
 export interface IPublicTypeContextMenuItem
   extends Omit<

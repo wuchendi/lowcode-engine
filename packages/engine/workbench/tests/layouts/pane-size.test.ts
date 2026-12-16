@@ -45,19 +45,19 @@ describe('pane sizes', () => {
 
   it('clamps invalid stored values', () => {
     const preference = config.getPreference()
-    preference.set('leftPaneWidth', 'wide', 'skeleton')
-    preference.set('rightAreaWidth', 5000, 'skeleton')
+    preference.set('leftPaneWidth', 'wide', 'workbench')
+    preference.set('rightAreaWidth', 5000, 'workbench')
     expect(readPaneSizes(config)).toEqual({
       leftPaneWidth: 300,
       rightAreaWidth: 600,
     })
   })
 
-  it('persists sizes in the skeleton preferences', () => {
+  it('persists sizes in the workbench preferences', () => {
     writePaneSizes(config, { leftPaneWidth: 420, rightAreaWidth: 10 })
     const preference = config.getPreference()
-    expect(preference.get('leftPaneWidth', 'skeleton')).toBe(420)
-    expect(preference.get('rightAreaWidth', 'skeleton')).toBe(280)
+    expect(preference.get('leftPaneWidth', 'workbench')).toBe(420)
+    expect(preference.get('rightAreaWidth', 'workbench')).toBe(280)
     expect(readPaneSizes(config)).toEqual({
       leftPaneWidth: 420,
       rightAreaWidth: 280,

@@ -21,7 +21,7 @@ export function createInitPlugin(
   return definePlugin({
     name: 'ProjectInit',
     async setup(ctx) {
-      const { material, project } = ctx
+      const { material, project, canvas } = ctx
       const assets = (await injectAssets(
         options.assets,
       )) as IPublicTypeAssetsJson
@@ -53,7 +53,7 @@ export function createInitPlugin(
       ) as IPublicTypeRootSchema[]
 
       let opened = false
-      project.onSimulatorRendererReady(() => {
+      canvas.onReady(() => {
         // A canvas that reloads shows the open pages, as edited
         if (opened) return
         opened = true

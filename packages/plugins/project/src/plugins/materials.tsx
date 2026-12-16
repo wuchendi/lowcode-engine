@@ -135,20 +135,16 @@ export function createMaterialsPlugin(materials: ProjectMaterials) {
   return definePlugin({
     name: 'MaterialsPlugin',
     setup(ctx) {
-      const pane = ctx.skeleton.add({
-        area: 'leftArea',
-        type: 'PanelDock',
+      ctx.workbench.add({
+        type: 'panel',
         name: 'materialsPane',
+        area: 'left',
+        icon: <AppstoreAddOutlined />,
+        title: i18nTitle('物料', 'Materials'),
+        width: 280,
+        needsCanvas: true,
         content: () => <MaterialsPane ctx={ctx} materials={materials} />,
-        props: {
-          align: 'top',
-          icon: <AppstoreAddOutlined />,
-          description: i18nTitle('物料', 'Materials'),
-        },
-        panelProps: { width: '280px', title: i18nTitle('物料', 'Materials') },
       })
-      pane?.disable?.()
-      ctx.project.onSimulatorRendererReady(() => pane?.enable?.())
     },
   })
 }

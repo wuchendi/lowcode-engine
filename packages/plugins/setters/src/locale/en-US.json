@@ -51,7 +51,6 @@
   "Ok": "OK",
   "Cancel": "Cancel",
   "VariableBinding": "Variable binding",
-  "ExpressionTooLong": "An expression has at most {max} characters; call a function instead",
   "VariableList": "Variables",
   "Search": "Search",
   "Bind": "Binding",

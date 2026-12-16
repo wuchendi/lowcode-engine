@@ -26,12 +26,12 @@ import {
   Plugins,
   Project,
   Setters,
-  Skeleton,
+  Workbench,
 } from '@cdlab996/lowcode-shell'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import {
-  Skeleton as InnerSkeleton,
-  SkeletonToken,
+  Workbench as InnerWorkbench,
+  WorkbenchToken,
 } from '@cdlab996/lowcode-workbench'
 import { shellModelFactory } from './shell-model-factory'
 
@@ -42,7 +42,6 @@ const SharedApisToken = createToken<ReturnType<typeof sharedApis>>('apis')
 
 function sharedApis(services: Container) {
   return {
-    canvas: new Canvas(services.get(DesignerToken)),
     common: new Common(services.get(TransactionsToken)),
     commonUI: new CommonUI(services),
     plugins: new Plugins(services.get(PluginsToken)),
@@ -65,11 +64,8 @@ function createApis(
     material: new Material(designer, disposables),
     setters: new Setters(services.get(SettersToken), disposables),
     config: new Config(services.get(ConfigToken), disposables),
-    skeleton: new Skeleton(
-      services.get(SkeletonToken),
-      name ?? 'any',
-      disposables,
-    ),
+    workbench: new Workbench(services.get(WorkbenchToken), disposables),
+    canvas: new Canvas(designer, disposables),
     events: new PluginEvents(services.get(EventsToken), disposables),
     hotkey: new Hotkey(services.get(HotkeyToken), disposables),
     logger: new Logger({
@@ -96,7 +92,7 @@ export function createEngineServices(id?: string): Container {
     DesignerToken,
     () => new Designer({ services, shellModelFactory }),
   )
-  services.provide(SkeletonToken, () => new InnerSkeleton(services))
+  services.provide(WorkbenchToken, () => new InnerWorkbench(services))
   services.provide(
     PluginsToken,
     () =>

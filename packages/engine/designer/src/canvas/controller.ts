@@ -28,8 +28,7 @@ import { listenToCanvas } from './events'
 import { CanvasFrame } from './frame'
 import { CanvasInstances } from './instances'
 import { LiveEditing } from './live-editing/live-editing'
-import type { CanvasProps } from './options'
-import { CanvasOptions } from './options'
+import type { CanvasOptions, CanvasProps } from './options'
 import type { LibraryItem } from './resources'
 import { CanvasResources } from './resources'
 import Viewport from './viewport'
@@ -68,7 +67,7 @@ export class CanvasController implements ISimulatorHost<CanvasProps> {
     readonly project: IProject,
     readonly designer: Designer,
   ) {
-    this.options = new CanvasOptions(designer.config)
+    this.options = designer.canvasOptions
     this.instances = new CanvasInstances(project, () => this.renderer)
     this.scroller = designer.createScroller(this.viewport)
     this.autoRender = !designer.config.get('disableAutoRender', false)
@@ -119,7 +118,7 @@ export class CanvasController implements ISimulatorHost<CanvasProps> {
   }
 
   setProps(props: CanvasProps) {
-    this.options.assign(props)
+    this.options.assignFromView(props)
   }
 
   set(key: string, value: any) {

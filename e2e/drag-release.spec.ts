@@ -148,7 +148,7 @@ const SOURCES: Record<string, Source> = {
     at: (page, _runtime, { second }) => canvasPoint(page, second),
   },
   'outline row': {
-    pane: 'outline-master-pane',
+    pane: 'outlinePane',
     at: async (page, _runtime, { second }) => {
       await expect(
         page.locator(row(second)).filter({ visible: true }),
@@ -328,7 +328,7 @@ test('the outline floating over the canvas is not the canvas', async ({
   await page.setViewportSize({ width: 1024, height: 768 })
   const nodes = await open(page, runtime)
   const before = await schemaOf(page)
-  await openPane(page, 'outline-master-pane', false)
+  await openPane(page, 'outlinePane', false)
   const from = await pointOf(page, row(nodes.second))
   const to = await pointOf(page, row(nodes.first), 4)
   await page.mouse.move(from.x, from.y)

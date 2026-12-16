@@ -3,9 +3,9 @@ import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, createRef, useEffect } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
-import { Workbench } from '../../src/layouts/workbench'
-import { Skeleton } from '../../src/skeleton'
-import type { Panel } from '../../src/widget/panel'
+import type { Panel } from '../../src/items'
+import { WorkbenchView } from '../../src/layouts/workbench-view'
+import { Workbench } from '../../src/workbench'
 
 /** Applies a change and lets the queued renders run. */
 async function change(fn: () => unknown) {
@@ -59,39 +59,40 @@ describe('Workbench splitter', () => {
       | undefined
 
   it('opens the side panes at the stored sizes', async () => {
-    preference.set('leftPaneWidth', 420, 'skeleton')
-    preference.set('rightAreaWidth', 9999, 'skeleton')
-    const skeleton = new Skeleton(createServices())
-    skeleton.add({
-      type: 'Panel',
+    preference.set('leftPaneWidth', 420, 'workbench')
+    preference.set('rightAreaWidth', 9999, 'workbench')
+    const workbench = new Workbench(createServices())
+    const settings = workbench.add({
+      type: 'panel',
       name: 'settings',
-      area: 'rightArea',
+      area: 'right',
       content: Content,
     })
-    const pinned = skeleton.add({
-      type: 'Panel',
+    const pinned = workbench.add({
+      type: 'panel',
       name: 'outline',
-      area: 'leftFixedArea',
+      area: 'left',
+      pinned: true,
       content: Content,
     }) as Panel
 
     await change(() => {
-      root.render(<Workbench skeleton={skeleton} />)
+      root.render(<WorkbenchView workbench={workbench} />)
     })
     expect(container.querySelector('.lc-left-fixed-pane')).toBeNull()
     expect(panelOf('.lc-right-area')?.style.flexBasis).toBe('600px')
     expect(panelOf('.lc-workbench-center')?.style.flexBasis).toBe('auto')
 
-    await change(() => pinned.setActive(true))
+    await change(() => pinned.show())
     expect(panelOf('.lc-left-fixed-pane')?.style.flexBasis).toBe('420px')
 
-    const float = skeleton.add({
-      type: 'Panel',
+    const float = workbench.add({
+      type: 'panel',
       name: 'components',
-      area: 'leftFloatArea',
+      area: 'left',
       content: Content,
     }) as Panel
-    await change(() => float.setActive(true))
+    await change(() => float.show())
     expect(
       (container.querySelector('.lc-left-float-pane') as HTMLElement).style
         .width,
@@ -106,28 +107,29 @@ describe('Workbench splitter', () => {
       }, [])
       return <div className="canvas" />
     }
-    const skeleton = new Skeleton(createServices())
-    skeleton.add({
-      type: 'Widget',
+    const workbench = new Workbench(createServices())
+    workbench.add({
+      type: 'widget',
       name: 'canvas',
-      area: 'mainArea',
+      area: 'main',
       content: Canvas,
     })
-    skeleton.add({
-      type: 'Panel',
+    const settings = workbench.add({
+      type: 'panel',
       name: 'settings',
-      area: 'rightArea',
+      area: 'right',
       content: Content,
     })
-    const pinned = skeleton.add({
-      type: 'Panel',
+    const pinned = workbench.add({
+      type: 'panel',
       name: 'outline',
-      area: 'leftFixedArea',
+      area: 'left',
+      pinned: true,
       content: Content,
     }) as Panel
 
     await change(() => {
-      root.render(<Workbench skeleton={skeleton} />)
+      root.render(<WorkbenchView workbench={workbench} />)
     })
     const canvas = container.querySelector('.canvas')
     expect(canvas).not.toBeNull()
@@ -136,10 +138,10 @@ describe('Workbench splitter', () => {
       !!container.querySelector('.lc-right-area'),
     ]
     const steps: [() => void, boolean[]][] = [
-      [() => pinned.setActive(true), [true, true]],
-      [() => skeleton.areas.rightArea.hide(), [true, false]],
-      [() => pinned.setActive(false), [false, false]],
-      [() => skeleton.areas.rightArea.show(), [false, true]],
+      [() => pinned.show(), [true, true]],
+      [() => settings.hide(), [true, false]],
+      [() => pinned.hide(), [false, false]],
+      [() => settings.show(), [false, true]],
     ]
     for (const [step, expected] of steps) {
       await change(step)
@@ -150,35 +152,36 @@ describe('Workbench splitter', () => {
   })
 
   it('a hidden side pane keeps its width when the other one is resized', async () => {
-    preference.set('leftPaneWidth', 420, 'skeleton')
-    preference.set('rightAreaWidth', 400, 'skeleton')
-    const skeleton = new Skeleton(createServices())
-    skeleton.add({
-      type: 'Panel',
+    preference.set('leftPaneWidth', 420, 'workbench')
+    preference.set('rightAreaWidth', 400, 'workbench')
+    const workbench = new Workbench(createServices())
+    const settings = workbench.add({
+      type: 'panel',
       name: 'settings',
-      area: 'rightArea',
+      area: 'right',
       content: Content,
     })
-    const pinned = skeleton.add({
-      type: 'Panel',
+    const pinned = workbench.add({
+      type: 'panel',
       name: 'outline',
-      area: 'leftFixedArea',
+      area: 'left',
+      pinned: true,
       content: Content,
     }) as Panel
-    const ref = createRef<Workbench>()
+    const ref = createRef<WorkbenchView>()
     await change(() => {
-      root.render(<Workbench ref={ref} skeleton={skeleton} />)
+      root.render(<WorkbenchView ref={ref} workbench={workbench} />)
     })
     // jsdom lays nothing out: no drag, the handlers of the splitter instead
-    const workbench = ref.current as any
+    const view = ref.current as any
     const resize = (sizes: number[]) =>
       change(() => {
-        workbench.handleResize(sizes)
-        workbench.handleResizeEnd(sizes)
+        view.handleResize(sizes)
+        view.handleResizeEnd(sizes)
       })
     const stored = () => [
-      preference.get('leftPaneWidth', 'skeleton'),
-      preference.get('rightAreaWidth', 'skeleton'),
+      preference.get('leftPaneWidth', 'workbench'),
+      preference.get('rightAreaWidth', 'workbench'),
     ]
 
     await resize([0, 500, 350])
@@ -189,12 +192,12 @@ describe('Workbench splitter', () => {
     })
 
     await change(() => {
-      pinned.setActive(true)
-      skeleton.areas.rightArea.hide()
+      pinned.show()
+      settings.hide()
     })
     await resize([450, 500, 0])
     expect(stored()).toEqual([450, 350])
-    await change(() => skeleton.areas.rightArea.show())
+    await change(() => settings.show())
     expect(panelOf('.lc-left-fixed-pane')?.style.flexBasis).toBe('450px')
     expect(panelOf('.lc-right-area')?.style.flexBasis).toBe('350px')
   })

@@ -9,8 +9,7 @@ import type {
 import { act, fireEvent, render } from '@testing-library/react'
 import { Field } from '../../src/components/field'
 import { SettingsPrimaryPane } from '../../src/components/settings/settings-primary-pane'
-import { SkeletonContext } from '../../src/context'
-import { Skeleton, SkeletonToken } from '../../src/skeleton'
+import { Workbench, WorkbenchToken } from '../../src/workbench'
 
 const i18n = (zh: string, en: string) => ({
   type: 'i18n' as const,
@@ -130,13 +129,8 @@ function openNode(componentName: string): INode {
 async function renderPrimaryPane(componentName: string, locale: string) {
   globalLocale.setLocale(locale)
   const node = openNode(componentName)
-  const skeleton = new Skeleton(services)
-  services.provide(SkeletonToken, () => skeleton)
-  const view = render(
-    <SkeletonContext.Provider value={skeleton}>
-      <SettingsPrimaryPane designer={designer} />
-    </SkeletonContext.Provider>,
-  )
+  services.provide(WorkbenchToken, () => new Workbench(services))
+  const view = render(<SettingsPrimaryPane designer={designer} />)
   await act(async () => {
     node.select()
   })

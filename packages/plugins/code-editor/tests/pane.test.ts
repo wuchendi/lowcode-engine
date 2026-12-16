@@ -119,6 +119,7 @@ beforeEach(async () => {
   render(
     createElement(CodeEditorPane, {
       project,
+      canvas: { rerender() {} },
       material: { getAssets: () => ({ packages: [] }) },
       events: {
         on: (name: string, fn: () => void) => {

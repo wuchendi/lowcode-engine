@@ -168,7 +168,7 @@ schemas itself.
   drag and drop, selection, settings fields and the canvas (`src/canvas`).
 - `workbench`: areas, panels and widgets of the designer page,
   including the settings pane.
-- `shell`: the public models handed to plugins (`project`, `skeleton`,
+- `shell`: the public models handed to plugins (`project`, `workbench`,
   `material`, `setters`, `common`, `commonUI`, ...).
 - `plugin-command`, `plugin-designer`, `plugin-outline-pane`: built-in
   plugins (commands, canvas, outline tree).

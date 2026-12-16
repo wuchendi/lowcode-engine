@@ -55,7 +55,7 @@ root) and `design` (the canvas).
 
 ## Designer
 
-- Designer page: `setupDesignerEnvironment(project, { vue: '<Vue 2.7 runtime URL>' })`
+- Designer page: `setupDesignerEnvironment(canvas, { vue: '<Vue 2.7 runtime URL>' })`
   from `@cdlab996/lowcode-vue2/designer`, then give the engine
   `dist/simulator.umd.js` and `dist/simulator.css` as `simulatorUrl`.
 - Preview page: load Vue and `dist/renderer.umd.js`; the API is

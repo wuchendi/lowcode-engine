@@ -128,9 +128,9 @@ test('panes and canvas reloads keep the edits, the page and undo', async ({
     await fixed.locator('.lc-pane-icon-fix').click()
     await expect(fixed).toBeHidden()
   }
-  const area = (method: 'hideArea' | 'showArea') =>
+  const settings = (method: 'hide' | 'show') =>
     page.evaluate(
-      (method) => window.lowcodeEngine.skeleton[method]('rightArea'),
+      (method) => window.lowcodeEngine.workbench.get('settingsPane')[method](),
       method,
     )
   const steps: [string, () => Promise<void>][] = [
@@ -155,14 +155,14 @@ test('panes and canvas reloads keep the edits, the page and undo', async ({
     [
       'hide the right area',
       async () => {
-        await area('hideArea')
+        await settings('hide')
         await expect(right).toBeHidden()
       },
     ],
     [
       'show the right area',
       async () => {
-        await area('showArea')
+        await settings('show')
         await expect(right).toBeVisible()
       },
     ],

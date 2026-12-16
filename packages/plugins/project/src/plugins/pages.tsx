@@ -211,19 +211,15 @@ function PagesPane({ project }: { project: Project }) {
 export default definePlugin({
   name: 'PagesPlugin',
   setup(ctx) {
-    const pane = ctx.skeleton.add({
-      area: 'leftArea',
-      type: 'PanelDock',
+    ctx.workbench.add({
+      type: 'panel',
       name: 'pagesPane',
+      area: 'left',
+      icon: <FolderOpenOutlined />,
+      title: i18nTitle('页面', 'Pages'),
+      width: 240,
+      needsCanvas: true,
       content: () => <PagesPane project={ctx.project} />,
-      props: {
-        align: 'top',
-        icon: <FolderOpenOutlined />,
-        description: i18nTitle('页面', 'Pages'),
-      },
-      panelProps: { width: '240px', title: i18nTitle('页面', 'Pages') },
     })
-    pane?.disable?.()
-    ctx.project.onSimulatorRendererReady(() => pane?.enable?.())
   },
 })

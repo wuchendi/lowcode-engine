@@ -124,3 +124,77 @@ others is what its `setup` returns.
 Listeners on a document, a node, the selection or the history belong to that
 model, not to the plugin: call the function they return, or hand it to
 `ctx.onDispose`.
+
+### `ctx.skeleton` is `ctx.workbench`
+
+An item has one flat config: `type` is `widget` or `panel`, and the fields of
+`props` and `panelProps` are its own.
+
+```tsx
+// 3.x
+ctx.skeleton.add({
+  area: 'leftArea',
+  type: 'PanelDock',
+  name: 'todo',
+  content: TodoPane,
+  props: { align: 'top', icon: <TodoIcon />, description: 'Todo' },
+  panelProps: { title: 'Todo', width: 300, hideTitleBar: true },
+})
+ctx.skeleton.showPanel('todo')
+
+// 4.0
+const todo = ctx.workbench.add({
+  type: 'panel',
+  area: 'left',
+  name: 'todo',
+  content: TodoPane,
+  icon: <TodoIcon />,
+  title: 'Todo',
+  width: 300,
+  hideTitleBar: true,
+})
+todo.show()
+```
+
+| 3.x                                                        | 4.0                                                              |
+| ---------------------------------------------------------- | ---------------------------------------------------------------- |
+| `topArea`, `subTopArea`, `toolbar`, `leftArea`             | `top`, `subTop`, `toolbar`, `left`                               |
+| `mainArea`, `bottomArea`, `rightArea`                      | `main`, `bottom`, `right`                                        |
+| `leftFloatArea`, `leftFixedArea`                           | `left`, for the second with `pinned: true`                       |
+| `PanelDock`                                                | `{ type: 'panel', area: 'left' }`                                |
+| `Panel`                                                    | `{ type: 'panel' }` at the `left`, `bottom` or `right`           |
+| `Dock` with `props.onClick`                                | `{ type: 'widget', icon, title, onClick }` without `content`     |
+| `Divider`                                                  | a widget with a divider as `content`                             |
+| `props.description`                                        | `title`                                                          |
+| `props.hiddenWhenInit`                                     | `open: false`; without `open` only a panel at the right is open  |
+| `disable()`, then `enable()` in `onSimulatorRendererReady` | `needsCanvas: true`                                              |
+| `showPanel(name)`, `showWidget(name)`, `hide…`, …          | `workbench.get(name)?.show()`, `hide()`, `enable()`, `disable()` |
+| `remove(config)`                                           | `remove()` of the item                                           |
+| `getPanel(name)`                                           | `workbench.get(name)`                                            |
+| `onShowPanel`, `onHidePanel`, `onShowWidget`, …            | `onChangeVisible(listener)` of the item                          |
+| `showArea`, `hideArea`                                     | gone: an area is there while one of its items is visible         |
+| `getAreaItems`, `registerConfigTransducer`                 | gone                                                             |
+| `onInit`, `onDestroy`, `condition`, `shortcut`             | gone: use the item `add` returns                                 |
+| a panel with a list of panels as `content`                 | tabs of your own in one panel                                    |
+| `props.size`, `props.className` of a dock                  | gone                                                             |
+| `defaultSettingPanelProps`, `defaultOutlinePaneProps`      | gone from the config of the engine                               |
+
+- A name that is taken throws, as does an area that does not exist for the
+  type. In 3.x the second item took the place of the first.
+- The panels of the engine are `settingsPane`, `outlinePane` and
+  `outlineBackupPane`.
+- A panel element has no `id`; find it by `data-name`.
+- The widths and pins the users set are stored anew and start from the
+  defaults.
+
+### The canvas is `ctx.canvas`
+
+| 3.x                                                           | 4.0                                             |
+| ------------------------------------------------------------- | ----------------------------------------------- |
+| `project.simulatorHost.contentWindow`, `contentDocument`      | `canvas.window`, `canvas.document`              |
+| `project.simulatorHost.set('device', 'mobile')`               | `canvas.setOptions({ device: 'mobile' })`       |
+| `project.simulatorHost.rerender()`, `renderer.rerender()`     | `canvas.rerender()`                             |
+| `project.simulatorHost.scrollToNode(node)`                    | `canvas.scrollToNode(node)`                     |
+| `project.onSimulatorRendererReady(listener)`                  | `canvas.onReady(listener)`                      |
+| `project.onSimulatorHostReady(host => host.set(...))`         | `canvas.setOptions(...)`, also before the start |
+| `setupDesignerEnvironment(project, ...)` of the Vue renderers | `setupDesignerEnvironment(engine.canvas, ...)`  |

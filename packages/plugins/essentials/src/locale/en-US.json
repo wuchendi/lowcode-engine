@@ -2,7 +2,6 @@
   "documentation": "Documentation",
   "redo": "Redo",
   "refIdTip": "Used to get the component instance and call its methods",
-  "simulatorDescription": "Switch canvas size",
   "simulatorWidthPlaceholder": "Width",
   "undo": "Undo"
 }

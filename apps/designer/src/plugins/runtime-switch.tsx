@@ -45,11 +45,11 @@ function RuntimeSwitch({ engine }: { engine: ProjectApis }) {
 export default definePlugin({
   name: 'RuntimeSwitchPlugin',
   setup(ctx) {
-    ctx.skeleton.add({
+    ctx.workbench.add({
+      type: 'widget',
       name: 'runtimeSwitch',
-      area: 'topArea',
-      type: 'Widget',
-      props: { align: 'left' },
+      area: 'top',
+      align: 'left',
       content: <RuntimeSwitch engine={ctx} />,
     })
   },

@@ -18,8 +18,8 @@ import type {
 import { designerAntdConfig } from '@cdlab996/lowcode-utils'
 import {
   metadataDefaults,
-  SkeletonToken,
-  Workbench,
+  WorkbenchToken,
+  WorkbenchView,
 } from '@cdlab996/lowcode-workbench'
 import type { ThemeConfig } from 'antd'
 import { App, ConfigProvider } from 'antd'
@@ -143,8 +143,8 @@ export function createEngine(options: EngineOptions): Engine {
     services.get(HostToken).mount(container)
     services.get(HotkeyToken).mount(window)
     services.get(FocusToken).mount(window)
-    const workbench = createElement(Workbench, {
-      skeleton: services.get(SkeletonToken),
+    const workbench = createElement(WorkbenchView, {
+      workbench: services.get(WorkbenchToken),
       className: 'engine-main',
       topAreaItemClassName: 'engine-actionitem',
     })

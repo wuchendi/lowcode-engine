@@ -157,10 +157,23 @@ const registrations: Record<string, Registration> = {
     register: ({ hotkey }) => hotkey.bind('ctrl+p', listener),
     probe: ({ hotkey }) => hotkey.callbacks.p?.length ?? 0,
   },
-  'skeleton.add': {
-    register: ({ skeleton }) =>
-      skeleton.add({ type: 'Widget', name: 'probe', area: 'topArea' }),
-    probe: ({ skeleton }) => skeleton.getAreaItems('topArea')?.length,
+  'workbench.add': {
+    register: ({ workbench }) =>
+      workbench.add({ type: 'widget', name: 'probe', area: 'top' }),
+    probe: ({ workbench }) => workbench.get('probe')?.visible,
+  },
+  'workbench.get, onChangeVisible': {
+    register: ({ workbench }) =>
+      workbench.get('own')!.onChangeVisible(listener),
+    probe: callsOf(({ workbench }) => workbench.get('own')!.toggle()),
+  },
+  'canvas.onReady': {
+    register: ({ canvas }) => canvas.onReady(listener),
+    probe: (_, services) => {
+      calls = 0
+      services.get(DesignerToken).project.setRendererReady({} as never)
+      return calls
+    },
   },
 }
 
@@ -186,6 +199,7 @@ describe('a plugin that is removed takes along what it registered with', () => {
           title: 'own',
         })
         ctx.material.addContextMenuOption({ name: 'own', title: 'own' })
+        ctx.workbench.add({ type: 'widget', name: 'own', area: 'top' })
       }),
     )
     await observer.material.setAssets({

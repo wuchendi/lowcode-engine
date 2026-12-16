@@ -4,11 +4,10 @@
  */
 import type { Designer } from '@cdlab996/lowcode-designer'
 import { globalLocale } from '@cdlab996/lowcode-engine-core'
-import { designerSymbol, skeletonSymbol } from '@cdlab996/lowcode-shell'
+import { designerSymbol } from '@cdlab996/lowcode-shell'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { act } from 'react'
 import { SettingsPane } from '../../workbench/src/components/settings/settings-pane'
-import { SkeletonContext } from '../../workbench/src/context'
 import { createEngine, EngineContext } from '../src'
 
 // Replaced by the engine's build
@@ -30,7 +29,7 @@ vi.mock(
 const { default: ext } = await import('../../../plugins/setters/src/index')
 
 const engine = createEngine({ container: document.createElement('div') })
-const { config, material, setters, skeleton } = engine
+const { config, material, setters } = engine
 
 const objectSetter = (items: object[], initialValue?: object) => ({
   componentName: 'ObjectSetter',
@@ -177,9 +176,7 @@ async function show() {
   cleanup()
   container = render(
     <EngineContext.Provider value={engine}>
-      <SkeletonContext.Provider value={(skeleton as any)[skeletonSymbol]}>
-        <SettingsPane target={node.settingEntry} />
-      </SkeletonContext.Provider>
+      <SettingsPane target={node.settingEntry} />
     </EngineContext.Provider>,
   ).container.querySelector<HTMLElement>('.lc-field')!
   await flush()

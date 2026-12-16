@@ -1,16 +1,17 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
-import classNames from 'classnames'
-import { Component } from 'react'
-import type { Area } from '../area'
+import { WidgetView } from '../components/item-views'
+import type { Workbench } from '../workbench'
 
-export default class MainArea extends Component<{ area: Area }> {
-  render() {
-    const { area } = this.props
-    return (
-      <div className={classNames('lc-main-area engine-workspacepane')}>
-        {area.container.items.map((item) => item.content)}
-      </div>
-    )
-  }
-}
-observer(MainArea)
+export const MainArea = observer(function MainArea({
+  workbench,
+}: {
+  workbench: Workbench
+}) {
+  return (
+    <div className="lc-main-area engine-workspacepane">
+      {workbench.widgetsOf('main').map((widget) => (
+        <WidgetView key={widget.id} widget={widget} />
+      ))}
+    </div>
+  )
+})

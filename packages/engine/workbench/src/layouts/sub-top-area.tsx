@@ -1,86 +1,40 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
-import classNames from 'classnames'
-import type { ReactElement } from 'react'
-import { Component, Fragment } from 'react'
-import type { Area } from '../area'
+import { WidgetView } from '../components/item-views'
+import type { Workbench } from '../workbench'
 
-export default class SubTopArea extends Component<{
-  area: Area
+const SIDES = ['left', 'center', 'right'] as const
+
+/** The bar below the top bar; its widgets are at the right by default. */
+export const SubTopArea = observer(function SubTopArea({
+  workbench,
+  itemClassName,
+}: {
+  workbench: Workbench
   itemClassName?: string
-}> {
-  render() {
-    const { area, itemClassName } = this.props
-
-    if (area.isEmpty()) {
-      return null
-    }
-
-    return (
-      <div
-        className={classNames(
-          'lc-workspace-sub-top-area lc-sub-top-area engine-actionpane',
-          {
-            'lc-area-visible': area.visible,
-          },
-        )}
-      >
-        <Contents area={area} itemClassName={itemClassName} />
-      </div>
-    )
-  }
-}
-observer(SubTopArea)
-
-class Contents extends Component<{ area: Area; itemClassName?: string }> {
-  render() {
-    const { area, itemClassName } = this.props
-    const left: any[] = []
-    const center: any[] = []
-    const right: any[] = []
-    area.container.items
-      .slice()
-      .sort((a, b) => {
-        const index1 = a.config?.index || 0
-        const index2 = b.config?.index || 0
-        return index1 === index2 ? 0 : index1 > index2 ? 1 : -1
-      })
-      .forEach((item) => {
-        const content = (
-          <div className={itemClassName || ''} key={`top-area-${item.name}`}>
-            {item.content}
-          </div>
+}) {
+  const widgets = workbench.widgetsOf('subTop').filter((item) => item.visible)
+  if (!widgets.length) return null
+  return (
+    <div className="lc-workspace-sub-top-area lc-sub-top-area engine-actionpane lc-area-visible">
+      {SIDES.map((side) => {
+        const items = widgets.filter(
+          ({ config }) => (config.align ?? 'right') === side,
         )
-        if (item.align === 'center') {
-          center.push(content)
-        } else if (item.align === 'left') {
-          left.push(content)
-        } else {
-          right.push(content)
-        }
-      })
-    let children: ReactElement[] = []
-    if (left && left.length) {
-      children.push(
-        <div className="lc-workspace-sub-top-area-left lc-sub-top-area-left">
-          {left}
-        </div>,
-      )
-    }
-    if (center && center.length) {
-      children.push(
-        <div className="lc-workspace-sub-top-area-center lc-sub-top-area-center">
-          {center}
-        </div>,
-      )
-    }
-    if (right && right.length) {
-      children.push(
-        <div className="lc-workspace-sub-top-area-right lc-sub-top-area-right">
-          {right}
-        </div>,
-      )
-    }
-    return <Fragment>{children}</Fragment>
-  }
-}
-observer(Contents)
+        return (
+          items.length > 0 && (
+            <div
+              key={side}
+              className={`lc-workspace-sub-top-area-${side} lc-sub-top-area-${side}`}
+            >
+              {items.map((widget) => (
+                <div key={widget.id} className={itemClassName}>
+                  <WidgetView widget={widget} />
+                </div>
+              ))}
+            </div>
+          )
+        )
+      })}
+    </div>
+  )
+})

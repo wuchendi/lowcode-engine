@@ -1,2 +1,2 @@
-export const BackupPaneName = 'outline-backup-pane'
-export const MasterPaneName = 'outline-master-pane'
+export const BackupPaneName = 'outlineBackupPane'
+export const MasterPaneName = 'outlinePane'

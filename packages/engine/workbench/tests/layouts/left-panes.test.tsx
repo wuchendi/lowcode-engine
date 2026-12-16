@@ -3,10 +3,10 @@ import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, useEffect, useState } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
-import LeftFixedPane from '../../src/layouts/left-fixed-pane'
-import LeftFloatPane from '../../src/layouts/left-float-pane'
-import { Skeleton } from '../../src/skeleton'
-import type { Panel } from '../../src/widget/panel'
+import type { Panel } from '../../src/items'
+import { LeftFloatPane } from '../../src/layouts/left-float-pane'
+import { LeftPinnedPane } from '../../src/layouts/left-pinned-pane'
+import { Workbench } from '../../src/workbench'
 
 /** Applies a change and lets the queued renders run. */
 async function change(fn: () => unknown) {
@@ -53,27 +53,28 @@ describe('left float and fixed panes', () => {
   afterEach(() => {
     act(() => root.unmount())
     container.remove()
+    localStorage.clear()
   })
 
   it('keeps the panel content mounted when it is pinned and unpinned', async () => {
-    const skeleton = new Skeleton(createServices())
-    const panel = skeleton.add({
-      type: 'Panel',
+    const workbench = new Workbench(createServices())
+    const panel = workbench.add({
+      type: 'panel',
       name: 'counterPanel',
-      area: 'leftFloatArea',
+      area: 'left',
+      title: 'Counter',
       content: Counter,
-      props: { title: 'Counter' },
     }) as Panel
 
     await change(() => {
       root.render(
         <>
-          <LeftFloatPane area={skeleton.areas.leftFloatArea} />
-          <LeftFixedPane area={skeleton.areas.leftFixedArea} />
+          <LeftFloatPane workbench={workbench} />
+          <LeftPinnedPane workbench={workbench} />
         </>,
       )
     })
-    await change(() => panel.setActive(true))
+    await change(() => panel.show())
 
     const counter = () => container.querySelector('.counter') as HTMLElement
     await change(() => counter().click())
@@ -81,14 +82,14 @@ describe('left float and fixed panes', () => {
     expect(counter().textContent).toBe('2')
     expect(mounts).toBe(1)
 
-    await change(() => skeleton.toggleFloatStatus(panel))
-    expect(panel.isChildOfFixedArea()).toBe(true)
+    await change(() => panel.togglePinned())
+    expect(panel.pinned).toBe(true)
     expect(container.querySelector('.lc-left-fixed-pane .counter')).toBe(
       counter(),
     )
 
-    await change(() => skeleton.toggleFloatStatus(panel))
-    expect(panel.isChildOfFloatArea()).toBe(true)
+    await change(() => panel.togglePinned())
+    expect(panel.pinned).toBe(false)
     expect(container.querySelector('.lc-left-float-pane .counter')).toBe(
       counter(),
     )

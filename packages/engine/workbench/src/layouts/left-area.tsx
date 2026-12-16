@@ -1,56 +1,34 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
-import classNames from 'classnames'
-import { Component, Fragment } from 'react'
-import type { Area } from '../area'
+import { PanelDock, WidgetView } from '../components/item-views'
+import { Panel } from '../items'
+import type { Workbench } from '../workbench'
 
-export default class LeftArea extends Component<{
-  area: Area
-  className?: string
-}> {
-  render() {
-    const { area, className = 'lc-left-area' } = this.props
-    if (area.isEmpty()) {
-      return null
-    }
-    return (
-      <div
-        className={classNames(className, {
-          'lc-area-visible': area.visible,
-        })}
-      >
-        <Contents area={area} />
-      </div>
-    )
-  }
-}
-observer(LeftArea)
-
-class Contents extends Component<{ area: Area }> {
-  render() {
-    const { area } = this.props
-    const top: any[] = []
-    const bottom: any[] = []
-    area.container.items
-      .slice()
-      .sort((a, b) => {
-        const index1 = a.config?.index || 0
-        const index2 = b.config?.index || 0
-        return index1 === index2 ? 0 : index1 > index2 ? 1 : -1
-      })
-      .forEach((item) => {
-        const content = <div key={`left-area-${item.name}`}>{item.content}</div>
-        if (item.align === 'bottom') {
-          bottom.push(content)
-        } else {
-          top.push(content)
-        }
-      })
-    return (
-      <Fragment>
-        <div className="lc-left-area-top">{top}</div>
-        <div className="lc-left-area-bottom">{bottom}</div>
-      </Fragment>
-    )
-  }
-}
-observer(Contents)
+/** The bar at the left: the buttons of the panels, and widgets. */
+export const LeftArea = observer(function LeftArea({
+  workbench,
+}: {
+  workbench: Workbench
+}) {
+  const items = workbench
+    .itemsOf('left')
+    .filter((item) => item instanceof Panel || item.visible)
+  if (!items.length) return null
+  const part = (bottom: boolean) =>
+    items
+      .filter((item) => (item.config.align === 'bottom') === bottom)
+      .map((item) => (
+        <div key={item.id} data-dock={item.name}>
+          {item instanceof Panel ? (
+            <PanelDock panel={item} />
+          ) : (
+            <WidgetView widget={item} />
+          )}
+        </div>
+      ))
+  return (
+    <div className="lc-left-area lc-area-visible">
+      <div className="lc-left-area-top">{part(false)}</div>
+      <div className="lc-left-area-bottom">{part(true)}</div>
+    </div>
+  )
+})

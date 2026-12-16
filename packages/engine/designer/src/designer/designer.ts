@@ -34,6 +34,7 @@ import {
 import { computed, shallowRef, triggerRef } from '@vue/reactivity'
 import type { ComponentType } from 'react'
 import { BemToolsManager } from '../canvas/bem-tools/manager'
+import { CanvasOptions } from '../canvas/options'
 import { ComponentActions } from '../component-actions'
 import type { IComponentMeta } from '../component-meta'
 import { ComponentMeta } from '../component-meta'
@@ -102,6 +103,8 @@ export class Designer {
 
   readonly config: EngineConfig
 
+  readonly canvasOptions: CanvasOptions
+
   readonly events: EventBus
 
   readonly bemToolsManager = new BemToolsManager(this)
@@ -151,8 +154,9 @@ export class Designer {
     const { services, viewName, shellModelFactory } = props
     this.services = services
     this.config = services.get(ConfigToken)
+    this.canvasOptions = new CanvasOptions(this.config)
     this.events = services.get(EventsToken)
-    this.componentActions = new ComponentActions(this.config)
+    this.componentActions = new ComponentActions(this)
     this.viewName = viewName
     this.shellModelFactory = shellModelFactory
     this.setProps(props)

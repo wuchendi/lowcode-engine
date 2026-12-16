@@ -1,11 +1,11 @@
 # @cdlab996/lowcode-engine
 
-The LowCode Engine: wires the designer, the engine core, the skeleton, the
+The LowCode Engine: wires the designer, the engine core, the workbench, the
 shell API and the built-in plugins (outline pane, commands, canvas) into one
 designer. This is the package applications and plugins use:
 
 - `createEngine({ container, id?, config?, plugins? })` returns an engine: its
-  APIs (`plugins`, `project`, `skeleton`, `setters`, `material`, `events`,
+  APIs (`plugins`, `project`, `workbench`, `setters`, `material`, `events`,
   `hotkey`, `config`, `common`, `commonUI`, `canvas`, `logger`, `command`),
   `start()` and `dispose()`. A page can have several; `id` tells their
   stored layouts apart.
@@ -93,6 +93,37 @@ throws is reported and taken out, with the plugins that depend on it.
   ctx.events.on('todo:done', ({ id }) => remove(id))
   ctx.events.emit('todo:done', { id: '1' })
   ```
+
+## Workbench and canvas
+
+`ctx.workbench.add(config)` adds a widget or a panel. Its `name` must be free
+in the whole workbench; a name that is taken and an area that does not exist
+for the type throw.
+
+| `type`   | `area`                                     | What it is                                       |
+| -------- | ------------------------------------------ | ------------------------------------------------ |
+| `widget` | `top`, `subTop`, `toolbar`, `left`, `main` | its `content`, or a button of `icon` / `title`   |
+| `panel`  | `left`                                     | opened by its button in the left bar             |
+| `panel`  | `bottom`                                   | opened by `show()`                               |
+| `panel`  | `right`                                    | over the settings, open unless `open` is `false` |
+
+```tsx
+const item = ctx.workbench.add({
+  type: 'panel',
+  name: 'todo',
+  area: 'left',
+  icon: <TodoIcon />,
+  title: 'Todo',
+  content: TodoPane,
+  width: 300,
+})
+item.onChangeVisible((visible) => visible && refresh())
+ctx.workbench.get('todo')?.show()
+```
+
+`ctx.canvas.setOptions()` changes the device, the locale and so on of the
+canvas, `ctx.canvas.onReady()` calls back when it has loaded, and
+`ctx.canvas.window` / `document` are those of its frame.
 
 [`apps/designer/src/editor.ts`](../../../apps/designer/src/editor.ts) is a
 complete designer page.

@@ -22,7 +22,7 @@ import {
  * i18n data.
  */
 
-/** A panel of the skeleton showing `content`. */
+/** A panel of the workbench showing `content`. */
 function panel(page: Page, content: string) {
   return page.locator('.lc-titled-panel', { has: page.locator(content) })
 }

@@ -33,8 +33,10 @@ async function init(ready: boolean, saved: unknown = null) {
       opened.push(doc)
       return { id: typeof doc === 'string' ? doc : `doc:${doc.fileName}` }
     },
+  }
+  const canvas = {
     // Like the engine's: at once when ready, then on every ready
-    onSimulatorRendererReady(fn: () => void) {
+    onReady(fn: () => void) {
       fireReady = fn
       if (ready) fn()
       return () => {}
@@ -46,7 +48,7 @@ async function init(ready: boolean, saved: unknown = null) {
     { urls: [] },
   )
   await plugin.setup(
-    { project, material: { setAssets: async () => {} } } as never,
+    { project, canvas, material: { setAssets: async () => {} } } as never,
     undefined,
   )
   return { opened, fields, fireReady: () => fireReady() }

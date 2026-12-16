@@ -224,19 +224,17 @@ const plugin = definePlugin({
     // React's ComponentClass<any> does not accept classes with a typed
     // getDerivedStateFromProps, hence `never`
     ctx.setters.registerSetter(setters as never)
-    ctx.skeleton.add({
-      area: 'centerArea',
-      type: 'Widget',
-      content: EventBindDialog,
+    ctx.workbench.add({
+      type: 'widget',
       name: 'eventBindDialog',
-      props: {},
+      area: 'main',
+      content: EventBindDialog,
     })
-    ctx.skeleton.add({
-      area: 'centerArea',
-      type: 'Widget',
-      content: VariableBindDialog,
+    ctx.workbench.add({
+      type: 'widget',
       name: 'variableBindDialog',
-      props: {},
+      area: 'main',
+      content: VariableBindDialog,
     })
   },
 })

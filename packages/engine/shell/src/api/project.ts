@@ -1,11 +1,7 @@
-import type {
-  CanvasController,
-  IProject as InnerProject,
-} from '@cdlab996/lowcode-designer'
+import type { IProject as InnerProject } from '@cdlab996/lowcode-designer'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiProject,
-  IPublicApiSimulatorHost,
   IPublicModelDocumentModel,
   IPublicTypeAppConfig,
   IPublicTypeDisposable,
@@ -15,13 +11,11 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { DocumentModel as ShellDocumentModel } from '../model'
-import { documentSymbol, projectSymbol, simulatorHostSymbol } from '../symbols'
-import { SimulatorHost } from './simulator-host'
+import { documentSymbol, projectSymbol } from '../symbols'
 
 const innerProjectSymbol = Symbol('innerProject')
 export class Project implements IPublicApiProject {
   private readonly [innerProjectSymbol]: InnerProject
-  private [simulatorHostSymbol]: CanvasController
   get [projectSymbol](): InnerProject {
     return this[innerProjectSymbol]
   }
@@ -56,15 +50,6 @@ export class Project implements IPublicApiProject {
   get documents(): IPublicModelDocumentModel[] {
     return this[projectSymbol].documents.map(
       (doc) => ShellDocumentModel.create(doc)!,
-    )
-  }
-
-  /**
-   * Get the simulator host
-   */
-  get simulatorHost(): IPublicApiSimulatorHost | null {
-    return SimulatorHost.create(
-      (this[projectSymbol].simulator as any) || this[simulatorHostSymbol],
     )
   }
 
@@ -187,28 +172,6 @@ export class Project implements IPublicApiProject {
     if (this[projectSymbol].currentDocument) {
       fn(ShellDocumentModel.create(this[projectSymbol].currentDocument)!)
     }
-    return this.own(offFn)
-  }
-
-  /**
-   * Simulator ready event of the current project
-   */
-  onSimulatorHostReady(
-    fn: (host: IPublicApiSimulatorHost) => void,
-  ): IPublicTypeDisposable {
-    const offFn = this[projectSymbol].onSimulatorReady((simulator) => {
-      fn(SimulatorHost.create(simulator as CanvasController)!)
-    })
-    return this.own(offFn)
-  }
-
-  /**
-   * Renderer ready event of the current project
-   */
-  onSimulatorRendererReady(fn: () => void): IPublicTypeDisposable {
-    const offFn = this[projectSymbol].onRendererReady(() => {
-      fn()
-    })
     return this.own(offFn)
   }
 

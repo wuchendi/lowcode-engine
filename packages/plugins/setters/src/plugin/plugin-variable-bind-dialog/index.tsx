@@ -8,11 +8,7 @@ import type { Engine } from '@cdlab996/lowcode-engine'
 import { EngineContext } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
-import type {
-  IPublicModelSettingField,
-  IPublicTypeProjectSchema,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
+import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 import type { TreeProps } from 'antd'
 import {
@@ -70,28 +66,10 @@ interface VariableTreeNode {
 interface VariableGroup {
   name: string
   childrens?: VariableTreeNode[]
-  /** Scope key of the variables of an extra category (`this.<key>.<path>`). */
-  key?: string
-  getChildren?: () => VariableTreeNode[] | undefined
-}
-
-/** `props` of the dialog's skeleton config. */
-interface VariableBindDialogOptions {
-  /** Extra categories of the variable list. */
-  extraDataMap?: Record<string, VariableGroup>
-  getSchema?: () => IPublicTypeProjectSchema
-  /** Maximum length of a bound expression; 0 for no limit. */
-  maxTextSize?: number
-}
-
-interface VariableBindDialogProps {
-  config: { props?: VariableBindDialogOptions }
-  autoSave?: boolean
 }
 
 interface VariableBindDialogState {
   visiable: boolean
-  isOverFlowMaxSize: boolean
   helpText: string
   jsCode: string
   searchValue: string
@@ -102,13 +80,12 @@ interface VariableBindDialogState {
   minimize: boolean
   autoExpandParent: boolean
   expandedKeys: string[]
-  maxTextSize: number
 }
 
 type CodeEditor = Extract<IEditorInstance, { executeEdits: unknown }>
 
 export default class VariableBindDialog extends Component<
-  VariableBindDialogProps,
+  object,
   VariableBindDialogState
 > {
   static contextType = EngineContext
@@ -117,7 +94,6 @@ export default class VariableBindDialog extends Component<
 
   state: VariableBindDialogState = {
     visiable: false,
-    isOverFlowMaxSize: false,
     helpText: intl('VariableHelp').replace(/\n/g, '<br>'),
     jsCode: '',
     searchValue: '',
@@ -128,7 +104,6 @@ export default class VariableBindDialog extends Component<
     minimize: false, // Whether minimized
     autoExpandParent: true,
     expandedKeys: [],
-    maxTextSize: 0, // Max characters of the bound variable
   }
 
   private monocoEditor: CodeEditor | null = null
@@ -136,10 +111,6 @@ export default class VariableBindDialog extends Component<
   private off?: () => void
 
   private matchedKeys: string[] | null = null
-
-  get extraDataMap() {
-    return this.props.config.props?.extraDataMap
-  }
 
   componentDidMount() {
     this.off = this.context.events.on(
@@ -157,19 +128,12 @@ export default class VariableBindDialog extends Component<
     this.off?.()
   }
 
-  /** The root being edited; `getSchema` of the config can replace it. */
-  rootSchema = (): IPublicTypeRootSchema | undefined => {
-    const custom = this.props.config?.props?.getSchema?.()
-    return custom
-      ? custom.componentsTree[0]
-      : currentRoot(this.context.project as never)
-  }
+  /** The root being edited. */
+  rootSchema = () => currentRoot(this.context.project as never)
 
   initCode = () => {
     const fieldValue = this.state.field?.getValue()
     const jsCode = isJSExpression(fieldValue) ? (fieldValue.value ?? '') : ''
-
-    const { maxTextSize } = this.props.config?.props || {}
 
     this.setState({
       jsCode,
@@ -178,9 +142,6 @@ export default class VariableBindDialog extends Component<
       selParentVariable: null, // Selected parent variable
       childrenVariableList: [], // Child variable list
       minimize: false, // Whether minimized
-      isOverFlowMaxSize: false,
-      // Configured max text length; 0 (default) means unlimited
-      maxTextSize: maxTextSize ? maxTextSize : 0,
     })
   }
 
@@ -326,7 +287,6 @@ export default class VariableBindDialog extends Component<
               name: intl('DataSources'),
               childrens: dataSource,
             },
-            ...this.extraDataMap,
           },
         })
       },
@@ -359,24 +319,7 @@ export default class VariableBindDialog extends Component<
   }
 
   updateCode = (newCode: string) => {
-    let isOverFlowMaxSize = false
-    if (this.state.maxTextSize) {
-      isOverFlowMaxSize = newCode?.length > this.state.maxTextSize
-    }
-    this.setState(
-      {
-        jsCode: newCode,
-        isOverFlowMaxSize,
-      },
-      this.autoSave,
-    )
-  }
-
-  autoSave = () => {
-    const { autoSave } = this.props
-    if (autoSave) {
-      this.save()
-    }
+    this.setState({ jsCode: newCode })
   }
 
   editorDidMount = (editor: IEditorInstance) => {
@@ -481,16 +424,9 @@ export default class VariableBindDialog extends Component<
   onVariableItemClick = (key: string) => {
     const { variableListMap } = this.state
 
-    let childrenVariableList: VariableTreeNode[] | undefined
-    if (this.extraDataMap?.[key] && this.extraDataMap[key]?.getChildren?.()) {
-      childrenVariableList = this.extraDataMap[key].getChildren()
-    } else {
-      childrenVariableList = variableListMap[key].childrens
-    }
-
     this.setState({
       selParentVariable: key,
-      childrenVariableList: childrenVariableList ?? [],
+      childrenVariableList: variableListMap[key].childrens ?? [],
       // matchedKeys
     })
   }
@@ -529,19 +465,6 @@ export default class VariableBindDialog extends Component<
        * Accessing this.state.xxx in Vue causes a syntax error
        */
       selectLabel = `this.${key}`
-    } else {
-      const fondKey = Object.keys(this.extraDataMap || {}).find(
-        (k) => k === selParentVariable,
-      )
-      if (fondKey) {
-        const propKey = this.extraDataMap?.[fondKey].key
-        const pathList = this.treeFindPath(
-          childrenVariableList,
-          (data) => data.key === key,
-          'label',
-        )
-        selectLabel = `this.${propKey}.${pathList.join('.')}`
-      }
     }
     if (selectLabel) this.onSelectItem(selectLabel)
   }
@@ -560,19 +483,10 @@ export default class VariableBindDialog extends Component<
     )
   }
 
-  renderErrorMessage = () => {
-    const { isOverFlowMaxSize, maxTextSize } = this.state
-    return isOverFlowMaxSize ? (
-      <Typography.Text type="danger">
-        {intl('ExpressionTooLong', { max: maxTextSize })}
-      </Typography.Text>
-    ) : null
-  }
-
   isBtnDisable = () => {
-    const { jsCode, isOverFlowMaxSize } = this.state
+    const { jsCode } = this.state
 
-    return jsCode === undefined || jsCode?.length == 0 || isOverFlowMaxSize
+    return jsCode === undefined || jsCode?.length == 0
   }
 
   render() {
@@ -587,7 +501,6 @@ export default class VariableBindDialog extends Component<
       minimize,
       expandedKeys,
       autoExpandParent,
-      isOverFlowMaxSize,
     } = this.state
 
     const filterTreeNode: TreeProps['filterTreeNode'] = (node) =>
@@ -679,15 +592,11 @@ export default class VariableBindDialog extends Component<
             <Flex vertical gap={8} style={{ flex: 1, minWidth: 0 }}>
               <Flex gap={8} align="center">
                 <Typography.Text strong>{intl('Bind')}</Typography.Text>
-                {this.renderErrorMessage()}
               </Flex>
               <Card
                 id="jsEditorDom"
                 size="small"
                 styles={{ body: { padding: 0 } }}
-                style={
-                  isOverFlowMaxSize ? { borderColor: '#ff4d4f' } : undefined
-                }
               >
                 <MonacoEditor
                   value={jsCode}

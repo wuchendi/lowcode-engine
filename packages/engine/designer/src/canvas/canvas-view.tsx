@@ -84,10 +84,10 @@ class Content extends Component<{ host: CanvasController }> {
       })
     }
 
-    events.on('designer.builtinSimulator.disabledEvents', onEnableEvents)
+    events.on('canvas:disabledEvents', onEnableEvents)
 
     this.dispose = () => {
-      events.off('designer.builtinSimulator.disabledEvents', onEnableEvents)
+      events.off('canvas:disabledEvents', onEnableEvents)
     }
   }
 

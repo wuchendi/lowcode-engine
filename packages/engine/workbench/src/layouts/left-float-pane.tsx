@@ -1,27 +1,28 @@
 import { DesignerToken } from '@cdlab996/lowcode-designer'
 import type { Focusable } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
-import type { IPublicTypePanelConfig } from '@cdlab996/lowcode-types'
 import classNames from 'classnames'
 import { Component } from 'react'
-import type { Area } from '../area'
-import type { Panel } from '../widget/panel'
+import type { Workbench } from '../workbench'
 import { LeftPanePanels, PanelSlots } from './left-pane-panels'
 import { hasStoredPaneSize, LEFT_PANE_SIZE, readPaneSizes } from './pane-size'
 
-export default class LeftFloatPane extends Component<{
-  area: Area<IPublicTypePanelConfig, Panel>
-}> {
+/** The panels over the canvas; a click elsewhere closes the open one. */
+export class LeftFloatPane extends Component<{ workbench: Workbench }> {
   private dispose?: () => void
 
   private focusing?: Focusable
 
   private shell: HTMLElement | null = null
 
+  private get panel() {
+    return this.props.workbench.openLeftPanel(false)
+  }
+
   componentDidMount() {
-    const { area } = this.props
+    const { workbench } = this.props
     const triggerClose = (e: any) => {
-      if (!area.visible) return
+      if (!this.panel) return
       // Do not close the current panel when the MouseEvent target is the insertion placeholder
       if (e.originalEvent?.target?.classList.contains('insertion')) return
       // If an ancestor of the target has data-keep-visible-while-dragging="true", the panel owning the target
@@ -30,11 +31,11 @@ export default class LeftFloatPane extends Component<{
         'div[data-keep-visible-while-dragging="true"]',
       )
       if (panelElem) return
-      area.setVisible(false)
+      this.panel.hide()
     }
-    this.dispose = area.skeleton.events.on('designer.drag', triggerClose)
+    this.dispose = workbench.events.on('designer.drag', triggerClose)
 
-    this.focusing = area.skeleton.focusTracker.create({
+    this.focusing = workbench.focusTracker.create({
       range: (e) => {
         const target = e.target as HTMLElement
         if (!target) {
@@ -45,7 +46,7 @@ export default class LeftFloatPane extends Component<{
         }
         // Clicking inside the iframe counts as losing focus
         if (
-          area.skeleton.services
+          workbench.services
             .get(DesignerToken)
             .project.simulator?.contentWindow?.document.documentElement.contains(
               target,
@@ -65,17 +66,15 @@ export default class LeftFloatPane extends Component<{
         if (document.querySelector('.lc-workbench-body')?.contains(target)) {
           return true
         }
-        const docks = area.current?.getAssocDocks()
-        if (docks && docks?.length) {
-          return docks.some((dock) => dock.getDOMNode()?.contains(target))
-        }
-        return false
+        // Its own button toggles it
+        const dock = target.closest<HTMLElement>('[data-dock]')
+        return !!dock && dock.dataset.dock === this.panel?.name
       },
       onEsc: () => {
-        this.props.area.setVisible(false)
+        this.panel?.hide()
       },
       onBlur: () => {
-        this.props.area.setVisible(false)
+        this.panel?.hide()
       },
     })
 
@@ -83,19 +82,8 @@ export default class LeftFloatPane extends Component<{
   }
 
   onEffect() {
-    const { area } = this.props
-    if (area.visible) {
-      this.focusing?.active()
-      // Close the panel in the current fixed area
-      // TODO: find a better place for this
-      const fixedContainer = area.skeleton.areas.leftFixedArea.container
-      const currentFixed = fixedContainer?.current
-      if (currentFixed) {
-        fixedContainer.unactive(currentFixed)
-      }
-    } else {
-      this.focusing?.suspense()
-    }
+    if (this.panel) this.focusing?.active()
+    else this.focusing?.suspense()
   }
 
   componentDidUpdate() {
@@ -108,23 +96,24 @@ export default class LeftFloatPane extends Component<{
   }
 
   render() {
-    const { area } = this.props
-    const { config } = area.skeleton
+    const { workbench } = this.props
+    const { panel } = this
+    const { config } = workbench
     const width = hasStoredPaneSize(config, 'leftPaneWidth')
       ? readPaneSizes(config).leftPaneWidth
-      : (area.current?.config.props?.width ?? LEFT_PANE_SIZE.default)
+      : (panel?.config.width ?? LEFT_PANE_SIZE.default)
     return (
       <div
         ref={(ref) => {
           this.shell = ref
         }}
         className={classNames('lc-left-float-pane', {
-          'lc-area-visible': area.visible,
+          'lc-area-visible': panel,
         })}
         style={{ width }}
       >
-        <PanelSlots panels={area.container.items} />
-        <LeftPanePanels skeleton={area.skeleton} />
+        <PanelSlots workbench={workbench} pinned={false} />
+        <LeftPanePanels workbench={workbench} />
       </div>
     )
   }

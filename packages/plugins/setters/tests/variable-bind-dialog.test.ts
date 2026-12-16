@@ -14,7 +14,7 @@ const { default: VariableBindDialog } = await import(
 )
 
 function openOn(value: unknown) {
-  const dialog: any = new VariableBindDialog({ config: {} } as never)
+  const dialog: any = new VariableBindDialog({})
   dialog.setState = (state: object, done?: () => void) => {
     dialog.state = { ...dialog.state, ...state }
     done?.()

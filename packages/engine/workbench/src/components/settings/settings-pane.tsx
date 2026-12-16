@@ -16,14 +16,11 @@ import {
   isSettingField,
   shouldUseVariableSetter,
 } from '@cdlab996/lowcode-utils'
-import { shallowRef } from '@vue/reactivity'
-import type { MouseEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Component, Fragment } from 'react'
-import { SkeletonContext } from '../../context'
 import { intl } from '../../locale'
-import type { ISkeleton } from '../../skeleton'
-import { SkeletonToken } from '../../skeleton'
-import type { Stage } from '../../widget/stage'
+import { Stage } from '../../stage'
+import { WorkbenchToken } from '../../workbench'
 import { createField } from '../field'
 import PopupService, { PopupPipe } from '../popup'
 
@@ -36,8 +33,6 @@ function isStandardComponent(componentMeta: IComponentMeta | null | undefined) {
 type SettingFieldViewProps = { field: ISettingField }
 
 class SettingFieldView extends Component<SettingFieldViewProps> {
-  static contextType = SkeletonContext
-
   stageName: string | undefined
 
   setters?: IPublicApiSetters
@@ -50,27 +45,23 @@ class SettingFieldView extends Component<SettingFieldViewProps> {
     const { display } = extraProps
 
     const { services } = field.designer!
-    const { stages } = services.get(SkeletonToken).areas
+    const { stages } = services.get(WorkbenchToken)
     this.setters = services.get(SettersToken)
     let stageName: string | undefined
     if (display === 'entry') {
       stageName = `${field.getNode().id}_${field.name?.toString()}`
-      // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
-      stages.container.remove(stageName)
-      stages.add({
-        type: 'Widget',
-        name: stageName,
-        content: (
+      // In place of one of the same name, which has the old field
+      stages.set(
+        stageName,
+        new Stage(
           <Fragment>
             {field.items.map((item, index) =>
               createSettingFieldView(item, field, index),
             )}
-          </Fragment>
+          </Fragment>,
+          field.title,
         ),
-        props: {
-          title: field.title,
-        },
-      })
+      )
     }
     this.stageName = stageName
   }
@@ -265,8 +256,6 @@ observer(SettingFieldView)
 
 type SettingGroupViewProps = SettingFieldViewProps
 class SettingGroupView extends Component<SettingGroupViewProps> {
-  static contextType = SkeletonContext
-
   stageName: string | undefined
 
   constructor(props: SettingGroupViewProps) {
@@ -274,28 +263,24 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
     const { field } = this.props
     const { extraProps } = field
     const { display } = extraProps
-    const { stages } = field.designer!.services.get(SkeletonToken).areas
+    const { stages } = field.designer!.services.get(WorkbenchToken)
     // const items = field.items;
 
     let stageName: string | undefined
     if (display === 'entry') {
       stageName = `${field.getNode().id}_${field.name?.toString()}`
-      // Clear the old stage, otherwise content keeps referencing the old field and the data never updates
-      stages.container.remove(stageName)
-      stages.add({
-        type: 'Widget',
-        name: stageName,
-        content: (
+      // In place of one of the same name, which has the old field
+      stages.set(
+        stageName,
+        new Stage(
           <Fragment>
             {field.items.map((item, index) =>
               createSettingFieldView(item, field, index),
             )}
-          </Fragment>
+          </Fragment>,
+          field.title,
         ),
-        props: {
-          title: field.title,
-        },
-      })
+      )
     }
     this.stageName = stageName
   }
@@ -352,65 +337,17 @@ export function createSettingFieldView(
 
 export type SettingsPaneProps = {
   target: ISettingTopEntry | ISettingField
-  usePopup?: boolean
 }
 
 export class SettingsPane extends Component<SettingsPaneProps> {
-  static contextType = SkeletonContext
-
-  private readonly currentStage = shallowRef<Stage | undefined>()
-
   private popupPipe = new PopupPipe()
-
-  private pipe = this.popupPipe.create()
-
-  private handleClick = (e: MouseEvent) => {
-    // open the stage of a clicked `data-stage-target` element
-    const { usePopup = true } = this.props
-    if (!usePopup) return
-    const pane = e.currentTarget as HTMLDivElement
-    function getTarget(node: any): any {
-      if (
-        !pane.contains(node) ||
-        (node.nodeName === 'A' && node.getAttribute('href'))
-      ) {
-        return null
-      }
-
-      const target = node.dataset ? node.dataset.stageTarget : null
-      if (target) {
-        return target
-      }
-      return getTarget(node.parentNode)
-    }
-    const target = getTarget(e.target)
-    if (!target) {
-      return
-    }
-
-    const skeleton = this.context as ISkeleton
-    if (!skeleton || !skeleton.areas) {
-      return
-    }
-    const stage = skeleton.areas.stages.container.get(target)
-    if (stage) {
-      if (this.currentStage.value) {
-        stage.setPrevious(this.currentStage.value)
-      }
-      this.currentStage.value = stage
-    }
-  }
-
-  private popStage() {
-    this.currentStage.value = this.currentStage.value?.getPrevious()
-  }
 
   render() {
     const { target } = this.props
     const { items } = target
 
     return (
-      <div className="lc-settings-pane" onClick={this.handleClick}>
+      <div className="lc-settings-pane">
         {/* todo: add head for single use */}
         <PopupService popupPipe={this.popupPipe}>
           <div className="lc-settings-content">

@@ -30,6 +30,9 @@ export interface CanvasProps {
 export class CanvasOptions {
   private readonly props = shallowRef<CanvasProps>({})
 
+  /** What the view of the canvas gave last */
+  private viewProps?: CanvasProps
+
   constructor(private readonly config: EngineConfig) {}
 
   /** All of them; changes with each option. */
@@ -40,6 +43,22 @@ export class CanvasOptions {
   /** Those set before stay, like the environment, for the next frames too. */
   assign(props: CanvasProps) {
     this.props.value = { ...this.props.value, ...props }
+  }
+
+  /**
+   * The props of the view, the defaults of the options: what was set before
+   * the view was there stays, and later what the view does not change.
+   */
+  assignFromView(props: CanvasProps) {
+    const { viewProps, all } = this
+    this.assign(
+      Object.fromEntries(
+        Object.entries(props).filter(([key, value]) =>
+          viewProps ? viewProps[key] !== value : !(key in all),
+        ),
+      ),
+    )
+    this.viewProps = props
   }
 
   get(key: string): any {

@@ -200,6 +200,19 @@ body {
 .lc-workbench .lc-workspace-sub-top-area.lc-area-visible {
   display: flex;
 }
+.lc-sub-top-area-left,
+.lc-sub-top-area-center,
+.lc-sub-top-area-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lc-sub-top-area-left {
+  margin-right: auto;
+}
+.lc-sub-top-area-right {
+  margin-left: auto;
+}
 .lc-workbench .lc-top-area {
   align-items: center;
   flex-wrap: nowrap;
@@ -234,37 +247,6 @@ body {
   display: flex;
   min-height: 0;
   position: relative;
-}
-.lc-workbench .lc-workbench-body .lc-tabs-title {
-  width: 100%;
-  height: 32px;
-  position: relative;
-  display: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-bottom: 1px solid var(--color-line-normal, #edeff3);
-}
-.lc-workbench .lc-workbench-body .lc-tabs-title .lc-tab-title {
-  flex: 1;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  font-size: 12px;
-}
-.lc-workbench .lc-workbench-body .lc-tabs-title .lc-tab-title.actived {
-  color: var(--color-brand, #0079f2);
-  border-bottom-color: var(--color-brand, #0079f2);
-}
-.lc-workbench .lc-workbench-body .lc-tabs-content {
-  position: absolute;
-  top: 32px;
-  bottom: 0;
-  left: 0;
-  right: 0;
 }
 .lc-workbench .lc-workbench-body .lc-pane-icon-close {
   position: absolute;

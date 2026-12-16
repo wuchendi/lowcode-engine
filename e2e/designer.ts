@@ -94,10 +94,10 @@ export function insert(page: Page, schema: object) {
   }, schema)
 }
 
-/** Shows a panel of the designer skeleton. */
+/** Shows a panel of the workbench. */
 export function showPanel(page: Page, name: string) {
   return page.evaluate(
-    (name) => window.lowcodeEngine.skeleton.showPanel(name),
+    (name) => window.lowcodeEngine.workbench.get(name).show(),
     name,
   )
 }

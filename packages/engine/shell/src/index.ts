@@ -10,8 +10,7 @@ import {
   Plugins,
   Project,
   Setters,
-  SimulatorHost,
-  Skeleton,
+  Workbench,
 } from './api'
 import { createSettingFieldView } from './api/commonUI'
 import {
@@ -26,7 +25,7 @@ import {
   Selection,
   SettingField,
   SettingTopEntry,
-  SkeletonItem,
+  WorkbenchItem,
 } from './model'
 
 export * from './symbols'
@@ -63,7 +62,6 @@ export {
   SettingField as SettingPropEntry,
   SettingField,
   SettingTopEntry,
-  SimulatorHost,
-  Skeleton,
-  SkeletonItem,
+  Workbench,
+  WorkbenchItem,
 }

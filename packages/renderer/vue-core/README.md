@@ -27,7 +27,7 @@ published package at the tsdown build in `dist`.
 | ----------------- | ------------------------------------------------------------------- |
 | `.`               | `./runtime` plus the designer simulator (`createSimulatorRenderer`) |
 | `./runtime`       | adapter, renderer, component building                               |
-| `./designer`      | `setupDesignerEnvironment(project, { vue })` for the designer page  |
+| `./designer`      | `setupDesignerEnvironment(canvas, { vue })` for the designer page   |
 | `./simulator.css` | canvas styles                                                       |
 
 `vue` (`^2.7.16 || ^3.5.47`) is an optional peer dependency: `./designer` does
