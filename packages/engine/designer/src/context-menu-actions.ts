@@ -95,7 +95,7 @@ export class ContextMenuActions {
     this.releases.push(
       designer.services.get(HostToken).on('contextmenu', onEngine),
       designer.events.on(
-        'designer.builtinSimulator.contextmenu',
+        'canvas:contextmenu',
         ({
           node,
           originalEvent,

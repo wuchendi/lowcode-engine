@@ -1,6 +1,9 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import type {
+  IPublicModelPluginContext,
+  WorkbenchItem,
+} from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { Button, Modal, message } from 'antd'
 import type { editor as monacoEditor } from 'monaco-editor'
@@ -22,15 +25,18 @@ export type SchemaPluginContext = IPublicModelPluginContext & {
 
 interface PluginCodeDiffProps {
   pluginContext: SchemaPluginContext
+  /** The panel this is in */
+  panel: WorkbenchItem
   // Whether to show the project-level schema
   showProjectSchema: boolean
 }
 
 export default function PluginSchema({
   pluginContext,
+  panel,
   showProjectSchema = false,
 }: PluginCodeDiffProps) {
-  const { project, skeleton } = pluginContext
+  const { project, canvas } = pluginContext
 
   const [editorSize, setEditorSize] = useState({ width: 0, height: 0 })
   const getSchemaStr = useCallback(() => {
@@ -54,14 +60,9 @@ export default function PluginSchema({
   }, [])
 
   useLayoutEffect(() => {
-    const cancelListenShowPanel = skeleton.onShowPanel(
-      (pluginName?: string) => {
-        if (pluginName == 'LowcodePluginSchema') {
-          setSchemaValue(getSchemaStr())
-        }
-      },
-    )
-    return cancelListenShowPanel
+    return panel.onChangeVisible((visible) => {
+      if (visible) setSchemaValue(getSchemaStr())
+    })
   }, [])
 
   useEffect(() => {
@@ -96,10 +97,10 @@ export default function PluginSchema({
           project.importSchema(json)
         } else {
           project.currentDocument?.importSchema(json)
-          project.simulatorHost?.renderer?.rerender()
+          canvas.rerender()
         }
         message.success(pluginContext.intl('Schema Saved'))
-        skeleton.hidePanel('LowcodePluginSchema')
+        panel.hide()
       },
     })
   }

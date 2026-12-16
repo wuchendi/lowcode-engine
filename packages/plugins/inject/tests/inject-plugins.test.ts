@@ -7,6 +7,9 @@ vi.mock('@cdlab996/lowcode-engine', () => ({
   definePlugin: (plugin: object) => plugin,
 }))
 
+const notifyInjected = vi.hoisted(() => vi.fn())
+vi.mock('../src/notify', () => ({ notifyInjected }))
+
 const plugin = (name: string, options?: unknown) =>
   ({ name, dependencies: [], setup() {}, options }) as unknown as Plugin
 
@@ -49,4 +52,9 @@ it('replaces plugins by name, and adds the others and the setters', async () => 
   const registerSetter = vi.fn()
   result[3].setup({ setters: { registerSetter } } as never, undefined)
   expect(registerSetter.mock.calls).toEqual([['ProbeSetter', component]])
+  expect(notifyInjected).toHaveBeenCalledWith('injectedPlugins', [
+    ['designerPlugin', 'b'],
+    ['designerPlugin', 'new'],
+    ['setter', 'probe'],
+  ])
 })

@@ -11,8 +11,8 @@ import { Breadcrumb, Tabs } from 'antd'
 import classNames from 'classnames'
 import type { ReactElement } from 'react'
 import { Component } from 'react'
-import { SkeletonContext } from '../../context'
 import { intl } from '../../locale'
+import { WorkbenchToken } from '../../workbench'
 import { StageBox } from '../stage-box'
 import { SettingsMain } from './main'
 import { SettingsPane } from './settings-pane'
@@ -102,7 +102,7 @@ export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
                 }
                 const selected = getName(current)
                 const target = getName(_node)
-                events.emit('skeleton.settingsPane.Breadcrumb', {
+                events.emit('settingsPane:breadcrumb', {
                   selected,
                   target,
                 })
@@ -132,7 +132,8 @@ export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
 
   render() {
     const { settings } = this.main
-    const { config, events } = this.props.designer
+    const { config, events, services } = this.props.designer
+    const workbench = services.get(WorkbenchToken)
     if (!settings || !settings.first) {
       // No node selected: prompt to select one, or show the root node settings
       return (
@@ -184,22 +185,9 @@ export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
         <div className="lc-settings-main">
           {this.renderBreadcrumb()}
           <div className="lc-settings-body">
-            <SkeletonContext.Consumer>
-              {(skeleton) => {
-                if (skeleton) {
-                  return (
-                    <StageBox
-                      skeleton={skeleton}
-                      target={settings}
-                      key={settings.id}
-                    >
-                      <SettingsPane target={settings} usePopup={false} />
-                    </StageBox>
-                  )
-                }
-                return null
-              }}
-            </SkeletonContext.Consumer>
+            <StageBox workbench={workbench} target={settings} key={settings.id}>
+              <SettingsPane target={settings} />
+            </StageBox>
           </div>
         </div>
       )
@@ -215,22 +203,9 @@ export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
         className: 'lc-settings-tab-pane',
         label: <Title title={field.title} />,
         children: (
-          <SkeletonContext.Consumer>
-            {(skeleton) => {
-              if (skeleton) {
-                return (
-                  <StageBox skeleton={skeleton} target={field} key={field.id}>
-                    <SettingsPane
-                      target={field}
-                      key={field.id}
-                      usePopup={false}
-                    />
-                  </StageBox>
-                )
-              }
-              return null
-            }}
-          </SkeletonContext.Consumer>
+          <StageBox workbench={workbench} target={field} key={field.id}>
+            <SettingsPane target={field} key={field.id} />
+          </StageBox>
         ),
       }
     })
@@ -258,7 +233,7 @@ export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
             const field = (items as ISettingField[]).find(
               (item) => item.name === tabKey,
             )
-            events.emit('skeleton.settingsPane.change', {
+            events.emit('settingsPane:change', {
               name: field?.name,
               title: field?.title,
             })

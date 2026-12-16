@@ -5,13 +5,13 @@ import {
   LockOutlined,
   UnlockOutlined,
 } from '@ant-design/icons'
-import type { EngineConfig } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelNode,
   IPublicTypeComponentAction,
   IPublicTypeMetadataTransducer,
 } from '@cdlab996/lowcode-types'
 import { isActionContentObject } from '@cdlab996/lowcode-utils'
+import type { Designer } from './designer'
 import { intlNode } from './locale'
 import { componentDefaults } from './transducers'
 
@@ -72,7 +72,7 @@ export class ComponentActions {
         icon: CopyOutlined,
         title: intlNode('copy'),
         /* istanbul ignore next */
-        action(node: IPublicModelNode) {
+        action: (node: IPublicModelNode) => {
           // node.remove();
           const { document: doc, parent, index } = node
           if (parent) {
@@ -98,13 +98,11 @@ export class ComponentActions {
                 })
                 rglNode?.setPropValue('layout', layout)
                 // When copying a tile block, scroll to the affected position
-                setTimeout(
-                  () =>
-                    newNode?.document?.project?.simulatorHost?.scrollToNode(
-                      newNode,
-                    ),
-                  10,
-                )
+                setTimeout(() => {
+                  const { project, currentDocument } = this.designer
+                  const copied = newNode && currentDocument?.getNode(newNode.id)
+                  if (copied) project.simulator?.scrollToNode(copied)
+                }, 10)
               }
             }
           }
@@ -125,7 +123,7 @@ export class ComponentActions {
       /* istanbul ignore next */
       condition: (node: IPublicModelNode) => {
         return (
-          this.config.get('enableCanvasLock', false) &&
+          this.designer.config.get('enableCanvasLock', false) &&
           node.isContainerNode &&
           !node.isLocked
         )
@@ -145,7 +143,7 @@ export class ComponentActions {
       /* istanbul ignore next */
       condition: (node: IPublicModelNode) => {
         return (
-          this.config.get('enableCanvasLock', false) &&
+          this.designer.config.get('enableCanvasLock', false) &&
           node.isContainerNode &&
           node.isLocked
         )
@@ -154,7 +152,7 @@ export class ComponentActions {
     },
   ]
 
-  constructor(private readonly config: EngineConfig) {
+  constructor(private readonly designer: Designer) {
     this.registerMetadataTransducer(componentDefaults)
   }
 

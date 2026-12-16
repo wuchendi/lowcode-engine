@@ -18,7 +18,7 @@ const isComponentDocument = (doc: IPublicModelDocumentModel) =>
 export default definePlugin({
   name: 'LowCodeComponentsPlugin',
   setup(ctx) {
-    const { project, material } = ctx
+    const { project, material, canvas } = ctx
 
     const register = () => {
       const components = project.documents
@@ -66,7 +66,7 @@ export default definePlugin({
       ctx.onDispose(doc.onImportSchema(registerLater))
     }
 
-    project.onSimulatorRendererReady(() => {
+    canvas.onReady(() => {
       for (const doc of project.documents) watch(doc)
       register()
     })

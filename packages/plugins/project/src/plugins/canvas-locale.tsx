@@ -14,16 +14,14 @@ export const canvasLocale = () =>
 export default definePlugin({
   name: 'CanvasLocalePlugin',
   setup(ctx) {
-    const { project, skeleton } = ctx
-    const apply = (locale: string) =>
-      project.simulatorHost?.set('locale', locale)
-    project.onSimulatorHostReady(() => apply(canvasLocale()))
+    const { canvas, workbench } = ctx
+    canvas.setOptions({ locale: canvasLocale() })
 
-    skeleton.add({
-      area: 'topArea',
-      type: 'Widget',
+    workbench.add({
+      type: 'widget',
       name: 'canvasLocale',
-      props: { align: 'center' },
+      area: 'top',
+      align: 'center',
       content: h(Select, {
         className: 'lowcode-canvas-locale',
         'aria-label': intl('CanvasLocale'),
@@ -34,7 +32,7 @@ export default definePlugin({
         onChange: (value: unknown) => {
           const locale = String(value)
           window.localStorage.setItem(STORAGE_KEY, locale)
-          apply(locale)
+          canvas.setOptions({ locale })
         },
       }),
     })

@@ -436,7 +436,7 @@ test('avoids the names of unsaved code', async ({ page, runtime }) => {
 test('goes into a page saved without source', async ({ page, runtime }) => {
   const root = await openEmpty(page, runtime)
   await page.evaluate(() => {
-    const { project } = window.lowcodeEngine
+    const { project, canvas } = window.lowcodeEngine
     project.currentDocument.importSchema({
       componentName: 'Page',
       id: 'node_page',
@@ -457,7 +457,7 @@ test('goes into a page saved without source', async ({ page, runtime }) => {
         },
       ],
     })
-    project.simulatorHost.renderer.rerender()
+    canvas.rerender()
   })
   await expect(root).toContainText('Ada x+y')
   const padding = () =>

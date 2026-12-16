@@ -44,7 +44,7 @@ export class LiveEditing {
     const { liveTextEditing } = node.componentMeta
 
     const events = node.document?.designer.events
-    events?.emit('designer.builtinSimulator.liveEditing', {
+    events?.emit('canvas:liveEditing', {
       selected: trackingName(node),
     })
 

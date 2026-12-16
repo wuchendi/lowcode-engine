@@ -2,8 +2,8 @@ import { createServices } from '@cdlab996/lowcode-engine-core'
 import { act, useEffect, useState } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
-import TopArea from '../../src/layouts/top-area'
-import { Skeleton } from '../../src/skeleton'
+import { TopArea } from '../../src/layouts/top-area'
+import { Workbench } from '../../src/workbench'
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean
@@ -78,21 +78,26 @@ describe('top area', () => {
   })
 
   function setup() {
-    const skeleton = new Skeleton(createServices())
-    const add = (name: string, align: string, width: number, index = 0) =>
-      skeleton.add({
-        type: 'Widget',
+    const workbench = new Workbench(createServices())
+    const add = (
+      name: string,
+      align: 'left' | 'center' | 'right',
+      width: number,
+      index = 0,
+    ) =>
+      workbench.add({
+        type: 'widget',
         name,
-        area: 'topArea',
-        props: { align },
+        area: 'top',
+        align,
         index,
         content: <Action name={name} width={width} />,
-      } as any)
+      })
     add('save', 'right', 100, 1)
     add('preview', 'right', 100, 2)
     add('logo', 'left', 100)
     add('locale', 'center', 100)
-    act(() => root.render(<TopArea area={skeleton.areas.topArea} />))
+    act(() => root.render(<TopArea workbench={workbench} />))
   }
 
   const barOrder = () =>

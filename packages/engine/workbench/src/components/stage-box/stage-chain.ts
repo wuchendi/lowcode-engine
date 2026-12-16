@@ -1,29 +1,29 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
-import type { Stage as StageWidget } from '../../widget/stage'
+import type { Stage } from '../../stage'
 
 export default class StageChain {
   private emitter: IEventBus
 
-  private stage: StageWidget
+  private stage: Stage
 
-  constructor(stage: StageWidget) {
+  constructor(stage: Stage) {
     this.emitter = createModuleEventBus('StageChain')
     this.stage = stage
   }
 
-  stagePush(stage: StageWidget | null) {
+  stagePush(stage: Stage | undefined) {
     if (!stage) return
-    stage.setPrevious(this.stage)
-    stage.setReferLeft(this.stage)
+    stage.previous = this.stage
+    stage.setRefer(this.stage, 'left')
     this.stage = stage
     this.emitter.emit('stagechange')
   }
 
   stageBack() {
-    const stage = this.stage.getPrevious()
+    const stage = this.stage.previous
     if (!stage) return
-    stage.setReferRight(this.stage)
+    stage.setRefer(this.stage, 'right')
     this.stage = stage
     this.emitter.emit('stagechange')
   }
@@ -32,12 +32,12 @@ export default class StageChain {
    * Go back to the beginning
    */
   stageBackToRoot() {
-    let rootStage = this.stage.getPrevious()
+    let rootStage = this.stage.previous
     while (rootStage && !rootStage.isRoot) {
-      rootStage = rootStage.getPrevious()
+      rootStage = rootStage.previous
     }
     if (!rootStage) return
-    rootStage.setReferRight(this.stage)
+    rootStage.setRefer(this.stage, 'right')
     this.stage = rootStage
     this.emitter.emit('stagechange')
   }

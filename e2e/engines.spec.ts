@@ -65,12 +65,12 @@ async function openPage(page: Page, runtime: Runtime) {
         })
         window.engines[name] = engine
         if (vue) {
-          engine.project.onSimulatorHostReady((host: any) =>
-            host.set('environment', [
+          engine.canvas.setOptions({
+            environment: [
               { type: 'jsText', content: 'window.__is_simulator_env__=true;' },
               { type: 'jsUrl', content: vue, id: 'vue' },
-            ]),
-          )
+            ],
+          })
         }
         await engine.start()
         await engine.material.setAssets(structuredClone(assets))
@@ -104,14 +104,14 @@ const canvas = (page: Page, name: string) =>
 /** What can be seen of an engine from its API. */
 const stateOf = (page: Page, name: string) =>
   page.evaluate((name) => {
-    const { project, config, skeleton } = window.engines[name]
+    const { project, config, workbench } = window.engines[name]
     const doc = project.currentDocument
     return {
       schema: JSON.stringify(project.exportSchema('save')),
       selected: [...doc.selection.selected],
       undo: doc.history.getState(),
       config: config.get('enableCondition'),
-      panel: Boolean(skeleton.getPanel('own')),
+      panel: Boolean(workbench.get('own')),
     }
   }, name)
 
@@ -141,14 +141,14 @@ test('two engines on one page do not touch each other', async ({
   await expect(page.locator('#two .lc-settings-main .lc-field')).toHaveCount(0)
   const prop = isVue(runtime) ? 'text' : 'children'
   await page.evaluate((prop) => {
-    const { project, config, events, skeleton } = window.engines.one
+    const { project, config, events, workbench } = window.engines.one
     const doc = project.currentDocument
     doc.getNodeById('text-one').setPropValue(prop, 'after')
     config.set('enableCondition', false)
-    skeleton.add({
-      area: 'leftArea',
-      type: 'PanelDock',
+    workbench.add({
+      type: 'panel',
       name: 'own',
+      area: 'left',
       content: 'own',
     })
     events.emit('probe:ping')

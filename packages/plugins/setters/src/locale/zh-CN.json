@@ -51,7 +51,6 @@
   "Ok": "确定",
   "Cancel": "取消",
   "VariableBinding": "变量绑定",
-  "ExpressionTooLong": "表达式文本不能超过{max}个字符，请换成函数调用",
   "VariableList": "变量列表",
   "Search": "搜索",
   "Bind": "绑定",

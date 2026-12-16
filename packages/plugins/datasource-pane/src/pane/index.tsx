@@ -1,5 +1,6 @@
 import type { InterpretDataSourceConfig } from '@cdlab996/lowcode-protocol'
 import type {
+  IPublicApiCanvas,
   IPublicApiProject as Project,
   IPublicApiSetters as Setters,
 } from '@cdlab996/lowcode-types'
@@ -29,6 +30,7 @@ export interface DataSource {
 
 export interface DataSourcePanePluginProps {
   project: Project
+  canvas: IPublicApiCanvas
   setters: Setters | null
   importPlugins?: DataSourcePaneImportPlugin[]
   dataSourceTypes: DataSourceType[]
@@ -87,12 +89,12 @@ export default class DataSourcePanePlugin extends PureComponent<
 
   /** Saves the data sources into the document being edited. */
   handleSchemaChange = (schema: DataSource) => {
-    const { project } = this.props
+    const { project, canvas } = this.props
     const doc = project.currentDocument
     const root = doc?.exportSchema(IPublicEnumTransformStage.Save)
     if (!doc || !root) return
     doc.importSchema({ ...root, dataSource: schema })
-    project.simulatorHost?.renderer?.rerender()
+    canvas.rerender()
   }
 
   handleReset = () => {

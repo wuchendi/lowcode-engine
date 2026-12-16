@@ -16,21 +16,18 @@ export default definePlugin({
     const texts = ctx.common.utils.createIntl({ 'en-US': enUS, 'zh-CN': zhCN })
     const pluginContext: SchemaPluginContext = { ...ctx, ...texts }
 
-    ctx.skeleton.add({
-      area: 'leftArea',
+    const panel = ctx.workbench.add({
+      type: 'panel',
       name: 'LowcodePluginSchema',
-      type: 'PanelDock',
-      props: {
-        align: 'bottom',
-        icon: <EllipsisOutlined />,
-        description: 'Schema',
-      },
-      panelProps: {
-        width: 'calc(100% - 50px)',
-      },
+      area: 'left',
+      align: 'bottom',
+      icon: <EllipsisOutlined />,
+      title: 'Schema',
+      width: 'calc(100% - 50px)',
       content: () => (
         <PluginSchema
           pluginContext={pluginContext}
+          panel={panel}
           showProjectSchema={options?.isProjectSchema ?? false}
         />
       ),

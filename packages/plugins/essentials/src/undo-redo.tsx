@@ -89,16 +89,12 @@ class UndoRedo extends PureComponent<UndoRedoProps, IState> {
 export default definePlugin({
   name: 'PluginUndoRedo',
   setup(ctx) {
-    ctx.skeleton.add({
-      area: 'topArea',
-      type: 'Widget',
+    ctx.workbench.add({
+      type: 'widget',
       name: 'undoRedo',
+      area: 'top',
       content: UndoRedo,
       contentProps: { project: ctx.project },
-      props: {
-        align: 'right',
-        width: 64,
-      },
     })
   },
 })

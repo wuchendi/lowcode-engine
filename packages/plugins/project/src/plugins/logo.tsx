@@ -6,10 +6,11 @@ export function createLogoPlugin(logo: { src: string; href?: string }) {
   return definePlugin({
     name: 'LogoPlugin',
     setup(ctx) {
-      ctx.skeleton.add({
-        area: 'topArea',
-        type: 'Widget',
+      ctx.workbench.add({
+        type: 'widget',
         name: 'logo',
+        area: 'top',
+        align: 'left',
         content: () => (
           <div className="lowcode-plugin-logo">
             <a
@@ -21,7 +22,6 @@ export function createLogoPlugin(logo: { src: string; href?: string }) {
             />
           </div>
         ),
-        props: { align: 'left' },
       })
     },
   })

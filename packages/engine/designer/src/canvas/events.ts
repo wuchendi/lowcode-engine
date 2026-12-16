@@ -95,7 +95,7 @@ function listenToPress(doc: Document, context: CanvasEventsContext) {
         const id = first ? first.getId() : node.id
         selection.select(node.contains(focusNode) ? focusNode.id : id)
       }
-      designer.events.emit('designer.builtinSimulator.select', {
+      designer.events.emit('canvas:select', {
         selected: trackingName(node),
       })
     }
@@ -217,7 +217,7 @@ function listenToContextMenu(
   doc.addEventListener('contextmenu', (originalEvent: MouseEvent) => {
     const found = instances.at(originalEvent.target as HTMLElement)
     const node = found?.node || project.currentDocument?.focusNode
-    designer.events.emit('designer.builtinSimulator.contextmenu', {
+    designer.events.emit('canvas:contextmenu', {
       ...(found &&
         node && {
           selected: trackingName(node),

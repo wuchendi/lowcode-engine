@@ -1,6 +1,7 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type {
   Events,
+  IPublicApiCanvas,
   IPublicApiMaterial,
   IPublicApiProject,
   IPublicModelDocumentModel,
@@ -26,6 +27,7 @@ import { mergePaneSchema, onDocumentReplaced, paneDocument } from './sync'
 
 interface CodeEditorPaneProps {
   project: IPublicApiProject
+  canvas: IPublicApiCanvas
   events: Events
   material: IPublicApiMaterial
   framework: Framework
@@ -41,6 +43,7 @@ enum TAB_KEY {
 
 export const CodeEditorPane = ({
   project,
+  canvas,
   material,
   events,
   framework,
@@ -96,7 +99,7 @@ export const CodeEditorPane = ({
       return
     }
     doc.importSchema(newSchema)
-    project.simulatorHost?.renderer?.rerender()
+    canvas.rerender()
     code.show(codeOf(newSchema))
     update()
   }, [])

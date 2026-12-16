@@ -48,15 +48,12 @@ class ZhEn extends PureComponent {
 export default definePlugin({
   name: 'PluginZhEn',
   setup(ctx) {
-    ctx.skeleton.add({
-      area: 'leftArea',
-      type: 'Widget',
+    ctx.workbench.add({
+      type: 'widget',
       name: 'zhEn',
+      area: 'left',
+      align: 'bottom',
       content: ZhEn,
-      contentProps: {},
-      props: {
-        align: 'bottom',
-      },
     })
   },
 })

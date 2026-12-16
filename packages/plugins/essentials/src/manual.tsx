@@ -16,17 +16,15 @@ interface Options {
 export default definePlugin({
   name: 'PluginManual',
   setup(ctx, { href, target = '_blank' }: Options) {
-    ctx.skeleton.add({
-      area: 'leftArea',
-      name: 'manualPane',
-      type: 'PanelDock',
-      props: {
-        align: 'bottom',
-        icon: <QuestionCircleOutlined />,
-        description: { type: 'i18n', 'zh-CN': '如何使用', 'en-US': 'Help' },
-        onClick() {
-          window.open(href, target)?.focus()
-        },
+    ctx.workbench.add({
+      type: 'widget',
+      name: 'manual',
+      area: 'left',
+      align: 'bottom',
+      icon: <QuestionCircleOutlined />,
+      title: { type: 'i18n', 'zh-CN': '如何使用', 'en-US': 'Help' },
+      onClick() {
+        window.open(href, target)?.focus()
       },
     })
   },

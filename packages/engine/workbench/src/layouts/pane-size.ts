@@ -28,7 +28,7 @@ export interface PaneSizes {
   rightAreaWidth: number
 }
 
-const MODULE = 'skeleton'
+const MODULE = 'workbench'
 
 const LIMITS: Record<keyof PaneSizes, PaneSizeLimits> = {
   leftPaneWidth: LEFT_PANE_SIZE,

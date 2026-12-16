@@ -29,15 +29,19 @@ async function dragBy(page: Page, locator: Locator, dx: number) {
   await page.mouse.up()
 }
 
-/** Names of the visible top bar items, in their order. */
-function topAreaItems(page: Page) {
-  return page.evaluate(() =>
-    window.lowcodeEngine.skeleton
-      .getAreaItems('topArea')
-      .filter((item: { visible: boolean }) => item.visible)
-      .map((item: { name: string }) => item.name),
-  )
-}
+const TOP_BAR = [
+  'logo',
+  'runtimeSwitch',
+  'SimulatorResizePane',
+  'canvasLocale',
+  'undoRedo',
+  'codeGenerator',
+  'saveProject',
+  'exportProject',
+  'importProject',
+  'resetProject',
+  'previewProject',
+]
 
 /** Visible elements of the top bar that leave the viewport. */
 function topAreaOverflow(page: Page) {
@@ -68,8 +72,6 @@ for (const viewport of VIEWPORTS) {
       runtime,
     }) => {
       await openDesigner(page, runtime, 'en-US')
-      const names = await topAreaItems(page)
-      expect(names.length).toBeGreaterThan(0)
       const bar = page.locator('.lc-top-area > .lc-top-area-item')
       await expect(bar.first()).toBeVisible()
       expect(await topAreaOverflow(page)).toEqual([])
@@ -80,7 +82,7 @@ for (const viewport of VIEWPORTS) {
       for (const slot of await bar.all()) await expect(slot).toBeVisible()
       let inMenu: (string | undefined)[] = []
       const more = page.locator('.lc-top-area-more')
-      if (inBar.length < names.length) {
+      if (inBar.length < TOP_BAR.length) {
         await expect(more).toBeVisible()
         await more.click()
         const menu = page.locator('.lc-top-area-menu > .lc-top-area-item')
@@ -93,7 +95,7 @@ for (const viewport of VIEWPORTS) {
       } else {
         await expect(more).toHaveCount(0)
       }
-      expect([...inBar, ...inMenu].sort()).toEqual([...names].sort())
+      expect([...inBar, ...inMenu].sort()).toEqual([...TOP_BAR].sort())
 
       if (viewport.width === 1440) {
         const preview = page

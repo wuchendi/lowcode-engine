@@ -3,23 +3,20 @@ import { Designer } from '@cdlab996/lowcode-designer'
 import {
   createServices,
   EngineConfig,
-  EventBus,
   globalLocale,
   Command as InnerCommand,
 } from '@cdlab996/lowcode-engine-core'
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
-import { EventEmitter } from '@cdlab996/lowcode-utils'
-import type { ISkeleton } from '@cdlab996/lowcode-workbench'
-import { SkeletonEvents } from '@cdlab996/lowcode-workbench'
+import { Workbench as InnerWorkbench } from '@cdlab996/lowcode-workbench'
 import * as api from '../src/api'
 import {
+  Canvas,
   Command,
   Common,
   Config,
   Material,
   Project,
-  SimulatorHost,
-  Skeleton,
+  Workbench,
 } from '../src/api'
 import * as model from '../src/model'
 import {
@@ -71,34 +68,6 @@ interface ListenerCase {
 
 type CaseFactory = () => ListenerCase
 
-const skeletonCase =
-  (
-    method:
-      | 'onShowPanel'
-      | 'onHidePanel'
-      | 'onShowWidget'
-      | 'onHideWidget'
-      | 'onDisableWidget'
-      | 'onEnableWidget',
-    event: string,
-  ): CaseFactory =>
-  () => {
-    // A real Skeleton needs a mounted workbench; the shell only reads
-    // `events` from it, so a real EventBus carries the events.
-    const eventBus = new EventBus(new EventEmitter())
-    const skeleton = new Skeleton(
-      { events: eventBus } as unknown as ISkeleton,
-      'test',
-    )
-    return {
-      subscribe: (listener) => skeleton[method](listener),
-      trigger: () => {
-        eventBus.emit(event, 'name', {})
-      },
-      check: (args) => expect(args[0]).toBe('name'),
-    }
-  }
-
 const cases: Record<string, CaseFactory> = {
   // api/project.ts
   'Project.onRemoveDocument': () => {
@@ -130,51 +99,32 @@ const cases: Record<string, CaseFactory> = {
       },
     }
   },
-  'Project.onSimulatorHostReady': () => {
-    const { project } = createDesignerEnv()
-    const shellProject = new Project(project)
-    const host = {} as any
+
+  // api/canvas.ts
+  'Canvas.onReady': () => {
+    const { designer, project } = createDesignerEnv()
+    const canvas = new Canvas(designer)
     return {
-      subscribe: (listener) => shellProject.onSimulatorHostReady(listener),
-      trigger: () => project.mountSimulator(host),
-      check: (args) => expect(args[0]).toBeInstanceOf(SimulatorHost),
-    }
-  },
-  'Project.onSimulatorRendererReady': () => {
-    const { project } = createDesignerEnv()
-    const shellProject = new Project(project)
-    return {
-      subscribe: (listener) => shellProject.onSimulatorRendererReady(listener),
-      trigger: () => project.setRendererReady({}),
+      subscribe: (listener) => canvas.onReady(listener),
+      trigger: () => project.setRendererReady({} as never),
       check: (args) => expect(args).toEqual([]),
     }
   },
 
-  // api/skeleton.ts
-  'Skeleton.onShowPanel': skeletonCase(
-    'onShowPanel',
-    SkeletonEvents.PANEL_SHOW,
-  ),
-  'Skeleton.onHidePanel': skeletonCase(
-    'onHidePanel',
-    SkeletonEvents.PANEL_HIDE,
-  ),
-  'Skeleton.onShowWidget': skeletonCase(
-    'onShowWidget',
-    SkeletonEvents.WIDGET_SHOW,
-  ),
-  'Skeleton.onHideWidget': skeletonCase(
-    'onHideWidget',
-    SkeletonEvents.WIDGET_HIDE,
-  ),
-  'Skeleton.onDisableWidget': skeletonCase(
-    'onDisableWidget',
-    SkeletonEvents.WIDGET_DISABLE,
-  ),
-  'Skeleton.onEnableWidget': skeletonCase(
-    'onEnableWidget',
-    SkeletonEvents.WIDGET_ENABLE,
-  ),
+  // model/workbench-item.ts
+  'WorkbenchItem.onChangeVisible': () => {
+    const item = new Workbench(new InnerWorkbench(createServices())).add({
+      type: 'widget',
+      name: 'item',
+      area: 'top',
+      content: 'item',
+    })
+    return {
+      subscribe: (listener) => item.onChangeVisible(listener),
+      trigger: () => item.toggle(),
+      check: (args) => expect(args).toEqual([item.visible]),
+    }
+  },
 
   // api/command.ts
   'Command.onCommandError': () => {

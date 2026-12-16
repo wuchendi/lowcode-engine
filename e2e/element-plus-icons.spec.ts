@@ -350,7 +350,7 @@ test.describe('Element Plus icons', { tag: '@vue3' }, () => {
     )
     // The pane covers the left of the canvas, where the icon is
     await page.evaluate(() =>
-      window.lowcodeEngine.skeleton.hidePanel('componentsPane'),
+      window.lowcodeEngine.workbench.get('componentsPane').hide(),
     )
     await shown.locator('svg').click()
     const selected = () =>

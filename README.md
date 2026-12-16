@@ -16,7 +16,7 @@ that switches between them.
 ## What is in it
 
 - **The engine** (`packages/engine`): document model, canvas, drag
-  and drop, the skeleton with its panels and settings pane, the plugin
+  and drop, the workbench with its panels and settings pane, the plugin
   system and the public API, also as a browser bundle
   (`window.LowCodeEngine`). Its models are reactive on `@vue/reactivity`;
   its UI is React 19 and antd 6.

@@ -5,14 +5,14 @@ import { isTitleConfig } from '@cdlab996/lowcode-utils'
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
 import { Component } from 'react'
-import type { Stage as StageWidget } from '../../widget/stage'
+import type { Stage as StageModel } from '../../stage'
 
 export const StageDefaultProps = {
   current: false,
 }
 
 export type StageProps = typeof StageDefaultProps & {
-  stage?: StageWidget
+  stage: StageModel
   current: boolean
   direction?: string
 }
@@ -57,8 +57,7 @@ export default class Stage extends Component<StageProps> {
 
   render() {
     const { stage, current, direction } = this.props
-    const content = stage?.getContent()
-    const { title } = stage!
+    const { content, title } = stage
     const newTitle = isTitleConfig(title) ? title.label : title
 
     if (current) {
@@ -77,7 +76,7 @@ export default class Stage extends Component<StageProps> {
       this.additionClassName,
     )
 
-    const stageBacker = stage?.hasBack() ? (
+    const stageBacker = stage.hasBack() ? (
       <div className="skeleton-stagebox-stagebacker">
         <LeftOutlined
           className="skeleton-stagebox-stage-arrow"

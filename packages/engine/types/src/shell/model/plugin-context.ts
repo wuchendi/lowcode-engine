@@ -10,15 +10,15 @@ import type {
   IPublicApiPlugins,
   IPublicApiProject,
   IPublicApiSetters,
-  IPublicApiSkeleton,
+  Workbench,
 } from '../api'
 import type { IPublicModelEngineConfig } from './'
 
 export interface IPublicModelPluginContext {
   /**
-   * skeleton API
+   * workbench API
    */
-  get skeleton(): IPublicApiSkeleton
+  get workbench(): Workbench
 
   /**
    * hotkey API

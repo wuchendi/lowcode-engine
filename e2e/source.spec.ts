@@ -10,7 +10,7 @@ import {
 /** Opens the source panel and replaces the page code. */
 async function writeSource(page: Page, code: string) {
   await page.evaluate(() =>
-    window.lowcodeEngine.skeleton.showPanel('codeEditor'),
+    window.lowcodeEngine.workbench.get('codeEditor').show(),
   )
   await page.waitForFunction(() =>
     window.monaco?.editor
@@ -126,7 +126,7 @@ test.describe('React source panel', { tag: '@react' }, () => {
   }) => {
     await openDesigner(page, runtime)
     await page.evaluate(() =>
-      window.lowcodeEngine.skeleton.showPanel('codeEditor'),
+      window.lowcodeEngine.workbench.get('codeEditor').show(),
     )
     await page.waitForFunction(() =>
       window.monaco?.editor

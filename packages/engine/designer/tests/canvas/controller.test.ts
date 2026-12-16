@@ -371,7 +371,7 @@ describe('CanvasController', () => {
       body.dispatchEvent(new MouseEvent(type, { ...at, ...init }))
     const onEvent = (name: string) => {
       const listener = vi.fn()
-      designer.events.on(`designer.builtinSimulator.${name}`, listener)
+      designer.events.on(`canvas:${name}`, listener)
       return listener
     }
     const pointAt = (id: string | null) => {

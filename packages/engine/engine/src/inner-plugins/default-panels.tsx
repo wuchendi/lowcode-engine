@@ -7,25 +7,19 @@ import { SettingsPrimaryPane } from '@cdlab996/lowcode-workbench'
 export const defaultPanels = (designer: Designer) =>
   definePlugin({
     name: 'defaultPanels',
-    setup({ skeleton, config }) {
-      skeleton.add({
-        area: 'mainArea',
+    setup({ workbench, config }) {
+      workbench.add({
+        type: 'widget',
         name: 'designer',
-        type: 'Widget',
+        area: 'main',
         content: <DesignerPlugin designer={designer} />,
       })
       if (!config.get('disableDefaultSettingPanel')) {
-        skeleton.add({
-          area: 'rightArea',
+        workbench.add({
+          type: 'panel',
           name: 'settingsPane',
-          type: 'Panel',
+          area: 'right',
           content: <SettingsPrimaryPane designer={designer} />,
-          props: {
-            ignoreRoot: true,
-          },
-          panelProps: {
-            ...(config.get('defaultSettingPanelProps') || {}),
-          },
         })
       }
     },

@@ -13,34 +13,27 @@ export interface Options {
 export default definePlugin({
   name: 'DataSourcePane',
   setup(ctx, options: Options) {
-    const schemaDock = ctx.skeleton.add({
-      area: 'leftArea',
+    ctx.workbench.add({
+      type: 'panel',
       name: 'dataSourcePane',
-      type: 'PanelDock',
-      props: {
-        icon: <DatabaseOutlined />,
-        description: {
-          type: 'i18n',
-          'zh-CN': zhCN.DataSources,
-          'en-US': enUS.DataSources,
-        },
+      area: 'left',
+      icon: <DatabaseOutlined />,
+      title: {
+        type: 'i18n',
+        'zh-CN': zhCN.DataSources,
+        'en-US': enUS.DataSources,
       },
-      panelProps: {
-        width: '300px',
-      },
+      width: 300,
+      needsCanvas: true,
       content: DataSourcePanePlugin,
       contentProps: {
         importPlugins: options.importPlugins,
         dataSourceTypes: options.dataSourceTypes,
         project: ctx.project,
+        canvas: ctx.canvas,
         logger: ctx.logger,
         setters: ctx.setters,
       },
-    })
-
-    schemaDock && schemaDock.disable()
-    ctx.project.onSimulatorRendererReady(() => {
-      schemaDock?.enable()
     })
   },
 })

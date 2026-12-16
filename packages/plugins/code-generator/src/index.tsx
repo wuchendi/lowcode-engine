@@ -11,11 +11,10 @@ export type Options = FrameworkOptions & { name?: string }
 export default definePlugin({
   name: 'PluginCodeGenerator',
   setup(ctx, options: Options) {
-    ctx.skeleton.add({
-      area: 'topArea',
-      type: 'Widget',
+    ctx.workbench.add({
+      type: 'widget',
       name: 'codeGenerator',
-      props: { align: 'right' },
+      area: 'top',
       content: createElement(GeneratorButton, {
         ctx,
         framework: options,

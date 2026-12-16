@@ -1,5 +1,5 @@
 import type { AssetItem } from '@cdlab996/lowcode-protocol'
-import type { IPublicApiProject } from '@cdlab996/lowcode-types'
+import type { IPublicApiCanvas } from '@cdlab996/lowcode-types'
 
 export interface DesignerEnvironment {
   /** URL of the Vue runtime build that defines `window.Vue`. */
@@ -11,18 +11,16 @@ export interface DesignerEnvironment {
  * the designer page before the engine starts.
  */
 export function setupDesignerEnvironment(
-  project: IPublicApiProject,
+  canvas: IPublicApiCanvas,
   environment: DesignerEnvironment,
 ): void {
-  project.onSimulatorHostReady((host) => {
-    const assets = [
-      {
-        type: 'jsText',
-        content:
-          'window.__is_simulator_env__=true;window.__VUE_DEVTOOLS_GLOBAL_HOOK__=window.parent.__VUE_DEVTOOLS_GLOBAL_HOOK__;',
-      },
-      { type: 'jsUrl', content: environment.vue, id: 'vue' },
-    ] as AssetItem[]
-    host.set('environment', assets)
-  })
+  const assets = [
+    {
+      type: 'jsText',
+      content:
+        'window.__is_simulator_env__=true;window.__VUE_DEVTOOLS_GLOBAL_HOOK__=window.parent.__VUE_DEVTOOLS_GLOBAL_HOOK__;',
+    },
+    { type: 'jsUrl', content: environment.vue, id: 'vue' },
+  ] as AssetItem[]
+  canvas.setOptions({ environment: assets })
 }

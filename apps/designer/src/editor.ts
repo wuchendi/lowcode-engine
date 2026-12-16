@@ -44,6 +44,6 @@ const engine = createEngine({
 // For the console, and the E2E checks
 window.lowcodeEngine = engine
 
-if (isVue) setupDesignerEnvironment(engine.project, { vue: runtimeFiles.vue! })
+if (isVue) setupDesignerEnvironment(engine.canvas, { vue: runtimeFiles.vue! })
 
 void engine.start()

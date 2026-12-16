@@ -143,13 +143,12 @@ export function createActionsPlugin(
         action().catch((error) => console.error(error))
       }
 
-      const { skeleton, hotkey } = ctx
+      const { workbench, hotkey } = ctx
       const button = (name: string, text: string, onClick: () => void) =>
-        skeleton.add({
+        workbench.add({
+          type: 'widget',
           name,
-          area: 'topArea',
-          type: 'Widget',
-          props: { align: 'right' },
+          area: 'top',
           content: <Button onClick={onClick}>{text}</Button>,
         })
       button(

@@ -1,44 +1,18 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
-import classNames from 'classnames'
-import { Component, Fragment } from 'react'
-import type { Area } from '../area'
-import type { Panel } from '../widget/panel'
+import { PanelView } from '../components/item-views'
+import type { Workbench } from '../workbench'
 
-export default class RightArea extends Component<{ area: Area<any, Panel> }> {
-  render() {
-    const { area } = this.props
-    if (area.isEmpty()) {
-      return null
-    }
-    return (
-      <div
-        className={classNames('lc-right-area engine-tabpane', {
-          'lc-area-visible': area.visible,
-        })}
-      >
-        <Contents area={area} />
-      </div>
-    )
-  }
-}
-observer(RightArea)
-
-class Contents extends Component<{ area: Area<any, Panel> }> {
-  render() {
-    const { area } = this.props
-
-    return (
-      <Fragment>
-        {area.container.items
-          .slice()
-          .sort((a, b) => {
-            const index1 = a.config?.index || 0
-            const index2 = b.config?.index || 0
-            return index1 === index2 ? 0 : index1 > index2 ? 1 : -1
-          })
-          .map((item) => item.content)}
-      </Fragment>
-    )
-  }
-}
-observer(Contents)
+/** The panels at the right, rendered while one of them is open. */
+export const RightArea = observer(function RightArea({
+  workbench,
+}: {
+  workbench: Workbench
+}) {
+  return (
+    <div className="lc-right-area engine-tabpane lc-area-visible">
+      {workbench.panelsOf('right').map((panel) => (
+        <PanelView key={panel.id} panel={panel} />
+      ))}
+    </div>
+  )
+})

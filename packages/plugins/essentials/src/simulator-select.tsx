@@ -19,7 +19,7 @@ export class SimulatorResizePane extends React.Component<{
   static displayName = 'SimulatorResizePane'
 
   state = {
-    active: 'default',
+    active: this.props.pluginContext.config.get('device') ?? 'default',
     currentWidth: null,
   }
 
@@ -28,7 +28,7 @@ export class SimulatorResizePane extends React.Component<{
     if (target.clientWidth) this.setState({ currentWidth: target.clientWidth })
   })
 
-  offs: (() => void)[] = []
+  offReady?: () => void
 
   observeCanvas = () => {
     this.canvasObserver.disconnect()
@@ -37,30 +37,17 @@ export class SimulatorResizePane extends React.Component<{
   }
 
   componentDidMount() {
-    const { project } = this.props.pluginContext
     this.observeCanvas()
-    this.offs = [
-      project.onSimulatorRendererReady(this.observeCanvas),
-      project.onSimulatorHostReady((simulator) => {
-        if (simulator.get('device')) {
-          this.setState({
-            active: simulator.get('device'),
-          })
-        }
-      }),
-    ]
+    this.offReady = this.props.pluginContext.canvas.onReady(this.observeCanvas)
   }
 
   componentWillUnmount() {
     this.canvasObserver.disconnect()
-    for (const off of this.offs) off()
+    this.offReady?.()
   }
 
   change = (device: string) => {
-    const { project } = this.props.pluginContext
-    const simulator = project.simulatorHost
-    // Switch the canvas
-    simulator?.set('device', device)
+    this.props.pluginContext.canvas.setOptions({ device })
     const canvas = document.querySelector<HTMLElement>('.lc-simulator-canvas')
     if (canvas?.style) {
       canvas.style.width = ''
@@ -81,12 +68,8 @@ export class SimulatorResizePane extends React.Component<{
 
   handlePressEnter = (event: any) => {
     const value = event?.target?.value
-    const { project } = this.props.pluginContext
-    const simulator = project.simulatorHost
-    simulator?.set('deviceStyle', {
-      canvas: {
-        width: `${value}px`,
-      },
+    this.props.pluginContext.canvas.setOptions({
+      deviceStyle: { canvas: { width: `${value}px` } },
     })
     this.setState({
       currentWidth: value,
@@ -95,7 +78,6 @@ export class SimulatorResizePane extends React.Component<{
 
   render() {
     const currentWidth = this.state.currentWidth || 0
-    const { project } = this.props.pluginContext
     return (
       <Flex className="lp-simulator-pane" align="center" gap={12}>
         <Segmented
@@ -130,14 +112,11 @@ export class SimulatorResizePane extends React.Component<{
 export default definePlugin({
   name: 'SimulatorResizePane',
   setup(ctx) {
-    ctx.skeleton.add({
-      area: 'topArea',
+    ctx.workbench.add({
+      type: 'widget',
       name: 'SimulatorResizePane',
-      type: 'Widget',
-      props: {
-        description: intl('simulatorDescription'),
-        align: 'center',
-      },
+      area: 'top',
+      align: 'center',
       content: <SimulatorResizePane pluginContext={ctx} />,
     })
   },

@@ -7,9 +7,8 @@ import { globalLocale } from '@cdlab996/lowcode-engine-core'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { act } from 'react'
 import { createEngine, EngineContext } from '../../../engine/src'
-import { designerSymbol, skeletonSymbol } from '../../../shell/src/symbols'
+import { designerSymbol } from '../../../shell/src/symbols'
 import { SettingsPane } from '../../src/components/settings/settings-pane'
-import { SkeletonContext } from '../../src/context'
 
 // Replaced by the engine's build
 vi.hoisted(() => Object.assign(globalThis, { VERSION_PLACEHOLDER: 'test' }))
@@ -53,7 +52,7 @@ vi.mock(
 const { default: ext } = await import('../../../../plugins/setters/src/index')
 
 const engine = createEngine({ container: document.createElement('div') })
-const { config, material, setters, skeleton } = engine
+const { config, material, setters } = engine
 
 const slot = { type: 'JSSlot', value: [{ componentName: 'Text', props: {} }] }
 const fn = { type: 'JSFunction', value: 'function () {}' }
@@ -229,9 +228,7 @@ async function open(names: string[], values: object = {}) {
   node.onPropChange(changed)
   const view = render(
     <EngineContext.Provider value={engine}>
-      <SkeletonContext.Provider value={(skeleton as any)[skeletonSymbol]}>
-        <SettingsPane target={node.settingEntry} />
-      </SkeletonContext.Provider>
+      <SettingsPane target={node.settingEntry} />
     </EngineContext.Provider>,
   )
   container = view.container

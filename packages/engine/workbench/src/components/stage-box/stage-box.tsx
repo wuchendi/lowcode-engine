@@ -2,8 +2,8 @@ import { observer } from '@cdlab996/lowcode-shared/react'
 import classNames from 'classnames'
 import type React from 'react'
 import { Component } from 'react'
-import type { ISkeleton } from '../../skeleton'
-import type { Stage as StageWidget } from '../../widget/stage'
+import { Stage as StageModel } from '../../stage'
+import type { Workbench } from '../../workbench'
 import PopupService, { PopupPipe } from '../popup'
 import Stage from './stage'
 import StageChain from './stage-chain'
@@ -14,7 +14,7 @@ export type StageBoxProps = typeof StageBoxDefaultProps & {
   stageChain?: StageChain
   className?: string
   children: React.ReactNode
-  skeleton: ISkeleton
+  workbench: Workbench
   target?: unknown
 }
 
@@ -37,18 +37,9 @@ export default class StageBox extends Component<StageBoxProps> {
 
   constructor(props: StageBoxProps) {
     super(props)
-    const { stageChain, children, skeleton } = this.props
-    if (stageChain) {
-      this.stageChain = stageChain
-    } else {
-      const stateName = skeleton.createStage({
-        content: children,
-        isRoot: true,
-      })
-      this.stageChain = new StageChain(
-        skeleton.getStage(stateName as string) as StageWidget,
-      )
-    }
+    const { stageChain, children } = this.props
+    this.stageChain =
+      stageChain ?? new StageChain(new StageModel(children, undefined, true))
     this.willDetach.push(
       this.stageChain.onStageChange(() => this.forceUpdate()),
     )
@@ -89,8 +80,7 @@ export default class StageBox extends Component<StageBoxProps> {
       } else if (target === 'stageexit') {
         this.stageChain.stageBackToRoot()
       } else {
-        const { skeleton } = this.props
-        this.stageChain.stagePush(skeleton.getStage(target))
+        this.stageChain.stagePush(this.props.workbench.stages.get(target))
       }
     }
 
@@ -109,7 +99,7 @@ export default class StageBox extends Component<StageBoxProps> {
   render() {
     const className = classNames('skeleton-stagebox', this.props.className)
     const stage = this.stageChain.getCurrentStage()
-    const refer = stage?.getRefer()
+    const refer = stage.takeRefer()
 
     let contentCurrent: React.ReactNode = null
     let contentRefer: React.ReactNode = null
@@ -117,7 +107,7 @@ export default class StageBox extends Component<StageBoxProps> {
     if (refer) {
       contentCurrent = (
         <Stage
-          key={stage.getId()}
+          key={stage.id}
           stage={stage}
           direction={refer.direction}
           current
@@ -125,13 +115,13 @@ export default class StageBox extends Component<StageBoxProps> {
       )
       contentRefer = (
         <Stage
-          key={refer?.stage?.getId()}
-          stage={refer?.stage}
+          key={refer.stage.id}
+          stage={refer.stage}
           direction={refer.direction}
         />
       )
     } else {
-      contentCurrent = <Stage key={stage.getId()} stage={stage} current />
+      contentCurrent = <Stage key={stage.id} stage={stage} current />
     }
 
     return (

@@ -1,7 +1,7 @@
 # @cdlab996/lowcode-shell
 
 Public API layer of the LowCode Engine: wrappers around the designer and
-editor internals that make up the plugin API (`Project`, `Skeleton`,
+editor internals that make up the plugin API (`Project`, `Workbench`,
 `Plugins`, `Setters`, `Material`, `Canvas`, `Hotkey`, `Command`,
 `Common`, `CommonUI`, `Config`, `Logger`) and its models (`DocumentModel`,
 `Node`, `Prop`, `Selection`, `History`, `Dragon`, `SettingField`, ...).

@@ -113,7 +113,7 @@ function complete(
 ) {
   if (code) {
     writeCode()
-    ctx.project.simulatorHost?.renderer?.rerender()
+    ctx.canvas.rerender()
     // The source pane may have unsaved edits: they get the code too
     ctx.events.emit('codeEditor:insertBlock', {
       documentId: doc.id,
@@ -294,20 +294,16 @@ export function createBlocksPlugin(
         condition: (node: IPublicModelNode) => !node.isRootNode,
         important: true,
       })
-      const pane = ctx.skeleton.add({
-        area: 'leftArea',
-        type: 'PanelDock',
+      ctx.workbench.add({
+        type: 'panel',
         name: 'blocksPane',
+        area: 'left',
+        icon: <BlockOutlined />,
+        title: i18nTitle('区块', 'Blocks'),
+        width: 240,
+        needsCanvas: true,
         content: () => <BlocksPane ctx={ctx} store={store} options={options} />,
-        props: {
-          align: 'top',
-          icon: <BlockOutlined />,
-          description: i18nTitle('区块', 'Blocks'),
-        },
-        panelProps: { width: '240px', title: i18nTitle('区块', 'Blocks') },
       })
-      pane?.disable?.()
-      ctx.project.onSimulatorRendererReady(() => pane?.enable?.())
     },
   })
 }

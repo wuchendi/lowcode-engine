@@ -20,7 +20,7 @@ export class Pane extends PureComponent<
 > {
   private controller
 
-  private simulatorRendererReadyDispose: IPublicTypeDisposable
+  private canvasReadyDispose: IPublicTypeDisposable
   private changeDocumentDispose: IPublicTypeDisposable
   private removeDocumentDispose: IPublicTypeDisposable
 
@@ -31,10 +31,8 @@ export class Pane extends PureComponent<
     this.state = {
       tree: treeMaster.currentTree,
     }
-    this.simulatorRendererReadyDispose =
-      this.props.treeMaster.pluginContext?.project?.onSimulatorRendererReady(
-        this.changeTree,
-      )
+    this.canvasReadyDispose =
+      this.props.treeMaster.pluginContext?.canvas?.onReady(this.changeTree)
     this.changeDocumentDispose =
       this.props.treeMaster.pluginContext?.project?.onChangeDocument(
         this.changeTree,
@@ -53,7 +51,7 @@ export class Pane extends PureComponent<
 
   componentWillUnmount() {
     this.controller.purge()
-    this.simulatorRendererReadyDispose?.()
+    this.canvasReadyDispose?.()
     this.changeDocumentDispose?.()
     this.removeDocumentDispose?.()
   }

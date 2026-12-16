@@ -21,7 +21,6 @@ import type { ISimulatorHost } from '../simulator'
 export interface IProject
   extends Omit<
     IBaseApiProject<IDocumentModel>,
-    | 'simulatorHost'
     | 'importSchema'
     | 'exportSchema'
     | 'openDocument'
@@ -30,8 +29,6 @@ export interface IProject
     | 'addPropsTransducer'
     | 'onRemoveDocument'
     | 'onChangeDocument'
-    | 'onSimulatorHostReady'
-    | 'onSimulatorRendererReady'
     | 'setI18n'
     | 'setConfig'
     | 'currentDocument'
@@ -73,8 +70,6 @@ export interface IProject
   getDocument(id: string): IDocumentModel | null
 
   onCurrentDocumentChange(fn: (doc: IDocumentModel) => void): () => void
-
-  onSimulatorReady(fn: (simulator: ISimulatorHost) => void): () => void
 
   onRendererReady(fn: () => void): () => void
 
@@ -401,7 +396,6 @@ export class Project implements IProject {
   mountSimulator(simulator: ISimulatorHost) {
     // TODO: multi-device simulator support
     this._simulator = simulator
-    this.emitter.emit('lowcode_engine_simulator_ready', simulator)
   }
 
   dispose() {
@@ -412,17 +406,6 @@ export class Project implements IProject {
   setRendererReady(renderer: CanvasRenderer) {
     this.isRendererReady = true
     this.emitter.emit('lowcode_engine_renderer_ready', renderer)
-  }
-
-  onSimulatorReady(fn: (args: any) => void): () => void {
-    if (this._simulator) {
-      fn(this._simulator)
-      return () => {}
-    }
-    this.emitter.on('lowcode_engine_simulator_ready', fn)
-    return () => {
-      this.emitter.removeListener('lowcode_engine_simulator_ready', fn)
-    }
   }
 
   onRendererReady(fn: () => void): () => void {

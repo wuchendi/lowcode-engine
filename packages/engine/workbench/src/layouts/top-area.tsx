@@ -11,13 +11,14 @@ import {
   useState,
 } from 'react'
 import { createPortal } from 'react-dom'
-import type { Area } from '../area'
+import { WidgetView } from '../components/item-views'
+import type { Widget } from '../items'
+import type { Workbench } from '../workbench'
 import { countVisibleItems } from './top-area-overflow'
 
 const ALIGN_ORDER: Record<string, number> = { left: 0, center: 1, right: 2 }
 
-const alignOf = (item: any): 'left' | 'center' | 'right' =>
-  item.align === 'left' || item.align === 'center' ? item.align : 'right'
+const alignOf = ({ config }: Widget) => config.align ?? 'right'
 
 /** Width of the "more" trigger until it has been measured */
 const DEFAULT_TRIGGER_WIDTH = 32
@@ -55,12 +56,12 @@ function Slot({
   )
 }
 
-function TopArea({
-  area,
+export const TopArea = observer(function TopArea({
+  workbench,
   itemClassName,
   className,
 }: {
-  area: Area
+  workbench: Workbench
   itemClassName?: string
   className?: string
 }) {
@@ -70,14 +71,11 @@ function TopArea({
   const triggerWidth = useRef(DEFAULT_TRIGGER_WIDTH)
   const [visibleCount, setVisibleCount] = useState(Number.POSITIVE_INFINITY)
 
-  const items = area.container.items
-    .slice()
-    .sort(
-      (a: any, b: any) =>
-        ALIGN_ORDER[alignOf(a)] - ALIGN_ORDER[alignOf(b)] ||
-        (a.config?.index || 0) - (b.config?.index || 0),
-    )
-  const names = items.map((item: any) => item.name as string)
+  const items = workbench
+    .widgetsOf('top')
+    .filter((item) => item.visible)
+    .sort((a, b) => ALIGN_ORDER[alignOf(a)] - ALIGN_ORDER[alignOf(b)])
+  const names = items.map((item) => item.name)
   const namesRef = useRef(names)
   namesRef.current = names
 
@@ -155,7 +153,7 @@ function TopArea({
     }
   }, [key])
 
-  if (area.isEmpty()) {
+  if (!items.length) {
     return null
   }
 
@@ -173,11 +171,12 @@ function TopArea({
   return (
     <div
       ref={barRef}
-      className={classNames(className, 'lc-top-area engine-actionpane', {
-        'lc-area-visible': area.visible,
-      })}
+      className={classNames(
+        className,
+        'lc-top-area engine-actionpane lc-area-visible',
+      )}
     >
-      {visible.map((item: any, i) => (
+      {visible.map((item, i) => (
         <Slot
           key={item.name}
           name={item.name}
@@ -195,7 +194,7 @@ function TopArea({
           placement="bottomRight"
           popupRender={() => (
             <div className="lc-top-area-menu">
-              {overflowed.map((item: any) => (
+              {overflowed.map((item) => (
                 <Slot
                   key={item.name}
                   name={item.name}
@@ -215,11 +214,13 @@ function TopArea({
           />
         </Dropdown>
       )}
-      {items.map((item: any) =>
-        createPortal(item.content, hostOf(item.name), item.name),
+      {items.map((item) =>
+        createPortal(
+          <WidgetView widget={item} />,
+          hostOf(item.name),
+          item.name,
+        ),
       )}
     </div>
   )
-}
-
-export default observer(TopArea)
+})

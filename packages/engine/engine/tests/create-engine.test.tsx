@@ -102,15 +102,15 @@ describe('createEngine', () => {
 
   it('a deleted plugin takes what it registered with it', async () => {
     const engine = await start()
-    const { events, plugins, skeleton, command } = engine
+    const { events, plugins, workbench, command } = engine
     const called = vi.fn()
     const plugin = definePlugin({
       name: 'own',
       setup(ctx) {
-        ctx.skeleton.add({
-          area: 'leftArea',
-          type: 'PanelDock',
+        ctx.workbench.add({
+          type: 'panel',
           name: 'own',
+          area: 'left',
           content: 'own',
         })
         ctx.hotkey.bind('x', () => called('hotkey'), 'keydown')
@@ -122,18 +122,17 @@ describe('createEngine', () => {
       fireEvent.keyDown(document, { keyCode: 88 })
       events.emit('codeEditor:showFunction', { functionName: '' })
       return [
-        skeleton.getAreaItems('leftArea')!.some(({ name }) => name === 'own'),
-        Boolean(skeleton.getPanel('own')),
+        Boolean(workbench.get('own')),
         command.listCommands().some(({ name }) => name === 'own:run'),
       ]
     }
 
     await act(() => plugins.register(plugin))
-    expect(use()).toEqual([true, true, true])
+    expect(use()).toEqual([true, true])
     expect(called.mock.calls).toEqual([['hotkey'], ['event']])
 
     act(() => void plugins.delete('own'))
-    expect(use()).toEqual([false, false, false])
+    expect(use()).toEqual([false, false])
     expect(called).toHaveBeenCalledTimes(2)
     await act(() => engine.dispose())
   })

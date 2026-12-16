@@ -1,8 +1,9 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
-import { Component, useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import type { ISkeleton } from '../skeleton'
-import type { Panel } from '../widget/panel'
+import { PanelView } from '../components/item-views'
+import type { Panel } from '../items'
+import type { Workbench } from '../workbench'
 
 const hosts = new WeakMap<Panel, HTMLDivElement>()
 
@@ -18,19 +19,20 @@ function getHost(panel: Panel) {
 
 /**
  * Renders the panels of both left panes in one place, each into its own host
- * element. Pinning moves a panel between the float and the fixed pane; only
+ * element. Pinning moves a panel between the float and the pinned pane; only
  * its host element moves (see `PanelSlots`), so its content stays mounted.
  */
-export class LeftPanePanels extends Component<{ skeleton: ISkeleton }> {
-  render() {
-    const { leftFloatArea, leftFixedArea } = this.props.skeleton.areas
-    return [
-      ...leftFloatArea.container.items,
-      ...leftFixedArea.container.items,
-    ].map((panel) => createPortal(panel.content, getHost(panel), panel.id))
-  }
-}
-observer(LeftPanePanels)
+export const LeftPanePanels = observer(function LeftPanePanels({
+  workbench,
+}: {
+  workbench: Workbench
+}) {
+  return workbench
+    .panelsOf('left')
+    .map((panel) =>
+      createPortal(<PanelView panel={panel} />, getHost(panel), panel.id),
+    )
+})
 
 function PanelSlot({ panel }: { panel: Panel }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -47,12 +49,16 @@ function PanelSlot({ panel }: { panel: Panel }) {
   return <div ref={ref} className="lc-left-pane-slot" />
 }
 
-/** Places the host elements of a pane's panels in the pane. */
-export class PanelSlots extends Component<{ panels: Panel[] }> {
-  render() {
-    return this.props.panels.map((panel) => (
-      <PanelSlot key={panel.id} panel={panel} />
-    ))
-  }
-}
-observer(PanelSlots)
+/** Places the host elements of the pinned or the floating panels. */
+export const PanelSlots = observer(function PanelSlots({
+  workbench,
+  pinned,
+}: {
+  workbench: Workbench
+  pinned: boolean
+}) {
+  return workbench
+    .panelsOf('left')
+    .filter((panel) => panel.pinned === pinned)
+    .map((panel) => <PanelSlot key={panel.id} panel={panel} />)
+})
