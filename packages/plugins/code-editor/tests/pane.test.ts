@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { message } from 'antd'
 import { createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createFakeMonaco } from '../../base-monaco-editor/tests/fake-monaco'
@@ -407,6 +408,8 @@ describe('source pane: the pages of a project', () => {
   })
 
   it('keeps code that takes no function', async () => {
+    // Its own root would still render after the test
+    const error = vi.spyOn(message, 'error').mockReturnValue(null as never)
     typeInto('typescript', 'unreadable')
     await act(async () =>
       requests.send({
@@ -416,6 +419,8 @@ describe('source pane: the pages of a project', () => {
       }),
     )
     expect(shown().js).toBe('unreadable')
+    expect(error).toHaveBeenCalledExactlyOnceWith('unreadable')
+    error.mockRestore()
   })
 
   it('leaves a page alone that a function was not added to', async () => {
