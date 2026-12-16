@@ -101,7 +101,11 @@ export class DocumentInstance {
         else this.unmountInstance(id, instance)
       },
       placeholder: (id, props) =>
-        placeholderOf(this.document.getNode(id), props, container.locale),
+        placeholderOf(
+          this.document.getNode(id),
+          props,
+          container.designerLocale,
+        ),
       overrides: canvasFrames,
     }
   }
@@ -232,6 +236,10 @@ export class SimulatorRendererContainer implements CanvasRenderer {
   get locale() {
     return this._locale.value
   }
+  private readonly _designerLocale = shallowRef<string | undefined>()
+  get designerLocale() {
+    return this._designerLocale.value
+  }
   private readonly _componentsMap = shallowRef<any>({})
   get componentsMap(): any {
     return this._componentsMap.value
@@ -274,6 +282,7 @@ export class SimulatorRendererContainer implements CanvasRenderer {
 
         this._designMode.value = state.designMode
         this._locale.value = state.locale
+        this._designerLocale.value = state.designerLocale
         this._device.value = state.device
       }),
     )

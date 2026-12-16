@@ -105,6 +105,7 @@ export function createStubHost(initial: Partial<CanvasState> = {}) {
       designMode: 'design',
       device: 'default',
       locale: 'zh-CN',
+      designerLocale: 'zh-CN',
       layout: undefined,
       libraryMap: {},
       componentsMap: {},

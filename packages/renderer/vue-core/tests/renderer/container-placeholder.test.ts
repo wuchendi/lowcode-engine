@@ -24,8 +24,7 @@ describe('empty container placeholder', () => {
     mounted = await mountRenderer({
       schema: { componentName: 'Page', id: 'page', children: [boxSchema] },
       components: { div: 'div' },
-      app: { locale: () => locale },
-      design: testDesign({ box: node }),
+      design: testDesign({ box: node }, undefined, locale),
     })
     return mounted.el.querySelector('.lc-container-placeholder')?.textContent
   }
@@ -40,7 +39,7 @@ describe('empty container placeholder', () => {
     expect(await placeholderText('zh-CN')).toBe('拖拽组件或模板到这里')
   })
 
-  it('shows the locked message in the current locale', async () => {
+  it('shows the locked message in the locale of the designer', async () => {
     expect(await placeholderText('en-US', true)).toBe(
       'Locked elements and child elements cannot be edited',
     )

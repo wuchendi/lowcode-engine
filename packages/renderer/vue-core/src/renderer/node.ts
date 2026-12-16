@@ -44,6 +44,8 @@ export interface DesignOptions {
   nodeOf(id: string): CanvasNode | null
   /** An instance of a node is mounted (`null`: one of them is gone). */
   onInstance(id: string, instance: ComponentInstance | null): void
+  /** The locale of the designer. */
+  locale(): string | undefined
 }
 
 /** What every node of a root renders with. */
@@ -127,10 +129,10 @@ function vueSchemaOf(schema: NodeSchema, component: unknown): NodeSchema {
 }
 
 /** An empty container's placeholder on the canvas, to drop into it. */
-function placeholder(node: CanvasNode, scope: Scope): VNode {
+function placeholder(node: CanvasNode, locale: string | undefined): VNode {
   const adapter = getAdapter()
   const locked = node.isLocked
-  const text = createIntl(scope.currentLocale)(
+  const text = createIntl(locale)(
     locked
       ? 'Locked elements and child elements cannot be edited'
       : 'Drag and drop components or templates here',
@@ -254,7 +256,9 @@ export function renderNode(
       const content = slots.default
       slots.default = (...args: unknown[]) => {
         const vnodes = content?.(...args) ?? []
-        return vnodes.length ? vnodes : [placeholder(designNode, scope)]
+        return vnodes.length
+          ? vnodes
+          : [placeholder(designNode, ctx.design!.locale())]
       }
     }
   }
