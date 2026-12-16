@@ -115,4 +115,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261215-0230-v4-engine-core 4.0 phase 4: engine-core, services, createEngine**](20261215-0230-v4-engine-core.md) `P1`
 - [x] [**20261215-0531-v4-canvas-workbench 4.0 phase 5: canvas protocol, host split, workbench**](20261215-0531-v4-canvas-workbench.md) `P1`
 - [x] [**20261215-0928-v4-plugin-api 4.0 phase 6: plugin and setter interfaces, migration guide, release**](20261215-0928-v4-plugin-api.md) `P1`
-- [-] [**20261216-0830-v4-review-fixes 4.0: fix the defects found by the review**](20261216-0830-v4-review-fixes.md) `P0`
+- [x] [**20261216-0830-v4-review-fixes 4.0: fix the defects found by the review**](20261216-0830-v4-review-fixes.md) `P0`
