@@ -28,6 +28,7 @@ import {
   textOf,
   vueReactivity,
 } from '@cdlab996/lowcode-renderer-core'
+import { queueJob } from '@cdlab996/lowcode-shared'
 import type { CanvasNode } from '@cdlab996/lowcode-shared/canvas'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type { ComputedRef } from '@vue/reactivity'
@@ -43,6 +44,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 import { resolveComponent } from './elements'
@@ -68,6 +70,8 @@ interface RootContext {
   root: Root
   components: Record<string, unknown>
   design?: DesignOptions
+  /** Called after a part of the page rendered again. */
+  updated(): void
 }
 
 const Context = createContext<RootContext | null>(null)
@@ -110,6 +114,21 @@ function slotValue(slot: Slot): unknown {
   return byScope.get(slot.scope)
 }
 
+/** Calls `updated` of the root after each render but the first. */
+function useUpdated({ updated }: RootContext) {
+  const mounted = useRef(false)
+  useEffect(() => {
+    if (mounted.current) updated()
+    mounted.current = true
+  })
+  useEffect(
+    () => () => {
+      mounted.current = false
+    },
+    [],
+  )
+}
+
 /** Slot content, evaluated where the component puts it. */
 const SlotView = observer(function SlotView({
   slot,
@@ -119,6 +138,7 @@ const SlotView = observer(function SlotView({
   args: unknown[]
 }) {
   const context = useContext(Context)!
+  useUpdated(context)
   return <>{nodeElements(slot.children, slotScope(slot, args), context)}</>
 })
 
@@ -296,6 +316,42 @@ class NodeMark extends Component<{
   }
 }
 
+interface BoundaryProps {
+  root: Root
+  fallback?: ReactNode
+  children: ReactNode
+}
+
+/**
+ * Keeps an error to the node it is in: shows `fallback` until the node
+ * renders again, and calls `componentDidCatch` of the root.
+ */
+class Boundary extends Component<
+  BoundaryProps,
+  { failed: boolean; children?: ReactNode }
+> {
+  state = { failed: false, children: this.props.children }
+
+  static getDerivedStateFromProps(
+    { children }: BoundaryProps,
+    state: { children?: ReactNode },
+  ) {
+    return children === state.children ? null : { failed: false, children }
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  componentDidCatch(error: unknown, info: unknown) {
+    this.props.root.run('componentDidCatch', error, info)
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
+
 /** Calls each ref. */
 function composeRefs(refs: Array<Ref<unknown> | undefined>) {
   const set = refs.filter(Boolean) as Ref<unknown>[]
@@ -361,12 +417,20 @@ const NodeView = memo(function NodeView({
       </div>
     )
   }
+  const guarded = (
+    <Boundary
+      root={root}
+      fallback={design && <div>component failed: {schema.componentName}</div>}
+    >
+      {element}
+    </Boundary>
+  )
   return marked ? (
     <NodeMark id={schema.id!} design={design!}>
-      {element}
+      {guarded}
     </NodeMark>
   ) : (
-    element
+    guarded
   )
 }, same)
 
@@ -377,25 +441,12 @@ const RootView = observer(function RootView({
   schema: NodeSchema
 }) {
   const context = useContext(Context)!
+  useUpdated(context)
   const live = liveSchema(schema, context)
   return live
     ? cachedElement(live, context.root.scope, 'root', context, true)
     : null
 })
-
-/** Calls `componentDidCatch` of the root for an error below it. */
-class Boundary extends Component<{
-  root: Root
-  children: ReactNode
-}> {
-  componentDidCatch(error: unknown, info: unknown) {
-    this.props.root.run('componentDidCatch', error, info)
-  }
-
-  render() {
-    return this.props.children
-  }
-}
 
 export interface RendererProps {
   /** A page, block or component schema. */
@@ -429,17 +480,28 @@ export function Renderer({
     }
     Object.assign(rootProps, props)
   }, [props, rootProps])
+  const mounted = useRef(false)
   useEffect(() => {
+    mounted.current = true
     root.run('componentDidMount')
     return () => {
+      mounted.current = false
       root.run('componentWillUnmount')
       root.dispose()
     }
   }, [root])
 
+  // Once for all that rendered again after a change
+  const updated = useMemo(() => {
+    const job = () => {
+      if (mounted.current) root.run('componentDidUpdate')
+    }
+    return () => queueJob(job)
+  }, [root])
+
   const context = useMemo(
-    () => ({ root, components, design }),
-    [root, components, design],
+    () => ({ root, components, design, updated }),
+    [root, components, design, updated],
   )
 
   return (

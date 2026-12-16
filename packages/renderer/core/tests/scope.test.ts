@@ -155,6 +155,40 @@ describe('createRoot', () => {
     warn.mockRestore()
   })
 
+  it('warns of a watcher that throws', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const calls: unknown[] = []
+    const { scope } = setup(
+      {
+        state: { n: 1 },
+        watch: [
+          {
+            source: fn('function () { return this.state.missing.x }'),
+            handler: fn('function () {}'),
+          },
+          {
+            source: fn('function () { return this.state.n }'),
+            handler: fn(
+              'function (n) { if (n === 2) this.state.missing.x; this.utils.calls.push(n) }',
+            ),
+          },
+        ],
+      },
+      { utils: { calls } },
+    )
+    expect(warn).toHaveBeenCalledTimes(1)
+    scope.state.n = 2
+    await nextTick()
+    scope.state.n = 3
+    await nextTick()
+    expect(calls).toEqual([3])
+    expect(warn).toHaveBeenLastCalledWith(
+      '[lowcode-renderer] a watcher failed',
+      expect.any(TypeError),
+    )
+    warn.mockRestore()
+  })
+
   it('calls the watchers after a change, once per tick', async () => {
     const calls: unknown[][] = []
     const root = setup(

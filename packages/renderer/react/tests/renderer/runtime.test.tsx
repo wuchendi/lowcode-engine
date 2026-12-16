@@ -69,3 +69,114 @@ describe('function props', () => {
     expect(await screen.findByText('y2')).toBeTruthy()
   })
 })
+
+describe('componentDidUpdate', () => {
+  const page = (children: unknown[], log: () => void) => {
+    const schema: any = {
+      componentName: 'Page',
+      props: {},
+      state: { n: 0 },
+      lifeCycles: {
+        componentDidUpdate: func('function () { this.utils.log() }'),
+      },
+      children: [
+        {
+          componentName: 'button',
+          props: {
+            onClick: func(
+              'function () { this.setState({ n: this.state.n + 1 }) }',
+            ),
+          },
+          children: 'add',
+        },
+        ...children,
+      ],
+    }
+    const Box = ({ title }: any) => createElement('p', null, title)
+    return render(
+      createElement(Renderer, {
+        schema,
+        components: { Box },
+        app: { ...app, utils: { log } },
+      }),
+    )
+  }
+
+  it.each([
+    ['a child', { componentName: 'p', children: [expr('"n" + this.state.n')] }],
+    [
+      'the content of a slot',
+      {
+        componentName: 'Box',
+        props: {
+          title: { type: 'JSSlot', value: [expr('"n" + this.state.n')] },
+        },
+      },
+    ],
+  ])('runs after an update of %s', async (_, child) => {
+    const log = vi.fn()
+    const { unmount } = page([child], log)
+    await screen.findByText('n0')
+    expect(log).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByText('add'))
+    await screen.findByText('n1')
+    await vi.waitFor(() => expect(log).toHaveBeenCalledTimes(1))
+    fireEvent.click(screen.getByText('add'))
+    await screen.findByText('n2')
+    await vi.waitFor(() => expect(log).toHaveBeenCalledTimes(2))
+    unmount()
+    expect(log).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('a component that throws', () => {
+  it('leaves the rest of the page and comes back with other props', async () => {
+    const report = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const caught = vi.fn()
+    const List = ({ items }: any) =>
+      createElement(
+        'p',
+        null,
+        items.map((item: string) => item),
+      )
+    const schema: any = {
+      componentName: 'Page',
+      props: {},
+      state: { items: ['one'] },
+      lifeCycles: {
+        componentDidCatch: func('function (e) { this.utils.caught(e.name) }'),
+      },
+      children: [
+        {
+          componentName: 'button',
+          props: {
+            onClick: func('function () { this.setState({ items: {} }) }'),
+          },
+          children: 'break',
+        },
+        {
+          componentName: 'button',
+          props: {
+            onClick: func('function () { this.setState({ items: ["two"] }) }'),
+          },
+          children: 'repair',
+        },
+        { componentName: 'List', props: { items: expr('this.state.items') } },
+      ],
+    }
+    render(
+      createElement(Renderer, {
+        schema,
+        components: { List },
+        app: { ...app, utils: { caught } },
+      }),
+    )
+    await screen.findByText('one')
+    fireEvent.click(screen.getByText('break'))
+    await vi.waitFor(() => expect(screen.queryByText('one')).toBeNull())
+    expect(caught).toHaveBeenCalledExactlyOnceWith('TypeError')
+    fireEvent.click(screen.getByText('repair'))
+    expect(await screen.findByText('two')).toBeTruthy()
+    report.mockRestore()
+  })
+})

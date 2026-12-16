@@ -198,8 +198,17 @@ export function createRoot(
       console.warn('[lowcode-renderer] a watcher needs a source and a handler')
       return []
     }
+    const guarded =
+      (fn: (...args: unknown[]) => unknown) =>
+      (...args: unknown[]) => {
+        try {
+          return fn(...args)
+        } catch (error) {
+          console.warn('[lowcode-renderer] a watcher failed', error)
+        }
+      }
     return [
-      reactivity.watch(source as () => unknown, handler as never, {
+      reactivity.watch(guarded(source as never), guarded(handler as never), {
         deep: !!entry.deep,
         immediate: !!entry.immediate,
       }),
