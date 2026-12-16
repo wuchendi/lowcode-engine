@@ -1,3 +1,4 @@
+import { DesignerToken } from '@cdlab996/lowcode-designer'
 import { createServices } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
 import { act, useEffect, useState } from 'react'
@@ -96,5 +97,62 @@ describe('left float and fixed panes', () => {
 
     expect(mounts).toBe(1)
     expect(counter().textContent).toBe('2')
+  })
+
+  it('closes on a click in the rest of a workbench, not in a popup', async () => {
+    const engines = [0, 1].map(() => {
+      const services = createServices()
+      services.provide(
+        DesignerToken,
+        () => ({ project: { simulator: null } }) as never,
+      )
+      const workbench = new Workbench(services)
+      workbench.focusTracker.mount(window)
+      const panel = workbench.add({
+        type: 'panel',
+        name: 'panel',
+        area: 'left',
+        title: 'Panel',
+        content: () => null,
+      }) as Panel
+      return { workbench, panel }
+    })
+    await change(() =>
+      root.render(
+        engines.map(({ workbench }, i) => (
+          <div key={i} className="lc-workbench">
+            <div className="lc-top-area" />
+            <div className="lc-workbench-body">
+              <LeftFloatPane workbench={workbench} />
+              <div className="lc-main-area" />
+              <div className="lc-right-area" />
+            </div>
+          </div>
+        )),
+      ),
+    )
+    const popup = document.body.appendChild(document.createElement('div'))
+    const click = (target: Element) =>
+      change(() =>
+        target.dispatchEvent(new MouseEvent('click', { bubbles: true })),
+      )
+    const { panel } = engines[1]
+    const [first, second] = container.querySelectorAll('.lc-workbench')
+
+    for (const [target, open] of [
+      [popup, true],
+      [second.querySelector('.lc-main-area')!, true],
+      [second.querySelector('.lc-right-area')!, false],
+      [second.querySelector('.lc-top-area')!, false],
+      [first.querySelector('.lc-right-area')!, false],
+    ] as const) {
+      await change(() => panel.show())
+      await click(target)
+      expect([target.className, panel.visible]).toEqual([
+        target.className,
+        open,
+      ])
+    }
+    popup.remove()
   })
 })
