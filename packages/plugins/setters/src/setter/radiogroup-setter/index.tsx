@@ -1,18 +1,15 @@
+import { defineSetter } from '@cdlab996/lowcode-engine'
+import type { SetterProps } from '@cdlab996/lowcode-types'
 import { Radio } from 'antd'
 import * as React from 'react'
 import './index.css'
 
 const RadioGroup = Radio.Group
-interface RadioGroupSetterProps {
-  value: unknown
-  disabled: boolean
+interface RadioGroupSetterProps extends SetterProps {
+  disabled?: boolean
   options: any
-  defaultValue: any
-  onChange: (val: number) => void
 }
-export default class RadioGroupSetter extends React.PureComponent<RadioGroupSetterProps> {
-  static displayName = 'RadioGroupSetter'
-
+class RadioGroupSetter extends React.PureComponent<RadioGroupSetterProps> {
   renderLabel = (dataSource: any): any[] => {
     const { onChange, value } = this.props
 
@@ -89,3 +86,8 @@ export default class RadioGroupSetter extends React.PureComponent<RadioGroupSett
     )
   }
 }
+
+export default defineSetter({
+  name: 'RadioGroupSetter',
+  component: RadioGroupSetter,
+})

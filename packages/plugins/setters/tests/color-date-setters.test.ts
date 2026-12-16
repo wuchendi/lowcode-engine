@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 
+import type { Setter } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import dayjs from 'dayjs'
 import * as React from 'react'
@@ -8,23 +9,20 @@ import { act } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { fieldOf, settersOf } from './engine-mock'
 
-const registry = vi.hoisted(() => ({ setters: {} as Record<string, any> }))
+const registry = vi.hoisted(() => ({ setters: {} as Record<string, Setter> }))
 
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const React = await import('react')
   const { engineMock } = await import('./engine-mock')
-  const getSetter = (name: string) => registry.setters[name]
   const engine = {
     setters: {
-      getSetter,
-      getSettersMap: () => new Map(Object.entries(registry.setters)),
-      createSetterContent: (name: string, props: object) => {
-        const setter = getSetter(name)
-        return React.createElement(setter.component ?? setter, props)
-      },
+      get: (name: string) => registry.setters[name],
+      getAll: () => Object.values(registry.setters),
+      render: (name: string, props: object) =>
+        React.createElement(registry.setters[name].component, props as never),
     },
-    event: { on() {}, off() {} },
     config: { get() {} },
   }
   return {
@@ -47,11 +45,11 @@ vi.mock('@cdlab996/lowcode-plugin-base-monaco-editor', () => ({
   default: () => null,
 }))
 
-const { default: engineExt } = await import('../src')
+const { SettersPlugin } = await import('../src')
 const { default: ColorInput } = await import(
   '../src/setter/style-setter/components/color-input'
 )
-const setters = engineExt.setters as Record<string, any>
+const setters = settersOf(SettersPlugin)
 registry.setters = setters
 
 const expression = { type: 'JSExpression', value: 'this.state.a' }
@@ -80,8 +78,13 @@ function unmount() {
 
 function render(name: string, props: object = {}) {
   const onChange = vi.fn()
-  const type = setters[name].component ?? setters[name]
-  const container = mount(type, { onChange, ...props })
+  const type = setters[name].component
+  const full = (props: { value?: unknown }) => ({
+    field: fieldOf(props.value),
+    onChange,
+    ...props,
+  })
+  const container = mount(type, full(props))
   const inputs = [...container.querySelectorAll('input')]
   return {
     container,
@@ -89,7 +92,7 @@ function render(name: string, props: object = {}) {
     input: inputs[0]!,
     onChange,
     update: (next: object) =>
-      act(() => root!.render(React.createElement(type, { onChange, ...next }))),
+      act(() => root!.render(React.createElement(type, full(next) as never))),
   }
 }
 
@@ -131,7 +134,7 @@ describe('registrations', () => {
         'zh-CN': expect.any(String),
         'en-US': expect.any(String),
       })
-      expect(setter.valueType).toEqual([
+      expect(setter.valueTypes).toEqual([
         name === 'DateRangeSetter' ? 'array' : 'string',
       ])
       expect(setter.recommend).toBeUndefined()
@@ -149,7 +152,7 @@ describe('registrations', () => {
       setValue: vi.fn(),
       node: { getPropValue: () => undefined, setPropValue: vi.fn() },
     }
-    const container = mount(setters.MixedSetter, {
+    const container = mount(setters.MixedSetter.component, {
       field,
       setters: list,
       value,

@@ -198,3 +198,66 @@ todo.show()
 | `project.onSimulatorRendererReady(listener)`                  | `canvas.onReady(listener)`                      |
 | `project.onSimulatorHostReady(host => host.set(...))`         | `canvas.setOptions(...)`, also before the start |
 | `setupDesignerEnvironment(project, ...)` of the Vue renderers | `setupDesignerEnvironment(engine.canvas, ...)`  |
+
+## Setters
+
+Metas stay as they are: `setter: 'StringSetter'`, `{ componentName, props,
+initialValue, condition, valueType }` and lists of them. The setters themselves
+are made by `defineSetter` and registered with their name:
+
+```tsx
+// 3.x
+ctx.setters.registerSetter('RatingSetter', {
+  component: Rating,
+  title: 'Rating',
+  valueType: ['number'],
+  condition: (field) => typeof field.getValue() === 'number',
+})
+
+// 4.0
+ctx.setters.register(
+  defineSetter({
+    name: 'RatingSetter',
+    component: Rating,
+    title: 'Rating',
+    valueTypes: ['number'],
+    accepts: (value) => typeof value === 'number',
+  }),
+)
+```
+
+| 3.x                                                   | 4.0                                                          |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| `registerSetter(name, setter)`, `registerSetter(map)` | `register(setter)`, `register([...])`                        |
+| `getSetter(name)`, `getSettersMap()`                  | `get(name)`, `getAll()`                                      |
+| `createSetterContent(setter, props)`                  | `render(setter, props)`                                      |
+| a component alone as the setter                       | `defineSetter({ name, component })`                          |
+| `valueType`                                           | `valueTypes`, also what `StringSetter` and the like register |
+| `condition(field, props)` of a registration           | `accepts(value, props)`                                      |
+| `initial` on the component                            | `initialValue` of the setter                                 |
+| `isPopup` and `show()` on the component               | `open(field)` of the setter                                  |
+| `isDynamic`                                           | gone                                                         |
+
+What the component gets is typed by `SetterProps`:
+
+| 3.x                         | 4.0                            |
+| --------------------------- | ------------------------------ |
+| `removeProp()`              | `onChange(undefined)`          |
+| `onInitial()`               | `onChange(getInitialValue())`  |
+| `initialValue`              | `getInitialValue()`, a copy    |
+| `multiValue`, `value: null` | `mixed`, `value: undefined`    |
+| `forceInline`, a number     | `compact`: `'row'` or `'cell'` |
+| `selected`                  | `field.node`                   |
+| `fromMixedSetterSelect`     | gone                           |
+
+- `mixed` is also set for lists, records, functions and texts in several
+  languages that differ. Their setters showed the value of the first node,
+  and an edit copied it to all.
+- `@cdlab996/lowcode-setters` exports its plugin: `LowCodeEngineExt.plugin` is
+  `LowCodeEngineExt.SettersPlugin`, and `import Setters` is
+  `import { SettersPlugin }`. `LowCodeEngineExt.setters` is
+  `ctx.setters.getAll()`.
+- An injected setter (`@cdlab996/lowcode-plugin-inject`) is what `defineSetter`
+  returns.
+- `CIconSetter`, `ClassNameSetter` and `TitleSetter` remove a cleared value
+  instead of writing `''`; over a default, icon and title still write `''`.

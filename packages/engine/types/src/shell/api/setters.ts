@@ -1,43 +1,21 @@
 import type { ReactNode } from 'react'
-
 import type {
   IPublicTypeCustomView,
   IPublicTypeDisposable,
-  IPublicTypeRegisteredSetter,
+  Setter,
 } from '../type'
 
 export interface IPublicApiSetters {
   /**
-   * get setter by type
-   * @param type
-   * @returns
+   * Adds setters. One takes the place of another of the same name until it is
+   * released.
    */
-  getSetter(type: string): IPublicTypeRegisteredSetter | null
+  register(setters: Setter | Setter[]): IPublicTypeDisposable
 
-  /**
-   * get map of all registered setters
-   * @returns
-   */
-  getSettersMap(): Map<
-    string,
-    IPublicTypeRegisteredSetter & {
-      type: string
-    }
-  >
+  get(name: string): Setter | undefined
 
-  /**
-   * register a setter
-   * @param typeOrMaps
-   * @param setter
-   * @returns
-   */
-  registerSetter(
-    typeOrMaps:
-      | string
-      | { [key: string]: IPublicTypeCustomView | IPublicTypeRegisteredSetter },
-    setter?: IPublicTypeCustomView | IPublicTypeRegisteredSetter | undefined,
-  ): IPublicTypeDisposable
+  getAll(): Setter[]
 
-  /** Renders a setter (a registered name or a component) with the given props. */
-  createSetterContent(setter: any, props: Record<string, any>): ReactNode
+  /** Renders a setter, by its name, or the view of a meta. */
+  render(setter: string | IPublicTypeCustomView, props: object): ReactNode
 }

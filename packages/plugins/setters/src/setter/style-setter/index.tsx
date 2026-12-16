@@ -1,4 +1,5 @@
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import { defineSetter } from '@cdlab996/lowcode-engine'
+import type { SetterProps } from '@cdlab996/lowcode-types'
 import * as React from 'react'
 import CssCode from './components/css-code'
 import Background from './pro/background'
@@ -9,23 +10,100 @@ import Position from './pro/position'
 import type { StyleChange, StyleData } from './utils/types'
 import './index.css'
 
-interface StyleSetterProps {
-  value?: StyleData
-  field: IPublicModelSettingField
-  onChange: (val: StyleData) => void
-  isShowCssCode: boolean
-  showModuleList: string[]
+interface StyleSetterProps extends SetterProps<StyleData> {
+  /** Whether to show the CSS source editor */
+  isShowCssCode?: boolean
+  /** The sections shown */
+  showModuleList?: string[]
+  /** Added to numbers without a unit */
+  unit?: string
+  placeholderScale?: number
+  layoutPropsConfig?: {
+    showDisPlayList?: string[]
+    isShowPadding?: boolean
+    isShowMargin?: boolean
+    isShowWidthHeight?: boolean
+  }
+  fontPropsConfig?: { fontFamilyList?: { value: string; label: string }[] }
+  positionPropsConfig?: { isShowFloat?: boolean; isShowClear?: boolean }
 }
 
-export default class StyleSetterV2 extends React.PureComponent<StyleSetterProps> {
-  static defaultProps = {
+function StyleSetter(props: StyleSetterProps) {
+  const { field, value: styleData = {}, mixed, onChange } = props
+  const { isShowCssCode, showModuleList = [] } = props
+
+  const onStyleChange = (changes: StyleChange[]) => {
+    const next: StyleData = { ...styleData }
+    for (const { styleKey, value } of changes) {
+      // What else the nodes have differs: it stays
+      if (mixed) {
+        if (value == undefined) field.clearPropValue(styleKey)
+        else field.setPropValue(styleKey, value)
+      } else if (value == undefined) {
+        delete next[styleKey]
+      } else {
+        next[styleKey] = value
+      }
+    }
+    if (!mixed) onChange(Object.keys(next).length ? next : undefined)
+  }
+
+  return (
+    <div className="lowcode-setter-style-v2">
+      {isShowCssCode && (
+        <div className="top-bar">
+          <CssCode styleData={styleData} onStyleDataChange={onChange} />
+        </div>
+      )}
+
+      {showModuleList.includes('layout') && (
+        <Layout
+          onStyleChange={onStyleChange}
+          styleData={styleData}
+          {...props}
+        />
+      )}
+
+      {showModuleList.includes('font') && (
+        <Font onStyleChange={onStyleChange} styleData={styleData} {...props} />
+      )}
+
+      {showModuleList.includes('background') && (
+        <Background
+          onStyleChange={onStyleChange}
+          styleData={styleData}
+          {...props}
+        />
+      )}
+
+      {showModuleList.includes('position') && (
+        <Position
+          onStyleChange={onStyleChange}
+          styleData={styleData}
+          {...props}
+        />
+      )}
+
+      {showModuleList.includes('border') && (
+        <Border
+          onStyleChange={onStyleChange}
+          styleData={styleData}
+          {...props}
+        />
+      )}
+    </div>
+  )
+}
+
+export default defineSetter({
+  name: 'StyleSetter',
+  component: StyleSetter,
+  defaultProps: {
     // Default unit
     unit: 'px',
     // Default size scaling
     placeholderScale: 1,
-    // Visible sections
     showModuleList: ['background', 'border', 'font', 'layout', 'position'],
-    // Whether to show the CSS source editor
     isShowCssCode: true,
     // layout panel config
     layoutPropsConfig: {
@@ -50,106 +128,5 @@ export default class StyleSetterV2 extends React.PureComponent<StyleSetterProps>
       isShowFloat: true,
       isShowClear: true,
     },
-  }
-
-  state: { styleData: StyleData } = { styleData: {} }
-
-  componentDidMount() {
-    const { value } = this.props
-    if (value) {
-      this.setState({
-        styleData: value,
-      })
-    }
-  }
-
-  /**
-   * Style change
-   * @param styleKey
-   * @param value
-   */
-  onStyleChange = (styleDataList: StyleChange[]) => {
-    const { onChange } = this.props
-    const styleData: StyleData = { ...this.state.styleData }
-    for (const item of styleDataList) {
-      if (item.value == undefined) {
-        delete styleData[item.styleKey]
-      } else {
-        styleData[item.styleKey] = item.value
-      }
-    }
-
-    this.setState({
-      styleData,
-    })
-
-    onChange?.(styleData)
-  }
-
-  onStyleDataChange = (styleData: StyleData) => {
-    this.setState({
-      styleData,
-    })
-    const { onChange } = this.props
-
-    onChange && onChange(styleData)
-  }
-
-  render() {
-    const { isShowCssCode, showModuleList } = this.props
-    const { styleData } = this.state
-
-    return (
-      <div className="lowcode-setter-style-v2">
-        {isShowCssCode && (
-          <div className="top-bar">
-            <CssCode
-              styleData={styleData}
-              onStyleDataChange={this.onStyleDataChange}
-            />
-          </div>
-        )}
-
-        {showModuleList.filter((item) => item == 'layout').length > 0 && (
-          <Layout
-            onStyleChange={this.onStyleChange}
-            styleData={styleData}
-            {...this.props}
-          />
-        )}
-
-        {showModuleList.filter((item) => item == 'font').length > 0 && (
-          <Font
-            onStyleChange={this.onStyleChange}
-            styleData={styleData}
-            {...this.props}
-          />
-        )}
-
-        {showModuleList.filter((item) => item == 'background').length > 0 && (
-          <Background
-            onStyleChange={this.onStyleChange}
-            styleData={styleData}
-            {...this.props}
-          />
-        )}
-
-        {showModuleList.filter((item) => item == 'position').length > 0 && (
-          <Position
-            onStyleChange={this.onStyleChange}
-            styleData={styleData}
-            {...this.props}
-          />
-        )}
-
-        {showModuleList.filter((item) => item == 'border').length > 0 && (
-          <Border
-            onStyleChange={this.onStyleChange}
-            styleData={styleData}
-            {...this.props}
-          />
-        )}
-      </div>
-    )
-  }
-}
+  },
+})

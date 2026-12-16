@@ -1,3 +1,5 @@
+import { defineSetter } from '@cdlab996/lowcode-engine'
+import type { SetterProps } from '@cdlab996/lowcode-types'
 import { DatePicker, TimePicker } from 'antd'
 import type { Dayjs } from 'dayjs'
 import dayjs from 'dayjs'
@@ -6,22 +8,21 @@ import * as React from 'react'
 
 dayjs.extend(customParseFormat)
 
-export interface PickerSetterProps<Value, Placeholder = string> {
-  value?: unknown
-  /** `undefined` when cleared. */
-  onChange: (value: Value | undefined) => void
+interface PickerSetterProps<T = string> extends SetterProps<T> {
   /** dayjs format of the stored string, an ISO string by default. */
   format?: string
-  placeholder?: Placeholder
   disabled?: boolean
 }
 
-export type DateSetterProps = PickerSetterProps<string> & { showTime?: boolean }
+interface DateSetterProps extends PickerSetterProps {
+  showTime?: boolean
+}
 
-export type DateRangeSetterProps = PickerSetterProps<
-  string[],
-  string | [string, string]
-> & { showTime?: boolean }
+interface DateRangeSetterProps
+  extends Omit<PickerSetterProps<string[]>, 'placeholder'> {
+  placeholder?: string | [string, string]
+  showTime?: boolean
+}
 
 /** A date of the schema; `null` (an empty picker) when it is not one. */
 function toDayjs(value: unknown, format?: string): Dayjs | null {
@@ -54,11 +55,28 @@ function datePickerSetter(picker?: 'year' | 'month') {
   }
 }
 
-export const DateSetter = datePickerSetter()
-export const DateYearSetter = datePickerSetter('year')
-export const DateMonthSetter = datePickerSetter('month')
+export const DateSetter = defineSetter({
+  name: 'DateSetter',
+  title: { type: 'i18n', 'zh-CN': '日期', 'en-US': 'Date' },
+  valueTypes: ['string'],
+  component: datePickerSetter(),
+})
 
-export function DateRangeSetter(props: DateRangeSetterProps) {
+export const DateYearSetter = defineSetter({
+  name: 'DateYearSetter',
+  title: { type: 'i18n', 'zh-CN': '年份', 'en-US': 'Year' },
+  valueTypes: ['string'],
+  component: datePickerSetter('year'),
+})
+
+export const DateMonthSetter = defineSetter({
+  name: 'DateMonthSetter',
+  title: { type: 'i18n', 'zh-CN': '月份', 'en-US': 'Month' },
+  valueTypes: ['string'],
+  component: datePickerSetter('month'),
+})
+
+function DateRange(props: DateRangeSetterProps) {
   const { value, onChange, format, showTime, placeholder, disabled } = props
   const [start, end] = Array.isArray(value) ? value : []
   return (
@@ -83,7 +101,14 @@ export function DateRangeSetter(props: DateRangeSetterProps) {
   )
 }
 
-export function TimeSetter(props: PickerSetterProps<string>) {
+export const DateRangeSetter = defineSetter({
+  name: 'DateRangeSetter',
+  title: { type: 'i18n', 'zh-CN': '日期范围', 'en-US': 'Date range' },
+  valueTypes: ['array'],
+  component: DateRange,
+})
+
+function Time(props: PickerSetterProps) {
   const { value, onChange, placeholder, disabled } = props
   const format = props.format ?? 'HH:mm:ss'
   return (
@@ -97,3 +122,10 @@ export function TimeSetter(props: PickerSetterProps<string>) {
     />
   )
 }
+
+export const TimeSetter = defineSetter({
+  name: 'TimePicker',
+  title: { type: 'i18n', 'zh-CN': '时间', 'en-US': 'Time' },
+  valueTypes: ['string'],
+  component: Time,
+})

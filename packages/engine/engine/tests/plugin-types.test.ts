@@ -1,5 +1,9 @@
-import { definePlugin } from '@cdlab996/lowcode-engine-core'
-import type { IPublicModelPluginContext, Plugin } from '@cdlab996/lowcode-types'
+import { definePlugin, defineSetter } from '@cdlab996/lowcode-engine-core'
+import type {
+  IPublicModelPluginContext,
+  Plugin,
+  SetterProps,
+} from '@cdlab996/lowcode-types'
 import { expectTypeOf, it } from 'vitest'
 
 // Checked by `pnpm lint:type`: the calls below never run
@@ -79,4 +83,16 @@ it('an event has a name that is declared, and its data', () => {
     events.on('test:other', () => {})
   }
   expectTypeOf(use).toBeFunction()
+})
+
+it('a setter takes the values and the props of its component', () => {
+  const component = (_: SetterProps<number> & { max?: number }): null => null
+  defineSetter({ name: 'a', component, initialValue: 1 })
+  defineSetter({ name: 'a', component, defaultProps: { max: 5 } })
+  // @ts-expect-error
+  defineSetter({ name: 'a', component, initialValue: '1' })
+  // @ts-expect-error
+  defineSetter({ name: 'a', component, defaultProps: { max: '5' } })
+  // @ts-expect-error
+  defineSetter({ name: 'a', component, valueTypes: ['bool'] })
 })

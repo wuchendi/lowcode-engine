@@ -1,23 +1,21 @@
 import { CloseCircleFilled } from '@ant-design/icons'
+import { defineSetter } from '@cdlab996/lowcode-engine'
+import type { SetterProps } from '@cdlab996/lowcode-types'
 import { Input, Popover } from 'antd'
 import React, { PureComponent, useState } from 'react'
 
+import { emptied } from '../../value'
 import { LIBRARIES } from './libraries'
 import { intl } from './locale'
 import type { IconForm } from './value'
-import { readIcon, writeIcon } from './value'
+import { isIconValue, readIcon, writeIcon } from './value'
 
 import './index.css'
 
 type Library = keyof typeof LIBRARIES
 
-interface IconSetterProps extends IconForm {
-  value?: unknown
-  placeholder?: string
+interface IconSetterProps extends SetterProps, IconForm {
   hasClear?: boolean
-  onChange?: (value: unknown) => void
-  /** Removes the prop (given by the settings pane). */
-  removeProp?: () => void
   /** Icon set to choose from (`element` by default). */
   library?: Library
 }
@@ -58,7 +56,7 @@ function IconPicker({
  * Plus, Vant, Ant Design). A value of another form is shown as custom content
  * and kept until the user picks an icon or clears it.
  */
-export default class LibraryIconSetter extends PureComponent<IconSetterProps> {
+class LibraryIconSetter extends PureComponent<IconSetterProps> {
   static defaultProps = {
     hasClear: true,
     placeholder: intl('SelectIcon'),
@@ -67,14 +65,12 @@ export default class LibraryIconSetter extends PureComponent<IconSetterProps> {
 
   onSelectIcon = (icon: string) => {
     const { onChange, value } = this.props
-    onChange?.(writeIcon(icon, this.props, value))
+    onChange(writeIcon(icon, this.props, value))
   }
 
   onClear = () => {
-    const { onChange, removeProp, component } = this.props
-    if (!component) onChange?.('')
-    else if (removeProp) removeProp()
-    else onChange?.(undefined)
+    const { field, onChange, component } = this.props
+    onChange(component ? undefined : emptied(field))
   }
 
   render() {
@@ -121,3 +117,12 @@ export default class LibraryIconSetter extends PureComponent<IconSetterProps> {
     )
   }
 }
+
+export default defineSetter({
+  name: 'CIconSetter',
+  title: { type: 'i18n', 'zh-CN': '图标选择', 'en-US': 'Icon' },
+  valueTypes: ['string', 'JSSlot'],
+  // Other slot content is left to the SlotSetter of the list
+  accepts: isIconValue,
+  component: LibraryIconSetter,
+})

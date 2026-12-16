@@ -1,7 +1,5 @@
 import { definePlugin } from '@cdlab996/lowcode-engine'
-import { isJSExpression, isJSFunction, isJSSlot } from '@cdlab996/lowcode-utils'
-import packagesInfo from '../package.json'
-import { intl } from './locale'
+import type { IPublicModelPluginContext, Setter } from '@cdlab996/lowcode-types'
 import './events'
 import EventBindDialog from './plugin/plugin-event-bind-dialog'
 import VariableBindDialog from './plugin/plugin-variable-bind-dialog'
@@ -21,8 +19,7 @@ import ExpressionSetter from './setter/expression-setter'
 import FunctionSetter from './setter/function-setter'
 import I18nSetter from './setter/i18n-setter'
 import JsonSetter from './setter/json-setter'
-import LibraryIconSetter from './setter/library-icon-setter'
-import { isIconValue } from './setter/library-icon-setter/value'
+import IconSetter from './setter/library-icon-setter'
 import MixedSetter from './setter/mixed-setter'
 import NumberSetter from './setter/number-setter'
 import ObjectSetter from './setter/object-setter'
@@ -30,200 +27,47 @@ import RadioGroupSetter from './setter/radiogroup-setter'
 import SelectSetter from './setter/select-setter'
 import SlotSetter from './setter/slot-setter'
 import StringSetter from './setter/string-setter'
-import StyleSetterV2 from './setter/style-setter'
+import StyleSetter from './setter/style-setter'
 import TextAreaSetter from './setter/textarea-setter'
 import TitleSetter from './setter/title-setter'
-import VariableSetter from './setter/variable-setter'
-import { isList, isRecord } from './value'
+import variableSetter from './setter/variable-setter'
 
-export {
-  DateMonthSetter,
-  DateRangeSetter,
-  DateSetter,
-  DateYearSetter,
-  EventsSetter,
-  ExpressionSetter,
-  JsonSetter,
-}
-
-const DataExpressionSetter = {
-  component: ExpressionSetter,
-  condition: (field: any) => {
-    const v = field.getValue()
-    return isJSExpression(v)
-  },
-  valueType: ['JSExpression'],
-  defaultProps: { placeholder: intl('ExpressionPlaceholder') },
-  title: { type: 'i18n', 'zh-CN': '表达式输入', 'en-US': 'Expression' },
-  recommend: true,
-}
-
-const DataVariableSetter = {
-  component: VariableSetter,
-  condition: (field: any) => {
-    const v = field.getValue()
-    return isJSExpression(v)
-  },
-  valueType: ['JSExpression'],
-  title: { type: 'i18n', 'zh-CN': '变量输入', 'en-US': 'Variable' },
-  recommend: true,
-}
-
-const FunctionBindSetter = {
-  component: FunctionSetter,
-  title: { type: 'i18n', 'zh-CN': '函数绑定', 'en-US': 'Function' },
-  condition: (field: any) => {
-    const v = field.getValue()
-    return isJSFunction(v)
-  },
-
-  valueType: ['JSFunction'],
-}
-
-const DataJsonSetter = {
-  component: JsonSetter,
-  title: { type: 'i18n', 'zh-CN': 'JSON', 'en-US': 'JSON' },
-  // Any value of a schema is JSON
-  valueType: [
-    'array',
-    'object',
-    'string',
-    'number',
-    'boolean',
-    'i18n',
-    'JSExpression',
-    'JSFunction',
-    'JSSlot',
-  ],
-}
-
-const DataArraySetter = {
-  component: ArraySetter,
-  defaultProps: {},
-  title: { type: 'i18n', 'zh-CN': '列表', 'en-US': 'List' },
-  condition: (field: any) => isList(field.getValue()),
-  initialValue: [],
-  recommend: true,
-  valueType: ['array'],
-}
-
-const DataObjectSetter = {
-  component: ObjectSetter,
-  // todo: defaultProps
-  defaultProps: {},
-  title: { type: 'i18n', 'zh-CN': '对象', 'en-US': 'Object' },
-  condition: (field: any) => isRecord(field.getValue()),
-  initialValue: {},
-  recommend: true,
-  valueType: ['object'],
-}
-
-const DataSlotSetter = {
-  component: SlotSetter,
-  title: {
-    type: 'i18n',
-    'zh-CN': '插槽输入',
-    'en-US': 'Slot Setter',
-  },
-  condition: (field: any) => {
-    return isJSSlot(field.getValue())
-  },
-  initialValue: (field: any, value: any) => {
-    if (isJSSlot(value)) {
-      return value
-    }
-    return {
-      type: 'JSSlot',
-      value,
-    }
-  },
-  recommend: true,
-  valueType: ['JSSlot'],
-}
-
-const DataDateSetter = {
-  component: DateSetter,
-  title: { type: 'i18n', 'zh-CN': '日期', 'en-US': 'Date' },
-  valueType: ['string'],
-}
-
-const DataTimeSetter = {
-  component: TimeSetter,
-  title: { type: 'i18n', 'zh-CN': '时间', 'en-US': 'Time' },
-  valueType: ['string'],
-}
-
-const DataDateYearSetter = {
-  component: DateYearSetter,
-  title: { type: 'i18n', 'zh-CN': '年份', 'en-US': 'Year' },
-  valueType: ['string'],
-}
-
-const DataDateMonthSetter = {
-  component: DateMonthSetter,
-  title: { type: 'i18n', 'zh-CN': '月份', 'en-US': 'Month' },
-  valueType: ['string'],
-}
-
-const DataDateRangeSetter = {
-  component: DateRangeSetter,
-  title: { type: 'i18n', 'zh-CN': '日期范围', 'en-US': 'Date range' },
-  valueType: ['array'],
-}
-
-const DataColorSetter = {
-  component: ColorSetter,
-  title: { type: 'i18n', 'zh-CN': '颜色', 'en-US': 'Color' },
-  valueType: ['string'],
-}
-
-const DataIconSetter = {
-  component: LibraryIconSetter,
-  title: { type: 'i18n', 'zh-CN': '图标选择', 'en-US': 'Icon' },
-  // Other slot content is left to the SlotSetter of the list
-  condition: (field: any, props?: object) =>
-    isIconValue(field.getValue(), props),
-  valueType: ['string', 'JSSlot'],
-}
-
-/** The setters, by registered name. */
-const setters = {
+/** In the order a switch without a list of setters offers and tries them */
+const createSetters = ({ events }: IPublicModelPluginContext): Setter[] => [
   StringSetter,
   NumberSetter,
   BoolSetter,
   SelectSetter,
-  VariableSetter: DataVariableSetter,
-  ExpressionSetter: DataExpressionSetter,
+  variableSetter((field) => events.emit('variableBindDialog:open', { field })),
+  ExpressionSetter,
   RadioGroupSetter,
   TextAreaSetter,
-  DateSetter: DataDateSetter,
-  TimePicker: DataTimeSetter,
-  DateYearSetter: DataDateYearSetter,
-  DateMonthSetter: DataDateMonthSetter,
-  DateRangeSetter: DataDateRangeSetter,
+  DateSetter,
+  TimeSetter,
+  DateYearSetter,
+  DateMonthSetter,
+  DateRangeSetter,
   EventsSetter,
-  ColorSetter: DataColorSetter,
-  JsonSetter: DataJsonSetter,
-  StyleSetter: StyleSetterV2,
+  ColorSetter,
+  JsonSetter,
+  StyleSetter,
   // Icons of Element UI, Element Plus, Vant and Ant Design, for their materials
-  CIconSetter: DataIconSetter,
+  IconSetter,
   ClassNameSetter,
   I18nSetter,
-  FunctionSetter: FunctionBindSetter,
+  FunctionSetter,
   MixedSetter,
-  SlotSetter: DataSlotSetter,
-  ArraySetter: DataArraySetter,
-  ObjectSetter: DataObjectSetter,
+  SlotSetter,
+  ArraySetter,
+  ObjectSetter,
   TitleSetter,
-}
+]
 
 /** Registers the setters and the event / variable binding dialogs. */
-const plugin = definePlugin({
-  name: 'EngineExtPlugin',
+export const SettersPlugin = definePlugin({
+  name: 'Setters',
   setup(ctx) {
-    // React's ComponentClass<any> does not accept classes with a typed
-    // getDerivedStateFromProps, hence `never`
-    ctx.setters.registerSetter(setters as never)
+    ctx.setters.register(createSetters(ctx))
     ctx.workbench.add({
       type: 'widget',
       name: 'eventBindDialog',
@@ -238,19 +82,3 @@ const plugin = definePlugin({
     })
   },
 })
-
-const engineExt = {
-  name: packagesInfo.name,
-  version: packagesInfo.version,
-  setters,
-  plugin,
-}
-
-declare global {
-  interface Window {
-    LowCodeEngineExt: typeof engineExt
-  }
-}
-
-window.LowCodeEngineExt = engineExt
-export default engineExt

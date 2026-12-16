@@ -28,8 +28,7 @@ export default defineConfig({
     lib: {
       entry: './src/index.tsx',
       formats: ['iife'],
-      // The entry assigns `window.LowCodeEngineExt` itself
-      name: '__lowcodeEngineExt',
+      name: 'LowCodeEngineExt',
       fileName: () => 'setters.js',
       cssFileName: 'setters',
     },

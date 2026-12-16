@@ -4,12 +4,15 @@ import {
   SettingOutlined,
 } from '@ant-design/icons'
 import type { Engine } from '@cdlab996/lowcode-engine'
-import { EngineContext, intl as textOf } from '@cdlab996/lowcode-engine'
+import {
+  defineSetter,
+  EngineContext,
+  intl as textOf,
+} from '@cdlab996/lowcode-engine'
 import type {
-  IPublicModelNode,
-  IPublicModelSettingField,
   IPublicTypeDisposable,
   IPublicTypeI18nData,
+  SetterProps,
 } from '@cdlab996/lowcode-types'
 import { isJSFunction } from '@cdlab996/lowcode-utils'
 import { Menu, Radio, Table } from 'antd'
@@ -61,15 +64,12 @@ type EventDefinition =
   | { type: 'nativeEvents'; list: NativeEventGroup[] }
   | { type: 'events' | 'lifeCycleEvent'; list: EventItem[] }
 
-interface EventsSetterProps {
+/**
+ * The bound events are read from the props of the node of the field (on the
+ * root also from its `lifeCycles` extra prop), not from the field.
+ */
+interface EventsSetterProps extends SetterProps {
   definition: EventDefinition[]
-  /**
-   * The selected node, the bound events are read from its props (on the root
-   * also from its `lifeCycles` extra prop).
-   */
-  selected?: IPublicModelNode | null
-  /** The setter's field, the event props are written through its `top`. */
-  field?: IPublicModelSettingField
 }
 
 interface EventsSetterState {
@@ -82,10 +82,7 @@ interface EventsSetterState {
   eventDataList: EventData[]
 }
 
-export default class EventsSetter extends Component<
-  EventsSetterProps,
-  EventsSetterState
-> {
+class EventsSetter extends Component<EventsSetterProps, EventsSetterState> {
   static contextType = EngineContext
 
   declare context: Engine
@@ -110,7 +107,7 @@ export default class EventsSetter extends Component<
   }
 
   componentDidUpdate(prevProps: EventsSetterProps) {
-    if (prevProps.selected?.id !== this.props.selected?.id) {
+    if (prevProps.field.node?.id !== this.node?.id) {
       this.watchSelected()
       this.refreshEventDataList()
     }
@@ -120,12 +117,16 @@ export default class EventsSetter extends Component<
     this.disposePropChange?.()
   }
 
+  private get node() {
+    return this.props.field.node
+  }
+
   /** Re-read the bound events whenever a prop of the selected node changes. */
   watchSelected() {
     this.disposePropChange?.()
-    const { selected } = this.props
-    this.disposePropChange = selected?.document?.onChangeNodeProp((info) => {
-      if (info.node?.id === selected.id) this.refreshEventDataList()
+    const { node } = this
+    this.disposePropChange = node?.document?.onChangeNodeProp((info) => {
+      if (info.node?.id === node.id) this.refreshEventDataList()
     })
   }
 
@@ -148,7 +149,7 @@ export default class EventsSetter extends Component<
 
   /** The root's lifecycles (`lifeCycles` of the root schema). */
   lifeCycles(): Record<string, unknown> {
-    return this.props.selected?.getExtraPropValue('lifeCycles') ?? {}
+    return this.node?.getExtraPropValue('lifeCycles') ?? {}
   }
 
   isLifeCycle(name: string) {
@@ -161,7 +162,6 @@ export default class EventsSetter extends Component<
    */
   refreshEventDataList = () => {
     const { isRoot } = this.state
-    const { selected } = this.props
     const eventDataList: EventData[] = []
     if (isRoot) {
       const lifeCycles = this.lifeCycles()
@@ -181,7 +181,7 @@ export default class EventsSetter extends Component<
     for (const { name, type } of this.knownEvents()) {
       if (seen.has(name)) continue
       seen.add(name)
-      const value = selected?.getPropValue(name)
+      const value = this.node?.getPropValue(name)
       if (!isJSFunction(value)) continue
       const code = String(value.value ?? '')
       const parsed = parseEventFunction(code)
@@ -372,9 +372,9 @@ export default class EventsSetter extends Component<
   deleteEvent = ({ name, type }: EventData) => {
     if (type === EVENT_CONTENTS.LIFE_CYCLE_EVENT) {
       const { [name]: _removed, ...lifeCycles } = this.lifeCycles()
-      this.props.selected?.setExtraPropValue('lifeCycles', lifeCycles as never)
+      this.node?.setExtraPropValue('lifeCycles', lifeCycles as never)
     } else {
-      this.props.field?.top.clearPropValue(name)
+      this.props.field.top.clearPropValue(name)
     }
     this.refreshEventDataList()
   }
@@ -410,12 +410,12 @@ export default class EventsSetter extends Component<
       value: eventFunction(relatedEventName, paramStr),
     }
     if (this.state.isRoot && this.isLifeCycle(bindEventName)) {
-      this.props.selected?.setExtraPropValue('lifeCycles', {
+      this.node?.setExtraPropValue('lifeCycles', {
         ...this.lifeCycles(),
         [bindEventName]: value,
       } as never)
     } else {
-      this.props.field?.top.setPropValue(bindEventName, value)
+      this.props.field.top.setPropValue(bindEventName, value)
     }
     this.refreshEventDataList()
   }
@@ -519,3 +519,5 @@ export default class EventsSetter extends Component<
     )
   }
 }
+
+export default defineSetter({ name: 'EventsSetter', component: EventsSetter })

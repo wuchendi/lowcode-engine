@@ -1,43 +1,47 @@
 // @vitest-environment jsdom
 import './dom-setup'
 
+import type { Setter } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import * as React from 'react'
 import { act } from 'react'
 import type { Root } from 'react-dom/client'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { fieldOf, settersOf } from './engine-mock'
 
 /** The registered setters, as the engine hands them to MixedSetter. */
-const registered = (name: string) =>
-  (window.LowCodeEngineExt.setters as Record<string, any>)[name]
+const registry = vi.hoisted(() => ({ setters: {} as Record<string, Setter> }))
 
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const React = await import('react')
   const { engineMock } = await import('./engine-mock')
   return engineMock({
     setters: {
-      getSetter: registered,
-      getSettersMap: () =>
-        new Map(Object.entries(window.LowCodeEngineExt.setters)),
+      get: (name: string) => registry.setters[name],
+      getAll: () => Object.values(registry.setters),
       // SlotSetter needs an engine node: only its name is rendered
-      createSetterContent: (name: string, props: object) =>
-        name === 'CIconSetter'
-          ? React.createElement(registered(name).component, props)
+      render(name: string, props: object) {
+        const setter = React.createElement(
+          registry.setters[name].component,
+          props as never,
+        )
+        return name === 'CIconSetter'
+          ? setter
           : React.createElement(
               'span',
               { className: name },
-              name === 'StringSetter' &&
-                React.createElement(registered(name), props),
-            ),
+              name === 'StringSetter' && setter,
+            )
+      },
     },
   })
 })
 
-await import('../src/index')
-const { default: LibraryIconSetter } = await import(
-  '../src/setter/library-icon-setter'
-)
+const { SettersPlugin } = await import('../src/index')
+registry.setters = settersOf(SettersPlugin)
+const LibraryIconSetter = registry.setters.CIconSetter.component
+const MixedSetter = registry.setters.MixedSetter.component
 const { antd3Icons } = await import(
   '../src/setter/library-icon-setter/antd3/icon'
 )
@@ -47,7 +51,6 @@ const { elementPlusIcons } = await import(
 const { LIBRARIES } = await import(
   '../src/setter/library-icon-setter/libraries'
 )
-const { default: MixedSetter } = await import('../src/setter/mixed-setter')
 
 const CUSTOM = '自定义内容'
 
@@ -62,9 +65,13 @@ function render(type: React.ComponentType<any>, props: object) {
 }
 
 /** An icon setter, its handlers and what it shows. */
-function setup(props: object) {
+function setup(props: Record<string, unknown>) {
   const onChange = vi.fn()
-  const container = render(LibraryIconSetter, { onChange, ...props })
+  const container = render(LibraryIconSetter, {
+    field: fieldOf(props.value),
+    onChange,
+    ...props,
+  })
   const input = container.querySelector<HTMLInputElement>(
     '.lc-icon-setter input',
   )!
@@ -310,7 +317,7 @@ describe('icon values', () => {
 
   const icon = { library: 'antd', component: 'Icon' }
   const node = slot('HomeOutlined').value[0]!
-  it.each<[string, object]>([
+  it.each<[string, Record<string, unknown>]>([
     ['another component', { ...icon, value: slot('HomeOutlined', 'Button') }],
     [
       'several nodes',
@@ -349,27 +356,23 @@ describe('icon values', () => {
     expect(onChange).toHaveBeenCalledTimes(1)
   })
 
-  it('clears the string form to an empty string', () => {
-    const removeProp = vi.fn()
-    const { clear, onChange } = setup({ value: 'el-icon-edit', removeProp })
+  it('clears the string form, to an empty string over a default', () => {
+    const value = 'el-icon-edit'
+    const plain = setup({ value })
+    plain.clear()
+    expect(plain.onChange.mock.calls).toEqual([[undefined]])
+    act(() => root!.unmount())
+    const field = { ...fieldOf(value), getDefaultValue: () => 'el-icon-plus' }
+    const { clear, onChange } = setup({ value, field })
     clear()
     expect(onChange.mock.calls).toEqual([['']])
-    expect(removeProp).not.toHaveBeenCalled()
   })
 
   it.each([
     ['an icon', slot('HomeOutlined')],
     ['custom content', { type: 'JSSlot', value: [] }],
   ])('clears the element form by removing the prop: %s', (_, value) => {
-    const removeProp = vi.fn()
-    const { clear, onChange } = setup({ ...icon, value, removeProp })
-    clear()
-    expect(removeProp).toHaveBeenCalledTimes(1)
-    expect(onChange).not.toHaveBeenCalled()
-  })
-
-  it('clears the element form without removeProp', () => {
-    const { clear, onChange } = setup({ ...icon, value: slot('HomeOutlined') })
+    const { clear, onChange } = setup({ ...icon, value })
     clear()
     expect(onChange.mock.calls).toEqual([[undefined]])
   })
@@ -460,12 +463,10 @@ describe('icons in a wrapper', () => {
   })
 
   it('clears by removing the prop', () => {
-    const removeProp = vi.fn()
     const value = wrapped([svgIcon('Edit')])
-    const { clear, onChange } = setup({ ...elementPlus, value, removeProp })
+    const { clear, onChange } = setup({ ...elementPlus, value })
     clear()
-    expect(removeProp).toHaveBeenCalledTimes(1)
-    expect(onChange).not.toHaveBeenCalled()
+    expect(onChange.mock.calls).toEqual([[undefined]])
   })
 })
 
@@ -578,9 +579,9 @@ describe('CIconSetter next to SlotSetter', () => {
 
   it('does not match an expression', () => {
     const value = { type: 'JSExpression', value: 'this.state.icon' }
-    const { condition, valueType, title } = registered('CIconSetter')
-    expect(condition({ getValue: () => value })).toBe(false)
-    expect(valueType).toEqual(['string', 'JSSlot'])
+    const { accepts, valueTypes, title } = registry.setters.CIconSetter
+    expect(accepts!(value, {})).toBe(false)
+    expect(valueTypes).toEqual(['string', 'JSSlot'])
     expect(title).toMatchObject({ type: 'i18n' })
   })
 })

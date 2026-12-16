@@ -30,7 +30,9 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
   )
 })
 
-const { default: EventsSetter } = await import('../src/setter/events-setter')
+const {
+  default: { component: EventsSetter },
+} = await import('../src/setter/events-setter')
 const { parseEventFunction } = await import(
   '../src/setter/events-setter/parse-event-function'
 )
@@ -38,8 +40,8 @@ const { parseEventFunction } = await import(
 let cleanup: (() => void) | undefined
 afterEach(() => cleanup?.())
 
-/** The `selected` node and `field` the settings pane passes to a setter. */
-function nodeMocks(
+/** A field of a node with `props` and the extra props `extra`. */
+function fieldMock(
   props: Record<string, unknown>,
   extra: Record<string, unknown> = {},
 ) {
@@ -53,14 +55,14 @@ function nodeMocks(
     delete props[name]
   })
   return {
-    selected: {
+    node: {
       id: 'node_1',
       getPropValue: (name: string) => props[name],
       getExtraPropValue: (name: string) => extra[name],
       setExtraPropValue,
       document: { onChangeNodeProp: () => () => {} },
     },
-    field: { top: { setPropValue, clearPropValue } },
+    top: { setPropValue, clearPropValue },
   }
 }
 
@@ -72,13 +74,13 @@ function renderSetter(
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
-  const mocks = nodeMocks(props, extra)
+  const field = fieldMock(props, extra)
   act(() =>
     root.render(
       React.createElement(EventsSetter, {
         definition,
         onChange() {},
-        ...mocks,
+        field,
       } as never),
     ),
   )
@@ -93,8 +95,8 @@ function renderSetter(
   return {
     container,
     rows,
-    ...mocks.field.top,
-    setExtraPropValue: mocks.selected.setExtraPropValue,
+    ...field.top,
+    setExtraPropValue: field.node.setExtraPropValue,
   }
 }
 
@@ -109,7 +111,7 @@ function renderEventMenu(description: unknown) {
           { type: 'events', list: [{ name: 'onClick', description }] },
         ],
         onChange() {},
-        ...nodeMocks({}),
+        field: fieldMock({}),
       } as never),
     ),
   )

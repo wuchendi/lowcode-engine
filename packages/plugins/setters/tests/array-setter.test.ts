@@ -87,6 +87,7 @@ function renderList(initial: any[]) {
         value,
         field: parent as any,
         onChange,
+        getInitialValue: () => [],
       }),
     )
   }

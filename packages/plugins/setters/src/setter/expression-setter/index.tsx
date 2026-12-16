@@ -1,6 +1,9 @@
 import type { Engine } from '@cdlab996/lowcode-engine'
-import { EngineContext } from '@cdlab996/lowcode-engine'
-import type { IPublicTypeJSExpression } from '@cdlab996/lowcode-types'
+import { defineSetter, EngineContext } from '@cdlab996/lowcode-engine'
+import type {
+  IPublicTypeJSExpression,
+  SetterProps,
+} from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 import { AutoComplete, Input, Tooltip } from 'antd'
 import React, { PureComponent } from 'react'
@@ -23,10 +26,8 @@ const helpMap: Record<string, MessageKey> = {
   field: 'HelpField',
 }
 
-interface ExpressionSetterProps {
-  value?: IPublicTypeJSExpression | string
-  onChange: (value: IPublicTypeJSExpression) => void
-  placeholder?: string
+interface ExpressionSetterProps
+  extends SetterProps<IPublicTypeJSExpression | string> {
   /** Initial completion items. */
   dataSource?: string[]
 }
@@ -36,15 +37,13 @@ interface ExpressionSetterState {
   dataSource: string[]
 }
 
-export default class ExpressionView extends PureComponent<
+class ExpressionView extends PureComponent<
   ExpressionSetterProps,
   ExpressionSetterState
 > {
   static contextType = EngineContext
 
   declare context: Engine
-
-  static displayName = 'Expression'
 
   static defaultProps = {
     dataSource: [],
@@ -90,7 +89,7 @@ export default class ExpressionView extends PureComponent<
     if (!this.t) return
     clearTimeout(this.t)
     this.t = undefined
-    this.props.onChange?.({ type: 'JSExpression', value: this.state.value })
+    this.props.onChange({ type: 'JSExpression', value: this.state.value })
   }
 
   /**
@@ -254,3 +253,13 @@ export default class ExpressionView extends PureComponent<
     return this.$input?.selectionStart ?? undefined
   }
 }
+
+export default defineSetter({
+  name: 'ExpressionSetter',
+  title: { type: 'i18n', 'zh-CN': '表达式输入', 'en-US': 'Expression' },
+  valueTypes: ['JSExpression'],
+  accepts: isJSExpression,
+  recommend: true,
+  defaultProps: { placeholder: intl('ExpressionPlaceholder') },
+  component: ExpressionView,
+})

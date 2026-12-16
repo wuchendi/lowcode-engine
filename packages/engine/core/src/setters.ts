@@ -1,115 +1,53 @@
 import type {
   IPublicApiSetters,
-  IPublicModelSettingField,
   IPublicTypeCustomView,
   IPublicTypeDisposable,
-  IPublicTypeRegisteredSetter,
+  Setter,
 } from '@cdlab996/lowcode-types'
-import { createContent, isCustomView } from '@cdlab996/lowcode-utils'
-import type { ReactNode } from 'react'
+import { createContent } from '@cdlab996/lowcode-utils'
 
-function getInitialFromSetter(setter: any) {
-  return (
-    (setter &&
-      (setter.initial ||
-        setter.Initial ||
-        (setter.type && (setter.type.initial || setter.type.Initial)))) ||
-    null
-  ) // eslint-disable-line
-}
-
-type Registered = IPublicTypeRegisteredSetter & { type: string }
-
-const last = (all: Registered[] = []) => all[all.length - 1] ?? null
+/** A setter with the types of its values and props. */
+export const defineSetter = <T, P extends object = {}>(
+  setter: Setter<T, P>,
+): Setter<T, P> => setter
 
 export interface ISetters extends IPublicApiSetters {}
 
 export class Setters implements ISetters {
   /** The registrations of each name: the last one counts */
-  private readonly registered = new Map<string, Registered[]>()
+  private readonly registered = new Map<string, Setter[]>()
 
-  getSetter = (type: string): Registered | null =>
-    last(this.registered.get(type))
-
-  registerSetter = (
-    typeOrMaps:
-      | string
-      | { [key: string]: IPublicTypeCustomView | IPublicTypeRegisteredSetter },
-    setter?: IPublicTypeCustomView | IPublicTypeRegisteredSetter,
-  ): IPublicTypeDisposable => {
-    if (typeof typeOrMaps === 'object') {
-      const releases = Object.entries(typeOrMaps).map(([type, item]) =>
-        this.registerSetter(type, item),
-      )
-      return () => {
-        for (const release of releases) release()
-      }
+  register = (setters: Setter | Setter[]): IPublicTypeDisposable => {
+    // Copies, as one setter can be registered twice
+    const own = [setters].flat().map((setter) => ({ ...setter }))
+    for (const setter of own) {
+      const all = this.registered.get(setter.name)
+      if (all) all.push(setter)
+      else this.registered.set(setter.name, [setter])
     }
-    if (!setter) return () => {}
-    return this.register({ type: typeOrMaps, ...normalize(setter) })
-  }
-
-  private register(setter: Registered) {
-    const { type } = setter
-    const all = this.registered.get(type) ?? []
-    this.registered.set(type, all)
-    all.push(setter)
     return () => {
-      const i = all.indexOf(setter)
-      if (i > -1) all.splice(i, 1)
-      if (!all.length && this.registered.get(type) === all)
-        this.registered.delete(type)
+      for (const setter of own) {
+        const all = this.registered.get(setter.name)
+        const index = all?.indexOf(setter) ?? -1
+        if (index > -1) all!.splice(index, 1)
+        if (all?.length === 0) this.registered.delete(setter.name)
+      }
     }
   }
 
-  getSettersMap = () =>
-    new Map([...this.registered].map(([type, all]) => [type, last(all)!]))
+  get = (name: string): Setter | undefined =>
+    this.registered.get(name)?.slice(-1)[0]
 
-  createSetterContent = (
-    setter: any,
-    props: Record<string, any>,
-  ): ReactNode => {
-    if (typeof setter === 'string') {
-      setter = this.getSetter(setter)
-      if (!setter) {
-        return null
-      }
-      if (setter.defaultProps) {
-        props = {
-          ...setter.defaultProps,
-          ...props,
-        }
-      }
-      setter = setter.component
-    }
+  getAll = (): Setter[] =>
+    [...this.registered.keys()].map((name) => this.get(name)!)
 
-    // Fusion form components decide whether to use defaultValue via `'value' in props`
-    if ('value' in props && typeof props.value === 'undefined') {
-      // biome-ignore lint/performance/noDelete: the key must be absent, not undefined
-      delete props.value
-    }
-
-    return createContent(setter, props)
+  render = (setter: string | IPublicTypeCustomView, props: object) => {
+    if (typeof setter !== 'string') return createContent(setter, { ...props })
+    const registered = this.get(setter)
+    if (!registered) return null
+    return createContent(registered.component, {
+      ...registered.defaultProps,
+      ...props,
+    })
   }
-}
-
-function normalize(
-  setter: IPublicTypeCustomView | IPublicTypeRegisteredSetter,
-): IPublicTypeRegisteredSetter {
-  const registered: IPublicTypeRegisteredSetter = isCustomView(setter)
-    ? {
-        component: setter,
-        // todo: intl
-        title:
-          (setter as any).displayName || (setter as any).name || 'CustomSetter',
-      }
-    : { ...setter }
-  if (!registered.initialValue) {
-    const initial = getInitialFromSetter(registered.component)
-    if (initial) {
-      registered.initialValue = (field: IPublicModelSettingField) =>
-        initial.call(field, field.getValue())
-    }
-  }
-  return registered
 }

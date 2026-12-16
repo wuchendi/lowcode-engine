@@ -47,21 +47,20 @@ const callsOf = (fire: (ctx: Context) => void) => (ctx: Context) => {
 }
 
 const registrations: Record<string, Registration> = {
-  'setters.registerSetter': {
+  'setters.register': {
     register: ({ setters }) =>
-      setters.registerSetter('ProbeSetter', { component: () => null }),
+      setters.register({ name: 'ProbeSetter', component: () => null }),
     probe: ({ setters }) => [
-      setters.getSetter('ProbeSetter'),
-      setters.getSettersMap().has('ProbeSetter'),
+      setters.get('ProbeSetter'),
+      setters.getAll().length,
     ],
   },
-  'setters.registerSetter over another one': {
+  'setters.register over another one': {
     register: ({ setters }) =>
-      setters.registerSetter('OwnSetter', {
-        component: () => null,
-        title: 'other',
-      }),
-    probe: ({ setters }) => setters.getSetter('OwnSetter')?.title,
+      setters.register([
+        { name: 'OwnSetter', component: () => null, title: 'other' },
+      ]),
+    probe: ({ setters }) => setters.get('OwnSetter')?.title,
   },
   'material.registerMetadataTransducer': {
     register: ({ material }) =>
@@ -194,7 +193,8 @@ describe('a plugin that is removed takes along what it registered with', () => {
     await plugins.register(
       plugin('observer', (ctx) => {
         observer = ctx
-        ctx.setters.registerSetter('OwnSetter', {
+        ctx.setters.register({
+          name: 'OwnSetter',
           component: () => null,
           title: 'own',
         })
