@@ -5,7 +5,7 @@ import type { Dispose, NodeSchema, UndoHistory } from '@cdlab996/lowcode-types'
 import { Logger } from '@cdlab996/lowcode-utils'
 import { ReactiveEffect } from '@vue/reactivity'
 import type { IDocumentModel } from '../designer'
-import { same } from './snapshot'
+import { same } from './same'
 
 const logger = new Logger({ level: 'warn', bizName: 'history' })
 
@@ -116,15 +116,20 @@ export class History<T = NodeSchema> implements IHistory {
 
     try {
       this.redoer(session.data)
-      this.emitter.emit('cursor', session.data)
     } catch (e) /* istanbul ignore next */ {
       logger.error(e)
     }
 
-    // The restored data is the session's: track it without recording it
+    // The restored data is the session's: track it without recording it,
+    // before a listener reads the state
     this.effect.run()
     this.session = session
 
+    try {
+      this.emitter.emit('cursor', session.data)
+    } catch (e) /* istanbul ignore next */ {
+      logger.error(e)
+    }
     this.emitter.emit('statechange', this.getState())
   }
 

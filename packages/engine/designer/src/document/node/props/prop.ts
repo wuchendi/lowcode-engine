@@ -15,6 +15,7 @@ import {
   uniqueId,
 } from '@cdlab996/lowcode-utils'
 import { ref, shallowReactive, shallowRef } from '@vue/reactivity'
+import { same } from '../../same'
 import type { INode, ISlotNode } from '../node'
 import type { IPropParent, IProps } from './props'
 import { valueToSource } from './value-to-source'
@@ -372,8 +373,14 @@ export class Prop implements IProp, IPropParent {
     const wasPurged = this.purged
     this.purged = false
     const wasUnset = this._type.value === 'unset'
+    // The value stays the one set when an item changes
+    const wasEdited =
+      val === this._value.value &&
+      !!this._items.value &&
+      !same(val, this.getValue())
     // An unset prop keeps the value it had
-    if (val === this._value.value && !wasUnset && !wasPurged) return
+    if (val === this._value.value && !wasUnset && !wasPurged && !wasEdited)
+      return
     const oldValue = this._value.value
     this._value.value = val
     this._code = null
@@ -404,7 +411,7 @@ export class Prop implements IProp, IPropParent {
     this.dispose()
     this.buildItems()
 
-    if (wasUnset || oldValue !== this._value.value) {
+    if (wasUnset || wasEdited || oldValue !== this._value.value) {
       this.emitChange({ oldValue })
     }
   }

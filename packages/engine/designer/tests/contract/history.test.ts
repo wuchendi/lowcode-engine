@@ -245,4 +245,31 @@ describe('contract: undo / redo', () => {
 
     expect(onHistoryChange).toHaveBeenCalledWith(doc.history)
   })
+
+  it('undoes a nested prop again after it was restored once', async () => {
+    const text = () => doc.getNode('text')!
+    await record(() => text().setPropValue('style', { width: 1 }))
+    for (const width of [2, 3]) {
+      await record(() => text().setPropValue('style.width', width))
+      doc.history.back()
+      expect(text().getPropValue('style')).toEqual({ width: 1 })
+    }
+  })
+
+  it('keeps the redo records when a cursor listener reads the state', async () => {
+    const seen: unknown[] = []
+    doc.history.onChangeCursor(() => {
+      seen.push([doc.isModified(), doc.history.getState()])
+    })
+    for (const n of [2, 3, 4]) {
+      await record(() => doc.getNode('text')!.setPropValue('n', n))
+    }
+    doc.history.back()
+    doc.history.back()
+    doc.history.forward()
+    doc.history.forward()
+    expect(doc.getNode('text')!.getPropValue('n')).toBe(4)
+    expect(seen).toHaveLength(4)
+    expect(decodeState(doc.history.getState()).canRedo).toBe(false)
+  })
 })
