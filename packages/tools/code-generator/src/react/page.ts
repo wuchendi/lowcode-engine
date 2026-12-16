@@ -3,7 +3,12 @@ import type { ComponentResolver, ResolvedComponent } from '../components'
 import type { AstNode } from '../expression'
 import { CONTEXT_KEYS, parseModule } from '../expression'
 import type { Root } from '../framework'
-import { componentImports, dataSourceCode, pageDataSource } from '../script'
+import {
+  componentImports,
+  dataSourceCode,
+  freeName,
+  pageDataSource,
+} from '../script'
 import { reactInitialCode } from './initial-code'
 import { JsxBuilder } from './jsx'
 
@@ -126,13 +131,14 @@ export function reactPage(input: ReactPageInput): ReactPageResult {
   let propsName: string | undefined =
     param?.type === 'Identifier' ? param.name : undefined
   if (param?.type === 'ObjectPattern') {
-    // The declared props: the page keeps `props` for its expressions
-    s.overwrite(param.start, param.end, 'props')
+    // The declared props: the page keeps all for its expressions, under
+    // another name when the code has a `props` (`{ title, ...props }`)
+    propsName = freeName(code, 'props')
+    s.overwrite(param.start, param.end, propsName)
     s.appendLeft(
       fn.body.start + 1,
-      `\n  const ${code.slice(param.start, param.end)} = props;`,
+      `\n  const ${code.slice(param.start, param.end)} = ${propsName};`,
     )
-    propsName = 'props'
   } else if (!param) {
     s.appendLeft(code.indexOf('(', fn.id.end) + 1, 'props')
     propsName = 'props'

@@ -132,7 +132,14 @@ export function preparePreset(
     },
     writeCode() {
       if (!next) return
-      for (const key of ['state', 'methods', 'lifeCycles', 'meta'] as const) {
+      for (const key of [
+        'state',
+        'methods',
+        'lifeCycles',
+        'computed',
+        'watch',
+        'meta',
+      ] as const) {
         if (next[key]) doc.root?.setExtraPropValue(key, next[key] as never)
         else if (root[key]) doc.root?.getExtraProp(key, false)?.remove()
       }

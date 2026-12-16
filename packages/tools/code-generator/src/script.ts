@@ -157,7 +157,7 @@ function sourceOf(root: RootSchema, warn: (message: string) => void) {
 const PAGE_NAMES = ['state', 'setState', 'props', ...CONTEXT_KEYS]
 
 /** A name not used in `code`, from `name`. */
-function freeName(code: string, name: string) {
+export function freeName(code: string, name: string) {
   let free = name
   while (new RegExp(`\\b${free.replace(/\$/g, '\\$')}\\b`).test(code))
     free = `_${free}`

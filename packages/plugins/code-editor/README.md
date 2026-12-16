@@ -105,16 +105,16 @@ export default function Page(props) {
 A page is written with the Composition API and read into the schema on
 save; the Options API is refused:
 
-| Source                                                         | Schema                                                                                 |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `const x = ref(literal)`                                       | `state.x`; `x.value` is `this.state.x`                                                 |
-| `const x = reactive({ ... })`                                  | `state.x`; `x.y` is `this.state.x.y`                                                   |
-| `const x = computed(fn)`                                       | `computed.x`; `x.value` is `this.x`                                                    |
-| `watch(source, handler, options)`                              | an entry of `watch`                                                                    |
-| function declarations                                          | `methods`                                                                              |
-| `onMounted`, `onUpdated`, `onBeforeUnmount`, `onErrorCaptured` | `componentDidMount`, `componentDidUpdate`, `componentWillUnmount`, `componentDidCatch` |
-| `props: [...]` or `props: { ... }`                             | `meta.props`; `props.x` is `this.props.x`                                              |
-| `usePage()` members                                            | `this.<member>`                                                                        |
+| Source                                                                          | Schema                                                                                                |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `const x = ref(literal)`                                                        | `state.x`; `x.value` is `this.state.x`                                                                |
+| `const x = reactive({ ... })`                                                   | `state.x`; `x.y` is `this.state.x.y`                                                                  |
+| `const x = computed(fn)`                                                        | `computed.x`; `x.value` is `this.x`                                                                   |
+| `watch(source, handler, options)`                                               | an entry of `watch`                                                                                   |
+| function declarations                                                           | `methods`                                                                                             |
+| `onBeforeMount`, `onMounted`, `onUpdated`, `onBeforeUnmount`, `onErrorCaptured` | `constructor`, `componentDidMount`, `componentDidUpdate`, `componentWillUnmount`, `componentDidCatch` |
+| `props: [...]` or `props: { ... }`                                              | `meta.props`; `props.x` is `this.props.x`                                                             |
+| `usePage()` members                                                             | `this.<member>`                                                                                       |
 
 A page saved without source is written back in this form. Event handlers
 created from the designer go into `setup()` and its returned object.

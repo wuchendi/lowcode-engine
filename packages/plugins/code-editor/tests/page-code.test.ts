@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
 import { getFramework } from '../src/frameworks'
-import { insertBlockCode } from '../src/page-code'
+import { insertBlockCode, pageCode, withPageCode } from '../src/page-code'
 
 // The editor's declarations: a virtual module of the build
 vi.mock('../src/components/JsEditor/types', () => ({}))
@@ -68,5 +68,58 @@ describe('initial code of a Vue page saved without source', () => {
     // A name that is no variable name cannot be a ref of setup()
     const { 'a-b': _dropped, ...kept } = state
     expect(next.state).toEqual({ ...kept, a: {} })
+  })
+})
+
+describe('withPageCode', () => {
+  const root = {
+    ...(page as object),
+    computed: { old: { type: 'JSFunction', value: 'function () {}' } },
+    watch: [{ source: {}, handler: {} }],
+  } as never
+
+  it.each(['vue2', 'vue3'] as const)('%s: saves computed and watch', (name) => {
+    const save = (code: string) =>
+      withPageCode(getFramework(name), material, root, code)
+    const next =
+      save(`import { computed, defineComponent, ref, watch } from 'vue'
+export default defineComponent({
+  setup() {
+    const n = ref(1)
+    const double = computed(() => n.value * 2)
+    watch(n, () => {})
+    return { n, double }
+  },
+})`)
+    expect(Object.keys(next.computed ?? {})).toEqual(['double'])
+    expect(next.watch).toHaveLength(1)
+    expect(next.watch?.[0].source).toMatchObject({ type: 'JSFunction' })
+
+    const none = save('export default { setup() { return {} } }')
+    expect(none).not.toHaveProperty('computed')
+    expect(none).not.toHaveProperty('watch')
+  })
+
+  it.each(['vue2', 'vue3'] as const)('%s: keeps the constructor', (name) => {
+    const framework = getFramework(name)
+    const constructor = {
+      type: 'JSFunction',
+      value: 'function () { this.state.n = 2 }',
+    }
+    const schema = {
+      ...(page as object),
+      state: { n: 1 },
+      lifeCycles: { constructor },
+    } as never
+    const next = withPageCode(
+      framework,
+      material,
+      schema,
+      pageCode(framework, schema),
+    )
+    expect(Object.keys(next.lifeCycles ?? {})).toEqual(['constructor'])
+    expect(next.lifeCycles?.constructor).toMatchObject({
+      value: expect.stringContaining('this.state.n = 2'),
+    })
   })
 })
