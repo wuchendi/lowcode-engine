@@ -565,3 +565,12 @@ its own copy of the reactive layer. The areas of the workbench are the table
 antd's dialog zooms in, and Playwright can take its first frame for a stable
 position: the click then misses the button, which grows under the pointer.
 E2E checks click in a dialog with `clickInDialog`.
+
+## 2026-12-16 03:50 [decision]
+
+4.0 has no 3.x interface left: `definePlugin` and `defineSetter`, typed
+`events`, `ctx.workbench` and `ctx.canvas`, type names without `IPublic`.
+What a plugin registers through its context goes with the plugin. Breaking
+changes go into `docs/migration-4.0.md` with the commit that makes them. The
+versions are already 4.0.0: to release, tag `v4.0.0`; `pnpm release` would
+bump them again.
