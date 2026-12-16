@@ -1,6 +1,6 @@
 # lowcode-engine - Plan Index
 
-> Updated: 2026-12-15
+> Updated: 2026-12-16
 
 ## Usage
 
@@ -72,7 +72,7 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [x] [**20261211-0734-project-context Keep and use the project utils and constants**](20261211-0734-project-context.md) `2026-12-11`
 - [x] [**20261213-0120-deps-latest Every dependency on its latest version**](20261213-0120-deps-latest.md) `2026-12-13`
 - [x] [**20261214-0320-incremental-history Incremental undo history**](20261214-0320-incremental-history.md) `2026-12-14`
-- [-] [**20261214-0344-v4-architecture 4.0: layered engine on an own reactive layer**](20261214-0344-v4-architecture.md) `2026-12-14`
+- [x] [**20261214-0344-v4-architecture 4.0: layered engine on an own reactive layer**](20261214-0344-v4-architecture.md) `2026-12-14`
 - [x] [**20261214-0930-v4-runtime 4.0 phase 3: renderer-core, three adapters, createApp**](20261214-0930-v4-runtime.md) `2026-12-14`
 - [x] [**20261214-1058-v4-vue-runtime 4.0 phase 3, step 3: Vue on the shared runtime, computed and watch**](20261214-1058-v4-vue-runtime.md) `2026-12-14`
 - [x] [**20261215-0230-v4-engine-core 4.0 phase 4: engine-core, services, createEngine**](20261215-0230-v4-engine-core.md) `2026-12-15`
