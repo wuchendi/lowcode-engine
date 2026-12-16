@@ -1,17 +1,7 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
-import {
-  createServices,
-  PluginEvents,
-  TransactionsToken,
-} from '@cdlab996/lowcode-engine-core'
-import {
-  Canvas,
-  Common,
-  Node,
-  Project,
-  SettingField,
-} from '@cdlab996/lowcode-shell'
+import { createServices, PluginEvents } from '@cdlab996/lowcode-engine-core'
+import { Canvas, Node, Project, SettingField } from '@cdlab996/lowcode-shell'
 import type {
   IPublicModelPluginContext,
   IPublicTypeComponentMetadata,
@@ -41,7 +31,6 @@ export function createContext(extraMetas: IPublicTypeComponentMetadata[] = []) {
   const ctx = {
     project,
     canvas: new Canvas(designer),
-    common: new Common(services.get(TransactionsToken)),
     events: new PluginEvents(designer.events),
   } as unknown as IPublicModelPluginContext
   return { services, designer, project, ctx }

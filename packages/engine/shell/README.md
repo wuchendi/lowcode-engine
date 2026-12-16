@@ -9,10 +9,10 @@ editor internals that make up the plugin API (`Project`, `Workbench`,
 receive them through their context and do not import this package.
 
 ```bash
-pnpm add @cdlab996/lowcode-shell antd react
+pnpm add @cdlab996/lowcode-shell react
 ```
 
-Peer dependencies: `antd` ^6.7.3, `react` ^19.3.1.
+Peer dependency: `react` ^19.3.1.
 
 ## Entries
 

@@ -542,7 +542,7 @@ export const builtinHotkeys = definePlugin({
       if (canvas.isInLiveEditing) {
         return
       }
-      const doc = project.getCurrentDocument()
+      const doc = project.currentDocument
       if (isFormEvent(e) || !doc) {
         return
       }

@@ -22,7 +22,7 @@ async function i18nPage(page: Page) {
   await clearPage(page)
   await page.evaluate((messages) => {
     const { project } = window.lowcodeEngine
-    project.setI18n(messages)
+    project.set('i18n', messages)
     const doc = project.currentDocument
     doc.insertNode(doc.root, {
       componentName: 'VanButton',

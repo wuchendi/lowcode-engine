@@ -1,10 +1,9 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
 import {
+  CommandToken,
   createServices,
   EngineConfig,
-  globalLocale,
-  Command as InnerCommand,
 } from '@cdlab996/lowcode-engine-core'
 import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
 import { Workbench as InnerWorkbench } from '@cdlab996/lowcode-workbench'
@@ -12,7 +11,6 @@ import * as api from '../src/api'
 import {
   Canvas,
   Command,
-  Common,
   Config,
   Material,
   Project,
@@ -128,7 +126,7 @@ const cases: Record<string, CaseFactory> = {
 
   // api/command.ts
   'Command.onCommandError': () => {
-    const command = new Command(new InnerCommand(), undefined, {
+    const command = new Command(createServices().get(CommandToken), {
       commandScope: 'disposers',
     })
     const error = new Error('boom')
@@ -148,22 +146,6 @@ const cases: Record<string, CaseFactory> = {
   },
 
   // api/common.tsx (Common.utils)
-  'Utils.onChangeLocale': () => {
-    const utils = new Common().utils
-    const original = globalLocale.getLocale()
-    let next = original === 'en-US' ? 'zh-CN' : 'en-US'
-    let applied = ''
-    onTestFinished(() => globalLocale.setLocale(original))
-    return {
-      subscribe: (listener) => utils.onChangeLocale(listener),
-      trigger: () => {
-        applied = next
-        next = next === 'en-US' ? 'zh-CN' : 'en-US'
-        utils.setLocale(applied)
-      },
-      check: (args) => expect(args[0]).toBe(applied),
-    }
-  },
 
   // api/config.ts
   'Config.onGot': () => {
@@ -491,12 +473,7 @@ describe('shell listener disposers', () => {
 
 describe('shell listener disposer coverage', () => {
   it('has a disposer case for every on* method of every shell class', () => {
-    const utilsClass = Object.getPrototypeOf(new Common().utils).constructor
-    const classes = [
-      ...Object.values(api),
-      ...Object.values(model),
-      utilsClass,
-    ].filter(
+    const classes = [...Object.values(api), ...Object.values(model)].filter(
       (value): value is new (...args: any[]) => unknown =>
         typeof value === 'function' && !!value.prototype,
     )

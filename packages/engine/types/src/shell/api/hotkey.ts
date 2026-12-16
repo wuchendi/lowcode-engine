@@ -1,18 +1,6 @@
-import type {
-  IPublicTypeDisposable,
-  IPublicTypeHotkeyCallback,
-  IPublicTypeHotkeyCallbacks,
-} from '../type'
+import type { IPublicTypeDisposable, IPublicTypeHotkeyCallback } from '../type'
 
 export interface IPublicApiHotkey {
-  /**
-   * Get the current hotkey config
-   *
-   * @experimental
-   * @since v1.1.0
-   */
-  get callbacks(): IPublicTypeHotkeyCallbacks
-
   /**
    * bind hotkey/hotkeys,
    * @param combos hotkeys, e.g. ['command + s'], ['ctrl + shift + s']

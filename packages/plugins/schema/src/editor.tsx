@@ -15,16 +15,10 @@ import {
   useRef,
   useState,
 } from 'react'
-
-/** The plugin context with the intl helpers the plugin adds to it. */
-export type SchemaPluginContext = IPublicModelPluginContext & {
-  intl: (key: string, params?: object) => string
-  intlNode: (key: string, params?: object) => any
-  getLocale: () => string
-}
+import { intl } from './locale'
 
 interface PluginCodeDiffProps {
-  pluginContext: SchemaPluginContext
+  pluginContext: IPublicModelPluginContext
   /** The panel this is in */
   panel: WorkbenchItem
   // Whether to show the project-level schema
@@ -75,7 +69,7 @@ export default function PluginSchema({
 
   const onSave = () => {
     Modal.confirm({
-      content: pluginContext.intl('Confirm Save Schema'),
+      content: intl('Confirm Save Schema'),
       centered: true,
       onOk: () => {
         let json: any
@@ -87,7 +81,7 @@ export default function PluginSchema({
           json = JSON.parse(codeEditor?.getValue() ?? schemaValue)
         } catch (err) {
           message.error(
-            pluginContext.intl('Schema Parse Error', {
+            intl('Schema Parse Error', {
               error: err instanceof Error ? err.message : String(err),
             }),
           )
@@ -99,7 +93,7 @@ export default function PluginSchema({
           project.currentDocument?.importSchema(json)
           canvas.rerender()
         }
-        message.success(pluginContext.intl('Schema Saved'))
+        message.success(intl('Schema Saved'))
         panel.hide()
       },
     })
@@ -115,7 +109,7 @@ export default function PluginSchema({
         }}
       >
         <Button type="primary" size="small" onClick={onSave}>
-          {pluginContext.intl('Save Schema')}
+          {intl('Save Schema')}
         </Button>
       </div>
       <MonacoEditor
@@ -130,7 +124,7 @@ export default function PluginSchema({
           monacoEditorRef.current = monacoEditor
           monacoEditor.addAction({
             id: 'my-unique-id',
-            label: pluginContext.intl('Save Schema'),
+            label: intl('Save Schema'),
             contextMenuGroupId: 'navigation',
             contextMenuOrder: 1.5,
             run: onSave,

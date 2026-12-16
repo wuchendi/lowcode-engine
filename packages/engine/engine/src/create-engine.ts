@@ -1,6 +1,7 @@
 import { DesignerToken } from '@cdlab996/lowcode-designer'
 import {
   ConfigToken,
+  designerAntdConfig,
   FocusToken,
   globalLocale,
   HostToken,
@@ -15,7 +16,6 @@ import type {
   IPublicTypeEngineOptions,
   Plugin,
 } from '@cdlab996/lowcode-types'
-import { designerAntdConfig } from '@cdlab996/lowcode-utils'
 import {
   metadataDefaults,
   WorkbenchToken,

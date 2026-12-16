@@ -1,8 +1,6 @@
 import {
   Canvas,
   Command,
-  Common,
-  CommonUI,
   Config,
   Hotkey,
   Logger,
@@ -12,7 +10,6 @@ import {
   Setters,
   Workbench,
 } from './api'
-import { createSettingFieldView } from './api/commonUI'
 import {
   Clipboard,
   Detecting,
@@ -27,6 +24,7 @@ import {
   SettingTopEntry,
   WorkbenchItem,
 } from './model'
+import { createSettingFieldView } from './setting-field-view'
 
 export * from './symbols'
 
@@ -41,8 +39,6 @@ export {
   Canvas,
   Clipboard,
   Command,
-  Common,
-  CommonUI,
   Config,
   createSettingFieldView,
   Detecting,

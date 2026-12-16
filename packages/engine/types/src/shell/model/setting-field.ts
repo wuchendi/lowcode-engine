@@ -69,8 +69,6 @@ export interface IBaseModelSettingField<
    */
   get extraProps(): IPublicTypeFieldExtraProps
 
-  get props(): SettingTopEntry
-
   /**
    * Get the node instance of the setting field
    */
@@ -80,11 +78,6 @@ export interface IBaseModelSettingField<
    * Get the top-level setting entry
    */
   get top(): SettingTopEntry
-
-  /**
-   * Whether this is a SettingField instance
-   */
-  get isSettingField(): boolean
 
   /**
    * componentMeta
@@ -152,12 +145,6 @@ export interface IBaseModelSettingField<
    * Set the value of a top-level extra prop
    */
   setExtraPropValue(propName: string, value: any): void
-
-  /**
-   * Get the props of the setting entry
-   * @returns
-   */
-  getProps(): SettingTopEntry
 
   /**
    * Whether a variable is bound

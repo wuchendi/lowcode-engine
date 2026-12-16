@@ -1,7 +1,6 @@
 import type { IPublicEnumTransformStage } from '../enum'
 import type { IPublicModelDocumentModel } from '../model'
 import type {
-  IPublicTypeAppConfig,
   IPublicTypeDisposable,
   IPublicTypeProjectSchema,
   IPublicTypePropsTransducer,
@@ -69,12 +68,6 @@ export interface IBaseApiProject<DocumentModel> {
   importSchema(schema?: IPublicTypeProjectSchema): void
 
   /**
-   * get current document
-   * @returns
-   */
-  getCurrentDocument(): DocumentModel | null
-
-  /**
    * add a transducer to process prop
    * @param transducer
    * @param stage
@@ -97,27 +90,6 @@ export interface IBaseApiProject<DocumentModel> {
   onChangeDocument(fn: (doc: DocumentModel) => void): IPublicTypeDisposable
 
   /**
-   * Data shape: { [locale]: { [key]: message } },
-   * e.g. { 'zh-CN': { hello: '你好' }, 'en-US': { hello: 'Hello' } }
-   *
-   * set I18n data for this project
-   * @param value object
-   * @since v1.0.17
-   */
-  setI18n(value: object): void
-
-  /**
-   * set config data for this project
-   * @param value object
-   * @since v1.1.4
-   */
-  setConfig<T extends keyof IPublicTypeAppConfig>(
-    key: T,
-    value: IPublicTypeAppConfig[T],
-  ): void
-  setConfig(value: IPublicTypeAppConfig): void
-
-  /**
    * Sets a field of the project schema (`utils`, `constants`, `css`, ...),
    * kept in the exported schema. The pages and the components map come from
    * the documents.
@@ -126,6 +98,9 @@ export interface IBaseApiProject<DocumentModel> {
 
   /** A field of the project schema. */
   get<K extends ProjectField>(key: K): IPublicTypeProjectSchema[K]
+
+  /** Runs `fn`, which makes many changes, and then renders the canvas once. */
+  transaction(fn: () => void): void
 }
 
 type ProjectField = Exclude<

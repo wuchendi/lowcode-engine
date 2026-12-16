@@ -6,7 +6,7 @@ designer. This is the package applications and plugins use:
 
 - `createEngine({ container, id?, config?, plugins? })` returns an engine: its
   APIs (`plugins`, `project`, `workbench`, `setters`, `material`, `events`,
-  `hotkey`, `config`, `common`, `commonUI`, `canvas`, `logger`, `command`),
+  `hotkey`, `config`, `canvas`, `logger`, `command`),
   `start()` and `dispose()`. A page can have several; `id` tells their
   stored layouts apart.
 - `definePlugin({ name, dependencies?, setup })` makes a plugin.
@@ -163,6 +163,27 @@ ctx.setters.register(RatingSetter)
 - `getInitialValue()` gives the `initialValue` of the meta or the setter.
 - Where a meta lists several setters, the first that `accepts` the value is
   shown, and `valueTypes` tells what a setter can show.
+
+## Panes that follow the models
+
+A component wrapped in `observer` renders again when a model that it read
+changes:
+
+```tsx
+import { observer } from '@cdlab996/lowcode-engine'
+
+const Selected = observer(({ project }: { project: IPublicApiProject }) => (
+  <ul>
+    {project.currentDocument?.selection.getNodes().map((node) => (
+      <li key={node.id}>{node.componentName}</li>
+    ))}
+  </ul>
+))
+```
+
+Other exports for the UI of plugins: `Title`, `HelpTip`, `ContextMenu` and
+`openContextMenu`, and for its texts `createIntl`, `intl`, `getLocale`,
+`setLocale`, `onChangeLocale`. Plain components come from `antd`.
 
 [`apps/designer/src/editor.ts`](../../../apps/designer/src/editor.ts) is a
 complete designer page.

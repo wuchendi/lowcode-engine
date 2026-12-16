@@ -12,11 +12,6 @@ export interface IPublicApiCommand {
   registerCommand(command: IPublicTypeCommand): IPublicTypeDisposable
 
   /**
-   * Unregister an existing command
-   */
-  unregisterCommand(name: string): void
-
-  /**
    * Execute a command by name with the given arguments; the arguments are validated against the command definition
    */
   executeCommand(name: string, args?: IPublicTypeCommandHandlerArgs): void

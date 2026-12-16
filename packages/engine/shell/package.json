@@ -46,12 +46,10 @@
   "devDependencies": {
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@types/react": "catalog:react",
-    "antd": "catalog:ui",
     "react": "catalog:react",
     "tsdown": "catalog:dev"
   },
   "peerDependencies": {
-    "antd": "^6.7.3",
     "react": "^19.3.1"
   },
   "publishConfig": {

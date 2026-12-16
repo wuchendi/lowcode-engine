@@ -126,16 +126,4 @@ export interface IPublicModelNodeChildren<Node = IPublicModelNode> {
    * @param stage
    */
   exportSchema(stage: IPublicEnumTransformStage): IPublicTypeNodeSchema
-
-  /**
-   * excute remove/add/sort operations
-   * @param remover
-   * @param adder
-   * @param sorter
-   */
-  mergeChildren(
-    remover: (node: Node, idx: number) => boolean,
-    adder: (children: Node[]) => IPublicTypeNodeData[] | null,
-    sorter: (firstNode: Node, secondNode: Node) => number,
-  ): any
 }

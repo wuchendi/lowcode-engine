@@ -1,17 +1,18 @@
 import { CheckOutlined } from '@ant-design/icons'
 import type {
   IPublicModelNode,
-  IPublicModelPluginContext,
   IPublicTypeContextMenuAction,
   IPublicTypeContextMenuItem,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
+import { Logger } from '@cdlab996/lowcode-utils'
 import type { ConfigProviderProps, MenuProps } from 'antd'
 import { ConfigProvider, Dropdown } from 'antd'
 import classNames from 'classnames'
-import type React from 'react'
+import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { Logger } from './logger'
+import { intl } from '../intl'
+import { HelpTip } from './help-tip'
 import './context-menu.css'
 
 const logger = new Logger({ level: 'warn', bizName: 'utils' })
@@ -24,7 +25,6 @@ const MAX_LEVEL = 2
 interface IOptions {
   nodes?: IPublicModelNode[] | null
   destroy?: Function
-  pluginContext: IPublicModelPluginContext
 }
 
 const Tree = (props: {
@@ -38,8 +38,6 @@ const Tree = (props: {
     return <div className="engine-context-menu-tree-wrap">{props.children}</div>
   }
 
-  const { common } = props.options.pluginContext || {}
-  const { intl } = common?.utils || {}
   const indent = node.zLevel * 8 + 32
   const style = {
     paddingLeft: indent,
@@ -73,12 +71,8 @@ let destroyFn: Function | undefined
 /** The antd `Menu` items of parsed context menu entries. */
 export function parseContextMenuAsItems(
   menus: IPublicTypeContextMenuItem[],
-  options: IOptions,
+  options: IOptions = {},
 ): ContextMenuItem[] {
-  const { common, commonUI } = options.pluginContext || {}
-  const { intl = (title: any) => title } = common?.utils || {}
-  const { HelpTip } = commonUI || {}
-
   const items: ContextMenuItem[] = []
   menus.forEach((menu, index) => {
     const key = menu.name || String(index)
@@ -288,4 +282,37 @@ export function createContextMenu(
 
   destroyFn = destroy
   return destroy
+}
+
+/** Opens a menu of `menus` at the mouse. Returns the function closing it. */
+export function openContextMenu(
+  menus: IPublicTypeContextMenuAction[],
+  event: MouseEvent | React.MouseEvent,
+): (() => void) | undefined {
+  event.preventDefault()
+  event.stopPropagation()
+  let close: (() => void) | undefined
+  const items = parseContextMenuAsItems(
+    parseContextMenuProperties(menus, { destroy: () => close?.() }),
+  )
+  if (items.length) close = createContextMenu(items, { event })
+  return close
+}
+
+/** Its children open a menu of `menus` on a right click. */
+export function ContextMenu({
+  menus,
+  children,
+}: {
+  menus: IPublicTypeContextMenuAction[]
+  children: React.ReactElement | React.ReactElement[]
+}) {
+  const onContextMenu = (event: React.MouseEvent) =>
+    void openContextMenu(menus, event)
+  return React.Children.map(children, (child) =>
+    React.cloneElement(
+      child as React.ReactElement<{ onContextMenu: typeof onContextMenu }>,
+      { onContextMenu },
+    ),
+  )
 }

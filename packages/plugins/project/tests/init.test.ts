@@ -23,9 +23,6 @@ async function init(ready: boolean, saved: unknown = null) {
   const opened: unknown[] = []
   const fields: Record<string, unknown> = {}
   const project = {
-    setI18n(value: unknown) {
-      fields.i18n = value
-    },
     set(key: string, value: unknown) {
       fields[key] = value
     },

@@ -44,7 +44,10 @@ export function createServices(id?: string): Container {
     const host = services.get(HostToken)
     return new Hotkey(() => host.active)
   })
-  services.provide(CommandToken, () => new Command())
+  services.provide(
+    CommandToken,
+    () => new Command(services.get(TransactionsToken)),
+  )
   services.provide(SettersToken, () => new Setters())
   services.provide(FocusToken, () => new FocusTracker())
   services.provide(TransactionsToken, () => new TransactionManager())

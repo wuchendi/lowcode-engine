@@ -49,24 +49,11 @@ export interface IPublicApiMaterial {
   ): IPublicTypeDisposable
 
   /**
-   * get all registered metadata transducers
-   * @returns {IPublicTypeMetadataTransducer[]}
-   */
-  getRegisteredMetadataTransducers(): IPublicTypeMetadataTransducer[]
-
-  /**
    * get component meta by component name
    * @param componentName
    * @returns
    */
   getComponentMeta(componentName: string): IPublicModelComponentMeta | null
-
-  /**
-   * test if the given object is a ComponentMeta instance or not
-   * @param obj
-   * @experiemental unstable API, pay extra caution when trying to use it
-   */
-  isComponentMeta(obj: any): boolean
 
   /**
    * get map of all component metas

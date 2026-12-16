@@ -15,8 +15,6 @@ import type {
   IPublicTypeI18nData,
   IPublicTypeIconType,
   IPublicTypeNodeSchema,
-  IPublicTypePropsList,
-  IPublicTypePropsMap,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import type { ReactElement } from 'react'
@@ -234,13 +232,6 @@ export class Node implements IPublicModelNode {
   }
 
   /**
-   * The props of the node
-   */
-  get propsData(): IPublicTypePropsMap | IPublicTypePropsList | null {
-    return this[nodeSymbol].propsData
-  }
-
-  /**
    * Get the node schema as defined by the building protocol
    */
   get schema(): IPublicTypeNodeSchema {
@@ -273,28 +264,19 @@ export class Node implements IPublicModelNode {
     return shellNode
   }
 
+  get isRGLContainerNode(): boolean {
+    return this[nodeSymbol].isRGLContainerNode
+  }
+
+  set isRGLContainerNode(flag: boolean) {
+    this[nodeSymbol].isRGLContainerNode = flag
+  }
+
   /**
    * Get the DOM node of the node instance
    */
   getDOMNode() {
     return this[nodeSymbol].getDOMNode()
-  }
-
-  /**
-   * Apply add, remove, sort and similar operations
-   * @param remover
-   * @param adder
-   * @param sorter
-   */
-  mergeChildren(
-    remover: (node: IPublicModelNode, idx: number) => boolean,
-    adder: (children: IPublicModelNode[]) => any,
-    sorter: (
-      firstNode: IPublicModelNode,
-      secondNode: IPublicModelNode,
-    ) => number,
-  ): any {
-    return this.children?.mergeChildren(remover, adder, sorter)
   }
 
   /**
@@ -493,7 +475,7 @@ export class Node implements IPublicModelNode {
    * Replace this node with the given node schema
    * @param schema
    */
-  replaceWith(schema: IPublicTypeNodeSchema): any {
+  replaceWith(schema: IPublicTypeNodeSchema): void {
     this[nodeSymbol].replaceWith(schema)
   }
 
@@ -519,21 +501,6 @@ export class Node implements IPublicModelNode {
     this[nodeSymbol].remove()
   }
 
-  /**
-   * Mark as an RGL (tile layout) node
-   */
-  set isRGLContainerNode(flag: boolean) {
-    this[nodeSymbol].isRGLContainerNode = flag
-  }
-
-  /**
-   * Get the RGL (tile layout) node setting
-   * @returns Boolean
-   */
-  get isRGLContainerNode() {
-    return this[nodeSymbol].isRGLContainerNode
-  }
-
   internalToShellNode() {
     return this
   }
@@ -556,25 +523,5 @@ export class Node implements IPublicModelNode {
    */
   setConditionalVisible(): void {
     this[nodeSymbol].setConditionalVisible()
-  }
-
-  getRGL() {
-    const {
-      isContainerNode,
-      isEmptyNode,
-      isRGLContainerNode,
-      isRGLNode,
-      isRGL,
-      rglNode,
-    } = this[nodeSymbol].getRGL()
-
-    return {
-      isContainerNode,
-      isEmptyNode,
-      isRGLContainerNode,
-      isRGLNode,
-      isRGL,
-      rglNode: Node.create(rglNode),
-    }
   }
 }

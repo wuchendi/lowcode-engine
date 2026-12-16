@@ -24,15 +24,6 @@ export interface IPublicModelComponentMeta<Node = IPublicModelNode> {
   get isContainer(): boolean
 
   /**
-   * check if this is a mininal render unit.
-   * when a rerender is needed for a component:
-   *  case 'it`s a mininal render unit':  only render itself.
-   *  case 'it`s not a mininal render unit': find a mininal render unit to render in
-   *  its ancesters until root node is reached.
-   */
-  get isMinimalRenderUnit(): boolean
-
-  /**
    * check if this is a modal component or not.
    */
   get isModal(): boolean
@@ -67,12 +58,6 @@ export interface IPublicModelComponentMeta<Node = IPublicModelNode> {
    * @since v1.1.0
    */
   get advanced(): IPublicTypeAdvanced
-
-  /**
-   * set method for npm inforamtion
-   * @param npm
-   */
-  setNpm(npm: IPublicTypeNpmInfo): void
 
   /**
    * get component metadata

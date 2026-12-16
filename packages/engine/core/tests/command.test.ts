@@ -1,4 +1,4 @@
-// @vitest-environment node
+import { TransactionManager } from '@cdlab996/lowcode-utils'
 import { Command } from '../src/command'
 
 describe('Command', () => {
@@ -6,7 +6,7 @@ describe('Command', () => {
   let mockHandler: any
 
   beforeEach(() => {
-    commandInstance = new Command()
+    commandInstance = new Command(new TransactionManager())
     mockHandler = vi.fn()
   })
 
@@ -54,52 +54,12 @@ describe('Command', () => {
   })
 })
 
-describe('unregisterCommand', () => {
-  let commandInstance: any
-  let mockHandler: any
-
-  beforeEach(() => {
-    commandInstance = new Command()
-    mockHandler = vi.fn()
-    // Register a command to unregister later
-    const command = {
-      name: 'testCommand',
-      handler: mockHandler,
-    }
-    commandInstance.registerCommand(command, { commandScope: 'testScope' })
-  })
-
-  it('should unregister a command successfully', () => {
-    const commandName = 'testScope:testCommand'
-    expect(
-      commandInstance.listCommands().find((c) => c.name === commandName),
-    ).toBeDefined()
-
-    commandInstance.unregisterCommand(commandName)
-
-    expect(
-      commandInstance.listCommands().find((c) => c.name === commandName),
-    ).toBeUndefined()
-  })
-
-  it('should throw an error if the command is not registered', () => {
-    const nonExistingCommandName = 'testScope:nonExistingCommand'
-    expect(() => {
-      commandInstance.unregisterCommand(nonExistingCommandName)
-    }).toThrow(`Command '${nonExistingCommandName}' is not registered.`)
-  })
-
-  afterEach(() => {
-    vi.clearAllMocks()
-  })
-})
-
 describe('executeCommand', () => {
   let commandInstance: any
   let mockHandler: any
 
   beforeEach(() => {
-    commandInstance = new Command()
+    commandInstance = new Command(new TransactionManager())
     mockHandler = vi.fn()
     const command = {
       name: 'testCommand',
@@ -144,76 +104,37 @@ describe('executeCommand', () => {
 })
 
 describe('batchExecuteCommand', () => {
-  let commandInstance: any
-  let mockHandler: any
-  let mockExecuteTransaction: any
-  let mockPluginContext: any
-
-  beforeEach(() => {
-    commandInstance = new Command()
-    mockHandler = vi.fn()
-    mockExecuteTransaction = vi.fn((callback) => callback())
-    mockPluginContext = {
-      common: {
-        utils: {
-          executeTransaction: mockExecuteTransaction,
-        },
-      },
+  const run = (handler: () => void, names = ['a', 'b']) => {
+    const transactions = new TransactionManager()
+    const end = vi.fn()
+    transactions.onEndTransaction(end)
+    const commands = new Command(transactions)
+    for (const name of ['a', 'b']) {
+      commands.registerCommand({ name, handler }, { commandScope: 'test' })
     }
+    commands.batchExecuteCommand(
+      names.map((name) => ({ name: `test:${name}`, args: { of: name } })),
+    )
+    return end
+  }
 
-    // Register a few commands
-    const command1 = {
-      name: 'testCommand1',
-      handler: mockHandler,
-    }
-    const command2 = {
-      name: 'testCommand2',
-      handler: mockHandler,
-    }
-    commandInstance.registerCommand(command1, { commandScope: 'testScope' })
-    commandInstance.registerCommand(command2, { commandScope: 'testScope' })
+  it('executes the commands in one transaction', () => {
+    const handler = vi.fn()
+    const end = run(handler)
+    expect(handler.mock.calls).toEqual([[{ of: 'a' }], [{ of: 'b' }]])
+    expect(end).toHaveBeenCalledTimes(1)
   })
 
-  it('should execute a batch of commands', () => {
-    const commands = [
-      { name: 'testScope:testCommand1', args: { param: 'value1' } },
-      { name: 'testScope:testCommand2', args: { param: 'value2' } },
-    ]
-
-    commandInstance.batchExecuteCommand(commands, mockPluginContext)
-
-    expect(mockExecuteTransaction).toHaveBeenCalledTimes(1)
-    expect(mockHandler).toHaveBeenCalledWith({ param: 'value1' })
-    expect(mockHandler).toHaveBeenCalledWith({ param: 'value2' })
+  it('does nothing without commands', () => {
+    expect(run(vi.fn(), [])).not.toHaveBeenCalled()
   })
 
-  it('should not execute anything if commands array is empty', () => {
-    commandInstance.batchExecuteCommand([], mockPluginContext)
-
-    expect(mockExecuteTransaction).not.toHaveBeenCalled()
-    expect(mockHandler).not.toHaveBeenCalled()
-  })
-
-  it('should handle errors thrown during command execution', () => {
-    const errorMessage = 'Command handler error'
-    mockHandler.mockImplementation(() => {
-      throw new Error(errorMessage)
-    })
-
-    const commands = [
-      { name: 'testScope:testCommand1', args: { param: 'value1' } },
-      { name: 'testScope:testCommand2', args: { param: 'value2' } },
-    ]
-
-    expect(() => {
-      commandInstance.batchExecuteCommand(commands, mockPluginContext)
-    }).toThrow(errorMessage)
-
-    expect(mockExecuteTransaction).toHaveBeenCalledTimes(1) // Still called once
-  })
-
-  afterEach(() => {
-    vi.clearAllMocks()
+  it('passes on what a command throws', () => {
+    expect(() =>
+      run(() => {
+        throw new Error('failed')
+      }),
+    ).toThrow('failed')
   })
 })
 
@@ -222,7 +143,7 @@ describe('listCommands', () => {
   let mockHandler: any
 
   beforeEach(() => {
-    commandInstance = new Command()
+    commandInstance = new Command(new TransactionManager())
     mockHandler = vi.fn()
   })
 
@@ -279,7 +200,7 @@ describe('onCommandError', () => {
   let mockErrorHandler2: any
 
   beforeEach(() => {
-    commandInstance = new Command()
+    commandInstance = new Command(new TransactionManager())
     mockHandler = vi.fn()
     mockErrorHandler1 = vi.fn()
     mockErrorHandler2 = vi.fn()

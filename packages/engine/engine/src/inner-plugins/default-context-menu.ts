@@ -1,4 +1,4 @@
-import { definePlugin } from '@cdlab996/lowcode-engine-core'
+import { definePlugin, intl as utilsIntl } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelNode,
   IPublicTypeDragNodeDataObject,
@@ -50,9 +50,8 @@ async function getClipboardText(): Promise<IPublicTypeNodeSchema[]> {
 export const defaultContextMenu = definePlugin({
   name: 'defaultContextMenu',
   setup(ctx) {
-    const { material, canvas, common } = ctx
+    const { material, canvas } = ctx
     const { clipboard } = canvas
-    const { intl: utilsIntl } = common.utils
     material.addContextMenuOption({
       name: 'selectComponent',
       title: intl('SelectComponents'),

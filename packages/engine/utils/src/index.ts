@@ -1,7 +1,6 @@
 export * from './app-helper'
 export * from './check-types'
 export * from './clone-deep'
-export * from './context-menu'
 export * from './create-content'
 export * from './create-icon'
 export * as css from './css-helper'

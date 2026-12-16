@@ -26,13 +26,6 @@ export class ModalNodesManager implements IPublicModelModalNodesManager {
   }
 
   /**
-   * Set the modal nodes and fire the internal event
-   */
-  setNodes(): void {
-    this[modalNodesManagerSymbol].setNodes()
-  }
-
-  /**
    * Get the modal nodes
    */
   getModalNodes(): IPublicModelNode[] {

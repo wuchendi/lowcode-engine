@@ -10,6 +10,7 @@ import {
   SettingOutlined,
   UnlockOutlined,
 } from '@ant-design/icons'
+import { Title } from '@cdlab996/lowcode-engine-core'
 import type { IPublicModelNode } from '@cdlab996/lowcode-types'
 import { createIcon } from '@cdlab996/lowcode-utils'
 import { Input, Tooltip } from 'antd'
@@ -151,8 +152,7 @@ export default class TreeTitle extends PureComponent<{
       : []
     const isNodeParent = node.isParentalNode
     const isContainer = node.isContainerNode
-    const { intlNode, commonUI, config } = pluginContext
-    const { Title } = commonUI
+    const { intlNode, config } = pluginContext
     const couldHide = availableActions.includes('hide')
     const couldLock = availableActions.includes('lock')
     const couldUnlock = availableActions.includes('unlock')

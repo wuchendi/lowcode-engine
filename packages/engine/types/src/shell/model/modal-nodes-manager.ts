@@ -2,11 +2,6 @@ import type { IPublicModelNode } from './'
 
 export interface IPublicModelModalNodesManager<Node = IPublicModelNode> {
   /**
-   * set modal nodes, trigger internal events
-   */
-  setNodes(): void
-
-  /**
    * get modal nodes
    */
   getModalNodes(): Node[]

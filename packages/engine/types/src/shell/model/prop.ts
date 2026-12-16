@@ -30,12 +30,6 @@ export interface IPublicModelProp<Node = IPublicModelNode> {
   get slotNode(): Node | undefined | null
 
   /**
-   * check if it is a prop or not, and of course always return true
-   * @experimental
-   */
-  get isProp(): boolean
-
-  /**
    * set value for this prop
    * @param val
    */

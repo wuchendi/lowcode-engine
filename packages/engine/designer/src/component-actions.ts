@@ -84,7 +84,8 @@ export class ComponentActions {
             )
             deduplicateRef(newNode)
             newNode?.select()
-            const { isRGL, rglNode } = node?.getRGL()
+            const { isRGL, rglNode } =
+              this.designer.currentDocument?.getNode(node.id)?.getRGL() ?? {}
             if (isRGL) {
               // Copy the layout info
               const layout: any = rglNode?.getPropValue('layout') || []

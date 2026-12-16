@@ -8,7 +8,7 @@ import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
 import { Alert, Button, Modal, message } from 'antd'
 import React, { useState } from 'react'
-import type { Intl } from './locale'
+import { intl } from './locale'
 
 const LANGUAGES: Record<string, string> = {
   vue: 'html',
@@ -73,7 +73,6 @@ export interface GeneratorButtonProps {
   ctx: IPublicModelPluginContext
   framework: FrameworkOptions
   name: string
-  intl: Intl
 }
 
 /** Code generation: generates the project of the current schema, previews it and downloads it. */
@@ -81,7 +80,6 @@ export function GeneratorButton({
   ctx,
   framework,
   name,
-  intl,
 }: GeneratorButtonProps) {
   const [loading, setLoading] = useState(false)
   const [project, setProject] = useState<GeneratedProject | null>(null)

@@ -12,7 +12,7 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
   return engineMock({
     project: {
       exportSchema: () => ({ i18n: {} }),
-      setI18n: (i18n: unknown) => {
+      set: (_key: 'i18n', i18n: unknown) => {
         engine.i18n = i18n
       },
     },

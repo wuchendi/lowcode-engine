@@ -1,12 +1,12 @@
 import type {
   IPublicApiCommand,
-  IPublicModelPluginContext,
   IPublicTypeCommand,
   IPublicTypeCommandHandlerArgs,
   IPublicTypeDisposable,
   IPublicTypeListCommand,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
+import type { TransactionManager } from '@cdlab996/lowcode-utils'
+
 export interface ICommand extends Command {}
 
 export interface ICommandOptions {
@@ -14,11 +14,11 @@ export interface ICommandOptions {
   commandScope?: string
 }
 
-export class Command
-  implements Omit<IPublicApiCommand, 'registerCommand' | 'batchExecuteCommand'>
-{
+export class Command implements Omit<IPublicApiCommand, 'registerCommand'> {
   private commands: Map<string, IPublicTypeCommand> = new Map()
   private commandErrors: Function[] = []
+
+  constructor(private readonly transactions: TransactionManager) {}
 
   registerCommand(
     command: IPublicTypeCommand,
@@ -36,13 +36,6 @@ export class Command
     return () => {
       if (this.commands.get(name) === registered) this.commands.delete(name)
     }
-  }
-
-  unregisterCommand(name: string): void {
-    if (!this.commands.has(name)) {
-      throw new Error(`Command '${name}' is not registered.`)
-    }
-    this.commands.delete(name)
   }
 
   executeCommand(name: string, args: IPublicTypeCommandHandlerArgs): void {
@@ -63,16 +56,15 @@ export class Command
 
   batchExecuteCommand(
     commands: { name: string; args: IPublicTypeCommandHandlerArgs }[],
-    pluginContext: IPublicModelPluginContext,
   ): void {
     if (!commands || !commands.length) {
       return
     }
-    pluginContext.common.utils.executeTransaction(() => {
+    this.transactions.executeTransaction(() => {
       commands.forEach((command) =>
         this.executeCommand(command.name, command.args),
       )
-    }, IPublicEnumTransitionType.REPAINT)
+    })
   }
 
   listCommands(): IPublicTypeListCommand[] {
