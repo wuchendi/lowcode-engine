@@ -37,7 +37,9 @@ packages/renderer/
   sources, `i18n` / `currentLocale`, `utils`, `constants`. It runs
   `constructor`, starts the watchers, loads the `isInit` data sources and
   adds the CSS; the adapter calls `componentDidMount`,
-  `componentDidUpdate`, `componentWillUnmount` and `componentDidCatch`.
+  `componentDidUpdate`, `componentWillUnmount` and `componentDidCatch`. A
+  component that throws is left out until its props change; the rest of the
+  page stays.
 - **Nodes**: `instancesOf` (loop items whose condition holds, each with its
   scope), `evaluateNode` (props, named slots, default content, `ref`),
   `textOf`.
