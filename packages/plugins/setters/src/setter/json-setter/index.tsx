@@ -1,6 +1,7 @@
 import { EditOutlined } from '@ant-design/icons'
+import { defineSetter } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import type { SetterProps } from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 import { Alert, Button, Modal } from 'antd'
 import React, { PureComponent } from 'react'
@@ -31,12 +32,7 @@ const defaultEditorOption = {
   },
 }
 
-interface JsonSetterProps {
-  field?: IPublicModelSettingField
-  value?: unknown
-  onChange: (value: unknown) => void
-  removeProp: () => void
-}
+type JsonSetterProps = Pick<SetterProps, 'field' | 'value' | 'onChange'>
 
 /** The value as JSON text; empty when there is no value. */
 function jsonOf(value: unknown) {
@@ -49,12 +45,10 @@ interface JsonSetterState {
   error?: string
 }
 
-export default class JsonSetter extends PureComponent<
+export class JsonEditor extends PureComponent<
   JsonSetterProps,
   JsonSetterState
 > {
-  static displayName = 'JsonSetter'
-
   private datasourceCode = ''
 
   state: JsonSetterState = {
@@ -101,28 +95,25 @@ export default class JsonSetter extends PureComponent<
   }
 
   onDialogOk = () => {
-    const { field, value, onChange, removeProp } = this.props
-    if (this.datasourceCode && this.datasourceCode != '') {
-      let edited: unknown
+    const { field, value, onChange } = this.props
+    let edited: unknown
+    if (this.datasourceCode) {
       try {
         edited = JSON.parse(this.datasourceCode)
       } catch (e) {
         this.setState({ error: e instanceof Error ? e.message : String(e) })
         return
       }
-      if (jsonOf(edited) === jsonOf(value)) {
-        // shown, not edited
-      } else if (field && isJSExpression(value)) {
-        // `onChange` would only change the literal (`mock`) of the expression
-        field.setValue(edited as never)
-      } else {
-        onChange(edited)
-      }
-      this.closeDialog()
-    } else {
-      removeProp()
-      this.closeDialog()
     }
+    if (jsonOf(edited) === jsonOf(value)) {
+      // shown, not edited
+    } else if (isJSExpression(value)) {
+      // `onChange` would only change the literal (`mock`) of the expression
+      field.setValue(edited as never)
+    } else {
+      onChange(edited)
+    }
+    this.closeDialog()
   }
 
   /**
@@ -181,3 +172,21 @@ export default class JsonSetter extends PureComponent<
     )
   }
 }
+
+export default defineSetter({
+  name: 'JsonSetter',
+  title: { type: 'i18n', 'zh-CN': 'JSON', 'en-US': 'JSON' },
+  // Any value of a schema is JSON
+  valueTypes: [
+    'array',
+    'object',
+    'string',
+    'number',
+    'boolean',
+    'i18n',
+    'JSExpression',
+    'JSFunction',
+    'JSSlot',
+  ],
+  component: (props: SetterProps) => <JsonEditor {...props} />,
+})

@@ -201,6 +201,17 @@ export class SettingPropEntry implements ISettingPropEntry {
     return state
   }
 
+  /** Whether it is the field of several nodes with different values. */
+  get isMixed(): boolean {
+    const state = this.valueState
+    if (this.type !== 'field' || state !== 1) return state === -1
+    const path = this.path.join('.')
+    const [first, ...others] = this.nodes.map(
+      (node) => node.getProp(path, false)?.code,
+    )
+    return others.some((code) => code !== first)
+  }
+
   /**
    * Get the current prop value
    */

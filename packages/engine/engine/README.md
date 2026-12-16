@@ -14,7 +14,8 @@ designer. This is the package applications and plugins use:
   workbench it is in.
 - `createIntl`, `intl`, `getLocale`, `setLocale`, `onChangeLocale`: the locale
   is the page's, not an engine's.
-- `Title`, `PopupContext`, `createSettingFieldView`: parts for setters.
+- `defineSetter` makes a setter; `Title`, `PopupContext`,
+  `createSettingFieldView` are parts for setters.
 - `version`.
 
 ```bash
@@ -124,6 +125,44 @@ ctx.workbench.get('todo')?.show()
 `ctx.canvas.setOptions()` changes the device, the locale and so on of the
 canvas, `ctx.canvas.onReady()` calls back when it has loaded, and
 `ctx.canvas.window` / `document` are those of its frame.
+
+## Setters
+
+A setter edits the value of a prop in the settings pane. Metas of components
+call it by its name: `setter: 'RatingSetter'`, or with props of its own,
+`setter: { componentName: 'RatingSetter', props: { max: 10 } }`.
+
+```tsx
+import { defineSetter } from '@cdlab996/lowcode-engine'
+import type { SetterProps } from '@cdlab996/lowcode-types'
+
+const Rating = ({
+  value,
+  onChange,
+  max = 5,
+}: SetterProps<number> & { max?: number }) => (
+  <Rate count={max} value={value} onChange={(n) => onChange(n || undefined)} />
+)
+
+export const RatingSetter = defineSetter({
+  name: 'RatingSetter',
+  title: { type: 'i18n', 'zh-CN': '评分', 'en-US': 'Rating' },
+  valueTypes: ['number'],
+  component: Rating,
+})
+
+// in a plugin
+ctx.setters.register(RatingSetter)
+```
+
+- `value` is the default while the prop has none. `onChange(undefined)` removes
+  the prop.
+- `mixed`: several nodes with different values are selected; `value` is then
+  `undefined`, and what `onChange` gets goes to all of them.
+- `compact`: there is little room, as in the row of a list.
+- `getInitialValue()` gives the `initialValue` of the meta or the setter.
+- Where a meta lists several setters, the first that `accepts` the value is
+  shown, and `valueTypes` tells what a setter can show.
 
 [`apps/designer/src/editor.ts`](../../../apps/designer/src/editor.ts) is a
 complete designer page.

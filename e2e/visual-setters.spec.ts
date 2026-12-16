@@ -667,7 +667,6 @@ function buttonIcon(runtime: Runtime) {
       setter: { componentName: 'CIconSetter', props: { library: 'antd3' } },
       name: 'shopping-cart',
       value: 'shopping-cart',
-      cleared: '',
       drawn: '.ant-btn .anticon-shopping-cart svg',
     },
     vue3: elementIcon('vant', 'VanIcon', 'name', 'cart-o', '.van-icon-cart-o'),
@@ -699,7 +698,6 @@ function elementIcon(
       type: 'JSSlot',
       value: [{ componentName: component, props: { [nameProp]: name } }],
     },
-    cleared: undefined,
     drawn: `.ant-btn ${drawn}`,
   }
 }
@@ -740,7 +738,7 @@ test.describe('Icons', () => {
     await expect(frame.locator(icon.drawn)).toBeVisible()
 
     await field.locator('.lc-icon-setter-clear').click()
-    await expect.poll(value).toEqual(icon.cleared)
+    await expect.poll(value).toBeUndefined()
     await expect(frame.locator(icon.drawn)).toHaveCount(0)
     await expect(frame.locator('.ant-btn')).toContainText('Button')
     await expectClean(page, errors)
@@ -822,7 +820,7 @@ test.describe('Icons', () => {
     await expect.poll(value).toBe('ShoppingCartOutlined')
     await expect(field.locator('.ant-input-prefix svg')).toBeVisible()
     await field.locator('.lc-icon-setter-clear').click()
-    await expect.poll(value).toBe('')
+    await expect.poll(value).toBeUndefined()
     await expectClean(page, errors)
   })
 })

@@ -4,12 +4,13 @@ import {
   SettingOutlined,
 } from '@ant-design/icons'
 import type { Engine } from '@cdlab996/lowcode-engine'
-import { EngineContext } from '@cdlab996/lowcode-engine'
+import { defineSetter, EngineContext } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type {
-  IPublicModelSettingField,
   IPublicTypeJSFunction,
+  SetterProps,
 } from '@cdlab996/lowcode-types'
+import { isJSFunction } from '@cdlab996/lowcode-utils'
 import { Button, Modal } from 'antd'
 import React, { PureComponent } from 'react'
 import './index.css'
@@ -41,16 +42,12 @@ const defaultEditorOption = {
   },
 }
 
-interface FunctionSetterProps {
-  value?: IPublicTypeJSFunction
-  field: IPublicModelSettingField
+interface FunctionSetterProps extends SetterProps<IPublicTypeJSFunction> {
   /** Template of the new function, passed to the event bind dialog. */
   template?: string
-  onChange: (value: IPublicTypeJSFunction) => void
-  removeProp: () => void
 }
 
-export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
+class FunctionSetter extends PureComponent<FunctionSetterProps> {
   static contextType = EngineContext
 
   declare context: Engine
@@ -96,7 +93,7 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
   }
 
   removeFunctionBind = () => {
-    this.props.removeProp()
+    this.props.onChange(undefined)
   }
 
   parseFunctionName = (functionString: string) => {
@@ -250,3 +247,11 @@ export default class FunctionSetter extends PureComponent<FunctionSetterProps> {
     )
   }
 }
+
+export default defineSetter({
+  name: 'FunctionSetter',
+  title: { type: 'i18n', 'zh-CN': '函数绑定', 'en-US': 'Function' },
+  valueTypes: ['JSFunction'],
+  accepts: isJSFunction,
+  component: FunctionSetter,
+})

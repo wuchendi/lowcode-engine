@@ -19,7 +19,7 @@ import {
 } from '@cdlab996/lowcode-plugin-essentials'
 import SchemaPlugin from '@cdlab996/lowcode-plugin-schema'
 import ZhEnPlugin from '@cdlab996/lowcode-plugin-zh-en'
-import Setters from '@cdlab996/lowcode-setters'
+import { SettersPlugin } from '@cdlab996/lowcode-setters'
 import type { Plugin } from '@cdlab996/lowcode-types'
 import { intl } from '@/locale'
 import { projectPlugins } from '@/project'
@@ -126,5 +126,5 @@ export const plugins: Plugin[] = [
   // Action buttons (save, export, import, reset, preview)
   projectPlugins.actions,
 
-  Setters.plugin,
+  SettersPlugin,
 ]

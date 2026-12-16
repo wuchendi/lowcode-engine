@@ -1,7 +1,7 @@
 import { PlusOutlined, SearchOutlined } from '@ant-design/icons'
 import type { Engine } from '@cdlab996/lowcode-engine'
-import { EngineContext } from '@cdlab996/lowcode-engine'
-import type { IPublicTypeI18nMap } from '@cdlab996/lowcode-types'
+import { defineSetter, EngineContext } from '@cdlab996/lowcode-engine'
+import type { IPublicTypeI18nMap, SetterProps } from '@cdlab996/lowcode-types'
 import { Button, Input, Popover } from 'antd'
 import React, { Component } from 'react'
 import './index.css'
@@ -34,11 +34,7 @@ interface I18nValue {
 /** Prop value: `{ type: 'i18n', key, [langKey]: text }`. */
 type I18nPropValue = { type: 'i18n'; key?: string } & Record<string, string>
 
-interface I18nSetterProps {
-  value?: I18nPropValue
-  /** `undefined` when cleared. */
-  onChange: (value: I18nPropValue | undefined) => void
-}
+type I18nSetterProps = SetterProps<I18nPropValue>
 
 interface I18nSetterState {
   isShowSearchPopUp: boolean
@@ -344,4 +340,8 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
   }
 }
 
-export default I18nSetter
+export default defineSetter({
+  name: 'I18nSetter',
+  valueTypes: ['i18n'],
+  component: I18nSetter,
+})

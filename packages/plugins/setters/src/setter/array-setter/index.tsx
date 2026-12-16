@@ -2,6 +2,7 @@ import { DeleteOutlined, EditOutlined, HolderOutlined } from '@ant-design/icons'
 import type { Engine } from '@cdlab996/lowcode-engine'
 import {
   createSettingFieldView,
+  defineSetter,
   EngineContext,
   PopupContext,
   Title,
@@ -12,6 +13,7 @@ import type {
   IPublicTypeSetterConfig,
   IPublicTypeSetterType,
   IPublicTypeSettingsPopup,
+  SetterProps,
 } from '@cdlab996/lowcode-types'
 import {
   isJSExpression,
@@ -24,7 +26,7 @@ import { Component, Fragment } from 'react'
 import Sortable from './sortable'
 import './style.css'
 import { intl } from '../../locale'
-import { clone, isList, kindOf } from '../../value'
+import { clone, isList, isLiteral, kindOf } from '../../value'
 import JsonFallback from '../json-setter/fallback'
 
 interface ArraySetterState {
@@ -71,9 +73,7 @@ function onItemChange(
   }
 }
 
-interface ArraySetterProps {
-  value: any[]
-  field: IPublicModelSettingField
+interface ArraySetterProps extends SetterProps<any[]> {
   itemSetter?: IPublicTypeSetterType
   /**
    * Key of the child records: every record gets a field of that name, edited
@@ -81,10 +81,7 @@ interface ArraySetterProps {
    */
   childrenKey?: string
   columns?: IPublicTypeFieldConfig[]
-  multiValue?: boolean
   hideDescription?: boolean
-  onChange?: (values: any[]) => void
-  removeProp?: () => void
   extraProps?: {
     renderFooter?: (
       options: ArraySetterProps & { onAdd: (val?: {}) => void },
@@ -142,31 +139,21 @@ function withChildren({
   }
 }
 
-/** Setters of plain values: they cannot show an object or an expression. */
-const LITERAL_SETTERS = [
-  'StringSetter',
-  'TextAreaSetter',
-  'NumberSetter',
-  'BoolSetter',
-  'ColorSetter',
-]
-
 /** Whether the item setter cannot show an item (ObjectSetter tells itself). */
 function needsJson(
   itemSetter: IPublicTypeSetterType | undefined,
   item: unknown,
-  { config }: Engine,
+  { config, setters }: Engine,
 ) {
   const name = isSetterConfig(itemSetter)
     ? itemSetter.componentName
     : itemSetter
   const kind = kindOf(item)
   if (
-    !LITERAL_SETTERS.includes(name as string) ||
+    typeof name !== 'string' ||
+    !isLiteral(setters.get(name)?.valueTypes) ||
     kind === undefined ||
-    kind === 'string' ||
-    kind === 'number' ||
-    kind === 'boolean'
+    isLiteral([kind])
   ) {
     return false
   }
@@ -217,7 +204,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
   }
 
   onSort(sortedIds: Array<string | number>) {
-    const { onChange, value: oldValues } = this.props
+    const { onChange, value: oldValues = [] } = this.props
     const { items } = this.state
     const values: any[] = []
     const newItems: IPublicModelSettingField[] = []
@@ -228,7 +215,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
       newItems[index].setKey(index)
     })
     this.setState({ items: newItems })
-    onChange?.(values)
+    onChange(values)
   }
 
   onAdd(newValue?: { [key: string]: any }) {
@@ -240,7 +227,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
         ? initialValue(field)
         : clone(initialValue)
     this.scrollToLast = true
-    onChange?.([...(value || []), defaultValue])
+    onChange([...(value || []), defaultValue])
   }
 
   onRemove(removed: IPublicModelSettingField) {
@@ -257,7 +244,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
     const pureValues = values.map((item: any) =>
       isPlainObject(item) ? { ...item } : item,
     )
-    onChange?.(pureValues)
+    onChange(pureValues)
   }
 
   componentDidUpdate(_: ArraySetterProps, prevState: ArraySetterState) {
@@ -302,8 +289,8 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
                 key={field.id}
                 scrollIntoView={scrollToLast && index === lastIndex}
                 field={field}
-                value={value[index]}
-                asJson={needsJson(itemSetter, value[index], this.context)}
+                value={value?.[index]}
+                asJson={needsJson(itemSetter, value?.[index], this.context)}
                 onRemove={this.onRemove.bind(this, field)}
               />
             ))}
@@ -311,7 +298,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
         </div>
       ) : (
         <div className="lc-setter-list-notice">
-          {this.props.multiValue ? (
+          {this.props.mixed ? (
             <Alert type="warning" title={intl('ArrayMultiValue')} />
           ) : (
             <Alert type="info" title={intl('ArrayEmpty')} />
@@ -399,17 +386,8 @@ class ArrayItem extends Component<{
   }
 }
 
-class TableSetter extends ListSetter {
-  // todo:
-  // forceInline = 1
-  // has more actions
-}
-
-export default class ArraySetter extends Component<
-  Omit<ArraySetterProps, 'columns'> & {
-    mode?: 'popup' | 'list'
-    forceInline?: boolean
-  }
+class ArraySetter extends Component<
+  Omit<ArraySetterProps, 'columns'> & { mode?: 'popup' | 'list' }
 > {
   static contextType = PopupContext
 
@@ -426,16 +404,15 @@ export default class ArraySetter extends Component<
   }
 
   render() {
-    const { mode, forceInline, ...props } = this.props
-    const { field, value, onChange, removeProp } = props
+    const { mode, ...props } = this.props
+    const { field, value, onChange, compact } = props
     if (!isList(value)) {
       return (
         <JsonFallback
-          inline={!!forceInline}
+          inline={!!compact}
           field={field}
           value={value}
           onChange={onChange as (value: unknown) => void}
-          removeProp={removeProp}
         />
       )
     }
@@ -448,7 +425,7 @@ export default class ArraySetter extends Component<
       )
       .slice(0, 4)
 
-    if (mode === 'popup' || forceInline) {
+    if (mode === 'popup' || compact) {
       const title = (
         <Fragment>
           {intl('EditPrefix')}
@@ -469,18 +446,18 @@ export default class ArraySetter extends Component<
       const { pipe } = this
 
       pipe.send(
-        <TableSetter key={field.id} {...props} columns={columns} />,
+        <ListSetter key={field.id} {...props} columns={columns} />,
         title,
       )
       return (
         <Button
-          type={forceInline ? 'default' : 'primary'}
+          type={compact ? 'default' : 'primary'}
           icon={<EditOutlined />}
           onClick={(e) => {
             pipe.show(e.target as Element, field.id)
           }}
         >
-          {forceInline ? title : intl('EditArray')}
+          {compact ? title : intl('EditArray')}
         </Button>
       )
     } else {
@@ -488,3 +465,13 @@ export default class ArraySetter extends Component<
     }
   }
 }
+
+export default defineSetter({
+  name: 'ArraySetter',
+  title: { type: 'i18n', 'zh-CN': '列表', 'en-US': 'List' },
+  valueTypes: ['array'],
+  accepts: isList,
+  initialValue: [],
+  recommend: true,
+  component: ArraySetter,
+})

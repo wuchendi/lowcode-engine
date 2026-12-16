@@ -9,8 +9,10 @@ import { observer } from '@cdlab996/lowcode-shared/react'
 import type {
   IPublicApiSetters,
   IPublicTypeCustomView,
+  SetterProps,
 } from '@cdlab996/lowcode-types'
 import {
+  cloneDeep,
   createContent,
   isSetterConfig,
   isSettingField,
@@ -84,121 +86,93 @@ class SettingFieldView extends Component<SettingFieldViewProps> {
     return true
   }
 
-  get setterInfo(): {
-    setterProps: any
-    initialValue: any
-    setterType: any
-  } {
-    const { extraProps, componentMeta } = this.field
-    const { defaultValue } = extraProps
+  /** The setter of the field, what the meta gives it and its default. */
+  get setterInfo() {
+    const { extraProps, componentMeta, setter } = this.field
+    const { defaultValue, supportVariable } = extraProps
+    const shellField = this.field.internalToShellField()
 
-    const { setter } = this.field
-    // the setter's props: a config, a function of the field, or MixedSetter's
-    let setterProps: Record<string, any> = {}
-    let setterType: any
-    let initialValue: any = null
+    let type: string | IPublicTypeCustomView | undefined
+    let props: Record<string, unknown> = {}
+    let initialValue: unknown
 
     if (Array.isArray(setter)) {
-      setterType = 'MixedSetter'
-      setterProps = {
-        setters: setter,
-      }
+      type = 'MixedSetter'
+      props = { setters: setter }
     } else if (isSetterConfig(setter)) {
-      setterType = setter.componentName
-      if (setter.props) {
-        // a copy: the props belong to the meta
-        setterProps = {
-          ...(typeof setter.props === 'function'
-            ? setter.props(this.field.internalToShellField())
-            : setter.props),
-        }
+      type = setter.componentName
+      // a copy: the props belong to the meta
+      props = {
+        ...(typeof setter.props === 'function'
+          ? setter.props(shellField)
+          : setter.props),
       }
-      if (setter.initialValue != null) {
-        initialValue = setter.initialValue
-      }
+      initialValue = setter.initialValue
     } else if (setter) {
-      setterType = setter
+      type = setter
     }
 
-    if (defaultValue != null && !('defaultValue' in setterProps)) {
-      setterProps.defaultValue = defaultValue
-      if (initialValue == null) {
-        initialValue = defaultValue
-      }
-    }
-
-    if (this.field.valueState === -1) {
-      setterProps.multiValue = true
-      if (!('placeholder' in setterProps)) {
-        setterProps.placeholder = intl('Multiple Value')
-      }
+    if (defaultValue != null && !('defaultValue' in props)) {
+      props.defaultValue = defaultValue
+      initialValue ??= defaultValue
     }
 
     // Adjust depending on whether variable binding is supported
-    const supportVariable = this.field.extraProps?.supportVariable
     // supportVariableGlobally only applies to standard components; vc must be configured separately
     const supportVariableGlobally =
       this.field.designer!.config.get('supportVariableGlobally', false) &&
       isStandardComponent(componentMeta)
-    const isUseVariableSetter = shouldUseVariableSetter(
-      supportVariable,
-      supportVariableGlobally,
-    )
-    if (isUseVariableSetter === false) {
-      return {
-        setterProps,
-        initialValue,
-        setterType,
-      }
-    }
-
-    if (setterType === 'MixedSetter') {
-      // VariableSetter is not used on its own
-      if (
-        Array.isArray(setterProps.setters) &&
-        !setterProps.setters.includes('VariableSetter')
+    if (shouldUseVariableSetter(supportVariable, supportVariableGlobally)) {
+      if (type !== 'MixedSetter') {
+        type = 'MixedSetter'
+        props = { setters: [setter, 'VariableSetter'] }
+      } else if (
+        Array.isArray(props.setters) &&
+        !props.setters.includes('VariableSetter')
       ) {
-        setterProps.setters = [...setterProps.setters, 'VariableSetter']
-      }
-    } else {
-      setterType = 'MixedSetter'
-      setterProps = {
-        setters: [setter, 'VariableSetter'],
+        // VariableSetter is not used on its own
+        props.setters = [...props.setters, 'VariableSetter']
       }
     }
-    return {
-      setterProps,
-      initialValue,
-      setterType,
-    }
+    return { type, props, initialValue }
   }
 
-  /** What the setter shows: the default while there is no value. */
-  get value() {
-    if (this.field.valueState === -1) return null
-    const value = this.field.getValue()
-    return value === undefined ? this.field.getDefaultValue() : value
+  /** What every setter gets, whatever the meta gives it. */
+  private setterProps(
+    isMixed: boolean,
+    initialValue: unknown,
+  ): SetterProps<any> & { key: string } {
+    const { field } = this
+    const { forceInline, onChange } = field.extraProps
+    const shellField = field.internalToShellField()
+    const value = isMixed ? undefined : field.getValue()
+    return {
+      key: field.id,
+      field: shellField,
+      value: value === undefined && !isMixed ? field.getDefaultValue() : value,
+      ...(isMixed && { mixed: true }),
+      ...(forceInline && { compact: forceInline > 2 ? 'cell' : 'row' }),
+      onChange(value) {
+        field.setValue(value, true)
+        onChange?.(value, shellField)
+      },
+      getInitialValue: () =>
+        typeof initialValue === 'function'
+          ? initialValue(shellField)
+          : cloneDeep(initialValue),
+    }
   }
 
   render() {
-    const field = this.field
+    const { field, stageName } = this
     const { extraProps } = field
-    const visible = this.visible
 
-    if (!visible) {
+    if (!this.visible) {
       return null
     }
 
-    const {
-      setterProps = {},
-      setterType,
-      initialValue = null,
-    } = this.setterInfo
-
-    const value = this.value
-
-    let onChangeAPI = extraProps?.onChange
-    let stageName = this.stageName
+    const { type, props, initialValue } = this.setterInfo
+    const { isMixed } = field
 
     return createField(
       {
@@ -217,36 +191,17 @@ class SettingFieldView extends Component<SettingFieldViewProps> {
         ...extraProps,
       },
       !stageName &&
-        this.setters?.createSetterContent(setterType, {
-          ...shallowIntl(setterProps),
-          forceInline: extraProps.forceInline,
-          key: field.id,
-          // === injection
-          selected: field.top?.getNode()?.internalToShellNode(),
-          field: field.internalToShellField(),
-          // === IO
-          value, // reaction point
-          initialValue,
-          onChange: (value: any) => {
-            field.setValue(value, true)
-            if (onChangeAPI) onChangeAPI(value, field.internalToShellField())
-          },
-          onInitial: () => {
-            if (initialValue == null) {
-              return
-            }
-            const value =
-              typeof initialValue === 'function'
-                ? initialValue(field.internalToShellField())
-                : initialValue
-            field.setValue(value, true)
-          },
-
-          removeProp: () => {
-            if (field.name) {
-              field.parent.clearPropValue(field.name)
-            }
-          },
+        type &&
+        this.setters?.render(type, {
+          ...(isMixed && { placeholder: intl('Multiple Value') }),
+          ...shallowIntl(props),
+          ...this.setterProps(
+            isMixed,
+            initialValue ??
+              (typeof type === 'string'
+                ? this.setters?.get(type)?.initialValue
+                : undefined),
+          ),
         }),
       extraProps.forceInline ? 'plain' : extraProps.display,
     )

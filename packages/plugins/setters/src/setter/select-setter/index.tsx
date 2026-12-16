@@ -1,23 +1,18 @@
+import { defineSetter } from '@cdlab996/lowcode-engine'
+import type { SetterProps } from '@cdlab996/lowcode-types'
 import { Select } from 'antd'
-import React, { PureComponent } from 'react'
+import React from 'react'
 import { intl } from '../../locale'
 
-interface SelectSetterProps {
-  onChange: (value: unknown) => void
-  value?: any
+interface SelectSetterProps extends SetterProps {
   mode?: 'single' | 'multiple' | 'tag'
-  defaultValue?: any
-  options: any[]
+  options?: any[]
   /**
    * Whether the dropdown is searchable
    */
   showSearch?: boolean
   // Whether the value can be cleared
   hasClear?: boolean
-}
-
-interface SelectSetterState {
-  setterValue: string | null
 }
 
 const formateOptions = (options: any[]) => {
@@ -44,37 +39,25 @@ const formateOptions = (options: any[]) => {
   })
 }
 
-export default class SelectSetter extends PureComponent<
-  SelectSetterProps,
-  SelectSetterState
-> {
-  static defaultProps = {
-    placeholder: intl('SelectPlaceholder'),
-    options: [{ label: '-', value: '' }],
-    defaultValue: null as any,
-    onChange: () => undefined as any,
-  }
+const SelectSetter = ({
+  value,
+  onChange,
+  mode,
+  options = [{ label: '-', value: '' }],
+  placeholder = intl('SelectPlaceholder'),
+  showSearch,
+  hasClear,
+}: SelectSetterProps) => (
+  <Select
+    value={value}
+    placeholder={placeholder}
+    options={formateOptions(options)}
+    mode={mode === 'single' ? undefined : mode === 'tag' ? 'tags' : mode}
+    onChange={(val) => onChange(val)}
+    style={{ width: '100%' }}
+    showSearch={showSearch}
+    allowClear={hasClear}
+  />
+)
 
-  static displayName = 'SelectSetter'
-
-  state: SelectSetterState = {
-    setterValue: null,
-  }
-
-  render() {
-    const { options, onChange, mode, value, showSearch, hasClear } = this.props
-    return (
-      <Select
-        value={value}
-        options={formateOptions(options)}
-        mode={mode === 'single' ? undefined : mode === 'tag' ? 'tags' : mode}
-        onChange={(val) => {
-          onChange && onChange(val)
-        }}
-        style={{ width: '100%' }}
-        showSearch={showSearch}
-        allowClear={hasClear}
-      />
-    )
-  }
-}
+export default defineSetter({ name: 'SelectSetter', component: SelectSetter })

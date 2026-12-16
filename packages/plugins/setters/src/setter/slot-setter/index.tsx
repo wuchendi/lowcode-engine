@@ -1,8 +1,6 @@
 import { CloseOutlined } from '@ant-design/icons'
-import type {
-  IPublicModelSettingField,
-  IPublicTypeJSSlot,
-} from '@cdlab996/lowcode-types'
+import { defineSetter } from '@cdlab996/lowcode-engine'
+import type { IPublicTypeJSSlot, SetterProps } from '@cdlab996/lowcode-types'
 import { isJSSlot } from '@cdlab996/lowcode-utils'
 import { Button, Input, Select, Space, Switch } from 'antd'
 import React, { Component } from 'react'
@@ -25,20 +23,16 @@ type SlotValue =
     })
   | null
 
-export default class SlotSetter extends Component<{
-  field?: IPublicModelSettingField
-  value?: SlotValue
-  defaultValue?: SlotValue
+interface SlotSetterProps extends SetterProps<SlotValue> {
   checkedText?: string
   unCheckedText?: string
   hideParams?: boolean
-  /** `undefined`, or `null` over a default slot, when turned off. */
-  onChange?: (value: SlotValue | undefined) => void
-  onInitial?: () => void
   // Whether slot params can be set
   supportParams?: boolean
-  templates: Template[]
-}> {
+  templates?: Template[]
+}
+
+class SlotSetter extends Component<SlotSetterProps> {
   onChangeSwitch = (checked: boolean) => {
     if (checked) {
       this.handleInitial()
@@ -50,28 +44,17 @@ export default class SlotSetter extends Component<{
   /** Nothing in the slot; `null` where nothing means the default. */
   private turnOff = () => {
     const { field, onChange } = this.props
-    onChange?.(isJSSlot(field?.getDefaultValue()) ? null : undefined)
+    onChange(isJSSlot(field.getDefaultValue()) ? null : undefined)
   }
 
   private handleInitial = () => {
-    const { onChange, onInitial } = this.props
-    if (onInitial) {
-      onInitial()
-      return
-    }
-    if (!onChange) {
-      return
-    }
-
-    onChange({
-      type: 'JSSlot',
-      value: null,
-    })
+    const { onChange, getInitialValue } = this.props
+    onChange(getInitialValue())
   }
 
   // Template select handler
   private onTemplateChange = (value: unknown) => {
-    const { onChange, templates } = this.props
+    const { onChange, templates = [] } = this.props
     if (value === 'jsslot') {
       this.handleInitial()
     } else if (value === 'disable') {
@@ -79,12 +62,11 @@ export default class SlotSetter extends Component<{
     } else {
       const template = templates.find((item) => item.value === value)
       if (template) {
-        onChange &&
-          onChange({
-            type: 'JSSlot',
-            ...template.content,
-            name: template.value,
-          })
+        onChange({
+          type: 'JSSlot',
+          ...template.content,
+          name: template.value,
+        })
       }
     }
   }
@@ -157,21 +139,19 @@ export default class SlotSetter extends Component<{
               onChange={(e) => {
                 const val = e.target.value.trim()
                 const params = val ? val.split(/ *, */) : []
-                onChange &&
-                  onChange({
-                    ...value,
-                    params: params.length == 0 ? [''] : params,
-                  })
+                onChange({
+                  ...value,
+                  params: params.length == 0 ? [''] : params,
+                })
               }}
             />
             <Button
               icon={<CloseOutlined />}
               onClick={() => {
-                onChange &&
-                  onChange({
-                    ...value,
-                    params: [''],
-                  })
+                onChange({
+                  ...value,
+                  params: [''],
+                })
               }}
             />
           </Space.Compact>
@@ -180,12 +160,11 @@ export default class SlotSetter extends Component<{
             className="lc-slot-params"
             type="primary"
             onClick={() => {
-              onChange &&
-                onChange({
-                  type: 'JSSlot',
-                  ...value,
-                  params: [],
-                })
+              onChange({
+                type: 'JSSlot',
+                ...value,
+                params: [],
+              })
             }}
           >
             {intl('AddSlotParams')}
@@ -195,3 +174,14 @@ export default class SlotSetter extends Component<{
     )
   }
 }
+
+export default defineSetter({
+  name: 'SlotSetter',
+  title: { type: 'i18n', 'zh-CN': '插槽输入', 'en-US': 'Slot Setter' },
+  valueTypes: ['JSSlot'],
+  accepts: isJSSlot,
+  initialValue: (_field, value): SlotValue =>
+    isJSSlot(value) ? value : { type: 'JSSlot', value: value as never },
+  recommend: true,
+  component: SlotSetter,
+})

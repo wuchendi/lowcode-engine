@@ -45,9 +45,7 @@ export async function injectPlugins(
     definePlugin({
       name: 'injectedSetters',
       setup(ctx) {
-        for (const { module } of setters) {
-          ctx.setters.registerSetter(module.displayName, module)
-        }
+        ctx.setters.register(setters.map(({ module }) => module))
         if (resources.length > 0 || setters.length > 0) {
           notifyInjected('injectedPlugins', [
             ...resources.map((item): ['designerPlugin', string] => [

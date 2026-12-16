@@ -14,7 +14,10 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
   const React = await import('react')
   const { engineMock } = await import('./engine-mock')
   return {
-    ...engineMock({ config: { get: () => false } }),
+    ...engineMock({
+      config: { get: () => false },
+      setters: { get() {} },
+    }),
     PopupContext: React.createContext({
       create: () => ({ send() {}, show() {}, close() {} }),
     }),
@@ -27,7 +30,7 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
         key: field.id,
         field,
         value: field.getValue(),
-        forceInline: field.config.forceInline,
+        compact: field.config.forceInline ? 'row' : undefined,
         onChange: field.setValue,
       })
     },
@@ -41,8 +44,8 @@ const { default: ArraySetter } = await import('../src/setter/array-setter')
 const { default: ObjectSetter } = await import('../src/setter/object-setter')
 
 Object.assign(setters, {
-  ArraySetter,
-  ObjectSetter,
+  ArraySetter: ArraySetter.component,
+  ObjectSetter: ObjectSetter.component,
   StringSetter: ({ value, onChange }: any) =>
     React.createElement('input', {
       ref: (input: any) => {
@@ -118,7 +121,7 @@ let list: any
 
 function render() {
   root.render(
-    React.createElement(ArraySetter as any, {
+    React.createElement(ArraySetter.component as any, {
       field: list,
       value: store,
       itemSetter,

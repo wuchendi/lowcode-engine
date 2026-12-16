@@ -1,6 +1,7 @@
 import { EditOutlined } from '@ant-design/icons'
 import {
   createSettingFieldView,
+  defineSetter,
   PopupContext,
   Title,
 } from '@cdlab996/lowcode-engine'
@@ -12,6 +13,7 @@ import type {
   IPublicTypeSetterType,
   IPublicTypeSettingsPopup,
   IPublicTypeTitleContent,
+  SetterProps,
 } from '@cdlab996/lowcode-types'
 import { isI18nData, isSetterConfig } from '@cdlab996/lowcode-utils'
 import { Button } from 'antd'
@@ -26,42 +28,30 @@ import JsonFallback from '../json-setter/fallback'
 type ObjectDescriptor =
   string | ((field: IPublicModelSettingField) => IPublicTypeTitleContent)
 
-export default class ObjectSetter extends Component<{
-  field: IPublicModelSettingField
-  value?: unknown
+interface ObjectSetterProps extends SetterProps {
   descriptor?: ObjectDescriptor
   config: ObjectSetterConfig
   mode?: 'popup' | 'form'
-  // 1: in tablerow  2: in listrow 3: in column-cell
-  forceInline?: number
-  onChange?: (value: unknown) => void
-  removeProp?: () => void
-}> {
+}
+
+class ObjectSetter extends Component<ObjectSetterProps> {
   render() {
-    const { mode, forceInline = 0, onChange, removeProp, ...props } = this.props
-    const { field, value } = props
+    const { mode, compact, onChange, field, value, descriptor, config } =
+      this.props
     if (!isRecord(value)) {
       return (
         <JsonFallback
-          inline={!!forceInline}
+          inline={!!compact}
           field={field}
           value={value}
           onChange={onChange}
-          removeProp={removeProp}
         />
       )
     }
-    if (forceInline || mode === 'popup') {
-      if (forceInline > 2 || mode === 'popup') {
-        // popup
-        return <RowSetter {...props} primaryButton={!forceInline} />
-      } else {
-        return <RowSetter columns={forceInline > 1 ? 2 : 4} {...props} />
-      }
-    } else {
-      // form
-      return <FormSetter {...props} />
-    }
+    const props = { field, value, descriptor, config }
+    if (compact === 'cell' || mode === 'popup') return <RowSetter {...props} />
+    if (compact) return <RowSetter columns={4} {...props} />
+    return <FormSetter field={field} config={config} />
   }
 }
 
@@ -78,7 +68,6 @@ interface RowSetterProps {
   descriptor?: ObjectDescriptor
   config: ObjectSetterConfig
   columns?: number
-  primaryButton?: boolean
 }
 
 interface RowSetterState {
@@ -299,3 +288,13 @@ class FormSetter extends Component<FormSetterProps> {
     )
   }
 }
+
+export default defineSetter({
+  name: 'ObjectSetter',
+  title: { type: 'i18n', 'zh-CN': '对象', 'en-US': 'Object' },
+  valueTypes: ['object'],
+  accepts: isRecord,
+  initialValue: {},
+  recommend: true,
+  component: ObjectSetter,
+})

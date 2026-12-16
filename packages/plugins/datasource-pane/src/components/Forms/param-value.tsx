@@ -284,21 +284,12 @@ class ParamValueComp extends PureComponent<ParamValueProps, ParamValueState> {
         {type === 'expression' && (
           <span className={generateClassName('universal-value-json')}>
             <EditorContext.Consumer>
-              {({ setters }) => {
-                const ExpressionSetter = setters?.getSetter('ExpressionSetter')
-                  ?.component as React.ComponentType<any>
-                if (!ExpressionSetter) return null
-                return (
-                  <ExpressionSetter
-                    className={generateClassName('universal-value-expression')}
-                    onChange={this.handleChange}
-                    field={{
-                      setters,
-                    }}
-                    value={value}
-                  />
-                )
-              }}
+              {({ setters }) =>
+                setters?.render('ExpressionSetter', {
+                  onChange: this.handleChange,
+                  value,
+                })
+              }
             </EditorContext.Consumer>
           </span>
         )}

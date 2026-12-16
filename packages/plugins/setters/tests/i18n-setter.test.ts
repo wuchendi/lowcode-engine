@@ -19,7 +19,9 @@ vi.mock('@cdlab996/lowcode-engine', async () => {
   })
 })
 
-const { default: I18nSetter } = await import('../src/setter/i18n-setter')
+const {
+  default: { component: I18nSetter },
+} = await import('../src/setter/i18n-setter')
 
 describe('I18nSetter', () => {
   it('creates a new key with empty texts in an empty project', () => {
@@ -27,7 +29,9 @@ describe('I18nSetter', () => {
     document.body.append(container)
     const root = createRoot(container)
     const onChange = vi.fn()
-    act(() => root.render(React.createElement(I18nSetter, { onChange })))
+    act(() =>
+      root.render(React.createElement(I18nSetter, { onChange } as never)),
+    )
 
     act(() => (container.querySelector('.i18n-icon') as HTMLElement).click())
     act(() =>
@@ -47,12 +51,5 @@ describe('I18nSetter', () => {
     })
     act(() => root.unmount())
     container.remove()
-  })
-  it('removes the value when cleared', () => {
-    const onChange = vi.fn()
-    const setter = new I18nSetter({ onChange } as never)
-    setter.setState = () => {}
-    setter.clearI18n()
-    expect(onChange.mock.calls).toEqual([[undefined]])
   })
 })

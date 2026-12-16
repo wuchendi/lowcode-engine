@@ -1,23 +1,19 @@
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import { defineSetter } from '@cdlab996/lowcode-engine'
+import type { SetterProps } from '@cdlab996/lowcode-types'
 import * as React from 'react'
 import InputNumber from '../../components/input-number'
 import { useInputValue } from '../../input-value'
 import { cleared } from '../../value'
 
-interface NumberSetterProps {
-  field?: IPublicModelSettingField
-  value?: number
+interface NumberSetterProps extends SetterProps<number> {
   min?: number
   max?: number
   step?: number | string
   units?: string
-  placeholder?: string
-  /** `undefined` when cleared. */
-  onChange: (val: number | undefined) => void
   precision?: number
 }
 
-export default function NumberSetter(props: NumberSetterProps) {
+function NumberSetter(props: NumberSetterProps) {
   const {
     field,
     onChange,
@@ -46,4 +42,9 @@ export default function NumberSetter(props: NumberSetterProps) {
     />
   )
 }
-NumberSetter.displayName = 'NumberSetter'
+
+export default defineSetter({
+  name: 'NumberSetter',
+  valueTypes: ['number'],
+  component: NumberSetter,
+})

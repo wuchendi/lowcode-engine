@@ -1,4 +1,7 @@
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import type {
+  IPublicModelSettingField,
+  SetterValueType,
+} from '@cdlab996/lowcode-types'
 import {
   isI18nData,
   isJSExpression,
@@ -7,20 +10,8 @@ import {
   isPlainObject,
 } from '@cdlab996/lowcode-utils'
 
-/** What a setter can hold (`valueType` of its registration). */
-export type ValueKind =
-  | 'JSExpression'
-  | 'JSFunction'
-  | 'JSSlot'
-  | 'i18n'
-  | 'array'
-  | 'object'
-  | 'string'
-  | 'number'
-  | 'boolean'
-
 /** The kind of a schema value; undefined when there is none. */
-export function kindOf(value: unknown): ValueKind | undefined {
+export function kindOf(value: unknown): SetterValueType | undefined {
   if (value == null) return undefined
   if (isJSExpression(value)) return 'JSExpression'
   if (isJSFunction(value)) return 'JSFunction'
@@ -33,6 +24,12 @@ export function kindOf(value: unknown): ValueKind | undefined {
     ? type
     : undefined
 }
+
+const LITERALS: unknown[] = ['string', 'number', 'boolean']
+
+/** Whether a setter edits nothing but texts, numbers or booleans. */
+export const isLiteral = (types?: unknown[]) =>
+  !!types?.length && types.every((type) => LITERALS.includes(type))
 
 /** What the settings pane shows for a field: the default without a value. */
 export function shownValue(field: IPublicModelSettingField) {
@@ -53,11 +50,15 @@ export const isRecord = (value: unknown) =>
  * list, where an item keeps its place.
  */
 export function cleared<T>(
-  field: Pick<IPublicModelSettingField, 'name'> | undefined,
+  field: Pick<IPublicModelSettingField, 'name'>,
   empty: T,
 ): T | undefined {
-  return /(^|\.)\d+$/.test(String(field?.name)) ? empty : undefined
+  return /(^|\.)\d+$/.test(String(field.name)) ? empty : undefined
 }
+
+/** What a cleared field holds where a default must not come back. */
+export const emptied = (field: IPublicModelSettingField) =>
+  field.getDefaultValue() == null ? cleared(field, '') : ''
 
 /** A deep copy of plain data; anything else is kept as it is. */
 export function clone<T>(value: T): T {

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 
+import type { Setter } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import * as React from 'react'
 import { act } from 'react'
@@ -9,7 +10,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import CustomIcon from '../src/components/custom-icon'
 import BoolSetter from '../src/setter/bool-setter'
-import JsonSetter from '../src/setter/json-setter'
+import { JsonEditor } from '../src/setter/json-setter'
 import NumberSetter from '../src/setter/number-setter'
 import RadioGroupSetter from '../src/setter/radiogroup-setter'
 import SelectSetter from '../src/setter/select-setter'
@@ -17,6 +18,7 @@ import SlotSetter from '../src/setter/slot-setter'
 import StringSetter from '../src/setter/string-setter'
 import StyleSetter from '../src/setter/style-setter'
 import TextAreaSetter from '../src/setter/textarea-setter'
+import { fieldOf } from './engine-mock'
 
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const { engineMock } = await import('./engine-mock')
@@ -27,12 +29,23 @@ let container: HTMLDivElement | undefined
 
 let root: Root | undefined
 
-function render(type: React.ComponentType<any>, props: object) {
+function render(
+  type: React.ComponentType<any> | Setter,
+  props: Record<string, unknown>,
+) {
   container = document.createElement('div')
   document.body.appendChild(container)
   root = createRoot(container)
   act(() => {
-    root!.render(React.createElement(type, props))
+    root!.render(
+      'component' in type
+        ? React.createElement(type.component, {
+            field: fieldOf(props.value),
+            ...type.defaultProps,
+            ...props,
+          })
+        : React.createElement(type, props),
+    )
   })
   return container
 }
@@ -48,6 +61,17 @@ afterEach(() => {
 })
 
 describe('setters', () => {
+  // First: the symbols are added once, and go with the body of a test
+  it('CustomIcon draws a bundled symbol without loading a script', () => {
+    const root = render(CustomIcon, { type: 'icon-yinying' })
+    expect(document.querySelector('script')).toBeNull()
+    const use = root.querySelector('svg use')!
+    expect(use.getAttribute('xlink:href') ?? use.getAttribute('href')).toBe(
+      '#icon-yinying',
+    )
+    expect(document.getElementById('icon-yinying')?.tagName).toBe('symbol')
+  })
+
   it('StringSetter shows and changes the value', () => {
     const onChange = vi.fn()
     const input = render(StringSetter, { value: 'a', onChange }).querySelector(
@@ -94,11 +118,11 @@ describe('setters', () => {
   ] as const)(
     '%s removes the value when cleared, not from a list',
     (_, type, value, next, empty) => {
-      const clear = (field: object, shown: unknown = value) => {
+      const clear = (name: string | number, shown: unknown = value) => {
         const onChange = vi.fn()
         const input = render(type, {
           value: shown,
-          field: { ...field, getValue: () => shown },
+          field: fieldOf(shown, name),
           onChange,
         }).querySelector('input, textarea')!
         // A text input has no change event without one
@@ -107,11 +131,11 @@ describe('setters', () => {
         unmount()
         return onChange.mock.lastCall
       }
-      expect(clear({ name: 'title' })).toEqual([undefined])
-      expect(clear({ name: 'size1' })).toEqual([undefined])
-      expect(clear({ name: '0' })).toEqual([empty])
-      expect(clear({ name: 1 })).toEqual([empty])
-      expect(clear({ name: '___loopArgs___.0' })).toEqual([empty])
+      expect(clear('title')).toEqual([undefined])
+      expect(clear('size1')).toEqual([undefined])
+      expect(clear('0')).toEqual([empty])
+      expect(clear(1)).toEqual([empty])
+      expect(clear('___loopArgs___.0')).toEqual([empty])
       // A null of the page shows as no value
       const input = render(type, { value: null, onChange() {} }).querySelector(
         'input, textarea',
@@ -146,29 +170,32 @@ describe('setters', () => {
 
   it('JsonSetter keeps a null, and removes the value without text', () => {
     const onChange = vi.fn()
-    const removeProp = vi.fn()
-    const setter = new JsonSetter({ value: { a: null }, onChange, removeProp })
+    const setter = new JsonEditor({
+      value: { a: null },
+      onChange,
+      field: fieldOf() as never,
+    })
     setter.setState = () => {}
     for (const code of ['null', '{ "a": null, "b": 1 }', '']) {
       setter.updateCode(code)
       setter.onDialogOk()
     }
-    expect(onChange.mock.calls).toEqual([[null], [{ a: null, b: 1 }]])
-    expect(removeProp).toHaveBeenCalledOnce()
+    expect(onChange.mock.calls).toEqual([
+      [null],
+      [{ a: null, b: 1 }],
+      [undefined],
+    ])
   })
 
   it('StyleSetter removes a cleared key and keeps the nulls of the page', () => {
     const onChange = vi.fn()
-    const setter = new StyleSetter({
-      value: { color: null, width: '1px', opacity: 0 },
+    const root = render(StyleSetter, {
+      value: { color: null, fontSize: '1px' },
       onChange,
-    } as never)
-    setter.state = { styleData: setter.props.value! }
-    setter.setState = () => {}
-    setter.onStyleChange([
-      { styleKey: 'width', value: null },
-      { styleKey: 'opacity', value: undefined },
-    ])
+      showModuleList: ['font'],
+      isShowCssCode: false,
+    })
+    fireEvent.change(root.querySelector('input')!, { target: { value: '' } })
     expect(onChange.mock.lastCall![0]).toStrictEqual({ color: null })
   })
 
@@ -189,15 +216,5 @@ describe('setters', () => {
       ;(large.querySelector('input') ?? large).click()
     })
     expect(onChange).toHaveBeenCalledWith('large')
-  })
-
-  it('CustomIcon draws a bundled symbol without loading a script', () => {
-    const root = render(CustomIcon, { type: 'icon-yinying' })
-    expect(document.querySelector('script')).toBeNull()
-    const use = root.querySelector('svg use')!
-    expect(use.getAttribute('xlink:href') ?? use.getAttribute('href')).toBe(
-      '#icon-yinying',
-    )
-    expect(document.getElementById('icon-yinying')?.tagName).toBe('symbol')
   })
 })

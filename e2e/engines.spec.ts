@@ -61,7 +61,7 @@ async function openPage(page: Page, runtime: Runtime) {
           container,
           id: name,
           config: { simulatorUrl, enableCondition: true },
-          plugins: [window.LowCodeEngineExt.plugin, plugin],
+          plugins: [window.LowCodeEngineExt.SettersPlugin, plugin],
         })
         window.engines[name] = engine
         if (vue) {

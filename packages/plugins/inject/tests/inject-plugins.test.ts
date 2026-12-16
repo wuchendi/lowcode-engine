@@ -32,12 +32,11 @@ it('leaves the list alone without injection', async () => {
 
 it('replaces plugins by name, and adds the others and the setters', async () => {
   const own = { ...plugin('b'), setup: vi.fn() }
-  const component = () => null
-  component.displayName = 'ProbeSetter'
+  const setter = { name: 'ProbeSetter', component: () => null }
   const injectPlugins = await load('/?x', [
     { name: 'b', type: 'designerPlugin', module: { default: own } },
     { name: 'new', type: 'designerPlugin', module: plugin('new') },
-    { name: 'probe', type: 'setter', module: component },
+    { name: 'probe', type: 'setter', module: setter },
   ])
   const result = await injectPlugins([plugin('a'), plugin('b', { size: 1 })])
   expect(result.map(({ name }) => name)).toEqual([
@@ -49,9 +48,9 @@ it('replaces plugins by name, and adds the others and the setters', async () => 
   expect(result[1].setup).toBe(own.setup)
   expect(result[1].options).toEqual({ size: 1 })
 
-  const registerSetter = vi.fn()
-  result[3].setup({ setters: { registerSetter } } as never, undefined)
-  expect(registerSetter.mock.calls).toEqual([['ProbeSetter', component]])
+  const register = vi.fn()
+  result[3].setup({ setters: { register } } as never, undefined)
+  expect(register.mock.calls).toEqual([[[setter]]])
   expect(notifyInjected).toHaveBeenCalledWith('injectedPlugins', [
     ['designerPlugin', 'b'],
     ['designerPlugin', 'new'],

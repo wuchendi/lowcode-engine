@@ -6,11 +6,11 @@ import { useState } from 'react'
  * hint: as the text it would come back at once.
  */
 export function useInputValue<T>(
-  field: IPublicModelSettingField | undefined,
+  field: IPublicModelSettingField,
   value: T | undefined,
 ) {
   const [emptied, setEmptied] = useState(false)
-  const isDefault = !!field && field.getValue() === undefined
+  const isDefault = field.getValue() === undefined
   return emptied && isDefault
     ? { hint: value == null ? undefined : String(value), setEmptied }
     : { value, setEmptied }

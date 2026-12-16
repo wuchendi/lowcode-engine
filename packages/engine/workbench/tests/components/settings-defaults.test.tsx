@@ -49,10 +49,13 @@ vi.mock(
   },
 )
 
-const { default: ext } = await import('../../../../plugins/setters/src/index')
+const { SettersPlugin } = await import('../../../../plugins/setters/src/index')
 
-const engine = createEngine({ container: document.createElement('div') })
-const { config, material, setters } = engine
+const engine = createEngine({
+  container: document.createElement('div'),
+  plugins: [SettersPlugin],
+})
+const { config, material } = engine
 
 const slot = { type: 'JSSlot', value: [{ componentName: 'Text', props: {} }] }
 const fn = { type: 'JSFunction', value: 'function () {}' }
@@ -194,7 +197,6 @@ beforeAll(async () => {
   Element.prototype.scrollIntoView ??= () => {}
   globalLocale.setLocale('en-US')
   await act(() => engine.start())
-  setters.registerSetter(ext.setters as any)
   designer = (material as any)[designerSymbol]
 })
 

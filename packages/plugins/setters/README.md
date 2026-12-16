@@ -13,7 +13,7 @@ No peer dependencies are declared: the package is a browser bundle (IIFE,
 `dist/setters.js` and `dist/setters.css`, exported as `.` and
 `./setters.css`) that reads `React`, `ReactDOM`, `_` (lodash), `antd`,
 `icons` (`@ant-design/icons`), `dayjs` and `LowCodeEngine` from the page and
-assigns `window.LowCodeEngineExt`. Monaco is not bundled: the code editors
+is `window.LowCodeEngineExt` there. Monaco is not bundled: the code editors
 load it through `setMonacoLoader` of
 [`@cdlab996/lowcode-plugin-base-monaco-editor`](../base-monaco-editor).
 
@@ -26,20 +26,20 @@ Serve the two files from your own origin and load them after the engine:
 <script src="/runtime/setters/setters.js"></script>
 ```
 
-Give its plugin (`EngineExtPlugin`) to the engine; it registers the setters
-and the event / variable binding dialogs:
+Give its plugin to the engine; it registers the setters and the event /
+variable binding dialogs:
 
 ```js
 const engine = LowCodeEngine.createEngine({
   container,
-  plugins: [LowCodeEngineExt.plugin],
+  plugins: [LowCodeEngineExt.SettersPlugin],
 })
 await engine.start()
 ```
 
-`LowCodeEngineExt` is `{ name, version, setters, plugin }`; `setters` is the
-map of setters by name. A bundled app can `import Setters from
-'@cdlab996/lowcode-setters'` and map the module to the `LowCodeEngineExt`
+A plugin gets a setter by `ctx.setters.get('StringSetter')`, and replaces it by
+registering its own of that name. A bundled app can `import { SettersPlugin }
+from '@cdlab996/lowcode-setters'` and map the module to the `LowCodeEngineExt`
 global, as the designer app does (`scripts/vite/designer.ts`).
 
 ## Setters
@@ -111,8 +111,10 @@ global, as the designer app does (`scripts/vite/designer.ts`).
   `showTime`: `{ componentName: 'DateSetter', props: { showTime: true } }`.
 - `ColorSetter` keeps any CSS color as a string; `placeholder` and
   `defaultValue` are only hints.
-- Cleared, the color and date setters remove the value; a value they cannot
-  show stays as it is until it is edited.
+- Cleared, a setter removes the value, or keeps the place of a list item. A
+  value it cannot show stays as it is until it is edited.
+- For several nodes with different values the setters are empty; what is
+  entered goes to all of them, with `StyleSetter` only the changed styles.
 - Texts follow the engine locale (`zh-CN` / `en-US`).
 
 ## Development
