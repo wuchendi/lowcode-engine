@@ -34,18 +34,26 @@ export function withPageCode(
     state: _state,
     methods: _methods,
     lifeCycles: _lifeCycles,
+    computed: oldComputed,
+    watch: oldWatch,
     ...rest
   } = root
   const transformed: RootSchema = { ...rest }
-  const { state, methods, lifeCycles, meta } = framework.transform(
-    transformed.id || (transformed.id = generate()),
-    code,
-    getLibraryMap(material, framework),
-  )
+  const { state, methods, lifeCycles, computed, watch, meta } =
+    framework.transform(
+      transformed.id || (transformed.id = generate()),
+      code,
+      getLibraryMap(material, framework),
+    )
 
   if (Object.keys(state).length > 0) transformed.state = state
   if (Object.keys(methods).length > 0) transformed.methods = methods
   if (Object.keys(lifeCycles).length > 0) transformed.lifeCycles = lifeCycles
+  // The source of a framework without them leaves those of the schema
+  const values = computed ?? oldComputed
+  const watchers = watch ?? oldWatch
+  if (Object.keys(values ?? {}).length > 0) transformed.computed = values
+  if (watchers?.length) transformed.watch = watchers
 
   transformed.meta = { ...transformed.meta, ...meta, originCode: code }
   return transformed

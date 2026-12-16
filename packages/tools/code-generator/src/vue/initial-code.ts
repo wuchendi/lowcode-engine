@@ -1,5 +1,7 @@
 import { parse } from 'acorn'
 import MagicString from 'magic-string'
+import type { AstNode } from '../expression'
+import { walk } from '../expression'
 import type { RootSchema } from '../script'
 import { isJSExpression, isJSFunction, toCode } from '../value'
 
@@ -14,6 +16,7 @@ interface Names {
 }
 
 const LIFECYCLES: Record<string, string> = {
+  constructor: 'onBeforeMount',
   componentDidMount: 'onMounted',
   componentDidUpdate: 'onUpdated',
   componentWillUnmount: 'onBeforeUnmount',
@@ -35,8 +38,84 @@ function reindent(code: string, indent: string) {
   ].join('\n')
 }
 
+/** The names a pattern declares. */
+function patternNames(node: AstNode | null): string[] {
+  switch (node?.type) {
+    case 'Identifier':
+      return [node.name]
+    case 'ObjectPattern':
+      return node.properties.flatMap((prop: AstNode) =>
+        patternNames(prop.type === 'RestElement' ? prop : prop.value),
+      )
+    case 'ArrayPattern':
+      return node.elements.flatMap(patternNames)
+    case 'RestElement':
+      return patternNames(node.argument)
+    case 'AssignmentPattern':
+      return patternNames(node.left)
+    default:
+      return []
+  }
+}
+
+/**
+ * Renames the variables of a function that hide one of `names`, which its
+ * rewritten code reads from `setup()`.
+ */
+function renameHiding(s: MagicString, fn: AstNode, names: Set<string>) {
+  const declared = new Set<string>(fn.params.flatMap(patternNames))
+  const used = new Set<string>()
+  walk(fn, (node) => {
+    if (node.type === 'Identifier') used.add(node.name)
+    if (node === fn) return
+    const patterns: AstNode[] = [
+      ...(node.type === 'VariableDeclarator' ? [node.id] : []),
+      ...(node.type === 'CatchClause' ? [node.param] : []),
+      ...(/^(Function|Class)(Declaration|Expression)$/.test(node.type)
+        ? [node.id]
+        : []),
+      ...(/Function/.test(node.type) ? node.params : []),
+    ]
+    for (const name of patterns.flatMap(patternNames)) declared.add(name)
+  })
+  const renamed = new Map<string, string>()
+  for (const name of declared) {
+    if (!names.has(name)) continue
+    let free = `_${name}`
+    while (used.has(free) || names.has(free)) free = `_${free}`
+    renamed.set(name, free)
+    used.add(free)
+  }
+  if (!renamed.size) return
+  // `{ a }` and `{ a = 1 }`, where the key keeps its name
+  const shorthands = new Set<number>()
+  walk(fn, (node, parent) => {
+    if (node.type === 'Property' && node.shorthand) {
+      const { value } = node
+      const id = value.type === 'AssignmentPattern' ? value.left : value
+      const name = renamed.get(id.name)
+      if (name) s.overwrite(id.start, id.end, `${id.name}: ${name}`)
+      shorthands.add(id.start)
+    }
+    const name = node.type === 'Identifier' && renamed.get(node.name)
+    if (!name || node === fn.id || shorthands.has(node.start)) return
+    const isKey =
+      !parent?.computed &&
+      ((parent?.type === 'MemberExpression' && parent.property === node) ||
+        (/^(Property|MethodDefinition|PropertyDefinition)$/.test(
+          parent?.type ?? '',
+        ) &&
+          parent?.key === node))
+    const isLabel = /^(Labeled|Break|Continue)Statement$/.test(
+      parent?.type ?? '',
+    )
+    if (!isKey && !isLabel) s.overwrite(node.start, node.end, name)
+  })
+}
+
 /** `this.<member>` of a function, as the names of `setup()`. */
 function rewriteThis(s: MagicString, fn: any, names: Names) {
+  const read = new Set<string>()
   const member = (node: any, key: string) =>
     node?.type === 'MemberExpression' &&
     !node.computed &&
@@ -58,6 +137,7 @@ function rewriteThis(s: MagicString, fn: any, names: Names) {
       member(node.object, 'state')
     ) {
       const key: string = node.property.name
+      read.add(names.refs.has(key) || names.reactives.has(key) ? key : 'state')
       s.overwrite(
         node.start,
         node.end,
@@ -75,6 +155,7 @@ function rewriteThis(s: MagicString, fn: any, names: Names) {
       node.object.type === 'ThisExpression'
     ) {
       const name: string = node.property.name
+      read.add(name)
       if (!names.methods.has(name) && !names.computed.has(name)) {
         names.used.add(name)
       }
@@ -92,6 +173,7 @@ function rewriteThis(s: MagicString, fn: any, names: Names) {
   }
   visit(fn.body)
   fn.params.forEach(visit)
+  renameHiding(s, fn, read)
 }
 
 /** A saved function: its parts with `this` rewritten. */

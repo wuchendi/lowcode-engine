@@ -114,13 +114,33 @@ describe('generated Vue pages', async () => {
       return new Function(
         'Vue',
         'log',
-        `const { defineComponent, onMounted, reactive, shallowReactive } = Vue
+        `const { defineComponent, nextTick, onMounted, reactive, shallowReactive } = Vue
 const utils = { log }, constants = {}, locale = 'zh-CN', messages = { 'zh-CN': { 'card.title': '标题' } }
 ${strip(files['src/lowcode/data-source.js'])}
 ${strip(files['src/lowcode/index.js'])}
 return { usePage, expression }`,
       )(Vue, log)
     }
+
+    it('setState takes an updater and a callback', async () => {
+      let page: any
+      app = Vue.createApp({
+        setup() {
+          page = lowcode(() => {}).usePage({ state: ['n'] })
+          page.state.n = 1
+          return () => null
+        },
+      })
+      app.mount(document.createElement('div'))
+      const done = vi.fn()
+      page.setState((state: any) => ({ n: state.n + 1 }), done)
+      expect(page.state.n).toBe(2)
+      await Vue.nextTick()
+      expect(done).toHaveBeenCalledTimes(1)
+      page.setState({ n: 5 })
+      page.setState(() => null)
+      expect(page.state.n).toBe(5)
+    })
 
     it('renders the page and updates its state', async () => {
       const fetch = vi.fn(async (_url: string) => ({

@@ -490,6 +490,40 @@ describe('React page edge cases', () => {
     expect(card).toContain('{props.title}')
   })
 
+  it('keeps the other props of a component apart from its declared ones', async () => {
+    const { files } = await generateProject(
+      {
+        componentsMap: [],
+        componentsTree: [
+          {
+            componentName: 'Page',
+            fileName: 'card',
+            props: {},
+            meta: { props: ['title'] },
+            methods: {
+              show: fn(
+                'function () { return this.props.title + this.props.n }',
+              ),
+            },
+            children: [
+              {
+                componentName: 'span',
+                props: {},
+                children: [{ type: 'JSExpression', value: 'this.props.title' }],
+              },
+            ],
+          },
+        ],
+      } as never,
+      { framework: 'react', packages },
+    )
+    const card = files['src/pages/card.jsx']
+    expect(card).toContain('export default function Card(_props) {')
+    expect(card).toContain('const { title, ...props } = _props;')
+    expect(card).toContain('return title + props.n }')
+    expect(card).toContain('{_props.title}')
+  })
+
   it('writes the page from the schema when the source is not a function component', async () => {
     const { files, warnings } = await generateProject(
       {

@@ -28,6 +28,7 @@ const NEW_PAGE_STATE = { text: 'Hello LowCode' }
 
 /** The lifecycle hooks of `setup()` and the lifecycles they are. */
 const HOOKS: Record<string, string> = {
+  onBeforeMount: 'constructor',
   onMounted: 'componentDidMount',
   onUpdated: 'componentDidUpdate',
   onBeforeUnmount: 'componentWillUnmount',

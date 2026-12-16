@@ -65,4 +65,52 @@ export default defineComponent({
     expect(code).toContain('const { $, setState, state } = usePage();')
     expect(code).toContain('setup() {')
   })
+
+  it('renames the variables of a function that hide a name of setup()', () => {
+    const code = vueInitialCode({
+      state: { count: 1, value: '', form: {} },
+      computed: { double: fn('function () { return this.state.count * 2 }') },
+      methods: {
+        add: fn(
+          'function () { const count = this.state.count + 1; this.setState({ count }) }',
+        ),
+        set: fn('function (value) { this.state.value = value }'),
+        read: fn(
+          'function ({ double = 1, ...rest }) { const o = { double: rest.double }; return [1].map((form) => form + double + this.double + this.state.form.a) }',
+        ),
+        free: fn('function (count) { const _count = count; return _count }'),
+        both: fn(
+          'function (count) { const _count = count; this.state.count = _count }',
+        ),
+        utils: fn(
+          'function () { const { i18n } = this.utils; this.i18n(i18n) }',
+        ),
+      },
+    })
+    expect(code).toContain(
+      'const _count = count.value + 1; setState({ count: _count })',
+    )
+    expect(code).toContain('function set(_value) { value.value = _value }')
+    expect(code).toContain(
+      'function read({ double: _double = 1, ...rest }) { const o = { double: rest.double }; return [1].map((_form) => _form + _double + double.value + form.a) }',
+    )
+    expect(code).toContain(
+      'function free(count) { const _count = count; return _count }',
+    )
+    expect(code).toContain(
+      'function both(__count) { const _count = __count; count.value = _count }',
+    )
+    expect(code).toContain('const { i18n: _i18n } = utils; i18n(_i18n)')
+  })
+
+  it('writes the constructor as onBeforeMount', () => {
+    const code = vueInitialCode({
+      state: { n: 1 },
+      lifeCycles: { constructor: fn('function () { this.state.n = 2 }') },
+    } as never)
+    expect(code).toContain(
+      "import { defineComponent, onBeforeMount, ref } from 'vue';",
+    )
+    expect(code).toContain('onBeforeMount(() => { n.value = 2 });')
+  })
 })

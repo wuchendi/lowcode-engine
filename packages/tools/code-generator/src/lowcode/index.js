@@ -4,7 +4,13 @@
  * core (`./data-source`, copied from @cdlab996/lowcode-protocol), like in
  * the renderer. Plain JavaScript: it is copied as it is.
  */
-import { defineComponent, onMounted, reactive, shallowReactive } from 'vue'
+import {
+  defineComponent,
+  nextTick,
+  onMounted,
+  reactive,
+  shallowReactive,
+} from 'vue'
 import { createDataSourceManager } from './data-source'
 import { constants, locale, messages, utils } from './project'
 
@@ -61,8 +67,9 @@ export function usePage(config = {}, props = {}) {
   const state = reactive(
     Object.fromEntries(keys.map((key) => [key, undefined])),
   )
-  const setState = (partial) => {
-    Object.assign(state, partial)
+  const setState = (patch, callback) => {
+    Object.assign(state, typeof patch === 'function' ? patch(state) : patch)
+    if (callback) nextTick(callback)
   }
   const page = {
     state,
