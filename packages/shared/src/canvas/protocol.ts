@@ -37,7 +37,10 @@ export interface CanvasState {
   readonly currentDocument: CanvasDocument | null
   readonly designMode: 'design' | 'live'
   readonly device: string
+  /** That of the pages. */
   readonly locale: string
+  /** That of the texts the canvas itself shows. */
+  readonly designerLocale: string
   readonly layout: CanvasLayout | undefined
   /** The global names of the libraries, by package. */
   readonly libraryMap: Record<string, string>

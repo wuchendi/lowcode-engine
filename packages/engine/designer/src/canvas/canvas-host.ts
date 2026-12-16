@@ -1,3 +1,4 @@
+import { globalLocale } from '@cdlab996/lowcode-engine-core'
 import type {
   CanvasDocument,
   CanvasHost,
@@ -87,6 +88,9 @@ export function createCanvasHost(
     },
     get locale() {
       return options.locale
+    },
+    get designerLocale() {
+      return globalLocale.getLocale()
     },
     get layout() {
       return project.get('config')?.layout as CanvasLayout | undefined

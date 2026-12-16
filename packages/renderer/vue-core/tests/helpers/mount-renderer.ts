@@ -282,10 +282,12 @@ export function testNode(
 export function testDesign(
   nodes: Record<string, CanvasNode>,
   onInstance: DesignOptions['onInstance'] = () => {},
+  locale = 'zh-CN',
 ): DesignOptions {
   return {
     store: createDesignStore(vueReactivity()),
     nodeOf: (id) => nodes[id] ?? null,
     onInstance,
+    locale: () => locale,
   }
 }

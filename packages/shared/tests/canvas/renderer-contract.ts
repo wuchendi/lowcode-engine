@@ -192,7 +192,7 @@ export function describeCanvasRenderer(
         id,
         props: { className: id },
       })
-      await show(
+      const { host } = await show(
         page(container('open'), container('locked'), container('plain')),
         {},
         {
@@ -207,6 +207,14 @@ export function describeCanvasRenderer(
       expect($('.open .lc-container-locked')).toBeNull()
       expect($('.locked .lc-container-locked')).toBeTruthy()
       expect($('.plain .lc-container-placeholder')).toBeNull()
+
+      // In the language of the designer, whatever that of the pages is
+      const english = 'Drag and drop components or templates here'
+      host.state.locale = 'en-US'
+      await new Promise((resolve) => setTimeout(resolve))
+      expect(textOf('.open')).not.toBe(english)
+      host.state.designerLocale = 'en-US'
+      await shows('.open', english)
     })
 
     it('shows a drag, and stops the selection of text', async () => {

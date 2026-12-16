@@ -2,6 +2,7 @@ import '../fixtures/window'
 import {
   ConfigToken,
   createServices,
+  globalLocale,
   PluginContextToken,
 } from '@cdlab996/lowcode-engine-core'
 import type { CanvasHost, CanvasState } from '@cdlab996/lowcode-shared/canvas'
@@ -68,6 +69,7 @@ describe('the designer side of a canvas', () => {
       designMode: [() => host.set('designMode', 'live'), 'live'],
       device: [() => host.set('device', 'phone'), 'phone'],
       locale: [() => host.set('locale', 'ja-JP'), 'ja-JP'],
+      designerLocale: [() => globalLocale.setLocale('zh-CN'), 'zh-CN'],
       layout: [
         () => project.set('config', { layout: { componentName: 'L' } } as any),
         { componentName: 'L' },

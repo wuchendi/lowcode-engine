@@ -58,6 +58,7 @@ const builtinComponents = { Slot, Leaf }
 export interface ProjectContext {
   i18n: Record<string, object>
   locale?: string
+  designerLocale?: string
   requestHandlers?: DataSourceRequestHandlers
   appHelper: {
     utils?: Record<string, unknown>
@@ -228,6 +229,7 @@ export function createDocumentInstance(
     store: createDesignStore(vueReactivity()),
     nodeOf: (id) => document.getNode(id),
     onInstance: mountInstance,
+    locale: () => context.designerLocale,
   }
 
   const rootSchema = () => {
@@ -324,6 +326,7 @@ export function createSimulatorRenderer(
       constants: {},
     },
     locale: undefined,
+    designerLocale: undefined,
     requestHandlers: undefined,
   })
 
@@ -498,6 +501,7 @@ export function createSimulatorRenderer(
       device.value = state.device
       designMode.value = state.designMode
       context.locale = state.locale
+      context.designerLocale = state.designerLocale
       context.requestHandlers = state.requestHandlers
     }),
   )
