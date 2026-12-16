@@ -1,6 +1,6 @@
 # 20261214-0320-incremental-history Incremental undo history
 
-- **status**: approved
+- **status**: completed
 - **createdAt**: 2026-12-14 03:20
 - **approvedAt**: 2026-12-14 08:45
 - **relatedTask**: 20261214-0320-incremental-history
