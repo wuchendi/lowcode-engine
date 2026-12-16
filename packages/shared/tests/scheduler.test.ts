@@ -25,4 +25,20 @@ describe('queueJob', () => {
   it('resolves nextTick with nothing queued', async () => {
     await expect(nextTick()).resolves.toBeUndefined()
   })
+
+  it('goes on after a job that throws', async () => {
+    const report = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const error = new Error('boom')
+    const job = vi.fn()
+    queueJob(() => {
+      throw error
+    })
+    queueJob(job)
+    await nextTick()
+    queueJob(job)
+    await nextTick()
+    expect(job).toHaveBeenCalledTimes(2)
+    expect(report).toHaveBeenCalledExactlyOnceWith(error)
+    report.mockRestore()
+  })
 })

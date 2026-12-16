@@ -5,7 +5,12 @@ function flush() {
   // A job queued while flushing runs in the same flush
   for (const job of queue) {
     queue.delete(job)
-    job()
+    // The other jobs still run, now and later
+    try {
+      job()
+    } catch (error) {
+      console.error(error)
+    }
   }
   flushing = null
 }
