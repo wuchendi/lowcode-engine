@@ -180,12 +180,13 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
 
     const getRGL = (
       e: MouseEvent | DragEvent,
-    ): { isRGL?: boolean; rglNode?: IPublicModelNode | null } => {
+    ): { isRGL?: boolean; rglNode?: INode | null } => {
       const locateEvent = createLocateEvent(e)
       const sensor = chooseSensor(locateEvent)
       if (!sensor || !sensor.getNodeInstanceFromElement) return {}
       const nodeInst = sensor.getNodeInstanceFromElement(e.target as Element)
-      return nodeInst?.node?.getRGL() || {}
+      // The canvas is the only sensor that finds nodes: those of the designer
+      return (nodeInst?.node as unknown as INode | undefined)?.getRGL() || {}
     }
 
     const checkesc = (e: KeyboardEvent) => {

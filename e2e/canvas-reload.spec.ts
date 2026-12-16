@@ -27,7 +27,7 @@ async function editSecondPage(page: Page, runtime: Runtime) {
     ({ path, node, text }) => {
       const { project } = window.lowcodeEngine
       const messages = { kept: text }
-      project.setI18n({ 'zh-CN': messages, 'en-US': messages })
+      project.set('i18n', { 'zh-CN': messages, 'en-US': messages })
       project.openDocument({
         componentName: 'Page',
         fileName: path,

@@ -5,8 +5,6 @@ import type {
   IPublicTypeI18nData,
   IPublicTypeIconType,
   IPublicTypeNodeSchema,
-  IPublicTypePropsList,
-  IPublicTypePropsMap,
 } from '../type'
 import type {
   IPublicModelComponentMeta,
@@ -98,18 +96,8 @@ export interface IBaseModelNode<
    */
   get isLocked(): boolean
 
-  /**
-   * Mark as a tile (RGL) layout container node
-   * @since v1.1.0
-   */
-  set isRGLContainerNode(flag: boolean)
-
-  /**
-   * Get whether this is a tile (RGL) layout container node
-   * @returns Boolean
-   * @since v1.1.0
-   */
-  get isRGLContainerNode()
+  /** Whether its children lie on a grid (react-grid-layout), as tiles */
+  isRGLContainerNode: boolean
 
   /**
    * index
@@ -175,11 +163,6 @@ export interface IBaseModelNode<
    * get props
    */
   get props(): Props | null
-
-  /**
-   * get props data
-   */
-  get propsData(): IPublicTypePropsMap | IPublicTypePropsList | null
 
   /**
    * get conditionGroup
@@ -305,7 +288,7 @@ export interface IBaseModelNode<
    * replace current node with a new node schema
    * @param schema
    */
-  replaceWith(schema: IPublicTypeNodeSchema): any
+  replaceWith(schema: IPublicTypeNodeSchema): void
 
   /**
    * select current node
@@ -329,17 +312,6 @@ export interface IBaseModelNode<
    * remove current node
    */
   remove(): void
-
-  /**
-   * excute remove/add/sort operations on node`s children
-   *
-   * @since v1.1.0
-   */
-  mergeChildren(
-    remover: (node: Node, idx: number) => boolean,
-    adder: (children: Node[]) => any,
-    sorter: (firstNode: Node, secondNode: Node) => number,
-  ): any
 
   /**
    * check if current node contains another node as a child
@@ -383,18 +355,6 @@ export interface IBaseModelNode<
    * Get the DOM node of this node instance
    */
   getDOMNode(): HTMLElement
-
-  /**
-   * Get tile (RGL) layout info
-   */
-  getRGL(): {
-    isContainerNode: boolean
-    isEmptyNode: boolean
-    isRGLContainerNode: boolean
-    isRGLNode: boolean
-    isRGL: boolean
-    rglNode: Node | null
-  }
 }
 
 export interface IPublicModelNode

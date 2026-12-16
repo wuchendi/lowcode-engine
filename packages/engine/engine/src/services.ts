@@ -10,15 +10,11 @@ import {
   PluginManager,
   PluginsToken,
   SettersToken,
-  TransactionsToken,
 } from '@cdlab996/lowcode-engine-core'
 import type { Container, Disposables } from '@cdlab996/lowcode-shared'
-import { createToken } from '@cdlab996/lowcode-shared'
 import {
   Canvas,
   Command,
-  Common,
-  CommonUI,
   Config,
   Hotkey,
   Logger,
@@ -37,17 +33,6 @@ import { shellModelFactory } from './shell-model-factory'
 
 type Apis = Omit<IPublicModelPluginContext, 'onDispose'>
 
-/** The APIs every plugin shares: nothing is registered through them */
-const SharedApisToken = createToken<ReturnType<typeof sharedApis>>('apis')
-
-function sharedApis(services: Container) {
-  return {
-    common: new Common(services.get(TransactionsToken)),
-    commonUI: new CommonUI(services),
-    plugins: new Plugins(services.get(PluginsToken)),
-  }
-}
-
 /**
  * The APIs, those of the plugin `name` if given; what is registered through
  * them is released with `disposables`.
@@ -58,8 +43,8 @@ function createApis(
   disposables?: Disposables,
 ): Apis {
   const designer = services.get(DesignerToken)
-  const apis = {
-    ...services.get(SharedApisToken),
+  return {
+    plugins: new Plugins(services.get(PluginsToken)),
     project: new Project(designer.project, disposables),
     material: new Material(designer, disposables),
     setters: new Setters(services.get(SettersToken), disposables),
@@ -72,17 +57,12 @@ function createApis(
       level: 'warn',
       bizName: name ? `plugin:${name}` : 'common',
     }),
-  }
-  // A batch of commands runs in a transaction of the context
-  const context = apis as unknown as IPublicModelPluginContext
-  return Object.assign(apis, {
     command: new Command(
       services.get(CommandToken),
-      context,
       { commandScope: name },
       disposables,
     ),
-  })
+  }
 }
 
 /** The services of one engine, `id` as in `createServices`. */
@@ -104,7 +84,6 @@ export function createEngineServices(id?: string): Container {
         }),
       ),
   )
-  services.provide(SharedApisToken, sharedApis)
   services.provide(
     PluginContextToken,
     () => createApis(services) as IPublicModelPluginContext,

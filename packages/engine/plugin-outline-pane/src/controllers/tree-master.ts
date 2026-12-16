@@ -1,3 +1,4 @@
+import { createIntl } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelNode,
   IPublicModelPluginContext,
@@ -45,7 +46,7 @@ export class TreeMaster {
     if (!pluginContext) {
       return
     }
-    const { intl, intlNode } = pluginContext.common.utils.createIntl({
+    const { intl, intlNode } = createIntl({
       'en-US': enUS,
       'zh-CN': zhCN,
     })
@@ -129,8 +130,7 @@ export class TreeMaster {
   private collapseSelectedNodes() {
     const tree = this.currentTree
     if (tree) {
-      const selection =
-        this.pluginContext.project.getCurrentDocument()?.selection
+      const selection = this.pluginContext.project.currentDocument?.selection
       selection?.getTopNodes().forEach((node: IPublicModelNode) => {
         tree.getTreeNode(node).setExpanded(false)
       })
@@ -160,7 +160,7 @@ export class TreeMaster {
   }
 
   get currentTree(): Tree | null {
-    const doc = this.pluginContext.project.getCurrentDocument()
+    const doc = this.pluginContext.project.currentDocument
     if (doc) {
       const { id } = doc
       if (this.treeMap.has(id)) {

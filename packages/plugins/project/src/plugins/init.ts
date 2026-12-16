@@ -43,7 +43,8 @@ export function createInitPlugin(
         project.set(key as never, value as never)
       }
       // The project messages (`this.i18n(key)`); the sample has its own
-      project.setI18n(
+      project.set(
+        'i18n',
         (projectSchema ? projectSchema.i18n : options.sample.i18n) ?? {},
       )
       const roots = (

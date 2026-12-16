@@ -2,7 +2,6 @@ import type { FrameworkOptions } from '@cdlab996/lowcode-code-generator'
 import { definePlugin } from '@cdlab996/lowcode-engine'
 import { createElement } from 'react'
 import { GeneratorButton } from './generator-dialog'
-import { createIntl } from './locale'
 
 /** Framework of the generated project, and its package / zip name (default `lowcode-app`). */
 export type Options = FrameworkOptions & { name?: string }
@@ -19,7 +18,6 @@ export default definePlugin({
         ctx,
         framework: options,
         name: options.name ?? 'lowcode-app',
-        intl: createIntl(ctx),
       }),
     })
   },

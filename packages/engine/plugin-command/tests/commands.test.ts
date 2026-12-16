@@ -1,8 +1,8 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
 import {
+  CommandToken,
   createServices,
-  Command as InnerCommand,
   PluginManager,
 } from '@cdlab996/lowcode-engine-core'
 import { Command, Node, Project, SettingField } from '@cdlab996/lowcode-shell'
@@ -46,13 +46,12 @@ async function setup() {
   })
   designer.createComponentMeta({ componentName: 'Text' })
 
-  const innerCommand = new InnerCommand()
+  const innerCommand = services.get(CommandToken)
   const project = new Project(designer.project)
   const manager = new PluginManager((name, disposables) => {
     const context = { project } as Record<string, unknown>
     context.command = new Command(
       innerCommand,
-      context as never,
       { commandScope: name },
       disposables,
     )

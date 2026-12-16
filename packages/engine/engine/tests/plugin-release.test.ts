@@ -1,5 +1,9 @@
 import { DesignerToken } from '@cdlab996/lowcode-designer'
-import { definePlugin, PluginsToken } from '@cdlab996/lowcode-engine-core'
+import {
+  definePlugin,
+  HotkeyToken,
+  PluginsToken,
+} from '@cdlab996/lowcode-engine-core'
 import type { Container } from '@cdlab996/lowcode-shared'
 import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
 import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
@@ -154,7 +158,7 @@ const registrations: Record<string, Registration> = {
   },
   'hotkey.bind': {
     register: ({ hotkey }) => hotkey.bind('ctrl+p', listener),
-    probe: ({ hotkey }) => hotkey.callbacks.p?.length ?? 0,
+    probe: (_, services) => services.get(HotkeyToken).callBacks.p?.length ?? 0,
   },
   'workbench.add': {
     register: ({ workbench }) =>

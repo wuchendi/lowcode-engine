@@ -1,5 +1,4 @@
 import type { IDesigner } from '@cdlab996/lowcode-designer'
-import { isComponentMeta } from '@cdlab996/lowcode-designer'
 import { AssetsToken } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
@@ -89,16 +88,6 @@ export class Material implements IPublicApiMaterial {
   }
 
   /**
-   * Get all component metadata pipeline functions
-   * @returns
-   */
-  getRegisteredMetadataTransducers() {
-    return this[
-      designerSymbol
-    ].componentActions.getRegisteredMetadataTransducers()
-  }
-
-  /**
    * Get the component metadata with the given name
    * @param componentName
    * @returns
@@ -117,15 +106,6 @@ export class Material implements IPublicApiMaterial {
     return ShellComponentMeta.create(
       this[designerSymbol].createComponentMeta(metadata),
     )
-  }
-
-  /**
-   * test if the given object is a ComponentMeta instance or not
-   * @param obj
-   * @returns
-   */
-  isComponentMeta(obj: any) {
-    return isComponentMeta(obj)
   }
 
   /**

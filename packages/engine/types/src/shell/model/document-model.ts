@@ -124,13 +124,6 @@ export interface IPublicModelDocumentModel<
   removeNode(idOrNode: string | Node): void
 
   /**
-   * componentsMap of documentModel
-   * @param extraComps
-   * @returns
-   */
-  getComponentsMap(extraComps?: string[]): any
-
-  /**
    * check if dragOjbect can be put in this dragTarget
    * @param dropTarget the target node to drop onto
    * @param dragObject the dragged object

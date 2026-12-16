@@ -1,35 +1,21 @@
-import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
 import { EventEmitter } from './event-emitter'
 
+/** Changes that belong together: who draws them waits for the last one. */
 export class TransactionManager {
-  emitter = new EventEmitter()
+  private readonly emitter = new EventEmitter()
 
-  executeTransaction = (
-    fn: () => void,
-    type: IPublicEnumTransitionType = IPublicEnumTransitionType.REPAINT,
-  ): void => {
-    this.emitter.emit(`[${type}]startTransaction`)
-    fn()
-    this.emitter.emit(`[${type}]endTransaction`)
-  }
-
-  onStartTransaction = (
-    fn: () => void,
-    type: IPublicEnumTransitionType = IPublicEnumTransitionType.REPAINT,
-  ): (() => void) => {
-    this.emitter.on(`[${type}]startTransaction`, fn)
-    return () => {
-      this.emitter.off(`[${type}]startTransaction`, fn)
+  executeTransaction(fn: () => void): void {
+    try {
+      fn()
+    } finally {
+      this.emitter.emit('end')
     }
   }
 
-  onEndTransaction = (
-    fn: () => void,
-    type: IPublicEnumTransitionType = IPublicEnumTransitionType.REPAINT,
-  ): (() => void) => {
-    this.emitter.on(`[${type}]endTransaction`, fn)
+  onEndTransaction(fn: () => void): () => void {
+    this.emitter.on('end', fn)
     return () => {
-      this.emitter.off(`[${type}]endTransaction`, fn)
+      this.emitter.off('end', fn)
     }
   }
 }

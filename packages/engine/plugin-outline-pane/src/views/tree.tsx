@@ -1,4 +1,5 @@
 import { EyeInvisibleOutlined } from '@ant-design/icons'
+import { Title } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelExclusiveGroup,
   IPublicModelNode,
@@ -260,7 +261,6 @@ export default class TreeView extends Component<{ tree: Tree }> {
 
   private renderTitle = (row: OutlineRow) => {
     const { pluginContext } = this.props.tree
-    const { Title } = pluginContext.commonUI
     switch (row.kind) {
       case 'slots':
         return (

@@ -169,7 +169,7 @@ schemas itself.
 - `workbench`: areas, panels and widgets of the designer page,
   including the settings pane.
 - `shell`: the public models handed to plugins (`project`, `workbench`,
-  `material`, `setters`, `common`, `commonUI`, ...).
+  `material`, `setters`, `canvas`, ...).
 - `plugin-command`, `plugin-designer`, `plugin-outline-pane`: built-in
   plugins (commands, canvas, outline tree).
 - `engine`: `createEngine()`, the inner plugins and the public exports. Its

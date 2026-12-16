@@ -57,7 +57,7 @@ export class PaneController
 
   private dwell = new DwellTimer((target, event) => {
     const { canvas, project } = this.pluginContext
-    const document = project.getCurrentDocument()
+    const document = project.currentDocument
     let index: any
     let focus: any
     let valid = true
@@ -149,7 +149,7 @@ export class PaneController
     }
 
     // documentModel: the target document
-    e.documentModel = this.pluginContext.project.getCurrentDocument()
+    e.documentModel = this.pluginContext.project.currentDocument
 
     // The event has been fixed
     e.fixed = true
@@ -189,7 +189,7 @@ export class PaneController
     }
 
     const { project, canvas } = this.pluginContext
-    const document = project.getCurrentDocument()
+    const document = project.currentDocument
     const pos = getPosFromEvent(e, this._shell)
     const irect = this.getInsertionRect()
     const originLoc = document?.dropLocation
@@ -394,7 +394,7 @@ export class PaneController
     originalRect?: DOMRect,
   ) {
     const { canvas, project } = this.pluginContext
-    const document = project.getCurrentDocument()
+    const document = project.currentDocument
     const { globalY, dragObject } = e
     if (!dragObject) {
       return null
@@ -505,7 +505,7 @@ export class PaneController
     e: IPublicModelLocateEvent,
   ): IPublicModelDropLocation | null {
     const { canvas, project } = this.pluginContext
-    const document = project.getCurrentDocument()
+    const document = project.currentDocument
     const { dragObject, globalY } = e
     if (!dragObject) {
       return null

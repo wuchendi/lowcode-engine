@@ -1,14 +1,14 @@
-import { HostToken, PluginContextToken } from '@cdlab996/lowcode-engine-core'
+import {
+  createContextMenu,
+  HostToken,
+  parseContextMenuAsItems,
+  parseContextMenuProperties,
+} from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicTypeContextMenuAction,
   IPublicTypeContextMenuItem,
 } from '@cdlab996/lowcode-types'
 import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
-import {
-  createContextMenu,
-  parseContextMenuAsItems,
-  parseContextMenuProperties,
-} from '@cdlab996/lowcode-utils'
 import type { IDesigner, INode } from './designer'
 
 type AdjustMenuLayout = (
@@ -68,7 +68,7 @@ export class ContextMenuActions {
   }
 
   private open(nodes: INode[], event: MouseEvent, offset?: [number, number]) {
-    const { services, shellModelFactory } = this.designer
+    const { shellModelFactory } = this.designer
     event.stopPropagation()
     event.preventDefault()
 
@@ -76,7 +76,6 @@ export class ContextMenuActions {
     const options = {
       nodes: nodes.map((node) => shellModelFactory.createNode(node)!),
       destroy: () => close?.(),
-      pluginContext: services.get(PluginContextToken),
     }
     const menus: IPublicTypeContextMenuItem[] = parseContextMenuProperties(
       this.actions,

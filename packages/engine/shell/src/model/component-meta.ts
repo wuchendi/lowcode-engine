@@ -50,16 +50,6 @@ export class ComponentMeta implements IPublicModelComponentMeta {
   }
 
   /**
-   * Whether this is a minimal render unit.
-   * When the component needs to re-render:
-   *  if it is a minimal render unit, only this component is rendered;
-   *  otherwise the nearest minimal render unit above it is re-rendered, up to the root node.
-   */
-  get isMinimalRenderUnit(): boolean {
-    return this[componentMetaSymbol].isMinimalRenderUnit
-  }
-
-  /**
    * Whether this is a modal component
    */
   get isModal(): boolean {
@@ -100,14 +90,6 @@ export class ComponentMeta implements IPublicModelComponentMeta {
 
   get advanced(): IPublicTypeAdvanced {
     return this[componentMetaSymbol].advanced
-  }
-
-  /**
-   * Set the npm info
-   * @param npm
-   */
-  setNpm(npm: IPublicTypeNpmInfo): void {
-    this[componentMetaSymbol].setNpm(npm)
   }
 
   /**

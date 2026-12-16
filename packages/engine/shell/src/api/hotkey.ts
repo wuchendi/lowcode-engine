@@ -4,7 +4,6 @@ import type {
   IPublicApiHotkey,
   IPublicTypeDisposable,
   IPublicTypeHotkeyCallback,
-  IPublicTypeHotkeyCallbacks,
 } from '@cdlab996/lowcode-types'
 import { hotkeySymbol } from '../symbols'
 
@@ -21,10 +20,6 @@ export class Hotkey implements IPublicApiHotkey {
     private readonly disposables?: Disposables,
   ) {
     this[innerHotkeySymbol] = hotkey
-  }
-
-  get callbacks(): IPublicTypeHotkeyCallbacks {
-    return this[hotkeySymbol].callBacks
   }
 
   /**

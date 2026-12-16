@@ -261,3 +261,74 @@ What the component gets is typed by `SetterProps`:
   returns.
 - `CIconSetter`, `ClassNameSetter` and `TitleSetter` remove a cleared value
   instead of writing `''`; over a default, icon and title still write `''`.
+
+## Models and React
+
+A pane reads the models and renders again when they change; it needs no state
+of its own and no listeners:
+
+```tsx
+// 3.x
+const Count = ({ project }) => {
+  const [count, setCount] = useState(0)
+  useEffect(
+    () =>
+      project.currentDocument?.selection.onSelectionChange((ids) =>
+        setCount(ids.length),
+      ),
+    [],
+  )
+  return <span>{count}</span>
+}
+
+// 4.0
+import { observer } from '@cdlab996/lowcode-engine'
+
+const Count = observer(({ project }) => (
+  <span>{project.currentDocument?.selection.selected.length}</span>
+))
+```
+
+The `on...` listeners stay, for what is not shown. Take `observer` from the
+engine: another copy of `@vue/reactivity` does not see its models.
+
+### `ctx.common` and `ctx.commonUI` are gone
+
+What they had are exports of `@cdlab996/lowcode-engine`, or come from where
+they are made:
+
+| 3.x                                                                                  | 4.0                                               |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| `common.utils.createIntl`, `intl`, `getLocale`, `setLocale`, `onChangeLocale`        | exports of the same names                         |
+| `common.utils.executeTransaction(fn)`                                                | `project.transaction(fn)`                         |
+| `common.utils.isNodeSchema`, `isFormEvent`, `getNodeSchemaById`                      | from `@cdlab996/lowcode-utils`                    |
+| `common.utils.getConvertedExtraKey`, `getOriginalExtraKey`                           | gone: `node.getExtraProp` takes the plain name    |
+| `commonUI.Title`, `HelpTip`, `ContextMenu`, `PopupContext`, `createSettingFieldView` | exports of the same names                         |
+| `commonUI.ContextMenu.create(menus, event)`                                          | `openContextMenu(menus, event)`                   |
+| `commonUI.Icon`                                                                      | `createIcon(icon)` from `@cdlab996/lowcode-utils` |
+| `commonUI.Button` and the other antd components                                      | from `antd`                                       |
+
+`ContextMenu` opens whatever `enableContextMenu` is: the option is about the
+menu of the canvas.
+
+### Members that are gone
+
+Each did the same as another one, or only made sense inside the engine.
+
+| 3.x                                                            | 4.0                                               |
+| -------------------------------------------------------------- | ------------------------------------------------- |
+| `project.getCurrentDocument()`                                 | `project.currentDocument`                         |
+| `project.setI18n(messages)`                                    | `project.set('i18n', messages)`                   |
+| `project.setConfig(config)`                                    | `project.set('config', config)`                   |
+| `project.setConfig(key, value)`                                | `project.set('config', { ...old, [key]: value })` |
+| `command.unregisterCommand(name)`                              | call what `registerCommand` returned              |
+| `hotkey.callbacks`                                             | gone                                              |
+| `material.isComponentMeta`, `getRegisteredMetadataTransducers` | gone                                              |
+| `node.propsData`                                               | `node.exportSchema(stage).props`                  |
+| `node.mergeChildren`, `children.mergeChildren`                 | `remove`, `insert` and `children.splice`          |
+| `node.getRGL()`                                                | `node.isRGLContainerNode`, also of its parent     |
+| `field.getProps()`, `field.props`                              | `field.top`                                       |
+| `field.isSettingField`, `prop.isProp`                          | gone                                              |
+| `document.getComponentsMap()`                                  | `project.exportSchema(stage).componentsMap`       |
+| `componentMeta.setNpm`, `isMinimalRenderUnit`                  | gone: they come from the metadata                 |
+| `modalNodesManager.setNodes()`                                 | gone: the engine keeps the list up to date        |

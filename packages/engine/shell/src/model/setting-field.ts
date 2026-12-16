@@ -95,10 +95,6 @@ export class SettingField implements IPublicModelSettingField {
     return this[settingFieldSymbol].extraProps
   }
 
-  get props(): IPublicModelSettingTopEntry {
-    return ShellSettingTopEntry.create(this[settingFieldSymbol].props)
-  }
-
   /**
    * The node of the setting field
    */
@@ -123,13 +119,6 @@ export class SettingField implements IPublicModelSettingField {
    */
   get top(): IPublicModelSettingTopEntry {
     return ShellSettingTopEntry.create(this[settingFieldSymbol].top)
-  }
-
-  /**
-   * Whether this is a SettingField instance
-   */
-  get isSettingField(): boolean {
-    return this[settingFieldSymbol].isSettingField
   }
 
   /**
@@ -224,14 +213,6 @@ export class SettingField implements IPublicModelSettingField {
    */
   setExtraPropValue(propName: string, value: any): void {
     this[settingFieldSymbol].setExtraPropValue(propName, value)
-  }
-
-  /**
-   * Get the setting entry
-   * @returns
-   */
-  getProps(): IPublicModelSettingTopEntry {
-    return ShellSettingTopEntry.create(this[settingFieldSymbol].getProps())
   }
 
   /**

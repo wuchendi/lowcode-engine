@@ -1,9 +1,9 @@
 import type { IProject as InnerProject } from '@cdlab996/lowcode-designer'
+import { TransactionsToken } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   IPublicApiProject,
   IPublicModelDocumentModel,
-  IPublicTypeAppConfig,
   IPublicTypeDisposable,
   IPublicTypeProjectSchema,
   IPublicTypePropsTransducer,
@@ -40,7 +40,7 @@ export class Project implements IPublicApiProject {
    * @returns
    */
   get currentDocument(): IPublicModelDocumentModel | null {
-    return this.getCurrentDocument()
+    return ShellDocumentModel.create(this[projectSymbol].currentDocument)
   }
 
   /**
@@ -125,14 +125,6 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * Get the current document
-   * @returns
-   */
-  getCurrentDocument(): IPublicModelDocumentModel | null {
-    return ShellDocumentModel.create(this[projectSymbol].currentDocument)
-  }
-
-  /**
    * Add a pipeline function for a property
    * @param transducer
    * @param stage
@@ -176,39 +168,6 @@ export class Project implements IPublicApiProject {
   }
 
   /**
-   * Set the i18n messages
-   * Data shape: { [locale]: { [key]: message } },
-   * e.g. { 'zh-CN': { hello: '你好' }, 'en-US': { hello: 'Hello' } }
-   * @param value object
-   * @returns
-   */
-  setI18n(value: object): void {
-    this[projectSymbol].set('i18n', value)
-  }
-
-  /**
-   * Set the project config
-   * @param value object
-   * @returns
-   */
-  setConfig<T extends keyof IPublicTypeAppConfig>(
-    key: T,
-    value: IPublicTypeAppConfig[T],
-  ): void
-  setConfig(value: IPublicTypeAppConfig): void
-  setConfig(...params: any[]): void {
-    if (params.length === 2) {
-      const oldConfig = this[projectSymbol].get('config')
-      this[projectSymbol].set('config', {
-        ...oldConfig,
-        [params[0]]: params[1],
-      })
-    } else {
-      this[projectSymbol].set('config', params[0])
-    }
-  }
-
-  /**
    * Set a field of the project schema
    */
   set<K extends keyof IPublicTypeProjectSchema>(
@@ -225,5 +184,11 @@ export class Project implements IPublicApiProject {
     key: K,
   ): IPublicTypeProjectSchema[K] {
     return this[projectSymbol].get(key) as IPublicTypeProjectSchema[K]
+  }
+
+  transaction(fn: () => void): void {
+    this[projectSymbol].designer.services
+      .get(TransactionsToken)
+      .executeTransaction(fn)
   }
 }

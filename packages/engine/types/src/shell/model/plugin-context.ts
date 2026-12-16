@@ -2,8 +2,6 @@ import type {
   Events,
   IPublicApiCanvas,
   IPublicApiCommand,
-  IPublicApiCommon,
-  IPublicApiCommonUI,
   IPublicApiHotkey,
   IPublicApiLogger,
   IPublicApiMaterial,
@@ -51,11 +49,6 @@ export interface IPublicModelPluginContext {
   get project(): IPublicApiProject
 
   /**
-   * common API
-   */
-  get common(): IPublicApiCommon
-
-  /**
    * plugins API
    */
   get plugins(): IPublicApiPlugins
@@ -69,11 +62,6 @@ export interface IPublicModelPluginContext {
    * canvas API
    */
   get canvas(): IPublicApiCanvas
-
-  /**
-   * commonUI API
-   */
-  get commonUI(): IPublicApiCommonUI
 
   get command(): IPublicApiCommand
 

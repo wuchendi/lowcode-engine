@@ -20,7 +20,10 @@ export function getModalNodes(node: INode) {
 }
 
 export interface IModalNodesManager
-  extends IPublicModelModalNodesManager<INode> {}
+  extends IPublicModelModalNodesManager<INode> {
+  /** Collects the modals of the page again. */
+  setNodes(): void
+}
 
 export class ModalNodesManager implements IModalNodesManager {
   willDestroy: any

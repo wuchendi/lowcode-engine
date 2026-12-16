@@ -12,10 +12,15 @@ export const onChangeLocale = (fn: (locale: string) => void): (() => void) =>
   globalLocale.onChangeLocale(fn)
 
 export {
+  ContextMenu,
   definePlugin,
   defineSetter,
+  HelpTip,
+  openContextMenu,
   Title,
 } from '@cdlab996/lowcode-engine-core'
+/** Renders a component again when a model that it read changes. */
+export { observer } from '@cdlab996/lowcode-shared/react'
 export { createSettingFieldView } from '@cdlab996/lowcode-shell'
 // Parts of a setter that depend on no engine either
 export { PopupContext } from '@cdlab996/lowcode-workbench'

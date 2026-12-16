@@ -1,3 +1,4 @@
+import { intl } from '@cdlab996/lowcode-engine-core'
 import type {
   IPublicModelNode,
   IPublicTypeDisposable,
@@ -90,7 +91,7 @@ export default class TreeNode {
    * Position of the insertion "line"
    */
   get dropDetail(): IPublicTypeLocationChildrenDetail | undefined | null {
-    const loc = this.pluginContext.project.getCurrentDocument()?.dropLocation
+    const loc = this.pluginContext.project.currentDocument?.dropLocation
     return loc &&
       this.isResponseDropping() &&
       isLocationChildrenDetail(loc.detail)
@@ -121,7 +122,7 @@ export default class TreeNode {
 
   get selected(): boolean {
     // TODO: check is dragging
-    const selection = this.pluginContext.project.getCurrentDocument()?.selection
+    const selection = this.pluginContext.project.currentDocument?.selection
     if (!selection) {
       return false
     }
@@ -144,7 +145,7 @@ export default class TreeNode {
       return title
     }
     if (isI18nData(title)) {
-      return this.pluginContext.common.utils.intl(title)
+      return intl(title)
     }
     return this.node.componentName
   }
@@ -292,7 +293,7 @@ export default class TreeNode {
   }
 
   isFocusingNode(): boolean {
-    const loc = this.pluginContext.project.getCurrentDocument()?.dropLocation
+    const loc = this.pluginContext.project.currentDocument?.dropLocation
     if (!loc) {
       return false
     }
@@ -309,7 +310,7 @@ export default class TreeNode {
   }
 
   isRoot(includeOriginalRoot = false) {
-    const rootNode = this.pluginContext.project.getCurrentDocument()?.root
+    const rootNode = this.pluginContext.project.currentDocument?.root
     return (
       this.tree.root === this || (includeOriginalRoot && rootNode === this.node)
     )
@@ -319,7 +320,7 @@ export default class TreeNode {
    * Whether this is the responding drop area
    */
   isResponseDropping(): boolean {
-    const loc = this.pluginContext.project.getCurrentDocument()?.dropLocation
+    const loc = this.pluginContext.project.currentDocument?.dropLocation
     if (!loc) {
       return false
     }
@@ -360,7 +361,7 @@ export default class TreeNode {
   select(isMulti: boolean) {
     const { node } = this
 
-    const selection = this.pluginContext.project.getCurrentDocument()?.selection
+    const selection = this.pluginContext.project.currentDocument?.selection
     if (isMulti) {
       selection?.add(node.id)
     } else {

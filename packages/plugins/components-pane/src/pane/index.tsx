@@ -163,7 +163,7 @@ export default class ComponentPane extends React.Component<
     shell.addEventListener('click', click)
 
     _dragon.from(shell, (e) => {
-      const doc = project.getCurrentDocument()
+      const doc = project.currentDocument
       const id = getSnippetId(e.target)
       if (!doc || !id) {
         return null

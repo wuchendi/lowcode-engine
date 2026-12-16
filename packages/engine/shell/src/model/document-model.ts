@@ -211,15 +211,6 @@ export class DocumentModel implements IPublicModelDocumentModel {
   }
 
   /**
-   * componentsMap of documentModel
-   * @param extraComps
-   * @returns
-   */
-  getComponentsMap(extraComps?: string[]): any {
-    return this[documentSymbol].getComponentsMap(extraComps)
-  }
-
-  /**
    * Check whether the drop target can accept the dragged object
    * @param dropTarget the drop target node
    * @param dragObject the dragged object

@@ -158,7 +158,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
 
     onChange(this.parseI18nValue2PropsValue(i18nValue))
 
-    this.context.project.setI18n(i18nSchema)
+    this.context.project.set('i18n', i18nSchema)
 
     this.setState({
       i18nPageDataList,
@@ -268,7 +268,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
         schemaLangData[key] = i18nDataItem.i18nData
       }
     }
-    this.context.project.setI18n(i18nSchema)
+    this.context.project.set('i18n', i18nSchema)
   }
 
   render() {

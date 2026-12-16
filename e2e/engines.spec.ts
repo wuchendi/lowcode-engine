@@ -7,6 +7,7 @@ declare global {
   interface Window {
     LowCodeEngine: any
     LowCodeEngineExt: any
+    React: any
     /** Creates and starts an engine in an element of its own. */
     addEngine(name: string): Promise<void>
     engines: Record<string, any>
@@ -55,6 +56,20 @@ async function openPage(page: Page, runtime: Runtime) {
               window.received.push(`${name}:ping`),
             )
             ctx.hotkey.bind('x', () => window.received.push(`${name}:x`))
+            // Follows the models, though built apart from the engine
+            const Selected = window.LowCodeEngine.observer(() =>
+              window.React.createElement(
+                'span',
+                { className: 'e2e-selected' },
+                ctx.project.currentDocument?.selection.selected.join(),
+              ),
+            )
+            ctx.workbench.add({
+              type: 'widget',
+              name: 'selected',
+              area: 'top',
+              content: Selected,
+            })
           },
         })
         const engine = window.LowCodeEngine.createEngine({
@@ -135,6 +150,8 @@ test('two engines on one page do not touch each other', async ({
   await expect
     .poll(async () => (await stateOf(page, 'one')).selected)
     .toEqual(['text-one'])
+  await expect(page.locator('#one .e2e-selected')).toHaveText('text-one')
+  await expect(page.locator('#two .e2e-selected')).toHaveText('')
   // A setting, by the pane of the engine
   const settings = page.locator('#one .lc-settings-main')
   await expect(settings).toBeVisible()

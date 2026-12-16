@@ -13,7 +13,6 @@ import type {
   IPublicTypeNodeInstance,
   IPublicTypeRect,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransitionType } from '@cdlab996/lowcode-types'
 import { shallowRef, watch } from '@vue/reactivity'
 import { debounce } from 'lodash'
 import type { Designer, ILocateEvent } from '../designer'
@@ -81,9 +80,7 @@ export class CanvasController implements ISimulatorHost<CanvasProps> {
     const rerender = debounce(() => this.rerender(), 28)
     this.disposables.add(() => rerender.cancel())
     this.disposables.add(
-      designer.services
-        .get(TransactionsToken)
-        .onEndTransaction(rerender, IPublicEnumTransitionType.REPAINT),
+      designer.services.get(TransactionsToken).onEndTransaction(rerender),
     )
     this.disposables.add(() => this.viewport.dispose())
   }

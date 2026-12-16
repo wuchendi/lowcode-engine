@@ -59,13 +59,6 @@ export class Prop implements IPublicModelProp {
   }
 
   /**
-   * judge if it is a prop or not
-   */
-  get isProp(): boolean {
-    return true
-  }
-
-  /**
    * Set the value
    * @param val
    */

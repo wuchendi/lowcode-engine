@@ -14,7 +14,6 @@ export type {
 export { getFramework } from './frameworks'
 export { insertBlockCode } from './page-code'
 
-import { setupIntl } from './locale'
 import { CodeEditorPane } from './pane'
 import type { FunctionRequest } from './pane/requests'
 import { createFunctionRequests } from './pane/requests'
@@ -31,7 +30,6 @@ export default definePlugin({
   name: 'codeEditor',
   setup(ctx, options: CodeEditorOptions) {
     const { project, workbench, canvas, events, material } = ctx
-    setupIntl(ctx)
     const framework = getFramework(options.framework)
     // Listens before the pane, which opens later (and may never)
     const blocks = createBlockMerge(framework.insertBlock)
