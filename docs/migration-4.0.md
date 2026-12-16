@@ -1,8 +1,78 @@
 # Migrating from 3.x to 4.0
 
-4.0 has no compatibility layer: a 3.x plugin, setter or simulator bundle has to
-be changed. Schemas, material metas and the CSS classes of the designer stay
-as they are.
+4.0 has no compatibility layer: the page that starts the designer, plugins,
+setters, previews and simulator bundles have to be changed. Material metas and
+the CSS classes of the designer stay as they are. Schemas stay too, except for
+the code of Vue pages: see [Schemas and page code](#schemas-and-page-code).
+
+## Packages
+
+| 3.x                                 | 4.0                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------- |
+| `@cdlab996/lowcode-editor-core`     | `@cdlab996/lowcode-engine-core`                                           |
+| `@cdlab996/lowcode-editor-skeleton` | `@cdlab996/lowcode-workbench`                                             |
+| `@cdlab996/lowcode-react-renderer`  | `@cdlab996/lowcode-react`                                                 |
+|                                     | `@cdlab996/lowcode-shared`: canvas protocol, React bindings of the models |
+|                                     | `@cdlab996/lowcode-renderer-core`: the runtime of every renderer          |
+
+`@cdlab996/lowcode-utils` is no longer needed in a preview:
+
+| 3.x, from `@cdlab996/lowcode-utils`              | 4.0                                                              |
+| ------------------------------------------------ | ---------------------------------------------------------------- |
+| `AssetLoader` and the other asset functions      | `@cdlab996/lowcode-protocol`                                     |
+| `buildComponents`                                | `@cdlab996/lowcode-react`                                        |
+| `isReactComponent`, `isReactClass`, `acceptsRef` | `@cdlab996/lowcode-shared/react`                                 |
+| `setNativeSelection`, `cursor`                   | `setNativeSelection`, `setDragCursor` of `lowcode-shared/canvas` |
+| the context menu functions                       | `ContextMenu`, `openContextMenu` of `@cdlab996/lowcode-engine`   |
+| `isPluginEventName`, `cloneEnumerableProperty`   | gone                                                             |
+
+## Creating the engine
+
+`createEngine` returns an engine in the place of the one engine of the module:
+
+```ts
+// 3.x
+import { destroy, init, plugins, project } from '@cdlab996/lowcode-engine'
+
+await plugins.register(Todo, { max: 10 })
+await init(container, { simulatorUrl, enableCondition: true })
+project.importSchema(schema)
+await destroy()
+
+// 4.0
+import { createEngine } from '@cdlab996/lowcode-engine'
+
+const engine = createEngine({
+  container,
+  config: { simulatorUrl, enableCondition: true },
+  plugins: [Todo.with({ max: 10 })],
+})
+await engine.start()
+engine.project.importSchema(schema)
+await engine.dispose()
+```
+
+- `project`, `material`, `plugins`, `config` and the other instances are no
+  longer exported. The page has them on `engine`, a plugin on its `ctx`, a
+  component of the workbench on `useEngine()`.
+- `container` is required.
+- The third argument of `init`, the plugin preferences, is gone: options go
+  with the plugin, `Todo.with(options)`.
+- Load materials in a plugin or after `start()`, not between `createEngine()`
+  and `start()`.
+- A disposed engine does not start again: create another.
+- A page can have several engines. Give each an `id`, which keeps their stored
+  layouts apart; the keyboard goes to the one used last.
+- With the browser bundle, `window.LowCodeEngine` is the module,
+  `window.LowCodeEngine.createEngine(...)`, and holds no engine.
+
+| Option of 3.x                  | 4.0                                                           |
+| ------------------------------ | ------------------------------------------------------------- |
+| `simulatorUrl`, with a default | required; the canvas reports an error without it              |
+| `enableStrictPluginMode`       | gone: `engine.config.set(key, value)` for options of your own |
+| `renderEnv`                    | gone: the simulator bundle decides                            |
+| `thisRequiredInJSE`            | gone: expressions read the page through `this`                |
+| `enableStrictNotFoundMode`     | gone                                                          |
 
 ## Plugins
 
@@ -332,6 +402,102 @@ Each did the same as another one, or only made sense inside the engine.
 | `document.getComponentsMap()`                                  | `project.exportSchema(stage).componentsMap`       |
 | `componentMeta.setNpm`, `isMinimalRenderUnit`                  | gone: they come from the metadata                 |
 | `modalNodesManager.setNodes()`                                 | gone: the engine keeps the list up to date        |
+
+## Previews and renderers
+
+The renderers for React, Vue 2 and Vue 3 run on one runtime and take the same
+props: `schema`, `components`, `props` (of a block or component root), `app`
+and, on the canvas, `design`.
+
+```ts
+// 3.x
+import ReactRenderer from '@cdlab996/lowcode-react-renderer'
+createElement(ReactRenderer, {
+  schema,
+  components,
+  locale: 'zh-CN',
+  messages,
+  appHelper: { utils, constants, requestHandlersMap },
+})
+
+// 4.0
+import { Renderer } from '@cdlab996/lowcode-react'
+createElement(Renderer, {
+  schema,
+  components,
+  app: {
+    locale: () => 'zh-CN',
+    messages,
+    utils,
+    constants,
+    requestHandlers,
+  },
+})
+```
+
+| 3.x                                                                 | 4.0                                                                  |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| React `appHelper.location`, `history`, `logParams`                  | gone: give what a page needs in `utils`                              |
+| React `customCreateElement`, `notFoundComponent`, `faultComponent`, | gone                                                                 |
+| `onCompGetRef`, `onCompGetCtx`                                      |                                                                      |
+| Vue `locale`, `messages`, `requestHandlersMap`                      | `app`                                                                |
+| Vue `scope`                                                         | `app.utils`, read as `this.utils.<name>`                             |
+| Vue `designMode`, `device`, `getNode`, `onCompGetCtx`,              | gone                                                                 |
+| `onRuntimeScope`                                                    |                                                                      |
+| `setupDesignerEnvironment(project, { vue })`                        | `setupDesignerEnvironment(engine.canvas, { vue })`, before `start()` |
+
+Browser files of the React renderer (those of the Vue packages keep their
+names):
+
+| 3.x, `lowcode-react-renderer/dist`                      | 4.0, `lowcode-react/dist`              |
+| ------------------------------------------------------- | -------------------------------------- |
+| `js/react-renderer.js` as `window.LowCodeReactRenderer` | `js/react.js` as `window.LowCodeReact` |
+| `css/react-renderer.css`                                | gone: not needed                       |
+| `js/react-simulator-renderer.js`                        | `js/react-simulator.js`                |
+| `css/react-simulator-renderer.css`                      | `css/react-simulator.css`              |
+
+### A simulator bundle of your own
+
+It connects to the designer instead of putting a renderer on the window:
+
+```ts
+// 3.x
+window.SimulatorRenderer = renderer // read window.LCSimulatorHost
+
+// 4.0
+import { connectCanvas } from '@cdlab996/lowcode-shared/canvas'
+connectCanvas((host) => createRenderer(host))
+```
+
+`host` is a `CanvasHost`; the returned object is a `CanvasRenderer`. What the
+canvas reads inside `host.effect(fn)` runs `fn` again when it changes.
+
+## Schemas and page code
+
+`this` of the page code is the same in every framework: `state` and
+`setState`, the methods, `props`, `$` and `$refs`, `dataSourceMap` and
+`reloadDataSource`, `i18n`, `currentLocale`, `utils`, `constants`. A root can have `computed`,
+read as `this.<name>`, and `watch`, a list of `{ source, handler, deep?,
+immediate? }`.
+
+| 3.x                                                                    | 4.0                                                       |
+| ---------------------------------------------------------------------- | --------------------------------------------------------- |
+| Vue: `this.count`                                                      | `this.state.count`                                        |
+| Vue: `lifeCycles.setup`, `initComputed`, `initWatch`, `initData`       | `computed`, `watch`, `state`                              |
+| Vue: `lifeCycles.initProps`                                            | `meta.props`, the names of the props                      |
+| Vue: `lifeCycles.initEmits`, `initInject`, `initProvide`, `initModule` | gone                                                      |
+| Vue: `created`, `mounted`, `updated`, `beforeUnmount`                  | `constructor`, `componentDidMount`, `componentDidUpdate`, |
+|                                                                        | `componentWillUnmount`                                    |
+| Vue: `errorCaptured`                                                   | `componentDidCatch`                                       |
+| Vue: the other hooks and the route guards                              | gone                                                      |
+| React: `getDerivedStateFromProps`, `shouldComponentUpdate`,            | gone                                                      |
+| `getSnapshotBeforeUpdate`, `render`                                    |                                                           |
+| React: `state.count` with `thisRequiredInJSE: false`                   | `this.state.count`                                        |
+
+- The source panel reads Vue code as `setup()` of `defineComponent`. A page
+  kept as the Options API has to be rewritten: the panel does not save it.
+- The root element of a page has the class `lce-page`, also in a generated Vue
+  project, where it was `lc-page`.
 
 ## Type names
 

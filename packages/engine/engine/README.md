@@ -66,6 +66,11 @@ await engine.start()
 await engine.dispose()
 ```
 
+The canvas appears once materials are set, by a plugin or after `start()`:
+`engine.material.setAssets(assets)`. A React canvas takes `React` and
+`ReactDOM` from the globals of the page: load `dist/js/react.js` and
+`dist/js/react-dom.js` there, also when the engine is imported.
+
 `createEngine()` does not touch the page, `start()` renders the workbench into
 `container`. `dispose()` can be called at any time, also during `start()`. It
 releases everything, also what the plugins registered through their context;
