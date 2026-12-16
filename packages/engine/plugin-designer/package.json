@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-designer",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "Designer plugin of the LowCode Engine: renders the canvas.",
   "keywords": [
     "lowcode",

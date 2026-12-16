@@ -42,7 +42,8 @@ that switches between them.
   builder and scaffold, and a schema to Vite project code generator (Vue
   2.7, Vue 3, React).
 
-See [docs/architecture.md](./docs/architecture.md).
+See [docs/architecture.md](./docs/architecture.md); from 3.x, see
+[docs/migration-4.0.md](./docs/migration-4.0.md).
 
 ## Packages
 
