@@ -1961,7 +1961,7 @@ if (write) {
       : './screenshots/fallback.svg'
     writeFileSync(
       join(folder, 'meta.ts'),
-      `import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'\n\n// Generated from the ${L.pkg} docs (${spec.page}); see ${L.doc(spec.page)}\nconst meta = ${JSON.stringify(metaOf(spec), null, 2)} as IPublicTypeComponentMetadata\n\nexport default meta\n`,
+      `import type { ComponentMetadata } from '@cdlab996/lowcode-types'\n\n// Generated from the ${L.pkg} docs (${spec.page}); see ${L.doc(spec.page)}\nconst meta = ${JSON.stringify(metaOf(spec), null, 2)} as ComponentMetadata\n\nexport default meta\n`,
     )
   }
   // entry: the library components under the material names

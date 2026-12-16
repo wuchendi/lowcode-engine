@@ -1,9 +1,9 @@
 import { createIntl } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelNode,
-  IPublicModelPluginContext,
-  IPublicTypeActiveTarget,
-  IPublicTypeDisposable,
+  ActiveTarget,
+  Dispose,
+  DocumentNode,
+  PluginContext,
 } from '@cdlab996/lowcode-types'
 import { EventEmitter, isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 import type { ReactNode } from 'react'
@@ -20,7 +20,7 @@ enum EVENT_NAMES {
   pluginContextChanged = 'pluginContextChanged',
 }
 
-export interface IOutlinePanelPluginContext extends IPublicModelPluginContext {
+export interface IOutlinePanelPluginContext extends PluginContext {
   intlNode(id: string, params?: object): ReactNode
   intl(id: string, params?: object): string
 }
@@ -32,17 +32,15 @@ export class TreeMaster {
 
   private treeMap = new Map<string, Tree>()
 
-  private disposeEvents: (IPublicTypeDisposable | undefined)[] = []
+  private disposeEvents: (Dispose | undefined)[] = []
 
   event = new EventEmitter()
 
-  constructor(pluginContext: IPublicModelPluginContext) {
+  constructor(pluginContext: PluginContext) {
     this.setPluginContext(pluginContext)
   }
 
-  private setPluginContext(
-    pluginContext: IPublicModelPluginContext | undefined | null,
-  ) {
+  private setPluginContext(pluginContext: PluginContext | undefined | null) {
     if (!pluginContext) {
       return
     }
@@ -73,7 +71,7 @@ export class TreeMaster {
   private initEvent() {
     let startTime: any
     const { events, project, canvas } = this.pluginContext
-    const setExpandByActiveTracker = (target: IPublicTypeActiveTarget) => {
+    const setExpandByActiveTracker = (target: ActiveTarget) => {
       const { node, detail } = target
       const tree = this.currentTree
       if (!tree /* || node.document !== tree.document */) {
@@ -131,7 +129,7 @@ export class TreeMaster {
     const tree = this.currentTree
     if (tree) {
       const selection = this.pluginContext.project.currentDocument?.selection
-      selection?.getTopNodes().forEach((node: IPublicModelNode) => {
+      selection?.getTopNodes().forEach((node: DocumentNode) => {
         tree.getTreeNode(node).setExpanded(false)
       })
     }

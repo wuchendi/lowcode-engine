@@ -1,10 +1,7 @@
 import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
 import { createServices } from '@cdlab996/lowcode-engine-core'
-import type {
-  IPublicTypeRootSchema,
-  IShellModelFactory,
-} from '@cdlab996/lowcode-types'
+import type { IShellModelFactory, RootSchema } from '@cdlab996/lowcode-types'
 import { Project } from '../src/api/project'
 import { DocumentModel } from '../src/model/document-model'
 import { Node } from '../src/model/node'
@@ -15,7 +12,7 @@ const shellModelFactory: IShellModelFactory = {
   createSettingField: (prop: ISettingField) => SettingField.create(prop),
 }
 
-const pageSchema = (id: string): IPublicTypeRootSchema => ({
+const pageSchema = (id: string): RootSchema => ({
   componentName: 'Page',
   id,
   props: {},

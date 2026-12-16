@@ -1,4 +1,4 @@
-import type { IPublicApiSetters } from '@cdlab996/lowcode-types'
+import type { Setters } from '@cdlab996/lowcode-types'
 import type { INode } from '../../document'
 import type { IDesigner } from '../designer'
 import type { ISettingField } from './setting-field'
@@ -23,7 +23,7 @@ export interface ISettingEntry {
    */
   readonly isMultiple: boolean
 
-  readonly setters: IPublicApiSetters
+  readonly setters: Setters
 
   /**
    * Get a child item

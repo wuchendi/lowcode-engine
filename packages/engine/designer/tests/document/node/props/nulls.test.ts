@@ -1,11 +1,11 @@
 import '../../../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from '../../../../../engine/src/shell-model-factory'
 import { Designer } from '../../../../src/designer/designer'
 import type { Project } from '../../../../src/project/project'
 
-const { Save, Render, Serilize, Clone } = IPublicEnumTransformStage
+const { Save, Render, Serilize, Clone } = TransformStage
 
 const nulls = () => ({
   top: null,

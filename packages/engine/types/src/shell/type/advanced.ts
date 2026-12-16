@@ -1,27 +1,21 @@
 import type { ComponentType, ReactElement } from 'react'
-import type { IPublicModelNode } from '../model'
-import type {
-  IPublicTypeCallbacks,
-  IPublicTypeLiveTextEditingConfig,
-  IPublicTypeNodeData,
-} from './'
+import type { DocumentNode } from '../model'
+import type { Callbacks, LiveTextEditingConfig, NodeData } from './'
 
 /**
  * Advanced feature config
  */
-export interface IPublicTypeAdvanced {
+export interface Advanced {
   /**
    * callbacks/hooks which can be used to do
    * things on some special ocations like onNodeAdd or onResize
    */
-  callbacks?: IPublicTypeCallbacks
+  callbacks?: Callbacks
 
   /**
    * Children automatically added when dropped into a container
    */
-  initialChildren?:
-    | IPublicTypeNodeData[]
-    | ((target: IPublicModelNode) => IPublicTypeNodeData[])
+  initialChildren?: NodeData[] | ((target: DocumentNode) => NodeData[])
 
   /**
    * Style and position: a handle must carry a clear marker for event routing, or claim exclusive event mode itself
@@ -58,7 +52,7 @@ export interface IPublicTypeAdvanced {
    * Live Text Editing: when children is plain text, double-click to edit it in place
    * @experimental not in spec yet
    */
-  liveTextEditing?: IPublicTypeLiveTextEditingConfig[]
+  liveTextEditing?: LiveTextEditingConfig[]
 
   /**
    * TODO: add docs

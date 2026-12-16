@@ -1,11 +1,11 @@
-import type { IPublicEnumTransformStage } from '../enum'
-import type { IPublicModelNode } from '../model'
-import type { IPublicTypePropsMap } from './'
+import type { TransformStage } from '../enum'
+import type { DocumentNode } from '../model'
+import type { PropsMap } from './'
 
-export type IPublicTypePropsTransducer = (
-  props: IPublicTypePropsMap,
-  node: IPublicModelNode,
+export type PropsTransducer = (
+  props: PropsMap,
+  node: DocumentNode,
   ctx?: {
-    stage: IPublicEnumTransformStage
+    stage: TransformStage
   },
-) => IPublicTypePropsMap
+) => PropsMap

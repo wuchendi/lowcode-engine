@@ -8,10 +8,10 @@ import {
 import { Disposables } from '@cdlab996/lowcode-shared'
 import type { DragState } from '@cdlab996/lowcode-shared/canvas'
 import type {
-  IPublicTypeComponentInstance,
-  IPublicTypeComponentMetadata,
-  IPublicTypeNodeInstance,
-  IPublicTypeRect,
+  ComponentInstance,
+  ComponentMetadata,
+  NodeInstance,
+  Rect,
 } from '@cdlab996/lowcode-types'
 import { shallowRef, watch } from '@vue/reactivity'
 import { debounce } from 'lodash'
@@ -230,19 +230,17 @@ export class CanvasController implements ISimulatorHost<CanvasProps> {
     return (this.renderer?.getComponent(componentName) as Component) || null
   }
 
-  generateComponentMetadata(
-    componentName: string,
-  ): IPublicTypeComponentMetadata {
+  generateComponentMetadata(componentName: string): ComponentMetadata {
     const isTag = /^[a-z]\w*$/.test(componentName)
     const component: any = isTag ? null : this.getComponent(componentName)
     return { componentName, ...component?.componentMetadata }
   }
 
-  getComponentInstances(node: INode, context?: IPublicTypeNodeInstance) {
+  getComponentInstances(node: INode, context?: NodeInstance) {
     return this.instances.of(node, context)
   }
 
-  getClosestNodeInstance(from: IPublicTypeComponentInstance, specId?: string) {
+  getClosestNodeInstance(from: ComponentInstance, specId?: string) {
     return this.instances.closest(from, specId)
   }
 
@@ -250,18 +248,18 @@ export class CanvasController implements ISimulatorHost<CanvasProps> {
     return this.instances.at(target)
   }
 
-  findDOMNodes(instance: IPublicTypeComponentInstance, selector?: string) {
+  findDOMNodes(instance: ComponentInstance, selector?: string) {
     return this.instances.domNodes(instance, selector)
   }
 
-  computeRect(node: INode): IPublicTypeRect | null {
+  computeRect(node: INode): Rect | null {
     return this.instances.nodeRect(node)
   }
 
   computeComponentInstanceRect(
-    instance: IPublicTypeComponentInstance,
+    instance: ComponentInstance,
     selector?: string,
-  ): IPublicTypeRect | null {
+  ): Rect | null {
     return this.instances.rect(instance, selector)
   }
 

@@ -1,7 +1,7 @@
-import type { IPublicEnumPropValueChangedType } from '../enum'
+import type { PropValueChangedType } from '../enum'
 
-export interface IPublicTypeSetValueOptions {
+export interface SetValueOptions {
   disableMutator?: boolean
-  type?: IPublicEnumPropValueChangedType
+  type?: PropValueChangedType
   fromSetHotValue?: boolean
 }

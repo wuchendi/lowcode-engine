@@ -1,7 +1,7 @@
 import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicTypeFieldConfig as FieldConfig,
-  IPublicTypeTransformedComponentMetadata as TransformedComponentMetadata,
+  FieldConfig as FieldConfig,
+  TransformedComponentMetadata as TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import { intl } from './locale'
 

@@ -1,6 +1,6 @@
-import type { IPublicTypeDisposable, IPublicTypeHotkeyCallback } from '../type'
+import type { Dispose, HotkeyCallback } from '../type'
 
-export interface IPublicApiHotkey {
+export interface Hotkey {
   /**
    * bind hotkey/hotkeys,
    * @param combos hotkeys, e.g. ['command + s'], ['ctrl + shift + s']
@@ -9,13 +9,13 @@ export interface IPublicApiHotkey {
    */
   bind(
     combos: string[] | string,
-    callback: IPublicTypeHotkeyCallback,
+    callback: HotkeyCallback,
     action?: string,
-  ): IPublicTypeDisposable
+  ): Dispose
 
   /**
    * Bind hotkeys to the given window
    * @param window the window object
    */
-  mount(window: Window): IPublicTypeDisposable
+  mount(window: Window): Dispose
 }

@@ -1,7 +1,7 @@
 import type { Container } from '@cdlab996/lowcode-shared'
 import '../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
@@ -55,7 +55,7 @@ describe('Dragon', () => {
 
     dragon.boost(
       {
-        type: IPublicEnumDragObjectType.NodeData,
+        type: DragObjectType.NodeData,
         data: [{ componentName: 'Button' }],
       },
       new MouseEvent('dragstart', { clientX: 100, clientY: 100 }),
@@ -109,7 +109,7 @@ describe('Dragon', () => {
     const node = doc.getNode('node_k1ow3cbn')
     dragon.boost(
       {
-        type: IPublicEnumDragObjectType.Node,
+        type: DragObjectType.Node,
         nodes: [node],
       },
       new MouseEvent('dragstart', { clientX: 100, clientY: 100 }),
@@ -150,7 +150,7 @@ describe('Dragon', () => {
 
     dragon.boost(
       {
-        type: IPublicEnumDragObjectType.NodeData,
+        type: DragObjectType.NodeData,
         data: [{ componentName: 'Button' }],
       },
       new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
@@ -176,7 +176,7 @@ describe('Dragon', () => {
 
     dragon.boost(
       {
-        type: IPublicEnumDragObjectType.Node,
+        type: DragObjectType.Node,
         nodes: [doc.getNode('node_k1ow3cbn')],
       },
       new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
@@ -203,7 +203,7 @@ describe('Dragon', () => {
 
     dragon.boost(
       {
-        type: IPublicEnumDragObjectType.Node,
+        type: DragObjectType.Node,
         nodes: [doc.getNode('node_k1ow3cbn')],
       },
       new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
@@ -225,7 +225,7 @@ describe('Dragon', () => {
 
     dragon.boost(
       {
-        type: IPublicEnumDragObjectType.Node,
+        type: DragObjectType.Node,
         nodes: [doc.getNode('node_k1ow3cbn')],
       },
       new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
@@ -246,7 +246,7 @@ describe('Dragon', () => {
     const start = () =>
       dragon.boost(
         {
-          type: IPublicEnumDragObjectType.Node,
+          type: DragObjectType.Node,
           nodes: [doc.getNode('node_k1ow3cbn')],
         },
         new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
@@ -295,7 +295,7 @@ describe('Dragon', () => {
     const mockBoostFn = vi
       .fn((e) => {
         return {
-          type: IPublicEnumDragObjectType.Node,
+          type: DragObjectType.Node,
           nodes: [doc.getNode('node_k1ow3cbn')],
         }
       })
@@ -352,7 +352,7 @@ describe('Dragon', () => {
     expect(dragon.activeSensor).toBeUndefined()
     dragon.boost(
       {
-        type: IPublicEnumDragObjectType.NodeData,
+        type: DragObjectType.NodeData,
         data: [{ componentName: 'Button' }],
       },
       new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
@@ -386,7 +386,7 @@ describe('Dragon', () => {
     const mockBoostFn = vi
       .fn((e) => {
         return {
-          type: IPublicEnumDragObjectType.Node,
+          type: DragObjectType.Node,
           nodes: [doc.getNode('node_k1ow3cbn')],
         }
       })
@@ -415,7 +415,7 @@ describe('the end of a drag', () => {
   const boost = (dragObject?: any) =>
     dragon.boost(
       dragObject ?? {
-        type: IPublicEnumDragObjectType.NodeData,
+        type: DragObjectType.NodeData,
         data: [{ componentName: 'Button' }],
       },
       new MouseEvent('mousedown', { clientX: 900, clientY: 100 }),
@@ -547,7 +547,7 @@ describe('the end of a drag', () => {
         dispose: () => {},
       } as any)
       boost({
-        type: IPublicEnumDragObjectType.Node,
+        type: DragObjectType.Node,
         nodes: [doc.getNode('node_k1ow3cbn')],
       })
       move(inSensor)

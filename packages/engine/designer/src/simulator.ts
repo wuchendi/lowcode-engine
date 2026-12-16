@@ -1,11 +1,11 @@
 import type { CanvasRenderer, DragState } from '@cdlab996/lowcode-shared/canvas'
 import type {
-  IPublicModelSensor,
-  IPublicTypeComponentInstance,
-  IPublicTypeComponentMetadata,
-  IPublicTypeNodeInstance,
-  IPublicTypePackage,
-  IPublicTypeScrollable,
+  ComponentInstance,
+  ComponentMetadata,
+  NodeInstance,
+  Package,
+  Scrollable,
+  Sensor,
 } from '@cdlab996/lowcode-types'
 import type { ComponentType } from 'react'
 import type { IDesigner, ILocateEvent, Point, ScrollTarget } from './designer'
@@ -16,7 +16,7 @@ export type AutoFit = '100%'
 // eslint-disable-next-line no-redeclare
 export const AutoFit = '100%'
 
-export interface IScrollable extends IPublicTypeScrollable {}
+export interface IScrollable extends Scrollable {}
 export interface IViewport extends IScrollable {
   /**
    * Viewport size
@@ -78,13 +78,13 @@ export interface IViewport extends IScrollable {
 
 export interface DropContainer {
   container: INode
-  instance: IPublicTypeComponentInstance | null
+  instance: ComponentInstance | null
 }
 
 /**
  * Simulator control process protocol
  */
-export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
+export interface ISimulatorHost<P = object> extends Sensor<INode> {
   readonly isSimulator: true
 
   /**
@@ -126,7 +126,7 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
   /**
    * Describe a component
    */
-  generateComponentMetadata(componentName: string): IPublicTypeComponentMetadata
+  generateComponentMetadata(componentName: string): ComponentMetadata
 
   /**
    * Get the component class from component info
@@ -136,22 +136,22 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
   /**
    * Get the node's component instance
    */
-  getComponentInstances(node: INode): IPublicTypeComponentInstance[] | null
+  getComponentInstances(node: INode): ComponentInstance[] | null
 
   getClosestNodeInstance(
-    from: IPublicTypeComponentInstance,
+    from: ComponentInstance,
     specId?: string,
-  ): IPublicTypeNodeInstance | null
+  ): NodeInstance | null
 
   computeRect(node: INode): DOMRect | null
 
   computeComponentInstanceRect(
-    instance: IPublicTypeComponentInstance,
+    instance: ComponentInstance,
     selector?: string,
   ): DOMRect | null
 
   findDOMNodes(
-    instance: IPublicTypeComponentInstance,
+    instance: ComponentInstance,
     selector?: string,
   ): Array<Element | Text> | null
 
@@ -161,7 +161,7 @@ export interface ISimulatorHost<P = object> extends IPublicModelSensor<INode> {
 
   dispose(): void
 
-  setupComponents(library: IPublicTypePackage[]): Promise<void>
+  setupComponents(library: Package[]): Promise<void>
 }
 
 export function isSimulatorHost(obj: any): obj is ISimulatorHost {
@@ -175,5 +175,5 @@ export type Component = ComponentType<any> | object
 
 export interface INodeSelector {
   node: INode
-  instance?: IPublicTypeComponentInstance
+  instance?: ComponentInstance
 }

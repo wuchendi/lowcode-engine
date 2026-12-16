@@ -1,4 +1,4 @@
-import type { IPublicModelClipboard } from '@cdlab996/lowcode-types'
+import type { NodeClipboard } from '@cdlab996/lowcode-types'
 
 function getDataFromPasteEvent(event: ClipboardEvent) {
   const { clipboardData } = event
@@ -25,7 +25,7 @@ function getDataFromPasteEvent(event: ClipboardEvent) {
   }
 }
 
-export interface IClipboard extends IPublicModelClipboard {}
+export interface IClipboard extends NodeClipboard {}
 
 /** The system clipboard, through a hidden text area in each document used. */
 class Clipboard implements IClipboard {

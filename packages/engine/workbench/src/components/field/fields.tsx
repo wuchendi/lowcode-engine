@@ -1,5 +1,5 @@
 import { intl as intlData, Title } from '@cdlab996/lowcode-engine-core'
-import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
+import type { TitleContent } from '@cdlab996/lowcode-types'
 import classNames from 'classnames'
 import { isObject } from 'lodash'
 import type { ErrorInfo, ReactNode } from 'react'
@@ -19,7 +19,7 @@ export interface FieldProps {
   children?: ReactNode
   className?: string
   meta?: { package: string; componentName: string } | string
-  title?: IPublicTypeTitleContent | null
+  title?: TitleContent | null
   defaultDisplay?:
     | 'accordion'
     | 'inline'

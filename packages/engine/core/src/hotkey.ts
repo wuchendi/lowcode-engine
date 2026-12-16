@@ -1,10 +1,10 @@
 import { Disposables } from '@cdlab996/lowcode-shared'
 import type {
-  IPublicApiHotkey,
-  IPublicTypeDisposable,
-  IPublicTypeHotkeyCallback,
-  IPublicTypeHotkeyCallbackConfig,
-  IPublicTypeHotkeyCallbacks,
+  Dispose,
+  HotkeyCallback,
+  HotkeyCallbackConfig,
+  HotkeyCallbacks,
+  Hotkey as PublicHotkey,
 } from '@cdlab996/lowcode-types'
 import { isEqual } from 'lodash'
 
@@ -21,7 +21,7 @@ interface ActionEvent {
 }
 
 interface HotkeyDirectMap {
-  [key: string]: IPublicTypeHotkeyCallback
+  [key: string]: HotkeyCallback
 }
 
 interface KeyInfo {
@@ -325,7 +325,7 @@ function getKeyInfo(combination: string, action?: string): KeyInfo {
  * convention - prevent default and stop propogation on the event
  */
 function fireCallback(
-  callback: IPublicTypeHotkeyCallback,
+  callback: HotkeyCallback,
   e: KeyboardEvent,
   combo?: string,
 ): void {
@@ -341,8 +341,8 @@ function fireCallback(
 
 export interface IHotKey extends Hotkey {}
 
-export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
-  callBacks: IPublicTypeHotkeyCallbacks = {}
+export class Hotkey implements Omit<PublicHotkey, 'bind' | 'callbacks'> {
+  callBacks: HotkeyCallbacks = {}
 
   private directMap: HotkeyDirectMap = {}
 
@@ -367,7 +367,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
     this.isActivate = activate
   }
 
-  mount(window: Window): IPublicTypeDisposable {
+  mount(window: Window): Dispose {
     const { document } = window
     const handleKeyEvent = this.handleKeyEvent.bind(this)
     document.addEventListener('keypress', handleKeyEvent, false)
@@ -387,7 +387,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
 
   bind(
     combos: string[] | string,
-    callback: IPublicTypeHotkeyCallback,
+    callback: HotkeyCallback,
     action?: string,
   ): Hotkey {
     this.bindMultiple(
@@ -398,11 +398,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
     return this
   }
 
-  unbind(
-    combos: string[] | string,
-    callback: IPublicTypeHotkeyCallback,
-    action?: string,
-  ) {
+  unbind(combos: string[] | string, callback: HotkeyCallback, action?: string) {
     const combinations = Array.isArray(combos) ? combos : [combos]
 
     combinations.forEach((combination) => {
@@ -447,10 +443,10 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
     sequenceName?: string,
     combination?: string,
     level?: number,
-  ): IPublicTypeHotkeyCallbackConfig[] {
+  ): HotkeyCallbackConfig[] {
     let i: number
-    let callback: IPublicTypeHotkeyCallbackConfig
-    const matches: IPublicTypeHotkeyCallbackConfig[] = []
+    let callback: HotkeyCallbackConfig
+    const matches: HotkeyCallbackConfig[] = []
     const action: string = e.type
 
     // if there are no events related to this keycode
@@ -515,7 +511,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
     modifiers: string[],
     e: KeyboardEvent,
   ): void {
-    const callbacks: IPublicTypeHotkeyCallbackConfig[] = this.getMatches(
+    const callbacks: HotkeyCallbackConfig[] = this.getMatches(
       character,
       modifiers,
       e,
@@ -609,7 +605,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
   private bindSequence(
     combo: string,
     keys: string[],
-    callback: IPublicTypeHotkeyCallback,
+    callback: HotkeyCallback,
     action?: string,
   ): void {
     // const self: any = this;
@@ -641,7 +637,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
 
   private bindSingle(
     combination: string,
-    callback: IPublicTypeHotkeyCallback,
+    callback: HotkeyCallback,
     action?: string,
     sequenceName?: string,
     level?: number,
@@ -695,7 +691,7 @@ export class Hotkey implements Omit<IPublicApiHotkey, 'bind' | 'callbacks'> {
 
   private bindMultiple(
     combinations: string[],
-    callback: IPublicTypeHotkeyCallback,
+    callback: HotkeyCallback,
     action?: string,
   ) {
     for (const item of combinations) {

@@ -3,16 +3,16 @@ import { ScrollTarget as InnerScrollTarget } from '@cdlab996/lowcode-designer'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   CanvasOptions,
-  IPublicApiCanvas,
-  IPublicModelActiveTracker,
-  IPublicModelClipboard,
-  IPublicModelDragon,
-  IPublicModelDropLocation,
-  IPublicModelNode,
-  IPublicModelScroller,
-  IPublicModelScrollTarget,
-  IPublicTypeLocationData,
-  IPublicTypeScrollable,
+  DocumentNode,
+  LocationData,
+  NodeClipboard,
+  ActiveTracker as PublicActiveTracker,
+  Canvas as PublicCanvas,
+  Dragon as PublicDragon,
+  DropLocation as PublicDropLocation,
+  ScrollTarget as PublicScrollTarget,
+  Scrollable,
+  Scroller,
 } from '@cdlab996/lowcode-types'
 import {
   DropLocation,
@@ -24,9 +24,9 @@ import { designerSymbol, nodeSymbol } from '../symbols'
 
 const clipboardInstanceSymbol = Symbol('clipboardInstace')
 
-export class Canvas implements IPublicApiCanvas {
+export class Canvas implements PublicCanvas {
   private readonly [designerSymbol]: IDesigner
-  private readonly [clipboardInstanceSymbol]: IPublicModelClipboard
+  private readonly [clipboardInstanceSymbol]: NodeClipboard
 
   private get controller() {
     return this[designerSymbol].project.simulator as CanvasController | null
@@ -40,11 +40,11 @@ export class Canvas implements IPublicApiCanvas {
     return this.controller?.contentDocument
   }
 
-  get dragon(): IPublicModelDragon | null {
+  get dragon(): PublicDragon | null {
     return ShellDragon.create(this[designerSymbol].dragon)
   }
 
-  get activeTracker(): IPublicModelActiveTracker | null {
+  get activeTracker(): PublicActiveTracker | null {
     const activeTracker = new ShellActiveTracker(
       this[designerSymbol].activeTracker,
     )
@@ -55,7 +55,7 @@ export class Canvas implements IPublicApiCanvas {
     return Boolean(this.controller?.liveEditing.editing)
   }
 
-  get clipboard(): IPublicModelClipboard {
+  get clipboard(): NodeClipboard {
     return this[clipboardInstanceSymbol]
   }
 
@@ -71,7 +71,7 @@ export class Canvas implements IPublicApiCanvas {
     this.controller?.rerender()
   }
 
-  scrollToNode(node: IPublicModelNode) {
+  scrollToNode(node: DocumentNode) {
     this.controller?.scrollToNode((node as any)[nodeSymbol])
   }
 
@@ -84,20 +84,18 @@ export class Canvas implements IPublicApiCanvas {
     return this.disposables?.add(off) ?? off
   }
 
-  createScrollTarget(shell: HTMLDivElement): IPublicModelScrollTarget {
+  createScrollTarget(shell: HTMLDivElement): PublicScrollTarget {
     return new InnerScrollTarget(shell)
   }
 
-  createScroller(scrollable: IPublicTypeScrollable): IPublicModelScroller {
+  createScroller(scrollable: Scrollable): Scroller {
     return this[designerSymbol].createScroller(scrollable)
   }
 
   /**
    * Create an insertion location; consider moving this into dragon
    */
-  createLocation(
-    locationData: IPublicTypeLocationData,
-  ): IPublicModelDropLocation {
+  createLocation(locationData: LocationData): PublicDropLocation {
     return new DropLocation(
       this[designerSymbol].createLocation({
         ...locationData,

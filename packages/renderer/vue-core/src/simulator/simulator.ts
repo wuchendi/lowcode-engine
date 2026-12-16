@@ -17,7 +17,7 @@ import {
   setDragCursor,
   setNativeSelection,
 } from '@cdlab996/lowcode-shared/canvas'
-import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
+import type { ComponentSchema } from '@cdlab996/lowcode-types'
 import type { Ref } from 'vue'
 import { computed, markRaw, reactive, ref, shallowRef } from 'vue'
 import type { VueComponent } from '../adapter'
@@ -437,7 +437,7 @@ export function createSimulatorRenderer(
     },
   }
   /** A low-code component: renders its schema with the current components. */
-  simulator.createComponent = (schema: IPublicTypeComponentSchema) =>
+  simulator.createComponent = (schema: ComponentSchema) =>
     lowCodeComponent(schema, () => ({
       components: components.value,
       app: componentApp,

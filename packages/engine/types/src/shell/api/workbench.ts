@@ -1,9 +1,5 @@
 import type { ComponentType, ReactElement, ReactNode } from 'react'
-import type {
-  IPublicTypeHelpTipConfig,
-  IPublicTypeI18nData,
-  IPublicTypeIconType,
-} from '../type'
+import type { HelpTipConfig, I18nData, IconType } from '../type'
 
 /** The places in the workbench */
 export type WorkbenchArea =
@@ -42,9 +38,9 @@ export interface WorkbenchWidget extends ItemConfig {
   align?: 'left' | 'center' | 'right' | 'top' | 'bottom'
   /** Without it the widget is a button, of the fields below */
   content?: ItemContent
-  icon?: IPublicTypeIconType
+  icon?: IconType
   /** The tooltip of the icon, or the text of a button without one */
-  title?: ReactNode | IPublicTypeI18nData
+  title?: ReactNode | I18nData
   onClick?(): void
 }
 
@@ -59,13 +55,13 @@ export interface WorkbenchPanel extends ItemConfig {
   area: 'left' | 'bottom' | 'right'
   content: ItemContent
   /** The heading of the panel, and the tooltip of its button */
-  title?: ReactNode | IPublicTypeI18nData
+  title?: ReactNode | I18nData
   /** Of its button at the left */
-  icon?: IPublicTypeIconType
+  icon?: IconType
   /** The end of the left bar the button is at, `top` if not given */
   align?: 'top' | 'bottom'
   /** A hint next to the heading */
-  help?: IPublicTypeHelpTipConfig
+  help?: HelpTipConfig
   /** Leaves out the heading with its buttons; the content closes the panel */
   hideTitleBar?: boolean
   /** The width of a floating panel until the user sets one: px, or a CSS width */

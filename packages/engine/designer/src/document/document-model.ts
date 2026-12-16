@@ -7,18 +7,18 @@ import {
   wrapWithEventSwitch,
 } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelDocumentModel,
-  IPublicTypeComponentsMap,
-  IPublicTypeDisposable,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeDragNodeObject,
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypeOnChangeOptions,
-  IPublicTypePageSchema,
-  IPublicTypeRootSchema,
+  ComponentsMap,
+  Dispose,
+  DragNodeDataObject,
+  DragNodeObject,
+  NodeData,
+  NodeSchema,
+  OnChangeOptions,
+  PageSchema,
+  DocumentModel as PublicDocumentModel,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import {
   isDOMText,
   isDragNodeDataObject,
@@ -54,7 +54,7 @@ export type GetDataType<T, NodeType> = T extends undefined
 export class DocumentModel
   implements
     Omit<
-      IPublicModelDocumentModel<
+      PublicDocumentModel<
         ISelection,
         IHistory,
         INode,
@@ -187,7 +187,7 @@ export class DocumentModel
   /**
    * Export the schema data
    */
-  get schema(): IPublicTypeRootSchema {
+  get schema(): RootSchema {
     return this.rootNode?.schema as any
   }
 
@@ -218,7 +218,7 @@ export class DocumentModel
     return this.rootNode
   }
 
-  constructor(project: IProject, schema?: IPublicTypeRootSchema) {
+  constructor(project: IProject, schema?: RootSchema) {
     this.project = project
     this.designer = this.project?.designer
     this.emitter = createModuleEventBus('DocumentModel')
@@ -227,7 +227,7 @@ export class DocumentModel
       this._blank = true
     }
 
-    this.rootNode = this.createNode<IRootNode, IPublicTypeRootSchema>(
+    this.rootNode = this.createNode<IRootNode, RootSchema>(
       schema || {
         componentName: 'Page',
         id: 'root',
@@ -238,7 +238,7 @@ export class DocumentModel
     this.history = new History(
       () => this.rootNode?.snapshot ?? null,
       (schema) => {
-        this.restore(schema as IPublicTypeRootSchema)
+        this.restore(schema as RootSchema)
         this.simulator?.rerender()
       },
       this,
@@ -253,9 +253,7 @@ export class DocumentModel
     this._drillDownNode.value = node
   }
 
-  onChangeNodeVisible(
-    fn: (node: INode, visible: boolean) => void,
-  ): IPublicTypeDisposable {
+  onChangeNodeVisible(fn: (node: INode, visible: boolean) => void): Dispose {
     const listener = (node: INode, visible: boolean) => {
       if (node.document === this) fn(node, visible)
     }
@@ -266,10 +264,8 @@ export class DocumentModel
     }
   }
 
-  onChangeNodeChildren(
-    fn: (info: IPublicTypeOnChangeOptions<INode>) => void,
-  ): IPublicTypeDisposable {
-    const listener = (info: IPublicTypeOnChangeOptions<INode>) => {
+  onChangeNodeChildren(fn: (info: OnChangeOptions<INode>) => void): Dispose {
+    const listener = (info: OnChangeOptions<INode>) => {
       if (info.node.document === this) fn(info)
     }
     this.designer.events.on(EDITOR_EVENT.NODE_CHILDREN_CHANGE, listener)
@@ -342,7 +338,7 @@ export class DocumentModel
   /**
    * Create a node from a schema
    */
-  createNode<T = INode, S = IPublicTypeNodeSchema>(data: S): T {
+  createNode<T = INode, S = NodeSchema>(data: S): T {
     let schema: any
     if (isDOMText(data) || isJSExpression(data)) {
       schema = {
@@ -394,7 +390,7 @@ export class DocumentModel
    */
   insertNode(
     parent: INode,
-    thing: INode | IPublicTypeNodeData,
+    thing: INode | NodeData,
     at?: number | null,
     copy?: boolean,
   ): INode | null {
@@ -406,7 +402,7 @@ export class DocumentModel
    */
   insertNodes(
     parent: INode,
-    thing: INode[] | IPublicTypeNodeData[],
+    thing: INode[] | NodeData[],
     at?: number | null,
     copy?: boolean,
   ) {
@@ -450,7 +446,7 @@ export class DocumentModel
   /**
    * Wrap the nodes in the current selection
    */
-  wrapWith(schema: IPublicTypeNodeSchema): INode | null {
+  wrapWith(schema: NodeSchema): INode | null {
     const nodes = this.selection.getTopNodes()
     if (nodes.length < 1) {
       return null
@@ -469,7 +465,7 @@ export class DocumentModel
     return null
   }
 
-  import(schema: IPublicTypeRootSchema, checkId = false) {
+  import(schema: RootSchema, checkId = false) {
     const drillDownNodeId = this._drillDownNode.value?.id
     runWithGlobalEventOff(() => {
       // TODO: remove exhaustively for now, because Slot nodes are not tree nodes and cannot be removed recursively
@@ -490,7 +486,7 @@ export class DocumentModel
    * Brings the document to a history record: the nodes that stay keep their
    * instances. A record that cannot be applied that way is imported.
    */
-  private restore(schema: IPublicTypeRootSchema) {
+  private restore(schema: RootSchema) {
     const drillDownNodeId = this._drillDownNode.value?.id
     let applied = false
     try {
@@ -511,15 +507,15 @@ export class DocumentModel
   }
 
   export(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Serilize,
-  ): IPublicTypeRootSchema | undefined {
-    return this.rootNode?.export<IPublicTypeRootSchema>(stage)
+    stage: TransformStage = TransformStage.Serilize,
+  ): RootSchema | undefined {
+    return this.rootNode?.export<RootSchema>(stage)
   }
 
   /**
    * Export node data
    */
-  getNodeSchema(id: string): IPublicTypeNodeData | null {
+  getNodeSchema(id: string): NodeData | null {
     const node = this.getNode(id)
     if (node) {
       return node.schema
@@ -614,13 +610,9 @@ export class DocumentModel
 
   checkNesting(
     dropTarget: INode,
-    dragObject:
-      | IPublicTypeDragNodeObject
-      | IPublicTypeNodeSchema
-      | INode
-      | IPublicTypeDragNodeDataObject,
+    dragObject: DragNodeObject | NodeSchema | INode | DragNodeDataObject,
   ): boolean {
-    let items: Array<INode | IPublicTypeNodeSchema>
+    let items: Array<INode | NodeSchema>
     if (isDragNodeDataObject(dragObject)) {
       items = Array.isArray(dragObject.data)
         ? dragObject.data
@@ -646,7 +638,7 @@ export class DocumentModel
   /**
    * Check the object's requirements on its parent (parentWhitelist config)
    */
-  checkNestingUp(parent: INode, obj: IPublicTypeNodeSchema | INode): boolean {
+  checkNestingUp(parent: INode, obj: NodeSchema | INode): boolean {
     if (isNode(obj) || isNodeSchema(obj)) {
       const config = isNode(obj)
         ? obj.componentMeta
@@ -662,7 +654,7 @@ export class DocumentModel
   /**
    * Check the drop location's requirements on its children (childWhitelist config)
    */
-  checkNestingDown(parent: INode, obj: IPublicTypeNodeSchema | INode): boolean {
+  checkNestingDown(parent: INode, obj: NodeSchema | INode): boolean {
     const config = parent.componentMeta
     return config.checkNestingDown(parent, obj)
   }
@@ -672,7 +664,7 @@ export class DocumentModel
   }
 
   getComponentsMap(extraComps?: string[]) {
-    const componentsMap: IPublicTypeComponentsMap = []
+    const componentsMap: ComponentsMap = []
     // Deduplicate components
     const exsitingMap: { [componentName: string]: boolean } = {}
     for (const node of this._nodesMap.values()) {
@@ -762,7 +754,7 @@ export function isDocumentModel(obj: any): obj is IDocumentModel {
   return obj && obj.rootNode
 }
 
-export function isPageSchema(obj: any): obj is IPublicTypePageSchema {
+export function isPageSchema(obj: any): obj is PageSchema {
   return obj?.componentName === 'Page'
 }
 

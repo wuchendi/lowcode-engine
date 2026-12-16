@@ -1,31 +1,26 @@
 import { definePlugin } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelNode,
-  IPublicModelPluginContext,
-  IPublicTypeDragNodeObject,
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
+  DocumentNode,
+  DragNodeObject,
+  NodeData,
+  NodeSchema,
+  PluginContext,
 } from '@cdlab996/lowcode-types'
-import {
-  IPublicEnumDragObjectType,
-  IPublicEnumTransformStage,
-} from '@cdlab996/lowcode-types'
+import { DragObjectType, TransformStage } from '@cdlab996/lowcode-types'
 import { isFormEvent, isNode, isNodeSchema } from '@cdlab996/lowcode-utils'
 
 function insertChild(
-  container: IPublicModelNode,
-  originalChild: IPublicModelNode | IPublicTypeNodeData,
+  container: DocumentNode,
+  originalChild: DocumentNode | NodeData,
   at?: number | null,
-): IPublicModelNode | null {
+): DocumentNode | null {
   let child = originalChild
-  if (isNode(child) && (child as IPublicModelNode).isSlotNode) {
-    child = (child as IPublicModelNode).exportSchema(
-      IPublicEnumTransformStage.Clone,
-    )
+  if (isNode(child) && (child as DocumentNode).isSlotNode) {
+    child = (child as DocumentNode).exportSchema(TransformStage.Clone)
   }
-  let node: IPublicModelNode | null = null
+  let node: DocumentNode | null = null
   if (isNode(child)) {
-    node = child as IPublicModelNode
+    node = child as DocumentNode
     container.children?.insert(node, at)
   } else {
     node = container.document?.createNode(child) || null
@@ -38,13 +33,13 @@ function insertChild(
 }
 
 function insertChildren(
-  container: IPublicModelNode,
-  nodes: IPublicModelNode[] | IPublicTypeNodeData[],
+  container: DocumentNode,
+  nodes: DocumentNode[] | NodeData[],
   at?: number | null,
-): IPublicModelNode[] {
+): DocumentNode[] {
   let index = at
   let node: any
-  const results: IPublicModelNode[] = []
+  const results: DocumentNode[] = []
   // eslint-disable-next-line no-cond-assign
   while ((node = nodes.pop())) {
     node = insertChild(container, node, index)
@@ -58,12 +53,9 @@ function insertChildren(
  * Get a suitable insertion position
  */
 function getSuitableInsertion(
-  pluginContext: IPublicModelPluginContext,
-  insertNode?:
-    | IPublicModelNode
-    | IPublicTypeNodeSchema
-    | IPublicTypeNodeSchema[],
-): { target: IPublicModelNode; index?: number } | null {
+  pluginContext: PluginContext,
+  insertNode?: DocumentNode | NodeSchema | NodeSchema[],
+): { target: DocumentNode; index?: number } | null {
   const { project, material } = pluginContext
   const activeDoc = project.currentDocument
   if (!activeDoc) {
@@ -86,7 +78,7 @@ function getSuitableInsertion(
   const focusNode = activeDoc.focusNode!
   const nodes = activeDoc.selection.getNodes()
   const refNode = nodes.find((item) => focusNode.contains(item))
-  let target: IPublicModelNode
+  let target: DocumentNode
   let index: number | undefined
   if (!refNode || refNode === focusNode) {
     target = focusNode
@@ -111,9 +103,9 @@ function getSuitableInsertion(
 
 /* istanbul ignore next */
 function getNextForSelect(
-  next: IPublicModelNode | null | undefined,
+  next: DocumentNode | null | undefined,
   head?: any,
-  parent?: IPublicModelNode | null,
+  parent?: DocumentNode | null,
 ): any {
   if (next) {
     if (!head) {
@@ -146,9 +138,9 @@ function getNextForSelect(
 
 /* istanbul ignore next */
 function getPrevForSelect(
-  prev: IPublicModelNode | null | undefined,
+  prev: DocumentNode | null | undefined,
   head?: any,
-  parent?: IPublicModelNode | null,
+  parent?: DocumentNode | null,
 ): any {
   if (prev) {
     let ret: any
@@ -183,8 +175,8 @@ function getPrevForSelect(
 }
 
 function getSuitablePlaceForNode(
-  targetNode: IPublicModelNode,
-  node: IPublicModelNode,
+  targetNode: DocumentNode,
+  node: DocumentNode,
   ref: any,
 ): any {
   const { document } = targetNode
@@ -192,8 +184,8 @@ function getSuitablePlaceForNode(
     return null
   }
 
-  const dragNodeObject: IPublicTypeDragNodeObject = {
-    type: IPublicEnumDragObjectType.Node,
+  const dragNodeObject: DragNodeObject = {
+    type: DragObjectType.Node,
     nodes: [node],
   }
 
@@ -321,7 +313,7 @@ export const builtinHotkeys = definePlugin({
 
       const componentsMap = {}
       const componentsTree = selected.map((item) =>
-        item?.exportSchema(IPublicEnumTransformStage.Clone),
+        item?.exportSchema(TransformStage.Clone),
       )
 
       // FIXME: clear node.id
@@ -360,9 +352,9 @@ export const builtinHotkeys = definePlugin({
             return
           }
           let canAddComponentsTree = componentsTree.filter(
-            (node: IPublicModelNode) => {
-              const dragNodeObject: IPublicTypeDragNodeObject = {
-                type: IPublicEnumDragObjectType.Node,
+            (node: DocumentNode) => {
+              const dragNodeObject: DragNodeObject = {
+                type: DragObjectType.Node,
                 nodes: [node],
               }
               return doc.checkNesting(target, dragNodeObject)

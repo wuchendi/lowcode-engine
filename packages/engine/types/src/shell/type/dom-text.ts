@@ -1,1 +1,1 @@
-export type IPublicTypeDOMText = string
+export type DOMText = string

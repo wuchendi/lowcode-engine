@@ -1,4 +1,4 @@
-export enum IPublicEnumContextMenuType {
+export enum ContextMenuType {
   SEPARATOR = 'separator',
   // 'menuItem'
   MENU_ITEM = 'menuItem',

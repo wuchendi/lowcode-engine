@@ -1,5 +1,5 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
-import type { IPublicModelNode } from '@cdlab996/lowcode-types'
+import type { DocumentNode } from '@cdlab996/lowcode-types'
 import classNames from 'classnames'
 import { Component, Fragment } from 'react'
 import type { Designer, INode, OffsetObserver } from '../../designer'
@@ -206,7 +206,7 @@ export class BoxResizingInstance extends Component<{
         const cbNode = node?.isNode ? node.internalToShellNode() : node
         advanced.callbacks.onResizeEnd(
           e as ResizeHookEvent,
-          cbNode as IPublicModelNode,
+          cbNode as DocumentNode,
         )
       }
 

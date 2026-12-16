@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
+import type { ComponentSchema } from '@cdlab996/lowcode-types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick, reactive } from 'vue'
 import { createSimulatorRenderer } from '../../src/simulator/simulator'
@@ -21,7 +21,7 @@ const schema = {
       },
     },
   ],
-} as unknown as IPublicTypeComponentSchema
+} as unknown as ComponentSchema
 
 describe('simulator.createComponent', () => {
   const disposers: Array<() => void> = []
@@ -105,5 +105,5 @@ function createCounter() {
         children: { type: 'JSExpression', value: 'String(this.props.start)' },
       },
     ],
-  } as unknown as IPublicTypeComponentSchema
+  } as unknown as ComponentSchema
 }

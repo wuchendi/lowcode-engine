@@ -1,11 +1,11 @@
-import type { IPublicTypeCompositeValue, IPublicTypeNodeData } from './'
+import type { CompositeValue, NodeData } from './'
 
 /**
  * Variable expression
  *
  * The expression reads its context through this
  */
-export interface IPublicTypeJSExpression {
+export interface JSExpression {
   type: 'JSExpression'
 
   /**
@@ -32,7 +32,7 @@ export interface IPublicTypeJSExpression {
  * Event function type
  * Keeps the same parameters as the original component props and lifecycles (React / mini program), and binds every event function to the same context (the this of the container the component is in)
  */
-export interface IPublicTypeJSFunction {
+export interface JSFunction {
   type: 'JSFunction'
 
   /**
@@ -67,7 +67,7 @@ export interface IPublicTypeJSFunction {
  *
  * Usually describes a prop that is a ReactNode or a function returning a ReactNode.
  */
-export interface IPublicTypeJSSlot {
+export interface JSSlot {
   /**
    * type
    */
@@ -93,7 +93,7 @@ export interface IPublicTypeJSSlot {
   /**
    * The concrete value.
    */
-  value?: IPublicTypeNodeData[] | IPublicTypeNodeData
+  value?: NodeData[] | NodeData
 
   /**
    * Whether the slot is enabled; false means it is not set
@@ -109,20 +109,14 @@ export interface IPublicTypeJSSlot {
 /**
  * JSON primitive types
  */
-export type IPublicTypeJSONValue =
-  | boolean
-  | string
-  | number
-  | null
-  | undefined
-  | IPublicTypeJSONArray
-  | IPublicTypeJSONObject
-export type IPublicTypeJSONArray = IPublicTypeJSONValue[]
-export interface IPublicTypeJSONObject {
-  [key: string]: IPublicTypeJSONValue
+export type JSONValue =
+  boolean | string | number | null | undefined | JSONArray | JSONObject
+export type JSONArray = JSONValue[]
+export interface JSONObject {
+  [key: string]: JSONValue
 }
 
-export type IPublicTypeCompositeArray = IPublicTypeCompositeValue[]
-export interface IPublicTypeCompositeObject<T = IPublicTypeCompositeValue> {
-  [key: string]: IPublicTypeCompositeValue | T
+export type CompositeArray = CompositeValue[]
+export interface CompositeObject<T = CompositeValue> {
+  [key: string]: CompositeValue | T
 }

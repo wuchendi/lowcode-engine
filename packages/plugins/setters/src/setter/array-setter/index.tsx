@@ -8,12 +8,12 @@ import {
   Title,
 } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicModelSettingField,
-  IPublicTypeFieldConfig,
-  IPublicTypeSetterConfig,
-  IPublicTypeSetterType,
-  IPublicTypeSettingsPopup,
+  FieldConfig,
+  SetterConfig,
   SetterProps,
+  SetterType,
+  SettingField,
+  SettingsPopup,
 } from '@cdlab996/lowcode-types'
 import {
   isJSExpression,
@@ -30,7 +30,7 @@ import { clone, isList, isLiteral, kindOf } from '../../value'
 import JsonFallback from '../json-setter/fallback'
 
 interface ArraySetterState {
-  items: IPublicModelSettingField[]
+  items: SettingField[]
 }
 
 /**
@@ -43,8 +43,8 @@ interface ArraySetterState {
  * @param value
  */
 function onItemChange(
-  target: IPublicModelSettingField,
-  item: IPublicModelSettingField,
+  target: SettingField,
+  item: SettingField,
   props: ArraySetterProps,
 ) {
   const targetPath: Array<string | number> = target?.path
@@ -74,13 +74,13 @@ function onItemChange(
 }
 
 interface ArraySetterProps extends SetterProps<any[]> {
-  itemSetter?: IPublicTypeSetterType
+  itemSetter?: SetterType
   /**
    * Key of the child records: every record gets a field of that name, edited
    * by the same setter.
    */
   childrenKey?: string
-  columns?: IPublicTypeFieldConfig[]
+  columns?: FieldConfig[]
   hideDescription?: boolean
   extraProps?: {
     renderFooter?: (
@@ -89,11 +89,11 @@ interface ArraySetterProps extends SetterProps<any[]> {
   }
 }
 
-type RecordConfig = { items?: IPublicTypeFieldConfig[] }
+type RecordConfig = { items?: FieldConfig[] }
 
 /** The fields of the records, when they are edited by an ObjectSetter. */
 function recordConfig(
-  itemSetter: IPublicTypeSetterType | undefined,
+  itemSetter: SetterType | undefined,
 ): RecordConfig | undefined {
   if (
     !isSetterConfig(itemSetter) ||
@@ -112,7 +112,7 @@ function recordConfig(
 function withChildren({
   itemSetter,
   childrenKey,
-}: ArraySetterProps): IPublicTypeSetterType | undefined {
+}: ArraySetterProps): SetterType | undefined {
   const recordFields = recordConfig(itemSetter)
   if (
     !childrenKey ||
@@ -121,8 +121,8 @@ function withChildren({
   ) {
     return itemSetter
   }
-  const setter = itemSetter as IPublicTypeSetterConfig
-  const children: IPublicTypeFieldConfig = {
+  const setter = itemSetter as SetterConfig
+  const children: FieldConfig = {
     name: childrenKey,
     title: intl('ChildrenTitle'),
     setter: {
@@ -141,7 +141,7 @@ function withChildren({
 
 /** Whether the item setter cannot show an item (ObjectSetter tells itself). */
 function needsJson(
-  itemSetter: IPublicTypeSetterType | undefined,
+  itemSetter: SetterType | undefined,
   item: unknown,
   { config, setters }: Engine,
 ) {
@@ -176,7 +176,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
     props: ArraySetterProps,
     state: ArraySetterState,
   ) {
-    const items: IPublicModelSettingField[] = []
+    const items: SettingField[] = []
     const { value, field } = props
     const valueLength = value && Array.isArray(value) ? value.length : 0
 
@@ -189,7 +189,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
           forceInline: 1,
           type: 'field',
           extraProps: {
-            setValue: (target: IPublicModelSettingField) => {
+            setValue: (target: SettingField) => {
               onItemChange(target, item, props)
             },
           },
@@ -207,7 +207,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
     const { onChange, value: oldValues = [] } = this.props
     const { items } = this.state
     const values: any[] = []
-    const newItems: IPublicModelSettingField[] = []
+    const newItems: SettingField[] = []
     sortedIds.forEach((id, index) => {
       const itemIndex = items.findIndex((item) => item.id === id)
       values[index] = oldValues[itemIndex]
@@ -230,7 +230,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
     onChange([...(value || []), defaultValue])
   }
 
-  onRemove(removed: IPublicModelSettingField) {
+  onRemove(removed: SettingField) {
     const { onChange, value } = this.props
     const { items } = this.state
     const index = items.indexOf(removed)
@@ -331,7 +331,7 @@ export class ListSetter extends Component<ArraySetterProps, ArraySetterState> {
   }
 }
 class ArrayItem extends Component<{
-  field: IPublicModelSettingField
+  field: SettingField
   value: unknown
   /** The item setter cannot show the value. */
   asJson: boolean
@@ -391,9 +391,9 @@ class ArraySetter extends Component<
 > {
   static contextType = PopupContext
 
-  declare context: IPublicTypeSettingsPopup
+  declare context: SettingsPopup
 
-  private pipe: ReturnType<IPublicTypeSettingsPopup['create']> | undefined
+  private pipe: ReturnType<SettingsPopup['create']> | undefined
 
   componentWillUnmount() {
     this.pipe?.close()

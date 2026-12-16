@@ -1,4 +1,4 @@
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import type { Designer } from '../../src/designer/designer'
 import type { Project } from '../../src/project/project'
 import {
@@ -50,7 +50,7 @@ describe('contract: document lifecycle', () => {
         computed,
         watch,
       } as any)!
-      const exported = doc.export(IPublicEnumTransformStage.Save) as any
+      const exported = doc.export(TransformStage.Save) as any
       expect(exported.computed).toEqual(computed)
       expect(exported.watch).toEqual(watch)
     })

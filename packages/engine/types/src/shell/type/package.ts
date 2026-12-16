@@ -1,11 +1,11 @@
 import type { EitherOr } from '../../utils'
-import type { IPublicTypeComponentSchema, IPublicTypeProjectSchema } from './'
+import type { ComponentSchema, ProjectSchema } from './'
 
 /**
  * Describes a component package or an external resource
  * that the editor loads by default
  */
-export type IPublicTypePackage = EitherOr<
+export type Package = EitherOr<
   {
     /**
      * npm package name
@@ -52,7 +52,7 @@ export type IPublicTypePackage = EitherOr<
     /**
      * Low-code component schema
      */
-    schema?: IPublicTypeProjectSchema<IPublicTypeComponentSchema>
+    schema?: ProjectSchema<ComponentSchema>
   },
   'package',
   'id'

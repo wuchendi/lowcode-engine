@@ -1,17 +1,13 @@
 import type {
-  IPublicTypeCompositeValue,
-  IPublicTypeCustomView,
-  IPublicTypeDisposable,
-  IPublicTypeFieldConfig,
-  IPublicTypeFieldExtraProps,
-  IPublicTypeSetterType,
-  IPublicTypeSetValueOptions,
+  CompositeValue,
+  CustomView,
+  Dispose,
+  FieldConfig,
+  FieldExtraProps,
+  SetterType,
+  SetValueOptions,
 } from '../type'
-import type {
-  IPublicModelComponentMeta,
-  IPublicModelNode,
-  IPublicModelSettingTopEntry,
-} from './'
+import type { ComponentMeta, DocumentNode, SettingTopEntry } from './'
 
 export interface IBaseModelSettingField<
   SettingTopEntry,
@@ -57,7 +53,7 @@ export interface IBaseModelSettingField<
   /**
    * Get the setter of the setting field
    */
-  get setter(): IPublicTypeSetterType | null
+  get setter(): SetterType | null
 
   /**
    * Get expanded of the setting field
@@ -67,7 +63,7 @@ export interface IBaseModelSettingField<
   /**
    * Get extraProps of the setting field
    */
-  get extraProps(): IPublicTypeFieldExtraProps
+  get extraProps(): FieldExtraProps
 
   /**
    * Get the node instance of the setting field
@@ -87,7 +83,7 @@ export interface IBaseModelSettingField<
   /**
    * Get the items of the setting field
    */
-  get items(): Array<SettingField | IPublicTypeCustomView>
+  get items(): Array<SettingField | CustomView>
 
   /**
    * Set the key
@@ -99,10 +95,7 @@ export interface IBaseModelSettingField<
    * Set the value
    * @param val value
    */
-  setValue(
-    val: IPublicTypeCompositeValue,
-    extraOptions?: IPublicTypeSetValueOptions,
-  ): void
+  setValue(val: CompositeValue, extraOptions?: SetValueOptions): void
 
   /**
    * Set the value of a child prop
@@ -163,7 +156,7 @@ export interface IBaseModelSettingField<
    * @param config
    * @returns
    */
-  createField(config: IPublicTypeFieldConfig): SettingField
+  createField(config: FieldConfig): SettingField
 
   /**
    * Get the value; returns the mock value when bound to a variable
@@ -186,13 +179,13 @@ export interface IBaseModelSettingField<
    * @param action
    * @returns
    */
-  onEffect(action: () => void): IPublicTypeDisposable
+  onEffect(action: () => void): Dispose
 }
 
-export interface IPublicModelSettingField
+export interface SettingField
   extends IBaseModelSettingField<
-    IPublicModelSettingTopEntry,
-    IPublicModelSettingField,
-    IPublicModelComponentMeta,
-    IPublicModelNode
+    SettingTopEntry,
+    SettingField,
+    ComponentMeta,
+    DocumentNode
   > {}

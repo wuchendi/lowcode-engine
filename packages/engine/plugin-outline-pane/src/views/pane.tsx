@@ -3,7 +3,7 @@ import { PureComponent } from 'react'
 import type { PaneController } from '../controllers/pane-controller'
 import TreeView from './tree'
 import './style.css'
-import type { IPublicTypeDisposable } from '@cdlab996/lowcode-types'
+import type { Dispose } from '@cdlab996/lowcode-types'
 import type { Tree } from '../controllers/tree'
 import type { TreeMaster } from '../controllers/tree-master'
 import Filter from './filter'
@@ -20,9 +20,9 @@ export class Pane extends PureComponent<
 > {
   private controller
 
-  private canvasReadyDispose: IPublicTypeDisposable
-  private changeDocumentDispose: IPublicTypeDisposable
-  private removeDocumentDispose: IPublicTypeDisposable
+  private canvasReadyDispose: Dispose
+  private changeDocumentDispose: Dispose
+  private removeDocumentDispose: Dispose
 
   constructor(props: any) {
     super(props)

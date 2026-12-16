@@ -1,5 +1,5 @@
 import type { AssetItem } from '@cdlab996/lowcode-protocol'
-import type { IPublicApiCanvas } from '@cdlab996/lowcode-types'
+import type { Canvas } from '@cdlab996/lowcode-types'
 
 export interface DesignerEnvironment {
   /** URL of the Vue runtime build that defines `window.Vue`. */
@@ -11,7 +11,7 @@ export interface DesignerEnvironment {
  * the designer page before the engine starts.
  */
 export function setupDesignerEnvironment(
-  canvas: IPublicApiCanvas,
+  canvas: Canvas,
   environment: DesignerEnvironment,
 ): void {
   const assets = [

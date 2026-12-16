@@ -1,3 +1,3 @@
-export interface IPublicTypeDisposable {
+export interface Dispose {
   (): void
 }

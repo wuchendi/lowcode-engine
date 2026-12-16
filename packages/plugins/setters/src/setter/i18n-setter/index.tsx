@@ -1,7 +1,7 @@
 import { PlusOutlined, SearchOutlined } from '@ant-design/icons'
 import type { Engine } from '@cdlab996/lowcode-engine'
 import { defineSetter, EngineContext } from '@cdlab996/lowcode-engine'
-import type { IPublicTypeI18nMap, SetterProps } from '@cdlab996/lowcode-types'
+import type { I18nMap, SetterProps } from '@cdlab996/lowcode-types'
 import { Button, Input, Popover } from 'antd'
 import React, { Component } from 'react'
 import './index.css'
@@ -80,7 +80,7 @@ class I18nSetter extends Component<I18nSetterProps, I18nSetterState> {
     })
   }
 
-  transfromI18nData = (i18nSchema: IPublicTypeI18nMap = {}) => {
+  transfromI18nData = (i18nSchema: I18nMap = {}) => {
     const i18nPageDataList: I18nItem[] = []
     for (const langKey in i18nSchema) {
       const i18nMap = i18nSchema[langKey]

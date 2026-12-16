@@ -4,15 +4,11 @@ import {
   isObject,
 } from '@cdlab996/lowcode-protocol'
 import { isNativeTag } from '@cdlab996/lowcode-renderer-core'
-import type {
-  IPublicTypeComponentSchema,
-  IPublicTypeNpmInfo,
-} from '@cdlab996/lowcode-types'
+import type { ComponentSchema, NpmInfo } from '@cdlab996/lowcode-types'
 import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
 
-export type ComponentsMapItem =
-  IPublicTypeNpmInfo | VueComponent | IPublicTypeComponentSchema
+export type ComponentsMapItem = NpmInfo | VueComponent | ComponentSchema
 
 const nativeTags = new Map<string, VueComponent>()
 
@@ -48,7 +44,7 @@ function registerLibraryDirectives(libraryMap: Record<string, string>) {
 export function buildComponents(
   libraryMap: Record<string, string>,
   componentsMap: Record<string, ComponentsMapItem>,
-  createComponent?: (schema: IPublicTypeComponentSchema) => VueComponent | null,
+  createComponent?: (schema: ComponentSchema) => VueComponent | null,
 ): Record<string, VueComponent> {
   const adapter = getAdapter()
   registerLibraryDirectives(libraryMap)
@@ -58,7 +54,7 @@ export function buildComponents(
     const schema = componentSchemaOf(component)
     if (schema) {
       if (createComponent) {
-        const created = createComponent(schema as IPublicTypeComponentSchema)
+        const created = createComponent(schema as ComponentSchema)
         if (created) components[componentName] = created
       }
     } else if (adapter.isComponent(component)) {
@@ -69,7 +65,7 @@ export function buildComponents(
       const found = findComponent(
         libraryMap,
         componentName,
-        component as IPublicTypeNpmInfo,
+        component as NpmInfo,
       )
       if (found) {
         components[componentName] = (found as { functional?: boolean })

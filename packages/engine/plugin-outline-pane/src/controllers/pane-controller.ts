@@ -1,19 +1,19 @@
 /* eslint-disable max-len */
 
 import type {
-  IPublicModelDragObject,
-  IPublicModelDropLocation,
-  IPublicModelLocateEvent,
-  IPublicModelNode,
-  IPublicModelScroller,
-  IPublicModelScrollTarget,
-  IPublicModelSensor,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeDragNodeObject,
-  IPublicTypeLocationChildrenDetail,
-  IPublicTypeScrollable,
+  DocumentNode,
+  DraggedObject,
+  DragNodeDataObject,
+  DragNodeObject,
+  DropLocation,
+  LocateEvent,
+  LocationChildrenDetail,
+  Scrollable,
+  Scroller,
+  ScrollTarget,
+  Sensor,
 } from '@cdlab996/lowcode-types'
-import { IPublicTypeLocationDetailType } from '@cdlab996/lowcode-types'
+import { LocationDetailType } from '@cdlab996/lowcode-types'
 import {
   cancelIdle,
   isDragAnyObject,
@@ -32,12 +32,9 @@ import type {
 } from './tree-master'
 import type TreeNode from './tree-node'
 
-type NestingDragObject =
-  IPublicTypeDragNodeObject | IPublicTypeDragNodeDataObject
+type NestingDragObject = DragNodeObject | DragNodeDataObject
 
-export class PaneController
-  implements IPublicModelSensor, ITreeBoard, IPublicTypeScrollable
-{
+export class PaneController implements Sensor, ITreeBoard, Scrollable {
   private pluginContext: IOutlinePanelPluginContext
 
   private treeMaster?: TreeMaster
@@ -49,7 +46,7 @@ export class PaneController
   private _sensorAvailable = false
 
   /**
-   * @see IPublicModelSensor
+   * @see Sensor
    */
   get sensorAvailable() {
     return this._sensorAvailable
@@ -73,7 +70,7 @@ export class PaneController
       source: this.id,
       event,
       detail: {
-        type: IPublicTypeLocationDetailType.Children,
+        type: LocationDetailType.Children,
         index,
         focus,
         valid,
@@ -100,7 +97,7 @@ export class PaneController
     return this._shell.getBoundingClientRect()
   }
 
-  private _scrollTarget?: IPublicModelScrollTarget
+  private _scrollTarget?: ScrollTarget
 
   /**
    * @see IScrollable
@@ -109,7 +106,7 @@ export class PaneController
     return this._scrollTarget
   }
 
-  private scroller?: IPublicModelScroller
+  private scroller?: Scroller
 
   private _shell: HTMLDivElement | null = null
 
@@ -132,12 +129,12 @@ export class PaneController
     setup()
   }
 
-  /** -------------------- IPublicModelSensor begin -------------------- */
+  /** -------------------- Sensor begin -------------------- */
 
   /**
-   * @see IPublicModelSensor
+   * @see Sensor
    */
-  fixEvent(e: IPublicModelLocateEvent): IPublicModelLocateEvent {
+  fixEvent(e: LocateEvent): LocateEvent {
     if (e.fixed) {
       return e
     }
@@ -157,11 +154,9 @@ export class PaneController
   }
 
   /**
-   * @see IPublicModelSensor
+   * @see Sensor
    */
-  locate(
-    e: IPublicModelLocateEvent,
-  ): IPublicModelDropLocation | undefined | null {
+  locate(e: LocateEvent): DropLocation | undefined | null {
     this.sensing = true
     this.scroller?.scrolling(e)
     const { globalY, dragObject } = e
@@ -206,7 +201,7 @@ export class PaneController
       return canvas.createLocation({
         target: document?.focusNode,
         detail: {
-          type: IPublicTypeLocationDetailType.Children,
+          type: LocationDetailType.Children,
           index: 0,
           valid: true,
         },
@@ -233,14 +228,14 @@ export class PaneController
               source: this.id,
               event: e,
               detail: {
-                type: IPublicTypeLocationDetailType.Children,
+                type: LocationDetailType.Children,
                 index,
                 valid: document?.checkNesting(parent, e.dragObject as any),
               },
             })
           }
 
-          ;(originLoc.detail as IPublicTypeLocationChildrenDetail).focus = {
+          ;(originLoc.detail as LocationChildrenDetail).focus = {
             type: 'node',
             node: parent,
           }
@@ -250,9 +245,8 @@ export class PaneController
           this.dwell.reset()
         }
         // FIXME: recreate new location
-      } else if ((originLoc.detail as IPublicTypeLocationChildrenDetail).near) {
-        ;(originLoc.detail as IPublicTypeLocationChildrenDetail).near =
-          undefined
+      } else if ((originLoc.detail as LocationChildrenDetail).near) {
+        ;(originLoc.detail as LocationChildrenDetail).near = undefined
         this.dwell.reset()
       }
       return originLoc
@@ -284,11 +278,11 @@ export class PaneController
         if (focusSlots) {
           this.dwell.reset()
           return canvas.createLocation({
-            target: node as IPublicModelNode,
+            target: node as DocumentNode,
             source: this.id,
             event: e,
             detail: {
-              type: IPublicTypeLocationDetailType.Children,
+              type: LocationDetailType.Children,
               index: null,
               valid: false,
               focus: { type: 'slots' },
@@ -310,9 +304,9 @@ export class PaneController
   }
 
   /**
-   * @see IPublicModelSensor
+   * @see Sensor
    */
-  isEnter(e: IPublicModelLocateEvent): boolean {
+  isEnter(e: LocateEvent): boolean {
     if (!this._shell) {
       return false
     }
@@ -323,7 +317,7 @@ export class PaneController
   }
 
   /**
-   * @see IPublicModelSensor
+   * @see Sensor
    */
   deactiveSensor() {
     this.sensing = false
@@ -332,7 +326,7 @@ export class PaneController
     this.indentTrack.reset()
   }
 
-  /** -------------------- IPublicModelSensor end -------------------- */
+  /** -------------------- Sensor end -------------------- */
 
   /** -------------------- ITreeBoard begin -------------------- */
 
@@ -389,7 +383,7 @@ export class PaneController
 
   private getNear(
     treeNode: TreeNode,
-    e: IPublicModelLocateEvent,
+    e: LocateEvent,
     originalIndex?: number,
     originalRect?: DOMRect,
   ) {
@@ -421,7 +415,7 @@ export class PaneController
           source: this.id,
           event: e,
           detail: {
-            type: IPublicTypeLocationDetailType.Children,
+            type: LocationDetailType.Children,
             index: null,
             near: { node, pos: 'replace' },
             valid: true, // TODO: future validation the slot limit
@@ -438,7 +432,7 @@ export class PaneController
         source: this.id,
         event: e,
         detail: {
-          type: IPublicTypeLocationDetailType.Children,
+          type: LocationDetailType.Children,
           index: null,
           valid: false,
           focus: { type: 'slots' },
@@ -446,7 +440,7 @@ export class PaneController
       })
     }
 
-    let focusNode: IPublicModelNode | undefined
+    let focusNode: DocumentNode | undefined
     // focus
     if (!expanded && (treeNode.isContainer() || treeNode.hasSlots())) {
       focusNode = node
@@ -460,7 +454,7 @@ export class PaneController
         source: this.id,
         event: e,
         detail: {
-          type: IPublicTypeLocationDetailType.Children,
+          type: LocationDetailType.Children,
           index,
           valid: document?.checkNesting(node.parent!, dragObject as any),
           near: { node, pos: 'before' },
@@ -489,7 +483,7 @@ export class PaneController
       source: this.id,
       event: e,
       detail: {
-        type: IPublicTypeLocationDetailType.Children,
+        type: LocationDetailType.Children,
         index: (index || 0) + 1,
         valid: document?.checkNesting(node.parent!, dragObject as any),
         near: { node, pos: 'after' },
@@ -500,10 +494,7 @@ export class PaneController
     })
   }
 
-  private drillLocate(
-    treeNode: TreeNode,
-    e: IPublicModelLocateEvent,
-  ): IPublicModelDropLocation | null {
+  private drillLocate(treeNode: TreeNode, e: LocateEvent): DropLocation | null {
     const { canvas, project } = this.pluginContext
     const document = project.currentDocument
     const { dragObject, globalY } = e
@@ -520,9 +511,9 @@ export class PaneController
       return null
     }
 
-    const container = treeNode.node as IPublicModelNode
-    const detail: IPublicTypeLocationChildrenDetail = {
-      type: IPublicTypeLocationDetailType.Children,
+    const container = treeNode.node as DocumentNode
+    const detail: LocationChildrenDetail = {
+      type: LocationDetailType.Children,
     }
     const locationData: any = {
       target: container,
@@ -691,15 +682,15 @@ export class PaneController
 }
 
 function checkRecursion(
-  parent: IPublicModelNode | undefined | null,
-  dragObject: IPublicModelDragObject,
+  parent: DocumentNode | undefined | null,
+  dragObject: DraggedObject,
 ): boolean {
   if (!parent) {
     return false
   }
   if (isDragNodeObject(dragObject)) {
     const { nodes } = dragObject
-    if (nodes.some((node: IPublicModelNode) => node.contains(parent))) {
+    if (nodes.some((node: DocumentNode) => node.contains(parent))) {
       return false
     }
   }
@@ -707,7 +698,7 @@ function checkRecursion(
 }
 
 function getPosFromEvent(
-  { target }: IPublicModelLocateEvent,
+  { target }: LocateEvent,
   stop: Element,
 ): null | 'unchanged' | { nodeId: string; focusSlots: boolean } {
   if (!target || !stop.contains(target)) {

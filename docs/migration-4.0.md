@@ -332,3 +332,29 @@ Each did the same as another one, or only made sense inside the engine.
 | `document.getComponentsMap()`                                  | `project.exportSchema(stage).componentsMap`       |
 | `componentMeta.setNpm`, `isMinimalRenderUnit`                  | gone: they come from the metadata                 |
 | `modalNodesManager.setNodes()`                                 | gone: the engine keeps the list up to date        |
+
+## Type names
+
+The prefixes `IPublicApi`, `IPublicModel`, `IPublicType` and `IPublicEnum` are
+gone: `IPublicModelPluginContext` is `PluginContext`,
+`IPublicEnumTransformStage` is `TransformStage`. Seven have another name:
+
+| 3.x                      | 4.0             |
+| ------------------------ | --------------- |
+| `IPublicModelNode`       | `DocumentNode`  |
+| `IPublicModelSelection`  | `NodeSelection` |
+| `IPublicModelHistory`    | `UndoHistory`   |
+| `IPublicModelClipboard`  | `NodeClipboard` |
+| `IPublicTypeDisposable`  | `Dispose`       |
+| `IPublicApiCommand`      | `Commands`      |
+| `IPublicModelDragObject` | `DraggedObject` |
+
+[`rename-types-4.0.mjs`](../scripts/rename-types-4.0.mjs) renames them in a
+project. Run it first, then make the changes above:
+
+```bash
+node rename-types-4.0.mjs src
+```
+
+Where a file has something else by the new name, it imports the type as
+`Public<name>`.

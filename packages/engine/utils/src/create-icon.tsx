@@ -1,9 +1,6 @@
 import { isESModule } from '@cdlab996/lowcode-protocol'
 import { isReactComponent } from '@cdlab996/lowcode-shared/react'
-import type {
-  IPublicTypeIconConfig,
-  IPublicTypeIconType,
-} from '@cdlab996/lowcode-types'
+import type { IconConfig, IconType } from '@cdlab996/lowcode-types'
 import type { CSSProperties, ReactNode } from 'react'
 import { cloneElement, createElement, isValidElement } from 'react'
 import './icon-font.css'
@@ -28,7 +25,7 @@ function FontIcon({
   size,
   className,
   style,
-}: IPublicTypeIconConfig & { style?: CSSProperties }) {
+}: IconConfig & { style?: CSSProperties }) {
   const fontSize =
     typeof size === 'number'
       ? size
@@ -47,14 +44,14 @@ function FontIcon({
 }
 
 export function createIcon(
-  icon?: IPublicTypeIconType | null,
+  icon?: IconType | null,
   props?: Record<string, unknown>,
 ): ReactNode {
   if (!icon) {
     return null
   }
   if (isESModule(icon)) {
-    icon = icon.default as IPublicTypeIconType
+    icon = icon.default as IconType
   }
   if (typeof icon === 'string') {
     if (URL_RE.test(icon)) {
@@ -92,7 +89,5 @@ export function createIcon(
     })
   }
 
-  return (
-    <FontIcon {...(icon as IPublicTypeIconConfig)} {...(props as object)} />
-  )
+  return <FontIcon {...(icon as IconConfig)} {...(props as object)} />
 }

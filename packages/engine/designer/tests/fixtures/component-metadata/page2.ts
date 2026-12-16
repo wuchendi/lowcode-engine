@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 export default {
   componentName: 'Page',
   npm: {
@@ -276,4 +276,4 @@ export default {
     ],
     autoruns: [],
   },
-} as IPublicTypeComponentMetadata
+} as ComponentMetadata

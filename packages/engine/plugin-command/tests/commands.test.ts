@@ -6,8 +6,8 @@ import {
   PluginManager,
 } from '@cdlab996/lowcode-engine-core'
 import { Command, Node, Project, SettingField } from '@cdlab996/lowcode-shell'
-import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import type { NodeSchema } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { historyCommands, nodeCommands } from '../src'
 
 const shellModelFactory = {
@@ -77,15 +77,15 @@ type Ctx = Awaited<ReturnType<typeof setup>>
 
 /** The node tree of the document: ids, component names, props, children. */
 function tree(ctx: Ctx) {
-  const strip = (schema: IPublicTypeNodeSchema): any => ({
+  const strip = (schema: NodeSchema): any => ({
     id: schema.id,
     componentName: schema.componentName,
     props: schema.props ?? {},
     children: Array.isArray(schema.children)
-      ? schema.children.map((child) => strip(child as IPublicTypeNodeSchema))
+      ? schema.children.map((child) => strip(child as NodeSchema))
       : [],
   })
-  return strip(ctx.document.exportSchema(IPublicEnumTransformStage.Save)!)
+  return strip(ctx.document.exportSchema(TransformStage.Save)!)
 }
 
 const ids = (ctx: Ctx, parentId: string) =>

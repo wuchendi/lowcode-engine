@@ -1,6 +1,6 @@
 import '../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import { CanvasController } from '../../src/canvas/controller'
 import { Designer } from '../../src/designer/designer'
@@ -111,7 +111,7 @@ describe('where a drop on the canvas goes', () => {
     y: number,
     target?: string,
     dragObject: any = {
-      type: IPublicEnumDragObjectType.NodeData,
+      type: DragObjectType.NodeData,
       data: { componentName: 'Text' },
     },
   ) {
@@ -128,7 +128,7 @@ describe('where a drop on the canvas goes', () => {
     }
   }
   const move = (...ids: string[]) => ({
-    type: IPublicEnumDragObjectType.Node,
+    type: DragObjectType.Node,
     nodes: ids.map((id) => doc.getNode(id)),
   })
 
@@ -257,7 +257,7 @@ describe('where a drop on the canvas goes', () => {
       ...at(200, 130),
       target: second,
       dragObject: {
-        type: IPublicEnumDragObjectType.NodeData,
+        type: DragObjectType.NodeData,
         data: { componentName: 'Text' },
       },
     } as any)!

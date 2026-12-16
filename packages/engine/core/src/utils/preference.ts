@@ -1,4 +1,4 @@
-import type { IPublicModelPreference } from '@cdlab996/lowcode-types'
+import type { Preference as PublicPreference } from '@cdlab996/lowcode-types'
 import { getLogger } from './logger'
 
 const logger = getLogger({ level: 'warn', bizName: 'Preference' })
@@ -42,7 +42,7 @@ function writeStorage(key: string, value: any): void {
  * used to store user preferences, such as pinned status of a pannel.
  * save to local storage.
  */
-export default class Preference implements IPublicModelPreference {
+export default class Preference implements PublicPreference {
   /** @param id the engine, when the page has more than one */
   constructor(private readonly id?: string) {}
 

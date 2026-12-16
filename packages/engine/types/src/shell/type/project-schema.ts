@@ -1,35 +1,34 @@
 import type { InterpretDataSource as DataSource } from '@cdlab996/lowcode-protocol'
 import type {
-  IPublicTypeAppConfig,
-  IPublicTypeComponentsMap,
-  IPublicTypeI18nMap,
-  IPublicTypeJSExpression,
-  IPublicTypeJSFunction,
-  IPublicTypeJSONObject,
-  IPublicTypeNpmInfo,
-  IPublicTypeRootSchema,
+  AppConfig,
+  ComponentsMap,
+  I18nMap,
+  JSExpression,
+  JSFunction,
+  JSONObject,
+  NpmInfo,
+  RootSchema,
 } from './'
 
-export interface IPublicTypeInternalUtils {
+export interface InternalUtils {
   name: string
   type: 'function'
-  content: IPublicTypeJSFunction | IPublicTypeJSExpression
+  content: JSFunction | JSExpression
 }
 
-export interface IPublicTypeExternalUtils {
+export interface ExternalUtils {
   name: string
   type: 'npm' | 'tnpm'
-  content: IPublicTypeNpmInfo
+  content: NpmInfo
 }
 
-export type IPublicTypeUtilItem =
-  IPublicTypeInternalUtils | IPublicTypeExternalUtils
-export type IPublicTypeUtilsMap = IPublicTypeUtilItem[]
+export type UtilItem = InternalUtils | ExternalUtils
+export type UtilsMap = UtilItem[]
 /**
  * Application schema
  */
 
-export interface IPublicTypeProjectSchema<T = IPublicTypeRootSchema> {
+export interface ProjectSchema<T = RootSchema> {
   id?: string
   /**
    * Protocol version of the application
@@ -38,7 +37,7 @@ export interface IPublicTypeProjectSchema<T = IPublicTypeRootSchema> {
   /**
    * Component mapping of the application
    */
-  componentsMap: IPublicTypeComponentsMap
+  componentsMap: ComponentsMap
   /**
    * Component trees of all pages and low-code components of the application
    * Low-code business component tree:
@@ -48,15 +47,15 @@ export interface IPublicTypeProjectSchema<T = IPublicTypeRootSchema> {
   /**
    * i18n messages
    */
-  i18n?: IPublicTypeI18nMap
+  i18n?: I18nMap
   /**
    * Application-wide custom functions or third-party utilities
    */
-  utils?: IPublicTypeUtilsMap
+  utils?: UtilsMap
   /**
    * Application-wide constants
    */
-  constants?: IPublicTypeJSONObject
+  constants?: JSONObject
   /**
    * Application-wide styles
    */
@@ -70,7 +69,7 @@ export interface IPublicTypeProjectSchema<T = IPublicTypeRootSchema> {
    *
    * TODO: remove the `Record<string, unknown>` signature in a later version
    */
-  config?: IPublicTypeAppConfig & Record<string, unknown>
+  config?: AppConfig & Record<string, unknown>
   /**
    * Application metadata
    */

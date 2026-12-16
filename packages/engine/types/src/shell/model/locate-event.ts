@@ -1,6 +1,6 @@
-import type { IPublicModelDocumentModel, IPublicModelDragObject } from './'
+import type { DocumentModel, DraggedObject } from './'
 
-export interface IPublicModelLocateEvent {
+export interface LocateEvent {
   get type(): string
 
   /**
@@ -31,7 +31,7 @@ export interface IPublicModelLocateEvent {
   /**
    * Active or target document
    */
-  documentModel?: IPublicModelDocumentModel | null
+  documentModel?: DocumentModel | null
 
-  get dragObject(): IPublicModelDragObject | null
+  get dragObject(): DraggedObject | null
 }

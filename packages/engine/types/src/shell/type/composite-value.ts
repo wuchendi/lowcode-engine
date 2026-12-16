@@ -1,19 +1,19 @@
 import type {
-  IPublicTypeCompositeArray,
-  IPublicTypeCompositeObject,
-  IPublicTypeJSExpression,
-  IPublicTypeJSFunction,
-  IPublicTypeJSONValue,
-  IPublicTypeJSSlot,
+  CompositeArray,
+  CompositeObject,
+  JSExpression,
+  JSFunction,
+  JSONValue,
+  JSSlot,
 } from './'
 
 /**
  * Composite type
  */
-export type IPublicTypeCompositeValue =
-  | IPublicTypeJSONValue
-  | IPublicTypeJSExpression
-  | IPublicTypeJSFunction
-  | IPublicTypeJSSlot
-  | IPublicTypeCompositeArray
-  | IPublicTypeCompositeObject
+export type CompositeValue =
+  | JSONValue
+  | JSExpression
+  | JSFunction
+  | JSSlot
+  | CompositeArray
+  | CompositeObject

@@ -1,4 +1,4 @@
-export interface IPublicModelPreference {
+export interface Preference {
   /**
    * set value from local storage by module and key
    */

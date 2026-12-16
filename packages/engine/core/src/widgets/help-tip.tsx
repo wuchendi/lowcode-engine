@@ -1,8 +1,8 @@
 import { QuestionCircleOutlined } from '@ant-design/icons'
 import type {
-  IPublicTypeHelpTipConfig,
-  IPublicTypeIconConfig,
-  IPublicTypeTipConfig,
+  HelpTipConfig,
+  IconConfig,
+  TipConfig,
 } from '@cdlab996/lowcode-types'
 import { Tooltip } from 'antd'
 import { intl } from '../intl'
@@ -15,9 +15,9 @@ export function HelpTip({
   direction = 'top',
   size = 'small',
 }: {
-  help: IPublicTypeHelpTipConfig
-  direction?: IPublicTypeTipConfig['direction']
-  size?: IPublicTypeIconConfig['size']
+  help: HelpTipConfig
+  direction?: TipConfig['direction']
+  size?: IconConfig['size']
 }) {
   const style = { fontSize: typeof size === 'number' ? size : SIZES[size] }
   const icon = <QuestionCircleOutlined className="lc-help-tip" style={style} />

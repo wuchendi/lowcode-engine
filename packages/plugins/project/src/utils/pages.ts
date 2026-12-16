@@ -1,4 +1,4 @@
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import type { RootSchema } from '@cdlab996/lowcode-types'
 
 const PAGE_PATH = /^\/([\w-]+(\/[\w-]+)*)?$/
 
@@ -13,7 +13,7 @@ export function pagePathError(
 }
 
 /** An empty page at `fileName`. */
-export function newPageSchema(fileName: string): IPublicTypeRootSchema {
+export function newPageSchema(fileName: string): RootSchema {
   return { componentName: 'Page', fileName, props: {}, title: '', children: [] }
 }
 

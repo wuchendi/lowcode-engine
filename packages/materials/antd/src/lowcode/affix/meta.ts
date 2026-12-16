@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 
 // Generated from the antd docs (affix); see https://ant.design/components/affix-cn
 const meta = {
@@ -116,6 +116,6 @@ const meta = {
       },
     },
   ],
-} as IPublicTypeComponentMetadata
+} as ComponentMetadata
 
 export default meta

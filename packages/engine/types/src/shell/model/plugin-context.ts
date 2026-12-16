@@ -1,18 +1,18 @@
 import type {
+  Canvas,
+  Commands,
   Events,
-  IPublicApiCanvas,
-  IPublicApiCommand,
-  IPublicApiHotkey,
-  IPublicApiLogger,
-  IPublicApiMaterial,
-  IPublicApiPlugins,
-  IPublicApiProject,
-  IPublicApiSetters,
+  Hotkey,
+  Logger,
+  Material,
+  Plugins,
+  Project,
+  Setters,
   Workbench,
 } from '../api'
-import type { IPublicModelEngineConfig } from './'
+import type { EngineConfig } from './'
 
-export interface IPublicModelPluginContext {
+export interface PluginContext {
   /**
    * workbench API
    */
@@ -21,22 +21,22 @@ export interface IPublicModelPluginContext {
   /**
    * hotkey API
    */
-  get hotkey(): IPublicApiHotkey
+  get hotkey(): Hotkey
 
   /**
    * setter API
    */
-  get setters(): IPublicApiSetters
+  get setters(): Setters
 
   /**
    * config API
    */
-  get config(): IPublicModelEngineConfig
+  get config(): EngineConfig
 
   /**
    * material API
    */
-  get material(): IPublicApiMaterial
+  get material(): Material
 
   /**
    * The events between the plugins of the engine
@@ -46,24 +46,24 @@ export interface IPublicModelPluginContext {
   /**
    * project API
    */
-  get project(): IPublicApiProject
+  get project(): Project
 
   /**
    * plugins API
    */
-  get plugins(): IPublicApiPlugins
+  get plugins(): Plugins
 
   /**
    * logger API
    */
-  get logger(): IPublicApiLogger
+  get logger(): Logger
 
   /**
    * canvas API
    */
-  get canvas(): IPublicApiCanvas
+  get canvas(): Canvas
 
-  get command(): IPublicApiCommand
+  get command(): Commands
 
   /**
    * Runs `release` when the plugin is removed or the engine disposed. What was

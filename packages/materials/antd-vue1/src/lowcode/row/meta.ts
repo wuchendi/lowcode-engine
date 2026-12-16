@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 
 // Generated from the ant-design-vue docs (grid); see https://1x.antdv.com/components/grid-cn/
 const meta = {
@@ -199,6 +199,6 @@ const meta = {
       },
     },
   ],
-} as IPublicTypeComponentMetadata
+} as ComponentMetadata
 
 export default meta

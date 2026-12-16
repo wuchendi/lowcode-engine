@@ -1,6 +1,6 @@
 import '../../../fixtures/window'
 import { createServices, EngineConfig } from '@cdlab996/lowcode-engine-core'
-import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { GlobalEvent, TransformStage } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from '../../../../../engine/src/shell-model-factory'
 import { Designer } from '../../../../src/designer/designer'
 import { DocumentModel } from '../../../../src/document/document-model'
@@ -148,12 +148,12 @@ describe('Prop class', () => {
     })
 
     it('export', () => {
-      expect(boolProp.export(IPublicEnumTransformStage.Save)).toBe(true)
-      expect(strProp.export(IPublicEnumTransformStage.Save)).toBe('haha')
-      expect(numProp.export(IPublicEnumTransformStage.Save)).toBe(1)
-      expect(nullProp.export(IPublicEnumTransformStage.Save)).toBe(null)
-      expect(nullProp.export(IPublicEnumTransformStage.Serilize)).toBe(null)
-      expect(expProp.export(IPublicEnumTransformStage.Save)).toEqual({
+      expect(boolProp.export(TransformStage.Save)).toBe(true)
+      expect(strProp.export(TransformStage.Save)).toBe('haha')
+      expect(numProp.export(TransformStage.Save)).toBe(1)
+      expect(nullProp.export(TransformStage.Save)).toBe(null)
+      expect(nullProp.export(TransformStage.Serilize)).toBe(null)
+      expect(expProp.export(TransformStage.Save)).toEqual({
         type: 'JSExpression',
         value: 'state.haha',
       })
@@ -161,20 +161,20 @@ describe('Prop class', () => {
       strProp.unset()
       expect(strProp.getValue()).toBeUndefined()
       expect(strProp.isUnset()).toBeTruthy()
-      expect(strProp.export(IPublicEnumTransformStage.Save)).toBeUndefined()
+      expect(strProp.export(TransformStage.Save)).toBeUndefined()
 
       expect(
         new Prop(mockPropsInst, false, '___condition___').export(
-          IPublicEnumTransformStage.Render,
+          TransformStage.Render,
         ),
       ).toBeTruthy()
       mockOwner.document.designer.config.set('enableCondition', true)
       expect(
         new Prop(mockPropsInst, false, '___condition___').export(
-          IPublicEnumTransformStage.Render,
+          TransformStage.Render,
         ),
       ).toBeFalsy()
-      expect(slotProp.export(IPublicEnumTransformStage.Render)).toEqual({
+      expect(slotProp.export(TransformStage.Render)).toEqual({
         type: 'JSSlot',
         params: { a: 1 },
         value: {
@@ -185,7 +185,7 @@ describe('Prop class', () => {
           children: [{ componentName: 'Button' }],
         },
       })
-      expect(slotProp.export(IPublicEnumTransformStage.Save)).toEqual({
+      expect(slotProp.export(TransformStage.Save)).toEqual({
         type: 'JSSlot',
         params: { a: 1 },
         value: [{ componentName: 'Button' }],
@@ -517,8 +517,7 @@ describe('Prop class', () => {
 
     expect(slotProp.export().value[0].componentName).toBe('Button')
     expect(
-      slotProp.export(IPublicEnumTransformStage.Serilize).value[0]
-        .componentName,
+      slotProp.export(TransformStage.Serilize).value[0].componentName,
     ).toBe('Button')
 
     slotProp.purge()
@@ -595,12 +594,11 @@ describe('Prop class', () => {
 
     // Render
     expect(
-      slotProp.export(IPublicEnumTransformStage.Render)?.value.children[0]
-        .componentName,
+      slotProp.export(TransformStage.Render)?.value.children[0].componentName,
     ).toBe('Button')
-    expect(
-      slotProp.export(IPublicEnumTransformStage.Render)?.value.componentName,
-    ).toBe('Slot')
+    expect(slotProp.export(TransformStage.Render)?.value.componentName).toBe(
+      'Slot',
+    )
 
     slotProp.purge()
     expect(slotProp.purged).toBeTruthy()

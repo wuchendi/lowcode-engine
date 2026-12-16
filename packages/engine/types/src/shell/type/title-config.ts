@@ -1,16 +1,11 @@
 import type { ReactNode } from 'react'
-import type {
-  IPublicTypeI18nData,
-  IPublicTypeIconType,
-  IPublicTypeTitleContent,
-  TipContent,
-} from './'
+import type { I18nData, IconType, TipContent, TitleContent } from './'
 
-export interface IPublicTypeTitleProps {
+export interface TitleProps {
   /**
    * Title content
    */
-  title: IPublicTypeTitleContent
+  title: TitleContent
 
   /**
    * className
@@ -33,11 +28,11 @@ export interface IPublicTypeTitleProps {
 /**
  * Setter title describing the props
  */
-export interface IPublicTypeTitleConfig {
+export interface TitleConfig {
   /**
    * Text label
    */
-  label?: IPublicTypeI18nData | ReactNode
+  label?: I18nData | ReactNode
 
   /**
    * Content shown on hover
@@ -52,7 +47,7 @@ export interface IPublicTypeTitleConfig {
   /**
    * Icon
    */
-  icon?: IPublicTypeIconType
+  icon?: IconType
 
   /**
    * CSS class

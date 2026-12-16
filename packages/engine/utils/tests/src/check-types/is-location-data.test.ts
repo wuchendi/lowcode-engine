@@ -1,9 +1,9 @@
-import type { IPublicTypeLocationData } from '@cdlab996/lowcode-types'
+import type { LocationData } from '@cdlab996/lowcode-types'
 import { isLocationData } from '../../../src/check-types/is-location-data'
 
 describe('isLocationData', () => {
   it('should return true when obj is valid location data', () => {
-    const obj: IPublicTypeLocationData = {
+    const obj: LocationData = {
       target: 'some target',
       detail: 'some detail',
     }

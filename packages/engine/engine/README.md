@@ -172,7 +172,7 @@ changes:
 ```tsx
 import { observer } from '@cdlab996/lowcode-engine'
 
-const Selected = observer(({ project }: { project: IPublicApiProject }) => (
+const Selected = observer(({ project }: { project: Project }) => (
   <ul>
     {project.currentDocument?.selection.getNodes().map((node) => (
       <li key={node.id}>{node.componentName}</li>

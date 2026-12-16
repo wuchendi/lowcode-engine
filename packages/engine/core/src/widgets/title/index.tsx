@@ -1,8 +1,8 @@
 import type {
-  IPublicTypeI18nData,
-  IPublicTypeTipConfig,
-  IPublicTypeTitleConfig,
-  IPublicTypeTitleProps,
+  I18nData,
+  TipConfig,
+  TitleConfig,
+  TitleProps,
 } from '@cdlab996/lowcode-types'
 import { createIcon, isI18nData, isTitleConfig } from '@cdlab996/lowcode-utils'
 import { Tooltip } from 'antd'
@@ -42,10 +42,7 @@ function splitLabelByKeywords(label: string, keywords: string): string[] {
   return fragments
 }
 
-export class Title extends Component<
-  IPublicTypeTitleProps,
-  { truncated: boolean }
-> {
+export class Title extends Component<TitleProps, { truncated: boolean }> {
   state = { truncated: false }
 
   private labelRef = createRef<HTMLSpanElement>()
@@ -74,7 +71,7 @@ export class Title extends Component<
       this.setState({ truncated: label.scrollWidth > label.clientWidth })
   }
 
-  renderLabel = (label: string | IPublicTypeI18nData | ReactNode) => {
+  renderLabel = (label: string | I18nData | ReactNode) => {
     let { match, keywords } = this.props
 
     if (!label) {
@@ -110,7 +107,7 @@ export class Title extends Component<
   render() {
     // eslint-disable-next-line prefer-const
     const { title, className, ellipsis } = this.props
-    let _title: IPublicTypeTitleConfig
+    let _title: TitleConfig
     if (title == null) {
       return null
     }
@@ -129,10 +126,10 @@ export class Title extends Component<
 
     const icon = _title.icon ? createIcon(_title.icon, { size: 20 }) : null
 
-    const tip: IPublicTypeTipConfig | null = _title.tip
+    const tip: TipConfig | null = _title.tip
       ? typeof _title.tip === 'object' &&
         !(isValidElement(_title.tip) || isI18nData(_title.tip))
-        ? (_title.tip as IPublicTypeTipConfig)
+        ? (_title.tip as TipConfig)
         : { children: _title.tip }
       : null
 

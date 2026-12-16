@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 
 // Generated from the vant docs (time-picker); see https://vant-ui.github.io/vant/#/zh-CN/time-picker
 const meta = {
@@ -706,6 +706,6 @@ const meta = {
       },
     },
   ],
-} as IPublicTypeComponentMetadata
+} as ComponentMetadata
 
 export default meta

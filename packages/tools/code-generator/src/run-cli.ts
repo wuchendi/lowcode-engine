@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
+import type { ProjectSchema } from '@cdlab996/lowcode-types'
 import { generateProject } from './index'
 import type { AssetPackage } from './materials'
 import { materialPackages } from './materials'
@@ -45,14 +45,14 @@ async function readJson(
 /** A project schema, or a root schema wrapped in one. */
 function projectSchema(json: Record<string, unknown>) {
   if (Array.isArray(json.componentsTree)) {
-    return json as unknown as IPublicTypeProjectSchema
+    return json as unknown as ProjectSchema
   }
   if (typeof json.componentName === 'string') {
     return {
       version: '1.0.0',
       componentsMap: [],
       componentsTree: [json],
-    } as unknown as IPublicTypeProjectSchema
+    } as unknown as ProjectSchema
   }
   throw new Error('The schema has no componentsTree nor componentName')
 }

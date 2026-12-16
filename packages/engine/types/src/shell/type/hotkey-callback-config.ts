@@ -1,7 +1,7 @@
-import type { IPublicTypeHotkeyCallback } from './'
+import type { HotkeyCallback } from './'
 
-export interface IPublicTypeHotkeyCallbackConfig {
-  callback: IPublicTypeHotkeyCallback
+export interface HotkeyCallbackConfig {
+  callback: HotkeyCallback
   modifiers: string[]
   action: string
   seq?: string

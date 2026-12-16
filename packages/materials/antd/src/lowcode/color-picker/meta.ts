@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 
 // Generated from the antd docs (color-picker); see https://ant.design/components/color-picker-cn
 const meta = {
@@ -591,6 +591,6 @@ const meta = {
       },
     },
   ],
-} as IPublicTypeComponentMetadata
+} as ComponentMetadata
 
 export default meta

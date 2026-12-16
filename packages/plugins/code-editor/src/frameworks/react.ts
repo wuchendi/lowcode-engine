@@ -1,5 +1,5 @@
 import { reactInitialCode } from '@cdlab996/lowcode-code-generator/source'
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import type { RootSchema } from '@cdlab996/lowcode-types'
 import MagicString from 'magic-string'
 import { parseObjectExpression } from '../components/JsEditor/parse'
 import {
@@ -460,7 +460,7 @@ function insertBlock(code: string, name: string, block: BlockCode) {
 }
 
 /** A new page starts with a state to edit. */
-const initialCode = (schema: IPublicTypeRootSchema) =>
+const initialCode = (schema: RootSchema) =>
   reactInitialCode(
     schema.state || schema.methods
       ? schema

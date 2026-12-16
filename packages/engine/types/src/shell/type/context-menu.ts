@@ -1,19 +1,16 @@
-import type { IPublicEnumContextMenuType } from '../enum'
-import type { IPublicModelNode } from '../model'
-import type { IPublicTypeHelpTipConfig } from './help-tip-config'
-import type { IPublicTypeI18nData } from './i8n-data'
+import type { ContextMenuType } from '../enum'
+import type { DocumentNode } from '../model'
+import type { HelpTipConfig } from './help-tip-config'
+import type { I18nData } from './i8n-data'
 
-export interface IPublicTypeContextMenuItem
-  extends Omit<
-    IPublicTypeContextMenuAction,
-    'condition' | 'disabled' | 'items'
-  > {
+export interface ContextMenuItem
+  extends Omit<ContextMenuAction, 'condition' | 'disabled' | 'items'> {
   disabled?: boolean
 
-  items?: Omit<IPublicTypeContextMenuItem, 'items'>[]
+  items?: Omit<ContextMenuItem, 'items'>[]
 }
 
-export interface IPublicTypeContextMenuAction {
+export interface ContextMenuAction {
   /**
    * Unique identifier for the action
    */
@@ -22,41 +19,39 @@ export interface IPublicTypeContextMenuAction {
   /**
    * Display title, can be a string or internationalized data
    */
-  title?: string | IPublicTypeI18nData
+  title?: string | I18nData
 
   /**
    * Menu item type
-   * @see IPublicEnumContextMenuType
-   * @default IPublicEnumContextMenuType.MENU_ITEM
+   * @see ContextMenuType
+   * @default ContextMenuType.MENU_ITEM
    */
-  type?: IPublicEnumContextMenuType
+  type?: ContextMenuType
 
   /**
    * Action to execute on click, optional
    */
-  action?: (nodes?: IPublicModelNode[], event?: MouseEvent) => void
+  action?: (nodes?: DocumentNode[], event?: MouseEvent) => void
 
   /**
    * Sub-menu items or function to generate child node, optional
    */
   items?:
-    | Omit<IPublicTypeContextMenuAction, 'items'>[]
-    | ((
-        nodes?: IPublicModelNode[],
-      ) => Omit<IPublicTypeContextMenuAction, 'items'>[])
+    | Omit<ContextMenuAction, 'items'>[]
+    | ((nodes?: DocumentNode[]) => Omit<ContextMenuAction, 'items'>[])
 
   /**
    * Function to determine display condition
    */
-  condition?: (nodes?: IPublicModelNode[]) => boolean
+  condition?: (nodes?: DocumentNode[]) => boolean
 
   /**
    * Function to determine disabled condition, optional
    */
-  disabled?: (nodes?: IPublicModelNode[]) => boolean
+  disabled?: (nodes?: DocumentNode[]) => boolean
 
   /**
    * Help tip, optional
    */
-  help?: IPublicTypeHelpTipConfig
+  help?: HelpTipConfig
 }

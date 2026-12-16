@@ -1,9 +1,9 @@
-import type { IPublicTypeContainerSchema } from './'
+import type { ContainerSchema } from './'
 
 /**
  * Low-code business component container
  */
 
-export interface IPublicTypeComponentSchema extends IPublicTypeContainerSchema {
+export interface ComponentSchema extends ContainerSchema {
   componentName: 'Component'
 }

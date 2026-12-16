@@ -1,5 +1,5 @@
 import { Disposables } from '@cdlab996/lowcode-shared'
-import type { IPublicModelPluginContext, Plugin } from '@cdlab996/lowcode-types'
+import type { Plugin, PluginContext } from '@cdlab996/lowcode-types'
 import { getLogger } from '@cdlab996/lowcode-utils'
 
 const logger = getLogger({ level: 'warn', bizName: 'plugins' })
@@ -28,7 +28,7 @@ export class PluginManager {
     private readonly createContext: (
       name: string,
       disposables: Disposables,
-    ) => IPublicModelPluginContext,
+    ) => PluginContext,
   ) {}
 
   /** Adds a plugin, to set up in `start()`, or now when that was called. */

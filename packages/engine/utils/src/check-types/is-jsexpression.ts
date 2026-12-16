@@ -1,4 +1,4 @@
-import type { IPublicTypeJSExpression } from '@cdlab996/lowcode-types'
+import type { JSExpression } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 
 /**
@@ -11,7 +11,7 @@ import { isObject } from '../is-object'
  * @param data
  * @returns
  */
-export function isJSExpression(data: any): data is IPublicTypeJSExpression {
+export function isJSExpression(data: any): data is JSExpression {
   if (!isObject(data)) {
     return false
   }

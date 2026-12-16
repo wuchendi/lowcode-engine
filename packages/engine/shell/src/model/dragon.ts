@@ -4,12 +4,12 @@ import type {
   ILocateEvent as InnerLocateEvent,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelDragObject,
-  IPublicModelDragon,
-  IPublicModelLocateEvent,
-  IPublicModelNode,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeDragObject,
+  DocumentNode,
+  DraggedObject,
+  DragNodeDataObject,
+  DragObject as PublicDragObject,
+  Dragon as PublicDragon,
+  LocateEvent as PublicLocateEvent,
 } from '@cdlab996/lowcode-types'
 import { dragonSymbol, nodeSymbol } from '../symbols'
 import { DragObject } from './drag-object'
@@ -17,7 +17,7 @@ import LocateEvent from './locate-event'
 
 export const innerDragonSymbol = Symbol('innerDragonSymbol')
 
-export class Dragon implements IPublicModelDragon {
+export class Dragon implements PublicDragon {
   private readonly [innerDragonSymbol]: IDragon
 
   constructor(innerDragon: IDragon) {
@@ -28,7 +28,7 @@ export class Dragon implements IPublicModelDragon {
     return this[innerDragonSymbol]
   }
 
-  static create(dragon: IDragon | null): IPublicModelDragon | null {
+  static create(dragon: IDragon | null): PublicDragon | null {
     if (!dragon) {
       return null
     }
@@ -47,7 +47,7 @@ export class Dragon implements IPublicModelDragon {
    * @param func
    * @returns
    */
-  onDragstart(func: (e: IPublicModelLocateEvent) => any): () => void {
+  onDragstart(func: (e: PublicLocateEvent) => any): () => void {
     return this[dragonSymbol].onDragstart((e: InnerLocateEvent) =>
       func(LocateEvent.create(e)!),
     )
@@ -58,7 +58,7 @@ export class Dragon implements IPublicModelDragon {
    * @param func
    * @returns
    */
-  onDrag(func: (e: IPublicModelLocateEvent) => any): () => void {
+  onDrag(func: (e: PublicLocateEvent) => any): () => void {
     return this[dragonSymbol].onDrag((e: InnerLocateEvent) =>
       func(LocateEvent.create(e)!),
     )
@@ -70,10 +70,10 @@ export class Dragon implements IPublicModelDragon {
    * @returns
    */
   onDragend(
-    func: (o: { dragObject: IPublicModelDragObject; copy?: boolean }) => any,
+    func: (o: { dragObject: DraggedObject; copy?: boolean }) => any,
   ): () => void {
     return this[dragonSymbol].onDragend(
-      (o: { dragObject: IPublicModelDragObject; copy?: boolean }) => {
+      (o: { dragObject: DraggedObject; copy?: boolean }) => {
         const dragObject = DragObject.create(o.dragObject)
         const { copy } = o
         return func({ dragObject: dragObject!, copy })
@@ -88,7 +88,7 @@ export class Dragon implements IPublicModelDragon {
    */
   from(
     shell: Element,
-    boost: (e: MouseEvent) => IPublicTypeDragNodeDataObject | null,
+    boost: (e: MouseEvent) => DragNodeDataObject | null,
   ): any {
     return this[dragonSymbol].from(shell, boost)
   }
@@ -100,9 +100,9 @@ export class Dragon implements IPublicModelDragon {
    * @param boostEvent the event that starts the drag
    */
   boost(
-    dragObject: IPublicTypeDragObject,
+    dragObject: PublicDragObject,
     boostEvent: MouseEvent | DragEvent,
-    fromRglNode?: IPublicModelNode & {
+    fromRglNode?: DocumentNode & {
       [nodeSymbol]: INode
     },
   ): void {

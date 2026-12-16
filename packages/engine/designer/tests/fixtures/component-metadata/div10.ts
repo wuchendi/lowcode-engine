@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 export default {
   componentName: 'Div',
   title: '容器',
@@ -21,4 +21,4 @@ export default {
       },
     },
   },
-} as IPublicTypeComponentMetadata
+} as ComponentMetadata

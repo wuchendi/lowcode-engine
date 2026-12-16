@@ -1,12 +1,3 @@
-import type {
-  IPublicTypeDOMText,
-  IPublicTypeI18nData,
-  IPublicTypeJSExpression,
-  IPublicTypeNodeSchema,
-} from './'
+import type { DOMText, I18nData, JSExpression, NodeSchema } from './'
 
-export type IPublicTypeNodeData =
-  | IPublicTypeNodeSchema
-  | IPublicTypeJSExpression
-  | IPublicTypeDOMText
-  | IPublicTypeI18nData
+export type NodeData = NodeSchema | JSExpression | DOMText | I18nData

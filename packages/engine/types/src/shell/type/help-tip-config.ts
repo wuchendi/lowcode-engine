@@ -1,4 +1,4 @@
 import type { ReactElement } from 'react'
 
-export type IPublicTypeHelpTipConfig =
+export type HelpTipConfig =
   string | { url?: string; content?: string | ReactElement }

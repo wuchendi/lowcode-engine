@@ -4,18 +4,15 @@ import {
   PlusOutlined,
 } from '@ant-design/icons'
 import { definePlugin } from '@cdlab996/lowcode-engine'
-import type {
-  IPublicModelDocumentModel,
-  IPublicModelPluginContext,
-} from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import type { DocumentModel, PluginContext } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { Button, Input, Modal } from 'antd'
 import React, { useCallback, useEffect, useState } from 'react'
 import { i18nTitle, intl } from '../locale'
 import { componentNameError, newComponentSchema } from '../utils/components'
 import { newPageSchema, pagePathError } from '../utils/pages'
 
-type Project = IPublicModelPluginContext['project']
+type Project = PluginContext['project']
 type Kind = 'page' | 'component'
 
 interface PageItem {
@@ -26,9 +23,9 @@ interface PageItem {
 }
 
 function pageItems(project: Project): PageItem[] {
-  return project.documents.map((doc: IPublicModelDocumentModel) => ({
+  return project.documents.map((doc: DocumentModel) => ({
     id: doc.id,
-    name: doc.exportSchema(IPublicEnumTransformStage.Save)?.fileName ?? '',
+    name: doc.exportSchema(TransformStage.Save)?.fileName ?? '',
     kind: doc.root?.componentName === 'Component' ? 'component' : 'page',
   }))
 }

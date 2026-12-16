@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import type { IPublicTypeI18nData } from '..'
-import type { IPublicTypeTipConfig } from './tip-config'
+import type { I18nData } from '..'
+import type { TipConfig } from './tip-config'
 
-export type TipContent =
-  string | IPublicTypeI18nData | ReactNode | IPublicTypeTipConfig
+export type TipContent = string | I18nData | ReactNode | TipConfig

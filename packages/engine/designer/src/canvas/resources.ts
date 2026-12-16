@@ -6,7 +6,7 @@ import {
   assetItem,
 } from '@cdlab996/lowcode-protocol'
 import type { CanvasRenderer } from '@cdlab996/lowcode-shared/canvas'
-import type { IPublicTypePackage } from '@cdlab996/lowcode-types'
+import type { Package } from '@cdlab996/lowcode-types'
 
 /**
  * A library of the canvas, a UMD bundle:
@@ -15,7 +15,7 @@ import type { IPublicTypePackage } from '@cdlab996/lowcode-types'
  * `library` is the global of the bundle; `exportName` is a second name of
  * it, for materials built with another one; `editUrls` replace `urls`.
  */
-export type LibraryItem = IPublicTypePackage & {
+export type LibraryItem = Package & {
   package: string
   library: string
   urls?: Asset

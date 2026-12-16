@@ -1,8 +1,8 @@
-import type { IPublicModelNode, IPublicModelSettingField } from './'
+import type { DocumentNode, SettingField as PublicSettingField } from './'
 
-export interface IPublicModelSettingTopEntry<
-  Node = IPublicModelNode,
-  SettingField = IPublicModelSettingField,
+export interface SettingTopEntry<
+  Node = DocumentNode,
+  SettingField = PublicSettingField,
 > {
   /**
    * Get the node instance this entry belongs to

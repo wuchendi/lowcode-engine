@@ -1,9 +1,6 @@
-import type { IPublicModelNode, IPublicTypeComponentInstance } from '..'
+import type { ComponentInstance, DocumentNode } from '..'
 
-export interface IPublicTypeNodeInstance<
-  T = IPublicTypeComponentInstance,
-  Node = IPublicModelNode,
-> {
+export interface NodeInstance<T = ComponentInstance, Node = DocumentNode> {
   docId: string
   nodeId: string
   instance: T

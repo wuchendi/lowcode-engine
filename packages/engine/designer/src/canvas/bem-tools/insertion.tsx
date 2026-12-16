@@ -6,17 +6,14 @@ import type { INode } from '../../document'
 import type { ISimulatorHost } from '../../simulator'
 import type { CanvasController } from '../controller'
 import './insertion.css'
-import type {
-  IPublicTypeLocationChildrenDetail,
-  IPublicTypeRect,
-} from '@cdlab996/lowcode-types'
+import type { LocationChildrenDetail, Rect } from '@cdlab996/lowcode-types'
 import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 
 interface InsertionData {
   edge?: DOMRect
   insertType?: string
   vertical?: boolean
-  nearRect?: IPublicTypeRect
+  nearRect?: Rect
   coverRect?: DOMRect
   nearNode?: INode
 }
@@ -27,7 +24,7 @@ interface InsertionData {
 function processChildrenDetail(
   sim: ISimulatorHost,
   container: INode,
-  detail: IPublicTypeLocationChildrenDetail,
+  detail: LocationChildrenDetail,
 ): InsertionData {
   let edge = detail.edge || null
 

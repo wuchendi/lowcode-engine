@@ -1,7 +1,7 @@
 import { isNodeSchema } from '../../../src/check-types/is-node-schema'
 
 describe('isNodeSchema', () => {
-  it('should return true for valid IPublicTypeNodeSchema', () => {
+  it('should return true for valid NodeSchema', () => {
     const validData = {
       componentName: 'Component',
       isNode: false,

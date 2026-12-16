@@ -1,12 +1,9 @@
 import { globalLocale } from '@cdlab996/lowcode-engine-core'
-import type {
-  IPublicTypeComponentMetadata,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
+import type { ComponentMetadata, RootSchema } from '@cdlab996/lowcode-types'
 import { matchTreeNode } from '../src/views/filter-tree'
 import { createTree } from './context'
 
-const metas: IPublicTypeComponentMetadata[] = [
+const metas: ComponentMetadata[] = [
   {
     componentName: 'I18nButton',
     title: { type: 'i18n', 'zh-CN': '按钮', 'en-US': 'Button' },
@@ -32,7 +29,7 @@ const schema = {
     { componentName: 'Text', id: 'text', props: {} },
     { componentName: 'I18nButton', id: 'named', props: {}, title: 'Mine' },
   ],
-} as IPublicTypeRootSchema
+} as RootSchema
 
 let previousLocale: string
 beforeEach(() => {

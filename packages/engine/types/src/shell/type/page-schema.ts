@@ -1,8 +1,8 @@
-import type { IPublicTypeContainerSchema } from './'
+import type { ContainerSchema } from './'
 
 /**
  * Page container
  */
-export interface IPublicTypePageSchema extends IPublicTypeContainerSchema {
+export interface PageSchema extends ContainerSchema {
   componentName: 'Page'
 }

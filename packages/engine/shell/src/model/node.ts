@@ -3,20 +3,20 @@ import type {
   INode as InnerNode,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelComponentMeta,
-  IPublicModelDocumentModel,
-  IPublicModelExclusiveGroup,
-  IPublicModelNode,
-  IPublicModelNodeChildren,
-  IPublicModelProp,
-  IPublicModelProps,
-  IPublicModelSettingTopEntry,
-  IPublicTypeCompositeValue,
-  IPublicTypeI18nData,
-  IPublicTypeIconType,
-  IPublicTypeNodeSchema,
+  CompositeValue,
+  DocumentNode,
+  ExclusiveGroup,
+  I18nData,
+  IconType,
+  NodeSchema,
+  ComponentMeta as PublicComponentMeta,
+  DocumentModel as PublicDocumentModel,
+  NodeChildren as PublicNodeChildren,
+  Prop as PublicProp,
+  Props as PublicProps,
+  SettingTopEntry as PublicSettingTopEntry,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import type { ReactElement } from 'react'
 import { documentSymbol, nodeSymbol } from '../symbols'
 import { ComponentMeta as ShellComponentMeta } from './component-meta'
@@ -29,11 +29,11 @@ import { SettingTopEntry as ShellSettingTopEntry } from './setting-top-entry'
 
 const shellNodeSymbol = Symbol('shellNodeSymbol')
 
-function isShellNode(node: any): node is IPublicModelNode {
+function isShellNode(node: any): node is DocumentNode {
   return node[shellNodeSymbol]
 }
 
-export class Node implements IPublicModelNode {
+export class Node implements DocumentNode {
   private readonly [documentSymbol]: InnerDocumentModel | null
   private readonly [nodeSymbol]: InnerNode
 
@@ -56,7 +56,7 @@ export class Node implements IPublicModelNode {
   /**
    * Node title
    */
-  get title(): string | IPublicTypeI18nData | ReactElement {
+  get title(): string | I18nData | ReactElement {
     return this[nodeSymbol].title
   }
 
@@ -145,7 +145,7 @@ export class Node implements IPublicModelNode {
   /**
    * Icon
    */
-  get icon(): IPublicTypeIconType {
+  get icon(): IconType {
     return this[nodeSymbol].icon
   }
 
@@ -166,7 +166,7 @@ export class Node implements IPublicModelNode {
   /**
    * Component metadata of the node
    */
-  get componentMeta(): IPublicModelComponentMeta | null {
+  get componentMeta(): PublicComponentMeta | null {
     return ShellComponentMeta.create(this[nodeSymbol].componentMeta)
   }
 
@@ -174,7 +174,7 @@ export class Node implements IPublicModelNode {
    * Get the document model the node belongs to
    * @returns
    */
-  get document(): IPublicModelDocumentModel | null {
+  get document(): PublicDocumentModel | null {
     return ShellDocumentModel.create(this[documentSymbol])
   }
 
@@ -182,7 +182,7 @@ export class Node implements IPublicModelNode {
    * Get the previous sibling
    * @returns
    */
-  get prevSibling(): IPublicModelNode | null {
+  get prevSibling(): DocumentNode | null {
     return Node.create(this[nodeSymbol].prevSibling)
   }
 
@@ -190,7 +190,7 @@ export class Node implements IPublicModelNode {
    * Get the next sibling
    * @returns
    */
-  get nextSibling(): IPublicModelNode | null {
+  get nextSibling(): DocumentNode | null {
     return Node.create(this[nodeSymbol].nextSibling)
   }
 
@@ -198,7 +198,7 @@ export class Node implements IPublicModelNode {
    * Get the parent node
    * @returns
    */
-  get parent(): IPublicModelNode | null {
+  get parent(): DocumentNode | null {
     return Node.create(this[nodeSymbol].parent)
   }
 
@@ -206,39 +206,39 @@ export class Node implements IPublicModelNode {
    * Get the children model of the node
    * @returns
    */
-  get children(): IPublicModelNodeChildren | null {
+  get children(): PublicNodeChildren | null {
     return ShellNodeChildren.create(this[nodeSymbol].children)
   }
 
   /**
    * Slot nodes mounted on the node
    */
-  get slots(): IPublicModelNode[] {
+  get slots(): DocumentNode[] {
     return this[nodeSymbol].slots.map((node: InnerNode) => Node.create(node)!)
   }
 
   /**
    * For a slot node, the prop instance it belongs to
    */
-  get slotFor(): IPublicModelProp | null | undefined {
+  get slotFor(): PublicProp | null | undefined {
     return ShellProp.create(this[nodeSymbol].slotFor)
   }
 
   /**
    * The props of the node
    */
-  get props(): IPublicModelProps | null {
+  get props(): PublicProps | null {
     return ShellProps.create(this[nodeSymbol].props)
   }
 
   /**
    * Get the node schema as defined by the building protocol
    */
-  get schema(): IPublicTypeNodeSchema {
+  get schema(): NodeSchema {
     return this[nodeSymbol].schema
   }
 
-  get settingEntry(): IPublicModelSettingTopEntry {
+  get settingEntry(): PublicSettingTopEntry {
     return ShellSettingTopEntry.create(this[nodeSymbol].settingEntry as any)
   }
 
@@ -250,8 +250,8 @@ export class Node implements IPublicModelNode {
   }
 
   static create(
-    node: InnerNode | IPublicModelNode | null | undefined,
-  ): IPublicModelNode | null {
+    node: InnerNode | DocumentNode | null | undefined,
+  ): DocumentNode | null {
     if (!node) {
       return null
     }
@@ -339,7 +339,7 @@ export class Node implements IPublicModelNode {
     this[nodeSymbol].lock(flag)
   }
 
-  contains(node: IPublicModelNode): boolean {
+  contains(node: DocumentNode): boolean {
     return this[nodeSymbol].contains((node as any)[nodeSymbol])
   }
 
@@ -348,7 +348,7 @@ export class Node implements IPublicModelNode {
    * @param path prop path, e.g. a / a.b / a.0
    * @returns
    */
-  getProp(path: string, createIfNone = true): IPublicModelProp | null {
+  getProp(path: string, createIfNone = true): PublicProp | null {
     return ShellProp.create(this[nodeSymbol].getProp(path, createIfNone))
   }
 
@@ -368,7 +368,7 @@ export class Node implements IPublicModelNode {
    * @param createIfNone whether to create the prop when it does not exist
    * @returns
    */
-  getExtraProp(path: string, createIfNone?: boolean): IPublicModelProp | null {
+  getExtraProp(path: string, createIfNone?: boolean): PublicProp | null {
     return ShellProp.create(this[nodeSymbol].getExtraProp(path, createIfNone))
   }
 
@@ -388,7 +388,7 @@ export class Node implements IPublicModelNode {
    * @param value value
    * @returns
    */
-  setPropValue(path: string, value: IPublicTypeCompositeValue): void {
+  setPropValue(path: string, value: CompositeValue): void {
     return this.getProp(path)?.setValue(value)
   }
 
@@ -398,7 +398,7 @@ export class Node implements IPublicModelNode {
    * @param value value
    * @returns
    */
-  setExtraPropValue(path: string, value: IPublicTypeCompositeValue): void {
+  setExtraPropValue(path: string, value: CompositeValue): void {
     return this.getExtraProp(path)?.setValue(value)
   }
 
@@ -406,7 +406,7 @@ export class Node implements IPublicModelNode {
    * Import node data
    * @param data
    */
-  importSchema(data: IPublicTypeNodeSchema): void {
+  importSchema(data: NodeSchema): void {
     this[nodeSymbol].import(data)
   }
 
@@ -417,9 +417,9 @@ export class Node implements IPublicModelNode {
    * @returns
    */
   exportSchema(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Render,
+    stage: TransformStage = TransformStage.Render,
     options?: any,
-  ): IPublicTypeNodeSchema {
+  ): NodeSchema {
     return this[nodeSymbol].export(stage, options)
   }
 
@@ -430,8 +430,8 @@ export class Node implements IPublicModelNode {
    * @param useMutator
    */
   insertBefore(
-    node: IPublicModelNode,
-    ref?: IPublicModelNode | undefined,
+    node: DocumentNode,
+    ref?: DocumentNode | undefined,
     useMutator?: boolean,
   ): void {
     this[nodeSymbol].insertBefore(
@@ -448,8 +448,8 @@ export class Node implements IPublicModelNode {
    * @param useMutator
    */
   insertAfter(
-    node: IPublicModelNode,
-    ref?: IPublicModelNode | undefined,
+    node: DocumentNode,
+    ref?: DocumentNode | undefined,
     useMutator?: boolean,
   ): void {
     this[nodeSymbol].insertAfter(
@@ -465,7 +465,7 @@ export class Node implements IPublicModelNode {
    * @param data the replacement node or node schema
    * @returns
    */
-  replaceChild(node: IPublicModelNode, data: any): IPublicModelNode | null {
+  replaceChild(node: DocumentNode, data: any): DocumentNode | null {
     return Node.create(
       this[nodeSymbol].replaceChild((node as any)[nodeSymbol], data),
     )
@@ -475,7 +475,7 @@ export class Node implements IPublicModelNode {
    * Replace this node with the given node schema
    * @param schema
    */
-  replaceWith(schema: IPublicTypeNodeSchema): void {
+  replaceWith(schema: NodeSchema): void {
     this[nodeSymbol].replaceWith(schema)
   }
 
@@ -513,7 +513,7 @@ export class Node implements IPublicModelNode {
    * get conditionGroup
    * @since v1.1.0
    */
-  get conditionGroup(): IPublicModelExclusiveGroup | null {
+  get conditionGroup(): ExclusiveGroup | null {
     return ConditionGroup.create(this[nodeSymbol].conditionGroup)
   }
 

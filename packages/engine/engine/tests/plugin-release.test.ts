@@ -5,11 +5,11 @@ import {
   PluginsToken,
 } from '@cdlab996/lowcode-engine-core'
 import type { Container } from '@cdlab996/lowcode-shared'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import type { PluginContext } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { createEngineServices } from '../src/services'
 
-type Context = IPublicModelPluginContext
+type Context = PluginContext
 
 /**
  * What a plugin registers through its context, and a probe that reads the
@@ -116,12 +116,10 @@ const registrations: Record<string, Registration> = {
     register: ({ project }) =>
       project.addPropsTransducer(
         (props) => ({ ...props, probe: true }),
-        IPublicEnumTransformStage.Save,
+        TransformStage.Save,
       ),
     probe: ({ project }) =>
-      project.currentDocument!.root!.exportSchema(
-        IPublicEnumTransformStage.Save,
-      ).props,
+      project.currentDocument!.root!.exportSchema(TransformStage.Save).props,
   },
   'project.onChangeDocument': {
     register: ({ project }) => project.onChangeDocument(listener),

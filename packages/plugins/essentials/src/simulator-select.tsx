@@ -4,7 +4,7 @@ import {
   TabletOutlined,
 } from '@ant-design/icons'
 import { definePlugin } from '@cdlab996/lowcode-engine'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import type { PluginContext } from '@cdlab996/lowcode-types'
 import { Flex, InputNumber, Segmented } from 'antd'
 import React from 'react'
 import { intl } from './locale'
@@ -14,7 +14,7 @@ import './simulator-select.css'
 const devices = [{ key: 'default' }, { key: 'tablet' }, { key: 'phone' }]
 
 export class SimulatorResizePane extends React.Component<{
-  pluginContext: IPublicModelPluginContext
+  pluginContext: PluginContext
 }> {
   static displayName = 'SimulatorResizePane'
 

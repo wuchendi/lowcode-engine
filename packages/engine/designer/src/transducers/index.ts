@@ -1,4 +1,4 @@
-import type { IPublicTypeTransformedComponentMetadata as Metadata } from '@cdlab996/lowcode-types'
+import type { TransformedComponentMetadata as Metadata } from '@cdlab996/lowcode-types'
 
 export function componentDefaults(metadata: Metadata): Metadata {
   const { configure, componentName } = metadata

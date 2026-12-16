@@ -1,6 +1,6 @@
 import { definePlugin } from '@cdlab996/lowcode-engine'
 import { filterPackages } from '@cdlab996/lowcode-plugin-inject'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { Button, Modal, message } from 'antd'
 import React from 'react'
 import { intl } from '../locale'
@@ -21,7 +21,7 @@ async function currentProject(
   { urls }: ProjectMaterials,
 ): Promise<ProjectRecord> {
   return {
-    schema: project.exportSchema(IPublicEnumTransformStage.Save),
+    schema: project.exportSchema(TransformStage.Save),
     packages: await filterPackages(material.getAssets()?.packages),
     ...(urls.length ? { materials: urls } : {}),
   }
@@ -60,7 +60,7 @@ export function createActionsPlugin(
           url.searchParams.set(key, value)
         }
         const page = ctx.project.currentDocument?.exportSchema(
-          IPublicEnumTransformStage.Save,
+          TransformStage.Save,
         )?.fileName
         if (page) url.searchParams.set('page', page)
         url.searchParams.set('locale', canvasLocale())

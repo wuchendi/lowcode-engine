@@ -1,13 +1,10 @@
-import type {
-  IPublicTypeComponentSchema,
-  IPublicTypeProjectSchema,
-} from '@cdlab996/lowcode-types'
+import type { ComponentSchema, ProjectSchema } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 import { isComponentSchema } from './is-component-schema'
 
 export function isLowcodeProjectSchema(
   data: any,
-): data is IPublicTypeProjectSchema<IPublicTypeComponentSchema> {
+): data is ProjectSchema<ComponentSchema> {
   if (!isObject(data)) {
     return false
   }

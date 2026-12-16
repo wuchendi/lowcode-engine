@@ -4,9 +4,9 @@ import {
   SettersToken,
 } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicApiSetters,
-  IPublicModelSettingTopEntry,
-  IPublicTypeCustomView,
+  CustomView,
+  SettingTopEntry as PublicSettingTopEntry,
+  Setters,
 } from '@cdlab996/lowcode-types'
 import { isCustomView } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
@@ -27,11 +27,11 @@ function generateSessionId(nodes: INode[]) {
 export interface ISettingTopEntry extends SettingTopEntry {}
 
 export class SettingTopEntry
-  implements ISettingEntry, IPublicModelSettingTopEntry<INode, ISettingField>
+  implements ISettingEntry, PublicSettingTopEntry<INode, ISettingField>
 {
   private emitter: IEventBus = createModuleEventBus('SettingTopEntry')
 
-  private _items: Array<ISettingField | IPublicTypeCustomView> = []
+  private _items: Array<ISettingField | CustomView> = []
 
   private _componentMeta: IComponentMeta | null | undefined = null
 
@@ -88,7 +88,7 @@ export class SettingTopEntry
 
   readonly designer: IDesigner
 
-  readonly setters: IPublicApiSetters
+  readonly setters: Setters
 
   disposeFunctions: any[] = []
 

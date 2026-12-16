@@ -1,15 +1,15 @@
 import type {
-  IPublicModelDropLocation,
-  IPublicModelLocateEvent,
-  IPublicModelNode,
-  IPublicTypeComponentInstance,
+  ComponentInstance,
+  DocumentNode,
+  DropLocation,
+  LocateEvent,
 } from '..'
-import type { IPublicTypeNodeInstance } from '../type/node-instance'
+import type { NodeInstance } from '../type/node-instance'
 
 /**
  * Drag-sensitive area
  */
-export interface IPublicModelSensor<Node = IPublicModelNode> {
+export interface Sensor<Node = DocumentNode> {
   /**
    * Whether it responds; set to false when e.g. the panel is hidden
    */
@@ -18,19 +18,17 @@ export interface IPublicModelSensor<Node = IPublicModelNode> {
   /**
    * Patch the event
    */
-  fixEvent(e: IPublicModelLocateEvent): IPublicModelLocateEvent
+  fixEvent(e: LocateEvent): LocateEvent
 
   /**
    * Locate and activate
    */
-  locate(
-    e: IPublicModelLocateEvent,
-  ): IPublicModelDropLocation | undefined | null
+  locate(e: LocateEvent): DropLocation | undefined | null
 
   /**
    * Whether the event is inside the sensitive area
    */
-  isEnter(e: IPublicModelLocateEvent): boolean
+  isEnter(e: LocateEvent): boolean
 
   /**
    * Deactivate
@@ -42,5 +40,5 @@ export interface IPublicModelSensor<Node = IPublicModelNode> {
    */
   getNodeInstanceFromElement?: (
     e: Element | null,
-  ) => IPublicTypeNodeInstance<IPublicTypeComponentInstance, Node> | null
+  ) => NodeInstance<ComponentInstance, Node> | null
 }

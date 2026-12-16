@@ -1,16 +1,16 @@
 /* eslint-disable no-param-reassign */
 import type {
-  IPublicTypeAssetsJson,
-  IPublicTypeComponentDescription,
-  IPublicTypePackage,
-  IPublicTypeRemoteComponentDescription,
+  AssetsJson,
+  ComponentDescription,
+  Package,
+  RemoteComponentDescription,
 } from '@cdlab996/lowcode-types'
 
 // TODO: this transform should be absorbed eventually
-export function assetsTransform(assets: IPublicTypeAssetsJson) {
+export function assetsTransform(assets: AssetsJson) {
   const { components, packages } = assets
   const packageMaps = (packages || []).reduce(
-    (acc: Record<string, IPublicTypePackage>, cur: IPublicTypePackage) => {
+    (acc: Record<string, Package>, cur: Package) => {
       const key = cur.id || cur.package || ''
       acc[key] = cur
       return acc
@@ -18,11 +18,7 @@ export function assetsTransform(assets: IPublicTypeAssetsJson) {
     {} as any,
   )
   components.forEach(
-    (
-      componentDesc:
-        | IPublicTypeComponentDescription
-        | IPublicTypeRemoteComponentDescription,
-    ) => {
+    (componentDesc: ComponentDescription | RemoteComponentDescription) => {
       let { devMode, schema, reference } = componentDesc
       if ((devMode as string) === 'lowcode') {
         devMode = 'lowCode'

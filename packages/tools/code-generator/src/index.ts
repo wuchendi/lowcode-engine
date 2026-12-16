@@ -1,4 +1,4 @@
-import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
+import type { ProjectSchema } from '@cdlab996/lowcode-types'
 import type { ComponentsMapItem } from './components'
 import {
   ComponentResolver,
@@ -37,7 +37,7 @@ export { toZip } from './zip'
  * constants, i18n).
  */
 export async function generateProject(
-  schema: IPublicTypeProjectSchema,
+  schema: ProjectSchema,
   options: GenerateOptions,
 ): Promise<GeneratedProject> {
   const warnings: string[] = []

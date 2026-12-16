@@ -1,11 +1,11 @@
-import type { IPublicEnumDragObjectType } from '../enum'
-import type { IPublicTypeNodeSchema } from '../type'
-import type { IPublicModelNode } from './node'
+import type { DragObjectType } from '../enum'
+import type { NodeSchema } from '../type'
+import type { DocumentNode } from './node'
 
-export class IPublicModelDragObject {
-  type: IPublicEnumDragObjectType.Node | IPublicEnumDragObjectType.NodeData
+export class DraggedObject {
+  type: DragObjectType.Node | DragObjectType.NodeData
 
-  data: IPublicTypeNodeSchema | IPublicTypeNodeSchema[] | null
+  data: NodeSchema | NodeSchema[] | null
 
-  nodes: (IPublicModelNode | null)[] | null
+  nodes: (DocumentNode | null)[] | null
 }

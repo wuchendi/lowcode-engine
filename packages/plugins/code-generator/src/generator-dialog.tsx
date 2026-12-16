@@ -4,8 +4,8 @@ import type {
   GeneratedProject,
 } from '@cdlab996/lowcode-code-generator'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import type { PluginContext } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { Alert, Button, Modal, message } from 'antd'
 import React, { useState } from 'react'
 import { intl } from './locale'
@@ -70,7 +70,7 @@ async function download(files: Record<string, string>, name: string) {
 }
 
 export interface GeneratorButtonProps {
-  ctx: IPublicModelPluginContext
+  ctx: PluginContext
   framework: FrameworkOptions
   name: string
 }
@@ -92,7 +92,7 @@ export function GeneratorButton({
       const assets = (ctx.material.getAssets()?.packages ??
         []) as AssetPackage[]
       const result = await generateProject(
-        ctx.project.exportSchema(IPublicEnumTransformStage.Save),
+        ctx.project.exportSchema(TransformStage.Save),
         {
           ...framework,
           packages: await materialPackages(assets),

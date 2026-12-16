@@ -1,19 +1,12 @@
 /* eslint-disable max-len */
+import type { Dispose, DragNodeDataObject, DragObject } from '../type'
 import type {
-  IPublicTypeDisposable,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeDragObject,
-} from '../type'
-import type {
-  IPublicModelDragObject,
-  IPublicModelLocateEvent,
-  IPublicModelNode,
+  DocumentNode,
+  DraggedObject,
+  LocateEvent as PublicLocateEvent,
 } from './'
 
-export interface IPublicModelDragon<
-  Node = IPublicModelNode,
-  LocateEvent = IPublicModelLocateEvent,
-> {
+export interface Dragon<Node = DocumentNode, LocateEvent = PublicLocateEvent> {
   /**
    * is dragging or not
    */
@@ -24,14 +17,14 @@ export interface IPublicModelDragon<
    * @param func
    * @returns
    */
-  onDragstart(func: (e: LocateEvent) => any): IPublicTypeDisposable
+  onDragstart(func: (e: LocateEvent) => any): Dispose
 
   /**
    * bind a callback function which will be called on dragging
    * @param func
    * @returns
    */
-  onDrag(func: (e: LocateEvent) => any): IPublicTypeDisposable
+  onDrag(func: (e: LocateEvent) => any): Dispose
 
   /**
    * bind a callback function which will be called on dragging end
@@ -39,20 +32,17 @@ export interface IPublicModelDragon<
    * @returns
    */
   onDragend(
-    func: (o: { dragObject: IPublicModelDragObject; copy?: boolean }) => any,
-  ): IPublicTypeDisposable
+    func: (o: { dragObject: DraggedObject; copy?: boolean }) => any,
+  ): Dispose
 
   /**
    * set a html element as shell to dragon as monitoring target, and
    * set boost function which is used to transform a MouseEvent to type
-   * IPublicTypeDragNodeDataObject.
+   * DragNodeDataObject.
    * @param shell the area to listen for dragging
    * @param boost drag transform function
    */
-  from(
-    shell: Element,
-    boost: (e: MouseEvent) => IPublicTypeDragNodeDataObject | null,
-  ): any
+  from(shell: Element, boost: (e: MouseEvent) => DragNodeDataObject | null): any
 
   /**
    * boost your dragObject for dragging(flying)
@@ -61,7 +51,7 @@ export interface IPublicModelDragon<
    * @param boostEvent the event that starts the drag
    */
   boost(
-    dragObject: IPublicTypeDragObject,
+    dragObject: DragObject,
     boostEvent: MouseEvent | DragEvent,
     fromRglNode?: Node,
   ): void

@@ -1,10 +1,10 @@
-import type { IPublicEnumTransformStage } from '../enum'
-import type { IPublicModelDocumentModel } from '../model'
+import type { TransformStage } from '../enum'
+import type { DocumentModel as PublicDocumentModel } from '../model'
 import type {
-  IPublicTypeDisposable,
-  IPublicTypeProjectSchema,
-  IPublicTypePropsTransducer,
-  IPublicTypeRootSchema,
+  Dispose,
+  ProjectSchema,
+  PropsTransducer,
+  RootSchema,
 } from '../type'
 
 export interface IBaseApiProject<DocumentModel> {
@@ -24,16 +24,14 @@ export interface IBaseApiProject<DocumentModel> {
    * @param doc
    * @returns
    */
-  openDocument(
-    doc?: string | IPublicTypeRootSchema | undefined,
-  ): DocumentModel | null
+  openDocument(doc?: string | RootSchema | undefined): DocumentModel | null
 
   /**
    * create a document
    * @param data
    * @returns
    */
-  createDocument(data?: IPublicTypeRootSchema): DocumentModel | null
+  createDocument(data?: RootSchema): DocumentModel | null
 
   /**
    * remove a document
@@ -59,13 +57,13 @@ export interface IBaseApiProject<DocumentModel> {
    * export project to schema
    * @returns
    */
-  exportSchema(stage?: IPublicEnumTransformStage): IPublicTypeProjectSchema
+  exportSchema(stage?: TransformStage): ProjectSchema
 
   /**
    * import schema to project
    * @param schema project data to import
    */
-  importSchema(schema?: IPublicTypeProjectSchema): void
+  importSchema(schema?: ProjectSchema): void
 
   /**
    * add a transducer to process prop
@@ -73,40 +71,39 @@ export interface IBaseApiProject<DocumentModel> {
    * @param stage
    */
   addPropsTransducer(
-    transducer: IPublicTypePropsTransducer,
-    stage: IPublicEnumTransformStage,
-  ): IPublicTypeDisposable
+    transducer: PropsTransducer,
+    stage: TransformStage,
+  ): Dispose
 
   /**
    * set callback for event onDocumentRemoved
    * @param fn
    * @since v1.0.16
    */
-  onRemoveDocument(fn: (data: { id: string }) => void): IPublicTypeDisposable
+  onRemoveDocument(fn: (data: { id: string }) => void): Dispose
 
   /**
    * set callback for event onDocumentChanged
    */
-  onChangeDocument(fn: (doc: DocumentModel) => void): IPublicTypeDisposable
+  onChangeDocument(fn: (doc: DocumentModel) => void): Dispose
 
   /**
    * Sets a field of the project schema (`utils`, `constants`, `css`, ...),
    * kept in the exported schema. The pages and the components map come from
    * the documents.
    */
-  set<K extends ProjectField>(key: K, value: IPublicTypeProjectSchema[K]): void
+  set<K extends ProjectField>(key: K, value: ProjectSchema[K]): void
 
   /** A field of the project schema. */
-  get<K extends ProjectField>(key: K): IPublicTypeProjectSchema[K]
+  get<K extends ProjectField>(key: K): ProjectSchema[K]
 
   /** Runs `fn`, which makes many changes, and then renders the canvas once. */
   transaction(fn: () => void): void
 }
 
 type ProjectField = Exclude<
-  keyof IPublicTypeProjectSchema,
+  keyof ProjectSchema,
   'componentsTree' | 'componentsMap'
 >
 
-export interface IPublicApiProject
-  extends IBaseApiProject<IPublicModelDocumentModel> {}
+export interface Project extends IBaseApiProject<PublicDocumentModel> {}

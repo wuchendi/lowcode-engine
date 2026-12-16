@@ -1,10 +1,10 @@
 import { CheckOutlined } from '@ant-design/icons'
 import type {
-  IPublicModelNode,
-  IPublicTypeContextMenuAction,
-  IPublicTypeContextMenuItem,
+  ContextMenuAction,
+  DocumentNode,
+  ContextMenuItem as PublicContextMenuItem,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
+import { ContextMenuType } from '@cdlab996/lowcode-types'
 import { Logger } from '@cdlab996/lowcode-utils'
 import type { ConfigProviderProps, MenuProps } from 'antd'
 import { ConfigProvider, Dropdown } from 'antd'
@@ -23,12 +23,12 @@ export type ContextMenuItem = NonNullable<MenuProps['items']>[number]
 const MAX_LEVEL = 2
 
 interface IOptions {
-  nodes?: IPublicModelNode[] | null
+  nodes?: DocumentNode[] | null
   destroy?: Function
 }
 
 const Tree = (props: {
-  node?: IPublicModelNode | null
+  node?: DocumentNode | null
   children?: React.ReactNode
   options: IOptions
 }) => {
@@ -70,18 +70,18 @@ let destroyFn: Function | undefined
 
 /** The antd `Menu` items of parsed context menu entries. */
 export function parseContextMenuAsItems(
-  menus: IPublicTypeContextMenuItem[],
+  menus: PublicContextMenuItem[],
   options: IOptions = {},
 ): ContextMenuItem[] {
   const items: ContextMenuItem[] = []
   menus.forEach((menu, index) => {
     const key = menu.name || String(index)
-    if (menu.type === IPublicEnumContextMenuType.SEPARATOR) {
+    if (menu.type === ContextMenuType.SEPARATOR) {
       items.push({ type: 'divider', key })
       return
     }
 
-    if (menu.type === IPublicEnumContextMenuType.MENU_ITEM) {
+    if (menu.type === ContextMenuType.MENU_ITEM) {
       const className = classNames('engine-context-menu-item', {
         disabled: menu.disabled,
       })
@@ -115,7 +115,7 @@ export function parseContextMenuAsItems(
       }
     }
 
-    if (menu.type === IPublicEnumContextMenuType.NODE_TREE) {
+    if (menu.type === ContextMenuType.NODE_TREE) {
       items.push({
         type: 'group',
         key,
@@ -128,15 +128,12 @@ export function parseContextMenuAsItems(
 }
 
 export function parseContextMenuProperties(
-  menus: (
-    | IPublicTypeContextMenuAction
-    | Omit<IPublicTypeContextMenuAction, 'items'>
-  )[],
+  menus: (ContextMenuAction | Omit<ContextMenuAction, 'items'>)[],
   options: IOptions & {
     event?: MouseEvent
   },
   level = 1,
-): IPublicTypeContextMenuItem[] {
+): PublicContextMenuItem[] {
   destroyFn?.()
 
   const { nodes, destroy } = options
@@ -153,14 +150,9 @@ export function parseContextMenuProperties(
         !menu.condition || (menu.condition && menu.condition(nodes || [])),
     )
     .map((menu) => {
-      const {
-        name,
-        title,
-        type = IPublicEnumContextMenuType.MENU_ITEM,
-        help,
-      } = menu
+      const { name, title, type = ContextMenuType.MENU_ITEM, help } = menu
 
-      const result: IPublicTypeContextMenuItem = {
+      const result: PublicContextMenuItem = {
         name,
         title,
         type,
@@ -185,10 +177,7 @@ export function parseContextMenuProperties(
       return result
     })
     .reduce(
-      (
-        menus: IPublicTypeContextMenuItem[],
-        currentMenu: IPublicTypeContextMenuItem,
-      ) => {
+      (menus: PublicContextMenuItem[], currentMenu: PublicContextMenuItem) => {
         if (!currentMenu.name) {
           return menus.concat([currentMenu])
         }
@@ -286,7 +275,7 @@ export function createContextMenu(
 
 /** Opens a menu of `menus` at the mouse. Returns the function closing it. */
 export function openContextMenu(
-  menus: IPublicTypeContextMenuAction[],
+  menus: ContextMenuAction[],
   event: MouseEvent | React.MouseEvent,
 ): (() => void) | undefined {
   event.preventDefault()
@@ -304,7 +293,7 @@ export function ContextMenu({
   menus,
   children,
 }: {
-  menus: IPublicTypeContextMenuAction[]
+  menus: ContextMenuAction[]
   children: React.ReactElement | React.ReactElement[]
 }) {
   const onContextMenu = (event: React.MouseEvent) =>

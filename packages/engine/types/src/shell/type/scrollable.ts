@@ -1,7 +1,7 @@
-import type { IPublicModelScrollTarget } from '../model'
+import type { ScrollTarget } from '../model'
 
-export interface IPublicTypeScrollable {
-  scrollTarget?: IPublicModelScrollTarget | Element
+export interface Scrollable {
+  scrollTarget?: ScrollTarget | Element
   bounds?: DOMRect | null
   scale?: number
 }

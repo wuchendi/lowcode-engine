@@ -1,11 +1,11 @@
 import { join } from 'node:path'
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 import * as icons from '@element-plus/icons-vue'
 import * as library from 'element-plus'
 import { describe, expect, it } from 'vitest'
 import { auditMetas } from '../../audit'
 
-const metas = import.meta.glob<{ default: IPublicTypeComponentMetadata }>(
+const metas = import.meta.glob<{ default: ComponentMetadata }>(
   '../src/lowcode/*/meta.ts',
   { eager: true },
 )

@@ -1,5 +1,4 @@
 import type { ComponentType, ReactElement } from 'react'
-import type { IPublicTypeIconConfig } from './'
+import type { IconConfig } from './'
 
-export type IPublicTypeIconType =
-  string | ReactElement | ComponentType<any> | IPublicTypeIconConfig
+export type IconType = string | ReactElement | ComponentType<any> | IconConfig

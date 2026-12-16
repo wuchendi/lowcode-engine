@@ -1,9 +1,6 @@
 import type { FrameworkName } from '@cdlab996/lowcode-plugin-code-editor'
 import { getFramework } from '@cdlab996/lowcode-plugin-code-editor'
-import type {
-  IPublicTypeNodeSchema,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
+import type { NodeSchema, RootSchema } from '@cdlab996/lowcode-types'
 import type { Runtime } from './runtime'
 
 /** The sample's components in each runtime's materials (Vue 2.7: native text tags). */
@@ -94,12 +91,12 @@ function node(
   id: string,
   componentName: string,
   props: Record<string, unknown>,
-  children?: IPublicTypeNodeSchema[],
-): IPublicTypeNodeSchema {
+  children?: NodeSchema[],
+): NodeSchema {
   return {
     componentName,
     id,
-    props: props as IPublicTypeNodeSchema['props'],
+    props: props as NodeSchema['props'],
     ...(children ? { children } : {}),
   }
 }
@@ -111,7 +108,7 @@ function node(
  * through `this.i18n` (the Vue renderer renders no i18n value given as
  * `children`).
  */
-export function sampleRoots(runtime: Runtime): IPublicTypeRootSchema[] {
+export function sampleRoots(runtime: Runtime): RootSchema[] {
   const c = COMPONENTS[runtime]
   const native = runtime === 'vue2'
   // a native heading: the canvas resets its size, so it carries its own
@@ -121,7 +118,7 @@ export function sampleRoots(runtime: Runtime): IPublicTypeRootSchema[] {
   const i18n = (key: string, values = '') =>
     expression(`this.i18n('${key}'${values ? `, ${values}` : ''})`)
 
-  const welcome: IPublicTypeRootSchema = {
+  const welcome: RootSchema = {
     componentName: 'Page',
     id: 'node_page',
     fileName: '/',
@@ -167,7 +164,7 @@ export function sampleRoots(runtime: Runtime): IPublicTypeRootSchema[] {
     meta: { ...source.meta, originCode: code },
   })
 
-  const about: IPublicTypeRootSchema = {
+  const about: RootSchema = {
     componentName: 'Page',
     id: 'node_about',
     fileName: '/about',

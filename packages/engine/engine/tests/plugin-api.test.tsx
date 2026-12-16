@@ -1,5 +1,5 @@
 import 'designer/tests/fixtures/window'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { act, render } from '@testing-library/react'
 import type { Engine } from '../src'
 import { createEngine, observer } from '../src'
@@ -164,9 +164,10 @@ describe('the models a plugin gets', () => {
       node('box').setPropValue('a', 1)
       node('box').setPropValue('b', 2)
     })
-    expect(
-      node('box').exportSchema(IPublicEnumTransformStage.Save).props,
-    ).toMatchObject({ a: 1, b: 2 })
+    expect(node('box').exportSchema(TransformStage.Save).props).toMatchObject({
+      a: 1,
+      b: 2,
+    })
   })
 
   it('renders an observer again when a model it read changes', async () => {

@@ -1,10 +1,10 @@
 import type {
-  IPublicTypeComponentInstance,
-  IPublicTypeLocationChildrenDetail,
-  IPublicTypeLocationData,
-  IPublicTypeRect,
+  ComponentInstance,
+  LocationChildrenDetail,
+  LocationData,
+  Rect,
 } from '@cdlab996/lowcode-types'
-import { IPublicTypeLocationDetailType } from '@cdlab996/lowcode-types'
+import { LocationDetailType } from '@cdlab996/lowcode-types'
 import {
   getClosestNode,
   isDragAnyObject,
@@ -37,7 +37,7 @@ export function locateDrop(
   e: ILocateEvent,
   document: IDocumentModel,
   instances: CanvasInstances,
-): IPublicTypeLocationData<INode> | null {
+): LocationData<INode> | null {
   const found = findDropContainer(e, document, instances)
   if (!found) return null
   const { container, instance } = found
@@ -45,8 +45,8 @@ export function locateDrop(
   const edge = instances.rect(instance, container.componentMeta.rootSelector)
   if (!edge) return null
 
-  const detail: IPublicTypeLocationChildrenDetail = {
-    type: IPublicTypeLocationDetailType.Children,
+  const detail: LocationChildrenDetail = {
+    type: LocationDetailType.Children,
     index: 0,
     edge,
   }
@@ -66,7 +66,7 @@ export function locateDrop(
 interface NearestChild {
   node: INode
   index: number
-  rect: IPublicTypeRect
+  rect: Rect
   distance: number
   /** Above and below the children, unless the point is in one. */
   top: number
@@ -109,9 +109,9 @@ function findNearestChild(
 function besideChild(
   event: ILocateEvent,
   { node, index, rect, distance, top, bottom }: NearestChild,
-  edge: IPublicTypeRect,
+  edge: Rect,
   container: INode,
-): Pick<IPublicTypeLocationChildrenDetail, 'index' | 'near'> {
+): Pick<LocationChildrenDetail, 'index' | 'near'> {
   const point = event as CanvasPoint
   const element = getRectTarget(rect)
   const row = !!element && isRowContainer(element.parentElement!)
@@ -167,7 +167,7 @@ export function findDropContainer(
     }
   }
 
-  let instance: IPublicTypeComponentInstance | null
+  let instance: ComponentInstance | null
   if (!below?.node)
     instance = (container && instances.of(container)?.[0]) ?? null
   else if (below.node === container) instance = below.instance
@@ -199,7 +199,7 @@ function accepts(
 }
 
 /** 0 for a point in the rect. */
-function distanceToRect(point: CanvasPoint, rect: IPublicTypeRect): number {
+function distanceToRect(point: CanvasPoint, rect: Rect): number {
   const beyond = (at: number, from: number, to: number) =>
     Math.max(from - at, at - to, 0)
   return Math.hypot(
@@ -211,7 +211,7 @@ function distanceToRect(point: CanvasPoint, rect: IPublicTypeRect): number {
 /** Whether the point is nearer to the end of the rect than to its start. */
 function isNearAfter(
   { canvasX, canvasY }: CanvasPoint,
-  rect: IPublicTypeRect,
+  rect: Rect,
   vertical: boolean,
 ): boolean {
   const toStart = Math.abs(canvasY - rect.top)

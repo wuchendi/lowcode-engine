@@ -1,13 +1,13 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type {
+  Canvas,
+  DocumentModel,
   Events,
-  IPublicApiCanvas,
-  IPublicApiMaterial,
-  IPublicApiProject,
-  IPublicModelDocumentModel,
-  IPublicTypeRootSchema,
+  Material,
+  Project,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { message, Tabs } from 'antd'
 import React, {
   useCallback,
@@ -26,10 +26,10 @@ import type { BlockMerge, PaneCode, UnsavedCode } from './sync'
 import { mergePaneSchema, onDocumentReplaced, paneDocument } from './sync'
 
 interface CodeEditorPaneProps {
-  project: IPublicApiProject
-  canvas: IPublicApiCanvas
+  project: Project
+  canvas: Canvas
   events: Events
-  material: IPublicApiMaterial
+  material: Material
   framework: Framework
   blocks: BlockMerge
   requests: FunctionRequests
@@ -55,13 +55,13 @@ export const CodeEditorPane = ({
   const [currentTab, setCurrentTab] = useState(TAB_KEY.JS)
   const [, update] = useReducer((count: number) => count + 1, 0)
 
-  const schemaOf = (doc: IPublicModelDocumentModel) =>
-    doc.exportSchema(IPublicEnumTransformStage.Render)
-  const codeOf = (root: IPublicTypeRootSchema | undefined): PaneCode => ({
+  const schemaOf = (doc: DocumentModel) =>
+    doc.exportSchema(TransformStage.Render)
+  const codeOf = (root: RootSchema | undefined): PaneCode => ({
     js: root ? pageCode(framework, root) : '',
     css: root?.css ?? '',
   })
-  const open = (doc: IPublicModelDocumentModel) => ({
+  const open = (doc: DocumentModel) => ({
     doc,
     code: paneDocument(doc, () => codeOf(schemaOf(doc))),
   })
@@ -79,7 +79,7 @@ export const CodeEditorPane = ({
     if (doc !== project.currentDocument) return
     const latest = schemaOf(doc)
     if (!latest) return
-    let newSchema: IPublicTypeRootSchema
+    let newSchema: RootSchema
     try {
       const js = blocks.merge(
         doc.id,
@@ -123,7 +123,7 @@ export const CodeEditorPane = ({
       update()
     }
     let unwatch: (() => void) | undefined
-    const show = (doc: IPublicModelDocumentModel) => {
+    const show = (doc: DocumentModel) => {
       unwatch?.()
       unwatch = onDocumentReplaced(doc, follow)
       current.current = open(doc)

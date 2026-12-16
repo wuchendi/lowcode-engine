@@ -1,13 +1,8 @@
-import type {
-  IPublicTypeComponentMetadata,
-  IPublicTypeConfigure,
-  IPublicTypeFieldConfig,
-} from './'
+import type { ComponentMetadata, Configure, FieldConfig } from './'
 
 /**
  * @todo add docs
  */
-export interface IPublicTypeTransformedComponentMetadata
-  extends IPublicTypeComponentMetadata {
-  configure: IPublicTypeConfigure & { combined?: IPublicTypeFieldConfig[] }
+export interface TransformedComponentMetadata extends ComponentMetadata {
+  configure: Configure & { combined?: FieldConfig[] }
 }

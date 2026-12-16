@@ -1,10 +1,10 @@
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-types'
+import type { AssetsJson } from '@cdlab996/lowcode-types'
 
 /** Adds the packages and components of `incrementalAssets` to `assets`. */
 export function mergeAssets(
-  assets: IPublicTypeAssetsJson,
-  incrementalAssets: IPublicTypeAssetsJson,
-): IPublicTypeAssetsJson {
+  assets: AssetsJson,
+  incrementalAssets: AssetsJson,
+): AssetsJson {
   if (incrementalAssets.packages) {
     assets.packages = [
       ...(assets.packages || []),

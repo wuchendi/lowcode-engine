@@ -1,6 +1,6 @@
 import { createServices } from '@cdlab996/lowcode-engine-core'
 import type { Container } from '@cdlab996/lowcode-shared'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { isPlainObject } from '@cdlab996/lowcode-utils'
 import '../fixtures/window'
 import { shellModelFactory } from '../../../engine/src/shell-model-factory'
@@ -48,10 +48,7 @@ describe('Variable prop to JSExpression', () => {
   it('a propsReducer turns a variable prop value into a JSExpression', () => {
     services = createServices()
     designer = new Designer({ services, shellModelFactory })
-    designer.addPropsReducer(
-      upgradePropsReducer,
-      IPublicEnumTransformStage.Upgrade,
-    )
+    designer.addPropsReducer(upgradePropsReducer, TransformStage.Upgrade)
     project = designer.project
     doc = new DocumentModel(project, formSchema)
 

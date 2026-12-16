@@ -12,9 +12,9 @@ import {
 import { historyCommands, nodeCommands } from '@cdlab996/lowcode-plugin-command'
 import { OutlinePlugin } from '@cdlab996/lowcode-plugin-outline-pane'
 import type {
-  IPublicModelPluginContext,
-  IPublicTypeEngineOptions,
   Plugin,
+  PluginContext,
+  EngineOptions as PublicEngineOptions,
 } from '@cdlab996/lowcode-types'
 import {
   metadataDefaults,
@@ -44,13 +44,13 @@ export interface EngineOptions {
   container: HTMLElement
   /** Tells the stored layouts apart when the page has several engines */
   id?: string
-  config?: IPublicTypeEngineOptions
+  config?: PublicEngineOptions
   /** In the order their panes appear; `plugin.with(options)` for one with options */
   plugins?: Plugin[]
 }
 
 /** An engine: the APIs its plugins get too, and its life. */
-export interface Engine extends Omit<IPublicModelPluginContext, 'onDispose'> {
+export interface Engine extends Omit<PluginContext, 'onDispose'> {
   /** Starts the plugins and renders the workbench. */
   start(): Promise<void>
   /** Releases everything; to call at any time, also during `start()`. */

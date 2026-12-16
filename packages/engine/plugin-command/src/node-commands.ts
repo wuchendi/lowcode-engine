@@ -1,5 +1,5 @@
 import { definePlugin } from '@cdlab996/lowcode-engine-core'
-import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
+import type { NodeSchema } from '@cdlab996/lowcode-types'
 import { isNodeSchema } from '@cdlab996/lowcode-utils'
 
 /** `node:add`, `node:move`, `node:remove`, ... */
@@ -12,7 +12,7 @@ export const nodeCommands = definePlugin({
       description: 'Add a node to the canvas.',
       handler: (param: {
         parentNodeId: string
-        nodeSchema: IPublicTypeNodeSchema
+        nodeSchema: NodeSchema
         index: number
       }) => {
         const { parentNodeId, nodeSchema, index } = param
@@ -127,7 +127,7 @@ export const nodeCommands = definePlugin({
     command.registerCommand({
       name: 'update',
       description: 'Update a node.',
-      handler(param: { nodeId: string; nodeSchema: IPublicTypeNodeSchema }) {
+      handler(param: { nodeId: string; nodeSchema: NodeSchema }) {
         const { nodeId, nodeSchema } = param
 
         const node = project.currentDocument?.getNodeById(nodeId)

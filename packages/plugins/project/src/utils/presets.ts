@@ -1,9 +1,9 @@
 import type {
-  IPublicModelDocumentModel,
-  IPublicTypeNodeSchema,
-  IPublicTypeRootSchema,
+  DocumentModel,
+  NodeSchema,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import type { ProjectApis } from '../options'
 import { withoutIds } from './blocks'
 
@@ -29,7 +29,7 @@ export interface PresetBlock {
   /** What an insertion is called, numbered when the page uses the name. */
   name: string
   /** The nodes and the code of one insertion, under its name. */
-  build(name: string): { schema: IPublicTypeNodeSchema; code?: BlockCode }
+  build(name: string): { schema: NodeSchema; code?: BlockCode }
 }
 
 export interface BlocksOptions {
@@ -42,10 +42,10 @@ export interface BlocksOptions {
    */
   insertCode(
     engine: ProjectApis,
-    root: IPublicTypeRootSchema,
+    root: RootSchema,
     name: string,
     code: BlockCode,
-  ): IPublicTypeRootSchema
+  ): RootSchema
   /** Code of the page that is being edited and not saved yet. */
   unsavedCode?(engine: ProjectApis): string | undefined
 }
@@ -79,11 +79,7 @@ function codeOf(value: unknown, found: string[] = []): string[] {
  * starts with (a number after it makes another name), so that a block can
  * call everything it brings `<name>...`.
  */
-export function uniqueName(
-  name: string,
-  root: IPublicTypeRootSchema,
-  unsavedCode = '',
-) {
+export function uniqueName(name: string, root: RootSchema, unsavedCode = '') {
   const dataSources = (root.dataSource?.list ?? []) as { id?: string }[]
   const code = [
     root.meta?.originCode,
@@ -107,7 +103,7 @@ export interface PresetInsertion {
   name: string
   code?: BlockCode
   /** The nodes, with an id of their own on the topmost one. */
-  schema: IPublicTypeNodeSchema
+  schema: NodeSchema
   /** Writes the block's code into the page: in the history step of its nodes when called right after them. */
   writeCode(): void
 }
@@ -119,10 +115,10 @@ export interface PresetInsertion {
 export function preparePreset(
   options: BlocksOptions,
   engine: ProjectApis,
-  doc: IPublicModelDocumentModel,
+  doc: DocumentModel,
   preset: PresetBlock,
 ): PresetInsertion | null {
-  const root = doc.exportSchema(IPublicEnumTransformStage.Save)
+  const root = doc.exportSchema(TransformStage.Save)
   if (!root) return null
   const name = uniqueName(preset.name, root, options.unsavedCode?.(engine))
   const { schema, code } = preset.build(name)

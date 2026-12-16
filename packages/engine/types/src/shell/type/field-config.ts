@@ -1,14 +1,14 @@
 import type {
-  IPublicTypeDynamicSetter,
-  IPublicTypeFieldExtraProps,
-  IPublicTypeSetterType,
-  IPublicTypeTitleContent,
+  DynamicSetter,
+  FieldExtraProps,
+  SetterType,
+  TitleContent,
 } from './'
 
 /**
  * Settings panel field config
  */
-export interface IPublicTypeFieldConfig extends IPublicTypeFieldExtraProps {
+export interface FieldConfig extends FieldExtraProps {
   /**
    * Whether the config is a single field or a group
    */
@@ -23,23 +23,23 @@ export interface IPublicTypeFieldConfig extends IPublicTypeFieldExtraProps {
    * the field title
    * @default sameas .name
    */
-  title?: IPublicTypeTitleContent
+  title?: TitleContent
 
   /**
    * Setter config of a single field
    *
    * the field body contains when .type = 'field'
    */
-  setter?: IPublicTypeSetterType | IPublicTypeDynamicSetter
+  setter?: SetterType | DynamicSetter
 
   /**
    * the setting items which group body contains when .type = 'group'
    */
-  items?: IPublicTypeFieldConfig[]
+  items?: FieldConfig[]
 
   /**
    * extra props for field
    * Other config props (not part of the spec)
    */
-  extraProps?: IPublicTypeFieldExtraProps
+  extraProps?: FieldExtraProps
 }

@@ -1,11 +1,8 @@
-import type { IPublicModelNode } from '../model'
-import type {
-  IPublicTypeComponentInstance,
-  IPublicTypeLocationDetail,
-} from './'
+import type { DocumentNode } from '../model'
+import type { ComponentInstance, LocationDetail } from './'
 
-export interface IPublicTypeActiveTarget {
-  node: IPublicModelNode
-  detail?: IPublicTypeLocationDetail
-  instance?: IPublicTypeComponentInstance
+export interface ActiveTarget {
+  node: DocumentNode
+  detail?: LocationDetail
+  instance?: ComponentInstance
 }

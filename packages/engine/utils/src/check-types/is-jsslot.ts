@@ -1,7 +1,7 @@
-import type { IPublicTypeJSSlot } from '@cdlab996/lowcode-types'
+import type { JSSlot } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 
-export function isJSSlot(data: any): data is IPublicTypeJSSlot {
+export function isJSSlot(data: any): data is JSSlot {
   if (!isObject(data)) {
     return false
   }

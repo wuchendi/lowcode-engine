@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
-import type { IPublicModelSettingField } from '../model'
-import type { IPublicTypeTitleContent } from './'
+import type { SettingField } from '../model'
+import type { TitleContent } from './'
 
 /** The kinds of values in a schema */
 export type SetterValueType =
@@ -26,7 +26,7 @@ export interface SetterProps<T = unknown> {
   defaultValue?: unknown
   /** Writes the value; `undefined` removes it */
   onChange(value: T | undefined): void
-  field: IPublicModelSettingField
+  field: SettingField
   /** The field is that of several nodes, with different values */
   mixed?: boolean
   /** Little room: in the row of a list, or in a cell of such a row */
@@ -42,7 +42,7 @@ export interface Setter<T = any, P extends object = any> {
   name: string
   component: ComponentType<SetterProps<T> & P>
   /** Shown where the user can switch between setters, the name if not given */
-  title?: IPublicTypeTitleContent
+  title?: TitleContent
   /** Props that the meta need not give */
   defaultProps?: Partial<SetterProps<T> & P>
   /** What it can show and write; anything but expressions if not given */
@@ -53,9 +53,9 @@ export interface Setter<T = any, P extends object = any> {
    */
   accepts?(value: unknown, props: Partial<P>): boolean
   /** For a field without a value, when the user switches to this setter */
-  initialValue?: T | ((field: IPublicModelSettingField, value?: unknown) => T)
+  initialValue?: T | ((field: SettingField, value?: unknown) => T)
   /** Offered for props whose meta lists no setters */
   recommend?: boolean
   /** Opens a dialog that takes the place of the component when switched to */
-  open?(field: IPublicModelSettingField): void
+  open?(field: SettingField): void
 }

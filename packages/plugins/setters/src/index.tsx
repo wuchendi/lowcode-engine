@@ -1,5 +1,5 @@
 import { definePlugin } from '@cdlab996/lowcode-engine'
-import type { IPublicModelPluginContext, Setter } from '@cdlab996/lowcode-types'
+import type { PluginContext, Setter } from '@cdlab996/lowcode-types'
 import './events'
 import EventBindDialog from './plugin/plugin-event-bind-dialog'
 import VariableBindDialog from './plugin/plugin-variable-bind-dialog'
@@ -33,7 +33,7 @@ import TitleSetter from './setter/title-setter'
 import variableSetter from './setter/variable-setter'
 
 /** In the order a switch without a list of setters offers and tries them */
-const createSetters = ({ events }: IPublicModelPluginContext): Setter[] => [
+const createSetters = ({ events }: PluginContext): Setter[] => [
   StringSetter,
   NumberSetter,
   BoolSetter,

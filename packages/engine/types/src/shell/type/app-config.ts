@@ -1,18 +1,18 @@
-export interface IPublicTypeAppConfig {
+export interface AppConfig {
   sdkVersion?: string
   historyMode?: string
   targetRootID?: string
-  layout?: IPublicTypeLayout
-  theme?: IPublicTypeTheme
+  layout?: Layout
+  theme?: Theme
 }
 
-interface IPublicTypeTheme {
+interface Theme {
   package: string
   version: string
   primary: string
 }
 
-interface IPublicTypeLayout {
+interface Layout {
   componentName?: string
   props?: Record<string, any>
 }

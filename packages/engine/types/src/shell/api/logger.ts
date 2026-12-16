@@ -4,7 +4,7 @@ export interface ILoggerOptions {
   bizName?: string
 }
 
-export interface IPublicApiLogger {
+export interface Logger {
   /**
    * debug info
    */

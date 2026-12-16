@@ -1,8 +1,8 @@
 import type {
-  IPublicTypeCompositeValue,
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypeRootSchema,
+  CompositeValue,
+  NodeData,
+  NodeSchema,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
 import { isJSSlot, isNodeSchema } from '@cdlab996/lowcode-utils'
 import type { IDocumentModel } from './document-model'
@@ -36,7 +36,7 @@ export function same(a: unknown, b: unknown): boolean {
 /** A target children list: kept nodes, and schemas to create */
 interface ListPlan {
   children: INode['children'] & {}
-  entries: (INode | IPublicTypeNodeData)[]
+  entries: (INode | NodeData)[]
 }
 
 class Fallback extends Error {}
@@ -63,7 +63,7 @@ function ids(data: unknown, out: string[]) {
  */
 export function applySnapshot(
   doc: IDocumentModel,
-  target: IPublicTypeRootSchema,
+  target: RootSchema,
 ): boolean {
   const root = doc.rootNode
   if (
@@ -80,19 +80,17 @@ export function applySnapshot(
 
   const diffList = (owner: INode, cur: unknown, next: unknown) => {
     if (cur === next) return
-    const curList = (cur ?? []) as IPublicTypeNodeSchema[]
-    const nextList = (next ?? []) as IPublicTypeNodeData[]
+    const curList = (cur ?? []) as NodeSchema[]
+    const nextList = (next ?? []) as NodeData[]
     const entries = nextList.map((item) => {
       const id = isNodeSchema(item) ? item.id : undefined
       const node = id ? doc.getNode(id) : null
       if (!node) return item
-      if (
-        node.componentName !== (item as IPublicTypeNodeSchema).componentName
-      ) {
+      if (node.componentName !== (item as NodeSchema).componentName) {
         throw new Fallback()
       }
       kept.add(node)
-      diffNode(node, node.snapshot, item as IPublicTypeNodeSchema)
+      diffNode(node, node.snapshot, item as NodeSchema)
       return node
     })
     const reordered =
@@ -103,11 +101,7 @@ export function applySnapshot(
     }
   }
 
-  const diffNode = (
-    node: INode,
-    cur: IPublicTypeNodeSchema,
-    next: IPublicTypeNodeSchema,
-  ) => {
+  const diffNode = (node: INode, cur: NodeSchema, next: NodeSchema) => {
     if (cur === next) return
     if (node.isLeaf()) {
       if (!same(cur.children, next.children))
@@ -218,7 +212,7 @@ function findProp(node: INode, key: string) {
   return node.props.filter((p) => p.key === key)[0]
 }
 
-function setProp(node: INode, key: string, value: IPublicTypeCompositeValue) {
+function setProp(node: INode, key: string, value: CompositeValue) {
   if (value === undefined) {
     node.props.deleteKey(key)
   } else {

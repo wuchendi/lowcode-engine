@@ -1,4 +1,4 @@
-import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
+import type { ProjectSchema } from '@cdlab996/lowcode-types'
 import type { MaterialPackage } from '../src'
 
 export const packages: MaterialPackage[] = [
@@ -181,4 +181,4 @@ export const project = {
       children: [{ componentName: 'span', id: 'card-text', children: 'card' }],
     },
   ],
-} as unknown as IPublicTypeProjectSchema
+} as unknown as ProjectSchema

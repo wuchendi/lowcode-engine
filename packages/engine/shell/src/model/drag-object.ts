@@ -1,22 +1,20 @@
 import type {
-  IPublicModelDragObject as InnerDragObject,
-  IPublicModelDragObject,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeNodeSchema,
+  DraggedObject,
+  DragNodeDataObject,
+  DraggedObject as InnerDragObject,
+  NodeSchema,
 } from '@cdlab996/lowcode-types'
 import { dragObjectSymbol } from '../symbols'
 import { Node } from './node'
 
-export class DragObject implements IPublicModelDragObject {
+export class DragObject implements DraggedObject {
   private readonly [dragObjectSymbol]: InnerDragObject
 
   constructor(dragObject: InnerDragObject) {
     this[dragObjectSymbol] = dragObject
   }
 
-  static create(
-    dragObject: InnerDragObject | null,
-  ): IPublicModelDragObject | null {
+  static create(dragObject: InnerDragObject | null): DraggedObject | null {
     if (!dragObject) {
       return null
     }
@@ -35,7 +33,7 @@ export class DragObject implements IPublicModelDragObject {
     return nodes.map(Node.create)
   }
 
-  get data(): IPublicTypeNodeSchema | IPublicTypeNodeSchema[] {
-    return (this[dragObjectSymbol] as IPublicTypeDragNodeDataObject).data
+  get data(): NodeSchema | NodeSchema[] {
+    return (this[dragObjectSymbol] as DragNodeDataObject).data
   }
 }

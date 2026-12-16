@@ -1,11 +1,6 @@
-import type {
-  IPublicTypeBasicType,
-  IPublicTypePropType,
-} from '@cdlab996/lowcode-types'
+import type { BasicType, PropType } from '@cdlab996/lowcode-types'
 
-export function isBasicPropType(
-  propType: IPublicTypePropType,
-): propType is IPublicTypeBasicType {
+export function isBasicPropType(propType: PropType): propType is BasicType {
   if (!propType) {
     return false
   }

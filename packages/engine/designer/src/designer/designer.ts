@@ -7,21 +7,21 @@ import {
 import type { Container } from '@cdlab996/lowcode-shared'
 import { createToken } from '@cdlab996/lowcode-shared'
 import type {
-  IPublicEnumTransformStage,
-  IPublicModelDragObject,
-  IPublicModelLocateEvent,
-  IPublicModelScroller,
-  IPublicTypeAssetsJson,
-  IPublicTypeComponentAction,
-  IPublicTypeComponentMetadata,
-  IPublicTypeLocationData,
-  IPublicTypeNpmInfo,
-  IPublicTypeProjectSchema,
-  IPublicTypePropsList,
-  IPublicTypePropsMap,
-  IPublicTypePropsTransducer,
-  IPublicTypeScrollable,
+  AssetsJson,
+  ComponentAction,
+  ComponentMetadata,
+  DraggedObject,
   IShellModelFactory,
+  LocateEvent,
+  LocationData,
+  NpmInfo,
+  ProjectSchema,
+  PropsList,
+  PropsMap,
+  PropsTransducer,
+  Scroller as PublicScroller,
+  Scrollable,
+  TransformStage,
 } from '@cdlab996/lowcode-types'
 import {
   isDragNodeDataObject,
@@ -67,19 +67,19 @@ export interface DesignerProps {
   shellModelFactory: IShellModelFactory
   className?: string
   style?: object
-  defaultSchema?: IPublicTypeProjectSchema
+  defaultSchema?: ProjectSchema
   hotkeys?: object
   viewName?: string
   simulatorProps?: Record<string, any> | ((document: DocumentModel) => object)
   simulatorComponent?: ComponentType<any>
   dragGhostComponent?: ComponentType<{ designer: IDesigner }>
-  componentMetadatas?: IPublicTypeComponentMetadata[]
-  globalComponentActions?: IPublicTypeComponentAction[]
+  componentMetadatas?: ComponentMetadata[]
+  globalComponentActions?: ComponentAction[]
   onMount?: (designer: Designer) => void
-  onDragstart?: (e: IPublicModelLocateEvent) => void
-  onDrag?: (e: IPublicModelLocateEvent) => void
+  onDragstart?: (e: LocateEvent) => void
+  onDrag?: (e: LocateEvent) => void
   onDragend?: (
-    e: { dragObject: IPublicModelDragObject; copy: boolean },
+    e: { dragObject: DraggedObject; copy: boolean },
     loc?: DropLocation,
   ) => void
 }
@@ -113,10 +113,7 @@ export class Designer {
 
   private _dropLocation?: DropLocation
 
-  private propsReducers = new Map<
-    IPublicEnumTransformStage,
-    IPublicTypePropsTransducer[]
-  >()
+  private propsReducers = new Map<TransformStage, PropsTransducer[]>()
 
   private _lostComponentMetasMap = new Map<string, ComponentMeta>()
 
@@ -302,7 +299,7 @@ export class Designer {
   /**
    * Create the insertion location; consider moving this into dragon
    */
-  createLocation(locationData: IPublicTypeLocationData<INode>): DropLocation {
+  createLocation(locationData: LocationData<INode>): DropLocation {
     const loc = new DropLocation(locationData)
     if (
       this._dropLocation &&
@@ -331,7 +328,7 @@ export class Designer {
     this._dropLocation = undefined
   }
 
-  createScroller(scrollable: IPublicTypeScrollable): IPublicModelScroller {
+  createScroller(scrollable: Scrollable): PublicScroller {
     return new Scroller(scrollable)
   }
 
@@ -406,9 +403,7 @@ export class Designer {
     this.props = props
   }
 
-  async loadIncrementalAssets(
-    incrementalAssets: IPublicTypeAssetsJson,
-  ): Promise<void> {
+  async loadIncrementalAssets(incrementalAssets: AssetsJson): Promise<void> {
     const { components, packages } = incrementalAssets
     components && this.buildComponentMetasMap(components)
     if (packages) {
@@ -472,21 +467,19 @@ export class Designer {
     return this._projectSimulatorProps.value
   }
 
-  get schema(): IPublicTypeProjectSchema {
+  get schema(): ProjectSchema {
     return this.project.getSchema()
   }
 
-  setSchema(schema?: IPublicTypeProjectSchema) {
+  setSchema(schema?: ProjectSchema) {
     this.project.load(schema)
   }
 
-  buildComponentMetasMap(metas: IPublicTypeComponentMetadata[]) {
+  buildComponentMetasMap(metas: ComponentMetadata[]) {
     metas.forEach((data) => this.createComponentMeta(data))
   }
 
-  createComponentMeta(
-    data: IPublicTypeComponentMetadata,
-  ): IComponentMeta | null {
+  createComponentMeta(data: ComponentMetadata): IComponentMeta | null {
     const key = data.componentName
     if (!key) {
       return null
@@ -511,13 +504,13 @@ export class Designer {
     return meta
   }
 
-  getGlobalComponentActions(): IPublicTypeComponentAction[] | null {
+  getGlobalComponentActions(): ComponentAction[] | null {
     return this.props?.globalComponentActions || null
   }
 
   getComponentMeta(
     componentName: string,
-    generateMetadata?: () => IPublicTypeComponentMetadata | null,
+    generateMetadata?: () => ComponentMetadata | null,
   ): IComponentMeta {
     if (this._componentMetasMap.value.has(componentName)) {
       return this._componentMetasMap.value.get(componentName)!
@@ -560,16 +553,16 @@ export class Designer {
   })
 
   get componentsMap(): {
-    [key: string]: IPublicTypeNpmInfo | Component
+    [key: string]: NpmInfo | Component
   } {
     return this._componentsMap.value
   }
 
   transformProps(
-    props: IPublicTypePropsMap | IPublicTypePropsList,
+    props: PropsMap | PropsList,
     node: Node,
-    stage: IPublicEnumTransformStage,
-  ): IPublicTypePropsMap | IPublicTypePropsList {
+    stage: TransformStage,
+  ): PropsMap | PropsList {
     if (Array.isArray(props)) {
       // current not support, make this future
       return props
@@ -580,7 +573,7 @@ export class Designer {
       return props
     }
 
-    return reducers.reduce((xprops, reducer: IPublicTypePropsTransducer) => {
+    return reducers.reduce((xprops, reducer: PropsTransducer) => {
       try {
         return reducer(xprops, node.internalToShellNode() as any, { stage })
       } catch (e) {
@@ -591,12 +584,9 @@ export class Designer {
     }, props)
   }
 
-  addPropsReducer(
-    reducer: IPublicTypePropsTransducer,
-    stage: IPublicEnumTransformStage,
-  ) {
+  addPropsReducer(reducer: PropsTransducer, stage: TransformStage) {
     // An entry of its own, as a reducer can be registered twice
-    const entry: IPublicTypePropsTransducer = (...args) => reducer(...args)
+    const entry: PropsTransducer = (...args) => reducer(...args)
     const reducers = this.propsReducers.get(stage) ?? []
     this.propsReducers.set(stage, reducers)
     reducers.push(entry)

@@ -5,21 +5,19 @@ import {
   parseContextMenuProperties,
 } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicTypeContextMenuAction,
-  IPublicTypeContextMenuItem,
+  ContextMenuAction,
+  ContextMenuItem,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
+import { ContextMenuType } from '@cdlab996/lowcode-types'
 import type { IDesigner, INode } from './designer'
 
-type AdjustMenuLayout = (
-  actions: IPublicTypeContextMenuItem[],
-) => IPublicTypeContextMenuItem[]
+type AdjustMenuLayout = (actions: ContextMenuItem[]) => ContextMenuItem[]
 
 /** The context menu of the nodes on the canvas, and of the engine around it. */
 export class ContextMenuActions {
   /** What changes the list of items, in the order it was registered */
   private readonly changes = new Set<
-    (actions: IPublicTypeContextMenuAction[]) => IPublicTypeContextMenuAction[]
+    (actions: ContextMenuAction[]) => ContextMenuAction[]
   >()
 
   private readonly layouts = new Set<AdjustMenuLayout>()
@@ -39,13 +37,13 @@ export class ContextMenuActions {
     })
   }
 
-  get actions(): IPublicTypeContextMenuAction[] {
-    let actions: IPublicTypeContextMenuAction[] = []
+  get actions(): ContextMenuAction[] {
+    let actions: ContextMenuAction[] = []
     for (const change of this.changes) actions = change(actions)
     return actions
   }
 
-  adjustLayout(items: IPublicTypeContextMenuItem[]) {
+  adjustLayout(items: ContextMenuItem[]) {
     for (const layout of this.layouts) items = layout(items)
     return items
   }
@@ -77,10 +75,10 @@ export class ContextMenuActions {
       nodes: nodes.map((node) => shellModelFactory.createNode(node)!),
       destroy: () => close?.(),
     }
-    const menus: IPublicTypeContextMenuItem[] = parseContextMenuProperties(
-      this.actions,
-      { ...options, event },
-    )
+    const menus: ContextMenuItem[] = parseContextMenuProperties(this.actions, {
+      ...options,
+      event,
+    })
     if (!menus.length) return
     close = createContextMenu(
       parseContextMenuAsItems(this.adjustLayout(menus), options),
@@ -115,10 +113,10 @@ export class ContextMenuActions {
     )
   }
 
-  addMenuAction(action: IPublicTypeContextMenuAction) {
+  addMenuAction(action: ContextMenuAction) {
     return register(this.changes, (actions) => [
       ...actions,
-      { type: IPublicEnumContextMenuType.MENU_ITEM, ...action },
+      { type: ContextMenuType.MENU_ITEM, ...action },
     ])
   }
 

@@ -1,13 +1,13 @@
 import type { IDropLocation as InnerDropLocation } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelDropLocation,
-  IPublicModelLocateEvent,
-  IPublicTypeLocationDetail,
+  LocateEvent,
+  LocationDetail,
+  DropLocation as PublicDropLocation,
 } from '@cdlab996/lowcode-types'
 import { dropLocationSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 
-export class DropLocation implements IPublicModelDropLocation {
+export class DropLocation implements PublicDropLocation {
   private readonly [dropLocationSymbol]: InnerDropLocation
 
   constructor(dropLocation: InnerDropLocation) {
@@ -16,7 +16,7 @@ export class DropLocation implements IPublicModelDropLocation {
 
   static create(
     dropLocation: InnerDropLocation | null,
-  ): IPublicModelDropLocation | null {
+  ): PublicDropLocation | null {
     if (!dropLocation) {
       return null
     }
@@ -27,15 +27,15 @@ export class DropLocation implements IPublicModelDropLocation {
     return ShellNode.create(this[dropLocationSymbol].target)
   }
 
-  get detail(): IPublicTypeLocationDetail {
+  get detail(): LocationDetail {
     return this[dropLocationSymbol].detail
   }
 
-  get event(): IPublicModelLocateEvent {
+  get event(): LocateEvent {
     return this[dropLocationSymbol].event
   }
 
-  clone(event: IPublicModelLocateEvent): IPublicModelDropLocation {
+  clone(event: LocateEvent): PublicDropLocation {
     return new DropLocation(this[dropLocationSymbol].clone(event))
   }
 }

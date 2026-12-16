@@ -1,16 +1,16 @@
-import type { IPublicTypeCustomView } from '@cdlab996/lowcode-types'
+import type { CustomView } from '@cdlab996/lowcode-types'
 import type React from 'react'
 import { isCustomView } from '../../../src/check-types/is-custom-view'
 
 describe('isCustomView', () => {
   test('should return true when obj is a valid React element', () => {
-    const obj: IPublicTypeCustomView = <div>Hello, World!</div>
+    const obj: CustomView = <div>Hello, World!</div>
     expect(isCustomView(obj)).toBe(true)
   })
 
   test('should return true when obj is a valid React component', () => {
     const MyComponent: React.FC = () => <div>Hello, World!</div>
-    const obj: IPublicTypeCustomView = MyComponent
+    const obj: CustomView = MyComponent
     expect(isCustomView(obj)).toBe(true)
   })
 
@@ -20,7 +20,7 @@ describe('isCustomView', () => {
   })
 
   test('should return false when obj is not a valid React element or component', () => {
-    const obj: IPublicTypeCustomView = 'not a valid object'
+    const obj: CustomView = 'not a valid object'
     expect(isCustomView(obj)).toBe(false)
   })
 })

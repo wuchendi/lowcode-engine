@@ -5,7 +5,7 @@ import {
 } from '@cdlab996/lowcode-engine-core'
 import { AssetType } from '@cdlab996/lowcode-protocol'
 import type { Container } from '@cdlab996/lowcode-shared'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import { CanvasController } from '../../src/canvas/controller'
 import { listenToCanvas } from '../../src/canvas/events'
@@ -262,7 +262,7 @@ describe('CanvasController', () => {
       const instance = {}
       host.instances.at = () => ({ node: doc.rootNode, instance })
       const dragObject = {
-        type: IPublicEnumDragObjectType.NodeData,
+        type: DragObjectType.NodeData,
         data: { componentName: 'Button' },
       }
       expect(host.getDropContainer({ target: {}, dragObject })).toEqual({
@@ -327,7 +327,7 @@ describe('CanvasController', () => {
       expect(
         host.locate({
           dragObject: {
-            type: IPublicEnumDragObjectType.Node,
+            type: DragObjectType.Node,
             nodes: [],
           },
         }),
@@ -338,7 +338,7 @@ describe('CanvasController', () => {
       expect(
         host.locate({
           dragObject: {
-            type: IPublicEnumDragObjectType.Node,
+            type: DragObjectType.Node,
             nodes: [doc.getNode('page')],
           },
         }),
@@ -348,7 +348,7 @@ describe('CanvasController', () => {
       expect(
         host.locate({
           dragObject: {
-            type: IPublicEnumDragObjectType.Node,
+            type: DragObjectType.Node,
             nodes: [doc.getNode('form')],
           },
         }),
@@ -357,7 +357,7 @@ describe('CanvasController', () => {
     it('locate', () => {
       host.locate({
         dragObject: {
-          type: IPublicEnumDragObjectType.Node,
+          type: DragObjectType.Node,
           nodes: [doc.getNode('page')],
         },
       })

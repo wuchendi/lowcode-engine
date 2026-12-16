@@ -24,14 +24,14 @@ import {
   Setters,
   Workbench,
 } from '@cdlab996/lowcode-shell'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import type { PluginContext } from '@cdlab996/lowcode-types'
 import {
   Workbench as InnerWorkbench,
   WorkbenchToken,
 } from '@cdlab996/lowcode-workbench'
 import { shellModelFactory } from './shell-model-factory'
 
-type Apis = Omit<IPublicModelPluginContext, 'onDispose'>
+type Apis = Omit<PluginContext, 'onDispose'>
 
 /**
  * The APIs, those of the plugin `name` if given; what is registered through
@@ -86,7 +86,7 @@ export function createEngineServices(id?: string): Container {
   )
   services.provide(
     PluginContextToken,
-    () => createApis(services) as IPublicModelPluginContext,
+    () => createApis(services) as PluginContext,
   )
   return services
 }

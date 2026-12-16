@@ -1,12 +1,11 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 import { describe, expect, it } from 'vitest'
 import { readMetas } from '../../read'
 
 const { events, notContainers, props } = readMetas(
-  import.meta.glob<{ default: IPublicTypeComponentMetadata }>(
-    '../src/lowcode/*/meta.ts',
-    { eager: true },
-  ),
+  import.meta.glob<{ default: ComponentMetadata }>('../src/lowcode/*/meta.ts', {
+    eager: true,
+  }),
 )
 
 describe('element-plus metas', () => {

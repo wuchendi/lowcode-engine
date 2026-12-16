@@ -1,15 +1,15 @@
 import type { Asset } from '@cdlab996/lowcode-protocol'
 import type { CSSProperties } from 'react'
 import type {
-  IPublicModelActiveTracker,
-  IPublicModelClipboard,
-  IPublicModelDragon,
-  IPublicModelDropLocation,
-  IPublicModelNode,
-  IPublicModelScroller,
-  IPublicModelScrollTarget,
+  ActiveTracker,
+  DocumentNode,
+  Dragon,
+  DropLocation,
+  NodeClipboard,
+  Scroller,
+  ScrollTarget,
 } from '../model'
-import type { IPublicTypeLocationData, IPublicTypeScrollable } from '../type'
+import type { LocationData, Scrollable } from '../type'
 
 /** The engine options of the same name are the defaults. */
 export interface CanvasOptions {
@@ -28,7 +28,7 @@ export interface CanvasOptions {
  * canvas - canvas API
  * @since v1.1.0
  */
-export interface IPublicApiCanvas {
+export interface Canvas {
   /** Of the canvas frame, while there is one; another one once it reloads */
   readonly window: Window | undefined
 
@@ -38,7 +38,7 @@ export interface IPublicApiCanvas {
   rerender(): void
 
   /** Scrolls to a node that is out of view. */
-  scrollToNode(node: IPublicModelNode): void
+  scrollToNode(node: DocumentNode): void
 
   /**
    * Changes some options, also before there is a canvas: `environment` has to
@@ -50,7 +50,7 @@ export interface IPublicApiCanvas {
   onReady(listener: () => void): () => void
 
   /**
-   * a Scroller is a controller that gives a view (IPublicTypeScrollable) the ability scrolling
+   * a Scroller is a controller that gives a view (Scrollable) the ability scrolling
    * to some cordination by api scrollTo.
    *
    * when a scroller is inited, will need to pass is a scrollable, which has a scrollTarget.
@@ -58,27 +58,25 @@ export interface IPublicApiCanvas {
    * move scrollTarget`s top-left corner to (options.left, options.top) that passed in.
    * @since v1.1.0
    */
-  createScroller(scrollable: IPublicTypeScrollable): IPublicModelScroller
+  createScroller(scrollable: Scrollable): Scroller
 
   /**
    * this works with Scroller, refer to createScroller`s description
    * @since v1.1.0
    */
-  createScrollTarget(shell: HTMLDivElement): IPublicModelScrollTarget
+  createScrollTarget(shell: HTMLDivElement): ScrollTarget
 
   /**
    * create a drop location for document, drop location describes a location in document
    * @since v1.1.0
    */
-  createLocation(
-    locationData: IPublicTypeLocationData,
-  ): IPublicModelDropLocation
+  createLocation(locationData: LocationData): DropLocation
 
   /**
    * get dragon instance, you can use this to obtain draging related abilities and lifecycle hooks
    * @since v1.1.0
    */
-  get dragon(): IPublicModelDragon | null
+  get dragon(): Dragon | null
 
   /**
    * get activeTracker instance, which is a singleton running in engine.
@@ -86,7 +84,7 @@ export interface IPublicApiCanvas {
    * focusing node/node[] changed.
    * @since v1.1.0
    */
-  get activeTracker(): IPublicModelActiveTracker | null
+  get activeTracker(): ActiveTracker | null
 
   /**
    * check if canvas is in liveEditing state
@@ -99,5 +97,5 @@ export interface IPublicApiCanvas {
    *
    * @since v1.1.0
    */
-  get clipboard(): IPublicModelClipboard
+  get clipboard(): NodeClipboard
 }

@@ -1,4 +1,4 @@
-export interface IPublicModelScrollTarget {
+export interface ScrollTarget {
   get left(): number
   get top(): number
   scrollTo(options: { left?: number; top?: number }): void

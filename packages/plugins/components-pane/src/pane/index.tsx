@@ -1,6 +1,6 @@
 import { SearchOutlined } from '@ant-design/icons'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import type { PluginContext } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { Empty, Input, Tabs } from 'antd'
 import debounce from 'lodash.debounce'
 import React from 'react'
@@ -18,7 +18,7 @@ import transform, { i18n, t } from '../utils/transform'
 import '../index.css'
 
 interface ComponentPaneProps {
-  pluginContext: IPublicModelPluginContext
+  pluginContext: PluginContext
 }
 
 interface ComponentPaneState {
@@ -170,7 +170,7 @@ export default class ComponentPane extends React.Component<
       }
 
       return {
-        type: IPublicEnumDragObjectType.NodeData,
+        type: DragObjectType.NodeData,
         data: this.store.getSnippetById(id) as never,
       }
     })

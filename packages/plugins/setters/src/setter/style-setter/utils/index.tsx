@@ -1,14 +1,8 @@
-import type {
-  IPublicModelNode,
-  IPublicModelSettingField,
-} from '@cdlab996/lowcode-types'
+import type { DocumentNode, SettingField } from '@cdlab996/lowcode-types'
 import { toCSS, toJSON } from 'cssjson'
 import type { StyleData } from './types'
 
-function getComputePropertyValue(
-  node: IPublicModelNode | null,
-  property: string,
-) {
+function getComputePropertyValue(node: DocumentNode | null, property: string) {
   const nativeNode = node?.getDOMNode()
   if (!nativeNode) return null
   try {
@@ -25,7 +19,7 @@ function getComputePropertyValue(
  * @param property
  */
 export function getPlaceholderPropertyValue(
-  field: IPublicModelSettingField,
+  field: SettingField,
   property: string,
 ) {
   const propertyValue = getComputePropertyValue(field.node, toLine(property))

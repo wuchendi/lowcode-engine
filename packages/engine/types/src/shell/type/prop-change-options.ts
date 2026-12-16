@@ -1,8 +1,8 @@
-import type { IPublicModelNode, IPublicModelProp } from '../model'
+import type { DocumentNode, Prop } from '../model'
 
-export interface IPublicTypePropChangeOptions<Node = IPublicModelNode> {
+export interface PropChangeOptions<Node = DocumentNode> {
   key?: string | number
-  prop?: IPublicModelProp
+  prop?: Prop
   node: Node
   newValue: any
   oldValue: any

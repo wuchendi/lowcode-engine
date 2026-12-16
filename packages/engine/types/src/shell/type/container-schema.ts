@@ -1,16 +1,16 @@
 import type { InterpretDataSource as DataSource } from '@cdlab996/lowcode-protocol'
 import type {
-  IPublicTypeCompositeObject,
-  IPublicTypeCompositeValue,
-  IPublicTypeJSExpression,
-  IPublicTypeJSFunction,
-  IPublicTypeNodeSchema,
+  CompositeObject,
+  CompositeValue,
+  JSExpression,
+  JSFunction,
+  NodeSchema,
 } from './'
 
 /**
  * Container schema
  */
-export interface IPublicTypeContainerSchema extends IPublicTypeNodeSchema {
+export interface ContainerSchema extends NodeSchema {
   /**
    * 'Block' | 'Page' | 'Component';
    */
@@ -27,27 +27,27 @@ export interface IPublicTypeContainerSchema extends IPublicTypeNodeSchema {
    * Initial container state
    */
   state?: {
-    [key: string]: IPublicTypeCompositeValue
+    [key: string]: CompositeValue
   }
   /**
    * Custom methods
    */
   methods?: {
-    [key: string]: IPublicTypeJSExpression | IPublicTypeJSFunction
+    [key: string]: JSExpression | JSFunction
   }
   /**
    * Values derived from the state, read as `this.<name>`
    */
   computed?: {
-    [key: string]: IPublicTypeJSFunction
+    [key: string]: JSFunction
   }
   /**
    * Callbacks of changes: `source` is a getter, `handler` gets the value
    * and the old value
    */
   watch?: Array<{
-    source: IPublicTypeJSFunction
-    handler: IPublicTypeJSFunction
+    source: JSFunction
+    handler: JSFunction
     deep?: boolean
     immediate?: boolean
   }>
@@ -56,7 +56,7 @@ export interface IPublicTypeContainerSchema extends IPublicTypeNodeSchema {
    */
   lifeCycles?: {
     // @todo the lifecycle object should become a closed set
-    [key: string]: IPublicTypeJSExpression | IPublicTypeJSFunction
+    [key: string]: JSExpression | JSFunction
   }
   /**
    * Styles
@@ -69,5 +69,5 @@ export interface IPublicTypeContainerSchema extends IPublicTypeNodeSchema {
   /**
    * Default props of the low-code business component
    */
-  defaultProps?: IPublicTypeCompositeObject
+  defaultProps?: CompositeObject
 }

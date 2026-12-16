@@ -1,41 +1,41 @@
 import type { ComponentType } from 'react'
-import type { IPublicModelComponentMeta } from '../model'
+import type { ComponentMeta } from '../model'
 import type {
-  IPublicTypeAssetsJson,
-  IPublicTypeComponentAction,
-  IPublicTypeContextMenuAction,
-  IPublicTypeContextMenuItem,
-  IPublicTypeDisposable,
-  IPublicTypeMetadataTransducer,
-  IPublicTypeNpmInfo,
+  AssetsJson,
+  ComponentAction,
+  ContextMenuAction,
+  ContextMenuItem,
+  Dispose,
+  MetadataTransducer,
+  NpmInfo,
 } from '../type'
 
-export interface IPublicApiMaterial {
+export interface Material {
   /**
    * get map of components
    */
   get componentsMap(): {
-    [key: string]: IPublicTypeNpmInfo | ComponentType<any> | object
+    [key: string]: NpmInfo | ComponentType<any> | object
   }
 
   /**
    * set data for Assets
    * @returns void
    */
-  setAssets(assets: IPublicTypeAssetsJson): Promise<void>
+  setAssets(assets: AssetsJson): Promise<void>
 
   /**
    * get AssetsJson data
-   * @returns IPublicTypeAssetsJson
+   * @returns AssetsJson
    */
-  getAssets(): IPublicTypeAssetsJson | undefined
+  getAssets(): AssetsJson | undefined
 
   /**
    * load Assets incrementally, and will merge this with exiting assets
    * @param incrementalAssets
    * @returns
    */
-  loadIncrementalAssets(incrementalAssets: IPublicTypeAssetsJson): void
+  loadIncrementalAssets(incrementalAssets: AssetsJson): void
 
   /**
    * register transducer to process component meta, which will be
@@ -44,21 +44,21 @@ export interface IPublicApiMaterial {
    * @param level
    */
   registerMetadataTransducer(
-    transducer: IPublicTypeMetadataTransducer,
+    transducer: MetadataTransducer,
     level?: number,
-  ): IPublicTypeDisposable
+  ): Dispose
 
   /**
    * get component meta by component name
    * @param componentName
    * @returns
    */
-  getComponentMeta(componentName: string): IPublicModelComponentMeta | null
+  getComponentMeta(componentName: string): ComponentMeta | null
 
   /**
    * get map of all component metas
    */
-  getComponentMetasMap(): Map<string, IPublicModelComponentMeta>
+  getComponentMetasMap(): Map<string, ComponentMeta>
 
   /**
    * add an action button in canvas context menu area
@@ -73,15 +73,13 @@ export interface IPublicApiMaterial {
    * })
    * ```
    */
-  addBuiltinComponentAction(
-    action: IPublicTypeComponentAction,
-  ): IPublicTypeDisposable
+  addBuiltinComponentAction(action: ComponentAction): Dispose
 
   /**
    * remove a builtin action button from canvas context menu area
    * @param name
    */
-  removeBuiltinComponentAction(name: string): IPublicTypeDisposable
+  removeBuiltinComponentAction(name: string): Dispose
 
   /**
    * modify a builtin action button in canvas context menu area
@@ -90,14 +88,14 @@ export interface IPublicApiMaterial {
    */
   modifyBuiltinComponentAction(
     actionName: string,
-    handle: (action: IPublicTypeComponentAction) => void,
-  ): IPublicTypeDisposable
+    handle: (action: ComponentAction) => void,
+  ): Dispose
 
   /**
    * add callback for assets changed event
    * @param fn
    */
-  onChangeAssets(fn: () => void): IPublicTypeDisposable
+  onChangeAssets(fn: () => void): Dispose
 
   /**
    * Refresh componentMetasMap, which rebuilds the components in the simulator
@@ -109,21 +107,19 @@ export interface IPublicApiMaterial {
    * Add a context menu item
    * @param action
    */
-  addContextMenuOption(
-    action: IPublicTypeContextMenuAction,
-  ): IPublicTypeDisposable
+  addContextMenuOption(action: ContextMenuAction): Dispose
 
   /**
    * Remove a specific context menu item
    * @param name
    */
-  removeContextMenuOption(name: string): IPublicTypeDisposable
+  removeContextMenuOption(name: string): Dispose
 
   /**
    * Adjust the context menu layout
    * @param actions
    */
   adjustContextMenuLayout(
-    fn: (actions: IPublicTypeContextMenuItem[]) => IPublicTypeContextMenuItem[],
-  ): IPublicTypeDisposable
+    fn: (actions: ContextMenuItem[]) => ContextMenuItem[],
+  ): Dispose
 }

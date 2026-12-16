@@ -1,17 +1,17 @@
-import type { IPublicTypeDragNodeDataObject } from '@cdlab996/lowcode-types'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import type { DragNodeDataObject } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { isDragNodeDataObject } from '../../../src/check-types/is-drag-node-data-object'
 
 describe('isDragNodeDataObject', () => {
-  test('should return true for valid IPublicTypeDragNodeDataObject', () => {
-    const obj: IPublicTypeDragNodeDataObject = {
-      type: IPublicEnumDragObjectType.NodeData,
+  test('should return true for valid DragNodeDataObject', () => {
+    const obj: DragNodeDataObject = {
+      type: DragObjectType.NodeData,
     }
 
     expect(isDragNodeDataObject(obj)).toBe(true)
   })
 
-  test('should return false for invalid IPublicTypeDragNodeDataObject', () => {
+  test('should return false for invalid DragNodeDataObject', () => {
     const obj: any = {
       type: 'InvalidType',
     }

@@ -1,4 +1,4 @@
-import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
+import type { ProjectSchema } from '@cdlab996/lowcode-types'
 import type { ComponentsMapItem } from './components'
 import type { RootSchema } from './script'
 import type { MaterialPackage } from './types'
@@ -12,7 +12,7 @@ export type Root = RootSchema & {
 
 /** What the project writer of a framework gets from `generateProject`. */
 export interface FrameworkInput {
-  schema: IPublicTypeProjectSchema
+  schema: ProjectSchema
   roots: Root[]
   /** File name of each root (`src/pages/<name>`, `src/components/<name>`). */
   fileNames: string[]

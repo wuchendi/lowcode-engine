@@ -1,12 +1,12 @@
 import type {
-  IPublicTypeLowCodeComponent,
-  IPublicTypeProCodeComponent,
+  LowCodeComponent,
+  ProCodeComponent,
 } from '@cdlab996/lowcode-types'
 import { isLowCodeComponentType } from '../../../src/check-types/is-lowcode-component-type'
 
 describe('isLowCodeComponentType', () => {
   test('should return true for a low code component type', () => {
-    const desc: IPublicTypeLowCodeComponent = {
+    const desc: LowCodeComponent = {
       // create a valid low code component description
     }
 
@@ -14,7 +14,7 @@ describe('isLowCodeComponentType', () => {
   })
 
   test('should return false for a pro code component type', () => {
-    const desc: IPublicTypeProCodeComponent = {
+    const desc: ProCodeComponent = {
       // create a valid pro code component description
       package: 'pro-code',
     }

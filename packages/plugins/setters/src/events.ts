@@ -1,4 +1,4 @@
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import type { SettingField } from '@cdlab996/lowcode-types'
 
 /** A function to bind, chosen in the dialog. */
 export interface EventBinding {
@@ -18,6 +18,6 @@ declare module '@cdlab996/lowcode-types' {
     /** Opens the dialog that binds a method of the page */
     'eventBindDialog:open': EventBinding
     /** Opens the dialog that binds the prop of a field to a variable */
-    'variableBindDialog:open': { field: IPublicModelSettingField }
+    'variableBindDialog:open': { field: SettingField }
   }
 }

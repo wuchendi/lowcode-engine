@@ -1,9 +1,5 @@
 import type { Disposables } from '@cdlab996/lowcode-shared'
-import type {
-  EngineEvents,
-  Events,
-  IPublicTypeDisposable,
-} from '@cdlab996/lowcode-types'
+import type { Dispose, EngineEvents, Events } from '@cdlab996/lowcode-types'
 import type { EventBus } from './event-bus'
 
 /** The events of the engine for one plugin; its listeners go with it. */
@@ -16,7 +12,7 @@ export class PluginEvents implements Events {
   on<Name extends keyof EngineEvents>(
     name: Name,
     listener: (data: EngineEvents[Name]) => void,
-  ): IPublicTypeDisposable {
+  ): Dispose {
     const off = this.bus.on(name, listener)
     return this.disposables?.add(off) ?? off
   }

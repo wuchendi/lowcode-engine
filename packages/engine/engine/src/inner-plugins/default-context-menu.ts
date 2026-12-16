@@ -1,27 +1,27 @@
 import { definePlugin, intl as utilsIntl } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelNode,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeNodeSchema,
+  DocumentNode,
+  DragNodeDataObject,
+  NodeSchema,
 } from '@cdlab996/lowcode-types'
 import {
-  IPublicEnumContextMenuType,
-  IPublicEnumDragObjectType,
-  IPublicEnumTransformStage,
+  ContextMenuType,
+  DragObjectType,
+  TransformStage,
 } from '@cdlab996/lowcode-types'
 import { isProjectSchema } from '@cdlab996/lowcode-utils'
 import { message } from 'antd'
 import { intl } from '../locale'
 
-function getNodesSchema(nodes: IPublicModelNode[]) {
+function getNodesSchema(nodes: DocumentNode[]) {
   const componentsTree = nodes.map((node) =>
-    node?.exportSchema(IPublicEnumTransformStage.Clone),
+    node?.exportSchema(TransformStage.Clone),
   )
   const data = { type: 'nodeSchema', componentsMap: {}, componentsTree }
   return data
 }
 
-async function getClipboardText(): Promise<IPublicTypeNodeSchema[]> {
+async function getClipboardText(): Promise<NodeSchema[]> {
   return new Promise((resolve, reject) => {
     // Read the clipboard via the Clipboard API
     navigator.clipboard.readText().then(
@@ -61,7 +61,7 @@ export const defaultContextMenu = definePlugin({
       items: [
         {
           name: 'nodeTree',
-          type: IPublicEnumContextMenuType.NODE_TREE,
+          type: ContextMenuType.NODE_TREE,
         },
       ],
     })
@@ -134,15 +134,13 @@ export const defaultContextMenu = definePlugin({
             return
           }
           if (parent) {
-            let canAddNodes = nodeSchema.filter(
-              (nodeSchema: IPublicTypeNodeSchema) => {
-                const dragNodeObject: IPublicTypeDragNodeDataObject = {
-                  type: IPublicEnumDragObjectType.NodeData,
-                  data: nodeSchema,
-                }
-                return doc?.checkNesting(parent, dragNodeObject)
-              },
-            )
+            let canAddNodes = nodeSchema.filter((nodeSchema: NodeSchema) => {
+              const dragNodeObject: DragNodeDataObject = {
+                type: DragObjectType.NodeData,
+                data: nodeSchema,
+              }
+              return doc?.checkNesting(parent, dragNodeObject)
+            })
             if (canAddNodes.length === 0) {
               message.error(
                 intl('CannotPlaceInside', {
@@ -156,7 +154,7 @@ export const defaultContextMenu = definePlugin({
               )
               return
             }
-            const nodes: IPublicModelNode[] = []
+            const nodes: DocumentNode[] = []
             canAddNodes.forEach((schema, schemaIndex) => {
               const node = doc?.insertNode(
                 parent,
@@ -198,15 +196,13 @@ export const defaultContextMenu = definePlugin({
           if (nodeSchema.length === 0) {
             return
           }
-          let canAddNodes = nodeSchema.filter(
-            (nodeSchema: IPublicTypeNodeSchema) => {
-              const dragNodeObject: IPublicTypeDragNodeDataObject = {
-                type: IPublicEnumDragObjectType.NodeData,
-                data: nodeSchema,
-              }
-              return doc?.checkNesting(node, dragNodeObject)
-            },
-          )
+          let canAddNodes = nodeSchema.filter((nodeSchema: NodeSchema) => {
+            const dragNodeObject: DragNodeDataObject = {
+              type: DragObjectType.NodeData,
+              data: nodeSchema,
+            }
+            return doc?.checkNesting(node, dragNodeObject)
+          })
           if (canAddNodes.length === 0) {
             message.error(
               intl('CannotPlaceInside', {
@@ -219,7 +215,7 @@ export const defaultContextMenu = definePlugin({
             return
           }
 
-          const nodes: IPublicModelNode[] = []
+          const nodes: DocumentNode[] = []
           nodeSchema.forEach((schema, schemaIndex) => {
             const newNode = doc?.insertNode(
               node,

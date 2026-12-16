@@ -1,7 +1,4 @@
-import type {
-  IPublicTypeJSExpression,
-  IPublicTypeJSFunction,
-} from '@cdlab996/lowcode-types'
+import type { JSExpression, JSFunction } from '@cdlab996/lowcode-types'
 import type MagicString from 'magic-string'
 
 export function getPropName(propKey: any) {
@@ -12,10 +9,7 @@ export function getPropName(propKey: any) {
   }
 }
 
-export function parseFunction(
-  s: MagicString,
-  node: any,
-): IPublicTypeJSFunction {
+export function parseFunction(s: MagicString, node: any): JSFunction {
   const code = s.slice(node.start, node.end)
   let prefix = ''
   if (node.async) {
@@ -30,10 +24,7 @@ export function parseFunction(
   }
 }
 
-export function parseExpression(
-  s: MagicString,
-  node: any,
-): IPublicTypeJSExpression {
+export function parseExpression(s: MagicString, node: any): JSExpression {
   return {
     type: 'JSExpression',
     value: s.slice(node.start, node.end),

@@ -1,5 +1,5 @@
-import type { IPublicTypeTransformedComponentMetadata } from './'
+import type { TransformedComponentMetadata } from './'
 
-export type IPublicTypeMetadataTransducer = (
-  prev: IPublicTypeTransformedComponentMetadata,
-) => IPublicTypeTransformedComponentMetadata
+export type MetadataTransducer = (
+  prev: TransformedComponentMetadata,
+) => TransformedComponentMetadata

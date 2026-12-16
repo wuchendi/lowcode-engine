@@ -2,22 +2,22 @@ import type { IDesigner } from '@cdlab996/lowcode-designer'
 import { AssetsToken } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
-  IPublicApiMaterial,
-  IPublicModelComponentMeta,
-  IPublicTypeAssetsJson,
-  IPublicTypeComponentAction,
-  IPublicTypeComponentMetadata,
-  IPublicTypeContextMenuAction,
-  IPublicTypeContextMenuItem,
-  IPublicTypeDisposable,
-  IPublicTypeMetadataTransducer,
-  IPublicTypeNpmInfo,
+  AssetsJson,
+  ComponentAction,
+  ComponentMetadata,
+  ContextMenuAction,
+  ContextMenuItem,
+  Dispose,
+  MetadataTransducer,
+  NpmInfo,
+  ComponentMeta as PublicComponentMeta,
+  Material as PublicMaterial,
 } from '@cdlab996/lowcode-types'
 import type { ComponentType } from 'react'
 import { ComponentMeta as ShellComponentMeta } from '../model'
 import { designerSymbol } from '../symbols'
 
-export class Material implements IPublicApiMaterial {
+export class Material implements PublicMaterial {
   private readonly [designerSymbol]: IDesigner
 
   constructor(
@@ -27,7 +27,7 @@ export class Material implements IPublicApiMaterial {
     this[designerSymbol] = designer
   }
 
-  private own(release: IPublicTypeDisposable): IPublicTypeDisposable {
+  private own(release: Dispose): Dispose {
     return this.disposables?.add(release) ?? release
   }
 
@@ -39,7 +39,7 @@ export class Material implements IPublicApiMaterial {
    * Get the component map
    */
   get componentsMap(): {
-    [key: string]: IPublicTypeNpmInfo | ComponentType<any> | object
+    [key: string]: NpmInfo | ComponentType<any> | object
   } {
     return this[designerSymbol].componentsMap
   }
@@ -49,7 +49,7 @@ export class Material implements IPublicApiMaterial {
    * @param assets
    * @returns
    */
-  async setAssets(assets: IPublicTypeAssetsJson) {
+  async setAssets(assets: AssetsJson) {
     await this.assets.set(assets)
   }
 
@@ -57,7 +57,7 @@ export class Material implements IPublicApiMaterial {
    * Get the assets
    * @returns
    */
-  getAssets(): IPublicTypeAssetsJson | undefined {
+  getAssets(): AssetsJson | undefined {
     return this.assets.value
   }
 
@@ -66,7 +66,7 @@ export class Material implements IPublicApiMaterial {
    * @param incrementalAssets
    * @returns
    */
-  loadIncrementalAssets(incrementalAssets: IPublicTypeAssetsJson) {
+  loadIncrementalAssets(incrementalAssets: AssetsJson) {
     return this[designerSymbol].loadIncrementalAssets(incrementalAssets)
   }
 
@@ -76,7 +76,7 @@ export class Material implements IPublicApiMaterial {
    * @param level
    */
   registerMetadataTransducer = (
-    transducer: IPublicTypeMetadataTransducer,
+    transducer: MetadataTransducer,
     level?: number,
   ) => {
     return this.own(
@@ -92,7 +92,7 @@ export class Material implements IPublicApiMaterial {
    * @param componentName
    * @returns
    */
-  getComponentMeta(componentName: string): IPublicModelComponentMeta | null {
+  getComponentMeta(componentName: string): PublicComponentMeta | null {
     const innerMeta = this[designerSymbol].getComponentMeta(componentName)
     return ShellComponentMeta.create(innerMeta)
   }
@@ -102,7 +102,7 @@ export class Material implements IPublicApiMaterial {
    * @param metadata
    * @returns
    */
-  createComponentMeta(metadata: IPublicTypeComponentMetadata) {
+  createComponentMeta(metadata: ComponentMetadata) {
     return ShellComponentMeta.create(
       this[designerSymbol].createComponentMeta(metadata),
     )
@@ -112,8 +112,8 @@ export class Material implements IPublicApiMaterial {
    * Get all registered component metadata
    * @returns
    */
-  getComponentMetasMap(): Map<string, IPublicModelComponentMeta> {
-    const map = new Map<string, IPublicModelComponentMeta>()
+  getComponentMetasMap(): Map<string, PublicComponentMeta> {
+    const map = new Map<string, PublicComponentMeta>()
     const originalMap = this[designerSymbol].getComponentMetasMap()
     for (let componentName of originalMap.keys()) {
       map.set(componentName, this.getComponentMeta(componentName)!)
@@ -125,7 +125,7 @@ export class Material implements IPublicApiMaterial {
    * Add an extra action to the designer auxiliary layer
    * @param action
    */
-  addBuiltinComponentAction = (action: IPublicTypeComponentAction) => {
+  addBuiltinComponentAction = (action: ComponentAction) => {
     return this.own(
       this[designerSymbol].componentActions.addBuiltinComponentAction(action),
     )
@@ -155,7 +155,7 @@ export class Material implements IPublicApiMaterial {
    */
   modifyBuiltinComponentAction(
     actionName: string,
-    handle: (action: IPublicTypeComponentAction) => void,
+    handle: (action: ComponentAction) => void,
   ) {
     return this.own(
       this[designerSymbol].componentActions.modifyBuiltinComponentAction(
@@ -169,7 +169,7 @@ export class Material implements IPublicApiMaterial {
    * Listen to assets changes
    * @param fn
    */
-  onChangeAssets(fn: () => void): IPublicTypeDisposable {
+  onChangeAssets(fn: () => void): Dispose {
     const dispose = [
       // assets set via setAssets
       this.assets.onChange(fn),
@@ -182,7 +182,7 @@ export class Material implements IPublicApiMaterial {
     })
   }
 
-  addContextMenuOption(option: IPublicTypeContextMenuAction) {
+  addContextMenuOption(option: ContextMenuAction) {
     return this.own(
       this[designerSymbol].contextMenuActions.addMenuAction(option),
     )
@@ -195,7 +195,7 @@ export class Material implements IPublicApiMaterial {
   }
 
   adjustContextMenuLayout(
-    fn: (actions: IPublicTypeContextMenuItem[]) => IPublicTypeContextMenuItem[],
+    fn: (actions: ContextMenuItem[]) => ContextMenuItem[],
   ) {
     return this.own(
       this[designerSymbol].contextMenuActions.adjustMenuLayout(fn),

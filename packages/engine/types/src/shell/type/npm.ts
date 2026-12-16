@@ -1,6 +1,6 @@
-import type { IPublicTypeNpmInfo } from './npm-info'
+import type { NpmInfo } from './npm-info'
 
-export interface IPublicTypeLowCodeComponent {
+export interface LowCodeComponent {
   /**
    * Development mode
    */
@@ -11,7 +11,6 @@ export interface IPublicTypeLowCodeComponent {
   componentName: string
 }
 
-export type IPublicTypeProCodeComponent = IPublicTypeNpmInfo
-export type IPublicTypeComponentMap =
-  IPublicTypeProCodeComponent | IPublicTypeLowCodeComponent
-export type IPublicTypeComponentsMap = IPublicTypeComponentMap[]
+export type ProCodeComponent = NpmInfo
+export type ComponentMap = ProCodeComponent | LowCodeComponent
+export type ComponentsMap = ComponentMap[]

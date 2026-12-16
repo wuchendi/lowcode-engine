@@ -1,9 +1,9 @@
 import type {
-  IPublicApiCommand,
-  IPublicTypeCommand,
-  IPublicTypeCommandHandlerArgs,
-  IPublicTypeDisposable,
-  IPublicTypeListCommand,
+  CommandHandlerArgs,
+  Commands,
+  Dispose,
+  ListCommand,
+  Command as PublicCommand,
 } from '@cdlab996/lowcode-types'
 import type { TransactionManager } from '@cdlab996/lowcode-utils'
 
@@ -14,16 +14,13 @@ export interface ICommandOptions {
   commandScope?: string
 }
 
-export class Command implements Omit<IPublicApiCommand, 'registerCommand'> {
-  private commands: Map<string, IPublicTypeCommand> = new Map()
+export class Command implements Omit<Commands, 'registerCommand'> {
+  private commands: Map<string, PublicCommand> = new Map()
   private commandErrors: Function[] = []
 
   constructor(private readonly transactions: TransactionManager) {}
 
-  registerCommand(
-    command: IPublicTypeCommand,
-    options?: ICommandOptions,
-  ): IPublicTypeDisposable {
+  registerCommand(command: PublicCommand, options?: ICommandOptions): Dispose {
     if (!options?.commandScope) {
       throw new Error('Only a plugin can register a command.')
     }
@@ -38,7 +35,7 @@ export class Command implements Omit<IPublicApiCommand, 'registerCommand'> {
     }
   }
 
-  executeCommand(name: string, args: IPublicTypeCommandHandlerArgs): void {
+  executeCommand(name: string, args: CommandHandlerArgs): void {
     const command = this.commands.get(name)
     if (!command) {
       throw new Error(`Command '${name}' is not registered.`)
@@ -55,7 +52,7 @@ export class Command implements Omit<IPublicApiCommand, 'registerCommand'> {
   }
 
   batchExecuteCommand(
-    commands: { name: string; args: IPublicTypeCommandHandlerArgs }[],
+    commands: { name: string; args: CommandHandlerArgs }[],
   ): void {
     if (!commands || !commands.length) {
       return
@@ -67,9 +64,9 @@ export class Command implements Omit<IPublicApiCommand, 'registerCommand'> {
     })
   }
 
-  listCommands(): IPublicTypeListCommand[] {
+  listCommands(): ListCommand[] {
     return Array.from(this.commands.values()).map((d) => {
-      const result: IPublicTypeListCommand = {
+      const result: ListCommand = {
         name: d.name,
       }
 
@@ -85,9 +82,7 @@ export class Command implements Omit<IPublicApiCommand, 'registerCommand'> {
     })
   }
 
-  onCommandError(
-    callback: (name: string, error: Error) => void,
-  ): IPublicTypeDisposable {
+  onCommandError(callback: (name: string, error: Error) => void): Dispose {
     this.commandErrors.push(callback)
     return () => {
       const index = this.commandErrors.indexOf(callback)

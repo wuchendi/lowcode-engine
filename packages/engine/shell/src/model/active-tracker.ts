@@ -3,16 +3,16 @@ import type {
   IActiveTracker as InnerActiveTracker,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelActiveTracker,
-  IPublicModelNode,
-  IPublicTypeActiveTarget,
+  DocumentNode,
+  ActiveTarget as PublicActiveTarget,
+  ActiveTracker as PublicActiveTracker,
 } from '@cdlab996/lowcode-types'
 import { nodeSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 
 const activeTrackerSymbol = Symbol('activeTracker')
 
-export class ActiveTracker implements IPublicModelActiveTracker {
+export class ActiveTracker implements PublicActiveTracker {
   private readonly [activeTrackerSymbol]: InnerActiveTracker
 
   constructor(innerTracker: InnerActiveTracker) {
@@ -35,7 +35,7 @@ export class ActiveTracker implements IPublicModelActiveTracker {
     }
   }
 
-  onChange(fn: (target: IPublicTypeActiveTarget) => void): () => void {
+  onChange(fn: (target: PublicActiveTarget) => void): () => void {
     if (!fn) {
       return () => {}
     }
@@ -51,7 +51,7 @@ export class ActiveTracker implements IPublicModelActiveTracker {
     })
   }
 
-  track(node: IPublicModelNode) {
+  track(node: DocumentNode) {
     this[activeTrackerSymbol].track((node as any)[nodeSymbol])
   }
 }

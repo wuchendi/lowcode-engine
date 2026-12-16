@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { IPublicEnumContextMenuType } from '@cdlab996/lowcode-types'
+import { ContextMenuType } from '@cdlab996/lowcode-types'
 import { act, fireEvent, render } from '@testing-library/react'
 import { globalLocale } from '../src/intl'
 import {
@@ -26,7 +26,7 @@ function nodeTreeTexts(titles: unknown[]) {
     return parent
   })
   const [item] = parseContextMenuAsItems(
-    [{ type: IPublicEnumContextMenuType.NODE_TREE } as any],
+    [{ type: ContextMenuType.NODE_TREE } as any],
     { nodes: [nodes[nodes.length - 1]] },
   ) as any[]
   const { container } = render(<>{item.label}</>)

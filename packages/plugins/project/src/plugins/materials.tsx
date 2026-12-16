@@ -1,9 +1,6 @@
 import { AppstoreAddOutlined, DeleteOutlined } from '@ant-design/icons'
 import { definePlugin } from '@cdlab996/lowcode-engine'
-import type {
-  IPublicApiMaterial,
-  IPublicModelPluginContext,
-} from '@cdlab996/lowcode-types'
+import type { Material, PluginContext } from '@cdlab996/lowcode-types'
 import { Button, Input, message } from 'antd'
 import React, { useState } from 'react'
 import { i18nTitle, intl } from '../locale'
@@ -15,7 +12,7 @@ export interface ProjectMaterials {
 }
 
 /** Loads a material into the designer (components pane and canvas). */
-export async function loadMaterial(material: IPublicApiMaterial, url: string) {
+export async function loadMaterial(material: Material, url: string) {
   const assets = await fetchMaterialAssets(url)
   await material.loadIncrementalAssets(assets)
 }
@@ -25,7 +22,7 @@ export async function loadMaterial(material: IPublicApiMaterial, url: string) {
  * kept in the list.
  */
 export async function restoreMaterials(
-  material: IPublicApiMaterial,
+  material: Material,
   materials: ProjectMaterials,
   saved: string[] = [],
 ) {
@@ -44,7 +41,7 @@ function MaterialsPane({
   ctx: { material },
   materials,
 }: {
-  ctx: IPublicModelPluginContext
+  ctx: PluginContext
   materials: ProjectMaterials
 }) {
   const [list, setList] = useState(materials.urls)

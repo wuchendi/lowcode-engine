@@ -1,25 +1,23 @@
 import type { IProps as InnerProps } from '@cdlab996/lowcode-designer'
 import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelNode,
-  IPublicModelProp,
-  IPublicModelProps,
-  IPublicTypeCompositeValue,
+  CompositeValue,
+  DocumentNode,
+  Prop as PublicProp,
+  Props as PublicProps,
 } from '@cdlab996/lowcode-types'
 import { propsSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 import { Prop as ShellProp } from './prop'
 
-export class Props implements IPublicModelProps {
+export class Props implements PublicProps {
   private readonly [propsSymbol]: InnerProps
 
   constructor(props: InnerProps) {
     this[propsSymbol] = props
   }
 
-  static create(
-    props: InnerProps | undefined | null,
-  ): IPublicModelProps | null {
+  static create(props: InnerProps | undefined | null): PublicProps | null {
     if (!props) {
       return null
     }
@@ -43,7 +41,7 @@ export class Props implements IPublicModelProps {
   /**
    * The node these props belong to
    */
-  get node(): IPublicModelNode | null {
+  get node(): DocumentNode | null {
     return ShellNode.create(this[propsSymbol].getNode())
   }
 
@@ -52,7 +50,7 @@ export class Props implements IPublicModelProps {
    * @param path prop path, e.g. a / a.b / a.0
    * @returns
    */
-  getProp(path: string): IPublicModelProp | null {
+  getProp(path: string): PublicProp | null {
     return ShellProp.create(this[propsSymbol].getProp(path))
   }
 
@@ -71,7 +69,7 @@ export class Props implements IPublicModelProps {
    * @param path prop path, e.g. a / a.b / a.0
    * @returns
    */
-  getExtraProp(path: string): IPublicModelProp | null {
+  getExtraProp(path: string): PublicProp | null {
     return ShellProp.create(
       this[propsSymbol].getProp(getConvertedExtraKey(path)),
     )
@@ -93,7 +91,7 @@ export class Props implements IPublicModelProps {
    * @param value value
    * @returns
    */
-  setPropValue(path: string, value: IPublicTypeCompositeValue): void {
+  setPropValue(path: string, value: CompositeValue): void {
     return this.getProp(path)?.setValue(value)
   }
 
@@ -103,7 +101,7 @@ export class Props implements IPublicModelProps {
    * @param value value
    * @returns
    */
-  setExtraPropValue(path: string, value: IPublicTypeCompositeValue): void {
+  setExtraPropValue(path: string, value: CompositeValue): void {
     return this.getExtraProp(path)?.setValue(value)
   }
 
@@ -122,10 +120,7 @@ export class Props implements IPublicModelProps {
    * @param key
    * @returns
    */
-  add(
-    value: IPublicTypeCompositeValue,
-    key?: string | number | undefined,
-  ): any {
+  add(value: CompositeValue, key?: string | number | undefined): any {
     return this[propsSymbol].add(value, key)
   }
 }

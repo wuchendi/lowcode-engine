@@ -1,11 +1,11 @@
 import type { BlockCode } from '@cdlab996/lowcode-plugin-project'
-import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
+import type { NodeSchema } from '@cdlab996/lowcode-types'
 import type { Runtime } from '../runtime'
 
 export type Locale = 'zh-CN' | 'en-US'
 
 type Props = Record<string, unknown>
-type Schema = IPublicTypeNodeSchema
+type Schema = NodeSchema
 /** A text, an expression (`expression()`) or nodes. */
 type Content = string | object | (string | object)[]
 

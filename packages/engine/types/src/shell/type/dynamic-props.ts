@@ -1,5 +1,3 @@
-import type { IPublicModelSettingField } from '../model'
+import type { SettingField } from '../model'
 
-export type IPublicTypeDynamicProps = (
-  target: IPublicModelSettingField,
-) => Record<string, unknown>
+export type DynamicProps = (target: SettingField) => Record<string, unknown>

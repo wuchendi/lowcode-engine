@@ -1,12 +1,12 @@
 import type { ISetters } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
-  IPublicApiSetters,
-  IPublicTypeCustomView,
+  CustomView,
+  Setters as PublicSetters,
   Setter,
 } from '@cdlab996/lowcode-types'
 
-export class Setters implements IPublicApiSetters {
+export class Setters implements PublicSetters {
   constructor(
     private readonly setters: ISetters,
     private readonly disposables?: Disposables,
@@ -21,6 +21,6 @@ export class Setters implements IPublicApiSetters {
 
   getAll = () => this.setters.getAll()
 
-  render = (setter: string | IPublicTypeCustomView, props: object) =>
+  render = (setter: string | CustomView, props: object) =>
     this.setters.render(setter, props)
 }

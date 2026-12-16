@@ -1,9 +1,9 @@
-import type { IPublicTypeI18nData } from '@cdlab996/lowcode-types'
+import type { I18nData } from '@cdlab996/lowcode-types'
 import { isI18nData } from '../../../src/check-types/is-i18n-data'
 
 describe('isI18nData', () => {
   it('should return true for valid i18n data', () => {
-    const i18nData: IPublicTypeI18nData = {
+    const i18nData: I18nData = {
       type: 'i18n',
       // add any other required properties here
     }

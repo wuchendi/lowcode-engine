@@ -1,4 +1,4 @@
-export interface IPublicModelClipboard {
+export interface NodeClipboard {
   /**
    * set data to clipboard
    *

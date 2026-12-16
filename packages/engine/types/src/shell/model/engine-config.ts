@@ -1,7 +1,7 @@
-import type { IPublicTypeDisposable } from '../type'
-import type { IPublicModelPreference } from './'
+import type { Dispose } from '../type'
+import type { Preference } from './'
 
-export interface IPublicModelEngineConfig {
+export interface EngineConfig {
   /**
    * check if config has certain key configed
    * @param key
@@ -45,13 +45,13 @@ export interface IPublicModelEngineConfig {
    * @param fn
    * @returns
    */
-  onGot(key: string, fn: (data: any) => void): IPublicTypeDisposable
+  onGot(key: string, fn: (data: any) => void): Dispose
 
   /**
    * get global user preference manager, which can be use to store
    * user`s preference in user localstorage, such as a panel is pinned or not.
-   * @returns {IPublicModelPreference}
+   * @returns {Preference}
    * @since v1.1.0
    */
-  getPreference(): IPublicModelPreference
+  getPreference(): Preference
 }

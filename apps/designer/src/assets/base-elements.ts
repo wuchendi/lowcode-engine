@@ -1,4 +1,4 @@
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-types'
+import type { AssetsJson } from '@cdlab996/lowcode-types'
 
 const i18n = (zh: string, en: string) => ({
   type: 'i18n',
@@ -269,9 +269,7 @@ const baseElements = [
  * the components pane. The renderers of every runtime render them without a
  * library: native tags and the built-in `HtmlContent`.
  */
-export function withBaseElements(
-  assets: IPublicTypeAssetsJson,
-): IPublicTypeAssetsJson {
+export function withBaseElements(assets: AssetsJson): AssetsJson {
   const { components, sort } = assets
   return {
     ...assets,
@@ -281,5 +279,5 @@ export function withBaseElements(
       groupList: [GROUP, ...(sort?.groupList ?? [])],
       categoryList: [BASIC, MEDIA, ...(sort?.categoryList ?? [])],
     },
-  } as unknown as IPublicTypeAssetsJson
+  } as unknown as AssetsJson
 }

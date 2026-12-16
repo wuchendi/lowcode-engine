@@ -4,14 +4,14 @@ import type {
   INode as InnerNode,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelDetecting,
-  IPublicModelNode,
-  IPublicTypeDisposable,
+  Dispose,
+  DocumentNode,
+  Detecting as PublicDetecting,
 } from '@cdlab996/lowcode-types'
 import { detectingSymbol, documentSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 
-export class Detecting implements IPublicModelDetecting {
+export class Detecting implements PublicDetecting {
   private readonly [documentSymbol]: InnerDocumentModel
   private readonly [detectingSymbol]: InnerDetecting
 
@@ -57,9 +57,7 @@ export class Detecting implements IPublicModelDetecting {
     this[detectingSymbol].leave(this[documentSymbol])
   }
 
-  onDetectingChange(
-    fn: (node: IPublicModelNode | null) => void,
-  ): IPublicTypeDisposable {
+  onDetectingChange(fn: (node: DocumentNode | null) => void): Dispose {
     const innerFn = (innerNode: InnerNode) => {
       const shellNode = ShellNode.create(innerNode)
       fn(shellNode)

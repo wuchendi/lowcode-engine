@@ -1,15 +1,12 @@
-import type {
-  IPublicModelNode,
-  IPublicTypeDragNodeObject,
-} from '@cdlab996/lowcode-types'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import type { DocumentNode, DragNodeObject } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 
-export function isDragNodeObject<Node = IPublicModelNode>(
+export function isDragNodeObject<Node = DocumentNode>(
   obj: any,
-): obj is IPublicTypeDragNodeObject<Node> {
+): obj is DragNodeObject<Node> {
   if (!isObject(obj)) {
     return false
   }
-  return obj.type === IPublicEnumDragObjectType.Node
+  return obj.type === DragObjectType.Node
 }

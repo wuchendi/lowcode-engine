@@ -3,10 +3,10 @@ import { Designer } from '@cdlab996/lowcode-designer'
 import { createServices, PluginEvents } from '@cdlab996/lowcode-engine-core'
 import { Canvas, Node, Project, SettingField } from '@cdlab996/lowcode-shell'
 import type {
-  IPublicModelPluginContext,
-  IPublicTypeComponentMetadata,
-  IPublicTypeRootSchema,
+  ComponentMetadata,
   IShellModelFactory,
+  PluginContext,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
 import { TreeMaster } from '../src/controllers/tree-master'
 
@@ -15,7 +15,7 @@ const shellModelFactory: IShellModelFactory = {
   createSettingField: (prop: ISettingField) => SettingField.create(prop),
 }
 
-const metas: IPublicTypeComponentMetadata[] = [
+const metas: ComponentMetadata[] = [
   { componentName: 'Page', configure: { component: { isContainer: true } } },
   { componentName: 'Div', configure: { component: { isContainer: true } } },
   { componentName: 'Text', title: 'Text title' },
@@ -23,7 +23,7 @@ const metas: IPublicTypeComponentMetadata[] = [
 ]
 
 /** A designer with a project and the plugin context the outline receives. */
-export function createContext(extraMetas: IPublicTypeComponentMetadata[] = []) {
+export function createContext(extraMetas: ComponentMetadata[] = []) {
   const services = createServices()
   const designer = new Designer({ services, shellModelFactory })
   designer.buildComponentMetasMap([...metas, ...extraMetas])
@@ -32,12 +32,12 @@ export function createContext(extraMetas: IPublicTypeComponentMetadata[] = []) {
     project,
     canvas: new Canvas(designer),
     events: new PluginEvents(designer.events),
-  } as unknown as IPublicModelPluginContext
+  } as unknown as PluginContext
   return { services, designer, project, ctx }
 }
 
 /** A page: a Div with two Text children and a Card, all with ids. */
-export function pageSchema(id = 'root'): IPublicTypeRootSchema {
+export function pageSchema(id = 'root'): RootSchema {
   return {
     componentName: 'Page',
     id,
@@ -54,13 +54,13 @@ export function pageSchema(id = 'root'): IPublicTypeRootSchema {
       },
       { componentName: 'Card', id: 'card', props: {} },
     ],
-  } as IPublicTypeRootSchema
+  } as RootSchema
 }
 
 /** A tree master on a document opened from `schema`, and lookups into it. */
 export function createTree(
-  schema: IPublicTypeRootSchema = pageSchema(),
-  extraMetas: IPublicTypeComponentMetadata[] = [],
+  schema: RootSchema = pageSchema(),
+  extraMetas: ComponentMetadata[] = [],
 ) {
   const context = createContext(extraMetas)
   const doc = context.project.openDocument(schema)!

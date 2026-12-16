@@ -1,15 +1,12 @@
 import { BlockOutlined, DeleteOutlined } from '@ant-design/icons'
 import { definePlugin, intl as textOf } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicModelDocumentModel,
-  IPublicModelNode,
-  IPublicModelPluginContext,
-  IPublicTypeNodeSchema,
+  DocumentModel,
+  DocumentNode,
+  NodeSchema,
+  PluginContext,
 } from '@cdlab996/lowcode-types'
-import {
-  IPublicEnumDragObjectType,
-  IPublicEnumTransformStage,
-} from '@cdlab996/lowcode-types'
+import { DragObjectType, TransformStage } from '@cdlab996/lowcode-types'
 import { Input, Modal, message } from 'antd'
 import React, { useEffect, useRef, useState } from 'react'
 import { i18nTitle, intl } from '../locale'
@@ -29,13 +26,13 @@ const changed = () => {
 }
 
 /** The node title in the designer locale, or its component name. */
-export function defaultBlockName(node: IPublicModelNode) {
+export function defaultBlockName(node: DocumentNode) {
   const title = textOf(node.title)
   return typeof title === 'string' && title ? title : node.componentName
 }
 
 /** Asks for a name and saves the node as a block. */
-function saveAsBlock(store: BlockStore, node: IPublicModelNode) {
+function saveAsBlock(store: BlockStore, node: DocumentNode) {
   let name = defaultBlockName(node)
   // OK is disabled while the name is empty
   const dialog = Modal.confirm({
@@ -60,9 +57,7 @@ function saveAsBlock(store: BlockStore, node: IPublicModelNode) {
     onOk: () => {
       store.save(
         name.trim(),
-        node.exportSchema(
-          IPublicEnumTransformStage.Save,
-        ) as IPublicTypeNodeSchema,
+        node.exportSchema(TransformStage.Save) as NodeSchema,
       )
       changed()
       message.success(intl('BlockSaved'))
@@ -71,10 +66,7 @@ function saveAsBlock(store: BlockStore, node: IPublicModelNode) {
 }
 
 /** Inserts nodes after the selected node, or at the end of the page. */
-function insertNodes(
-  doc: IPublicModelDocumentModel,
-  schema: IPublicTypeNodeSchema,
-) {
+function insertNodes(doc: DocumentModel, schema: NodeSchema) {
   const { root } = doc
   if (!root) return null
   const selected = doc.selection.getNodes()[0]
@@ -89,8 +81,8 @@ function insertNodes(
 /** Prepares the insertion of a preset; tells the user when that fails. */
 function prepare(
   options: BlocksOptions,
-  ctx: IPublicModelPluginContext,
-  doc: IPublicModelDocumentModel,
+  ctx: PluginContext,
+  doc: DocumentModel,
   preset: PresetBlock,
 ) {
   try {
@@ -107,8 +99,8 @@ function prepare(
 
 /** Completes an insertion whose nodes are in the page. */
 function complete(
-  ctx: IPublicModelPluginContext,
-  doc: IPublicModelDocumentModel,
+  ctx: PluginContext,
+  doc: DocumentModel,
   { name, code, schema, writeCode }: PresetInsertion,
 ) {
   if (code) {
@@ -136,7 +128,7 @@ function BlocksPane({
   store,
   options,
 }: {
-  ctx: IPublicModelPluginContext
+  ctx: PluginContext
   store: BlockStore
   options?: BlocksOptions
 }) {
@@ -169,9 +161,7 @@ function BlocksPane({
       const doc = ctx.project.currentDocument
       if (options && preset && doc) dragged = prepare(options, ctx, doc, preset)
       const schema = dragged?.schema ?? block?.schema
-      return schema
-        ? { type: IPublicEnumDragObjectType.NodeData, data: schema }
-        : null
+      return schema ? { type: DragObjectType.NodeData, data: schema } : null
     })
     // The designer's own listener has dropped the nodes
     const offDragend = dragon.onDragend(() => {
@@ -289,9 +279,9 @@ export function createBlocksPlugin(
         content: {
           icon: <BlockOutlined />,
           title: i18nTitle('保存为区块', 'Save as block'),
-          action: (node: IPublicModelNode) => saveAsBlock(store, node),
+          action: (node: DocumentNode) => saveAsBlock(store, node),
         },
-        condition: (node: IPublicModelNode) => !node.isRootNode,
+        condition: (node: DocumentNode) => !node.isRootNode,
         important: true,
       })
       ctx.workbench.add({

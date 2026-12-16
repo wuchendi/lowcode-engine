@@ -7,15 +7,15 @@ import {
   Title,
 } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicApiSetters,
-  IPublicModelSettingField,
-  IPublicTypeCustomView,
-  IPublicTypeDynamicProps,
-  IPublicTypeDynamicSetter,
-  IPublicTypeSetterConfig,
-  IPublicTypeTitleContent,
+  CustomView,
+  DynamicProps,
+  DynamicSetter,
   Setter,
+  SetterConfig,
   SetterProps,
+  Setters,
+  SettingField,
+  TitleContent,
 } from '@cdlab996/lowcode-types'
 import {
   isDynamicSetter,
@@ -36,15 +36,15 @@ function shallowIntl(data: object): Record<string, unknown> {
     Object.entries(data).map(([key, value]) => [key, intl(value as never)]),
   )
 }
-type SetterType = string | IPublicTypeDynamicSetter | IPublicTypeCustomView
+type SetterType = string | DynamicSetter | CustomView
 
 interface SetterItem {
   name: string
-  title: IPublicTypeTitleContent
+  title: TitleContent
   setter: SetterType
-  props?: object | IPublicTypeDynamicProps
+  props?: object | DynamicProps
   /** Of the meta, in place of `accepts` */
-  condition?: (field: IPublicModelSettingField) => boolean
+  condition?: (field: SettingField) => boolean
   accepts?: Setter['accepts']
   initialValue?: unknown
   list: boolean
@@ -53,10 +53,7 @@ interface SetterItem {
 }
 
 type MixedSetterSetters = Array<
-  | string
-  | IPublicTypeSetterConfig
-  | IPublicTypeCustomView
-  | IPublicTypeDynamicSetter
+  string | SetterConfig | CustomView | DynamicSetter
 >
 
 /**
@@ -65,13 +62,13 @@ type MixedSetterSetters = Array<
  */
 const choices = new WeakMap<object, Map<string, string>>()
 
-function chosenSetter(field: IPublicModelSettingField): string | undefined {
+function chosenSetter(field: SettingField): string | undefined {
   return field.node
     ? choices.get(field.node)?.get(field.path.join('.'))
     : undefined
 }
 
-function rememberSetter(field: IPublicModelSettingField, name: string) {
+function rememberSetter(field: SettingField, name: string) {
   const { node } = field
   if (!node) return
   let ofNode = choices.get(node)
@@ -105,7 +102,7 @@ function isVariableItem({ valueTypes }: SetterItem) {
 const JSON_FALLBACK = ['ArraySetter', 'ObjectSetter', 'JsonSetter']
 
 function nomalizeSetters(
-  registry: IPublicApiSetters,
+  registry: Setters,
   setters?: MixedSetterSetters,
 ): SetterItem[] {
   if (!setters) {
@@ -138,7 +135,7 @@ function nomalizeSetters(
   const formattedSetters = setters.map((setter) => {
     const config: Omit<SetterItem, 'name' | 'title'> & {
       name?: string
-      title?: IPublicTypeTitleContent
+      title?: TitleContent
     } = isSetterConfig(setter)
       ? {
           setter: setter.componentName,
@@ -350,7 +347,7 @@ class MixedSetter extends Component<MixedSetterProps, MixedSetterState> {
       }
     }
     const { setter, props } = currentSetter
-    let setterType: ReturnType<IPublicTypeDynamicSetter> | SetterType
+    let setterType: ReturnType<DynamicSetter> | SetterType
     let dynamicProps: object = {}
     if (isDynamicSetter(setter)) {
       setterType = setter.call(field, field)

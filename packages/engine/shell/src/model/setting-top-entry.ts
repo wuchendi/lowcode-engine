@@ -1,28 +1,28 @@
 import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelNode,
-  IPublicModelSettingField,
-  IPublicModelSettingTopEntry,
+  DocumentNode,
+  SettingField as PublicSettingField,
+  SettingTopEntry as PublicSettingTopEntry,
 } from '@cdlab996/lowcode-types'
 import { settingTopEntrySymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 import { SettingField } from './setting-field'
 
-export class SettingTopEntry implements IPublicModelSettingTopEntry {
+export class SettingTopEntry implements PublicSettingTopEntry {
   private readonly [settingTopEntrySymbol]: ISettingTopEntry
 
   constructor(prop: ISettingTopEntry) {
     this[settingTopEntrySymbol] = prop
   }
 
-  static create(prop: ISettingTopEntry): IPublicModelSettingTopEntry {
+  static create(prop: ISettingTopEntry): PublicSettingTopEntry {
     return new SettingTopEntry(prop)
   }
 
   /**
    * The node this entry belongs to
    */
-  get node(): IPublicModelNode | null {
+  get node(): DocumentNode | null {
     return ShellNode.create(this[settingTopEntrySymbol].getNode())
   }
 
@@ -31,7 +31,7 @@ export class SettingTopEntry implements IPublicModelSettingTopEntry {
    * @param propName
    * @returns
    */
-  get(propName: string | number): IPublicModelSettingField {
+  get(propName: string | number): PublicSettingField {
     return SettingField.create(this[settingTopEntrySymbol].get(propName)!)
   }
 

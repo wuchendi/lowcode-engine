@@ -1,4 +1,4 @@
-import type { IPublicTypeTransformedComponentMetadata } from '@cdlab996/lowcode-types'
+import type { TransformedComponentMetadata } from '@cdlab996/lowcode-types'
 import { getLogger, isJSFunction, isPlainObject } from '@cdlab996/lowcode-utils'
 
 const leadingFnRe = /^function/
@@ -56,8 +56,8 @@ function parseJSFunc(obj: any, enableAllowedKeys = true) {
 }
 
 export default function (
-  metadata: IPublicTypeTransformedComponentMetadata,
-): IPublicTypeTransformedComponentMetadata {
+  metadata: TransformedComponentMetadata,
+): TransformedComponentMetadata {
   parseJSFunc(metadata, false)
 
   return metadata

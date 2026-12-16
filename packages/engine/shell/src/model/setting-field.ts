@@ -1,16 +1,16 @@
 import type { ISettingField } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelComponentMeta,
-  IPublicModelNode,
-  IPublicModelSettingField,
-  IPublicModelSettingTopEntry,
-  IPublicTypeCompositeValue,
-  IPublicTypeCustomView,
-  IPublicTypeDisposable,
-  IPublicTypeFieldConfig,
-  IPublicTypeFieldExtraProps,
-  IPublicTypeSetterType,
-  IPublicTypeSetValueOptions,
+  CompositeValue,
+  CustomView,
+  Dispose,
+  DocumentNode,
+  FieldConfig,
+  FieldExtraProps,
+  ComponentMeta as PublicComponentMeta,
+  SettingField as PublicSettingField,
+  SettingTopEntry as PublicSettingTopEntry,
+  SetterType,
+  SetValueOptions,
 } from '@cdlab996/lowcode-types'
 import { isCustomView } from '@cdlab996/lowcode-utils'
 import { settingFieldSymbol } from '../symbols'
@@ -21,14 +21,14 @@ import {
   SettingTopEntry as ShellSettingTopEntry,
 } from './setting-top-entry'
 
-export class SettingField implements IPublicModelSettingField {
+export class SettingField implements PublicSettingField {
   private readonly [settingFieldSymbol]: ISettingField
 
   constructor(prop: ISettingField) {
     this[settingFieldSymbol] = prop
   }
 
-  static create(prop: ISettingField): IPublicModelSettingField {
+  static create(prop: ISettingField): PublicSettingField {
     return new SettingField(prop)
   }
 
@@ -77,7 +77,7 @@ export class SettingField implements IPublicModelSettingField {
   /**
    * setter of the setting field
    */
-  get setter(): IPublicTypeSetterType | null {
+  get setter(): SetterType | null {
     return this[settingFieldSymbol].setter
   }
 
@@ -91,21 +91,21 @@ export class SettingField implements IPublicModelSettingField {
   /**
    * extraProps of the setting field
    */
-  get extraProps(): IPublicTypeFieldExtraProps {
+  get extraProps(): FieldExtraProps {
     return this[settingFieldSymbol].extraProps
   }
 
   /**
    * The node of the setting field
    */
-  get node(): IPublicModelNode | null {
+  get node(): DocumentNode | null {
     return ShellNode.create(this[settingFieldSymbol].getNode())
   }
 
   /**
    * The parent setting field
    */
-  get parent(): IPublicModelSettingField | IPublicModelSettingTopEntry {
+  get parent(): PublicSettingField | PublicSettingTopEntry {
     const { parent } = this[settingFieldSymbol]
     if ('isSettingField' in parent) {
       return SettingField.create(parent)
@@ -117,21 +117,21 @@ export class SettingField implements IPublicModelSettingField {
   /**
    * The top-level setting entry
    */
-  get top(): IPublicModelSettingTopEntry {
+  get top(): PublicSettingTopEntry {
     return ShellSettingTopEntry.create(this[settingFieldSymbol].top)
   }
 
   /**
    * componentMeta
    */
-  get componentMeta(): IPublicModelComponentMeta | null {
+  get componentMeta(): PublicComponentMeta | null {
     return ShellComponentMeta.create(this[settingFieldSymbol].componentMeta)
   }
 
   /**
    * items of the setting field
    */
-  get items(): Array<IPublicModelSettingField | IPublicTypeCustomView> {
+  get items(): Array<PublicSettingField | CustomView> {
     return this[settingFieldSymbol].items?.map((item) => {
       if (isCustomView(item)) {
         return item
@@ -152,10 +152,7 @@ export class SettingField implements IPublicModelSettingField {
    * Set the value
    * @param val value
    */
-  setValue(
-    val: IPublicTypeCompositeValue,
-    extraOptions?: IPublicTypeSetValueOptions,
-  ): void {
+  setValue(val: CompositeValue, extraOptions?: SetValueOptions): void {
     this[settingFieldSymbol].setValue(val, false, false, extraOptions)
   }
 
@@ -236,7 +233,7 @@ export class SettingField implements IPublicModelSettingField {
    * @param config
    * @returns
    */
-  createField(config: IPublicTypeFieldConfig): IPublicModelSettingField {
+  createField(config: FieldConfig): PublicSettingField {
     return SettingField.create(this[settingFieldSymbol].createField(config))
   }
 
@@ -267,7 +264,7 @@ export class SettingField implements IPublicModelSettingField {
    * @param action
    * @returns
    */
-  onEffect(action: () => void): IPublicTypeDisposable {
+  onEffect(action: () => void): Dispose {
     return this[settingFieldSymbol].onEffect(action)
   }
 

@@ -1,5 +1,5 @@
 import type { AppAdapter } from '@cdlab996/lowcode-renderer-core'
-import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
+import type { ComponentSchema } from '@cdlab996/lowcode-types'
 import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
 import type { ComponentsMapItem } from './build-components'
@@ -13,10 +13,10 @@ export const appAdapter: AppAdapter<VueComponent> = {
     buildComponents(
       libraryMap,
       map as Record<string, ComponentsMapItem>,
-      lowCode as (schema: IPublicTypeComponentSchema) => VueComponent,
+      lowCode as (schema: ComponentSchema) => VueComponent,
     ),
   lowCodeComponent: (schema, context) =>
-    lowCodeComponent(schema as IPublicTypeComponentSchema, context),
+    lowCodeComponent(schema as ComponentSchema, context),
   mount(el, props) {
     // Vue 2 replaces the element it mounts on: a child of its own
     const target = el.appendChild(document.createElement('div'))

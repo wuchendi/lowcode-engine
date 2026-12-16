@@ -1,18 +1,18 @@
-import type { IPublicModelLocateEvent, IPublicModelNode } from '../model'
+import type { DocumentNode, LocateEvent } from '../model'
 
 // eslint-disable-next-line no-shadow
-export enum IPublicTypeLocationDetailType {
+export enum LocationDetailType {
   Children = 'Children',
   Prop = 'Prop',
 }
 
-export type IPublicTypeRect = DOMRect & {
+export type Rect = DOMRect & {
   elements?: Array<Element | Text>
   computed?: boolean
 }
 
-export interface IPublicTypeLocationChildrenDetail {
-  type: IPublicTypeLocationDetailType.Children
+export interface LocationChildrenDetail {
+  type: LocationDetailType.Children
   index?: number | null
 
   /**
@@ -21,29 +21,29 @@ export interface IPublicTypeLocationChildrenDetail {
   valid?: boolean
   edge?: DOMRect
   near?: {
-    node: IPublicModelNode
+    node: DocumentNode
     pos: 'before' | 'after' | 'replace'
-    rect?: IPublicTypeRect
+    rect?: Rect
     align?: 'V' | 'H'
   }
-  focus?: { type: 'slots' } | { type: 'node'; node: IPublicModelNode }
+  focus?: { type: 'slots' } | { type: 'node'; node: DocumentNode }
 }
 
-export interface IPublicTypeLocationPropDetail {
+export interface LocationPropDetail {
   // cover mode: highlight domNode, falling back to container when domNode is empty
-  type: IPublicTypeLocationDetailType.Prop
+  type: LocationDetailType.Prop
   name: string
   domNode?: HTMLElement
 }
 
-export type IPublicTypeLocationDetail =
-  | IPublicTypeLocationChildrenDetail
-  | IPublicTypeLocationPropDetail
+export type LocationDetail =
+  | LocationChildrenDetail
+  | LocationPropDetail
   | { [key: string]: any; type: string }
 
-export interface IPublicTypeLocationData<Node = IPublicModelNode> {
+export interface LocationData<Node = DocumentNode> {
   target: Node // shadowNode | ConditionFlow | ElementNode | RootNode
-  detail: IPublicTypeLocationDetail
+  detail: LocationDetail
   source: string
-  event: IPublicModelLocateEvent
+  event: LocateEvent
 }

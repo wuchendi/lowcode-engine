@@ -1,7 +1,7 @@
-import type { IPublicTypeDisposable } from '../type'
-import type { IPublicModelNode } from './'
+import type { Dispose } from '../type'
+import type { DocumentNode } from './'
 
-export interface IPublicModelDetecting<Node = IPublicModelNode> {
+export interface Detecting<Node = DocumentNode> {
   /**
    * check if current detecting is enabled
    * @since v1.1.0
@@ -35,5 +35,5 @@ export interface IPublicModelDetecting<Node = IPublicModelNode> {
    * set callback which will be called when hovering object changed.
    * @since v1.1.0
    */
-  onDetectingChange(fn: (node: Node | null) => void): IPublicTypeDisposable
+  onDetectingChange(fn: (node: Node | null) => void): Dispose
 }

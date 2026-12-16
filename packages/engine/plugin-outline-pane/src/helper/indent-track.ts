@@ -1,11 +1,8 @@
-import type {
-  IPublicModelDropLocation,
-  IPublicModelNode,
-} from '@cdlab996/lowcode-types'
+import type { DocumentNode, DropLocation } from '@cdlab996/lowcode-types'
 import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 
 // the designer's locations also carry the source of the drag
-type DropLocationWithSource = IPublicModelDropLocation & { source?: string }
+type DropLocationWithSource = DropLocation & { source?: string }
 
 const IndentSensitive = 15
 export class IndentTrack {
@@ -19,7 +16,7 @@ export class IndentTrack {
   getIndentParent(
     lastLoc: DropLocationWithSource,
     loc: DropLocationWithSource,
-  ): [IPublicModelNode, number | undefined] | null {
+  ): [DocumentNode, number | undefined] | null {
     if (
       lastLoc.target !== loc.target ||
       !isLocationChildrenDetail(lastLoc.detail) ||
@@ -42,7 +39,7 @@ export class IndentTrack {
     this.indentStart = loc.event.globalX
     const direction = delta < 0 ? 'left' : 'right'
 
-    let parent: IPublicModelNode = loc.target!
+    let parent: DocumentNode = loc.target!
     const { index } = loc.detail
 
     if (direction === 'left') {

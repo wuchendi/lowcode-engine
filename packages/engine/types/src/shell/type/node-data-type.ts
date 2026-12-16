@@ -1,4 +1,3 @@
-import type { IPublicTypeNodeData } from './node-data'
+import type { NodeData } from './node-data'
 
-export type IPublicTypeNodeDataType =
-  IPublicTypeNodeData | IPublicTypeNodeData[]
+export type NodeDataType = NodeData | NodeData[]

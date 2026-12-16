@@ -1,7 +1,4 @@
-import type {
-  IPublicModelSettingField,
-  SetterValueType,
-} from '@cdlab996/lowcode-types'
+import type { SetterValueType, SettingField } from '@cdlab996/lowcode-types'
 import {
   isI18nData,
   isJSExpression,
@@ -32,7 +29,7 @@ export const isLiteral = (types?: unknown[]) =>
   !!types?.length && types.every((type) => LITERALS.includes(type))
 
 /** What the settings pane shows for a field: the default without a value. */
-export function shownValue(field: IPublicModelSettingField) {
+export function shownValue(field: SettingField) {
   const value = field.getValue()
   return value === undefined ? field.getDefaultValue() : value
 }
@@ -50,14 +47,14 @@ export const isRecord = (value: unknown) =>
  * list, where an item keeps its place.
  */
 export function cleared<T>(
-  field: Pick<IPublicModelSettingField, 'name'>,
+  field: Pick<SettingField, 'name'>,
   empty: T,
 ): T | undefined {
   return /(^|\.)\d+$/.test(String(field.name)) ? empty : undefined
 }
 
 /** What a cleared field holds where a default must not come back. */
-export const emptied = (field: IPublicModelSettingField) =>
+export const emptied = (field: SettingField) =>
   field.getDefaultValue() == null ? cleared(field, '') : ''
 
 /** A deep copy of plain data; anything else is kept as it is. */

@@ -2,7 +2,7 @@
  * Describes the tabs and categories of the component panel
  */
 
-export interface IPublicTypeComponentSort {
+export interface ComponentSort {
   /**
    * Tabs of the component panel and their order, e.g. ["Featured", "Basic"]
    */

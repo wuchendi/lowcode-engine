@@ -1,8 +1,8 @@
 import { isReactClass } from '@cdlab996/lowcode-shared/react'
-import type { IPublicTypeDynamicSetter } from '@cdlab996/lowcode-types'
+import type { DynamicSetter } from '@cdlab996/lowcode-types'
 import { isFunction } from '../is-function'
 
-export function isDynamicSetter(obj: any): obj is IPublicTypeDynamicSetter {
+export function isDynamicSetter(obj: any): obj is DynamicSetter {
   if (!isFunction(obj)) {
     return false
   }

@@ -1,4 +1,4 @@
-export interface IPublicTypeDragAnyObject {
+export interface DragAnyObject {
   type: string
   [key: string]: any
 }

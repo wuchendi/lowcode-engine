@@ -2,12 +2,12 @@ import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type { CanvasRenderer } from '@cdlab996/lowcode-shared/canvas'
 import type {
+  ComponentsMap,
   IBaseApiProject,
-  IPublicTypeComponentsMap,
-  IPublicTypeProjectSchema,
-  IPublicTypeRootSchema,
+  ProjectSchema,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import {
   isLowCodeComponentType,
   isProCodeComponentType,
@@ -53,17 +53,15 @@ export interface IProject
 
   dispose(): void
 
-  open(
-    doc?: string | IDocumentModel | IPublicTypeRootSchema,
-  ): IDocumentModel | null
+  open(doc?: string | IDocumentModel | RootSchema): IDocumentModel | null
 
   getDocumentByFileName(fileName: string): IDocumentModel | null
 
-  createDocument(data?: IPublicTypeRootSchema): IDocumentModel
+  createDocument(data?: RootSchema): IDocumentModel
 
-  load(schema?: IPublicTypeProjectSchema, autoOpen?: boolean | string): void
+  load(schema?: ProjectSchema, autoOpen?: boolean | string): void
 
-  getSchema(stage?: IPublicEnumTransformStage): IPublicTypeProjectSchema
+  getSchema(stage?: TransformStage): ProjectSchema
 
   getDocument(id: string): IDocumentModel | null
 
@@ -74,18 +72,13 @@ export interface IProject
   /**
    * Set stored data per field without recording history
    */
-  set<T extends keyof IPublicTypeProjectSchema>(
-    key: T,
-    value: IPublicTypeProjectSchema[T],
-  ): void
+  set<T extends keyof ProjectSchema>(key: T, value: ProjectSchema[T]): void
   set(key: string, value: unknown): void
 
   /**
    * Get stored data per field
    */
-  get<T extends keyof IPublicTypeProjectSchema>(
-    key: T,
-  ): IPublicTypeProjectSchema[T]
+  get<T extends keyof ProjectSchema>(key: T): ProjectSchema[T]
   get<T>(key: string): T
   get(key: string): unknown
 
@@ -99,7 +92,7 @@ export class Project implements IProject {
 
   readonly documents: IDocumentModel[] = shallowReactive([])
 
-  private data: IPublicTypeProjectSchema = {
+  private data: ProjectSchema = {
     version: '1.0.0',
     componentsMap: [],
     componentsTree: [],
@@ -146,18 +139,15 @@ export class Project implements IProject {
 
   constructor(
     readonly designer: IDesigner,
-    schema?: IPublicTypeProjectSchema,
+    schema?: ProjectSchema,
     readonly viewName = 'global',
   ) {
     this.load(schema)
   }
 
-  private getComponentsMap(): IPublicTypeComponentsMap {
-    return this.documents.reduce<IPublicTypeComponentsMap>(
-      (
-        componentsMap: IPublicTypeComponentsMap,
-        curDoc: IDocumentModel,
-      ): IPublicTypeComponentsMap => {
+  private getComponentsMap(): ComponentsMap {
+    return this.documents.reduce<ComponentsMap>(
+      (componentsMap: ComponentsMap, curDoc: IDocumentModel): ComponentsMap => {
         const curComponentsMap = curDoc.getComponentsMap()
         if (Array.isArray(curComponentsMap)) {
           curComponentsMap.forEach((item) => {
@@ -183,22 +173,20 @@ export class Project implements IProject {
         }
         return componentsMap
       },
-      [] as IPublicTypeComponentsMap,
+      [] as ComponentsMap,
     )
   }
 
   /**
    * Get the whole project schema
    */
-  getSchema(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
-  ): IPublicTypeProjectSchema {
+  getSchema(stage: TransformStage = TransformStage.Save): ProjectSchema {
     return {
       ...this.data,
       componentsMap: this.getComponentsMap(),
       componentsTree: this.documents
         .filter((doc) => !doc.isBlank())
-        .map((doc) => doc.export(stage) || ({} as IPublicTypeRootSchema)),
+        .map((doc) => doc.export(stage) || ({} as RootSchema)),
       i18n: this.i18n,
     }
   }
@@ -207,7 +195,7 @@ export class Project implements IProject {
    * Replace the schema of the current document and trigger the renderer's render
    * @param schema
    */
-  setSchema(schema?: IPublicTypeProjectSchema) {
+  setSchema(schema?: ProjectSchema) {
     // FIXME: this does not mirror getSchema, which seems wrong
     const doc = this.documents.find((doc) => doc.active)
     doc && schema?.componentsTree[0] && doc.import(schema?.componentsTree[0])
@@ -219,7 +207,7 @@ export class Project implements IProject {
    *
    * @param autoOpen true opens a document automatically; a string names the file to open
    */
-  load(schema?: IPublicTypeProjectSchema, autoOpen?: boolean | string) {
+  load(schema?: ProjectSchema, autoOpen?: boolean | string) {
     this.unload()
     // load new document
     this.data = {
@@ -283,10 +271,7 @@ export class Project implements IProject {
   /**
    * Set stored data per field without recording history
    */
-  set<T extends keyof IPublicTypeProjectSchema>(
-    key: T,
-    value: IPublicTypeProjectSchema[T],
-  ): void
+  set<T extends keyof ProjectSchema>(key: T, value: ProjectSchema[T]): void
   set(key: string, value: unknown): void
   set(key: string, value: unknown): void {
     if (key === 'config') {
@@ -301,7 +286,7 @@ export class Project implements IProject {
   /**
    * Set stored data per field
    */
-  get<T extends keyof IPublicTypeRootSchema>(key: T): IPublicTypeRootSchema[T]
+  get<T extends keyof RootSchema>(key: T): RootSchema[T]
   get<T>(key: string): T
   get(key: string): unknown
   get(key: string): any {
@@ -323,16 +308,14 @@ export class Project implements IProject {
     return this.documents.find((doc) => doc.fileName === fileName) || null
   }
 
-  createDocument(data?: IPublicTypeRootSchema): IDocumentModel {
+  createDocument(data?: RootSchema): IDocumentModel {
     const doc = new DocumentModel(this, data || this?.data?.componentsTree?.[0])
     this.documents.push(doc)
     this.documentsMap.set(doc.id, doc)
     return doc
   }
 
-  open(
-    doc?: string | IDocumentModel | IPublicTypeRootSchema,
-  ): IDocumentModel | null {
+  open(doc?: string | IDocumentModel | RootSchema): IDocumentModel | null {
     if (!doc) {
       const got = this.documents.find((item) => item.isBlank())
       if (got) {

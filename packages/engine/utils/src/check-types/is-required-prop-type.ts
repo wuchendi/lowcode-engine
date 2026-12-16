@@ -1,11 +1,8 @@
-import type {
-  IPublicTypePropType,
-  IPublicTypeRequiredType,
-} from '@cdlab996/lowcode-types'
+import type { PropType, RequiredType } from '@cdlab996/lowcode-types'
 
 export function isRequiredPropType(
-  propType: IPublicTypePropType,
-): propType is IPublicTypeRequiredType {
+  propType: PropType,
+): propType is RequiredType {
   if (!propType) {
     return false
   }

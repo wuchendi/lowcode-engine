@@ -1,5 +1,5 @@
 import { WarningOutlined } from '@ant-design/icons'
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import type { SettingField } from '@cdlab996/lowcode-types'
 import { Flex, Tooltip, Typography } from 'antd'
 import React from 'react'
 import { JsonEditor } from '.'
@@ -12,7 +12,7 @@ export default function JsonFallback({
   inline,
   onChange = (val) => field.setValue(val as never),
 }: {
-  field: IPublicModelSettingField
+  field: SettingField
   value: unknown
   /** In a row: the notice is a tooltip. */
   inline?: boolean

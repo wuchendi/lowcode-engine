@@ -6,14 +6,14 @@ import {
   Title,
 } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicModelSettingField,
-  IPublicTypeCustomView,
-  IPublicTypeFieldConfig,
-  IPublicTypeFieldExtraProps,
-  IPublicTypeSetterType,
-  IPublicTypeSettingsPopup,
-  IPublicTypeTitleContent,
+  CustomView,
+  FieldConfig,
+  FieldExtraProps,
   SetterProps,
+  SetterType,
+  SettingField,
+  SettingsPopup,
+  TitleContent,
 } from '@cdlab996/lowcode-types'
 import { isI18nData, isSetterConfig } from '@cdlab996/lowcode-utils'
 import { Button } from 'antd'
@@ -25,8 +25,7 @@ import { isRecord, shownValue } from '../../value'
 import JsonFallback from '../json-setter/fallback'
 
 /** Title of the object: a prop name of the object, or a function. */
-type ObjectDescriptor =
-  string | ((field: IPublicModelSettingField) => IPublicTypeTitleContent)
+type ObjectDescriptor = string | ((field: SettingField) => TitleContent)
 
 interface ObjectSetterProps extends SetterProps {
   descriptor?: ObjectDescriptor
@@ -56,25 +55,25 @@ class ObjectSetter extends Component<ObjectSetterProps> {
 }
 
 interface ObjectSetterConfig {
-  items?: IPublicTypeFieldConfig[]
-  extraSetter?: IPublicTypeSetterType
+  items?: FieldConfig[]
+  extraSetter?: SetterType
   /** Whether a click outside closes the popup (the default). */
   canCloseByOutSideClick?: boolean
 }
 
 interface RowSetterProps {
   value?: unknown
-  field: IPublicModelSettingField
+  field: SettingField
   descriptor?: ObjectDescriptor
   config: ObjectSetterConfig
   columns?: number
 }
 
 interface RowSetterState {
-  items: IPublicModelSettingField[]
+  items: SettingField[]
 }
 
-type SetValue = IPublicTypeFieldExtraProps['setValue']
+type SetValue = FieldExtraProps['setValue']
 
 /** The `setValue` of a child field, which also calls the parent's. */
 function chained(own: SetValue, parent: SetValue): SetValue {
@@ -87,9 +86,9 @@ function chained(own: SetValue, parent: SetValue): SetValue {
 
 /** A field of the record. */
 function createChild(
-  field: IPublicModelSettingField,
-  conf: IPublicTypeFieldConfig,
-  extra?: IPublicTypeFieldExtraProps,
+  field: SettingField,
+  conf: FieldConfig,
+  extra?: FieldExtraProps,
 ) {
   return field.createField({
     ...conf,
@@ -107,7 +106,7 @@ function createChild(
 /** The quick edit fields of a row; the ones it has are kept. */
 function getItemsFromProps(props: RowSetterProps, state: RowSetterState) {
   const { config, field, columns } = props
-  const items: IPublicModelSettingField[] = []
+  const items: SettingField[] = []
   if (columns && config?.items) {
     const l = Math.min(config.items.length, columns)
     for (const conf of config.items) {
@@ -135,9 +134,9 @@ const TITLE_KEYS = ['title', 'label', 'name', 'key']
 
 /** What identifies the record of a field. */
 function recordTitle(
-  field: IPublicModelSettingField,
+  field: SettingField,
   descriptor?: ObjectDescriptor,
-): IPublicTypeTitleContent {
+): TitleContent {
   const record = shownValue(field)
   const texts: unknown[] =
     typeof descriptor === 'function'
@@ -155,7 +154,7 @@ function recordTitle(
     if (value == null || value === '') continue
     if (typeof value === 'number') return String(value)
     if (typeof value === 'string' || typeof descriptor === 'function') {
-      return value as IPublicTypeTitleContent
+      return value as TitleContent
     }
     if (isI18nData(value)) return value
   }
@@ -168,7 +167,7 @@ function recordTitle(
 class RowSetter extends Component<RowSetterProps, RowSetterState> {
   static contextType = PopupContext
 
-  declare context: IPublicTypeSettingsPopup
+  declare context: SettingsPopup
 
   state: RowSetterState = {
     items: [],
@@ -205,7 +204,7 @@ class RowSetter extends Component<RowSetterProps, RowSetterState> {
     return this.props.value !== nextProps.value
   }
 
-  private pipe: ReturnType<IPublicTypeSettingsPopup['create']> | undefined
+  private pipe: ReturnType<SettingsPopup['create']> | undefined
 
   render() {
     const { items } = this.state
@@ -260,11 +259,11 @@ class RowSetter extends Component<RowSetterProps, RowSetterState> {
 }
 
 interface FormSetterProps {
-  field: IPublicModelSettingField
+  field: SettingField
   config: ObjectSetterConfig
 }
 class FormSetter extends Component<FormSetterProps> {
-  private items: (IPublicModelSettingField | IPublicTypeCustomView)[]
+  private items: (SettingField | CustomView)[]
 
   constructor(props: FormSetterProps) {
     super(props)

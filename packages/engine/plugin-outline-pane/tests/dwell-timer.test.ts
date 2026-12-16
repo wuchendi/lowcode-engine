@@ -1,15 +1,14 @@
 import type {
-  IPublicModelDropLocation,
-  IPublicModelLocateEvent,
-  IPublicModelNode,
+  DocumentNode,
+  DropLocation,
+  LocateEvent,
 } from '@cdlab996/lowcode-types'
 import DwellTimer from '../src/helper/dwell-timer'
 
-const node = (id: string) => ({ id }) as unknown as IPublicModelNode
-const event = (globalX: number) =>
-  ({ globalX }) as unknown as IPublicModelLocateEvent
+const node = (id: string) => ({ id }) as unknown as DocumentNode
+const event = (globalX: number) => ({ globalX }) as unknown as LocateEvent
 const location = (detail: object | undefined, e = event(0)) =>
-  ({ detail, event: e }) as unknown as IPublicModelDropLocation
+  ({ detail, event: e }) as unknown as DropLocation
 
 describe('DwellTimer', () => {
   beforeEach(() => {

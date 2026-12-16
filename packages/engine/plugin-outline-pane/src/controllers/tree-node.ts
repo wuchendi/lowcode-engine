@@ -1,9 +1,9 @@
 import { intl } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelNode,
-  IPublicTypeDisposable,
-  IPublicTypeLocationChildrenDetail,
-  IPublicTypeTitleContent,
+  Dispose,
+  DocumentNode,
+  LocationChildrenDetail,
+  TitleContent,
 } from '@cdlab996/lowcode-types'
 import {
   EventEmitter,
@@ -50,7 +50,7 @@ export default class TreeNode {
   readonly pluginContext: IOutlinePanelPluginContext
   event = new EventEmitter()
 
-  private _node: IPublicModelNode
+  private _node: DocumentNode
 
   readonly tree: Tree
 
@@ -90,7 +90,7 @@ export default class TreeNode {
   /**
    * Position of the insertion "line"
    */
-  get dropDetail(): IPublicTypeLocationChildrenDetail | undefined | null {
+  get dropDetail(): LocationChildrenDetail | undefined | null {
     const loc = this.pluginContext.project.currentDocument?.dropLocation
     return loc &&
       this.isResponseDropping() &&
@@ -129,7 +129,7 @@ export default class TreeNode {
     return selection?.has(this.node.id)
   }
 
-  get title(): IPublicTypeTitleContent {
+  get title(): TitleContent {
     return this.node.title
   }
 
@@ -181,11 +181,11 @@ export default class TreeNode {
     )
   }
 
-  get node(): IPublicModelNode {
+  get node(): DocumentNode {
     return this._node
   }
 
-  constructor(tree: Tree, node: IPublicModelNode) {
+  constructor(tree: Tree, node: DocumentNode) {
     // every change of a node re-renders the tree
     const emit = this.event.emit.bind(this.event)
     this.event.emit = (name, ...args) => {
@@ -202,35 +202,35 @@ export default class TreeNode {
     this.node.lock(flag)
     this.event.emit(EVENT_NAMES.lockedChanged, flag)
   }
-  deleteNode(node: IPublicModelNode) {
+  deleteNode(node: DocumentNode) {
     node && node.remove()
   }
-  onFilterResultChanged(fn: () => void): IPublicTypeDisposable {
+  onFilterResultChanged(fn: () => void): Dispose {
     this.event.on(EVENT_NAMES.filterResultChanged, fn)
     return () => {
       this.event.off(EVENT_NAMES.filterResultChanged, fn)
     }
   }
-  onExpandedChanged(fn: (expanded: boolean) => void): IPublicTypeDisposable {
+  onExpandedChanged(fn: (expanded: boolean) => void): Dispose {
     this.event.on(EVENT_NAMES.expandedChanged, fn)
     return () => {
       this.event.off(EVENT_NAMES.expandedChanged, fn)
     }
   }
-  onHiddenChanged(fn: (hidden: boolean) => void): IPublicTypeDisposable {
+  onHiddenChanged(fn: (hidden: boolean) => void): Dispose {
     this.event.on(EVENT_NAMES.hiddenChanged, fn)
     return () => {
       this.event.off(EVENT_NAMES.hiddenChanged, fn)
     }
   }
-  onLockedChanged(fn: (locked: boolean) => void): IPublicTypeDisposable {
+  onLockedChanged(fn: (locked: boolean) => void): Dispose {
     this.event.on(EVENT_NAMES.lockedChanged, fn)
     return () => {
       this.event.off(EVENT_NAMES.lockedChanged, fn)
     }
   }
 
-  onTitleLabelChanged(fn: (treeNode: TreeNode) => void): IPublicTypeDisposable {
+  onTitleLabelChanged(fn: (treeNode: TreeNode) => void): Dispose {
     this.event.on(EVENT_NAMES.titleLabelChanged, fn)
 
     return () => {
@@ -238,7 +238,7 @@ export default class TreeNode {
     }
   }
 
-  onConditionChanged(fn: (treeNode: TreeNode) => void): IPublicTypeDisposable {
+  onConditionChanged(fn: (treeNode: TreeNode) => void): Dispose {
     this.event.on(EVENT_NAMES.conditionChanged, fn)
 
     return () => {
@@ -246,7 +246,7 @@ export default class TreeNode {
     }
   }
 
-  onLoopChanged(fn: (treeNode: TreeNode) => void): IPublicTypeDisposable {
+  onLoopChanged(fn: (treeNode: TreeNode) => void): Dispose {
     this.event.on(EVENT_NAMES.loopChanged, fn)
 
     return () => {
@@ -254,9 +254,7 @@ export default class TreeNode {
     }
   }
 
-  onExpandableChanged(
-    fn: (expandable: boolean) => void,
-  ): IPublicTypeDisposable {
+  onExpandableChanged(fn: (expandable: boolean) => void): Dispose {
     this.event.on(EVENT_NAMES.expandableChanged, fn)
     return () => {
       this.event.off(EVENT_NAMES.expandableChanged, fn)
@@ -391,7 +389,7 @@ export default class TreeNode {
     }
   }
 
-  setNode(node: IPublicModelNode) {
+  setNode(node: DocumentNode) {
     if (this._node !== node) {
       this._node = node
     }
