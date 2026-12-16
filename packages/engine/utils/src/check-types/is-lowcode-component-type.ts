@@ -1,11 +1,8 @@
-import type {
-  IPublicTypeComponentMap,
-  IPublicTypeLowCodeComponent,
-} from '@cdlab996/lowcode-types'
+import type { ComponentMap, LowCodeComponent } from '@cdlab996/lowcode-types'
 import { isProCodeComponentType } from './is-procode-component-type'
 
 export function isLowCodeComponentType(
-  desc: IPublicTypeComponentMap,
-): desc is IPublicTypeLowCodeComponent {
+  desc: ComponentMap,
+): desc is LowCodeComponent {
   return !isProCodeComponentType(desc)
 }

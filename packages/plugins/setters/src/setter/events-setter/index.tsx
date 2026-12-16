@@ -9,11 +9,7 @@ import {
   EngineContext,
   intl as textOf,
 } from '@cdlab996/lowcode-engine'
-import type {
-  IPublicTypeDisposable,
-  IPublicTypeI18nData,
-  SetterProps,
-} from '@cdlab996/lowcode-types'
+import type { Dispose, I18nData, SetterProps } from '@cdlab996/lowcode-types'
 import { isJSFunction } from '@cdlab996/lowcode-utils'
 import { Menu, Radio, Table } from 'antd'
 import React, { Component } from 'react'
@@ -38,7 +34,7 @@ const DEFINITION_EVENT_TYPE = {
 
 interface EventItem {
   name: string
-  description?: string | IPublicTypeI18nData
+  description?: string | I18nData
   /** The code of a method for it, see `EventBinding` */
   template?: string
 }
@@ -97,7 +93,7 @@ class EventsSetter extends Component<EventsSetterProps, EventsSetterState> {
     eventDataList: [],
   }
 
-  private disposePropChange?: IPublicTypeDisposable
+  private disposePropChange?: Dispose
 
   componentDidMount() {
     this.initEventBtns()

@@ -3,7 +3,7 @@ import type { EitherOr } from '../../utils'
 /**
  * Resource reference; an upgraded version of Npm
  */
-export type IPublicTypeReference = EitherOr<
+export type Reference = EitherOr<
   {
     /**
      * Id of the referenced resource

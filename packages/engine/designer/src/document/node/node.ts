@@ -5,22 +5,22 @@ import {
   wrapWithEventSwitch,
 } from '@cdlab996/lowcode-engine-core'
 import type {
+  ComponentAction,
+  ComponentSchema,
+  CompositeValue,
+  Dispose,
+  DocumentNode,
   GlobalEvent,
+  I18nData,
   IBaseModelNode,
-  IPublicModelNode,
-  IPublicTypeComponentAction,
-  IPublicTypeComponentSchema,
-  IPublicTypeCompositeValue,
-  IPublicTypeDisposable,
-  IPublicTypeI18nData,
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypePageSchema,
-  IPublicTypePropsList,
-  IPublicTypePropsMap,
-  IPublicTypeSlotSchema,
+  NodeData,
+  NodeSchema,
+  PageSchema,
+  PropsList,
+  PropsMap,
+  SlotSchema,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import {
   isDOMText,
   isJSExpression,
@@ -103,7 +103,7 @@ export interface IBaseNode extends Node {}
  *  isLocked
  *  hidden
  */
-export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
+export class Node<Schema extends NodeSchema = NodeSchema>
   implements
     Omit<
       IBaseModelNode<
@@ -191,7 +191,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return 0
   }
 
-  get title(): string | IPublicTypeI18nData | ReactElement {
+  get title(): string | I18nData | ReactElement {
     let t = this.getExtraProp('title')
     // TODO: this branch is unreachable for now
     // if (!t && this.componentMeta.descriptor) {
@@ -344,7 +344,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return this.document.designer.transformProps(
       props,
       this,
-      IPublicEnumTransformStage.Init,
+      TransformStage.Init,
     )
   }
 
@@ -352,13 +352,13 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return this.document.designer.transformProps(
       props,
       this,
-      IPublicEnumTransformStage.Upgrade,
+      TransformStage.Upgrade,
     )
   }
 
   private initialChildren(
-    children: IPublicTypeNodeData | IPublicTypeNodeData[] | undefined,
-  ): IPublicTypeNodeData[] {
+    children: NodeData | NodeData[] | undefined,
+  ): NodeData[] {
     const { initialChildren } = this.componentMeta.advanced
 
     if (children == null) {
@@ -521,7 +521,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     this._slotFor = slotFor
   }
 
-  internalToShellNode(): IPublicModelNode | null {
+  internalToShellNode(): DocumentNode | null {
     return this.document.designer.shellModelFactory.createNode(this)
   }
 
@@ -608,11 +608,11 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return this.document.getComponentMeta(this.componentName)
   }
 
-  get propsData(): IPublicTypePropsMap | IPublicTypePropsList | null {
+  get propsData(): PropsMap | PropsList | null {
     if (!this.isParental() || this.componentName === 'Fragment') {
       return null
     }
-    return this.props.export(IPublicEnumTransformStage.Serilize).props || null
+    return this.props.export(TransformStage.Serilize).props || null
   }
 
   hasSlots() {
@@ -752,7 +752,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return this.props.get(getConvertedExtraKey(key), createIfNone) || null
   }
 
-  setExtraProp(key: string, value: IPublicTypeCompositeValue) {
+  setExtraProp(key: string, value: CompositeValue) {
     this.getProp(getConvertedExtraKey(key), true)?.setValue(value)
   }
 
@@ -780,14 +780,14 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
   /**
    * Set multiple prop values, merging with the existing ones
    */
-  mergeProps(props: IPublicTypePropsMap) {
+  mergeProps(props: PropsMap) {
     this.props.merge(props)
   }
 
   /**
    * Set multiple prop values, replacing the existing ones
    */
-  setProps(props?: IPublicTypePropsMap | IPublicTypePropsList | Props | null) {
+  setProps(props?: PropsMap | PropsList | Props | null) {
     if (props instanceof Props) {
       this.props = props
       return
@@ -843,7 +843,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
    * Get the node schema structure conforming to the building protocol
    */
   get schema(): Schema {
-    return this.export(IPublicEnumTransformStage.Save)
+    return this.export(TransformStage.Save)
   }
 
   set schema(data: Schema) {
@@ -881,7 +881,7 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     const outer = snapshotting
     snapshotting = this
     try {
-      return this.export(IPublicEnumTransformStage.Serilize)
+      return this.export(TransformStage.Serilize)
     } finally {
       snapshotting = outer
     }
@@ -892,20 +892,20 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
    * slots: an edit rebuilds the snapshots of the node and its ancestors only.
    * It is shared with the history and must not be mutated.
    */
-  get snapshot(): IPublicTypeNodeSchema {
+  get snapshot(): NodeSchema {
     return this._snapshot.value
   }
 
   /**
    * Export the schema
    */
-  export<T = IPublicTypeNodeSchema>(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
+  export<T = NodeSchema>(
+    stage: TransformStage = TransformStage.Save,
     options: any = {},
   ): T {
     if (
       snapshotting &&
-      stage === IPublicEnumTransformStage.Serilize &&
+      stage === TransformStage.Serilize &&
       snapshotting !== toRaw(this)
     ) {
       return this.snapshot as T
@@ -914,10 +914,10 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
       componentName: this.componentName,
     }
 
-    if (stage !== IPublicEnumTransformStage.Clone) {
+    if (stage !== TransformStage.Clone) {
       baseSchema.id = this.id
     }
-    if (stage === IPublicEnumTransformStage.Render) {
+    if (stage === TransformStage.Render) {
       baseSchema.docId = this.document.id
     }
 
@@ -1051,13 +1051,13 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
   canPerformAction(actionName: string): boolean {
     const availableActions =
       this.componentMeta?.availableActions
-        ?.filter((action: IPublicTypeComponentAction) => {
+        ?.filter((action: ComponentAction) => {
           const { condition } = action
           return typeof condition === 'function'
             ? condition(this) !== false
             : condition !== false
         })
-        .map((action: IPublicTypeComponentAction) => action.name) || []
+        .map((action: ComponentAction) => action.name) || []
 
     return availableActions.indexOf(actionName) >= 0
   }
@@ -1123,14 +1123,14 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
 
   onChildrenChange(
     fn: (param?: { type: string; node: INode }) => void,
-  ): IPublicTypeDisposable | undefined {
+  ): Dispose | undefined {
     const wrappedFunc = wrapWithEventSwitch(fn)
     return this.children?.onChange(wrappedFunc)
   }
 
   mergeChildren(
     remover: (node: INode, idx: number) => any,
-    adder: (children: INode[]) => IPublicTypeNodeData[] | null,
+    adder: (children: INode[]) => NodeData[] | null,
     sorter: (firstNode: INode, secondNode: INode) => any,
   ) {
     this.children?.mergeChildren(remover, adder, sorter)
@@ -1187,13 +1187,11 @@ export class Node<Schema extends IPublicTypeNodeSchema = IPublicTypeNodeSchema>
     return this.id
   }
 
-  emitPropChange(val: IPublicTypePropChangeOptions) {
+  emitPropChange(val: PropChangeOptions) {
     this.emitter?.emit('propChange', val)
   }
 
-  onPropChange(
-    func: (info: IPublicTypePropChangeOptions) => void,
-  ): IPublicTypeDisposable {
+  onPropChange(func: (info: PropChangeOptions) => void): Dispose {
     const wrappedFunc = wrapWithEventSwitch(func)
     this.emitter.on('propChange', wrappedFunc)
     return () => {
@@ -1220,23 +1218,17 @@ export interface LeafNode extends Node {
   readonly children: null
 }
 
-export type IPublicTypePropChangeOptions = Omit<
+export type PropChangeOptions = Omit<
   GlobalEvent.Node.Prop.ChangeOptions,
   'node'
 >
 
-export interface ISlotNode extends Node<IPublicTypeSlotSchema> {}
-export interface IPageNode extends Node<IPublicTypePageSchema> {}
-export interface IComponentNode extends Node<IPublicTypeComponentSchema> {}
-export interface IRootNode
-  extends Node<IPublicTypePageSchema | IPublicTypeComponentSchema> {}
+export interface ISlotNode extends Node<SlotSchema> {}
+export interface IPageNode extends Node<PageSchema> {}
+export interface IComponentNode extends Node<ComponentSchema> {}
+export interface IRootNode extends Node<PageSchema | ComponentSchema> {}
 export interface INode
-  extends Node<
-    | IPublicTypePageSchema
-    | IPublicTypeSlotSchema
-    | IPublicTypeComponentSchema
-    | IPublicTypeNodeSchema
-  > {}
+  extends Node<PageSchema | SlotSchema | ComponentSchema | NodeSchema> {}
 
 export function isRootNode(node: INode): node is IRootNode {
   return node && node.isRootNode
@@ -1323,14 +1315,14 @@ export function comparePosition(node1: INode, node2: INode): PositionNO {
 
 export function insertChild(
   container: INode,
-  thing: INode | IPublicTypeNodeData,
+  thing: INode | NodeData,
   at?: number | null,
   copy?: boolean,
 ): INode | null {
   let node: INode | null | IRootNode | undefined
-  let nodeSchema: IPublicTypeNodeSchema
+  let nodeSchema: NodeSchema
   if (isNode<INode>(thing) && (copy || thing.isSlot())) {
-    nodeSchema = thing.export(IPublicEnumTransformStage.Clone)
+    nodeSchema = thing.export(TransformStage.Clone)
     node = container.document?.createNode(nodeSchema)
   } else if (isNode<INode>(thing)) {
     node = thing
@@ -1349,7 +1341,7 @@ export function insertChild(
 
 export function insertChildren(
   container: INode,
-  nodes: INode[] | IPublicTypeNodeData[] | IPublicModelNode[],
+  nodes: INode[] | NodeData[] | DocumentNode[],
   at?: number | null,
   copy?: boolean,
 ): INode[] {

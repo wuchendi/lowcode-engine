@@ -1,15 +1,15 @@
 import { isElement } from '@cdlab996/lowcode-protocol'
 import type { CanvasRenderer } from '@cdlab996/lowcode-shared/canvas'
 import type {
-  IPublicTypeComponentInstance,
-  IPublicTypeNodeInstance,
-  IPublicTypeRect,
+  ComponentInstance,
+  NodeInstance,
+  Rect,
 } from '@cdlab996/lowcode-types'
 import { shallowReactive } from '@vue/reactivity'
 import type { INode } from '../document'
 import type { IProject } from '../project'
 
-type Instance = IPublicTypeComponentInstance
+type Instance = ComponentInstance
 
 /** The instances the canvas shows of the nodes, and where they are. */
 export class CanvasInstances {
@@ -38,7 +38,7 @@ export class CanvasInstances {
   }
 
   /** The instances of a node; with a `context`, those within it. */
-  of(node: INode, context?: IPublicTypeNodeInstance): Instance[] | null {
+  of(node: INode, context?: NodeInstance): Instance[] | null {
     const docId = node.document?.id
     const instances = (docId && this.map.get(docId)?.get(node.id)) || null
     if (!instances || !context) return instances
@@ -52,16 +52,16 @@ export class CanvasInstances {
   closest(
     from: Instance | null,
     nodeId?: string,
-  ): IPublicTypeNodeInstance<Instance> | null {
+  ): NodeInstance<Instance> | null {
     if (!from) return null
     return (this.renderer()?.getClosestNodeInstance(from, nodeId) ??
-      null) as IPublicTypeNodeInstance<Instance> | null
+      null) as NodeInstance<Instance> | null
   }
 
   /** The node instance an element of the canvas belongs to. */
   at(
     element: Element | null | undefined,
-  ): IPublicTypeNodeInstance<Instance, INode> | null {
+  ): NodeInstance<Instance, INode> | null {
     const found = element && this.closest(element)
     if (!found) return null
     const document = this.project.getDocument(found.docId)
@@ -80,7 +80,7 @@ export class CanvasInstances {
   }
 
   /** The rect around an instance, `null` when it shows nothing. */
-  rect(instance: Instance | null, selector?: string): IPublicTypeRect | null {
+  rect(instance: Instance | null, selector?: string): Rect | null {
     const elements = this.domNodes(instance, selector)
     const renderer = this.renderer()
     if (!elements || !renderer) return null
@@ -93,12 +93,7 @@ export class CanvasInstances {
     const top = Math.min(...rects.map((rect) => rect.top))
     const right = Math.max(...rects.map((rect) => rect.right))
     const bottom = Math.max(...rects.map((rect) => rect.bottom))
-    const result: IPublicTypeRect = new DOMRect(
-      left,
-      top,
-      right - left,
-      bottom - top,
-    )
+    const result: Rect = new DOMRect(left, top, right - left, bottom - top)
     result.elements = elements
     // Of one rect it is the box of an element, else computed
     const { left: x, top: y, right: r, bottom: b } = rects[rects.length - 1]
@@ -107,7 +102,7 @@ export class CanvasInstances {
   }
 
   /** The rect around the first instance of a node. */
-  nodeRect(node: INode): IPublicTypeRect | null {
+  nodeRect(node: INode): Rect | null {
     const instance = this.of(node)?.[0]
     return instance
       ? this.rect(instance, node.componentMeta.rootSelector)

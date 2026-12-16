@@ -9,9 +9,9 @@ import { isSimulatorHost } from '../../simulator'
 import type { Designer } from '../designer'
 import './ghost.css'
 import type {
-  IPublicModelDragObject,
-  IPublicTypeI18nData,
-  IPublicTypeNodeSchema,
+  DraggedObject,
+  I18nData,
+  NodeSchema,
 } from '@cdlab996/lowcode-types'
 
 type offBinding = () => any
@@ -20,7 +20,7 @@ export default class DragGhost extends Component<{ designer: Designer }> {
   private dispose: offBinding[] = []
 
   private readonly titles = shallowRef<
-    (string | IPublicTypeI18nData | ReactElement)[] | null
+    (string | I18nData | ReactElement)[] | null
   >(null)
 
   private readonly x = shallowRef(0)
@@ -65,17 +65,17 @@ export default class DragGhost extends Component<{ designer: Designer }> {
     ]
   }
 
-  getTitles(dragObject: IPublicModelDragObject) {
+  getTitles(dragObject: DraggedObject) {
     if (isDragNodeObject<INode>(dragObject)) {
       return dragObject.nodes.map((node) => node!.title)
     }
 
     const dataList = (
       Array.isArray(dragObject.data) ? dragObject.data : [dragObject.data]
-    ) as IPublicTypeNodeSchema[]
+    ) as NodeSchema[]
 
     return dataList.map(
-      (item: IPublicTypeNodeSchema, i) =>
+      (item: NodeSchema, i) =>
         this.props.designer.getComponentMeta(item.componentName).title,
     )
   }

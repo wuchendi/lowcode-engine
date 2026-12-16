@@ -1,7 +1,7 @@
 import type {
-  IPublicModelEngineConfig,
-  IPublicModelPreference,
-  IPublicTypeEngineOptions,
+  EngineOptions,
+  EngineConfig as PublicEngineConfig,
+  Preference as PublicPreference,
 } from '@cdlab996/lowcode-types'
 import { isPlainObject } from '@cdlab996/lowcode-utils'
 import { get as lodashGet } from 'lodash'
@@ -135,11 +135,11 @@ const VALID_ENGINE_OPTIONS = {
   },
 }
 
-export interface IEngineConfig extends IPublicModelEngineConfig {
+export interface IEngineConfig extends PublicEngineConfig {
   /**
    * Sets the options of the engine; others are reported and left out.
    */
-  setEngineOptions(engineOptions: IPublicTypeEngineOptions): void
+  setEngineOptions(engineOptions: EngineOptions): void
 
   notifyGot(key: string): void
 
@@ -163,7 +163,7 @@ export class EngineConfig implements IEngineConfig {
    * used to store preferences
    *
    */
-  readonly preference: IPublicModelPreference
+  readonly preference: PublicPreference
 
   /** @param id the engine, for its stored preferences */
   constructor(id?: string) {
@@ -212,7 +212,7 @@ export class EngineConfig implements IEngineConfig {
   /**
    * Sets the options of the engine; others are reported and left out.
    */
-  setEngineOptions(engineOptions: IPublicTypeEngineOptions) {
+  setEngineOptions(engineOptions: EngineOptions) {
     if (!engineOptions || !isPlainObject(engineOptions)) {
       return
     }
@@ -304,7 +304,7 @@ export class EngineConfig implements IEngineConfig {
     }
   }
 
-  getPreference(): IPublicModelPreference {
+  getPreference(): PublicPreference {
     return this.preference
   }
 }

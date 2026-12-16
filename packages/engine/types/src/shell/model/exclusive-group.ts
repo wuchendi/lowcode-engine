@@ -1,8 +1,8 @@
-import type { IPublicModelNode, IPublicTypeTitleContent } from '..'
+import type { DocumentNode, TitleContent } from '..'
 
-export interface IPublicModelExclusiveGroup<Node = IPublicModelNode> {
+export interface ExclusiveGroup<Node = DocumentNode> {
   readonly id: string | undefined
-  readonly title: IPublicTypeTitleContent | undefined
+  readonly title: TitleContent | undefined
   get firstNode(): Node | null
   setVisible(node: Node): void
 }

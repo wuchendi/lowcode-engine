@@ -1,9 +1,9 @@
-import type { IPublicTypeProjectSchema } from '@cdlab996/lowcode-types'
+import type { ProjectSchema } from '@cdlab996/lowcode-types'
 import { isProjectSchema } from '../../../src/check-types/is-project-schema'
 
 describe('isProjectSchema', () => {
   it('should return true if data has componentsTree property', () => {
-    const data: IPublicTypeProjectSchema = {
+    const data: ProjectSchema = {
       // ...
       componentsTree: {
         // ...

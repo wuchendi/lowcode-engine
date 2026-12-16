@@ -1,4 +1,4 @@
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { isDragAnyObject } from '../../../src/check-types/is-drag-any-object'
 
 describe('isDragAnyObject', () => {
@@ -13,13 +13,13 @@ describe('isDragAnyObject', () => {
   })
 
   it('should return false if obj.type is NodeData', () => {
-    const obj = { type: IPublicEnumDragObjectType.NodeData }
+    const obj = { type: DragObjectType.NodeData }
     const result = isDragAnyObject(obj)
     expect(result).toBe(false)
   })
 
   it('should return false if obj.type is Node', () => {
-    const obj = { type: IPublicEnumDragObjectType.Node }
+    const obj = { type: DragObjectType.Node }
     const result = isDragAnyObject(obj)
     expect(result).toBe(false)
   })

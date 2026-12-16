@@ -1,7 +1,7 @@
-import type { IPublicTypeI18nData } from '@cdlab996/lowcode-types'
+import type { I18nData } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 
-export function isI18nData(obj: any): obj is IPublicTypeI18nData {
+export function isI18nData(obj: any): obj is I18nData {
   if (!isObject(obj)) {
     return false
   }

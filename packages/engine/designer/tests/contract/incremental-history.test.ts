@@ -1,4 +1,4 @@
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import type { Designer } from '../../src/designer/designer'
 import type { DocumentModel } from '../../src/document/document-model'
 import type { INode } from '../../src/document/node/node'
@@ -50,12 +50,12 @@ describe('contract: incremental history', () => {
   async function record(change: () => void) {
     change()
     await settleHistory()
-    return doc.export(IPublicEnumTransformStage.Serilize)
+    return doc.export(TransformStage.Serilize)
   }
 
   function expectSnapshots() {
     for (const n of doc.nodes) {
-      expect(n.snapshot).toEqual(n.export(IPublicEnumTransformStage.Serilize))
+      expect(n.snapshot).toEqual(n.export(TransformStage.Serilize))
     }
   }
 
@@ -68,14 +68,14 @@ describe('contract: incremental history', () => {
     recreated: string[] = [],
   ) {
     doc.selection.select('right')
-    const before = doc.export(IPublicEnumTransformStage.Serilize)
+    const before = doc.export(TransformStage.Serilize)
     const kept = instances()
     const after = await record(change)
     expect(after).not.toEqual(before)
     const keptAfter = instances()
 
     doc.history.back()
-    expect(doc.export(IPublicEnumTransformStage.Serilize)).toEqual(before)
+    expect(doc.export(TransformStage.Serilize)).toEqual(before)
     for (const [id, n] of kept) {
       if (!recreated.includes(id)) expect(doc.getNode(id)).toBe(n)
     }
@@ -83,7 +83,7 @@ describe('contract: incremental history', () => {
     expectSnapshots()
 
     doc.history.forward()
-    expect(doc.export(IPublicEnumTransformStage.Serilize)).toEqual(after)
+    expect(doc.export(TransformStage.Serilize)).toEqual(after)
     for (const [id, n] of keptAfter) {
       if (!recreated.includes(id)) expect(doc.getNode(id)).toBe(n)
     }
@@ -196,15 +196,15 @@ describe('contract: incremental history', () => {
   })
 
   it('restores a wrap and an unwrap', async () => {
-    const before = doc.export(IPublicEnumTransformStage.Serilize)
+    const before = doc.export(TransformStage.Serilize)
     doc.selection.select('text')
     const after = await record(() => doc.wrapWith({ componentName: 'Div' }))
     expect(node('text').parent?.parent?.id).toBe('left')
 
     doc.history.back()
-    expect(doc.export(IPublicEnumTransformStage.Serilize)).toEqual(before)
+    expect(doc.export(TransformStage.Serilize)).toEqual(before)
     doc.history.forward()
-    expect(doc.export(IPublicEnumTransformStage.Serilize)).toEqual(after)
+    expect(doc.export(TransformStage.Serilize)).toEqual(after)
     expectSnapshots()
   })
 

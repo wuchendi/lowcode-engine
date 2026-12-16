@@ -1,4 +1,1 @@
-export type IPublicTypeHotkeyCallback = (
-  e: KeyboardEvent,
-  combo?: string,
-) => any | false
+export type HotkeyCallback = (e: KeyboardEvent, combo?: string) => any | false

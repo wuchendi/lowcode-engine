@@ -1,11 +1,10 @@
-import type { IPublicTypeComponentMetadata, IPublicTypeReference } from './'
+import type { ComponentMetadata, Reference } from './'
 
 /**
  * Local component description
  */
 
-export interface IPublicTypeComponentDescription
-  extends IPublicTypeComponentMetadata {
+export interface ComponentDescription extends ComponentMetadata {
   /**
    * @todo add docs @jinchan
    */
@@ -13,5 +12,5 @@ export interface IPublicTypeComponentDescription
   /**
    * Upgraded replacement for the npm field
    */
-  reference?: IPublicTypeReference
+  reference?: Reference
 }

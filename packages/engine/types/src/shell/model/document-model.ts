@@ -1,33 +1,33 @@
 import type {
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypeOnChangeOptions,
+  NodeData,
+  NodeSchema,
+  OnChangeOptions,
 } from '@cdlab996/lowcode-types'
-import type { IPublicApiProject } from '../api'
-import type { IPublicEnumTransformStage } from '../enum'
+import type { Project as PublicProject } from '../api'
+import type { TransformStage } from '../enum'
 import type {
-  IPublicTypeDisposable,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeDragNodeObject,
-  IPublicTypePropChangeOptions,
-  IPublicTypeRootSchema,
+  Dispose,
+  DragNodeDataObject,
+  DragNodeObject,
+  PropChangeOptions,
+  RootSchema,
 } from '../type'
 import type {
-  IPublicModelDetecting,
-  IPublicModelDropLocation,
-  IPublicModelHistory,
-  IPublicModelModalNodesManager,
-  IPublicModelNode,
-  IPublicModelSelection,
+  Detecting,
+  DocumentNode,
+  NodeSelection,
+  DropLocation as PublicDropLocation,
+  ModalNodesManager as PublicModalNodesManager,
+  UndoHistory,
 } from './'
 
-export interface IPublicModelDocumentModel<
-  Selection = IPublicModelSelection,
-  History = IPublicModelHistory,
-  Node = IPublicModelNode,
-  DropLocation = IPublicModelDropLocation,
-  ModalNodesManager = IPublicModelModalNodesManager,
-  Project = IPublicApiProject,
+export interface DocumentModel<
+  Selection = NodeSelection,
+  History = UndoHistory,
+  Node = DocumentNode,
+  DropLocation = PublicDropLocation,
+  ModalNodesManager = PublicModalNodesManager,
+  Project = PublicProject,
 > {
   /**
    * instance of selection
@@ -37,7 +37,7 @@ export interface IPublicModelDocumentModel<
   /**
    * instance of detecting
    */
-  detecting: IPublicModelDetecting
+  detecting: Detecting
 
   /**
    * instance of history
@@ -89,23 +89,21 @@ export interface IPublicModelDocumentModel<
    * import schema data
    * @param schema
    */
-  importSchema(schema: IPublicTypeRootSchema): void
+  importSchema(schema: RootSchema): void
 
   /**
    * export schema
    * @param stage
    * @returns
    */
-  exportSchema(
-    stage: IPublicEnumTransformStage,
-  ): IPublicTypeRootSchema | undefined
+  exportSchema(stage: TransformStage): RootSchema | undefined
 
   /**
    * insert a node
    */
   insertNode(
     parent: Node,
-    thing: Node | IPublicTypeNodeData,
+    thing: Node | NodeData,
     at?: number | null | undefined,
     copy?: boolean | undefined,
   ): Node | null
@@ -115,7 +113,7 @@ export interface IPublicModelDocumentModel<
    * @param data
    * @returns
    */
-  createNode<T = Node, S = IPublicTypeNodeSchema>(data: S): T | null
+  createNode<T = Node, S = NodeSchema>(data: S): T | null
 
   /**
    * remove a node by node instance or nodeId
@@ -132,66 +130,58 @@ export interface IPublicModelDocumentModel<
    */
   checkNesting(
     dropTarget: Node,
-    dragObject: IPublicTypeDragNodeObject | IPublicTypeDragNodeDataObject,
+    dragObject: DragNodeObject | DragNodeDataObject,
   ): boolean
 
   /**
    * set callback for event on node is created for a document
    */
-  onAddNode(fn: (node: Node) => void): IPublicTypeDisposable
+  onAddNode(fn: (node: Node) => void): Dispose
 
   /**
    * set callback for event on node is mounted to canvas
    */
-  onMountNode(fn: (payload: { node: Node }) => void): IPublicTypeDisposable
+  onMountNode(fn: (payload: { node: Node }) => void): Dispose
 
   /**
    * set callback for event on node is removed
    */
-  onRemoveNode(fn: (node: Node) => void): IPublicTypeDisposable
+  onRemoveNode(fn: (node: Node) => void): Dispose
 
   /**
    * set callback for event on detecting changed
    */
-  onChangeDetecting(fn: (node: Node) => void): IPublicTypeDisposable
+  onChangeDetecting(fn: (node: Node) => void): Dispose
 
   /**
    * set callback for event on selection changed
    */
-  onChangeSelection(fn: (ids: string[]) => void): IPublicTypeDisposable
+  onChangeSelection(fn: (ids: string[]) => void): Dispose
 
   /**
    * set callback for event on visibility changed for certain node
    * @param fn
    */
-  onChangeNodeVisible(
-    fn: (node: Node, visible: boolean) => void,
-  ): IPublicTypeDisposable
+  onChangeNodeVisible(fn: (node: Node, visible: boolean) => void): Dispose
 
   /**
    * Node children change event of the current document
    * @param fn
    */
-  onChangeNodeChildren(
-    fn: (info: IPublicTypeOnChangeOptions<Node>) => void,
-  ): IPublicTypeDisposable
+  onChangeNodeChildren(fn: (info: OnChangeOptions<Node>) => void): Dispose
 
   /**
    * Node prop change event of the current document
    * @param fn
    */
-  onChangeNodeProp(
-    fn: (info: IPublicTypePropChangeOptions<Node>) => void,
-  ): IPublicTypeDisposable
+  onChangeNodeProp(fn: (info: PropChangeOptions<Node>) => void): Dispose
 
   /**
    * import schema event
    * @param fn
    * @since v1.0.15
    */
-  onImportSchema(
-    fn: (schema: IPublicTypeRootSchema) => void,
-  ): IPublicTypeDisposable
+  onImportSchema(fn: (schema: RootSchema) => void): Dispose
 
   /**
    * check is node being detected
@@ -217,16 +207,12 @@ export interface IPublicModelDocumentModel<
    * @param fn
    * @since v1.1.0
    */
-  onFocusNodeChanged(
-    fn: (doc: IPublicModelDocumentModel, focusNode: Node) => void,
-  ): IPublicTypeDisposable
+  onFocusNodeChanged(fn: (doc: DocumentModel, focusNode: Node) => void): Dispose
 
   /**
    * triggered when drop location changed
    * @param fn
    * @since v1.1.0
    */
-  onDropLocationChanged(
-    fn: (doc: IPublicModelDocumentModel) => void,
-  ): IPublicTypeDisposable
+  onDropLocationChanged(fn: (doc: DocumentModel) => void): Dispose
 }

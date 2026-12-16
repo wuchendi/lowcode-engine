@@ -1,9 +1,9 @@
 import type {
-  IPublicModelDropLocation,
-  IPublicModelLocateEvent,
-  IPublicTypeLocationData,
-  IPublicTypeLocationDetail,
-  IPublicTypeRect,
+  LocateEvent,
+  LocationData,
+  LocationDetail,
+  DropLocation as PublicDropLocation,
+  Rect,
 } from '@cdlab996/lowcode-types'
 import type { IDocumentModel, INode } from '../document'
 import type { ILocateEvent } from './dragon'
@@ -51,7 +51,7 @@ export function isChildInline(child: Element | Text, win?: Window) {
   )
 }
 
-export function getRectTarget(rect: IPublicTypeRect | null) {
+export function getRectTarget(rect: Rect | null) {
   if (!rect || rect.computed) {
     return null
   }
@@ -59,7 +59,7 @@ export function getRectTarget(rect: IPublicTypeRect | null) {
   return els && els.length > 0 ? els[0]! : null
 }
 
-export function isVerticalContainer(rect: IPublicTypeRect | null) {
+export function isVerticalContainer(rect: Rect | null) {
   const el = getRectTarget(rect)
   if (!el) {
     return false
@@ -67,7 +67,7 @@ export function isVerticalContainer(rect: IPublicTypeRect | null) {
   return isRowContainer(el)
 }
 
-export function isVertical(rect: IPublicTypeRect | null) {
+export function isVertical(rect: Rect | null) {
   const el = getRectTarget(rect)
   if (!el) {
     return false
@@ -90,20 +90,20 @@ export function getWindow(elem: Element | Document): Window {
   return (isDocument(elem) ? elem : elem.ownerDocument!).defaultView!
 }
 export interface IDropLocation
-  extends Omit<IPublicModelDropLocation, 'target' | 'clone'> {
+  extends Omit<PublicDropLocation, 'target' | 'clone'> {
   readonly source: string
 
   get target(): INode
 
   get document(): IDocumentModel | null
 
-  clone(event: IPublicModelLocateEvent): IDropLocation
+  clone(event: LocateEvent): IDropLocation
 }
 
 export class DropLocation implements IDropLocation {
   readonly target: INode
 
-  readonly detail: IPublicTypeLocationDetail
+  readonly detail: LocationDetail
 
   readonly event: ILocateEvent
 
@@ -113,12 +113,7 @@ export class DropLocation implements IDropLocation {
     return this.target.document
   }
 
-  constructor({
-    target,
-    detail,
-    source,
-    event,
-  }: IPublicTypeLocationData<INode>) {
+  constructor({ target, detail, source, event }: LocationData<INode>) {
     this.target = target
     this.detail = detail
     this.source = source

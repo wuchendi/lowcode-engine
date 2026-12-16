@@ -1,4 +1,4 @@
-export interface IPublicTypeIconConfig {
+export interface IconConfig {
   type: string
   size?:
     | number

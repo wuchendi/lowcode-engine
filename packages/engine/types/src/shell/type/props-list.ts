@@ -1,7 +1,7 @@
-import type { IPublicTypeCompositeValue } from './'
+import type { CompositeValue } from './'
 
-export type IPublicTypePropsList = Array<{
+export type PropsList = Array<{
   spread?: boolean
   name?: string
-  value: IPublicTypeCompositeValue
+  value: CompositeValue
 }>

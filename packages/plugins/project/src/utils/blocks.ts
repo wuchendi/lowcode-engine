@@ -1,10 +1,10 @@
-import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
+import type { NodeSchema } from '@cdlab996/lowcode-types'
 
 export interface Block {
   id: string
   name: string
   /** The node tree, without node ids: every insertion is a new copy. */
-  schema: IPublicTypeNodeSchema
+  schema: NodeSchema
   createdAt: number
 }
 
@@ -41,7 +41,7 @@ export function createBlockStore(storage: BlockStorage, key: string) {
 
   return {
     list: read,
-    save(name: string, schema: IPublicTypeNodeSchema): Block {
+    save(name: string, schema: NodeSchema): Block {
       const block: Block = {
         id: `block_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
         name,

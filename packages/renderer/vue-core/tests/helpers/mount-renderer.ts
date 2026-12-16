@@ -1,7 +1,7 @@
 import type { AppContext, Scope } from '@cdlab996/lowcode-renderer-core'
 import { createDesignStore } from '@cdlab996/lowcode-renderer-core'
 import type { CanvasNode } from '@cdlab996/lowcode-shared/canvas'
-import type { IPublicTypeNpmInfo } from '@cdlab996/lowcode-types'
+import type { NpmInfo } from '@cdlab996/lowcode-types'
 import type {
   DesignOptions,
   Slots,
@@ -24,11 +24,11 @@ export type TestComponentsMap = Record<string, string | VueComponent>
 export function buildTestComponents(
   componentsMap: TestComponentsMap,
 ): Record<string, VueComponent> {
-  const map: Record<string, IPublicTypeNpmInfo | VueComponent> = {}
+  const map: Record<string, NpmInfo | VueComponent> = {}
   for (const [name, value] of Object.entries(componentsMap)) {
     map[name] =
       typeof value === 'string'
-        ? ({ package: value, componentName: value } as IPublicTypeNpmInfo)
+        ? ({ package: value, componentName: value } as NpmInfo)
         : value
   }
   return buildComponents({}, map)

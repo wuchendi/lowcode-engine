@@ -1,19 +1,19 @@
 import type { ILocateEvent } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelDragObject,
-  IPublicModelLocateEvent,
+  DraggedObject,
+  LocateEvent as PublicLocateEvent,
 } from '@cdlab996/lowcode-types'
 import { locateEventSymbol } from '../symbols'
 import { DragObject } from './drag-object'
 
-export default class LocateEvent implements IPublicModelLocateEvent {
+export default class LocateEvent implements PublicLocateEvent {
   private readonly [locateEventSymbol]: ILocateEvent
 
   constructor(locateEvent: ILocateEvent) {
     this[locateEventSymbol] = locateEvent
   }
 
-  static create(locateEvent: ILocateEvent): IPublicModelLocateEvent | null {
+  static create(locateEvent: ILocateEvent): PublicLocateEvent | null {
     if (!locateEvent) {
       return null
     }
@@ -48,7 +48,7 @@ export default class LocateEvent implements IPublicModelLocateEvent {
     return this[locateEventSymbol].canvasY
   }
 
-  get dragObject(): IPublicModelDragObject | null {
+  get dragObject(): DraggedObject | null {
     return DragObject.create(this[locateEventSymbol].dragObject)
   }
 }

@@ -1,5 +1,5 @@
 import type { BlockCode, PresetBlock } from '@cdlab996/lowcode-plugin-project'
-import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
+import type { NodeSchema } from '@cdlab996/lowcode-types'
 import type { Runtime } from '../runtime'
 import type { Kit, Locale } from './kit'
 import { createKit, expression, node, quote, when } from './kit'
@@ -8,7 +8,7 @@ import { createKit, expression, node, quote, when } from './kit'
 type Description = (
   kit: Kit,
   name: string,
-) => { schema: IPublicTypeNodeSchema; code: BlockCode }
+) => { schema: NodeSchema; code: BlockCode }
 
 const PAGE_SIZE = 5
 const ROOT = { padding: '16px' }
@@ -425,7 +425,7 @@ const loginForm: Description = (kit, name) => {
               {
                 ...submit,
                 props: { ...submit.props, style: { width: '100%' } },
-              } as IPublicTypeNodeSchema,
+              } as NodeSchema,
             ]),
           ),
           when(

@@ -1,32 +1,27 @@
 import type {
+  ArrayOf,
   ConfigureSupportEvent,
-  IPublicModelSettingField,
-  IPublicTypeArrayOf,
-  IPublicTypeFieldConfig,
-  IPublicTypeI18nData,
-  IPublicTypeObjectOf,
-  IPublicTypeOneOf,
-  IPublicTypeOneOfType,
-  IPublicTypePropConfig,
-  IPublicTypePropType,
-  IPublicTypeSetterType,
-  IPublicTypeTransformedComponentMetadata,
+  FieldConfig,
+  I18nData,
+  ObjectOf,
+  OneOf,
+  OneOfType,
+  PropConfig,
+  PropType,
+  SetterType,
+  SettingField,
+  TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import { isI18nData } from '@cdlab996/lowcode-utils'
 
-function propConfigToFieldConfig(
-  propConfig: IPublicTypePropConfig,
-): IPublicTypeFieldConfig {
+function propConfigToFieldConfig(propConfig: PropConfig): FieldConfig {
   const { name } = propConfig
   // Generated metas describe props in every locale
-  const description = propConfig.description as
-    | string
-    | IPublicTypeI18nData
-    | undefined
+  const description = propConfig.description as string | I18nData | undefined
   const zhDescription = isI18nData(description)
     ? description['zh-CN']
     : description
-  let tip: string | IPublicTypeI18nData | undefined
+  let tip: string | I18nData | undefined
   if (isI18nData(description)) {
     tip = { type: 'i18n' }
     for (const [locale, text] of Object.entries(description)) {
@@ -50,9 +45,7 @@ function propConfigToFieldConfig(
   }
 }
 
-function propTypeToSetter(
-  propType: IPublicTypePropType,
-): IPublicTypeSetterType {
+function propTypeToSetter(propType: PropType): SetterType {
   let typeName: string
   let isRequired: boolean | undefined = false
   if (typeof propType === 'string') {
@@ -84,7 +77,7 @@ function propTypeToSetter(
         initialValue: false,
       }
     case 'oneOf':
-      const dataSource = ((propType as IPublicTypeOneOf).value || []).map(
+      const dataSource = ((propType as OneOf).value || []).map(
         (value, index) => {
           const t = typeof value
           return {
@@ -133,7 +126,7 @@ function propTypeToSetter(
           },
         },
         isRequired,
-        initialValue: (field: IPublicModelSettingField) => {
+        initialValue: (field: SettingField) => {
           const data: any = {}
           items.forEach((item: any) => {
             let initial = item.defaultValue
@@ -160,9 +153,7 @@ function propTypeToSetter(
         props: {
           config: {
             extraSetter: propTypeToSetter(
-              typeName === 'objectOf'
-                ? (propType as IPublicTypeObjectOf).value
-                : 'any',
+              typeName === 'objectOf' ? (propType as ObjectOf).value : 'any',
             ),
           },
         },
@@ -175,9 +166,7 @@ function propTypeToSetter(
         componentName: 'ArraySetter',
         props: {
           itemSetter: propTypeToSetter(
-            typeName === 'arrayOf'
-              ? (propType as IPublicTypeArrayOf).value
-              : 'any',
+            typeName === 'arrayOf' ? (propType as ArrayOf).value : 'any',
           ),
         },
         isRequired,
@@ -198,7 +187,7 @@ function propTypeToSetter(
         componentName: 'MixedSetter',
         props: {
           // TODO:
-          setters: (propType as IPublicTypeOneOfType).value.map((item) =>
+          setters: (propType as OneOfType).value.map((item) =>
             propTypeToSetter(item),
           ),
         },
@@ -217,8 +206,8 @@ function propTypeToSetter(
 const EVENT_RE = /^on|after|before[A-Z][\w]*$/
 
 export default function (
-  metadata: IPublicTypeTransformedComponentMetadata,
-): IPublicTypeTransformedComponentMetadata {
+  metadata: TransformedComponentMetadata,
+): TransformedComponentMetadata {
   const { configure = {} } = metadata
   // TODO: add types later
   let extendsProps: any = null
@@ -258,7 +247,7 @@ export default function (
   const supportedEvents: ConfigureSupportEvent[] | null = supports.events
     ? null
     : []
-  const props: IPublicTypeFieldConfig[] = []
+  const props: FieldConfig[] = []
 
   metadata.props.forEach((prop) => {
     const { name, propType, description } = prop

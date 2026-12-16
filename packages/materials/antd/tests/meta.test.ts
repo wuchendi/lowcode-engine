@@ -1,11 +1,11 @@
 import { join } from 'node:path'
 import * as icons from '@ant-design/icons'
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 import * as library from 'antd'
 import { describe, expect, it } from 'vitest'
 import { auditMetas } from '../../audit'
 
-const metas = import.meta.glob<{ default: IPublicTypeComponentMetadata }>(
+const metas = import.meta.glob<{ default: ComponentMetadata }>(
   '../src/lowcode/*/meta.ts',
   { eager: true },
 )
@@ -25,7 +25,7 @@ describe('antd metas', () => {
 })
 
 /** The props of a meta (generated metas configure an object). */
-const propsOf = (meta: IPublicTypeComponentMetadata): any[] =>
+const propsOf = (meta: ComponentMetadata): any[] =>
   (meta.configure as { props?: any[] } | undefined)?.props ?? []
 
 describe('antd meta setters', () => {

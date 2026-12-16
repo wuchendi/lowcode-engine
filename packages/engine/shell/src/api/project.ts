@@ -2,19 +2,19 @@ import type { IProject as InnerProject } from '@cdlab996/lowcode-designer'
 import { TransactionsToken } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
-  IPublicApiProject,
-  IPublicModelDocumentModel,
-  IPublicTypeDisposable,
-  IPublicTypeProjectSchema,
-  IPublicTypePropsTransducer,
-  IPublicTypeRootSchema,
+  Dispose,
+  ProjectSchema,
+  PropsTransducer,
+  DocumentModel as PublicDocumentModel,
+  Project as PublicProject,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { DocumentModel as ShellDocumentModel } from '../model'
 import { documentSymbol, projectSymbol } from '../symbols'
 
 const innerProjectSymbol = Symbol('innerProject')
-export class Project implements IPublicApiProject {
+export class Project implements PublicProject {
   private readonly [innerProjectSymbol]: InnerProject
   get [projectSymbol](): InnerProject {
     return this[innerProjectSymbol]
@@ -27,7 +27,7 @@ export class Project implements IPublicApiProject {
     this[innerProjectSymbol] = project
   }
 
-  private own(release: IPublicTypeDisposable): IPublicTypeDisposable {
+  private own(release: Dispose): Dispose {
     return this.disposables?.add(release) ?? release
   }
 
@@ -39,7 +39,7 @@ export class Project implements IPublicApiProject {
    * Get the current document
    * @returns
    */
-  get currentDocument(): IPublicModelDocumentModel | null {
+  get currentDocument(): PublicDocumentModel | null {
     return ShellDocumentModel.create(this[projectSymbol].currentDocument)
   }
 
@@ -47,7 +47,7 @@ export class Project implements IPublicApiProject {
    * Get all documents of the current project
    * @returns
    */
-  get documents(): IPublicModelDocumentModel[] {
+  get documents(): PublicDocumentModel[] {
     return this[projectSymbol].documents.map(
       (doc) => ShellDocumentModel.create(doc)!,
     )
@@ -58,7 +58,7 @@ export class Project implements IPublicApiProject {
    * @param doc
    * @returns
    */
-  openDocument(doc?: string | IPublicTypeRootSchema | undefined) {
+  openDocument(doc?: string | RootSchema | undefined) {
     const documentModel = this[projectSymbol].open(doc)
     if (!documentModel) {
       return null
@@ -71,9 +71,7 @@ export class Project implements IPublicApiProject {
    * @param data
    * @returns
    */
-  createDocument(
-    data?: IPublicTypeRootSchema,
-  ): IPublicModelDocumentModel | null {
+  createDocument(data?: RootSchema): PublicDocumentModel | null {
     const doc = this[projectSymbol].createDocument(data)
     return ShellDocumentModel.create(doc)
   }
@@ -82,7 +80,7 @@ export class Project implements IPublicApiProject {
    * Remove a document
    * @param doc
    */
-  removeDocument(doc: IPublicModelDocumentModel) {
+  removeDocument(doc: PublicDocumentModel) {
     ;(doc as any)[documentSymbol].remove()
   }
 
@@ -91,7 +89,7 @@ export class Project implements IPublicApiProject {
    * @param fileName
    * @returns
    */
-  getDocumentByFileName(fileName: string): IPublicModelDocumentModel | null {
+  getDocumentByFileName(fileName: string): PublicDocumentModel | null {
     const innerDocumentModel =
       this[projectSymbol].getDocumentByFileName(fileName)
     return ShellDocumentModel.create(innerDocumentModel)
@@ -102,7 +100,7 @@ export class Project implements IPublicApiProject {
    * @param id
    * @returns
    */
-  getDocumentById(id: string): IPublicModelDocumentModel | null {
+  getDocumentById(id: string): PublicDocumentModel | null {
     return ShellDocumentModel.create(this[projectSymbol].getDocument(id))
   }
 
@@ -110,9 +108,7 @@ export class Project implements IPublicApiProject {
    * Export the project
    * @returns
    */
-  exportSchema(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Render,
-  ) {
+  exportSchema(stage: TransformStage = TransformStage.Render) {
     return this[projectSymbol].getSchema(stage)
   }
 
@@ -120,7 +116,7 @@ export class Project implements IPublicApiProject {
    * Import a project
    * @param schema the project data to import
    */
-  importSchema(schema?: IPublicTypeProjectSchema): void {
+  importSchema(schema?: ProjectSchema): void {
     this[projectSymbol].load(schema, true)
   }
 
@@ -130,9 +126,9 @@ export class Project implements IPublicApiProject {
    * @param stage
    */
   addPropsTransducer(
-    transducer: IPublicTypePropsTransducer,
-    stage: IPublicEnumTransformStage,
-  ): IPublicTypeDisposable {
+    transducer: PropsTransducer,
+    stage: TransformStage,
+  ): Dispose {
     return this.own(
       this[projectSymbol].designer.addPropsReducer(transducer, stage),
     )
@@ -143,7 +139,7 @@ export class Project implements IPublicApiProject {
    * @param fn
    * @returns
    */
-  onRemoveDocument(fn: (data: { id: string }) => void): IPublicTypeDisposable {
+  onRemoveDocument(fn: (data: { id: string }) => void): Dispose {
     return this.own(
       this[projectSymbol].designer.events.on(
         'designer.document.remove',
@@ -155,9 +151,7 @@ export class Project implements IPublicApiProject {
   /**
    * Document change event of the current project
    */
-  onChangeDocument(
-    fn: (doc: IPublicModelDocumentModel) => void,
-  ): IPublicTypeDisposable {
+  onChangeDocument(fn: (doc: PublicDocumentModel) => void): Dispose {
     const offFn = this[projectSymbol].onCurrentDocumentChange((originalDoc) => {
       fn(ShellDocumentModel.create(originalDoc)!)
     })
@@ -170,20 +164,15 @@ export class Project implements IPublicApiProject {
   /**
    * Set a field of the project schema
    */
-  set<K extends keyof IPublicTypeProjectSchema>(
-    key: K,
-    value: IPublicTypeProjectSchema[K],
-  ): void {
+  set<K extends keyof ProjectSchema>(key: K, value: ProjectSchema[K]): void {
     this[projectSymbol].set(key, value)
   }
 
   /**
    * Get a field of the project schema
    */
-  get<K extends keyof IPublicTypeProjectSchema>(
-    key: K,
-  ): IPublicTypeProjectSchema[K] {
-    return this[projectSymbol].get(key) as IPublicTypeProjectSchema[K]
+  get<K extends keyof ProjectSchema>(key: K): ProjectSchema[K] {
+    return this[projectSymbol].get(key) as ProjectSchema[K]
   }
 
   transaction(fn: () => void): void {

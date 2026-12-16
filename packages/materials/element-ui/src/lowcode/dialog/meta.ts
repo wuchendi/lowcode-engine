@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 
 // Generated from the element-ui docs (dialog); see https://element.eleme.cn/#/zh-CN/component/dialog
 const meta = {
@@ -409,6 +409,6 @@ const meta = {
       },
     },
   ],
-} as IPublicTypeComponentMetadata
+} as ComponentMetadata
 
 export default meta

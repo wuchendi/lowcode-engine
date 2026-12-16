@@ -1,10 +1,10 @@
 import type {
+  CompositeValue,
   IBaseModelProps,
-  IPublicTypeCompositeValue,
-  IPublicTypePropsList,
-  IPublicTypePropsMap,
+  PropsList,
+  PropsMap,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { uniqueId } from '@cdlab996/lowcode-utils'
 import { computed, ref, shallowReactive } from '@vue/reactivity'
 import type { INode } from '../node'
@@ -93,7 +93,7 @@ export class Props
 
   constructor(
     owner: INode,
-    value?: IPublicTypePropsMap | IPublicTypePropsList | null,
+    value?: PropsMap | PropsList | null,
     extras?: ExtrasObject,
   ) {
     this.owner = owner
@@ -101,7 +101,7 @@ export class Props
   }
 
   private create(
-    value?: IPublicTypePropsMap | IPublicTypePropsList | null,
+    value?: PropsMap | PropsList | null,
     extras?: ExtrasObject,
   ): IProp[] {
     let items: IProp[] = []
@@ -127,16 +127,13 @@ export class Props
     return items
   }
 
-  import(
-    value?: IPublicTypePropsMap | IPublicTypePropsList | null,
-    extras?: ExtrasObject,
-  ) {
+  import(value?: PropsMap | PropsList | null, extras?: ExtrasObject) {
     const originItems = this.items.slice()
     this.items.splice(0, this.items.length, ...this.create(value, extras))
     originItems.forEach((item) => item.purge())
   }
 
-  merge(value: IPublicTypePropsMap, extras?: IPublicTypePropsMap) {
+  merge(value: PropsMap, extras?: PropsMap) {
     Object.keys(value).forEach((key) => {
       this.query(key, true)!.setValue(value[key])
       this.query(key, true)!.setupItems()
@@ -149,8 +146,8 @@ export class Props
     }
   }
 
-  export(stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save): {
-    props?: IPublicTypePropsMap | IPublicTypePropsList
+  export(stage: TransformStage = TransformStage.Save): {
+    props?: PropsMap | PropsList
     extras?: ExtrasObject
   } {
     if (this.items.length < 1) {
@@ -267,7 +264,7 @@ export class Props
    * Add a value
    */
   add(
-    value: IPublicTypeCompositeValue | null,
+    value: CompositeValue | null,
     key?: string | number,
     spread = false,
     options: any = {},

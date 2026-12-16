@@ -1,4 +1,4 @@
-import type { EngineEvents, IPublicTypeDisposable } from '../type'
+import type { Dispose, EngineEvents } from '../type'
 
 /** The events of an engine, between its plugins. */
 export interface Events {
@@ -6,7 +6,7 @@ export interface Events {
   on<Name extends keyof EngineEvents>(
     name: Name,
     listener: (data: EngineEvents[Name]) => void,
-  ): IPublicTypeDisposable
+  ): Dispose
 
   emit<Name extends keyof EngineEvents>(
     name: Name,

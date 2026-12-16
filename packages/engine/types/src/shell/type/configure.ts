@@ -1,23 +1,23 @@
 import type {
+  Advanced,
+  ComponentConfigure,
   ConfigureSupport,
-  IPublicTypeAdvanced,
-  IPublicTypeComponentConfigure,
-  IPublicTypeFieldConfig,
+  FieldConfig,
 } from './'
 
 /**
  * Editing experience config
  */
-export interface IPublicTypeConfigure {
+export interface Configure {
   /**
    * Settings panel config
    */
-  props?: IPublicTypeFieldConfig[]
+  props?: FieldConfig[]
 
   /**
    * Component capability config
    */
-  component?: IPublicTypeComponentConfigure
+  component?: ComponentConfigure
 
   /**
    * Common extension panel support config
@@ -27,5 +27,5 @@ export interface IPublicTypeConfigure {
   /**
    * Advanced feature config
    */
-  advanced?: IPublicTypeAdvanced
+  advanced?: Advanced
 }

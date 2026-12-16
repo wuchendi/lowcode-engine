@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
+import type { ComponentSchema } from '@cdlab996/lowcode-types'
 import { defineComponent, markRaw } from 'vue'
 import type { VueComponent } from '../adapter'
 import { getAdapter } from '../adapter'
@@ -12,7 +12,7 @@ import { Renderer } from './renderer'
  * other attributes and listeners are the root's `this.props`.
  */
 export function lowCodeComponent(
-  schema: IPublicTypeComponentSchema,
+  schema: ComponentSchema,
   rendererProps: () => Pick<RendererProps, 'components' | 'app'>,
 ): VueComponent {
   const declared = (schema as { meta?: { props?: unknown } }).meta?.props

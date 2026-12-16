@@ -1,4 +1,4 @@
-export enum IPublicEnumTransformStage {
+export enum TransformStage {
   Render = 'render',
   Serilize = 'serilize',
   Save = 'save',

@@ -1,11 +1,11 @@
 import { isElement } from '@cdlab996/lowcode-protocol'
 import type {
-  IPublicModelScroller,
-  IPublicModelScrollTarget,
-  IPublicTypeScrollable,
+  Scroller as PublicScroller,
+  ScrollTarget as PublicScrollTarget,
+  Scrollable,
 } from '@cdlab996/lowcode-types'
 
-export interface IScrollTarget extends IPublicModelScrollTarget {}
+export interface IScrollTarget extends PublicScrollTarget {}
 
 export class ScrollTarget implements IScrollTarget {
   get left() {
@@ -55,12 +55,12 @@ function easing(n: number) {
 
 const SCROLL_ACCURACY = 30
 
-export interface IScroller extends IPublicModelScroller {}
+export interface IScroller extends PublicScroller {}
 export class Scroller implements IScroller {
   private pid: number | undefined
-  scrollable: IPublicTypeScrollable
+  scrollable: Scrollable
 
-  constructor(scrollable: IPublicTypeScrollable) {
+  constructor(scrollable: Scrollable) {
     this.scrollable = scrollable
   }
 

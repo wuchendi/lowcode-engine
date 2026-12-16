@@ -1,4 +1,4 @@
-import type { IPublicTypeJSFunction } from '@cdlab996/lowcode-types'
+import type { JSFunction } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 
 interface InnerJsFunction {
@@ -18,7 +18,7 @@ export function isInnerJsFunction(data: any): data is InnerJsFunction {
   return data.type === 'JSExpression' && data.extType === 'function'
 }
 
-export function isJSFunction(data: any): data is IPublicTypeJSFunction {
+export function isJSFunction(data: any): data is JSFunction {
   if (!isObject(data)) {
     return false
   }

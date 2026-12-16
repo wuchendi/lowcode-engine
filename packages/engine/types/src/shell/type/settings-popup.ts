@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 /** Opens content next to the settings pane: what `PopupContext` gives. */
-export interface IPublicTypeSettingsPopup {
+export interface SettingsPopup {
   create(props?: { width?: number; canCloseByOutSideClick?: boolean }): {
     send(content: ReactNode, title: ReactNode): void
     show(target: Element, actionKey?: string): void

@@ -1,10 +1,10 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicApiSetters,
-  IPublicModelSettingField,
-  IPublicTypeFieldExtraProps,
-  IPublicTypeSetValueOptions,
+  FieldExtraProps,
+  Setters,
+  SettingField,
+  SetValueOptions,
 } from '@cdlab996/lowcode-types'
 import { GlobalEvent } from '@cdlab996/lowcode-types'
 import {
@@ -27,7 +27,7 @@ export interface ISettingPropEntry extends ISettingEntry {
 
   get name(): string | number | undefined
 
-  valueChange(options: IPublicTypeSetValueOptions): void
+  valueChange(options: SetValueOptions): void
 
   getKey(): string | number | undefined
 
@@ -49,10 +49,10 @@ export interface ISettingPropEntry extends ISettingEntry {
     val: any,
     isHotValue?: boolean,
     force?: boolean,
-    extraOptions?: IPublicTypeSetValueOptions,
+    extraOptions?: SetValueOptions,
   ): void
 
-  internalToShellField(): IPublicModelSettingField
+  internalToShellField(): SettingField
 }
 
 export class SettingPropEntry implements ISettingPropEntry {
@@ -63,7 +63,7 @@ export class SettingPropEntry implements ISettingPropEntry {
 
   readonly isSingle: boolean
 
-  readonly setters: IPublicApiSetters
+  readonly setters: Setters
 
   readonly nodes: INode[]
 
@@ -96,7 +96,7 @@ export class SettingPropEntry implements ISettingPropEntry {
     return path
   }
 
-  extraProps: IPublicTypeFieldExtraProps = {}
+  extraProps: FieldExtraProps = {}
 
   constructor(
     readonly parent: ISettingTopEntry | ISettingField,
@@ -236,7 +236,7 @@ export class SettingPropEntry implements ISettingPropEntry {
     val: any,
     isHotValue?: boolean,
     force?: boolean,
-    extraOptions?: IPublicTypeSetValueOptions,
+    extraOptions?: SetValueOptions,
   ) {
     const oldValue = this.getValue()
     if (this.type === 'field') {
@@ -343,7 +343,7 @@ export class SettingPropEntry implements ISettingPropEntry {
     }
   }
 
-  valueChange(options: IPublicTypeSetValueOptions = {}) {
+  valueChange(options: SetValueOptions = {}) {
     this.emitter.emit('valuechange', options)
 
     if (this.parent && isSettingField(this.parent)) {
@@ -392,7 +392,7 @@ export class SettingPropEntry implements ISettingPropEntry {
     return v
   }
 
-  internalToShellField(): IPublicModelSettingField {
+  internalToShellField(): SettingField {
     return this.designer!.shellModelFactory.createSettingField(this)
   }
 }

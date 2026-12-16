@@ -1,7 +1,7 @@
 import { definePlugin, defineSetter } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelPluginContext,
   Plugin,
+  PluginContext,
   SetterProps,
 } from '@cdlab996/lowcode-types'
 import { expectTypeOf, it } from 'vitest'
@@ -20,7 +20,7 @@ const plain = definePlugin({ name: 'plain', setup(_ctx) {} })
 const required = definePlugin({
   name: 'required',
   setup(ctx, options: { size: number }) {
-    expectTypeOf(ctx).toEqualTypeOf<IPublicModelPluginContext>()
+    expectTypeOf(ctx).toEqualTypeOf<PluginContext>()
     return { open: () => options.size }
   },
 })
@@ -49,7 +49,7 @@ it('a plugin with required options cannot be listed without them', () => {
 })
 
 it('plugins.get gives what the setup returns', () => {
-  const read = ({ plugins }: IPublicModelPluginContext) => {
+  const read = ({ plugins }: PluginContext) => {
     expectTypeOf(plugins.get(required)).toEqualTypeOf<
       { open: () => number } | undefined
     >()
@@ -66,7 +66,7 @@ it('plugins.get gives what the setup returns', () => {
 })
 
 it('an event has a name that is declared, and its data', () => {
-  const use = ({ events }: IPublicModelPluginContext) => {
+  const use = ({ events }: PluginContext) => {
     events.on('test:data', (data) =>
       expectTypeOf(data).toEqualTypeOf<{ id: string }>(),
     )

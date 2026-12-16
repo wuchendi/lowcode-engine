@@ -1,7 +1,7 @@
 import type { PluginManager } from '@cdlab996/lowcode-engine-core'
-import type { IPublicApiPlugins, Plugin } from '@cdlab996/lowcode-types'
+import type { Plugin, Plugins as PublicPlugins } from '@cdlab996/lowcode-types'
 
-export class Plugins implements IPublicApiPlugins {
+export class Plugins implements PublicPlugins {
   readonly #manager: PluginManager
 
   constructor(manager: PluginManager) {

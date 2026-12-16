@@ -1,14 +1,11 @@
 import { nextTick } from '@cdlab996/lowcode-shared'
 import '../../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
-import type {
-  IPublicTypeComponentMetadata,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
+import type { ComponentMetadata, RootSchema } from '@cdlab996/lowcode-types'
 import { shellModelFactory } from '../../../../engine/src/shell-model-factory'
 import { Designer } from '../../../src/designer/designer'
 
-export const componentMetadatas: IPublicTypeComponentMetadata[] = [
+export const componentMetadatas: ComponentMetadata[] = [
   { componentName: 'Page', configure: { component: { isContainer: true } } },
   { componentName: 'Div', configure: { component: { isContainer: true } } },
   { componentName: 'Text', configure: { component: {} } },
@@ -19,7 +16,7 @@ export const componentMetadatas: IPublicTypeComponentMetadata[] = [
 ]
 
 /** A small page: two containers, a text in the first one and one dialog. */
-export function createPageSchema(fileName = 'home'): IPublicTypeRootSchema {
+export function createPageSchema(fileName = 'home'): RootSchema {
   return {
     componentName: 'Page',
     id: 'page',

@@ -1,7 +1,7 @@
 /**
  * Full npm import description
  */
-export interface IPublicTypeNpmInfo {
+export interface NpmInfo {
   /**
    * Source component name
    */

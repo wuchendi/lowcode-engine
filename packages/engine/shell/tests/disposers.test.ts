@@ -5,7 +5,7 @@ import {
   createServices,
   EngineConfig,
 } from '@cdlab996/lowcode-engine-core'
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import type { RootSchema } from '@cdlab996/lowcode-types'
 import { Workbench as InnerWorkbench } from '@cdlab996/lowcode-workbench'
 import * as api from '../src/api'
 import {
@@ -28,7 +28,7 @@ import {
 import LocateEvent from '../src/model/locate-event'
 import { nodeSymbol } from '../src/symbols'
 
-const schema = (): IPublicTypeRootSchema => ({
+const schema = (): RootSchema => ({
   componentName: 'Page',
   id: 'page',
   props: {},
@@ -288,7 +288,7 @@ const cases: Record<string, CaseFactory> = {
   },
   'DocumentModel.onImportSchema': () => {
     const { shellDoc } = createDesignerEnv()
-    let imported: IPublicTypeRootSchema
+    let imported: RootSchema
     return {
       subscribe: (listener) => shellDoc.onImportSchema(listener),
       trigger: () => {

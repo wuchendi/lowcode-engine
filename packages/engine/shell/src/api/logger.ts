@@ -1,9 +1,12 @@
-import type { ILoggerOptions, IPublicApiLogger } from '@cdlab996/lowcode-types'
+import type {
+  ILoggerOptions,
+  Logger as PublicLogger,
+} from '@cdlab996/lowcode-types'
 import { getLogger } from '@cdlab996/lowcode-utils'
 
 const innerLoggerSymbol = Symbol('logger')
 
-export class Logger implements IPublicApiLogger {
+export class Logger implements PublicLogger {
   private readonly [innerLoggerSymbol]: any
 
   constructor(options: ILoggerOptions) {

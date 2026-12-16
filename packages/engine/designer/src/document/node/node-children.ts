@@ -1,11 +1,11 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelNodeChildren,
-  IPublicTypeDisposable,
-  IPublicTypeNodeData,
+  Dispose,
+  NodeData,
+  NodeChildren as PublicNodeChildren,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { isNodeSchema, shallowEqual } from '@cdlab996/lowcode-utils'
 import { shallowReactive } from '@vue/reactivity'
 import type { NodeRemoveOptions } from '../../types'
@@ -20,7 +20,7 @@ export interface IOnChangeOptions {
 export class NodeChildren
   implements
     Omit<
-      IPublicModelNodeChildren<INode>,
+      PublicNodeChildren<INode>,
       'importSchema' | 'exportSchema' | 'isEmpty' | 'notEmpty'
     >
 {
@@ -55,7 +55,7 @@ export class NodeChildren
 
   constructor(
     readonly owner: INode,
-    data: IPublicTypeNodeData | IPublicTypeNodeData[],
+    data: NodeData | NodeData[],
   ) {
     for (const child of Array.isArray(data) ? data : [data]) {
       if (child)
@@ -70,20 +70,18 @@ export class NodeChildren
   /**
    * Export the schema
    */
-  export(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
-  ): IPublicTypeNodeData[] {
+  export(stage: TransformStage = TransformStage.Save): NodeData[] {
     return this.children.map((node) => {
       const data = node.export(stage)
-      if (node.isLeafNode && IPublicEnumTransformStage.Save === stage) {
+      if (node.isLeafNode && TransformStage.Save === stage) {
         // FIXME: filter empty
-        return data.children as IPublicTypeNodeData
+        return data.children as NodeData
       }
       return data
     })
   }
 
-  import(data?: IPublicTypeNodeData | IPublicTypeNodeData[], checkId = false) {
+  import(data?: NodeData | NodeData[], checkId = false) {
     data = (data ? (Array.isArray(data) ? data : [data]) : []).filter(
       (d) => !!d,
     )
@@ -427,7 +425,7 @@ export class NodeChildren
 
   mergeChildren(
     remover: (node: INode, idx: number) => boolean,
-    adder: (children: INode[]) => IPublicTypeNodeData[] | null,
+    adder: (children: INode[]) => NodeData[] | null,
     sorter: (firstNode: INode, secondNode: INode) => number,
   ): any {
     let changed = false
@@ -447,7 +445,7 @@ export class NodeChildren
     if (adder) {
       const items = adder(this.children)
       if (items && items.length > 0) {
-        items.forEach((child: IPublicTypeNodeData) => {
+        items.forEach((child: NodeData) => {
           const node: INode | null = this.owner.document?.createNode(child)
           node && this.children.push(node)
           node?.internalSetParent(this.owner)
@@ -467,7 +465,7 @@ export class NodeChildren
     }
   }
 
-  onChange(fn: (info?: IOnChangeOptions) => void): IPublicTypeDisposable {
+  onChange(fn: (info?: IOnChangeOptions) => void): Dispose {
     this.emitter.on('change', fn)
     return () => {
       this.emitter.removeListener('change', fn)

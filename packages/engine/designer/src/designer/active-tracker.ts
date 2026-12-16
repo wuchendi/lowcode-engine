@@ -1,15 +1,15 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelActiveTracker,
-  IPublicTypeActiveTarget,
+  ActiveTarget as PublicActiveTarget,
+  ActiveTracker as PublicActiveTracker,
 } from '@cdlab996/lowcode-types'
 import { isNode } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
 import type { INode } from '../document/node/node'
 
 export interface IActiveTracker
-  extends Omit<IPublicModelActiveTracker, 'track' | 'onChange' | 'target'> {
+  extends Omit<PublicActiveTracker, 'track' | 'onChange' | 'target'> {
   _target?: ActiveTarget
 
   track(originalTarget: ActiveTarget | INode): void
@@ -17,7 +17,7 @@ export interface IActiveTracker
   onChange(fn: (target: ActiveTarget) => void): () => void
 }
 
-export interface ActiveTarget extends Omit<IPublicTypeActiveTarget, 'node'> {
+export interface ActiveTarget extends Omit<PublicActiveTarget, 'node'> {
   node: INode
 }
 

@@ -1,10 +1,10 @@
-import type { IPublicModelSettingField } from '../model'
-import type { IPublicTypeLiveTextEditingConfig } from './'
+import type { SettingField } from '../model'
+import type { LiveTextEditingConfig } from './'
 
 /**
  * extra props for field
  */
-export interface IPublicTypeFieldExtraProps {
+export interface FieldExtraProps {
   /**
    * Whether the prop is required
    */
@@ -18,23 +18,23 @@ export interface IPublicTypeFieldExtraProps {
   /**
    * get value for field
    */
-  getValue?: (target: IPublicModelSettingField, fieldValue: any) => any
+  getValue?: (target: SettingField, fieldValue: any) => any
 
   /**
    * set value for field
    */
-  setValue?: (target: IPublicModelSettingField, value: any) => void
+  setValue?: (target: SettingField, value: any) => void
 
   /**
    * the field conditional show, is not set always true
    * @default undefined
    */
-  condition?: (target: IPublicModelSettingField) => boolean
+  condition?: (target: SettingField) => boolean
 
   /**
    * autorun when something change
    */
-  autorun?: (target: IPublicModelSettingField) => void
+  autorun?: (target: SettingField) => void
 
   /**
    * default collapsed when display accordion
@@ -65,10 +65,10 @@ export interface IPublicTypeFieldExtraProps {
   /**
    * @todo add docs
    */
-  liveTextEditing?: Omit<IPublicTypeLiveTextEditingConfig, 'propTarget'>
+  liveTextEditing?: Omit<LiveTextEditingConfig, 'propTarget'>
 
   /**
    * onChange event
    */
-  onChange?: (value: any, field: IPublicModelSettingField) => void
+  onChange?: (value: any, field: SettingField) => void
 }

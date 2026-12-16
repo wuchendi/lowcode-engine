@@ -1,4 +1,4 @@
-import type { IPublicTypeLiveTextEditingConfig } from '@cdlab996/lowcode-types'
+import type { LiveTextEditingConfig } from '@cdlab996/lowcode-types'
 import { shallowRef } from '@vue/reactivity'
 import type { INode, IProp } from '../../document'
 import { trackingName } from '../utils/tracking-name'
@@ -51,7 +51,7 @@ export class LiveEditing {
     let setterPropElement = getSetterPropElement(targetElement, rootElement)
     let propTarget = setterPropElement?.dataset.setterProp
     let matched:
-      | (IPublicTypeLiveTextEditingConfig & { propElement?: HTMLElement })
+      | (LiveTextEditingConfig & { propElement?: HTMLElement })
       | undefined
       | null
     if (liveTextEditing) {
@@ -190,7 +190,7 @@ export class LiveEditing {
 }
 
 export type SpecificRule = (target: EditingTarget) =>
-  | (IPublicTypeLiveTextEditingConfig & {
+  | (LiveTextEditingConfig & {
       propElement?: HTMLElement
     })
   | null

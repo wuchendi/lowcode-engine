@@ -1,4 +1,4 @@
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-types'
+import type { AssetsJson } from '@cdlab996/lowcode-types'
 
 /** Why a material cannot be added. */
 export class MaterialError extends Error {
@@ -40,7 +40,7 @@ export async function fetchMaterialAssets(
   fetchJson: Fetch = fetch,
   // Relative URLs are relative to the designer page
   page: string | undefined = globalThis.location?.href,
-): Promise<IPublicTypeAssetsJson & { packages: AssetPackage[] }> {
+): Promise<AssetsJson & { packages: AssetPackage[] }> {
   let base: string
   try {
     base = new URL(url, page).href
@@ -78,5 +78,5 @@ export async function fetchMaterialAssets(
     ...assets,
     packages,
     components,
-  } as unknown as IPublicTypeAssetsJson & { packages: AssetPackage[] }
+  } as unknown as AssetsJson & { packages: AssetPackage[] }
 }

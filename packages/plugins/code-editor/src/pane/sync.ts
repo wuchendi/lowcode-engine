@@ -1,19 +1,19 @@
 import type {
-  IPublicModelDocumentModel,
-  IPublicTypeDisposable,
-  IPublicTypeRootSchema,
+  Dispose,
+  DocumentModel,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
 import type { BlockCode, Framework } from '../frameworks'
 
-type WatchedDocument = Pick<IPublicModelDocumentModel, 'onImportSchema'> & {
-  history: Pick<IPublicModelDocumentModel['history'], 'onChangeCursor'>
+type WatchedDocument = Pick<DocumentModel, 'onImportSchema'> & {
+  history: Pick<DocumentModel['history'], 'onChangeCursor'>
 }
 
 /** Calls `fn` when the document is replaced from outside: a schema import or an undo / redo. */
 export function onDocumentReplaced(
   doc: WatchedDocument,
   fn: () => void,
-): IPublicTypeDisposable {
+): Dispose {
   const offImport = doc.onImportSchema(() => fn())
   const offCursor = doc.history.onChangeCursor(() => fn())
   return () => {
@@ -27,10 +27,10 @@ export function onDocumentReplaced(
  * owns (the page code and what it compiles to, the css) replaced.
  */
 export function mergePaneSchema(
-  latest: IPublicTypeRootSchema,
-  transform: (schema: IPublicTypeRootSchema) => IPublicTypeRootSchema | void,
+  latest: RootSchema,
+  transform: (schema: RootSchema) => RootSchema | void,
   css: string,
-): IPublicTypeRootSchema {
+): RootSchema {
   const merged = transform(latest) ?? latest
   merged.css = css
   return merged

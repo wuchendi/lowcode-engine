@@ -1,9 +1,9 @@
-import type { IPublicTypeContainerSchema } from './'
+import type { ContainerSchema } from './'
 
 /**
  * Block container
  */
 
-export interface IPublicTypeBlockSchema extends IPublicTypeContainerSchema {
+export interface BlockSchema extends ContainerSchema {
   componentName: 'Block'
 }

@@ -1,30 +1,25 @@
 import type { ReactElement } from 'react'
-import type { IPublicEnumTransformStage } from '../enum'
+import type { TransformStage } from '../enum'
+import type { CompositeValue, I18nData, IconType, NodeSchema } from '../type'
 import type {
-  IPublicTypeCompositeValue,
-  IPublicTypeI18nData,
-  IPublicTypeIconType,
-  IPublicTypeNodeSchema,
-} from '../type'
-import type {
-  IPublicModelComponentMeta,
-  IPublicModelDocumentModel,
-  IPublicModelExclusiveGroup,
-  IPublicModelNodeChildren,
-  IPublicModelProp,
-  IPublicModelProps,
-  IPublicModelSettingTopEntry,
+  DocumentModel,
+  ComponentMeta as PublicComponentMeta,
+  ExclusiveGroup as PublicExclusiveGroup,
+  NodeChildren as PublicNodeChildren,
+  Prop as PublicProp,
+  Props as PublicProps,
+  SettingTopEntry as PublicSettingTopEntry,
 } from './'
 
 export interface IBaseModelNode<
-  Document = IPublicModelDocumentModel,
-  Node = IPublicModelNode,
-  NodeChildren = IPublicModelNodeChildren,
-  ComponentMeta = IPublicModelComponentMeta,
-  SettingTopEntry = IPublicModelSettingTopEntry,
-  Props = IPublicModelProps,
-  Prop = IPublicModelProp,
-  ExclusiveGroup = IPublicModelExclusiveGroup,
+  Document = DocumentModel,
+  Node = DocumentNode,
+  NodeChildren = PublicNodeChildren,
+  ComponentMeta = PublicComponentMeta,
+  SettingTopEntry = PublicSettingTopEntry,
+  Props = PublicProps,
+  Prop = PublicProp,
+  ExclusiveGroup = PublicExclusiveGroup,
 > {
   /**
    * node id
@@ -34,7 +29,7 @@ export interface IBaseModelNode<
   /**
    * title of node
    */
-  get title(): string | IPublicTypeI18nData | ReactElement
+  get title(): string | I18nData | ReactElement
 
   /**
    * check if node is a container type node
@@ -107,7 +102,7 @@ export interface IBaseModelNode<
   /**
    * get icon of this node
    */
-  get icon(): IPublicTypeIconType
+  get icon(): IconType
 
   /**
    * depth level of this node, value of root node is 0
@@ -173,7 +168,7 @@ export interface IBaseModelNode<
    * get schema of this node
    * @since v1.1.0
    */
-  get schema(): IPublicTypeNodeSchema
+  get schema(): NodeSchema
 
   /**
    * get setting entry of this node
@@ -235,30 +230,27 @@ export interface IBaseModelNode<
    * @param path prop path, e.g. a / a.b / a.0
    * @param value value
    */
-  setPropValue(path: string | number, value: IPublicTypeCompositeValue): void
+  setPropValue(path: string | number, value: CompositeValue): void
 
   /**
    * set value for extra prop with path
    * @param path prop path, e.g. a / a.b / a.0
    * @param value value
    */
-  setExtraPropValue(path: string, value: IPublicTypeCompositeValue): void
+  setExtraPropValue(path: string, value: CompositeValue): void
 
   /**
    * import node schema
    * @param data
    */
-  importSchema(data: IPublicTypeNodeSchema): void
+  importSchema(data: NodeSchema): void
 
   /**
    * export schema from this node
    * @param stage
    * @param options
    */
-  exportSchema(
-    stage: IPublicEnumTransformStage,
-    options?: any,
-  ): IPublicTypeNodeSchema
+  exportSchema(stage: TransformStage, options?: any): NodeSchema
 
   /**
    * insert a node befor current node
@@ -288,7 +280,7 @@ export interface IBaseModelNode<
    * replace current node with a new node schema
    * @param schema
    */
-  replaceWith(schema: IPublicTypeNodeSchema): void
+  replaceWith(schema: NodeSchema): void
 
   /**
    * select current node
@@ -357,5 +349,5 @@ export interface IBaseModelNode<
   getDOMNode(): HTMLElement
 }
 
-export interface IPublicModelNode
-  extends IBaseModelNode<IPublicModelDocumentModel, IPublicModelNode> {}
+export interface DocumentNode
+  extends IBaseModelNode<DocumentModel, DocumentNode> {}

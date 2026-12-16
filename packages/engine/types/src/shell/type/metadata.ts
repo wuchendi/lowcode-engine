@@ -1,53 +1,46 @@
-import type { IPublicModelNode } from '../model'
-import type {
-  IPublicTypeComponentAction,
-  IPublicTypeI18nData,
-  IPublicTypePropType,
-} from './'
+import type { DocumentNode } from '../model'
+import type { ComponentAction, I18nData, PropType } from './'
 
 /**
  * Nesting rule function
  */
-export type IPublicTypeNestingFilter = (
-  testNode: any,
-  currentNode: any,
-) => boolean
+export type NestingFilter = (testNode: any, currentNode: any) => boolean
 
 /**
  * Nesting rules
  * Prevent invalid nesting, e.g. a inside a, FormField only inside Form, Column only inside Table
  */
-export interface IPublicTypeNestingRule {
+export interface NestingRule {
   /**
    * Allowed children
    */
-  childWhitelist?: string[] | string | RegExp | IPublicTypeNestingFilter
+  childWhitelist?: string[] | string | RegExp | NestingFilter
 
   /**
    * Allowed parents
    */
-  parentWhitelist?: string[] | string | RegExp | IPublicTypeNestingFilter
+  parentWhitelist?: string[] | string | RegExp | NestingFilter
 
   /**
    * Allowed descendants
    */
-  descendantWhitelist?: string[] | string | RegExp | IPublicTypeNestingFilter
+  descendantWhitelist?: string[] | string | RegExp | NestingFilter
 
   /**
    * Disallowed descendants
    */
-  descendantBlacklist?: string[] | string | RegExp | IPublicTypeNestingFilter
+  descendantBlacklist?: string[] | string | RegExp | NestingFilter
 
   /**
    * Allowed ancestors; can be used for area highlighting
    */
-  ancestorWhitelist?: string[] | string | RegExp | IPublicTypeNestingFilter
+  ancestorWhitelist?: string[] | string | RegExp | NestingFilter
 }
 
 /**
  * Component capability config
  */
-export interface IPublicTypeComponentConfigure {
+export interface ComponentConfigure {
   /**
    * Whether this is a container component
    */
@@ -77,7 +70,7 @@ export interface IPublicTypeComponentConfigure {
    * Nesting rules: prevent invalid nesting
    * e.g. a inside a, FormField only inside Form, Column only inside Table
    */
-  nestingRule?: IPublicTypeNestingRule
+  nestingRule?: NestingRule
 
   /**
    * Whether this is a minimal render unit
@@ -98,14 +91,14 @@ export interface IPublicTypeComponentConfigure {
   /**
    * Detailed config for the actions above
    */
-  actions?: IPublicTypeComponentAction[]
+  actions?: ComponentAction[]
 }
 
 // thinkof Array
 /**
  * Config for Live Text Editing (when children is plain text, double-click to edit it in place)
  */
-export interface IPublicTypeLiveTextEditingConfig {
+export interface LiveTextEditingConfig {
   /**
    * @todo add docs
    */
@@ -132,8 +125,8 @@ export type ConfigureSupportEvent = string | ConfigureSupportEventConfig
 
 export interface ConfigureSupportEventConfig {
   name: string
-  propType?: IPublicTypePropType
-  description?: string | IPublicTypeI18nData
+  propType?: PropType
+  description?: string | I18nData
   template?: string
 }
 
@@ -180,34 +173,34 @@ export interface ConfigureSupport {
 /**
  * Callbacks that capture events emitted by the engine, e.g. onNodeAdd, onResize
  */
-export interface IPublicTypeCallbacks {
+export interface Callbacks {
   // hooks
-  onMouseDownHook?: (e: MouseEvent, currentNode: IPublicModelNode | null) => any
-  onDblClickHook?: (e: MouseEvent, currentNode: IPublicModelNode | null) => any
-  onClickHook?: (e: MouseEvent, currentNode: IPublicModelNode | null) => any
+  onMouseDownHook?: (e: MouseEvent, currentNode: DocumentNode | null) => any
+  onDblClickHook?: (e: MouseEvent, currentNode: DocumentNode | null) => any
+  onClickHook?: (e: MouseEvent, currentNode: DocumentNode | null) => any
   // onLocateHook?: (e: any, currentNode: any) => any;
   // onAcceptHook?: (currentNode: any, locationData: any) => any;
-  onMoveHook?: (currentNode: IPublicModelNode) => boolean
+  onMoveHook?: (currentNode: DocumentNode) => boolean
   // thinkof restricted dragging
-  onHoverHook?: (currentNode: IPublicModelNode) => boolean
+  onHoverHook?: (currentNode: DocumentNode) => boolean
 
   /** Select hook; return false to make the component unselectable */
-  onSelectHook?: (currentNode: IPublicModelNode) => boolean
+  onSelectHook?: (currentNode: DocumentNode) => boolean
   onChildMoveHook?: (
-    childNode: IPublicModelNode,
-    currentNode: IPublicModelNode,
+    childNode: DocumentNode,
+    currentNode: DocumentNode,
   ) => boolean
 
   // events
   onNodeRemove?: (
-    removedNode: IPublicModelNode | null,
-    currentNode: IPublicModelNode | null,
+    removedNode: DocumentNode | null,
+    currentNode: DocumentNode | null,
   ) => void
   onNodeAdd?: (
-    addedNode: IPublicModelNode | null,
-    currentNode: IPublicModelNode | null,
+    addedNode: DocumentNode | null,
+    currentNode: DocumentNode | null,
   ) => void
-  onSubtreeModified?: (currentNode: IPublicModelNode, options: any) => void
+  onSubtreeModified?: (currentNode: DocumentNode, options: any) => void
   onResize?: (
     e: MouseEvent & {
       trigger: string
@@ -230,6 +223,6 @@ export interface IPublicTypeCallbacks {
       deltaX?: number
       deltaY?: number
     },
-    currentNode: IPublicModelNode,
+    currentNode: DocumentNode,
   ) => void
 }

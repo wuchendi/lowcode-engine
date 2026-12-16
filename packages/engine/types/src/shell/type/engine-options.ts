@@ -1,7 +1,7 @@
 import type { DataSourceRequestHandlers as RequestHandlersMap } from '@cdlab996/lowcode-protocol'
 import type { ComponentType } from 'react'
 
-export interface IPublicTypeEngineOptions {
+export interface EngineOptions {
   /**
    * when this is true, node that configured as conditional not renderring
    * will not display in canvas.

@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 
 // Generated from the element-plus docs (icon); see https://element-plus.org/zh-CN/component/icon.html
 const meta = {
@@ -78,6 +78,6 @@ const meta = {
     component: {},
   },
   snippets: [],
-} as IPublicTypeComponentMetadata
+} as ComponentMetadata
 
 export default meta

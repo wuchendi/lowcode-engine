@@ -1,9 +1,8 @@
 /* eslint-disable max-len */
-import type { IPublicTypePropConfig } from './'
+import type { PropConfig } from './'
 
-export type IPublicTypePropType =
-  IPublicTypeBasicType | IPublicTypeRequiredType | IPublicTypeComplexType
-export type IPublicTypeBasicType =
+export type PropType = BasicType | RequiredType | ComplexType
+export type BasicType =
   | 'array'
   | 'bool'
   | 'func'
@@ -13,53 +12,47 @@ export type IPublicTypeBasicType =
   | 'node'
   | 'element'
   | 'any'
-export type IPublicTypeComplexType =
-  | IPublicTypeOneOf
-  | IPublicTypeOneOfType
-  | IPublicTypeArrayOf
-  | IPublicTypeObjectOf
-  | IPublicTypeShape
-  | IPublicTypeExact
-  | IPublicTypeInstanceOf
+export type ComplexType =
+  OneOf | OneOfType | ArrayOf | ObjectOf | Shape | Exact | InstanceOf
 
-export interface IPublicTypeRequiredType {
-  type: IPublicTypeBasicType
+export interface RequiredType {
+  type: BasicType
   isRequired?: boolean
 }
 
-export interface IPublicTypeOneOf {
+export interface OneOf {
   type: 'oneOf'
   value: string[]
   isRequired?: boolean
 }
-export interface IPublicTypeOneOfType {
+export interface OneOfType {
   type: 'oneOfType'
-  value: IPublicTypePropType[]
+  value: PropType[]
   isRequired?: boolean
 }
-export interface IPublicTypeArrayOf {
+export interface ArrayOf {
   type: 'arrayOf'
-  value: IPublicTypePropType
+  value: PropType
   isRequired?: boolean
 }
-export interface IPublicTypeObjectOf {
+export interface ObjectOf {
   type: 'objectOf'
-  value: IPublicTypePropType
+  value: PropType
   isRequired?: boolean
 }
-export interface IPublicTypeShape {
+export interface Shape {
   type: 'shape'
-  value: IPublicTypePropConfig[]
+  value: PropConfig[]
   isRequired?: boolean
 }
-export interface IPublicTypeExact {
+export interface Exact {
   type: 'exact'
-  value: IPublicTypePropConfig[]
+  value: PropConfig[]
   isRequired?: boolean
 }
 
-export interface IPublicTypeInstanceOf {
+export interface InstanceOf {
   type: 'instanceOf'
-  value: IPublicTypePropConfig
+  value: PropConfig
   isRequired?: boolean
 }

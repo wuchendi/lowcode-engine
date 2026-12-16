@@ -4,23 +4,23 @@ import type {
   INode as InnerNode,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicApiProject,
-  IPublicModelDetecting,
-  IPublicModelDocumentModel,
-  IPublicModelDropLocation,
-  IPublicModelHistory,
-  IPublicModelModalNodesManager,
-  IPublicModelNode,
-  IPublicModelSelection,
-  IPublicTypeDisposable,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeDragNodeObject,
-  IPublicTypeNodeSchema,
-  IPublicTypeOnChangeOptions,
-  IPublicTypePropChangeOptions,
-  IPublicTypeRootSchema,
+  Dispose,
+  DocumentNode,
+  DragNodeDataObject,
+  DragNodeObject,
+  NodeSchema,
+  NodeSelection,
+  OnChangeOptions,
+  PropChangeOptions,
+  Detecting as PublicDetecting,
+  DocumentModel as PublicDocumentModel,
+  DropLocation as PublicDropLocation,
+  ModalNodesManager as PublicModalNodesManager,
+  Project as PublicProject,
+  RootSchema,
+  UndoHistory,
 } from '@cdlab996/lowcode-types'
-import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { GlobalEvent, TransformStage } from '@cdlab996/lowcode-types'
 import { isDragNodeObject } from '@cdlab996/lowcode-utils'
 import { Project as ShellProject } from '../api'
 import { documentSymbol, nodeSymbol } from '../symbols'
@@ -34,12 +34,12 @@ import { Selection as ShellSelection } from './selection'
 
 const shellDocSymbol = Symbol('shellDocSymbol')
 
-export class DocumentModel implements IPublicModelDocumentModel {
+export class DocumentModel implements PublicDocumentModel {
   private readonly [documentSymbol]: InnerDocumentModel
-  private _focusNode: IPublicModelNode | null
-  selection: IPublicModelSelection
-  detecting: IPublicModelDetecting
-  history: IPublicModelHistory
+  private _focusNode: DocumentNode | null
+  selection: NodeSelection
+  detecting: PublicDetecting
+  history: UndoHistory
 
   constructor(document: InnerDocumentModel) {
     this[documentSymbol] = document
@@ -52,7 +52,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
 
   static create(
     document: InnerDocumentModel | undefined | null,
-  ): IPublicModelDocumentModel | null {
+  ): PublicDocumentModel | null {
     if (!document) {
       return null
     }
@@ -79,7 +79,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * Get the project this document belongs to
    * @returns
    */
-  get project(): IPublicApiProject {
+  get project(): PublicProject {
     return ShellProject.create(this[documentSymbol].project)
   }
 
@@ -88,15 +88,15 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * root node of this documentModel
    * @returns
    */
-  get root(): IPublicModelNode | null {
+  get root(): DocumentNode | null {
     return ShellNode.create(this[documentSymbol].rootNode)
   }
 
-  get focusNode(): IPublicModelNode | null {
+  get focusNode(): DocumentNode | null {
     return this._focusNode || this.root
   }
 
-  set focusNode(node: IPublicModelNode | null) {
+  set focusNode(node: DocumentNode | null) {
     this._focusNode = node
     this[documentSymbol].designer.events.emit(
       'shell.document.focusNodeChanged',
@@ -111,8 +111,8 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * Get a Map of all nodes in the document, keyed by nodeId
    * get map of all nodes , using node.id as key
    */
-  get nodesMap(): Map<string, IPublicModelNode> {
-    const map = new Map<string, IPublicModelNode>()
+  get nodesMap(): Map<string, DocumentNode> {
+    const map = new Map<string, DocumentNode>()
     for (let id of this[documentSymbol].nodesMap.keys()) {
       map.set(id, this.getNodeById(id)!)
     }
@@ -122,15 +122,15 @@ export class DocumentModel implements IPublicModelDocumentModel {
   /**
    * Modal node manager
    */
-  get modalNodesManager(): IPublicModelModalNodesManager | null {
+  get modalNodesManager(): PublicModalNodesManager | null {
     return ModalNodesManager.create(this[documentSymbol].modalNodesManager)
   }
 
-  get dropLocation(): IPublicModelDropLocation | null {
+  get dropLocation(): PublicDropLocation | null {
     return ShellDropLocation.create(this[documentSymbol].dropLocation)
   }
 
-  set dropLocation(loc: IPublicModelDropLocation | null) {
+  set dropLocation(loc: PublicDropLocation | null) {
     this[documentSymbol].dropLocation = loc as IDropLocation | null
   }
 
@@ -139,7 +139,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * get node instance by nodeId
    * @param {string} nodeId
    */
-  getNodeById(nodeId: string): IPublicModelNode | null {
+  getNodeById(nodeId: string): DocumentNode | null {
     return ShellNode.create(this[documentSymbol].getNode(nodeId))
   }
 
@@ -147,7 +147,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * Import a schema
    * @param schema
    */
-  importSchema(schema: IPublicTypeRootSchema): void {
+  importSchema(schema: RootSchema): void {
     this[documentSymbol].import(schema)
     this[documentSymbol].designer.events.emit('shell.document.importSchema', {
       document: this,
@@ -161,8 +161,8 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * @returns
    */
   exportSchema(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Render,
-  ): IPublicTypeRootSchema | undefined {
+    stage: TransformStage = TransformStage.Render,
+  ): RootSchema | undefined {
     return this[documentSymbol].export(stage)
   }
 
@@ -175,11 +175,11 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * @returns
    */
   insertNode(
-    parent: IPublicModelNode,
-    thing: IPublicModelNode,
+    parent: DocumentNode,
+    thing: DocumentNode,
     at?: number | null | undefined,
     copy?: boolean | undefined,
-  ): IPublicModelNode | null {
+  ): DocumentNode | null {
     const node = this[documentSymbol].insertNode(
       (parent as any)[nodeSymbol] ? (parent as any)[nodeSymbol] : parent,
       (thing as any)?.[nodeSymbol] ? (thing as any)[nodeSymbol] : thing,
@@ -194,11 +194,9 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * @param data
    * @returns
    */
-  createNode<T = IPublicModelNode, S = IPublicTypeNodeSchema>(
-    data: S,
-  ): T | null {
+  createNode<T = DocumentNode, S = NodeSchema>(data: S): T | null {
     return ShellNode.create(
-      this[documentSymbol].createNode(data as IPublicTypeNodeSchema),
+      this[documentSymbol].createNode(data as NodeSchema),
     ) as T | null
   }
 
@@ -206,7 +204,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * Remove the given node / node id
    * @param idOrNode
    */
-  removeNode(idOrNode: string | IPublicModelNode): void {
+  removeNode(idOrNode: string | DocumentNode): void {
     this[documentSymbol].removeNode(idOrNode as any)
   }
 
@@ -217,13 +215,13 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * @returns boolean whether it can be dropped
    */
   checkNesting(
-    dropTarget: IPublicModelNode,
-    dragObject: IPublicTypeDragNodeObject | IPublicTypeDragNodeDataObject,
+    dropTarget: DocumentNode,
+    dragObject: DragNodeObject | DragNodeDataObject,
   ): boolean {
     let innerDragObject = dragObject
     if (isDragNodeObject(dragObject)) {
       innerDragObject.nodes = innerDragObject.nodes?.map(
-        (node: IPublicModelNode) => (node as any)[nodeSymbol] || node,
+        (node: DocumentNode) => (node as any)[nodeSymbol] || node,
       )
     }
     return this[documentSymbol].checkNesting(
@@ -235,7 +233,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   /**
    * Node added event of the current document
    */
-  onAddNode(fn: (node: IPublicModelNode) => void): IPublicTypeDisposable {
+  onAddNode(fn: (node: DocumentNode) => void): Dispose {
     return this[documentSymbol].onNodeCreate((node: InnerNode) => {
       fn(ShellNode.create(node)!)
     })
@@ -244,9 +242,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   /**
    * Node added event of the current document, fired after the node is mounted on the document
    */
-  onMountNode(
-    fn: (payload: { node: IPublicModelNode }) => void,
-  ): IPublicTypeDisposable {
+  onMountNode(fn: (payload: { node: DocumentNode }) => void): Dispose {
     return this[documentSymbol].onMountNode(({ node }) => {
       fn({ node: ShellNode.create(node)! })
     })
@@ -255,7 +251,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   /**
    * Node removed event of the current document
    */
-  onRemoveNode(fn: (node: IPublicModelNode) => void): IPublicTypeDisposable {
+  onRemoveNode(fn: (node: DocumentNode) => void): Dispose {
     return this[documentSymbol].onNodeDestroy((node: InnerNode) => {
       fn(ShellNode.create(node)!)
     })
@@ -264,9 +260,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   /**
    * Hover change event of the current document
    */
-  onChangeDetecting(
-    fn: (node: IPublicModelNode) => void,
-  ): IPublicTypeDisposable {
+  onChangeDetecting(fn: (node: DocumentNode) => void): Dispose {
     return this[documentSymbol].designer.detecting.onDetectingChange(
       (node: InnerNode) => {
         fn(ShellNode.create(node)!)
@@ -277,7 +271,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
   /**
    * Selection change event of the current document
    */
-  onChangeSelection(fn: (ids: string[]) => void): IPublicTypeDisposable {
+  onChangeSelection(fn: (ids: string[]) => void): Dispose {
     return this[documentSymbol].selection.onSelectionChange((ids: string[]) => {
       fn(ids)
     })
@@ -288,8 +282,8 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * @param fn
    */
   onChangeNodeVisible(
-    fn: (node: IPublicModelNode, visible: boolean) => void,
-  ): IPublicTypeDisposable {
+    fn: (node: DocumentNode, visible: boolean) => void,
+  ): Dispose {
     return this[documentSymbol].onChangeNodeVisible(
       (node: InnerNode, visible: boolean) => {
         fn(ShellNode.create(node)!, visible)
@@ -301,11 +295,9 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * Node children change event of the current document
    * @param fn
    */
-  onChangeNodeChildren(
-    fn: (info: IPublicTypeOnChangeOptions) => void,
-  ): IPublicTypeDisposable {
+  onChangeNodeChildren(fn: (info: OnChangeOptions) => void): Dispose {
     return this[documentSymbol].onChangeNodeChildren(
-      (info?: IPublicTypeOnChangeOptions<InnerNode>) => {
+      (info?: OnChangeOptions<InnerNode>) => {
         if (!info) {
           return
         }
@@ -321,9 +313,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * Node prop change event of the current document
    * @param fn
    */
-  onChangeNodeProp(
-    fn: (info: IPublicTypePropChangeOptions) => void,
-  ): IPublicTypeDisposable {
+  onChangeNodeProp(fn: (info: PropChangeOptions) => void): Dispose {
     const callback = (info: GlobalEvent.Node.Prop.ChangeOptions) => {
       if ((info.node as any)?.document !== this[documentSymbol]) return
       fn({
@@ -344,9 +334,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
    * import schema event
    * @param fn
    */
-  onImportSchema(
-    fn: (schema: IPublicTypeRootSchema) => void,
-  ): IPublicTypeDisposable {
+  onImportSchema(fn: (schema: RootSchema) => void): Dispose {
     return this[documentSymbol].designer.events.on(
       'shell.document.importSchema',
       (payload) => {
@@ -356,13 +344,13 @@ export class DocumentModel implements IPublicModelDocumentModel {
     )
   }
 
-  isDetectingNode(node: IPublicModelNode): boolean {
+  isDetectingNode(node: DocumentNode): boolean {
     return this.detecting.current === node
   }
 
   onFocusNodeChanged(
-    fn: (doc: IPublicModelDocumentModel, focusNode: IPublicModelNode) => void,
-  ): IPublicTypeDisposable {
+    fn: (doc: PublicDocumentModel, focusNode: DocumentNode) => void,
+  ): Dispose {
     if (!fn) {
       return () => {}
     }
@@ -375,9 +363,7 @@ export class DocumentModel implements IPublicModelDocumentModel {
     )
   }
 
-  onDropLocationChanged(
-    fn: (doc: IPublicModelDocumentModel) => void,
-  ): IPublicTypeDisposable {
+  onDropLocationChanged(fn: (doc: PublicDocumentModel) => void): Dispose {
     if (!fn) {
       return () => {}
     }

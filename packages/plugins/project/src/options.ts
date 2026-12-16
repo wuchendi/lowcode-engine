@@ -1,14 +1,14 @@
 import type {
-  IPublicModelPluginContext,
-  IPublicTypeAssetsJson,
-  IPublicTypeRootSchema,
+  AssetsJson,
+  PluginContext,
+  RootSchema,
 } from '@cdlab996/lowcode-types'
 import type { BlocksOptions } from './utils/presets'
 import type { ProjectRuntime, ProjectStorage } from './utils/storage'
 
 /** The APIs of the engine whose project is designed */
 export type ProjectApis = Pick<
-  IPublicModelPluginContext,
+  PluginContext,
   'material' | 'plugins' | 'project'
 >
 
@@ -16,11 +16,11 @@ export interface ProjectOptions {
   /** The renderer of the designer: storage keys and project files per runtime. */
   runtime: ProjectRuntime
   /** The designer's materials. */
-  assets: IPublicTypeAssetsJson
+  assets: AssetsJson
   /** What a designer without a saved project shows. */
   sample: {
     /** Pages (and low-code components, `Component` roots). */
-    roots: IPublicTypeRootSchema[]
+    roots: RootSchema[]
     /** Project messages (`this.i18n(key)`). */
     i18n?: Record<string, Record<string, string>>
   }

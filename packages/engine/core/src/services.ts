@@ -1,5 +1,5 @@
 import { Container, createToken } from '@cdlab996/lowcode-shared'
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import type { PluginContext } from '@cdlab996/lowcode-types'
 import { TransactionManager } from '@cdlab996/lowcode-utils'
 import { Assets } from './assets'
 import { Command } from './command'
@@ -26,8 +26,7 @@ export const TransactionsToken = createToken<TransactionManager>('transactions')
 /** Provided by the engine, which assembles the plugins' APIs */
 export const PluginsToken = createToken<PluginManager>('plugins')
 /** The APIs a plugin gets, for the code of the engine that runs callbacks */
-export const PluginContextToken =
-  createToken<IPublicModelPluginContext>('pluginContext')
+export const PluginContextToken = createToken<PluginContext>('pluginContext')
 
 /**
  * A container with the services of one engine that need no other package.

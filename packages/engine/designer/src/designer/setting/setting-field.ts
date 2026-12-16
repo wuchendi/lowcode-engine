@@ -1,13 +1,13 @@
 import { intl } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicTypeCustomView,
-  IPublicTypeDisposable,
-  IPublicTypeDynamicSetter,
-  IPublicTypeFieldConfig,
-  IPublicTypeFieldExtraProps,
-  IPublicTypeSetterType,
-  IPublicTypeSetValueOptions,
-  IPublicTypeTitleContent,
+  CustomView,
+  Dispose,
+  DynamicSetter,
+  FieldConfig,
+  FieldExtraProps,
+  SetterType,
+  SetValueOptions,
+  TitleContent,
 } from '@cdlab996/lowcode-types'
 import {
   isCustomView,
@@ -27,7 +27,7 @@ import type { ISettingTopEntry } from './setting-top-entry'
 
 function getSettingFieldCollectorKey(
   parent: ISettingTopEntry | ISettingField,
-  config: IPublicTypeFieldConfig,
+  config: FieldConfig,
 ) {
   let cur = parent
   const path = [config.name]
@@ -52,14 +52,14 @@ export class SettingField extends SettingPropEntry {
 
   readonly isRequired: boolean
 
-  private _config: IPublicTypeFieldConfig
+  private _config: FieldConfig
 
   parent: ISettingTopEntry | ISettingField
 
-  extraProps: IPublicTypeFieldExtraProps
+  extraProps: FieldExtraProps
 
   // ==== dynamic properties ====
-  private _title?: IPublicTypeTitleContent
+  private _title?: TitleContent
 
   get title() {
     return (
@@ -70,15 +70,15 @@ export class SettingField extends SettingPropEntry {
     )
   }
 
-  private _setter?: IPublicTypeSetterType | IPublicTypeDynamicSetter
+  private _setter?: SetterType | DynamicSetter
 
   private readonly _expanded = shallowRef(true)
 
-  private _items: Array<ISettingField | IPublicTypeCustomView> = []
+  private _items: Array<ISettingField | CustomView> = []
 
   constructor(
     parent: ISettingTopEntry | ISettingField,
-    config: IPublicTypeFieldConfig,
+    config: FieldConfig,
     private settingFieldCollector?: (
       name: string | number,
       field: ISettingField,
@@ -106,7 +106,7 @@ export class SettingField extends SettingPropEntry {
     }
   }
 
-  get setter(): IPublicTypeSetterType | null {
+  get setter(): SetterType | null {
     if (!this._setter) {
       return null
     }
@@ -131,16 +131,16 @@ export class SettingField extends SettingPropEntry {
     this._expanded.value = value
   }
 
-  get items(): Array<ISettingField | IPublicTypeCustomView> {
+  get items(): Array<ISettingField | CustomView> {
     return this._items
   }
 
-  get config(): IPublicTypeFieldConfig {
+  get config(): FieldConfig {
     return this._config
   }
 
   private initItems(
-    items: Array<IPublicTypeFieldConfig | IPublicTypeCustomView>,
+    items: Array<FieldConfig | CustomView>,
     settingFieldCollector?: {
       (name: string | number, field: ISettingField): void
       (name: string, field: ISettingField): void
@@ -160,7 +160,7 @@ export class SettingField extends SettingPropEntry {
   }
 
   // Create child setting items, usually for object/array data
-  createField(config: IPublicTypeFieldConfig): ISettingField {
+  createField(config: FieldConfig): ISettingField {
     this.settingFieldCollector?.(
       getSettingFieldCollectorKey(this.parent, config),
       this,
@@ -220,7 +220,7 @@ export class SettingField extends SettingPropEntry {
     val: any,
     isHotValue?: boolean,
     force?: boolean,
-    extraOptions?: IPublicTypeSetValueOptions,
+    extraOptions?: SetValueOptions,
   ) {
     if (isHotValue) {
       this.setHotValue(val, extraOptions)
@@ -229,7 +229,7 @@ export class SettingField extends SettingPropEntry {
     super.setValue(val, false, false, extraOptions)
   }
 
-  setHotValue(value: any, options?: IPublicTypeSetValueOptions) {
+  setHotValue(value: any, options?: SetValueOptions) {
     if (options) {
       options.fromSetHotValue = true
     } else {
@@ -272,7 +272,7 @@ export class SettingField extends SettingPropEntry {
     this.valueChange(options)
   }
 
-  onEffect(action: () => void): IPublicTypeDisposable {
+  onEffect(action: () => void): Dispose {
     const runner = effect(action)
     return () => stop(runner)
   }

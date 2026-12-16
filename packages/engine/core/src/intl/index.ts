@@ -1,5 +1,5 @@
 import { observer } from '@cdlab996/lowcode-shared/react'
-import type { IPublicTypeI18nData } from '@cdlab996/lowcode-types'
+import type { I18nData } from '@cdlab996/lowcode-types'
 import { isI18nData } from '@cdlab996/lowcode-utils'
 import { IntlMessageFormat } from 'intl-messageformat'
 import type { ReactNode } from 'react'
@@ -30,10 +30,7 @@ function injectVars(msg: string, params: any, locale: string): string {
   return formater.format(params as any) as string
 }
 
-export function intl(
-  data: IPublicTypeI18nData | ReactNode,
-  params?: object,
-): ReactNode {
+export function intl(data: I18nData | ReactNode, params?: object): ReactNode {
   if (!isI18nData(data)) {
     return data
   }

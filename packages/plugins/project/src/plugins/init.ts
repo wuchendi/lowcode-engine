@@ -1,9 +1,6 @@
 import { definePlugin } from '@cdlab996/lowcode-engine'
 import { injectAssets } from '@cdlab996/lowcode-plugin-inject'
-import type {
-  IPublicTypeAssetsJson,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
+import type { AssetsJson, RootSchema } from '@cdlab996/lowcode-types'
 import type { ProjectOptions } from '../options'
 import type { ProjectStorage } from '../utils/storage'
 import type { ProjectMaterials } from './materials'
@@ -22,9 +19,7 @@ export function createInitPlugin(
     name: 'ProjectInit',
     async setup(ctx) {
       const { material, project, canvas } = ctx
-      const assets = (await injectAssets(
-        options.assets,
-      )) as IPublicTypeAssetsJson
+      const assets = (await injectAssets(options.assets)) as AssetsJson
       // Before the project materials merge into the assets
       await material.setAssets(assets)
 
@@ -51,7 +46,7 @@ export function createInitPlugin(
         projectSchema?.componentsTree.length
           ? projectSchema.componentsTree
           : options.sample.roots
-      ) as IPublicTypeRootSchema[]
+      ) as RootSchema[]
 
       let opened = false
       canvas.onReady(() => {

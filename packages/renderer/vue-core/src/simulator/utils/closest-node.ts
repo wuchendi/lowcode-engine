@@ -1,4 +1,4 @@
-import type { IPublicTypeNodeInstance } from '@cdlab996/lowcode-types'
+import type { NodeInstance } from '@cdlab996/lowcode-types'
 import type { ComponentInstance } from '../../adapter'
 import { getAdapter } from '../../adapter'
 import type { CompRootData } from './comp-node'
@@ -31,7 +31,7 @@ export function getClosestNodeInstance(
   el: Element,
   specId: string | undefined,
   owners: NodeOwners = NO_OWNERS,
-): IPublicTypeNodeInstance<ComponentRecord> | null {
+): NodeInstance<ComponentRecord> | null {
   if (!document.contains(el)) {
     console.warn('The element no longer exists', el)
     return null
@@ -43,7 +43,7 @@ export function getClosestNodeInstanceByComponent(
   instance: ComponentInstance | null,
   specId: string | undefined,
   nodeOf?: (instance: ComponentInstance) => CompRootData | undefined,
-): IPublicTypeNodeInstance<ComponentRecord> | null {
+): NodeInstance<ComponentRecord> | null {
   while (instance) {
     // By its element too: one component may be the root of another
     const owner = [
@@ -71,7 +71,7 @@ export function getClosestNodeInstanceByElement(
   el: Element,
   specId: string | undefined,
   owners: NodeOwners = NO_OWNERS,
-): IPublicTypeNodeInstance<ComponentRecord> | null {
+): NodeInstance<ComponentRecord> | null {
   while (el) {
     const owner = ownerOf(el, owners)
     if (owner) {

@@ -1,10 +1,10 @@
-import type { IPublicTypeNodeData } from './node-data'
-import type { IPublicTypeNodeSchema } from './node-schema'
+import type { NodeData } from './node-data'
+import type { NodeSchema } from './node-schema'
 
 /**
  * Slot schema
  */
-export interface IPublicTypeSlotSchema extends IPublicTypeNodeSchema {
+export interface SlotSchema extends NodeSchema {
   componentName: 'Slot'
   name?: string
   title?: string
@@ -14,5 +14,5 @@ export interface IPublicTypeSlotSchema extends IPublicTypeNodeSchema {
     slotName?: string
     slotParams?: string[]
   }
-  children?: IPublicTypeNodeData[] | IPublicTypeNodeData
+  children?: NodeData[] | NodeData
 }

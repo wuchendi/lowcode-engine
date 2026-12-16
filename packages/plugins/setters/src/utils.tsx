@@ -1,11 +1,11 @@
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import type { RootSchema } from '@cdlab996/lowcode-types'
 
 /** The part of the engine's project the setters read. */
 interface ProjectLike {
   currentDocument?: {
-    exportSchema(stage: never): IPublicTypeRootSchema | undefined
+    exportSchema(stage: never): RootSchema | undefined
   } | null
-  exportSchema(stage?: never): { componentsTree: IPublicTypeRootSchema[] }
+  exportSchema(stage?: never): { componentsTree: RootSchema[] }
 }
 
 /**
@@ -13,9 +13,7 @@ interface ProjectLike {
  * has several documents, and `exportSchema().componentsTree[0]` is always
  * the first page.
  */
-export function currentRoot(
-  project: ProjectLike,
-): IPublicTypeRootSchema | undefined {
+export function currentRoot(project: ProjectLike): RootSchema | undefined {
   return (
     project.currentDocument?.exportSchema('save' as never) ??
     project.exportSchema().componentsTree[0]
@@ -24,13 +22,13 @@ export function currentRoot(
 
 /** State of a root schema. */
 export function rootState(
-  root: IPublicTypeRootSchema | undefined,
+  root: RootSchema | undefined,
 ): Record<string, unknown> {
   return { ...root?.state }
 }
 
 /** Method names of a root schema. */
-export function rootMethods(root: IPublicTypeRootSchema | undefined): string[] {
+export function rootMethods(root: RootSchema | undefined): string[] {
   return Object.keys(root?.methods ?? {})
 }
 

@@ -4,4 +4,4 @@
  *
  */
 // eslint-disable-next-line no-shadow
-export enum IPublicEnumEventNames {}
+export enum EventNames {}

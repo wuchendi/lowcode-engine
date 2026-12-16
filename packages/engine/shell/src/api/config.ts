@@ -1,13 +1,9 @@
 import type { IEngineConfig } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
-import type {
-  IPublicModelEngineConfig,
-  IPublicModelPreference,
-  IPublicTypeDisposable,
-} from '@cdlab996/lowcode-types'
+import type { Dispose, EngineConfig, Preference } from '@cdlab996/lowcode-types'
 import { configSymbol } from '../symbols'
 
-export class Config implements IPublicModelEngineConfig {
+export class Config implements EngineConfig {
   private readonly [configSymbol]: IEngineConfig
 
   constructor(
@@ -37,12 +33,12 @@ export class Config implements IPublicModelEngineConfig {
     return this[configSymbol].onceGot(key)
   }
 
-  onGot(key: string, fn: (data: any) => void): IPublicTypeDisposable {
+  onGot(key: string, fn: (data: any) => void): Dispose {
     const off = this[configSymbol].onGot(key, fn)
     return this.disposables?.add(off) ?? off
   }
 
-  getPreference(): IPublicModelPreference {
+  getPreference(): Preference {
     return this[configSymbol].getPreference()
   }
 }

@@ -1,12 +1,12 @@
-import type { IPublicTypeNodeSchema } from '@cdlab996/lowcode-types'
+import type { NodeSchema } from '@cdlab996/lowcode-types'
 import { isJSSlot } from './check-types'
 import { isPlainObject } from './is-plain-object'
 
 export function getNodeSchemaById(
-  schema: IPublicTypeNodeSchema,
+  schema: NodeSchema,
   nodeId: string,
-): IPublicTypeNodeSchema | undefined {
-  let found: IPublicTypeNodeSchema | undefined
+): NodeSchema | undefined {
+  let found: NodeSchema | undefined
   if (schema.id === nodeId) {
     return schema
   }
@@ -14,7 +14,7 @@ export function getNodeSchemaById(
   // Find children
   if (Array.isArray(children)) {
     for (const child of children) {
-      found = getNodeSchemaById(child as IPublicTypeNodeSchema, nodeId)
+      found = getNodeSchemaById(child as NodeSchema, nodeId)
       if (found) return found
     }
   }
@@ -28,19 +28,19 @@ export function getNodeSchemaById(
 function getNodeSchemaFromPropsById(
   props: any,
   nodeId: string,
-): IPublicTypeNodeSchema | undefined {
-  let found: IPublicTypeNodeSchema | undefined
+): NodeSchema | undefined {
+  let found: NodeSchema | undefined
   for (const [_key, value] of Object.entries(props)) {
     if (isJSSlot(value)) {
-      // value is an array { type: 'JSSlot', value: IPublicTypeNodeSchema[] }
+      // value is an array { type: 'JSSlot', value: NodeSchema[] }
       if (Array.isArray(value.value)) {
         for (const child of value.value) {
-          found = getNodeSchemaById(child as IPublicTypeNodeSchema, nodeId)
+          found = getNodeSchemaById(child as NodeSchema, nodeId)
           if (found) return found
         }
       }
-      // value is an object { type: 'JSSlot', value: IPublicTypeNodeSchema }
-      found = getNodeSchemaById(value.value as IPublicTypeNodeSchema, nodeId)
+      // value is an object { type: 'JSSlot', value: NodeSchema }
+      found = getNodeSchemaById(value.value as NodeSchema, nodeId)
       if (found) return found
     } else if (isPlainObject(value)) {
       found = getNodeSchemaFromPropsById(value, nodeId)

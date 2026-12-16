@@ -1,7 +1,7 @@
 import type {
-  IPublicModelNode,
-  IPublicTypeDisposable,
-  IPublicTypePropChangeOptions,
+  Dispose,
+  DocumentNode,
+  PropChangeOptions,
 } from '@cdlab996/lowcode-types'
 import type { IOutlinePanelPluginContext, TreeMaster } from './tree-master'
 import TreeNode from './tree-node'
@@ -13,7 +13,7 @@ export class Tree {
 
   private changeFrame = 0
 
-  private disposers: IPublicTypeDisposable[] = []
+  private disposers: Dispose[] = []
 
   /** Calls `fn` (once per frame) when a node of the tree changes. */
   onChange(fn: () => void): () => void {
@@ -52,18 +52,18 @@ export class Tree {
 
     if (!doc) return
     this.disposers = [
-      doc.onChangeNodeChildren((info: { node: IPublicModelNode }) => {
+      doc.onChangeNodeChildren((info: { node: DocumentNode }) => {
         const { node } = info
         const treeNode = this.getTreeNodeById(node.id)
         treeNode?.notifyExpandableChanged()
       }),
-      doc.onRemoveNode((node: IPublicModelNode) => {
+      doc.onRemoveNode((node: DocumentNode) => {
         this.treeNodesMap.delete(node.id)
       }),
       doc.history.onChangeCursor(() => {
         this.root?.notifyExpandableChanged()
       }),
-      doc.onChangeNodeProp((info: IPublicTypePropChangeOptions) => {
+      doc.onChangeNodeProp((info: PropChangeOptions) => {
         const { node, key } = info
         const treeNode = this.getTreeNodeById(node.id)
         if (key === '___title___') {
@@ -74,7 +74,7 @@ export class Tree {
           treeNode?.notifyLoopChanged()
         }
       }),
-      doc.onChangeNodeVisible((node: IPublicModelNode, visible: boolean) => {
+      doc.onChangeNodeVisible((node: DocumentNode, visible: boolean) => {
         const treeNode = this.getTreeNodeById(node.id)
         treeNode?.setHidden(!visible)
       }),
@@ -100,7 +100,7 @@ export class Tree {
     this.expandAllAncestors(treeNode)
   }
 
-  getTreeNode(node: IPublicModelNode): TreeNode {
+  getTreeNode(node: DocumentNode): TreeNode {
     if (this.treeNodesMap.has(node.id)) {
       const tnode = this.treeNodesMap.get(node.id)!
       tnode.setNode(node)

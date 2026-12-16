@@ -1,8 +1,3 @@
-// this folder contains all interfaces/types working as type definition
-//   - some exists as type TypeName
-//   - some althought exists as interfaces , but there won`t be any class implements them.
-// all of above cases will with prefix IPublicType, eg. IPublicTypeSomeName
-
 export * from './action-content-object'
 export * from './active-target'
 export * from './advanced'

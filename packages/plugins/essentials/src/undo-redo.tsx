@@ -1,9 +1,6 @@
 import { RedoOutlined, UndoOutlined } from '@ant-design/icons'
 import { definePlugin } from '@cdlab996/lowcode-engine'
-import type {
-  IPublicApiProject,
-  IPublicTypeDisposable,
-} from '@cdlab996/lowcode-types'
+import type { Dispose, Project } from '@cdlab996/lowcode-types'
 import { Button, Space, Tooltip } from 'antd'
 import React, { PureComponent } from 'react'
 import { intl } from './locale'
@@ -14,15 +11,15 @@ export interface IState {
 }
 
 interface UndoRedoProps {
-  project: IPublicApiProject
+  project: Project
 }
 
 class UndoRedo extends PureComponent<UndoRedoProps, IState> {
   static displayName = 'LowcodeUndoRedo'
 
   private history: any
-  private changeDocumentDispose?: IPublicTypeDisposable
-  private changeStateDispose?: IPublicTypeDisposable
+  private changeDocumentDispose?: Dispose
+  private changeStateDispose?: Dispose
   constructor(props: UndoRedoProps) {
     super(props)
     this.state = {

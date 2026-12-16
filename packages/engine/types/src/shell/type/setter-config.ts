@@ -1,25 +1,20 @@
-import type {
-  IPublicModelSettingField,
-  IPublicTypeCompositeValue,
-  IPublicTypeCustomView,
-  IPublicTypeTitleContent,
-} from '..'
-import type { IPublicTypeDynamicProps } from './dynamic-props'
+import type { CompositeValue, CustomView, SettingField, TitleContent } from '..'
+import type { DynamicProps } from './dynamic-props'
 
 /**
  * Setter config
  */
-export interface IPublicTypeSetterConfig {
+export interface SetterConfig {
   // if *string* passed must be a registered Setter Name
   /**
    * Which setter to use
    */
-  componentName: string | IPublicTypeCustomView
+  componentName: string | CustomView
 
   /**
    * the props pass to Setter Component
    */
-  props?: Record<string, unknown> | IPublicTypeDynamicProps
+  props?: Record<string, unknown> | DynamicProps
 
   /**
    * Required?
@@ -33,7 +28,7 @@ export interface IPublicTypeSetterConfig {
    *
    * @todo initialValue and defaultValue may need to be mutually exclusive
    */
-  initialValue?: any | ((target: IPublicModelSettingField) => any)
+  initialValue?: any | ((target: SettingField) => any)
 
   defaultValue?: any
 
@@ -41,20 +36,20 @@ export interface IPublicTypeSetterConfig {
   /**
    * Used by MixedSetter to display the setter when switching
    */
-  title?: IPublicTypeTitleContent
+  title?: TitleContent
 
   // for MixedSetter check this is available
   /**
    * Used by MixedSetter to decide which one to select first
    */
-  condition?: (target: IPublicModelSettingField) => boolean
+  condition?: (target: SettingField) => boolean
 
   /**
    * Used by MixedSetter to declare the type when switching values
    *
    * @todo push forward in the material spec
    */
-  valueType?: IPublicTypeCompositeValue[]
+  valueType?: CompositeValue[]
 
   // whether this is a dynamic setter, defaults to true
   isDynamic?: boolean

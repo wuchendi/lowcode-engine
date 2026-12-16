@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import type { IPublicTypeI18nData } from '..'
+import type { I18nData } from '..'
 
-export interface IPublicTypeTipConfig {
+export interface TipConfig {
   /**
    * className
    */
@@ -10,7 +10,7 @@ export interface IPublicTypeTipConfig {
   /**
    * Tip content
    */
-  children?: IPublicTypeI18nData | ReactNode
+  children?: I18nData | ReactNode
   theme?: string
 
   /**

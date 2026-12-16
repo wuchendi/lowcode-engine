@@ -1,9 +1,9 @@
-import type { IPublicTypePropType } from './'
+import type { PropType } from './'
 
 /**
  * Component prop info
  */
-export interface IPublicTypePropConfig {
+export interface PropConfig {
   /**
    * Prop name
    */
@@ -11,7 +11,7 @@ export interface IPublicTypePropConfig {
   /**
    * Prop type
    */
-  propType: IPublicTypePropType
+  propType: PropType
   /**
    * Prop description
    */

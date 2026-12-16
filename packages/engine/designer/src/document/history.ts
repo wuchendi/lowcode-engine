@@ -1,11 +1,7 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import { queueJob } from '@cdlab996/lowcode-shared'
-import type {
-  IPublicModelHistory,
-  IPublicTypeDisposable,
-  IPublicTypeNodeSchema,
-} from '@cdlab996/lowcode-types'
+import type { Dispose, NodeSchema, UndoHistory } from '@cdlab996/lowcode-types'
 import { Logger } from '@cdlab996/lowcode-utils'
 import { ReactiveEffect } from '@vue/reactivity'
 import type { IDocumentModel } from '../designer'
@@ -16,12 +12,12 @@ const logger = new Logger({ level: 'warn', bizName: 'history' })
 /** The number of records kept */
 const LIMIT = 100
 
-export interface IHistory extends IPublicModelHistory {
-  onStateChange(func: () => any): IPublicTypeDisposable
+export interface IHistory extends UndoHistory {
+  onStateChange(func: () => any): Dispose
   destroy(): void
 }
 
-export class History<T = IPublicTypeNodeSchema> implements IHistory {
+export class History<T = NodeSchema> implements IHistory {
   private session: Session
 
   private records: Session[]
@@ -193,11 +189,11 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
    * @param func
    * @returns
    */
-  onChangeState(func: () => any): IPublicTypeDisposable {
+  onChangeState(func: () => any): Dispose {
     return this.onStateChange(func)
   }
 
-  onStateChange(func: () => any): IPublicTypeDisposable {
+  onStateChange(func: () => any): Dispose {
     this.emitter.on('statechange', func)
     return () => {
       this.emitter.removeListener('statechange', func)
@@ -209,7 +205,7 @@ export class History<T = IPublicTypeNodeSchema> implements IHistory {
    * @param func
    * @returns
    */
-  onChangeCursor(func: () => any): IPublicTypeDisposable {
+  onChangeCursor(func: () => any): Dispose {
     return this.onCursor(func)
   }
 

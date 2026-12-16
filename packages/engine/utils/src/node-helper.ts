@@ -1,9 +1,9 @@
 // Types only
-import type { IPublicModelNode } from '@cdlab996/lowcode-types'
+import type { DocumentNode } from '@cdlab996/lowcode-types'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 
 export const getClosestNode = <
-  Node extends { readonly parent?: unknown } = IPublicModelNode,
+  Node extends { readonly parent?: unknown } = DocumentNode,
 >(
   node: Node | null | undefined,
   until: (n: Node) => boolean,
@@ -24,12 +24,12 @@ export const getClosestNode = <
  * @param {unknown} e click event
  * @returns {boolean} whether it can be clicked; true means clickable
  */
-export function canClickNode<Node = IPublicModelNode>(
+export function canClickNode<Node = DocumentNode>(
   node: Node,
   e: MouseEvent | ReactMouseEvent,
 ): boolean {
   // the hook receives the node and the event as the caller passes them
-  const hookNode = node as unknown as IPublicModelNode
+  const hookNode = node as unknown as DocumentNode
   const onClickHook = hookNode.componentMeta?.advanced?.callbacks?.onClickHook
   const canClick =
     typeof onClickHook === 'function'

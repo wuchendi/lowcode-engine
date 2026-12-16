@@ -1,6 +1,6 @@
 import type { Plugin } from '../type'
 
-export interface IPublicApiPlugins {
+export interface Plugins {
   /**
    * Adds a plugin: to set up when the engine starts, or at once when it has
    * started. Rejects when its name is taken, or when its setup fails.

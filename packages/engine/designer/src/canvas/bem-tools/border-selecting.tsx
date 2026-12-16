@@ -1,6 +1,6 @@
 import { intl } from '@cdlab996/lowcode-engine-core'
 import { isReactComponent, observer } from '@cdlab996/lowcode-shared/react'
-import type { IPublicTypeActionContentObject } from '@cdlab996/lowcode-types'
+import type { ActionContentObject } from '@cdlab996/lowcode-types'
 import { createIcon, isActionContentObject } from '@cdlab996/lowcode-utils'
 import { Tooltip } from 'antd'
 import classNames from 'classnames'
@@ -128,7 +128,7 @@ class Toolbar extends Component<{ observed: OffsetObserver }> {
 observer(Toolbar)
 
 function createAction(
-  content: ReactNode | ComponentType<any> | IPublicTypeActionContentObject,
+  content: ReactNode | ComponentType<any> | ActionContentObject,
   key: string,
   node: INode,
 ) {

@@ -1,8 +1,8 @@
-import type { IPublicEnumTransformStage } from '../enum'
-import type { IPublicTypeCompositeValue, IPublicTypeNodeData } from '../type'
-import type { IPublicModelNode } from './'
+import type { TransformStage } from '../enum'
+import type { CompositeValue, NodeData } from '../type'
+import type { DocumentNode } from './'
 
-export interface IPublicModelProp<Node = IPublicModelNode> {
+export interface Prop<Node = DocumentNode> {
   /**
    * id
    */
@@ -33,12 +33,7 @@ export interface IPublicModelProp<Node = IPublicModelNode> {
    * set value for this prop
    * @param val
    */
-  setValue(
-    val:
-      | IPublicTypeCompositeValue
-      | IPublicTypeNodeData
-      | IPublicTypeNodeData[],
-  ): void
+  setValue(val: CompositeValue | NodeData | NodeData[]): void
 
   /**
    * get value of this prop
@@ -55,5 +50,5 @@ export interface IPublicModelProp<Node = IPublicModelNode> {
    * export schema
    * @param stage
    */
-  exportSchema(stage: IPublicEnumTransformStage): IPublicTypeCompositeValue
+  exportSchema(stage: TransformStage): CompositeValue
 }

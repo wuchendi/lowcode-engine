@@ -1,8 +1,6 @@
-import type { IPublicTypeActionContentObject } from '@cdlab996/lowcode-types'
+import type { ActionContentObject } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 
-export function isActionContentObject(
-  obj: any,
-): obj is IPublicTypeActionContentObject {
+export function isActionContentObject(obj: any): obj is ActionContentObject {
   return isObject(obj)
 }

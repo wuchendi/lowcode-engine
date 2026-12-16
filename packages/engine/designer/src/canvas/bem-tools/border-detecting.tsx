@@ -1,6 +1,6 @@
 import { Title } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
-import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
+import type { TitleContent } from '@cdlab996/lowcode-types'
 import { getClosestNode } from '@cdlab996/lowcode-utils'
 import classNames from 'classnames'
 import { Component, Fragment, PureComponent } from 'react'
@@ -8,7 +8,7 @@ import { intl } from '../../locale'
 import type { CanvasController } from '../controller'
 
 export class BorderDetectingInstance extends PureComponent<{
-  title: IPublicTypeTitleContent
+  title: TitleContent
   rect: DOMRect | null
   scale: number
   scrollX: number

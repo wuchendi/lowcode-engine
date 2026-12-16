@@ -1,7 +1,7 @@
 import type {
-  IPublicApiSetters,
-  IPublicTypeCustomView,
-  IPublicTypeDisposable,
+  CustomView,
+  Dispose,
+  Setters as PublicSetters,
   Setter,
 } from '@cdlab996/lowcode-types'
 import { createContent } from '@cdlab996/lowcode-utils'
@@ -11,13 +11,13 @@ export const defineSetter = <T, P extends object = {}>(
   setter: Setter<T, P>,
 ): Setter<T, P> => setter
 
-export interface ISetters extends IPublicApiSetters {}
+export interface ISetters extends PublicSetters {}
 
 export class Setters implements ISetters {
   /** The registrations of each name: the last one counts */
   private readonly registered = new Map<string, Setter[]>()
 
-  register = (setters: Setter | Setter[]): IPublicTypeDisposable => {
+  register = (setters: Setter | Setter[]): Dispose => {
     // Copies, as one setter can be registered twice
     const own = [setters].flat().map((setter) => ({ ...setter }))
     for (const setter of own) {
@@ -41,7 +41,7 @@ export class Setters implements ISetters {
   getAll = (): Setter[] =>
     [...this.registered.keys()].map((name) => this.get(name)!)
 
-  render = (setter: string | IPublicTypeCustomView, props: object) => {
+  render = (setter: string | CustomView, props: object) => {
     if (typeof setter !== 'string') return createContent(setter, { ...props })
     const registered = this.get(setter)
     if (!registered) return null

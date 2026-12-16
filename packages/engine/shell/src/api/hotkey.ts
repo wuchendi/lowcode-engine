@@ -1,15 +1,15 @@
 import type { Hotkey as InnerHotkey } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
-  IPublicApiHotkey,
-  IPublicTypeDisposable,
-  IPublicTypeHotkeyCallback,
+  Dispose,
+  HotkeyCallback,
+  Hotkey as PublicHotkey,
 } from '@cdlab996/lowcode-types'
 import { hotkeySymbol } from '../symbols'
 
 const innerHotkeySymbol = Symbol('innerHotkey')
 
-export class Hotkey implements IPublicApiHotkey {
+export class Hotkey implements PublicHotkey {
   private readonly [innerHotkeySymbol]: InnerHotkey
   get [hotkeySymbol](): InnerHotkey {
     return this[innerHotkeySymbol]
@@ -31,9 +31,9 @@ export class Hotkey implements IPublicApiHotkey {
    */
   bind(
     combos: string[] | string,
-    callback: IPublicTypeHotkeyCallback,
+    callback: HotkeyCallback,
     action?: string,
-  ): IPublicTypeDisposable {
+  ): Dispose {
     this[hotkeySymbol].bind(combos, callback, action)
     const unbind = () => {
       this[hotkeySymbol].unbind(combos, callback, action)

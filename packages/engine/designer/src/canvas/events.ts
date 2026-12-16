@@ -1,4 +1,4 @@
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { isFormEvent } from '@cdlab996/lowcode-utils'
 import type { IDesigner } from '../designer'
 import { isShaken } from '../designer'
@@ -112,7 +112,7 @@ function listenToPress(doc: Document, context: CanvasEventsContext) {
           ? selection.getTopNodes()
           : [node]
       dragon.boost(
-        { type: IPublicEnumDragObjectType.Node, nodes },
+        { type: DragObjectType.Node, nodes },
         down,
         inGrid ? rglNode : undefined,
       )

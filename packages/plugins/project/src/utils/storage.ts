@@ -1,7 +1,4 @@
-import type {
-  IPublicTypePackage,
-  IPublicTypeProjectSchema,
-} from '@cdlab996/lowcode-types'
+import type { Package, ProjectSchema } from '@cdlab996/lowcode-types'
 
 /** The renderer a project is designed for; projects of two runtimes differ. */
 export type ProjectRuntime = 'react' | 'vue2' | 'vue3'
@@ -15,8 +12,8 @@ export const RUNTIME_LABELS: Record<ProjectRuntime, string> = {
 
 /** What the designer saves: the project schema and the packages it uses. */
 export interface ProjectRecord {
-  schema: IPublicTypeProjectSchema
-  packages: IPublicTypePackage[]
+  schema: ProjectSchema
+  packages: Package[]
   /** `assets.json` URLs of the materials added to the project. */
   materials?: string[]
 }
@@ -115,7 +112,7 @@ export function parseProjectFile(
   } catch {
     throw new ProjectFileError('invalid')
   }
-  const schema = file?.schema as IPublicTypeProjectSchema | undefined
+  const schema = file?.schema as ProjectSchema | undefined
   if (
     file?.format !== FORMAT ||
     file.version !== VERSION ||
@@ -130,7 +127,7 @@ export function parseProjectFile(
   }
   return {
     schema,
-    packages: file.packages as IPublicTypePackage[],
+    packages: file.packages as Package[],
     ...(file.materials ? { materials: file.materials as string[] } : {}),
   }
 }

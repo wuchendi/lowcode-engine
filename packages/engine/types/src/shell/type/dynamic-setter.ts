@@ -1,6 +1,6 @@
-import type { IPublicModelSettingField, IPublicTypeCustomView } from '..'
-import type { IPublicTypeSetterConfig } from './setter-config'
+import type { CustomView, SettingField } from '..'
+import type { SetterConfig } from './setter-config'
 
-export type IPublicTypeDynamicSetter = (
-  target: IPublicModelSettingField,
-) => string | IPublicTypeSetterConfig | IPublicTypeCustomView
+export type DynamicSetter = (
+  target: SettingField,
+) => string | SetterConfig | CustomView

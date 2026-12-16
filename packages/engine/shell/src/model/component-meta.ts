@@ -3,21 +3,21 @@ import type {
   IComponentMeta as InnerComponentMeta,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelComponentMeta,
-  IPublicModelNode,
-  IPublicTypeAdvanced,
-  IPublicTypeFieldConfig,
-  IPublicTypeI18nData,
-  IPublicTypeIconType,
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypeNpmInfo,
-  IPublicTypeTransformedComponentMetadata,
+  Advanced,
+  DocumentNode,
+  FieldConfig,
+  I18nData,
+  IconType,
+  NodeData,
+  NodeSchema,
+  NpmInfo,
+  ComponentMeta as PublicComponentMeta,
+  TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import type { ReactElement } from 'react'
 import { componentMetaSymbol, nodeSymbol } from '../symbols'
 
-export class ComponentMeta implements IPublicModelComponentMeta {
+export class ComponentMeta implements PublicComponentMeta {
   private readonly [componentMetaSymbol]: InnerComponentMeta
 
   isComponentMeta = true
@@ -28,7 +28,7 @@ export class ComponentMeta implements IPublicModelComponentMeta {
 
   static create(
     componentMeta: InnerComponentMeta | null | undefined,
-  ): IPublicModelComponentMeta | null {
+  ): PublicComponentMeta | null {
     if (!componentMeta) {
       return null
     }
@@ -59,28 +59,28 @@ export class ComponentMeta implements IPublicModelComponentMeta {
   /**
    * Metadata configure
    */
-  get configure(): IPublicTypeFieldConfig[] {
+  get configure(): FieldConfig[] {
     return this[componentMetaSymbol].configure
   }
 
   /**
    * Title
    */
-  get title(): string | IPublicTypeI18nData | ReactElement {
+  get title(): string | I18nData | ReactElement {
     return this[componentMetaSymbol].title
   }
 
   /**
    * Icon
    */
-  get icon(): IPublicTypeIconType {
+  get icon(): IconType {
     return this[componentMetaSymbol].icon
   }
 
   /**
    * Component npm info
    */
-  get npm(): IPublicTypeNpmInfo {
+  get npm(): NpmInfo {
     return this[componentMetaSymbol].npm
   }
 
@@ -88,7 +88,7 @@ export class ComponentMeta implements IPublicModelComponentMeta {
     return this[componentMetaSymbol].availableActions
   }
 
-  get advanced(): IPublicTypeAdvanced {
+  get advanced(): Advanced {
     return this[componentMetaSymbol].advanced
   }
 
@@ -96,7 +96,7 @@ export class ComponentMeta implements IPublicModelComponentMeta {
    * Get the metadata
    * @returns
    */
-  getMetadata(): IPublicTypeTransformedComponentMetadata {
+  getMetadata(): TransformedComponentMetadata {
     return this[componentMetaSymbol].getMetadata()
   }
 
@@ -106,10 +106,7 @@ export class ComponentMeta implements IPublicModelComponentMeta {
    * @param parent
    * @returns
    */
-  checkNestingUp(
-    my: IPublicModelNode | IPublicTypeNodeData,
-    parent: INode,
-  ): boolean {
+  checkNestingUp(my: DocumentNode | NodeData, parent: INode): boolean {
     const curNode = (my as any).isNode ? (my as any)[nodeSymbol] : my
     return this[componentMetaSymbol].checkNestingUp(curNode as any, parent)
   }
@@ -121,8 +118,8 @@ export class ComponentMeta implements IPublicModelComponentMeta {
    * @returns
    */
   checkNestingDown(
-    my: IPublicModelNode | IPublicTypeNodeData,
-    target: IPublicTypeNodeSchema | IPublicModelNode | IPublicTypeNodeSchema[],
+    my: DocumentNode | NodeData,
+    target: NodeSchema | DocumentNode | NodeSchema[],
   ) {
     const curNode = (my as any)?.isNode ? (my as any)[nodeSymbol] : my
     return this[componentMetaSymbol].checkNestingDown(

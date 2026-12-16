@@ -1,9 +1,6 @@
 import { intl as intlData, Title } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
-import type {
-  IPublicTypeI18nData,
-  IPublicTypeTitleContent,
-} from '@cdlab996/lowcode-types'
+import type { I18nData, TitleContent } from '@cdlab996/lowcode-types'
 import { isI18nData } from '@cdlab996/lowcode-utils'
 import classNames from 'classnames'
 import type { ReactElement } from 'react'
@@ -14,7 +11,7 @@ import type { INode } from '../../document/node'
 import { intl } from '../../locale'
 
 export class BorderContainerInstance extends PureComponent<{
-  title: IPublicTypeTitleContent
+  title: TitleContent
   rect: DOMRect | null
   scale: number
   scrollX: number
@@ -42,7 +39,7 @@ export class BorderContainerInstance extends PureComponent<{
   }
 }
 
-export function getTitle(title: string | IPublicTypeI18nData | ReactElement) {
+export function getTitle(title: string | I18nData | ReactElement) {
   if (typeof title === 'string') return title
   if (isI18nData(title)) {
     return intl('Drop into {title}', { title: intlData(title) })

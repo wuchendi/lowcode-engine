@@ -1,4 +1,4 @@
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import type { PluginContext } from '@cdlab996/lowcode-types'
 import { definePlugin, PluginManager } from '../../src/plugin'
 
 /** A promise, and what settles it. */
@@ -21,7 +21,7 @@ describe('PluginManager', () => {
         ({
           name,
           onDispose: (release: () => void) => void disposables.add(release),
-        }) as unknown as IPublicModelPluginContext,
+        }) as unknown as PluginContext,
     )
   })
   afterEach(() => {

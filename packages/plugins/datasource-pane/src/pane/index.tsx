@@ -1,10 +1,10 @@
 import type { InterpretDataSourceConfig } from '@cdlab996/lowcode-protocol'
 import type {
-  IPublicApiCanvas,
-  IPublicApiProject as Project,
-  IPublicApiSetters as Setters,
+  Canvas,
+  Project as Project,
+  Setters as Setters,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { Alert, Button } from 'antd'
 import React, { PureComponent } from 'react'
 import { DndProvider } from 'react-dnd'
@@ -30,7 +30,7 @@ export interface DataSource {
 
 export interface DataSourcePanePluginProps {
   project: Project
-  canvas: IPublicApiCanvas
+  canvas: Canvas
   setters: Setters | null
   importPlugins?: DataSourcePaneImportPlugin[]
   dataSourceTypes: DataSourceType[]
@@ -91,7 +91,7 @@ export default class DataSourcePanePlugin extends PureComponent<
   handleSchemaChange = (schema: DataSource) => {
     const { project, canvas } = this.props
     const doc = project.currentDocument
-    const root = doc?.exportSchema(IPublicEnumTransformStage.Save)
+    const root = doc?.exportSchema(TransformStage.Save)
     if (!doc || !root) return
     doc.importSchema({ ...root, dataSource: schema })
     canvas.rerender()
@@ -112,9 +112,8 @@ export default class DataSourcePanePlugin extends PureComponent<
     } = this.props
     const { panelKey, docId } = this.state
 
-    let schema = project.currentDocument?.exportSchema(
-      IPublicEnumTransformStage.Save,
-    )?.dataSource as DataSource | undefined
+    let schema = project.currentDocument?.exportSchema(TransformStage.Save)
+      ?.dataSource as DataSource | undefined
     if (!isSchemaValid(schema)) {
       logger.warn('Found an invalid schema', schema)
       schema = correctSchema(schema)

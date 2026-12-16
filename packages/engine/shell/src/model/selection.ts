@@ -4,14 +4,14 @@ import type {
   ISelection,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelNode,
-  IPublicModelSelection,
-  IPublicTypeDisposable,
+  Dispose,
+  DocumentNode,
+  NodeSelection,
 } from '@cdlab996/lowcode-types'
 import { selectionSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 
-export class Selection implements IPublicModelSelection {
+export class Selection implements NodeSelection {
   private readonly [selectionSymbol]: ISelection
 
   constructor(document: InnerDocumentModel) {
@@ -28,7 +28,7 @@ export class Selection implements IPublicModelSelection {
   /**
    * return selected Node instance
    */
-  get node(): IPublicModelNode | null {
+  get node(): DocumentNode | null {
     const nodes = this.getNodes()
     return nodes && nodes.length > 0 ? nodes[0] : null
   }
@@ -85,9 +85,9 @@ export class Selection implements IPublicModelSelection {
    * Get the selected node instances
    * @returns
    */
-  getNodes(): IPublicModelNode[] {
+  getNodes(): DocumentNode[] {
     const innerNodes = this[selectionSymbol].getNodes()
-    const nodes: IPublicModelNode[] = []
+    const nodes: DocumentNode[] = []
     innerNodes.forEach((node: InnerNode) => {
       const shellNode = ShellNode.create(node)
       if (shellNode) {
@@ -104,9 +104,9 @@ export class Selection implements IPublicModelSelection {
    *  getTopNodes() will return [A, B], subA will be removed
    * @returns
    */
-  getTopNodes(includeRoot: boolean = false): IPublicModelNode[] {
+  getTopNodes(includeRoot: boolean = false): DocumentNode[] {
     const innerNodes = this[selectionSymbol].getTopNodes(includeRoot)
-    const nodes: IPublicModelNode[] = []
+    const nodes: DocumentNode[] = []
     innerNodes.forEach((node: InnerNode) => {
       const shellNode = ShellNode.create(node)
       if (shellNode) {
@@ -116,7 +116,7 @@ export class Selection implements IPublicModelSelection {
     return nodes
   }
 
-  onSelectionChange(fn: (ids: string[]) => void): IPublicTypeDisposable {
+  onSelectionChange(fn: (ids: string[]) => void): Dispose {
     return this[selectionSymbol].onSelectionChange(fn)
   }
 }

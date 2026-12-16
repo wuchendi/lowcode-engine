@@ -1,11 +1,10 @@
 import type { Asset } from '@cdlab996/lowcode-protocol'
-import type { IPublicTypeComponentMetadata, IPublicTypeReference } from './'
+import type { ComponentMetadata, Reference } from './'
 
 /**
  * Remote component description
  */
-export interface IPublicTypeRemoteComponentDescription
-  extends IPublicTypeComponentMetadata {
+export interface RemoteComponentDescription extends ComponentMetadata {
   /**
    * Export name of the component description; window[exportName] returns the description object
    */
@@ -26,5 +25,5 @@ export interface IPublicTypeRemoteComponentDescription
   /**
    * Upgraded replacement for the npm field
    */
-  reference?: IPublicTypeReference
+  reference?: Reference
 }

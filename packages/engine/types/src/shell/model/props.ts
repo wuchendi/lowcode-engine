@@ -1,5 +1,5 @@
-import type { IPublicTypeCompositeValue } from '../type'
-import type { IPublicModelNode, IPublicModelProp } from './'
+import type { CompositeValue } from '../type'
+import type { DocumentNode, Prop as PublicProp } from './'
 
 export interface IBaseModelProps<Prop> {
   /**
@@ -15,7 +15,7 @@ export interface IBaseModelProps<Prop> {
   /**
    * Get the node instance this props belongs to
    */
-  get node(): IPublicModelNode | null
+  get node(): DocumentNode | null
 
   /**
    * get prop by path
@@ -46,14 +46,14 @@ export interface IBaseModelProps<Prop> {
    * @param path prop path, e.g. a / a.b / a.0
    * @param value value
    */
-  setPropValue(path: string, value: IPublicTypeCompositeValue): void
+  setPropValue(path: string, value: CompositeValue): void
 
   /**
    * set value of extra prop by path
    * @param path prop path, e.g. a / a.b / a.0
    * @param value value
    */
-  setExtraPropValue(path: string, value: IPublicTypeCompositeValue): void
+  setExtraPropValue(path: string, value: CompositeValue): void
 
   /**
    * check if the specified key is existing or not.
@@ -68,7 +68,7 @@ export interface IBaseModelProps<Prop> {
    * @param key
    * @since v1.1.0
    */
-  add(value: IPublicTypeCompositeValue, key?: string | number | undefined): any
+  add(value: CompositeValue, key?: string | number | undefined): any
 }
 
-export interface IPublicModelProps extends IBaseModelProps<IPublicModelProp> {}
+export interface Props extends IBaseModelProps<PublicProp> {}

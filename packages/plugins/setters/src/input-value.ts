@@ -1,14 +1,11 @@
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import type { SettingField } from '@cdlab996/lowcode-types'
 import { useState } from 'react'
 
 /**
  * What an input shows. A default is its text until the user empties it, then a
  * hint: as the text it would come back at once.
  */
-export function useInputValue<T>(
-  field: IPublicModelSettingField,
-  value: T | undefined,
-) {
+export function useInputValue<T>(field: SettingField, value: T | undefined) {
   const [emptied, setEmptied] = useState(false)
   const isDefault = field.getValue() === undefined
   return emptied && isDefault

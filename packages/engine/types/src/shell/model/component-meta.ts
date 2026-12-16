@@ -1,18 +1,18 @@
 import type { ReactElement } from 'react'
 import type {
-  IPublicTypeAdvanced,
-  IPublicTypeComponentAction,
-  IPublicTypeFieldConfig,
-  IPublicTypeI18nData,
-  IPublicTypeIconType,
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypeNpmInfo,
-  IPublicTypeTransformedComponentMetadata,
+  Advanced,
+  ComponentAction,
+  FieldConfig,
+  I18nData,
+  IconType,
+  NodeData,
+  NodeSchema,
+  NpmInfo,
+  TransformedComponentMetadata,
 } from '../type'
-import type { IPublicModelNode } from './node'
+import type { DocumentNode } from './node'
 
-export interface IPublicModelComponentMeta<Node = IPublicModelNode> {
+export interface ComponentMeta<Node = DocumentNode> {
   /**
    * component name
    */
@@ -31,45 +31,45 @@ export interface IPublicModelComponentMeta<Node = IPublicModelNode> {
   /**
    * get configs for Settings Panel
    */
-  get configure(): IPublicTypeFieldConfig[]
+  get configure(): FieldConfig[]
 
   /**
    * title for this component
    */
-  get title(): string | IPublicTypeI18nData | ReactElement
+  get title(): string | I18nData | ReactElement
 
   /**
    * icon config for this component
    */
-  get icon(): IPublicTypeIconType
+  get icon(): IconType
 
   /**
    * npm informations
    */
-  get npm(): IPublicTypeNpmInfo
+  get npm(): NpmInfo
 
   /**
    * available actions
    */
-  get availableActions(): IPublicTypeComponentAction[]
+  get availableActions(): ComponentAction[]
 
   /**
    * configure.advanced
    * @since v1.1.0
    */
-  get advanced(): IPublicTypeAdvanced
+  get advanced(): Advanced
 
   /**
    * get component metadata
    */
-  getMetadata(): IPublicTypeTransformedComponentMetadata
+  getMetadata(): TransformedComponentMetadata
 
   /**
    * check if the current node could be placed in parent node
    * @param my current node
    * @param parent parent node
    */
-  checkNestingUp(my: Node | IPublicTypeNodeData, parent: any): boolean
+  checkNestingUp(my: Node | NodeData, parent: any): boolean
 
   /**
    * check if the target node(s) could be placed in current node
@@ -77,8 +77,8 @@ export interface IPublicModelComponentMeta<Node = IPublicModelNode> {
    * @param parent parent node
    */
   checkNestingDown(
-    my: Node | IPublicTypeNodeData,
-    target: IPublicTypeNodeSchema | Node | IPublicTypeNodeSchema[],
+    my: Node | NodeData,
+    target: NodeSchema | Node | NodeSchema[],
   ): boolean
 
   /**

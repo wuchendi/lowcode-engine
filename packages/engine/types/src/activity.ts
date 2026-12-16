@@ -1,4 +1,4 @@
-import type { IPublicTypeNodeSchema } from './shell'
+import type { NodeSchema } from './shell'
 
 export enum ActivityType {
   ADDED = 'added',
@@ -8,7 +8,7 @@ export enum ActivityType {
 }
 
 interface IActivityPayload {
-  schema: IPublicTypeNodeSchema
+  schema: NodeSchema
   location?: {
     parent: {
       nodeId: string

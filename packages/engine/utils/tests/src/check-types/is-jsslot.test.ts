@@ -1,11 +1,11 @@
-import type { IPublicTypeJSSlot } from '@cdlab996/lowcode-types'
+import type { JSSlot } from '@cdlab996/lowcode-types'
 import { isJSSlot } from '../../../src/check-types/is-jsslot'
 
 describe('isJSSlot', () => {
-  it('should return true when input is of type IPublicTypeJSSlot', () => {
-    const input: IPublicTypeJSSlot = {
+  it('should return true when input is of type JSSlot', () => {
+    const input: JSSlot = {
       type: 'JSSlot',
-      // other properties of IPublicTypeJSSlot
+      // other properties of JSSlot
     }
 
     const result = isJSSlot(input)
@@ -13,7 +13,7 @@ describe('isJSSlot', () => {
     expect(result).toBe(true)
   })
 
-  it('should return false when input is not of type IPublicTypeJSSlot', () => {
+  it('should return false when input is not of type JSSlot', () => {
     const input = {
       type: 'OtherType',
       // other properties

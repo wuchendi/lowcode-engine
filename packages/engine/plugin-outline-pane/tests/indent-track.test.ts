@@ -1,4 +1,4 @@
-import type { IPublicModelNode } from '@cdlab996/lowcode-types'
+import type { DocumentNode } from '@cdlab996/lowcode-types'
 import { IndentTrack } from '../src/helper/indent-track'
 import { createTree } from './context'
 
@@ -23,7 +23,7 @@ function setup() {
   return { nodeOf, loc, track: new IndentTrack() }
 }
 
-const ids = (result: [IPublicModelNode, number | undefined] | null) =>
+const ids = (result: [DocumentNode, number | undefined] | null) =>
   result && ([result[0].id, result[1]] as const)
 
 describe('IndentTrack', () => {

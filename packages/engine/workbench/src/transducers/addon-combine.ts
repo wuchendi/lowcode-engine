@@ -1,14 +1,14 @@
 import { BlockOutlined } from '@ant-design/icons'
 import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicTypeFieldConfig,
-  IPublicTypeTransformedComponentMetadata,
+  FieldConfig,
+  TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import { intl } from '../locale'
 
 export default function (
-  metadata: IPublicTypeTransformedComponentMetadata,
-): IPublicTypeTransformedComponentMetadata {
+  metadata: TransformedComponentMetadata,
+): TransformedComponentMetadata {
   const { componentName, configure = {} } = metadata
 
   // Skip if already processed
@@ -101,8 +101,8 @@ export default function (
       },
     ]
   }
-  const stylesGroup: IPublicTypeFieldConfig[] = []
-  const advancedGroup: IPublicTypeFieldConfig[] = []
+  const stylesGroup: FieldConfig[] = []
+  const advancedGroup: FieldConfig[] = []
   if (propsGroup) {
     let l = propsGroup.length
     while (l-- > 0) {
@@ -124,7 +124,7 @@ export default function (
       }
     }
   }
-  const combined: IPublicTypeFieldConfig[] = [
+  const combined: FieldConfig[] = [
     {
       title: { type: 'i18n', 'zh-CN': '属性', 'en-US': 'Props' },
       name: '#props',

@@ -6,16 +6,16 @@ import {
   UnlockOutlined,
 } from '@ant-design/icons'
 import type {
-  IPublicModelNode,
-  IPublicTypeComponentAction,
-  IPublicTypeMetadataTransducer,
+  ComponentAction,
+  DocumentNode,
+  MetadataTransducer,
 } from '@cdlab996/lowcode-types'
 import { isActionContentObject } from '@cdlab996/lowcode-utils'
 import type { Designer } from './designer'
 import { intlNode } from './locale'
 import { componentDefaults } from './transducers'
 
-function deduplicateRef(node: IPublicModelNode | null | undefined) {
+function deduplicateRef(node: DocumentNode | null | undefined) {
   const currentRef = node?.getPropValue('ref')
   if (currentRef) {
     node?.setPropValue(
@@ -28,23 +28,23 @@ function deduplicateRef(node: IPublicModelNode | null | undefined) {
 
 export class ComponentActions {
   private readonly metadataTransducers: {
-    transducer: IPublicTypeMetadataTransducer
+    transducer: MetadataTransducer
     level: number
   }[] = []
 
   /** What changes the actions, in the order it was registered */
   private readonly changes = new Set<
-    (actions: IPublicTypeComponentAction[]) => IPublicTypeComponentAction[]
+    (actions: ComponentAction[]) => ComponentAction[]
   >()
 
-  private readonly builtin: IPublicTypeComponentAction[] = [
+  private readonly builtin: ComponentAction[] = [
     {
       name: 'remove',
       content: {
         icon: DeleteOutlined,
         title: intlNode('remove'),
         /* istanbul ignore next */
-        action(node: IPublicModelNode) {
+        action(node: DocumentNode) {
           node.remove()
         },
       },
@@ -56,12 +56,12 @@ export class ComponentActions {
         icon: EyeInvisibleOutlined,
         title: intlNode('hide'),
         /* istanbul ignore next */
-        action(node: IPublicModelNode) {
+        action(node: DocumentNode) {
           node.visible = false
         },
       },
       /* istanbul ignore next */
-      condition: (node: IPublicModelNode) => {
+      condition: (node: DocumentNode) => {
         return node.componentMeta?.isModal
       },
       important: true,
@@ -72,7 +72,7 @@ export class ComponentActions {
         icon: CopyOutlined,
         title: intlNode('copy'),
         /* istanbul ignore next */
-        action: (node: IPublicModelNode) => {
+        action: (node: DocumentNode) => {
           // node.remove();
           const { document: doc, parent, index } = node
           if (parent) {
@@ -117,12 +117,12 @@ export class ComponentActions {
         icon: LockOutlined, // lock icon
         title: intlNode('lock'),
         /* istanbul ignore next */
-        action(node: IPublicModelNode) {
+        action(node: DocumentNode) {
           node.lock()
         },
       },
       /* istanbul ignore next */
-      condition: (node: IPublicModelNode) => {
+      condition: (node: DocumentNode) => {
         return (
           this.designer.config.get('enableCanvasLock', false) &&
           node.isContainerNode &&
@@ -137,12 +137,12 @@ export class ComponentActions {
         icon: UnlockOutlined, // unlock icon
         title: intlNode('unlock'),
         /* istanbul ignore next */
-        action(node: IPublicModelNode) {
+        action(node: DocumentNode) {
           node.lock(false)
         },
       },
       /* istanbul ignore next */
-      condition: (node: IPublicModelNode) => {
+      condition: (node: DocumentNode) => {
         return (
           this.designer.config.get('enableCanvasLock', false) &&
           node.isContainerNode &&
@@ -158,17 +158,13 @@ export class ComponentActions {
   }
 
   /** The built-in actions with every registered change applied. */
-  get actions(): IPublicTypeComponentAction[] {
+  get actions(): ComponentAction[] {
     let { builtin: actions } = this
     for (const change of this.changes) actions = change(actions)
     return actions
   }
 
-  private change(
-    change: (
-      actions: IPublicTypeComponentAction[],
-    ) => IPublicTypeComponentAction[],
-  ) {
+  private change(change: (actions: ComponentAction[]) => ComponentAction[]) {
     this.changes.add(change)
     return () => {
       this.changes.delete(change)
@@ -181,14 +177,14 @@ export class ComponentActions {
     )
   }
 
-  addBuiltinComponentAction(action: IPublicTypeComponentAction) {
+  addBuiltinComponentAction(action: ComponentAction) {
     return this.change((actions) => [...actions, action])
   }
 
   /** `handle` gets a copy of the action, to change as it likes. */
   modifyBuiltinComponentAction(
     actionName: string,
-    handle: (action: IPublicTypeComponentAction) => void,
+    handle: (action: ComponentAction) => void,
   ) {
     return this.change((actions) =>
       actions.map((action) => {
@@ -205,10 +201,7 @@ export class ComponentActions {
   }
 
   /** Transducers run by level, those of one level as registered. */
-  registerMetadataTransducer(
-    transducer: IPublicTypeMetadataTransducer,
-    level = 100,
-  ) {
+  registerMetadataTransducer(transducer: MetadataTransducer, level = 100) {
     const entry = { transducer, level }
     const i = this.metadataTransducers.findIndex((item) => item.level > level)
     this.metadataTransducers.splice(
@@ -222,7 +215,7 @@ export class ComponentActions {
     }
   }
 
-  getRegisteredMetadataTransducers(): IPublicTypeMetadataTransducer[] {
+  getRegisteredMetadataTransducers(): MetadataTransducer[] {
     return this.metadataTransducers.map(({ transducer }) => transducer)
   }
 }

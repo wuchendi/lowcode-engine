@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
-import type { IPublicTypeActionContentObject } from './'
+import type { ActionContentObject } from './'
 
 /**
  * @todo toolbar action
  */
 
-export interface IPublicTypeComponentAction {
+export interface ComponentAction {
   /**
    * behaviorName
    */
@@ -14,12 +14,12 @@ export interface IPublicTypeComponentAction {
   /**
    * Menu name
    */
-  content: string | ReactNode | IPublicTypeActionContentObject
+  content: string | ReactNode | ActionContentObject
 
   /**
    * Sub-items
    */
-  items?: IPublicTypeComponentAction[]
+  items?: ComponentAction[]
 
   /**
    * Whether to show it

@@ -1,21 +1,21 @@
 import type {
-  IPublicTypeComponentSchema,
-  IPublicTypeConfigure,
-  IPublicTypeFieldConfig,
-  IPublicTypeI18nData,
-  IPublicTypeIconType,
-  IPublicTypeNpmInfo,
-  IPublicTypeProjectSchema,
-  IPublicTypePropConfig,
-  IPublicTypeSnippet,
-  IPublicTypeTitleContent,
+  ComponentSchema,
+  Configure,
+  FieldConfig,
+  I18nData,
+  IconType,
+  NpmInfo,
+  ProjectSchema,
+  PropConfig,
+  Snippet,
+  TitleContent,
 } from './'
 
 /**
  * Component meta config
  */
 
-export interface IPublicTypeComponentMetadata {
+export interface ComponentMetadata {
   /** Other extension fields */
   [key: string]: any
 
@@ -32,12 +32,12 @@ export interface IPublicTypeComponentMetadata {
   /**
    * title or description
    */
-  title?: IPublicTypeTitleContent
+  title?: TitleContent
 
   /**
    * svg icon for component
    */
-  icon?: IPublicTypeIconType
+  icon?: IconType
 
   /**
    * Component tags
@@ -47,7 +47,7 @@ export interface IPublicTypeComponentMetadata {
   /**
    * Component description
    */
-  description?: string | IPublicTypeI18nData
+  description?: string | I18nData
 
   /**
    * Component docs URL
@@ -67,39 +67,37 @@ export interface IPublicTypeComponentMetadata {
   /**
    * Full npm import description
    */
-  npm?: IPublicTypeNpmInfo
+  npm?: NpmInfo
 
   /**
    * Component props
    */
-  props?: IPublicTypePropConfig[]
+  props?: PropConfig[]
 
   /**
    * Editing experience enhancements
    */
-  configure?: IPublicTypeFieldConfig[] | IPublicTypeConfigure
+  configure?: FieldConfig[] | Configure
 
   /**
    * Component schema; for a low-code component (devMode is lowCode) this is its project schema
    */
-  schema?:
-    | IPublicTypeComponentSchema
-    | IPublicTypeProjectSchema<IPublicTypeComponentSchema>
+  schema?: ComponentSchema | ProjectSchema<ComponentSchema>
 
   /**
    * Available snippets
    */
-  snippets?: IPublicTypeSnippet[]
+  snippets?: Snippet[]
 
   /**
    * First-level group
    */
-  group?: string | IPublicTypeI18nData
+  group?: string | I18nData
 
   /**
    * Second-level group
    */
-  category?: string | IPublicTypeI18nData
+  category?: string | I18nData
 
   /**
    * Component sort priority

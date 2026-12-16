@@ -1,10 +1,10 @@
 import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicTypeFieldConfig,
-  IPublicTypeTransformedComponentMetadata,
+  FieldConfig,
+  TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 
-function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
+function addonCombine(metadata: TransformedComponentMetadata) {
   const { componentName, configure = {} } = metadata
 
   const isRoot: boolean =
@@ -14,9 +14,9 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
     return metadata
   }
 
-  let advancedGroup: IPublicTypeFieldConfig | undefined
+  let advancedGroup: FieldConfig | undefined
 
-  const refItem: IPublicTypeFieldConfig = {
+  const refItem: FieldConfig = {
     title: {
       label: 'loading',
       tip: {
@@ -62,7 +62,7 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
     advancedGroup.items = [refItem]
   }
 
-  const advanceItems: IPublicTypeFieldConfig[] = advancedGroup.items || []
+  const advanceItems: FieldConfig[] = advancedGroup.items || []
 
   if (
     !advanceItems ||

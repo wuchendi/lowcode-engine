@@ -1,4 +1,4 @@
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import type { RootSchema } from '@cdlab996/lowcode-types'
 import type { ExtraLib } from '../components/JsEditor/types'
 
 /** An event handler the designer adds to the page code. */
@@ -10,12 +10,12 @@ export interface FunctionEventParams {
 
 /** What the code of a page saves into its root schema. */
 export interface SourceResult {
-  state: NonNullable<IPublicTypeRootSchema['state']>
-  methods: NonNullable<IPublicTypeRootSchema['methods']>
-  lifeCycles: NonNullable<IPublicTypeRootSchema['lifeCycles']>
+  state: NonNullable<RootSchema['state']>
+  methods: NonNullable<RootSchema['methods']>
+  lifeCycles: NonNullable<RootSchema['lifeCycles']>
   /** Computed values and watchers (Vue). */
-  computed?: NonNullable<IPublicTypeRootSchema['computed']>
-  watch?: NonNullable<IPublicTypeRootSchema['watch']>
+  computed?: NonNullable<RootSchema['computed']>
+  watch?: NonNullable<RootSchema['watch']>
   /** Extra `meta` entries (`undefined` removes one). */
   meta?: Record<string, unknown>
 }
@@ -31,7 +31,7 @@ export interface BlockCode {
 /** How a framework's page code maps to the root schema. */
 export interface Framework {
   /** Code of a page saved without source (or a new page). */
-  initialCode(schema: IPublicTypeRootSchema): string
+  initialCode(schema: RootSchema): string
   /** Reads the code; throws an `Error` with a message for the user. */
   transform(
     id: string,

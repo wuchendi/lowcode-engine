@@ -1,7 +1,7 @@
 import type {
-  IPublicModelDropLocation,
-  IPublicModelLocateEvent,
-  IPublicModelNode,
+  DocumentNode,
+  DropLocation,
+  LocateEvent,
 } from '@cdlab996/lowcode-types'
 import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 
@@ -11,26 +11,23 @@ import { isLocationChildrenDetail } from '@cdlab996/lowcode-utils'
 export default class DwellTimer {
   private timer: number | undefined
 
-  private previous?: IPublicModelNode
+  private previous?: DocumentNode
 
-  private event?: IPublicModelLocateEvent
+  private event?: LocateEvent
 
-  private decide: (
-    node: IPublicModelNode,
-    event: IPublicModelLocateEvent,
-  ) => void
+  private decide: (node: DocumentNode, event: LocateEvent) => void
 
   private timeout = 500
 
   constructor(
-    decide: (node: IPublicModelNode, event: IPublicModelLocateEvent) => void,
+    decide: (node: DocumentNode, event: LocateEvent) => void,
     timeout = 500,
   ) {
     this.decide = decide
     this.timeout = timeout
   }
 
-  focus(node: IPublicModelNode, event: IPublicModelLocateEvent) {
+  focus(node: DocumentNode, event: LocateEvent) {
     this.event = event
     if (this.previous === node) {
       return
@@ -43,7 +40,7 @@ export default class DwellTimer {
     }, this.timeout) as any
   }
 
-  tryFocus(loc?: IPublicModelDropLocation | null) {
+  tryFocus(loc?: DropLocation | null) {
     if (!loc || !isLocationChildrenDetail(loc.detail)) {
       this.reset()
       return

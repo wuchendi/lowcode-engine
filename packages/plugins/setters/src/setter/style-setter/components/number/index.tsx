@@ -1,4 +1,4 @@
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import type { SettingField } from '@cdlab996/lowcode-types'
 import { Select } from 'antd'
 import * as React from 'react'
 import { useEffect, useMemo, useState } from 'react'
@@ -24,7 +24,7 @@ interface numberProps {
   max?: number
   style?: React.CSSProperties
   className?: string
-  field?: IPublicModelSettingField
+  field?: SettingField
   placeholderScale?: number
   defaultPlaceholder?: string
   useComputedStyle?: boolean

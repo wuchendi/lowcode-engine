@@ -1,14 +1,10 @@
-import type {
-  IPublicTypeCompositeValue,
-  IPublicTypeNodeData,
-  IPublicTypePropsMap,
-} from './'
+import type { CompositeValue, NodeData, PropsMap } from './'
 
 // converted to the jsx returned by the render function of a React class in a .jsx file
 /**
  * Base building protocol - a single component tree node
  */
-export interface IPublicTypeNodeSchema {
+export interface NodeSchema {
   id?: string
 
   /**
@@ -20,18 +16,18 @@ export interface IPublicTypeNodeSchema {
    * Component props
    */
   props?: {
-    children?: IPublicTypeNodeData | IPublicTypeNodeData[]
-  } & IPublicTypePropsMap // | PropsList;
+    children?: NodeData | NodeData[]
+  } & PropsMap // | PropsList;
 
   /**
    * Render condition
    */
-  condition?: IPublicTypeCompositeValue
+  condition?: CompositeValue
 
   /**
    * Loop data
    */
-  loop?: IPublicTypeCompositeValue
+  loop?: CompositeValue
 
   /**
    * Loop item and index names, e.g. ["item", "index"]
@@ -41,7 +37,7 @@ export interface IPublicTypeNodeSchema {
   /**
    * Children
    */
-  children?: IPublicTypeNodeData | IPublicTypeNodeData[]
+  children?: NodeData | NodeData[]
 
   /**
    * Whether it is locked

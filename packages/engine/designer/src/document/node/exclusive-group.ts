@@ -1,13 +1,13 @@
 import type {
-  IPublicModelExclusiveGroup,
-  IPublicTypeTitleContent,
+  ExclusiveGroup as PublicExclusiveGroup,
+  TitleContent,
 } from '@cdlab996/lowcode-types'
 import { uniqueId } from '@cdlab996/lowcode-utils'
 import { ref, shallowReactive } from '@vue/reactivity'
 import { intl } from '../../locale'
 import type { INode } from './node'
 
-export interface IExclusiveGroup extends IPublicModelExclusiveGroup<INode> {
+export interface IExclusiveGroup extends PublicExclusiveGroup<INode> {
   readonly name: string
 
   get index(): number | undefined
@@ -31,7 +31,7 @@ export class ExclusiveGroup implements IExclusiveGroup {
 
   readonly id = uniqueId('exclusive')
 
-  readonly title: IPublicTypeTitleContent
+  readonly title: TitleContent
 
   readonly children: INode[] = shallowReactive([])
 
@@ -62,7 +62,7 @@ export class ExclusiveGroup implements IExclusiveGroup {
 
   constructor(
     readonly name: string,
-    title?: IPublicTypeTitleContent,
+    title?: TitleContent,
   ) {
     this.title = title || {
       type: 'i18n',

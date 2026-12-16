@@ -1,21 +1,21 @@
 import type { IProp as InnerProp } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelNode,
-  IPublicModelProp,
-  IPublicTypeCompositeValue,
+  CompositeValue,
+  DocumentNode,
+  Prop as PublicProp,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { propSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 
-export class Prop implements IPublicModelProp {
+export class Prop implements PublicProp {
   private readonly [propSymbol]: InnerProp
 
   constructor(prop: InnerProp) {
     this[propSymbol] = prop
   }
 
-  static create(prop: InnerProp | undefined | null): IPublicModelProp | null {
+  static create(prop: InnerProp | undefined | null): PublicProp | null {
     if (!prop) {
       return null
     }
@@ -47,14 +47,14 @@ export class Prop implements IPublicModelProp {
   /**
    * The node this prop belongs to
    */
-  get node(): IPublicModelNode | null {
+  get node(): DocumentNode | null {
     return ShellNode.create(this[propSymbol].getNode())
   }
 
   /**
    * return the slot node (only if the current prop represents a slot)
    */
-  get slotNode(): IPublicModelNode | null {
+  get slotNode(): DocumentNode | null {
     return ShellNode.create(this[propSymbol].slotNode)
   }
 
@@ -62,7 +62,7 @@ export class Prop implements IPublicModelProp {
    * Set the value
    * @param val
    */
-  setValue(val: IPublicTypeCompositeValue): void {
+  setValue(val: CompositeValue): void {
     this[propSymbol].setValue(val)
   }
 
@@ -86,9 +86,7 @@ export class Prop implements IPublicModelProp {
    * @param stage
    * @returns
    */
-  exportSchema(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Render,
-  ) {
+  exportSchema(stage: TransformStage = TransformStage.Render) {
     return this[propSymbol].export(stage)
   }
 }

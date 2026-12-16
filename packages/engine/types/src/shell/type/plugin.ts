@@ -1,4 +1,4 @@
-import type { IPublicModelPluginContext } from '../model'
+import type { PluginContext } from '../model'
 
 /** What `definePlugin` makes a plugin of. */
 export interface PluginDefinition<Options = undefined, Exports = unknown> {
@@ -13,10 +13,7 @@ export interface PluginDefinition<Options = undefined, Exports = unknown> {
    *
    * @returns what other plugins get from `ctx.plugins.get(plugin)`
    */
-  setup(
-    ctx: IPublicModelPluginContext,
-    options: Options,
-  ): Exports | Promise<Exports>
+  setup(ctx: PluginContext, options: Options): Exports | Promise<Exports>
 }
 
 /**
@@ -27,7 +24,7 @@ export interface Plugin<Options = undefined, Exports = unknown> {
   readonly name: string
   readonly dependencies: readonly string[]
   readonly setup: (
-    ctx: IPublicModelPluginContext,
+    ctx: PluginContext,
     options: Options,
   ) => Exports | Promise<Exports>
   /** The options `setup` gets */

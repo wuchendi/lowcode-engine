@@ -1,10 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
-import type { IPublicTypeI18nData, IPublicTypeTitleConfig } from './'
+import type { I18nData, TitleConfig } from './'
 
 // eslint-disable-next-line max-len
-export type IPublicTypeTitleContent =
-  | string
-  | IPublicTypeI18nData
-  | ReactElement
-  | ReactNode
-  | IPublicTypeTitleConfig
+export type TitleContent =
+  string | I18nData | ReactElement | ReactNode | TitleConfig

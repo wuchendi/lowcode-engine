@@ -1,13 +1,13 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
-import type { IPublicModelDetecting } from '@cdlab996/lowcode-types'
+import type { Detecting as PublicDetecting } from '@cdlab996/lowcode-types'
 import { shallowRef } from '@vue/reactivity'
 import type { IDocumentModel } from '../document/document-model'
 import type { INode } from '../document/node/node'
 
 const DETECTING_CHANGE_EVENT = 'detectingChange'
 export interface IDetecting
-  extends Omit<IPublicModelDetecting<INode>, 'capture' | 'release' | 'leave'> {
+  extends Omit<PublicDetecting<INode>, 'capture' | 'release' | 'leave'> {
   capture(node: INode | null): void
 
   release(node: INode | null): void

@@ -6,13 +6,13 @@ import {
   setNativeSelection,
 } from '@cdlab996/lowcode-shared/canvas'
 import type {
-  IPublicModelDragObject,
-  IPublicModelDragon,
-  IPublicModelLocateEvent,
-  IPublicModelNode,
-  IPublicModelSensor,
-  IPublicTypeDragNodeObject,
-  IPublicTypeDragObject,
+  DocumentNode,
+  DraggedObject,
+  DragNodeObject,
+  DragObject,
+  LocateEvent,
+  Dragon as PublicDragon,
+  Sensor,
 } from '@cdlab996/lowcode-types'
 import { isDragNodeObject } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
@@ -25,17 +25,15 @@ import './dragon.css'
 
 /** What can be dragged: the shell's drag objects or the designer's own nodes. */
 export type IDragObjectInput =
-  | IPublicModelDragObject
-  | IPublicTypeDragObject
-  | IPublicTypeDragNodeObject<INode>
+  DraggedObject | DragObject | DragNodeObject<INode>
 
-export interface ILocateEvent extends IPublicModelLocateEvent {
+export interface ILocateEvent extends LocateEvent {
   readonly type: 'LocateEvent'
 
   /**
    * Active sensor
    */
-  sensor?: IPublicModelSensor
+  sensor?: Sensor
 }
 
 export function isLocateEvent(e: any): e is ILocateEvent {
@@ -92,8 +90,8 @@ function isDragEvent(e: any): e is DragEvent {
 /**
  * Drag-on drag engine
  */
-export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
-  private sensors: IPublicModelSensor[] = []
+export class Dragon implements PublicDragon<INode, ILocateEvent> {
+  private sensors: Sensor[] = []
 
   private nodeInstPointerEvents: boolean
 
@@ -102,9 +100,9 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   /**
    * current active sensor, can be used to highlight the sensing area
    */
-  private readonly _activeSensor = shallowRef<IPublicModelSensor | undefined>()
+  private readonly _activeSensor = shallowRef<Sensor | undefined>()
 
-  get activeSensor(): IPublicModelSensor | undefined {
+  get activeSensor(): Sensor | undefined {
     return this._activeSensor.value
   }
 
@@ -162,10 +160,10 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
   boost(
     input: IDragObjectInput,
     boostEvent: MouseEvent | DragEvent,
-    fromRglNode?: INode | IPublicModelNode,
+    fromRglNode?: INode | DocumentNode,
   ) {
     // read through the model shape: nodes and data are checked before use
-    const dragObject = input as IPublicModelDragObject
+    const dragObject = input as DraggedObject
     const { designer } = this
     const masterSensors = this.getMasterSensors()
     const handleEvents = makeEventsHandler(boostEvent, masterSensors)
@@ -174,7 +172,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
       isDragNodeObject(dragObject) &&
       dragObject.nodes.some((node) => node?.isSlotNode)
     const isBoostFromDragAPI = isDragEvent(boostEvent)
-    let lastSensor: IPublicModelSensor | undefined
+    let lastSensor: Sensor | undefined
 
     this._dragging.value = false
 
@@ -515,9 +513,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
     /* istanbul ignore next */
     const chooseSensor = (e: ILocateEvent) => {
       // this.sensors will change on dragstart
-      const sensors: IPublicModelSensor[] = this.sensors.concat(
-        masterSensors as IPublicModelSensor[],
-      )
+      const sensors: Sensor[] = this.sensors.concat(masterSensors as Sensor[])
       const sensor =
         e.sensor && e.sensor.isEnter(e)
           ? e.sensor
@@ -649,9 +645,7 @@ export class Dragon implements IPublicModelDragon<INode, ILocateEvent> {
     }
   }
 
-  onDragend(
-    func: (x: { dragObject: IPublicModelDragObject; copy: boolean }) => any,
-  ) {
+  onDragend(func: (x: { dragObject: DraggedObject; copy: boolean }) => any) {
     this.emitter.on('dragend', func)
     return () => {
       this.emitter.removeListener('dragend', func)

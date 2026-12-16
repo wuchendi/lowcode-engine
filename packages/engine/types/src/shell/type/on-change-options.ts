@@ -1,6 +1,6 @@
-import type { IPublicModelNode } from '..'
+import type { DocumentNode } from '..'
 
-export interface IPublicTypeOnChangeOptions<Node = IPublicModelNode> {
+export interface OnChangeOptions<Node = DocumentNode> {
   type: string
   node: Node
 }

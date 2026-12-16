@@ -1,9 +1,6 @@
 import { ApartmentOutlined } from '@ant-design/icons'
 import { definePlugin } from '@cdlab996/lowcode-engine-core'
-import type {
-  IPublicModelDocumentModel,
-  IPublicModelPluginContext,
-} from '@cdlab996/lowcode-types'
+import type { DocumentModel, PluginContext } from '@cdlab996/lowcode-types'
 import { useEffect, useState } from 'react'
 import { PaneController } from './controllers/pane-controller'
 import { TreeMaster } from './controllers/tree-master'
@@ -13,7 +10,7 @@ import { Pane } from './views/pane'
 export function OutlinePaneContext(props: {
   treeMaster?: TreeMaster
 
-  pluginContext: IPublicModelPluginContext
+  pluginContext: PluginContext
 
   paneName: string
 
@@ -104,7 +101,7 @@ export const OutlinePlugin = definePlugin({
     })
     let offSelection: (() => void) | undefined
     ctx.onDispose(() => offSelection?.())
-    project.onChangeDocument((document: IPublicModelDocumentModel) => {
+    project.onChangeDocument((document: DocumentModel) => {
       offSelection?.()
       if (!document) {
         return

@@ -1,7 +1,7 @@
-import type { IPublicTypeDisposable } from '../type'
-import type { IPublicModelNode } from './'
+import type { Dispose } from '../type'
+import type { DocumentNode } from './'
 
-export interface IPublicModelSelection<Node = IPublicModelNode> {
+export interface NodeSelection<Node = DocumentNode> {
   /**
    * get ids of selected nodes
    */
@@ -67,5 +67,5 @@ export interface IPublicModelSelection<Node = IPublicModelNode> {
    * set callback which will be called when selection is changed
    * @since v1.1.0
    */
-  onSelectionChange(fn: (ids: string[]) => void): IPublicTypeDisposable
+  onSelectionChange(fn: (ids: string[]) => void): Dispose
 }

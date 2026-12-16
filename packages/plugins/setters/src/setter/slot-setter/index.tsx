@@ -1,6 +1,6 @@
 import { CloseOutlined } from '@ant-design/icons'
 import { defineSetter } from '@cdlab996/lowcode-engine'
-import type { IPublicTypeJSSlot, SetterProps } from '@cdlab996/lowcode-types'
+import type { JSSlot, SetterProps } from '@cdlab996/lowcode-types'
 import { isJSSlot } from '@cdlab996/lowcode-utils'
 import { Button, Input, Select, Space, Switch } from 'antd'
 import React, { Component } from 'react'
@@ -17,8 +17,8 @@ interface Template {
 }
 
 type SlotValue =
-  | (Omit<IPublicTypeJSSlot, 'value'> & {
-      value?: IPublicTypeJSSlot['value'] | null
+  | (Omit<JSSlot, 'value'> & {
+      value?: JSSlot['value'] | null
       visible?: boolean
     })
   | null

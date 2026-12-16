@@ -1,19 +1,16 @@
-import type {
-  IPublicApiMaterial,
-  IPublicTypeRootSchema,
-} from '@cdlab996/lowcode-types'
+import type { Material, RootSchema } from '@cdlab996/lowcode-types'
 import { generate } from 'short-uuid'
 import type { BlockCode, Framework } from './frameworks'
 import { isString } from './utils'
 
 /** The source of a page, or the code it starts with. */
-export function pageCode(framework: Framework, root: IPublicTypeRootSchema) {
+export function pageCode(framework: Framework, root: RootSchema) {
   const originCode = root.meta?.originCode
   return isString(originCode) ? originCode : framework.initialCode(root)
 }
 
 function getLibraryMap(
-  material: Pick<IPublicApiMaterial, 'getAssets'>,
+  material: Pick<Material, 'getAssets'>,
   framework: Framework,
 ) {
   const packages = material.getAssets()?.packages ?? []
@@ -29,17 +26,17 @@ function getLibraryMap(
 /** A copy of the page with `code` as its source, and what that compiles to. */
 export function withPageCode(
   framework: Framework,
-  material: Pick<IPublicApiMaterial, 'getAssets'>,
-  root: IPublicTypeRootSchema,
+  material: Pick<Material, 'getAssets'>,
+  root: RootSchema,
   code: string,
-): IPublicTypeRootSchema {
+): RootSchema {
   const {
     state: _state,
     methods: _methods,
     lifeCycles: _lifeCycles,
     ...rest
   } = root
-  const transformed: IPublicTypeRootSchema = { ...rest }
+  const transformed: RootSchema = { ...rest }
   const { state, methods, lifeCycles, meta } = framework.transform(
     transformed.id || (transformed.id = generate()),
     code,
@@ -60,11 +57,11 @@ export function withPageCode(
  */
 export function insertBlockCode(
   framework: Framework,
-  material: Pick<IPublicApiMaterial, 'getAssets'>,
-  root: IPublicTypeRootSchema,
+  material: Pick<Material, 'getAssets'>,
+  root: RootSchema,
   name: string,
   block: BlockCode,
-): IPublicTypeRootSchema {
+): RootSchema {
   const code = framework.insertBlock(pageCode(framework, root), name, block)
   return withPageCode(framework, material, root, code)
 }

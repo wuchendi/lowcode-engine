@@ -1,12 +1,9 @@
-import type {
-  IPublicModelNode,
-  IPublicTypeLocationData,
-} from '@cdlab996/lowcode-types'
+import type { DocumentNode, LocationData } from '@cdlab996/lowcode-types'
 import { isObject } from '../is-object'
 
-export function isLocationData<Node = IPublicModelNode>(
+export function isLocationData<Node = DocumentNode>(
   obj: any,
-): obj is IPublicTypeLocationData<Node> {
+): obj is LocationData<Node> {
   if (!isObject(obj)) {
     return false
   }

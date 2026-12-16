@@ -1,11 +1,11 @@
 import { EyeInvisibleOutlined } from '@ant-design/icons'
 import { Title } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelExclusiveGroup,
-  IPublicModelNode,
-  IPublicTypeDisposable,
+  Dispose,
+  DocumentNode,
+  ExclusiveGroup,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { DragObjectType } from '@cdlab996/lowcode-types'
 import { canClickNode, isFormEvent, isShaken } from '@cdlab996/lowcode-utils'
 import type { TreeDataNode } from 'antd'
 import { Tree as AntTree } from 'antd'
@@ -26,7 +26,7 @@ interface OutlineRow extends TreeDataNode {
   treeNode?: TreeNode
   /** The node a slots heading belongs to. */
   owner?: TreeNode
-  group?: IPublicModelExclusiveGroup
+  group?: ExclusiveGroup
   isModal?: boolean
   children?: OutlineRow[]
 }
@@ -57,7 +57,7 @@ export default class TreeView extends Component<{ tree: Tree }> {
 
   private boostEvent?: MouseEvent
 
-  private disposers: Array<IPublicTypeDisposable | undefined> = []
+  private disposers: Array<Dispose | undefined> = []
 
   componentDidMount() {
     const { tree } = this.props
@@ -156,7 +156,7 @@ export default class TreeView extends Component<{ tree: Tree }> {
     const focusNode = project.currentDocument?.focusNode
     const isMulti = e.metaKey || e.ctrlKey || e.shiftKey
     if (e.button === 0 && focusNode && !node.contains(focusNode)) {
-      let nodes: IPublicModelNode[] = [node]
+      let nodes: DocumentNode[] = [node]
       this.ignoreUpSelected = false
       if (isMulti) {
         if (!selection?.has(node.id)) {
@@ -171,7 +171,7 @@ export default class TreeView extends Component<{ tree: Tree }> {
       }
       this.boostEvent = e.nativeEvent
       canvas.dragon?.boost(
-        { type: IPublicEnumDragObjectType.Node, nodes },
+        { type: DragObjectType.Node, nodes },
         this.boostEvent,
       )
     }

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import type { RootSchema } from '@cdlab996/lowcode-types'
 import { describe, expect, it } from 'vitest'
 import { currentRoot, formatJson, rootMethods, rootState } from '../src/utils'
 
@@ -7,7 +7,7 @@ const root = {
   componentName: 'Page',
   state: { count: 1 },
   methods: { submit: { type: 'JSFunction', value: 'function () {}' } },
-} as unknown as IPublicTypeRootSchema
+} as unknown as RootSchema
 
 describe('root bindings', () => {
   it('reads the state and the methods of the schema', () => {

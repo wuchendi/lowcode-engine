@@ -1,5 +1,5 @@
 import type { IProject } from '@cdlab996/lowcode-designer'
-import type { IPublicModelDocumentModel } from '@cdlab996/lowcode-types'
+import type { DocumentModel } from '@cdlab996/lowcode-types'
 import { Project } from '../src/api/project'
 import { documentSymbol } from '../src/symbols'
 
@@ -11,7 +11,7 @@ describe('Project.removeDocument', () => {
 
     project.removeDocument({
       [documentSymbol]: innerDocument,
-    } as unknown as IPublicModelDocumentModel)
+    } as unknown as DocumentModel)
 
     expect(innerDocument.remove).toHaveBeenCalledTimes(1)
     expect(innerProject.removeDocument).not.toHaveBeenCalled()

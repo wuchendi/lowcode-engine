@@ -1,4 +1,4 @@
-import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
+import type { TitleContent } from '@cdlab996/lowcode-types'
 import type { ReactNode } from 'react'
 import { createElement } from 'react'
 import './index.css'
@@ -6,7 +6,7 @@ import { EntryField, Field, PlainField, PopupField } from './fields'
 
 export interface FieldProps {
   className?: string
-  title?: IPublicTypeTitleContent | null
+  title?: TitleContent | null
   display?: 'accordion' | 'inline' | 'block' | 'plain' | 'popup' | 'entry'
   collapsed?: boolean
   valueState?: number

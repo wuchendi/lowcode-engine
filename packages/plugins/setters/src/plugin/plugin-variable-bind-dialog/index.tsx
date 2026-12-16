@@ -8,7 +8,7 @@ import type { Engine } from '@cdlab996/lowcode-engine'
 import { EngineContext } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
-import type { IPublicModelSettingField } from '@cdlab996/lowcode-types'
+import type { SettingField } from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 import type { TreeProps } from 'antd'
 import {
@@ -76,7 +76,7 @@ interface VariableBindDialogState {
   variableListMap: Record<string, VariableGroup>
   selParentVariable: string | null
   childrenVariableList: VariableTreeNode[]
-  field: IPublicModelSettingField | null
+  field: SettingField | null
   minimize: boolean
   autoExpandParent: boolean
   expandedKeys: string[]

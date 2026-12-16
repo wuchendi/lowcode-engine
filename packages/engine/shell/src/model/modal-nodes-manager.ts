@@ -3,13 +3,13 @@ import type {
   INode as InnerNode,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelModalNodesManager,
-  IPublicModelNode,
+  DocumentNode,
+  ModalNodesManager as PublicModalNodesManager,
 } from '@cdlab996/lowcode-types'
 import { modalNodesManagerSymbol, nodeSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 
-export class ModalNodesManager implements IPublicModelModalNodesManager {
+export class ModalNodesManager implements PublicModalNodesManager {
   private readonly [modalNodesManagerSymbol]: InnerModalNodesManager
 
   constructor(modalNodesManager: InnerModalNodesManager) {
@@ -18,7 +18,7 @@ export class ModalNodesManager implements IPublicModelModalNodesManager {
 
   static create(
     modalNodesManager: InnerModalNodesManager | null,
-  ): IPublicModelModalNodesManager | null {
+  ): PublicModalNodesManager | null {
     if (!modalNodesManager) {
       return null
     }
@@ -28,9 +28,9 @@ export class ModalNodesManager implements IPublicModelModalNodesManager {
   /**
    * Get the modal nodes
    */
-  getModalNodes(): IPublicModelNode[] {
+  getModalNodes(): DocumentNode[] {
     const innerNodes = this[modalNodesManagerSymbol].getModalNodes()
-    const shellNodes: IPublicModelNode[] = []
+    const shellNodes: DocumentNode[] = []
     innerNodes?.forEach((node: InnerNode) => {
       const shellNode = ShellNode.create(node)
       if (shellNode) {
@@ -43,7 +43,7 @@ export class ModalNodesManager implements IPublicModelModalNodesManager {
   /**
    * Get the currently visible modal node
    */
-  getVisibleModalNode(): IPublicModelNode | null {
+  getVisibleModalNode(): DocumentNode | null {
     return ShellNode.create(this[modalNodesManagerSymbol].getVisibleModalNode())
   }
 
@@ -58,7 +58,7 @@ export class ModalNodesManager implements IPublicModelModalNodesManager {
    * Make the given node visible
    * @param node Node
    */
-  setVisible(node: IPublicModelNode): void {
+  setVisible(node: DocumentNode): void {
     this[modalNodesManagerSymbol].setVisible((node as any)[nodeSymbol])
   }
 
@@ -66,7 +66,7 @@ export class ModalNodesManager implements IPublicModelModalNodesManager {
    * Make the given node invisible
    * @param node Node
    */
-  setInvisible(node: IPublicModelNode): void {
+  setInvisible(node: DocumentNode): void {
     this[modalNodesManagerSymbol].setInvisible((node as any)[nodeSymbol])
   }
 }

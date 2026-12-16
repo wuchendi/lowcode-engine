@@ -1,14 +1,14 @@
-import type { IPublicModelNode } from '../model'
-import type { IPublicTypeIconType, TipContent } from './'
+import type { DocumentNode } from '../model'
+import type { IconType, TipContent } from './'
 
 /**
  * Action description
  */
-export interface IPublicTypeActionContentObject {
+export interface ActionContentObject {
   /**
    * Icon
    */
-  icon?: IPublicTypeIconType
+  icon?: IconType
 
   /**
    * Description
@@ -18,5 +18,5 @@ export interface IPublicTypeActionContentObject {
   /**
    * Run the action
    */
-  action?: (currentNode: IPublicModelNode) => void
+  action?: (currentNode: DocumentNode) => void
 }

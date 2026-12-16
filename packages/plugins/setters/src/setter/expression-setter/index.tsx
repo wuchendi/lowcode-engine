@@ -1,9 +1,6 @@
 import type { Engine } from '@cdlab996/lowcode-engine'
 import { defineSetter, EngineContext } from '@cdlab996/lowcode-engine'
-import type {
-  IPublicTypeJSExpression,
-  SetterProps,
-} from '@cdlab996/lowcode-types'
+import type { JSExpression, SetterProps } from '@cdlab996/lowcode-types'
 import { isJSExpression } from '@cdlab996/lowcode-utils'
 import { AutoComplete, Input, Tooltip } from 'antd'
 import React, { PureComponent } from 'react'
@@ -26,8 +23,7 @@ const helpMap: Record<string, MessageKey> = {
   field: 'HelpField',
 }
 
-interface ExpressionSetterProps
-  extends SetterProps<IPublicTypeJSExpression | string> {
+interface ExpressionSetterProps extends SetterProps<JSExpression | string> {
   /** Initial completion items. */
   dataSource?: string[]
 }

@@ -4,7 +4,7 @@ import type {
   CanvasInstance,
   CanvasRenderer,
 } from '@cdlab996/lowcode-shared/canvas'
-import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
+import type { ComponentSchema } from '@cdlab996/lowcode-types'
 import type {
   ComponentInstance,
   MemoryRouter,
@@ -28,7 +28,7 @@ export interface SimulatorViewLayout {
 }
 
 export interface VueSimulatorRenderer extends CanvasRenderer {
-  createComponent(schema: IPublicTypeComponentSchema): VueComponent | null
+  createComponent(schema: ComponentSchema): VueComponent | null
   getComponent(componentName: string): VueComponent | null
   getClosestNodeInstance(
     from: unknown,

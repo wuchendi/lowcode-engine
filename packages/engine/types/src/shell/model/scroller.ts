@@ -1,4 +1,4 @@
-export interface IPublicModelScroller {
+export interface Scroller {
   scrollTo(options: { left?: number; top?: number }): void
 
   cancel(): void

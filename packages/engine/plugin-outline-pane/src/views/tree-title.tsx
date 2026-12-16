@@ -11,7 +11,7 @@ import {
   UnlockOutlined,
 } from '@ant-design/icons'
 import { Title } from '@cdlab996/lowcode-engine-core'
-import type { IPublicModelNode } from '@cdlab996/lowcode-types'
+import type { DocumentNode } from '@cdlab996/lowcode-types'
 import { createIcon } from '@cdlab996/lowcode-utils'
 import { Input, Tooltip } from 'antd'
 import classNames from 'classnames'
@@ -20,7 +20,7 @@ import { Fragment, PureComponent } from 'react'
 import type TreeNode from '../controllers/tree-node'
 
 /** The component of a node, as the outline events name it. */
-export function componentOf(node: IPublicModelNode | null | undefined) {
+export function componentOf(node: DocumentNode | null | undefined) {
   const npm = node?.componentMeta?.npm
   return (
     [npm?.package, npm?.componentName].filter((item) => !!item).join('-') ||

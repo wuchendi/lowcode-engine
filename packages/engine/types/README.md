@@ -1,10 +1,10 @@
 # @cdlab996/lowcode-types
 
-TypeScript types of the LowCode Engine: the public API (`IPublicApi*`),
-models (`IPublicModel*`, e.g. `IPublicModelPluginContext`), schema and
-option types (`IPublicType*`, e.g. `IPublicTypeProjectSchema`,
-`IPublicTypeEngineOptions`), plugins (`Plugin`, `EngineEvents`), enums, and the
-code generator's result types. The data source types come from
+TypeScript types of the LowCode Engine: the APIs of a plugin
+(`PluginContext`, `Project`, `Material`), the models (`DocumentModel`,
+`DocumentNode`), the schema and the options (`ProjectSchema`,
+`EngineOptions`), plugins (`Plugin`, `EngineEvents`), enums, and the code
+generator's result types. The data source types come from
 `@cdlab996/lowcode-protocol`.
 
 ```bash
@@ -20,7 +20,7 @@ Peer dependencies: `antd` ^6.7.3, `react` ^19.3.1.
 ## Usage
 
 ```ts
-import type { IPublicModelPluginContext } from '@cdlab996/lowcode-types'
+import type { PluginContext } from '@cdlab996/lowcode-types'
 
 // The events of a plugin, for `ctx.events`
 declare module '@cdlab996/lowcode-types' {
@@ -29,7 +29,7 @@ declare module '@cdlab996/lowcode-types' {
   }
 }
 
-function finish({ events }: IPublicModelPluginContext, id: string) {
+function finish({ events }: PluginContext, id: string) {
   events.emit('todo:done', { id })
 }
 ```

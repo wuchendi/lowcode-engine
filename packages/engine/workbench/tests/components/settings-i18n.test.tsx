@@ -3,7 +3,7 @@ import { Designer, DesignerToken } from '@cdlab996/lowcode-designer'
 import { createServices, globalLocale } from '@cdlab996/lowcode-engine-core'
 import type { Container } from '@cdlab996/lowcode-shared'
 import type {
-  IPublicTypeComponentMetadata,
+  ComponentMetadata,
   IShellModelFactory,
 } from '@cdlab996/lowcode-types'
 import { act, fireEvent, render } from '@testing-library/react'
@@ -22,7 +22,7 @@ const shellModelFactory = {
   createSettingField: (field: unknown) => field,
 } as unknown as IShellModelFactory
 
-const metas: IPublicTypeComponentMetadata[] = [
+const metas: ComponentMetadata[] = [
   { componentName: 'Page', configure: { component: { isContainer: true } } },
   {
     componentName: 'I18nButton',
@@ -46,7 +46,7 @@ const metas: IPublicTypeComponentMetadata[] = [
         },
       ],
     },
-  } as IPublicTypeComponentMetadata,
+  } as ComponentMetadata,
   {
     componentName: 'PlainButton',
     title: 'Plain button',
@@ -66,7 +66,7 @@ const metas: IPublicTypeComponentMetadata[] = [
         },
       ],
     },
-  } as IPublicTypeComponentMetadata,
+  } as ComponentMetadata,
   {
     componentName: 'I18nTabs',
     title: i18n('标签组件', 'Tabbed'),
@@ -86,7 +86,7 @@ const metas: IPublicTypeComponentMetadata[] = [
         },
       ],
     },
-  } as IPublicTypeComponentMetadata,
+  } as ComponentMetadata,
 ]
 
 let services: Container

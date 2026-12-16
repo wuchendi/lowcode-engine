@@ -4,7 +4,7 @@ import CodeEditor, {
   insertBlockCode,
 } from '@cdlab996/lowcode-plugin-code-editor'
 import { createProjectPlugins } from '@cdlab996/lowcode-plugin-project'
-import type { IPublicTypeAssetsJson } from '@cdlab996/lowcode-types'
+import type { AssetsJson } from '@cdlab996/lowcode-types'
 import assetsReact from '@/assets/assets-react.json'
 import assetsVue2 from '@/assets/assets-vue2.json'
 import assetsVue3 from '@/assets/assets-vue3.json'
@@ -20,7 +20,7 @@ const ASSETS = { react: assetsReact, vue2: assetsVue2, vue3: assetsVue3 }
 /** Pages, blocks, materials, storage and the top bar actions of the project. */
 export const projectPlugins = createProjectPlugins({
   runtime,
-  assets: withBaseElements(ASSETS[runtime] as unknown as IPublicTypeAssetsJson),
+  assets: withBaseElements(ASSETS[runtime] as unknown as AssetsJson),
   sample: { roots: sampleRoots(runtime), i18n: sampleMessages },
   blocks: {
     library: PRESET_LIBRARIES[runtime],

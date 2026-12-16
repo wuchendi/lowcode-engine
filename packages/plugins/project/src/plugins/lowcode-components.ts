@@ -1,14 +1,14 @@
 import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicModelDocumentModel,
-  IPublicModelNode,
-  IPublicTypeAssetsJson,
+  AssetsJson,
+  DocumentModel,
+  DocumentNode,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { intl } from '../locale'
 import { componentDescription } from '../utils/components'
 
-const isComponentDocument = (doc: IPublicModelDocumentModel) =>
+const isComponentDocument = (doc: DocumentModel) =>
   doc.root?.componentName === 'Component'
 
 /**
@@ -24,7 +24,7 @@ export default definePlugin({
       const components = project.documents
         .filter(isComponentDocument)
         .map((doc) => {
-          const root = doc.exportSchema(IPublicEnumTransformStage.Save)
+          const root = doc.exportSchema(TransformStage.Save)
           const description = componentDescription(
             root as never,
             intl('LowCodeComponents'),
@@ -37,7 +37,7 @@ export default definePlugin({
                 ...description.configure.component,
                 // Not inside its own document
                 nestingRule: {
-                  parentWhitelist: (parent: IPublicModelNode) =>
+                  parentWhitelist: (parent: DocumentNode) =>
                     parent?.document?.id !== doc.id,
                 },
               },
@@ -48,7 +48,7 @@ export default definePlugin({
         material.loadIncrementalAssets({
           version: '',
           components,
-        } as unknown as IPublicTypeAssetsJson)
+        } as unknown as AssetsJson)
       }
     }
 
@@ -59,7 +59,7 @@ export default definePlugin({
       timer = setTimeout(register, 500)
     }
     const watched = new Set<string>()
-    const watch = (doc: IPublicModelDocumentModel) => {
+    const watch = (doc: DocumentModel) => {
       if (watched.has(doc.id) || !isComponentDocument(doc)) return
       watched.add(doc.id)
       ctx.onDispose(doc.history.onChangeState(registerLater))

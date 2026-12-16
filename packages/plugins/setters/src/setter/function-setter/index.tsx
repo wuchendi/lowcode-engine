@@ -6,10 +6,7 @@ import {
 import type { Engine } from '@cdlab996/lowcode-engine'
 import { defineSetter, EngineContext } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
-import type {
-  IPublicTypeJSFunction,
-  SetterProps,
-} from '@cdlab996/lowcode-types'
+import type { JSFunction, SetterProps } from '@cdlab996/lowcode-types'
 import { isJSFunction } from '@cdlab996/lowcode-utils'
 import { Button, Modal } from 'antd'
 import React, { PureComponent } from 'react'
@@ -42,7 +39,7 @@ const defaultEditorOption = {
   },
 }
 
-interface FunctionSetterProps extends SetterProps<IPublicTypeJSFunction> {
+interface FunctionSetterProps extends SetterProps<JSFunction> {
   /** Template of the new function, passed to the event bind dialog. */
   template?: string
 }

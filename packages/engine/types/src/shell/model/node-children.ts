@@ -1,8 +1,8 @@
-import type { IPublicEnumTransformStage } from '../enum'
-import type { IPublicTypeNodeData, IPublicTypeNodeSchema } from '../type'
-import type { IPublicModelNode } from './'
+import type { TransformStage } from '../enum'
+import type { NodeData, NodeSchema } from '../type'
+import type { DocumentNode } from './'
 
-export interface IPublicModelNodeChildren<Node = IPublicModelNode> {
+export interface NodeChildren<Node = DocumentNode> {
   /**
    * get owner node of this nodeChildren
    */
@@ -119,11 +119,11 @@ export interface IPublicModelNodeChildren<Node = IPublicModelNode> {
    * import schema
    * @param data
    */
-  importSchema(data?: IPublicTypeNodeData | IPublicTypeNodeData[]): void
+  importSchema(data?: NodeData | NodeData[]): void
 
   /**
    * export schema
    * @param stage
    */
-  exportSchema(stage: IPublicEnumTransformStage): IPublicTypeNodeSchema
+  exportSchema(stage: TransformStage): NodeSchema
 }

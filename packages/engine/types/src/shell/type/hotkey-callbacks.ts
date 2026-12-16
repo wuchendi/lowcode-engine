@@ -1,5 +1,5 @@
-import type { IPublicTypeHotkeyCallbackConfig } from './'
+import type { HotkeyCallbackConfig } from './'
 
-export interface IPublicTypeHotkeyCallbacks {
-  [key: string]: IPublicTypeHotkeyCallbackConfig[]
+export interface HotkeyCallbacks {
+  [key: string]: HotkeyCallbackConfig[]
 }

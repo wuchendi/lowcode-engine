@@ -5,10 +5,7 @@ import {
   createServices,
   EventsToken,
 } from '@cdlab996/lowcode-engine-core'
-import {
-  IPublicEnumDragObjectType,
-  IPublicEnumTransformStage,
-} from '@cdlab996/lowcode-types'
+import { DragObjectType, TransformStage } from '@cdlab996/lowcode-types'
 import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
@@ -53,7 +50,7 @@ describe('Designer', () => {
   })
 
   describe('onDragstart / onDrag / onDragend', () => {
-    it('IPublicEnumDragObjectType.Node', () => {
+    it('DragObjectType.Node', () => {
       const dragStartMockFn = vi.fn()
       const dragMockFn = vi.fn()
       const dragEndMockFn = vi.fn()
@@ -75,7 +72,7 @@ describe('Designer', () => {
 
       dragon.boost(
         {
-          type: IPublicEnumDragObjectType.Node,
+          type: DragObjectType.Node,
           nodes: [doc.getNode('node_k1ow3cbn')],
         },
         new MouseEvent('mousedown', { clientX: 100, clientY: 100 }),
@@ -125,7 +122,7 @@ describe('Designer', () => {
       }
     })
 
-    it('IPublicEnumDragObjectType.NodeData', () => {
+    it('DragObjectType.NodeData', () => {
       const dragStartMockFn = vi.fn()
       const dragMockFn = vi.fn()
       const dragEndMockFn = vi.fn()
@@ -147,7 +144,7 @@ describe('Designer', () => {
 
       dragon.boost(
         {
-          type: IPublicEnumDragObjectType.NodeData,
+          type: DragObjectType.NodeData,
           data: [
             {
               componentName: 'Button',
@@ -205,108 +202,72 @@ describe('Designer', () => {
   it('addPropsReducer / transformProps', () => {
     // No matching reducer
     expect(
-      designer.transformProps(
-        { num: 1 },
-        mockNode,
-        IPublicEnumTransformStage.Init,
-      ),
+      designer.transformProps({ num: 1 }, mockNode, TransformStage.Init),
     ).toEqual({ num: 1 })
     // props is an array
     expect(
-      designer.transformProps(
-        [{ num: 1 }],
-        mockNode,
-        IPublicEnumTransformStage.Init,
-      ),
+      designer.transformProps([{ num: 1 }], mockNode, TransformStage.Init),
     ).toEqual([{ num: 1 }])
 
     designer.addPropsReducer((props, node) => {
       props.num += 1
       return props
-    }, IPublicEnumTransformStage.Init)
+    }, TransformStage.Init)
 
     designer.addPropsReducer((props, node) => {
       props.num += 1
       return props
-    }, IPublicEnumTransformStage.Init)
+    }, TransformStage.Init)
 
     designer.addPropsReducer((props, node) => {
       props.num += 1
       return props
-    }, IPublicEnumTransformStage.Clone)
+    }, TransformStage.Clone)
 
     designer.addPropsReducer((props, node) => {
       props.num += 1
       return props
-    }, IPublicEnumTransformStage.Serilize)
+    }, TransformStage.Serilize)
 
     designer.addPropsReducer((props, node) => {
       props.num += 1
       return props
-    }, IPublicEnumTransformStage.Render)
+    }, TransformStage.Render)
 
     designer.addPropsReducer((props, node) => {
       props.num += 1
       return props
-    }, IPublicEnumTransformStage.Save)
+    }, TransformStage.Save)
 
     designer.addPropsReducer((props, node) => {
       props.num += 1
       return props
-    }, IPublicEnumTransformStage.Upgrade)
+    }, TransformStage.Upgrade)
 
     expect(
-      designer.transformProps(
-        { num: 1 },
-        mockNode,
-        IPublicEnumTransformStage.Init,
-      ),
+      designer.transformProps({ num: 1 }, mockNode, TransformStage.Init),
     ).toEqual({ num: 3 })
     expect(
-      designer.transformProps(
-        { num: 1 },
-        mockNode,
-        IPublicEnumTransformStage.Clone,
-      ),
+      designer.transformProps({ num: 1 }, mockNode, TransformStage.Clone),
     ).toEqual({ num: 2 })
     expect(
-      designer.transformProps(
-        { num: 1 },
-        mockNode,
-        IPublicEnumTransformStage.Serilize,
-      ),
+      designer.transformProps({ num: 1 }, mockNode, TransformStage.Serilize),
     ).toEqual({ num: 2 })
     expect(
-      designer.transformProps(
-        { num: 1 },
-        mockNode,
-        IPublicEnumTransformStage.Render,
-      ),
+      designer.transformProps({ num: 1 }, mockNode, TransformStage.Render),
     ).toEqual({ num: 2 })
     expect(
-      designer.transformProps(
-        { num: 1 },
-        mockNode,
-        IPublicEnumTransformStage.Save,
-      ),
+      designer.transformProps({ num: 1 }, mockNode, TransformStage.Save),
     ).toEqual({ num: 2 })
     expect(
-      designer.transformProps(
-        { num: 1 },
-        mockNode,
-        IPublicEnumTransformStage.Upgrade,
-      ),
+      designer.transformProps({ num: 1 }, mockNode, TransformStage.Upgrade),
     ).toEqual({ num: 2 })
 
     designer.addPropsReducer((props, node) => {
       throw new Error('calculate error')
-    }, IPublicEnumTransformStage.Upgrade)
+    }, TransformStage.Upgrade)
     expect(
-      designer.transformProps(
-        { num: 1 },
-        mockNode,
-        IPublicEnumTransformStage.Upgrade,
-      ),
+      designer.transformProps({ num: 1 }, mockNode, TransformStage.Upgrade),
     ).toEqual({ num: 2 })
   })
 

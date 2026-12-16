@@ -1,11 +1,11 @@
 import type {
-  IPublicModelProp,
-  IPublicTypeCompositeValue,
-  IPublicTypeJSSlot,
-  IPublicTypeNodeData,
-  IPublicTypeSlotSchema,
+  CompositeValue,
+  JSSlot,
+  NodeData,
+  Prop as PublicProp,
+  SlotSchema,
 } from '@cdlab996/lowcode-types'
-import { GlobalEvent, IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { GlobalEvent, TransformStage } from '@cdlab996/lowcode-types'
 import {
   hasOwnProperty,
   isJSExpression,
@@ -24,7 +24,7 @@ export const UNSET = Symbol.for('unset')
 export type UNSET = typeof UNSET
 
 export interface IProp
-  extends Omit<IPublicModelProp<INode>, 'exportSchema' | 'node'>,
+  extends Omit<PublicProp<INode>, 'exportSchema' | 'node'>,
     IPropParent {
   spread: boolean
 
@@ -36,7 +36,7 @@ export interface IProp
 
   delete(prop: IProp): void
 
-  export(stage: IPublicEnumTransformStage): IPublicTypeCompositeValue
+  export(stage: TransformStage): CompositeValue
 
   getNode(): INode
 
@@ -44,7 +44,7 @@ export interface IProp
 
   unset(): void
 
-  get value(): IPublicTypeCompositeValue | UNSET
+  get value(): CompositeValue | UNSET
 
   compare(other: IProp | null): number
 
@@ -118,8 +118,8 @@ export class Prop implements IProp, IPropParent {
   /**
    * Prop value
    */
-  get value(): IPublicTypeCompositeValue | UNSET {
-    return this.export(IPublicEnumTransformStage.Serilize)
+  get value(): CompositeValue | UNSET {
+    return this.export(TransformStage.Serilize)
   }
 
   private _code: string | null = null
@@ -133,9 +133,7 @@ export class Prop implements IProp, IPropParent {
     }
     // todo: JSFunction ...
     if (this.type === 'slot') {
-      return JSON.stringify(
-        this._slotNode.value!.export(IPublicEnumTransformStage.Save),
-      )
+      return JSON.stringify(this._slotNode.value!.export(TransformStage.Save))
     }
     return this._code != null ? this._code : JSON.stringify(this.value)
   }
@@ -243,11 +241,7 @@ export class Prop implements IProp, IPropParent {
 
   constructor(
     public parent: IPropParent,
-    value:
-      | IPublicTypeCompositeValue
-      | IPublicTypeNodeData
-      | IPublicTypeNodeData[]
-      | UNSET = UNSET,
+    value: CompositeValue | NodeData | NodeData[] | UNSET = UNSET,
     key?: string | number,
     spread = false,
     options = {},
@@ -290,14 +284,9 @@ export class Prop implements IProp, IPropParent {
     this.get(propName, false)?.unset()
   }
 
-  export(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Save,
-  ): IPublicTypeCompositeValue {
+  export(stage: TransformStage = TransformStage.Save): CompositeValue {
     const type = this._type.value
-    if (
-      stage === IPublicEnumTransformStage.Render &&
-      this.key === '___condition___'
-    ) {
+    if (stage === TransformStage.Render && this.key === '___condition___') {
       // In the designer every component is shown by default unless enableCondition is enabled
       if (
         this.owner.document?.designer.config.get('enableCondition') !== true
@@ -317,7 +306,7 @@ export class Prop implements IProp, IPropParent {
 
     if (type === 'slot') {
       const schema = this._slotNode.value?.export(stage) || ({} as any)
-      if (stage === IPublicEnumTransformStage.Render) {
+      if (stage === TransformStage.Render) {
         return {
           type: 'JSSlot',
           params: schema.params,
@@ -374,12 +363,7 @@ export class Prop implements IProp, IPropParent {
   /**
    * set value, val should be JSON Object
    */
-  setValue(
-    val:
-      | IPublicTypeCompositeValue
-      | IPublicTypeNodeData
-      | IPublicTypeNodeData[],
-  ) {
+  setValue(val: CompositeValue | NodeData | NodeData[]) {
     const { attach } = this
     this.attach = undefined
     attach?.()
@@ -425,11 +409,7 @@ export class Prop implements IProp, IPropParent {
     }
   }
 
-  emitChange = ({
-    oldValue,
-  }: {
-    oldValue: IPublicTypeCompositeValue | UNSET
-  }) => {
+  emitChange = ({ oldValue }: { oldValue: CompositeValue | UNSET }) => {
     const events = this.owner.document?.designer.events
     const propsInfo = {
       key: this.key,
@@ -446,8 +426,8 @@ export class Prop implements IProp, IPropParent {
     this.owner?.emitPropChange?.(propsInfo)
   }
 
-  getValue(): IPublicTypeCompositeValue {
-    return this.export(IPublicEnumTransformStage.Serilize)
+  getValue(): CompositeValue {
+    return this.export(TransformStage.Serilize)
   }
 
   private dispose() {
@@ -459,16 +439,16 @@ export class Prop implements IProp, IPropParent {
     }
   }
 
-  setAsSlot(data: IPublicTypeJSSlot) {
+  setAsSlot(data: JSSlot) {
     this._type.value = 'slot'
-    let slotSchema: IPublicTypeSlotSchema
+    let slotSchema: SlotSchema
     // When data.value is shaped like { componentName: 'Slot' }, reuse part of the slotSchema data
     if (
       isPlainObject(data.value) &&
       isNodeSchema(data.value) &&
       data.value?.componentName === 'Slot'
     ) {
-      const value = data.value as IPublicTypeSlotSchema
+      const value = data.value as SlotSchema
       slotSchema = {
         componentName: 'Slot',
         title: value.title || value.props?.slotTitle,
@@ -476,7 +456,7 @@ export class Prop implements IProp, IPropParent {
         name: value.name || value.props?.slotName,
         params: value.params || value.props?.slotParams,
         children: value.children,
-      } as IPublicTypeSlotSchema
+      } as SlotSchema
     } else {
       slotSchema = {
         componentName: 'Slot',
@@ -655,7 +635,7 @@ export class Prop implements IProp, IPropParent {
    *
    * @param force force
    */
-  add(value: IPublicTypeCompositeValue, force = false): IProp | null {
+  add(value: CompositeValue, force = false): IProp | null {
     const type = this._type.value
     if (type !== 'list' && type !== 'unset' && !force) {
       return null
@@ -673,11 +653,7 @@ export class Prop implements IProp, IPropParent {
    *
    * @param force force
    */
-  set(
-    key: string | number,
-    value: IPublicTypeCompositeValue | Prop,
-    force = false,
-  ) {
+  set(key: string | number, value: CompositeValue | Prop, force = false) {
     const type = this._type.value
     if (type !== 'map' && type !== 'list' && type !== 'unset' && !force) {
       return null

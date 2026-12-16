@@ -3,24 +3,22 @@ import type {
   INode as InnerNode,
 } from '@cdlab996/lowcode-designer'
 import type {
-  IPublicModelNode,
-  IPublicModelNodeChildren,
-  IPublicTypeNodeData,
+  DocumentNode,
+  NodeData,
+  NodeChildren as PublicNodeChildren,
 } from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { nodeChildrenSymbol, nodeSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 
-export class NodeChildren implements IPublicModelNodeChildren {
+export class NodeChildren implements PublicNodeChildren {
   private readonly [nodeChildrenSymbol]: INodeChildren
 
   constructor(nodeChildren: INodeChildren) {
     this[nodeChildrenSymbol] = nodeChildren
   }
 
-  static create(
-    nodeChildren: INodeChildren | null,
-  ): IPublicModelNodeChildren | null {
+  static create(nodeChildren: INodeChildren | null): PublicNodeChildren | null {
     if (!nodeChildren) {
       return null
     }
@@ -30,7 +28,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   /**
    * The node that owns this children instance
    */
-  get owner(): IPublicModelNode | null {
+  get owner(): DocumentNode | null {
     return ShellNode.create(this[nodeChildrenSymbol].owner)
   }
 
@@ -61,7 +59,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * delete the node
    * @param node
    */
-  delete(node: IPublicModelNode): boolean {
+  delete(node: DocumentNode): boolean {
     return this[nodeChildrenSymbol].delete((node as any)?.[nodeSymbol])
   }
 
@@ -71,7 +69,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * @param at the insertion index
    * @returns
    */
-  insert(node: IPublicModelNode, at?: number | null): void {
+  insert(node: DocumentNode, at?: number | null): void {
     return this[nodeChildrenSymbol].insert((node as any)?.[nodeSymbol], at)
   }
 
@@ -80,7 +78,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * @param node
    * @returns
    */
-  indexOf(node: IPublicModelNode): number {
+  indexOf(node: DocumentNode): number {
     return this[nodeChildrenSymbol].indexOf((node as any)?.[nodeSymbol])
   }
 
@@ -93,8 +91,8 @@ export class NodeChildren implements IPublicModelNodeChildren {
   splice(
     start: number,
     deleteCount: number,
-    node?: IPublicModelNode,
-  ): IPublicModelNode[] {
+    node?: DocumentNode,
+  ): DocumentNode[] {
     const removedNode = this[nodeChildrenSymbol].splice(
       start,
       deleteCount,
@@ -108,7 +106,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * @param index
    * @returns
    */
-  get(index: number): IPublicModelNode | null {
+  get(index: number): DocumentNode | null {
     return ShellNode.create(this[nodeChildrenSymbol].get(index))
   }
 
@@ -117,7 +115,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * @param node
    * @returns
    */
-  has(node: IPublicModelNode): boolean {
+  has(node: DocumentNode): boolean {
     return this[nodeChildrenSymbol].has((node as any)?.[nodeSymbol])
   }
 
@@ -125,7 +123,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * Like Array forEach
    * @param fn
    */
-  forEach(fn: (node: IPublicModelNode, index: number) => void): void {
+  forEach(fn: (node: DocumentNode, index: number) => void): void {
     this[nodeChildrenSymbol].forEach((item: InnerNode, index: number) => {
       fn(ShellNode.create(item)!, index)
     })
@@ -134,7 +132,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
   /**
    * Like Array reverse
    */
-  reverse(): IPublicModelNode[] {
+  reverse(): DocumentNode[] {
     return this[nodeChildrenSymbol].reverse().map((d) => {
       return ShellNode.create(d)!
     })
@@ -144,7 +142,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * Like Array map
    * @param fn
    */
-  map<T = any>(fn: (node: IPublicModelNode, index: number) => T): T[] | null {
+  map<T = any>(fn: (node: DocumentNode, index: number) => T): T[] | null {
     return this[nodeChildrenSymbol].map<T>(
       (item: InnerNode, index: number): T => {
         return fn(ShellNode.create(item)!, index)
@@ -156,7 +154,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * Like Array every
    * @param fn
    */
-  every(fn: (node: IPublicModelNode, index: number) => boolean): boolean {
+  every(fn: (node: DocumentNode, index: number) => boolean): boolean {
     return this[nodeChildrenSymbol].every((item: InnerNode, index: number) => {
       return fn(ShellNode.create(item)!, index)
     })
@@ -166,7 +164,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * Like Array some
    * @param fn
    */
-  some(fn: (node: IPublicModelNode, index: number) => boolean): boolean {
+  some(fn: (node: DocumentNode, index: number) => boolean): boolean {
     return this[nodeChildrenSymbol].some((item: InnerNode, index: number) => {
       return fn(ShellNode.create(item)!, index)
     })
@@ -176,7 +174,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * Like Array filter
    * @param fn
    */
-  filter(fn: (node: IPublicModelNode, index: number) => boolean): any {
+  filter(fn: (node: DocumentNode, index: number) => boolean): any {
     return this[nodeChildrenSymbol]
       .filter((item: InnerNode, index: number) => {
         return fn(ShellNode.create(item)!, index)
@@ -189,8 +187,8 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * @param fn
    */
   find(
-    fn: (node: IPublicModelNode, index: number) => boolean,
-  ): IPublicModelNode | null {
+    fn: (node: DocumentNode, index: number) => boolean,
+  ): DocumentNode | null {
     return ShellNode.create(
       this[nodeChildrenSymbol].find((item: InnerNode, index: number) => {
         return fn(ShellNode.create(item)!, index)
@@ -202,10 +200,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * Like Array reduce
    * @param fn
    */
-  reduce(
-    fn: (acc: any, cur: IPublicModelNode) => any,
-    initialValue: any,
-  ): void {
+  reduce(fn: (acc: any, cur: DocumentNode) => any, initialValue: any): void {
     return this[nodeChildrenSymbol].reduce((acc: any, cur: InnerNode) => {
       return fn(acc, ShellNode.create(cur)!)
     }, initialValue)
@@ -215,7 +210,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * Import a schema
    * @param data
    */
-  importSchema(data?: IPublicTypeNodeData | IPublicTypeNodeData[]): void {
+  importSchema(data?: NodeData | NodeData[]): void {
     this[nodeChildrenSymbol].import(data)
   }
 
@@ -224,9 +219,7 @@ export class NodeChildren implements IPublicModelNodeChildren {
    * @param stage
    * @returns
    */
-  exportSchema(
-    stage: IPublicEnumTransformStage = IPublicEnumTransformStage.Render,
-  ): any {
+  exportSchema(stage: TransformStage = TransformStage.Render): any {
     return this[nodeChildrenSymbol].export(stage)
   }
 }

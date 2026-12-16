@@ -1,5 +1,3 @@
-import type { IPublicTypeCompositeObject, IPublicTypeNodeData } from './'
+import type { CompositeObject, NodeData } from './'
 
-export type IPublicTypePropsMap = IPublicTypeCompositeObject<
-  IPublicTypeNodeData | IPublicTypeNodeData[]
->
+export type PropsMap = CompositeObject<NodeData | NodeData[]>

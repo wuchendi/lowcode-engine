@@ -6,7 +6,7 @@ import type {
   CanvasNode,
   CanvasState,
 } from '@cdlab996/lowcode-shared/canvas'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import type { IDocumentModel, INode } from '../document'
 import type { CanvasController } from './controller'
 import type { CanvasFrame } from './frame'
@@ -33,7 +33,7 @@ export function canvasNode(node: INode): CanvasNode {
         const { configure } = node.componentMeta.getMetadata()
         return !!configure.component?.noPlaceholder
       },
-      export: () => node.export(IPublicEnumTransformStage.Render),
+      export: () => node.export(TransformStage.Render),
       onPropChange: (listener) => node.onPropChange(listener),
       onChildrenChange: (listener) =>
         node.onChildrenChange(listener) ?? (() => {}),

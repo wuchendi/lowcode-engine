@@ -1,13 +1,13 @@
-import type { IPublicTypeActiveTarget } from '../type'
-import type { IPublicModelNode } from './node'
+import type { ActiveTarget } from '../type'
+import type { DocumentNode } from './node'
 
-export interface IPublicModelActiveTracker {
+export interface ActiveTracker {
   /**
    * @since 1.1.7
    */
-  target: IPublicTypeActiveTarget | null
+  target: ActiveTarget | null
 
-  onChange(fn: (target: IPublicTypeActiveTarget) => void): () => void
+  onChange(fn: (target: ActiveTarget) => void): () => void
 
-  track(node: IPublicModelNode): void
+  track(node: DocumentNode): void
 }

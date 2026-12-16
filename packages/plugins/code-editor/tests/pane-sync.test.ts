@@ -1,4 +1,4 @@
-import type { IPublicTypeRootSchema } from '@cdlab996/lowcode-types'
+import type { RootSchema } from '@cdlab996/lowcode-types'
 import { describe, expect, it, vi } from 'vitest'
 import {
   createBlockMerge,
@@ -45,7 +45,7 @@ describe('source pane: document changes', () => {
 
 describe('source pane: save', () => {
   it('keeps the changes made outside the pane', () => {
-    const latest: IPublicTypeRootSchema = {
+    const latest: RootSchema = {
       componentName: 'Page',
       fileName: 'page',
       id: 'page',
@@ -77,7 +77,7 @@ describe('source pane: save', () => {
   })
 
   it('keeps the latest schema when the editor is not ready', () => {
-    const latest: IPublicTypeRootSchema = {
+    const latest: RootSchema = {
       componentName: 'Page',
       fileName: 'page',
       props: {},

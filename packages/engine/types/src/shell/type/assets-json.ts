@@ -1,16 +1,16 @@
 import type {
-  IPublicTypeComponentDescription,
-  IPublicTypeComponentSort,
-  IPublicTypeNpmInfo,
-  IPublicTypePackage,
-  IPublicTypeRemoteComponentDescription,
+  ComponentDescription,
+  ComponentSort,
+  NpmInfo,
+  Package,
+  RemoteComponentDescription,
 } from './'
 
 /**
  * Assets protocol
  */
 
-export interface IPublicTypeAssetsJson {
+export interface AssetsJson {
   /**
    * Assets protocol version
    */
@@ -18,23 +18,21 @@ export interface IPublicTypeAssetsJson {
   /**
    * Package list; external and package are similar concepts and are merged here
    */
-  packages?: IPublicTypePackage[]
+  packages?: Package[]
   /**
    * Description list of all components
    */
-  components: Array<
-    IPublicTypeComponentDescription | IPublicTypeRemoteComponentDescription
-  >
+  components: Array<ComponentDescription | RemoteComponentDescription>
   /**
    * Describes the tabs and categories of the component panel
    */
-  sort?: IPublicTypeComponentSort
+  sort?: ComponentSort
   /**
    * Utils the schemas may use
    */
   utils?: Array<{
     name: string
     type?: 'npm' | 'function'
-    npm?: IPublicTypeNpmInfo
+    npm?: NpmInfo
   }>
 }

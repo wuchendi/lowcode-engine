@@ -1,12 +1,12 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
-import type { IPublicModelSelection } from '@cdlab996/lowcode-types'
+import type { NodeSelection } from '@cdlab996/lowcode-types'
 import { ref } from '@vue/reactivity'
 import type { DocumentModel } from './document-model'
 import type { INode } from './node/node'
 import { comparePosition, PositionNO } from './node/node'
 
-export interface ISelection extends Omit<IPublicModelSelection<INode>, 'node'> {
+export interface ISelection extends Omit<NodeSelection<INode>, 'node'> {
   containsNode(node: INode, excludeRoot: boolean): boolean
 }
 

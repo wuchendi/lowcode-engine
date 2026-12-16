@@ -1,6 +1,6 @@
-import type { IPublicModelNode } from './'
+import type { DocumentNode } from './'
 
-export interface IPublicModelModalNodesManager<Node = IPublicModelNode> {
+export interface ModalNodesManager<Node = DocumentNode> {
   /**
    * get modal nodes
    */

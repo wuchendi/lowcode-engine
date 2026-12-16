@@ -1,4 +1,4 @@
-import type { IPublicTypeComponentSchema } from '@cdlab996/lowcode-types'
+import type { ComponentSchema } from '@cdlab996/lowcode-types'
 import type { VueComponent } from '@cdlab996/lowcode-vue-core'
 import {
   buildComponents,
@@ -24,7 +24,7 @@ const greeting = {
       },
     },
   ],
-} as unknown as IPublicTypeComponentSchema
+} as unknown as ComponentSchema
 
 const page = {
   componentName: 'Page',

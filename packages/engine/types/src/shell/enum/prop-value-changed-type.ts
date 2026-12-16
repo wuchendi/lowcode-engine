@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-shadow
-export enum IPublicEnumPropValueChangedType {
+export enum PropValueChangedType {
   /**
    * normal set value
    */

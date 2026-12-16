@@ -2,13 +2,10 @@ import type {
   IDocumentModel as InnerDocumentModel,
   IHistory as InnerHistory,
 } from '@cdlab996/lowcode-designer'
-import type {
-  IPublicModelHistory,
-  IPublicTypeDisposable,
-} from '@cdlab996/lowcode-types'
+import type { Dispose, UndoHistory } from '@cdlab996/lowcode-types'
 import { documentSymbol, historySymbol } from '../symbols'
 
-export class History implements IPublicModelHistory {
+export class History implements UndoHistory {
   private readonly [documentSymbol]: InnerDocumentModel
 
   private get [historySymbol](): InnerHistory {
@@ -69,7 +66,7 @@ export class History implements IPublicModelHistory {
    * @param func
    * @returns
    */
-  onChangeState(func: () => any): IPublicTypeDisposable {
+  onChangeState(func: () => any): Dispose {
     return this[historySymbol].onChangeState(func)
   }
 
@@ -78,7 +75,7 @@ export class History implements IPublicModelHistory {
    * @param func
    * @returns
    */
-  onChangeCursor(func: () => any): IPublicTypeDisposable {
+  onChangeCursor(func: () => any): Dispose {
     return this[historySymbol].onChangeCursor(func)
   }
 }

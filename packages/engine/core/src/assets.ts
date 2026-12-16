@@ -1,18 +1,16 @@
 import { AssetLoader } from '@cdlab996/lowcode-protocol'
 import type {
-  IPublicTypeAssetsJson,
-  IPublicTypeRemoteComponentDescription,
+  AssetsJson,
+  RemoteComponentDescription,
 } from '@cdlab996/lowcode-types'
 import { shallowRef } from '@vue/reactivity'
 import { assetsTransform } from './utils/assets-transform'
 
 /** Bundles of remote descriptions on the page, by export name */
-const loaded = new Map<string, IPublicTypeRemoteComponentDescription>()
+const loaded = new Map<string, RemoteComponentDescription>()
 
 /** The component descriptions a remote bundle has put on `window`. */
-async function loadRemote(
-  remote: IPublicTypeRemoteComponentDescription,
-): Promise<any[]> {
+async function loadRemote(remote: RemoteComponentDescription): Promise<any[]> {
   const { exportName, url, npm } = remote
   if (!url || !exportName) return []
   const version = npm?.version
@@ -44,16 +42,16 @@ async function loadRemote(
 
 /** The assets of an engine: the packages and the components of its materials. */
 export class Assets {
-  private readonly current = shallowRef<IPublicTypeAssetsJson>()
+  private readonly current = shallowRef<AssetsJson>()
 
   private listeners = new Set<() => void>()
 
-  get value(): IPublicTypeAssetsJson | undefined {
+  get value(): AssetsJson | undefined {
     return this.current.value
   }
 
   /** Sets the assets, after loading the remote component descriptions. */
-  async set(assets: IPublicTypeAssetsJson): Promise<void> {
+  async set(assets: AssetsJson): Promise<void> {
     const components = (assets.components ?? []).filter(Boolean) as any[]
     const isRemote = (item: any) => item.exportName && item.url
     const remote = components.filter(isRemote)

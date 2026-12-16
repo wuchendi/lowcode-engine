@@ -1,11 +1,4 @@
-import type {
-  IPublicTypeDragAnyObject,
-  IPublicTypeDragNodeDataObject,
-  IPublicTypeDragNodeObject,
-} from './'
+import type { DragAnyObject, DragNodeDataObject, DragNodeObject } from './'
 
 // eslint-disable-next-line max-len
-export type IPublicTypeDragObject =
-  | IPublicTypeDragNodeObject
-  | IPublicTypeDragNodeDataObject
-  | IPublicTypeDragAnyObject
+export type DragObject = DragNodeObject | DragNodeDataObject | DragAnyObject

@@ -6,19 +6,19 @@ import {
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type {
-  IPublicModelComponentMeta,
-  IPublicTypeAdvanced,
-  IPublicTypeComponentMetadata,
-  IPublicTypeDisposable,
-  IPublicTypeFieldConfig,
-  IPublicTypeI18nData,
-  IPublicTypeLiveTextEditingConfig,
-  IPublicTypeNestingFilter,
-  IPublicTypeNodeData,
-  IPublicTypeNodeSchema,
-  IPublicTypeNpmInfo,
-  IPublicTypeTitleContent,
-  IPublicTypeTransformedComponentMetadata,
+  Advanced,
+  ComponentMetadata,
+  Dispose,
+  FieldConfig,
+  I18nData,
+  LiveTextEditingConfig,
+  NestingFilter,
+  NodeData,
+  NodeSchema,
+  NpmInfo,
+  ComponentMeta as PublicComponentMeta,
+  TitleContent,
+  TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import { isNode, isRegExp, isTitleConfig } from '@cdlab996/lowcode-utils'
 import type { ReactElement } from 'react'
@@ -42,9 +42,7 @@ export function ensureAList(list?: string | string[]): string[] | null {
   return list
 }
 
-export function buildFilter(
-  rule?: string | string[] | RegExp | IPublicTypeNestingFilter,
-) {
+export function buildFilter(rule?: string | string[] | RegExp | NestingFilter) {
   if (!rule) {
     return null
   }
@@ -52,7 +50,7 @@ export function buildFilter(
     return rule
   }
   if (isRegExp(rule)) {
-    return (testNode: Node | IPublicTypeNodeSchema) => {
+    return (testNode: Node | NodeSchema) => {
       return rule.test(testNode.componentName)
     }
   }
@@ -60,27 +58,27 @@ export function buildFilter(
   if (!list) {
     return null
   }
-  return (testNode: Node | IPublicTypeNodeSchema) => {
+  return (testNode: Node | NodeSchema) => {
     return list.includes(testNode.componentName)
   }
 }
 
-export interface IComponentMeta extends IPublicModelComponentMeta<INode> {
+export interface IComponentMeta extends PublicComponentMeta<INode> {
   prototype?: any
 
-  liveTextEditing?: IPublicTypeLiveTextEditingConfig[]
+  liveTextEditing?: LiveTextEditingConfig[]
 
   get rootSelector(): string | undefined
 
-  setMetadata(metadata: IPublicTypeComponentMetadata): void
+  setMetadata(metadata: ComponentMetadata): void
 
-  onMetadataChange(fn: (args: any) => void): IPublicTypeDisposable
+  onMetadataChange(fn: (args: any) => void): Dispose
 }
 
 export class ComponentMeta implements IComponentMeta {
   readonly isComponentMeta = true
 
-  private _npm?: IPublicTypeNpmInfo
+  private _npm?: NpmInfo
 
   private emitter: IEventBus = createModuleEventBus('ComponentMeta')
 
@@ -127,38 +125,37 @@ export class ComponentMeta implements IComponentMeta {
   }
 
   /** As given, without what the transducers made of it */
-  private metadata!: IPublicTypeComponentMetadata
+  private metadata!: ComponentMetadata
 
-  private _transformedMetadata?: IPublicTypeTransformedComponentMetadata
+  private _transformedMetadata?: TransformedComponentMetadata
 
-  get configure(): IPublicTypeFieldConfig[] {
+  get configure(): FieldConfig[] {
     const config = this._transformedMetadata?.configure
     return config?.combined || config?.props || []
   }
 
-  private _liveTextEditing?: IPublicTypeLiveTextEditingConfig[]
+  private _liveTextEditing?: LiveTextEditingConfig[]
 
   get liveTextEditing() {
     return this._liveTextEditing
   }
 
-  private parentWhitelist?: IPublicTypeNestingFilter | null
+  private parentWhitelist?: NestingFilter | null
 
-  private childWhitelist?: IPublicTypeNestingFilter | null
+  private childWhitelist?: NestingFilter | null
 
-  private _title?: IPublicTypeTitleContent
+  private _title?: TitleContent
 
   private _isMinimalRenderUnit?: boolean
 
-  get title(): string | IPublicTypeI18nData | ReactElement {
+  get title(): string | I18nData | ReactElement {
     // string | i18nData | ReactElement
     // TitleConfig title.label
     if (isTitleConfig(this._title)) {
       return (this._title?.label as any) || this.componentName
     }
     return (
-      (this._title as string | IPublicTypeI18nData | ReactElement) ||
-      this.componentName
+      (this._title as string | I18nData | ReactElement) || this.componentName
     )
   }
 
@@ -182,24 +179,24 @@ export class ComponentMeta implements IComponentMeta {
     return this._acceptable!
   }
 
-  get advanced(): IPublicTypeAdvanced {
+  get advanced(): Advanced {
     return this.getMetadata().configure.advanced || {}
   }
 
   constructor(
     readonly designer: Designer,
-    metadata: IPublicTypeComponentMetadata,
+    metadata: ComponentMetadata,
   ) {
     this.parseMetadata(metadata)
   }
 
-  setNpm(info: IPublicTypeNpmInfo) {
+  setNpm(info: NpmInfo) {
     if (!this._npm) {
       this._npm = info
     }
   }
 
-  private parseMetadata(metadata: IPublicTypeComponentMetadata) {
+  private parseMetadata(metadata: ComponentMetadata) {
     this.metadata = metadata
     const { componentName, npm, ...others } = metadata
     let _metadata = metadata
@@ -239,7 +236,7 @@ export class ComponentMeta implements IComponentMeta {
 
     const liveTextEditing = this.advanced.liveTextEditing || []
 
-    function collectLiveTextEditing(items: IPublicTypeFieldConfig[]) {
+    function collectLiveTextEditing(items: FieldConfig[]) {
       items.forEach((config) => {
         if (config?.items) {
           collectLiveTextEditing(config.items)
@@ -286,8 +283,8 @@ export class ComponentMeta implements IComponentMeta {
   }
 
   private transformMetadata(
-    metadta: IPublicTypeComponentMetadata,
-  ): IPublicTypeTransformedComponentMetadata {
+    metadta: ComponentMetadata,
+  ): TransformedComponentMetadata {
     const registeredTransducers =
       this.designer.componentActions.getRegisteredMetadataTransducers()
     const result = registeredTransducers.reduce((prevMetadata, current) => {
@@ -331,15 +328,15 @@ export class ComponentMeta implements IComponentMeta {
     return actions
   }
 
-  setMetadata(metadata: IPublicTypeComponentMetadata) {
+  setMetadata(metadata: ComponentMetadata) {
     this.parseMetadata(metadata)
   }
 
-  getMetadata(): IPublicTypeTransformedComponentMetadata {
+  getMetadata(): TransformedComponentMetadata {
     return this._transformedMetadata!
   }
 
-  checkNestingUp(my: INode | IPublicTypeNodeData, parent: INode) {
+  checkNestingUp(my: INode | NodeData, parent: INode) {
     // Check the parent-child relation (strict constraint): dragging on the canvas skips the target container
     if (this.parentWhitelist) {
       return this.parentWhitelist(
@@ -352,12 +349,12 @@ export class ComponentMeta implements IComponentMeta {
 
   checkNestingDown(
     my: INode,
-    target: INode | IPublicTypeNodeSchema | IPublicTypeNodeSchema[],
+    target: INode | NodeSchema | NodeSchema[],
   ): boolean {
     // Check the parent-child relation (strict constraint): dragging on the canvas skips the target container
     if (this.childWhitelist) {
       const _target: any = !Array.isArray(target) ? [target] : target
-      return _target.every((item: Node | IPublicTypeNodeSchema) => {
+      return _target.every((item: Node | NodeSchema) => {
         const _item = !isNode<INode>(item) ? new Node(my.document, item) : item
         return (
           this.childWhitelist &&
@@ -371,7 +368,7 @@ export class ComponentMeta implements IComponentMeta {
     return true
   }
 
-  onMetadataChange(fn: (args: any) => void): IPublicTypeDisposable {
+  onMetadataChange(fn: (args: any) => void): Dispose {
     this.emitter.on('metadata_change', fn)
     return () => {
       this.emitter.removeListener('metadata_change', fn)
@@ -384,8 +381,8 @@ export function isComponentMeta(obj: any): obj is ComponentMeta {
 }
 
 function preprocessMetadata(
-  metadata: IPublicTypeComponentMetadata,
-): IPublicTypeTransformedComponentMetadata {
+  metadata: ComponentMetadata,
+): TransformedComponentMetadata {
   if (metadata.configure) {
     if (Array.isArray(metadata.configure)) {
       return {

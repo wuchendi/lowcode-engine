@@ -1,7 +1,7 @@
 import '../../fixtures/window'
 import { createServices, globalLocale } from '@cdlab996/lowcode-engine-core'
 import { nextTick } from '@cdlab996/lowcode-shared'
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 import { act, render } from '@testing-library/react'
 import { shellModelFactory } from '../../../../engine/src/shell-model-factory'
 import {
@@ -14,7 +14,7 @@ import { Designer } from '../../../src/designer/designer'
 import DragGhost from '../../../src/designer/drag-ghost'
 import type { INode } from '../../../src/document'
 
-const metas: IPublicTypeComponentMetadata[] = [
+const metas: ComponentMetadata[] = [
   { componentName: 'Page', configure: { component: { isContainer: true } } },
   {
     componentName: 'I18nButton',

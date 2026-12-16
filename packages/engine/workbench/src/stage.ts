@@ -1,4 +1,4 @@
-import type { IPublicTypeTitleContent } from '@cdlab996/lowcode-types'
+import type { TitleContent } from '@cdlab996/lowcode-types'
 import { uniqueId } from '@cdlab996/lowcode-utils'
 import type { ReactNode } from 'react'
 
@@ -12,7 +12,7 @@ export class Stage {
 
   constructor(
     readonly content: ReactNode,
-    readonly title?: IPublicTypeTitleContent,
+    readonly title?: TitleContent,
     readonly isRoot = false,
   ) {}
 

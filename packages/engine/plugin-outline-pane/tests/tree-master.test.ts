@@ -1,4 +1,4 @@
-import { GlobalEvent, IPublicEnumDragObjectType } from '@cdlab996/lowcode-types'
+import { DragObjectType, GlobalEvent } from '@cdlab996/lowcode-types'
 import { TreeMaster } from '../src/controllers/tree-master'
 import { createContext, createTree, pageSchema } from './context'
 
@@ -79,7 +79,7 @@ const dragNodes = (
   innerDoc: { getNode(id: string): unknown },
   ...ids: string[]
 ) => ({
-  type: IPublicEnumDragObjectType.Node,
+  type: DragObjectType.Node,
   nodes: ids.map((id) => innerDoc.getNode(id)),
 })
 

@@ -1,10 +1,10 @@
 // Arguments of a command handler
-export interface IPublicTypeCommandHandlerArgs {
+export interface CommandHandlerArgs {
   [key: string]: any
 }
 
 // A command parameter
-export interface IPublicTypeCommandParameter {
+export interface CommandParameter {
   /**
    * Parameter name
    */
@@ -22,7 +22,7 @@ export interface IPublicTypeCommandParameter {
 }
 
 // A single command
-export interface IPublicTypeCommand {
+export interface Command {
   /**
    * Command name
    * In the plugin: `name`. To execute: `plugin:name`, after the name of the plugin
@@ -32,7 +32,7 @@ export interface IPublicTypeCommand {
   /**
    * Command parameters
    */
-  parameters?: IPublicTypeCommandParameter[]
+  parameters?: CommandParameter[]
 
   /**
    * Command description
@@ -45,5 +45,5 @@ export interface IPublicTypeCommand {
   handler: (args: any) => void
 }
 
-export interface IPublicTypeListCommand
-  extends Pick<IPublicTypeCommand, 'name' | 'description' | 'parameters'> {}
+export interface ListCommand
+  extends Pick<Command, 'name' | 'description' | 'parameters'> {}

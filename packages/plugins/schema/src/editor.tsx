@@ -1,10 +1,7 @@
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
-import type {
-  IPublicModelPluginContext,
-  WorkbenchItem,
-} from '@cdlab996/lowcode-types'
-import { IPublicEnumTransformStage } from '@cdlab996/lowcode-types'
+import type { PluginContext, WorkbenchItem } from '@cdlab996/lowcode-types'
+import { TransformStage } from '@cdlab996/lowcode-types'
 import { Button, Modal, message } from 'antd'
 import type { editor as monacoEditor } from 'monaco-editor'
 import * as React from 'react'
@@ -18,7 +15,7 @@ import {
 import { intl } from './locale'
 
 interface PluginCodeDiffProps {
-  pluginContext: IPublicModelPluginContext
+  pluginContext: PluginContext
   /** The panel this is in */
   panel: WorkbenchItem
   // Whether to show the project-level schema
@@ -34,7 +31,7 @@ export default function PluginSchema({
 
   const [editorSize, setEditorSize] = useState({ width: 0, height: 0 })
   const getSchemaStr = useCallback(() => {
-    const stage = IPublicEnumTransformStage.Save
+    const stage = TransformStage.Save
     const schemaToShow = showProjectSchema
       ? project.exportSchema(stage)
       : project.currentDocument?.exportSchema(stage)

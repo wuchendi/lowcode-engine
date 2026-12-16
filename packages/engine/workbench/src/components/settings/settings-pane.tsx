@@ -6,11 +6,7 @@ import type {
 } from '@cdlab996/lowcode-designer'
 import { SettersToken, shallowIntl } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
-import type {
-  IPublicApiSetters,
-  IPublicTypeCustomView,
-  SetterProps,
-} from '@cdlab996/lowcode-types'
+import type { CustomView, SetterProps, Setters } from '@cdlab996/lowcode-types'
 import {
   cloneDeep,
   createContent,
@@ -37,7 +33,7 @@ type SettingFieldViewProps = { field: ISettingField }
 class SettingFieldView extends Component<SettingFieldViewProps> {
   stageName: string | undefined
 
-  setters?: IPublicApiSetters
+  setters?: Setters
 
   constructor(props: SettingFieldViewProps) {
     super(props)
@@ -92,7 +88,7 @@ class SettingFieldView extends Component<SettingFieldViewProps> {
     const { defaultValue, supportVariable } = extraProps
     const shellField = this.field.internalToShellField()
 
-    let type: string | IPublicTypeCustomView | undefined
+    let type: string | CustomView | undefined
     let props: Record<string, unknown> = {}
     let initialValue: unknown
 
@@ -275,7 +271,7 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
 observer(SettingGroupView)
 
 export function createSettingFieldView(
-  field: ISettingField | IPublicTypeCustomView,
+  field: ISettingField | CustomView,
   fieldEntry: ISettingEntry,
   index?: number,
 ) {

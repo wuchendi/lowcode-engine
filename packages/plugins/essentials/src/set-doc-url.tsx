@@ -1,12 +1,12 @@
 import { definePlugin } from '@cdlab996/lowcode-engine'
 import type {
-  IPublicTypeFieldConfig,
-  IPublicTypeTransformedComponentMetadata,
+  FieldConfig,
+  TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
 import React from 'react'
 import { intl } from './locale'
 
-function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
+function addonCombine(metadata: TransformedComponentMetadata) {
   const { componentName, configure = {} } = metadata
 
   const docUrl = metadata.docUrl || ''
@@ -18,9 +18,9 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
     return metadata
   }
 
-  let propsGroup: IPublicTypeFieldConfig | undefined
+  let propsGroup: FieldConfig | undefined
 
-  const docItem: IPublicTypeFieldConfig = {
+  const docItem: FieldConfig = {
     title: { type: 'i18n', 'zh-CN': '文档', 'en-US': 'Docs' },
     name: 'docUrl',
     setter: () => {
@@ -62,7 +62,7 @@ function addonCombine(metadata: IPublicTypeTransformedComponentMetadata) {
     propsGroup.items = [docItem]
   }
 
-  const propsItems: IPublicTypeFieldConfig[] = propsGroup.items || []
+  const propsItems: FieldConfig[] = propsGroup.items || []
 
   if (
     !propsItems ||

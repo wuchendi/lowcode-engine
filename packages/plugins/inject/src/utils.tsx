@@ -1,5 +1,5 @@
 import { findComponent, jsonp } from '@cdlab996/lowcode-protocol'
-import type { IPublicTypePackage } from '@cdlab996/lowcode-types'
+import type { Package } from '@cdlab996/lowcode-types'
 import { pascal } from 'case'
 import queryString from 'query-string'
 import { matchesInjectedResource, matchesInjectUrl } from './filter'
@@ -324,7 +324,7 @@ export async function injectComponents(
 }
 
 export async function filterPackages(
-  packages: IPublicTypePackage[] = [],
+  packages: Package[] = [],
   injectOptions?: InjectOptions,
 ) {
   if (!needInject) return packages

@@ -1,12 +1,9 @@
 import type { IExclusiveGroup } from '@cdlab996/lowcode-designer'
-import type {
-  IPublicModelExclusiveGroup,
-  IPublicModelNode,
-} from '@cdlab996/lowcode-types'
+import type { DocumentNode, ExclusiveGroup } from '@cdlab996/lowcode-types'
 import { conditionGroupSymbol, nodeSymbol } from '../symbols'
 import { Node } from './node'
 
-export class ConditionGroup implements IPublicModelExclusiveGroup {
+export class ConditionGroup implements ExclusiveGroup {
   private [conditionGroupSymbol]: IExclusiveGroup | null
 
   constructor(conditionGroup: IExclusiveGroup | null) {
@@ -25,7 +22,7 @@ export class ConditionGroup implements IPublicModelExclusiveGroup {
     return Node.create(this[conditionGroupSymbol]?.firstNode)
   }
 
-  setVisible(node: IPublicModelNode) {
+  setVisible(node: DocumentNode) {
     this[conditionGroupSymbol]?.setVisible(
       (node as any)[nodeSymbol] ? (node as any)[nodeSymbol] : node,
     )

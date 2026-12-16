@@ -1,12 +1,7 @@
-import type {
-  IPublicTypeBlockSchema,
-  IPublicTypeComponentSchema,
-  IPublicTypePageSchema,
-} from './'
+import type { BlockSchema, ComponentSchema, PageSchema } from './'
 
 /**
  * @todo
  */
 // eslint-disable-next-line max-len
-export type IPublicTypeRootSchema =
-  IPublicTypePageSchema | IPublicTypeComponentSchema | IPublicTypeBlockSchema
+export type RootSchema = PageSchema | ComponentSchema | BlockSchema

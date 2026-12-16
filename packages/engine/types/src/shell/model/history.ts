@@ -1,6 +1,6 @@
-import type { IPublicTypeDisposable } from '../type'
+import type { Dispose } from '../type'
 
-export interface IPublicModelHistory {
+export interface UndoHistory {
   /**
    * go to a specific history
    * @param cursor
@@ -43,11 +43,11 @@ export interface IPublicModelHistory {
    * monitor on stateChange event
    * @param func
    */
-  onChangeState(func: () => any): IPublicTypeDisposable
+  onChangeState(func: () => any): Dispose
 
   /**
    * monitor on cursorChange event
    * @param func
    */
-  onChangeCursor(func: () => any): IPublicTypeDisposable
+  onChangeCursor(func: () => any): Dispose
 }

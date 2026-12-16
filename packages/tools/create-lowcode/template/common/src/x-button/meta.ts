@@ -1,6 +1,6 @@
-import type { IPublicTypeComponentMetadata } from '@cdlab996/lowcode-types'
+import type { ComponentMetadata } from '@cdlab996/lowcode-types'
 
-const meta: IPublicTypeComponentMetadata = {
+const meta: ComponentMetadata = {
   componentName: 'XButton',
   title: 'Button',
   group: 'Components',
