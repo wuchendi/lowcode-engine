@@ -149,6 +149,19 @@ pnpm test:e2e             # Playwright checks of the designer build
 scripts, the tests, the material meta generator, CI, releases and deploying
 the designer. [AGENTS.md](./AGENTS.md) holds the rules for coding agents.
 
+## Skill for coding agents
+
+The [`lowcode-engine` skill](https://github.com/WuChenDi/skills/tree/main/skills/misc/lowcode-engine)
+teaches a coding agent to build on 4.x: a designer page, plugins and
+setters, material packages, rendering and code generation, and the migration
+from 3.x. Install it in the project that uses the engine:
+
+```bash
+npx skills add wuchendi/skills --skill lowcode-engine
+```
+
+For work on this repository, agents read [AGENTS.md](./AGENTS.md) instead.
+
 ## Acknowledgements
 
 This project started from
