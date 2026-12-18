@@ -27,7 +27,7 @@ catalogs:
     "@types/node": ^26.6.12
     "@vitejs/plugin-react": ^6.3.1
     bumpp: ^12.3.0
-    jsdom: ^31.2.0
+    jsdom: ^31.3.0
     publint: ^0.3.25
     postcss: ^8.5.35
     postcss-import: ^17.0.1
