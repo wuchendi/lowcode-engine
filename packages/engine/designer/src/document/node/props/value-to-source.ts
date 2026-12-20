@@ -4,7 +4,6 @@ function propertyNameRequiresQuotes(propertyName: string) {
       worksWithoutQuotes: false,
     }
 
-    // eslint-disable-next-line no-new-func
     new Function(
       'ctx',
       `ctx.worksWithoutQuotes = {${propertyName}: true}['${propertyName}']`,

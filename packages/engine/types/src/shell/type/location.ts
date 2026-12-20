@@ -1,6 +1,5 @@
 import type { DocumentNode, LocateEvent } from '../model'
 
-// eslint-disable-next-line no-shadow
 export enum LocationDetailType {
   Children = 'Children',
   Prop = 'Prop',

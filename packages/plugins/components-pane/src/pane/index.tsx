@@ -157,7 +157,6 @@ export default class ComponentPane extends React.Component<
       return
     }
 
-    // eslint-disable-next-line
     const click = (e: Event) => {}
 
     shell.addEventListener('click', click)

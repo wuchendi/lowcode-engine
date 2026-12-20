@@ -106,7 +106,6 @@ export class Title extends Component<TitleProps, { truncated: boolean }> {
   }
 
   render() {
-    // eslint-disable-next-line prefer-const
     const { title, className, ellipsis } = this.props
     let _title: TitleConfig
     if (title == null) {

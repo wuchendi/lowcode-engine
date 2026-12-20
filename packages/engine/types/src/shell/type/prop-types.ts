@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import type { PropConfig } from './'
 
 export type PropType = BasicType | RequiredType | ComplexType

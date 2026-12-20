@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import type { Dispose, DragNodeDataObject, DragObject } from '../type'
 import type {
   DocumentNode,

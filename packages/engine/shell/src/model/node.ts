@@ -259,7 +259,6 @@ export class Node implements DocumentNode {
       return (node as any)[shellNodeSymbol]
     }
     const shellNode = new Node(node)
-    // eslint-disable-next-line no-param-reassign
     node[shellNodeSymbol] = shellNode
     return shellNode
   }
