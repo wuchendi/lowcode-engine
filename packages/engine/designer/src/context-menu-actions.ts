@@ -9,7 +9,7 @@ import type {
   ContextMenuItem,
 } from '@cdlab996/lowcode-types'
 import { ContextMenuType } from '@cdlab996/lowcode-types'
-import type { IDesigner, INode } from './designer'
+import type { Designer, INode } from './designer'
 
 type AdjustMenuLayout = (actions: ContextMenuItem[]) => ContextMenuItem[]
 
@@ -28,7 +28,7 @@ export class ContextMenuActions {
 
   private readonly unwatch: () => void
 
-  constructor(private readonly designer: IDesigner) {
+  constructor(private readonly designer: Designer) {
     this.unwatch = designer.config.onGot('enableContextMenu', (enable) => {
       if (this.enabled === Boolean(enable)) return
       this.enabled = Boolean(enable)
@@ -137,5 +137,3 @@ function register<T>(set: Set<T>, item: T) {
     set.delete(item)
   }
 }
-
-export interface IContextMenuActions extends ContextMenuActions {}

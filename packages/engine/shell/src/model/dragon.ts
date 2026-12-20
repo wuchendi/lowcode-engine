@@ -1,6 +1,6 @@
 import type {
-  IDragon,
   INode,
+  Dragon as InnerDragon,
   ILocateEvent as InnerLocateEvent,
 } from '@cdlab996/lowcode-designer'
 import type {
@@ -18,17 +18,17 @@ import LocateEvent from './locate-event'
 export const innerDragonSymbol = Symbol('innerDragonSymbol')
 
 export class Dragon implements PublicDragon {
-  private readonly [innerDragonSymbol]: IDragon
+  private readonly [innerDragonSymbol]: InnerDragon
 
-  constructor(innerDragon: IDragon) {
+  constructor(innerDragon: InnerDragon) {
     this[innerDragonSymbol] = innerDragon
   }
 
-  get [dragonSymbol](): IDragon {
+  get [dragonSymbol](): InnerDragon {
     return this[innerDragonSymbol]
   }
 
-  static create(dragon: IDragon | null): PublicDragon | null {
+  static create(dragon: InnerDragon | null): PublicDragon | null {
     if (!dragon) {
       return null
     }

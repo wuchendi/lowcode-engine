@@ -1,4 +1,4 @@
-import type { IProps as InnerProps } from '@cdlab996/lowcode-designer'
+import type { Props as InnerProps } from '@cdlab996/lowcode-designer'
 import { getConvertedExtraKey } from '@cdlab996/lowcode-designer'
 import type {
   CompositeValue,

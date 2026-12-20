@@ -1,8 +1,4 @@
-import type {
-  IDesigner,
-  INode,
-  ISettingField,
-} from '@cdlab996/lowcode-designer'
+import type { Designer, INode, SettingField } from '@cdlab996/lowcode-designer'
 import { Title } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import { createIcon, isSettingField } from '@cdlab996/lowcode-utils'
@@ -18,7 +14,7 @@ import { SettingsMain } from './main'
 import { SettingsPane } from './settings-pane'
 
 interface ISettingsPrimaryPaneProps {
-  designer: IDesigner
+  designer: Designer
   config?: any
 }
 
@@ -194,7 +190,7 @@ export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
     }
 
     let matched = false
-    const tabs = (items as ISettingField[]).map((field) => {
+    const tabs = (items as SettingField[]).map((field) => {
       if (this._activeKey.value === field.name) {
         matched = true
       }
@@ -211,7 +207,7 @@ export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
     })
     const activeKey = matched
       ? this._activeKey.value
-      : (items[0] as ISettingField).name
+      : (items[0] as SettingField).name
 
     const className = classNames('lc-settings-main', {
       'lc-settings-hide-tabs':
@@ -230,7 +226,7 @@ export class SettingsPrimaryPane extends Component<ISettingsPrimaryPaneProps> {
             this._activeKey.value = tabKey
           }}
           onTabClick={(tabKey) => {
-            const field = (items as ISettingField[]).find(
+            const field = (items as SettingField[]).find(
               (item) => item.name === tabKey,
             )
             events.emit('settingsPane:change', {

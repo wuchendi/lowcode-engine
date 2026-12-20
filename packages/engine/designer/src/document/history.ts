@@ -4,7 +4,7 @@ import { queueJob } from '@cdlab996/lowcode-shared'
 import type { Dispose, NodeSchema, UndoHistory } from '@cdlab996/lowcode-types'
 import { Logger } from '@cdlab996/lowcode-utils'
 import { ReactiveEffect } from '@vue/reactivity'
-import type { IDocumentModel } from '../designer'
+import type { DocumentModel } from '../designer'
 import { same } from './same'
 
 const logger = new Logger({ level: 'warn', bizName: 'history' })
@@ -38,7 +38,7 @@ export class History<T = NodeSchema> implements IHistory {
   constructor(
     dataFn: () => T | null,
     private redoer: (data: T) => void,
-    private document?: IDocumentModel,
+    private document?: DocumentModel,
   ) {
     this.session = new Session(0, null, this.timeGap)
     this.records = [this.session]

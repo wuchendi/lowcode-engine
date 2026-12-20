@@ -1,5 +1,5 @@
 import type {
-  IDesigner,
+  Designer,
   INode,
   ISelection,
   SettingTopEntry,
@@ -36,7 +36,7 @@ export class SettingsMain {
 
   private disposeListener: () => void
 
-  constructor(readonly designer: IDesigner) {
+  constructor(readonly designer: Designer) {
     const setupSelection = (selection?: ISelection) => {
       this.setup(selection?.getNodes() ?? [])
     }

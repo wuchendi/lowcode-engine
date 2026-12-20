@@ -1,4 +1,4 @@
-import type { CanvasController, IDesigner } from '@cdlab996/lowcode-designer'
+import type { CanvasController, Designer } from '@cdlab996/lowcode-designer'
 import { ScrollTarget as InnerScrollTarget } from '@cdlab996/lowcode-designer'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
@@ -25,7 +25,7 @@ import { designerSymbol, nodeSymbol } from '../symbols'
 const clipboardInstanceSymbol = Symbol('clipboardInstace')
 
 export class Canvas implements PublicCanvas {
-  private readonly [designerSymbol]: IDesigner
+  private readonly [designerSymbol]: Designer
   private readonly [clipboardInstanceSymbol]: NodeClipboard
 
   private get controller() {
@@ -60,7 +60,7 @@ export class Canvas implements PublicCanvas {
   }
 
   constructor(
-    designer: IDesigner,
+    designer: Designer,
     private readonly disposables?: Disposables,
   ) {
     this[designerSymbol] = designer

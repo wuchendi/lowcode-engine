@@ -508,5 +508,3 @@ export class NodeChildren
     }
   }
 }
-
-export interface INodeChildren extends NodeChildren {}

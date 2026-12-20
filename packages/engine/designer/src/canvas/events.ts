@@ -1,6 +1,6 @@
 import { DragObjectType } from '@cdlab996/lowcode-types'
 import { isFormEvent, isShaken } from '@cdlab996/lowcode-utils'
-import type { IDesigner } from '../designer'
+import type { Designer } from '../designer'
 import type { INode } from '../document'
 import { isLowCodeComponent } from '../document'
 import type { IProject } from '../project'
@@ -11,7 +11,7 @@ import { trackingName } from './utils/tracking-name'
 
 /** What the events of the canvas act on. */
 export interface CanvasEventsContext {
-  readonly designer: IDesigner
+  readonly designer: Designer
   readonly project: IProject
   readonly instances: CanvasInstances
   readonly liveEditing: LiveEditing

@@ -8,7 +8,7 @@ import type {
   Sensor,
 } from '@cdlab996/lowcode-types'
 import type { ComponentType } from 'react'
-import type { IDesigner, ILocateEvent, Point, ScrollTarget } from './designer'
+import type { Designer, ILocateEvent, Point, ScrollTarget } from './designer'
 import type { INode } from './document'
 import type { IProject } from './project'
 
@@ -16,8 +16,7 @@ export type AutoFit = '100%'
 // eslint-disable-next-line no-redeclare
 export const AutoFit = '100%'
 
-export interface IScrollable extends Scrollable {}
-export interface IViewport extends IScrollable {
+export interface IViewport extends Scrollable {
   /**
    * Viewport size
    */
@@ -97,7 +96,7 @@ export interface ISimulatorHost<P = object> extends Sensor<INode> {
 
   readonly project: IProject
 
-  readonly designer: IDesigner
+  readonly designer: Designer
 
   // Set simulator Props
   setProps(props: P): void

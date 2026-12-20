@@ -560,6 +560,26 @@ node rename-types-4.0.mjs src
 Where a file has something else by the new name, it imports the type as
 `Public<name>`.
 
+The engine models have no interface that only repeats a class or a public
+type. Use the class, as a type (`import type`), or the public type:
+
+| 3.x                                            | 4.0                                                                   |
+| ---------------------------------------------- | --------------------------------------------------------------------- |
+| `IDesigner`, `IDocumentModel`, `IDragon`       | `Designer`, `DocumentModel`, `Dragon`                                 |
+| `IBaseNode`                                    | `Node`                                                                |
+| `INodeChildren`, `IProps`                      | `NodeChildren`, `Props`                                               |
+| `ISettingField`, `ISettingTopEntry`            | `SettingField`, `SettingTopEntry`                                     |
+| `IContextMenuActions`                          | `ContextMenuActions`                                                  |
+| `IRootNode`                                    | `Node<PageSchema \| ComponentSchema>`                                 |
+| `ISlotNode`, `IPageNode`, `IComponentNode`     | `Node<SlotSchema>`, `Node<PageSchema>`, `Node<ComponentSchema>`       |
+| `IScrollTarget`, `IScroller`, `IScrollable`    | `ScrollTarget`, `Scroller`, `Scrollable` of `@cdlab996/lowcode-types` |
+| `IClipboard`                                   | `NodeClipboard` of `@cdlab996/lowcode-types`                          |
+| `ISetters`, `ICommand` (`lowcode-engine-core`) | `Setters`, `Command`                                                  |
+
+All but the last row were exports of `@cdlab996/lowcode-designer`. `INode`
+and the interfaces with members of their own (`IProject`, `IProp`,
+`ISelection`, `IHistory`, ...) stay.
+
 ## Exports without users
 
 Nothing in the engine used them, so they are gone without a replacement.

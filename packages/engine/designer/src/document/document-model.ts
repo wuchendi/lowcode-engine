@@ -10,6 +10,7 @@ import {
   isNodeSchema,
 } from '@cdlab996/lowcode-protocol'
 import type {
+  ComponentSchema,
   ComponentsMap,
   Dispose,
   DragNodeDataObject,
@@ -30,14 +31,14 @@ import {
 } from '@cdlab996/lowcode-utils'
 import { shallowReactive, shallowRef } from '@vue/reactivity'
 import type { IComponentMeta } from '../component-meta'
-import type { IDesigner, IHistory } from '../designer'
+import type { Designer, IHistory } from '../designer'
 import type { IProject } from '../project'
 import type { ISimulatorHost } from '../simulator'
 import { EDITOR_EVENT } from '../types'
 import { History } from './history'
 import type { IModalNodesManager } from './node'
 import { ModalNodesManager, Node } from './node'
-import type { INode, IRootNode } from './node/node'
+import type { INode } from './node/node'
 import { insertChild, insertChildren } from './node/node'
 import type { ISelection } from './selection'
 import { Selection } from './selection'
@@ -74,7 +75,7 @@ export class DocumentModel
   /**
    * Root node; type is one of Page/Component/Block
    */
-  rootNode: IRootNode | null
+  rootNode: Node<PageSchema | ComponentSchema> | null
 
   /**
    * Document id
@@ -100,7 +101,7 @@ export class DocumentModel
 
   readonly project: IProject
 
-  readonly designer: IDesigner
+  readonly designer: Designer
 
   private readonly nodes = shallowReactive(new Set<INode>())
 
@@ -224,7 +225,10 @@ export class DocumentModel
       this._blank = true
     }
 
-    this.rootNode = this.createNode<IRootNode, RootSchema>(
+    this.rootNode = this.createNode<
+      Node<PageSchema | ComponentSchema>,
+      RootSchema
+    >(
       schema || {
         componentName: 'Page',
         id: 'root',
@@ -769,12 +773,10 @@ export class DocumentModel
   }
 }
 
-export function isDocumentModel(obj: any): obj is IDocumentModel {
+export function isDocumentModel(obj: any): obj is DocumentModel {
   return obj && obj.rootNode
 }
 
 export function isPageSchema(obj: any): obj is PageSchema {
   return obj?.componentName === 'Page'
 }
-
-export interface IDocumentModel extends DocumentModel {}

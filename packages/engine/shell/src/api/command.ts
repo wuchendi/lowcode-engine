@@ -1,4 +1,7 @@
-import type { ICommand, ICommandOptions } from '@cdlab996/lowcode-engine-core'
+import type {
+  ICommandOptions,
+  Command as InnerCommand,
+} from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   CommandHandlerArgs,
@@ -12,11 +15,11 @@ import { commandSymbol } from '../symbols'
 const optionsSymbol = Symbol('options')
 
 export class Command implements Commands {
-  [commandSymbol]: ICommand;
+  [commandSymbol]: InnerCommand;
   [optionsSymbol]?: ICommandOptions
 
   constructor(
-    innerCommand: ICommand,
+    innerCommand: InnerCommand,
     options?: ICommandOptions,
     private readonly disposables?: Disposables,
   ) {

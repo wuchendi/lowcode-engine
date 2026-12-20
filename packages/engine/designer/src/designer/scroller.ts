@@ -5,9 +5,7 @@ import type {
   Scrollable,
 } from '@cdlab996/lowcode-types'
 
-export interface IScrollTarget extends PublicScrollTarget {}
-
-export class ScrollTarget implements IScrollTarget {
+export class ScrollTarget implements PublicScrollTarget {
   get left() {
     return 'scrollX' in this.target
       ? this.target.scrollX
@@ -55,8 +53,7 @@ function easing(n: number) {
 
 const SCROLL_ACCURACY = 30
 
-export interface IScroller extends PublicScroller {}
-export class Scroller implements IScroller {
+export class Scroller implements PublicScroller {
   private pid: number | undefined
   scrollable: Scrollable
 
@@ -64,7 +61,7 @@ export class Scroller implements IScroller {
     this.scrollable = scrollable
   }
 
-  get scrollTarget(): IScrollTarget | null {
+  get scrollTarget(): PublicScrollTarget | null {
     let target = this.scrollable.scrollTarget
     if (!target) {
       return null

@@ -23,10 +23,10 @@ import {
   stop,
 } from '@vue/reactivity'
 import { SettingPropEntry } from './setting-prop-entry'
-import type { ISettingTopEntry } from './setting-top-entry'
+import type { SettingTopEntry } from './setting-top-entry'
 
 function getSettingFieldCollectorKey(
-  parent: ISettingTopEntry | ISettingField,
+  parent: SettingTopEntry | SettingField,
   config: FieldConfig,
 ) {
   let cur = parent
@@ -41,8 +41,8 @@ function getSettingFieldCollectorKey(
 }
 
 const isField = (
-  entry: ISettingTopEntry | ISettingField,
-): entry is ISettingField => entry instanceof SettingField
+  entry: SettingTopEntry | SettingField,
+): entry is SettingField => entry instanceof SettingField
 
 const isStructure = (value: unknown): value is Record<string | number, any> =>
   Array.isArray(value) || isPlainObject(value)
@@ -54,7 +54,7 @@ export class SettingField extends SettingPropEntry {
 
   private _config: FieldConfig
 
-  parent: ISettingTopEntry | ISettingField
+  parent: SettingTopEntry | SettingField
 
   extraProps: FieldExtraProps
 
@@ -74,14 +74,14 @@ export class SettingField extends SettingPropEntry {
 
   private readonly _expanded = shallowRef(true)
 
-  private _items: Array<ISettingField | CustomView> = []
+  private _items: Array<SettingField | CustomView> = []
 
   constructor(
-    parent: ISettingTopEntry | ISettingField,
+    parent: SettingTopEntry | SettingField,
     config: FieldConfig,
     private settingFieldCollector?: (
       name: string | number,
-      field: ISettingField,
+      field: SettingField,
     ) => void,
   ) {
     super(parent, config.name, config.type)
@@ -131,7 +131,7 @@ export class SettingField extends SettingPropEntry {
     this._expanded.value = value
   }
 
-  get items(): Array<ISettingField | CustomView> {
+  get items(): Array<SettingField | CustomView> {
     return this._items
   }
 
@@ -142,8 +142,8 @@ export class SettingField extends SettingPropEntry {
   private initItems(
     items: Array<FieldConfig | CustomView>,
     settingFieldCollector?: {
-      (name: string | number, field: ISettingField): void
-      (name: string, field: ISettingField): void
+      (name: string | number, field: SettingField): void
+      (name: string, field: SettingField): void
     },
   ) {
     this._items = items.map((item) => {
@@ -160,7 +160,7 @@ export class SettingField extends SettingPropEntry {
   }
 
   // Create child setting items, usually for object/array data
-  createField(config: FieldConfig): ISettingField {
+  createField(config: FieldConfig): SettingField {
     this.settingFieldCollector?.(
       getSettingFieldCollectorKey(this.parent, config),
       this,
@@ -281,5 +281,3 @@ export class SettingField extends SettingPropEntry {
     return this.designer!.shellModelFactory.createSettingField(this)
   }
 }
-
-export type ISettingField = SettingField

@@ -88,7 +88,7 @@ export class PaneController implements Sensor, ITreeBoard, Scrollable {
   private sensing = false
 
   /**
-   * @see IScrollable
+   * @see Scrollable
    */
   get bounds(): DOMRect | null {
     if (!this._shell) {
@@ -100,7 +100,7 @@ export class PaneController implements Sensor, ITreeBoard, Scrollable {
   private _scrollTarget?: ScrollTarget
 
   /**
-   * @see IScrollable
+   * @see Scrollable
    */
   get scrollTarget() {
     return this._scrollTarget

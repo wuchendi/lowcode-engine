@@ -1,5 +1,5 @@
 import type {
-  IDocumentModel as InnerDocumentModel,
+  DocumentModel as InnerDocumentModel,
   INode as InnerNode,
   ISelection,
 } from '@cdlab996/lowcode-designer'

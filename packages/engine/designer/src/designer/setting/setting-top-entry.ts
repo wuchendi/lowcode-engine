@@ -12,9 +12,8 @@ import { isCustomView } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
 import type { IComponentMeta } from '../../component-meta'
 import type { INode } from '../../document'
-import type { IDesigner } from '../designer'
+import type { Designer } from '../designer'
 import type { ISettingEntry } from './setting-entry-type'
-import type { ISettingField } from './setting-field'
 import { SettingField } from './setting-field'
 
 function generateSessionId(nodes: INode[]) {
@@ -24,20 +23,18 @@ function generateSessionId(nodes: INode[]) {
     .join(',')
 }
 
-export interface ISettingTopEntry extends SettingTopEntry {}
-
 export class SettingTopEntry
-  implements ISettingEntry, PublicSettingTopEntry<INode, ISettingField>
+  implements ISettingEntry, PublicSettingTopEntry<INode, SettingField>
 {
   private emitter: IEventBus = createModuleEventBus('SettingTopEntry')
 
-  private _items: Array<ISettingField | CustomView> = []
+  private _items: Array<SettingField | CustomView> = []
 
   private _componentMeta: IComponentMeta | null | undefined = null
 
   private _isSame = true
 
-  private _settingFieldMap: { [prop: string]: ISettingField } = {}
+  private _settingFieldMap: { [prop: string]: SettingField } = {}
 
   readonly path = []
 
@@ -86,7 +83,7 @@ export class SettingTopEntry
 
   private readonly _first = shallowRef<INode | null>(null)
 
-  readonly designer: IDesigner
+  readonly designer: Designer
 
   readonly setters: Setters
 
@@ -134,10 +131,10 @@ export class SettingTopEntry
 
   private setupItems() {
     if (this.componentMeta) {
-      const settingFieldMap: { [prop: string]: ISettingField } = {}
+      const settingFieldMap: { [prop: string]: SettingField } = {}
       const settingFieldCollector = (
         name: string | number,
-        field: ISettingField,
+        field: SettingField,
       ) => {
         settingFieldMap[name] = field
       }
@@ -175,7 +172,7 @@ export class SettingTopEntry
   /**
    * Get a child item
    */
-  get(propName: string | number): ISettingField | null {
+  get(propName: string | number): SettingField | null {
     if (!propName) return null
     return (
       this._settingFieldMap[propName] ||

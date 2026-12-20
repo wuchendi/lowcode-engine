@@ -1,8 +1,8 @@
 import type {
   IComponentMeta,
   ISettingEntry,
-  ISettingField,
-  ISettingTopEntry,
+  SettingField,
+  SettingTopEntry,
 } from '@cdlab996/lowcode-designer'
 import { SettersToken, shallowIntl } from '@cdlab996/lowcode-engine-core'
 import { observer } from '@cdlab996/lowcode-shared/react'
@@ -28,7 +28,7 @@ function isStandardComponent(componentMeta: IComponentMeta | null | undefined) {
   return prototype == null
 }
 
-type SettingFieldViewProps = { field: ISettingField }
+type SettingFieldViewProps = { field: SettingField }
 
 class SettingFieldView extends Component<SettingFieldViewProps> {
   stageName: string | undefined
@@ -271,15 +271,15 @@ class SettingGroupView extends Component<SettingGroupViewProps> {
 observer(SettingGroupView)
 
 export function createSettingFieldView(
-  field: ISettingField | CustomView,
+  field: SettingField | CustomView,
   fieldEntry: ISettingEntry,
   index?: number,
 ) {
   if (isSettingField(field)) {
     if (field.isGroup) {
-      return <SettingGroupView field={field as ISettingField} key={field.id} />
+      return <SettingGroupView field={field as SettingField} key={field.id} />
     } else {
-      return <SettingFieldView field={field as ISettingField} key={field.id} />
+      return <SettingFieldView field={field as SettingField} key={field.id} />
     }
   } else {
     return createContent(field as ReactNode, { key: index, field: fieldEntry })
@@ -287,7 +287,7 @@ export function createSettingFieldView(
 }
 
 export type SettingsPaneProps = {
-  target: ISettingTopEntry | ISettingField
+  target: SettingTopEntry | SettingField
 }
 
 export class SettingsPane extends Component<SettingsPaneProps> {

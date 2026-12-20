@@ -31,7 +31,7 @@ export function getOriginalExtraKey(key: string): string {
 }
 
 export interface IPropParent {
-  readonly props: IProps
+  readonly props: Props
 
   readonly owner: INode
 
@@ -39,8 +39,6 @@ export interface IPropParent {
 
   delete(prop: IProp): void
 }
-
-export interface IProps extends Props {}
 
 export class Props
   implements
@@ -70,7 +68,7 @@ export class Props
 
   readonly path = []
 
-  get props(): IProps {
+  get props(): Props {
     return this
   }
 

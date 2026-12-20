@@ -2,7 +2,7 @@ import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type { Detecting as PublicDetecting } from '@cdlab996/lowcode-types'
 import { shallowRef } from '@vue/reactivity'
-import type { IDocumentModel } from '../document/document-model'
+import type { DocumentModel } from '../document/document-model'
 import type { INode } from '../document/node/node'
 
 const DETECTING_CHANGE_EVENT = 'detectingChange'
@@ -12,7 +12,7 @@ export interface IDetecting
 
   release(node: INode | null): void
 
-  leave(document: IDocumentModel | undefined): void
+  leave(document: DocumentModel | undefined): void
 
   get current(): INode | null
 }
@@ -59,7 +59,7 @@ export class Detecting implements IDetecting {
     }
   }
 
-  leave(document: IDocumentModel | undefined) {
+  leave(document: DocumentModel | undefined) {
     if (this.current && this.current.document === document) {
       this._current.value = null
     }

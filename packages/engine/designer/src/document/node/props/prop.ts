@@ -18,8 +18,8 @@ import {
 } from '@cdlab996/lowcode-utils'
 import { ref, shallowReactive, shallowRef } from '@vue/reactivity'
 import { same } from '../../same'
-import type { INode, ISlotNode } from '../node'
-import type { IPropParent, IProps } from './props'
+import type { INode, Node } from '../node'
+import type { IPropParent, Props } from './props'
 import { valueToSource } from './value-to-source'
 
 export const UNSET = Symbol.for('unset')
@@ -33,7 +33,7 @@ export interface IProp
 
   key: string | number | undefined
 
-  readonly props: IProps
+  readonly props: Props
 
   readonly owner: INode
 
@@ -100,7 +100,7 @@ export class Prop implements IProp, IPropParent {
     this._spread.value = spread
   }
 
-  readonly props: IProps
+  readonly props: Props
 
   readonly options: any
 
@@ -481,7 +481,7 @@ export class Prop implements IProp, IPropParent {
       this._slotNode.value.import(slotSchema)
     } else {
       const { owner } = this.props
-      const slotNode = owner.document?.createNode<ISlotNode>(slotSchema)
+      const slotNode = owner.document?.createNode<Node<SlotSchema>>(slotSchema)
       this._slotNode.value = slotNode
       if (slotNode) {
         owner.addSlot(slotNode)
