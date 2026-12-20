@@ -77,7 +77,7 @@ describe('node model built from schema', () => {
         condition: true,
       */
       const sizeProp = formNode?.getProp('size')
-      const sizeProp2 = formNode?.getProps().getProp('size')
+      const sizeProp2 = formNode?.props.getProp('size')
       expect(sizeProp).toBe(sizeProp2)
       expect(sizeProp?.getAsString()).toBe('medium')
       expect(sizeProp?.getValue()).toBe('medium')
@@ -200,7 +200,7 @@ describe('node model built from schema', () => {
         id: 'form',
         condition: true,
       */
-      const props = formNode?.getProps()
+      const props = formNode?.props
       props?.setPropValue('size', 'large')
       const sizeProp = formNode?.getProp('size')
       expect(sizeProp?.getAsString()).toBe('large')

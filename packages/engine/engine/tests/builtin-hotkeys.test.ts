@@ -96,7 +96,7 @@ describe('builtin hotkeys', () => {
 
     fireEvent.keyDown(document, { keyCode: 39, altKey: true })
 
-    expect(firstButtonNode.prevSibling?.getId()).toBe('node_k1ow3cbp')
+    expect(firstButtonNode.prevSibling?.id).toBe('node_k1ow3cbp')
   })
 
   // Swap with the left sibling
@@ -106,7 +106,7 @@ describe('builtin hotkeys', () => {
 
     fireEvent.keyDown(document, { keyCode: 37, altKey: true })
 
-    expect(secondButtonNode.nextSibling?.getId()).toBe('node_k1ow3cbn')
+    expect(secondButtonNode.nextSibling?.id).toBe('node_k1ow3cbn')
   })
 
   // Move the node up to its parent
@@ -134,7 +134,7 @@ describe('builtin hotkeys', () => {
     vi.advanceTimersByTime(1000)
 
     firstButtonNode.remove()
-    expect(secondButtonNode.getParent()?.children.size).toBe(1)
+    expect(secondButtonNode.parent?.children.size).toBe(1)
 
     vi.advanceTimersByTime(1000)
 
@@ -142,7 +142,7 @@ describe('builtin hotkeys', () => {
 
     // Re-read the node: documentModel.import refreshes the whole canvas
     secondButtonNode = designer.currentDocument?.getNode('node_k1ow3cbp')!
-    expect(secondButtonNode.getParent()?.children.size).toBe(2)
+    expect(secondButtonNode.parent?.children.size).toBe(2)
   })
 
   // Redo
@@ -154,7 +154,7 @@ describe('builtin hotkeys', () => {
     vi.advanceTimersByTime(1000)
 
     firstButtonNode.remove()
-    expect(secondButtonNode.getParent()?.children.size).toBe(1)
+    expect(secondButtonNode.parent?.children.size).toBe(1)
 
     vi.advanceTimersByTime(1000)
 
@@ -162,7 +162,7 @@ describe('builtin hotkeys', () => {
 
     // Re-read the node: documentModel.import refreshes the whole canvas
     secondButtonNode = designer.currentDocument?.getNode('node_k1ow3cbp')!
-    expect(secondButtonNode.getParent()?.children.size).toBe(2)
+    expect(secondButtonNode.parent?.children.size).toBe(2)
 
     vi.advanceTimersByTime(1000)
 
@@ -170,7 +170,7 @@ describe('builtin hotkeys', () => {
 
     // Re-read the node: documentModel.import refreshes the whole canvas
     secondButtonNode = designer.currentDocument?.getNode('node_k1ow3cbp')!
-    expect(secondButtonNode.getParent()?.children.size).toBe(1)
+    expect(secondButtonNode.parent?.children.size).toBe(1)
   })
 
   it('command + c', () => {
@@ -191,7 +191,7 @@ describe('builtin hotkeys', () => {
     vi.advanceTimersByTime(1000)
 
     // clipboard is async, assertion disabled for now
-    // expect(secondButtonNode.getParent()?.children.size).toBe(3);
+    // expect(secondButtonNode.parent?.children.size).toBe(3);
   })
 
   // Clear the selection

@@ -499,7 +499,7 @@ describe('Prop class', () => {
     })
     const div = doc.getNode('div')
 
-    const slotProp = new Prop(div?.getProps(), {
+    const slotProp = new Prop(div?.props, {
       type: 'JSSlot',
       value: [
         {
@@ -562,7 +562,7 @@ describe('Prop class', () => {
     })
     const div = doc.getNode('div')
 
-    const slotProp = new Prop(div?.getProps(), {
+    const slotProp = new Prop(div?.props, {
       type: 'JSSlot',
       value: {
         componentName: 'Slot',

@@ -50,7 +50,7 @@ export default class InstanceNodeSelector extends React.Component<
     let currentNode: UnionNode = node
 
     while (currentNode && parentNodes.length < 5) {
-      currentNode = currentNode.getParent()
+      currentNode = currentNode.parent
       if (currentNode) {
         parentNodes.push(currentNode)
       }
