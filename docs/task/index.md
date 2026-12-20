@@ -1,6 +1,6 @@
 # lowcode-engine - Task List
 
-> Updated: 2026-12-15
+> Updated: 2026-12-20
 
 ## Usage
 
@@ -116,3 +116,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261215-0531-v4-canvas-workbench 4.0 phase 5: canvas protocol, host split, workbench**](20261215-0531-v4-canvas-workbench.md) `P1`
 - [x] [**20261215-0928-v4-plugin-api 4.0 phase 6: plugin and setter interfaces, migration guide, release**](20261215-0928-v4-plugin-api.md) `P1`
 - [x] [**20261216-0830-v4-review-fixes 4.0: fix the defects found by the review**](20261216-0830-v4-review-fixes.md) `P0`
+- [x] [**20261220-1130-v4-cleanup 4.0 cleanup: findings of the audit after 4.0**](20261220-1130-v4-cleanup.md) `P1`

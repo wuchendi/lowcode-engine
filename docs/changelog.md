@@ -574,3 +574,20 @@ What a plugin registers through its context goes with the plugin. Breaking
 changes go into `docs/migration-4.0.md` with the commit that makes them. The
 versions are already 4.0.0: to release, tag `v4.0.0`; `pnpm release` would
 bump them again.
+
+## 2026-12-20 12:30 [progress]
+
+Cleanup after the audit of 4.0 (`docs/audit/20261220-1100-v4-audit.md`, task
+`20261220-1130-v4-cleanup`): the event switch of imports belongs to each
+document, schema guards exist only in `@cdlab996/lowcode-protocol`, files and
+exports without users are gone with their tests, and so
+are the accessor methods of the node, the `IX extends X {}` aliases, the
+ESLint comments and the dependencies nothing imports.
+
+## 2026-12-20 12:30 [pitfall]
+
+A guard of `@cdlab996/lowcode-protocol` narrows only to the protocol's type:
+an engine type that should be narrowed by it has to extend that type
+(`I18nData` of `@cdlab996/lowcode-types` does). `scripts/materials/generate.cjs`
+runs on `require`, so what other files share with it lives in its own module
+(`native-attrs.cjs`).
