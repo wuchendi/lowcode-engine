@@ -40,8 +40,6 @@
     "@ant-design/icons": "catalog:ui",
     "@cdlab996/lowcode-engine": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
-    "@cdlab996/lowcode-types": "workspace:*",
-    "@cdlab996/lowcode-utils": "workspace:*",
     "@tsdown/css": "catalog:dev",
     "@types/react": "catalog:react",
     "antd": "catalog:ui",
@@ -51,8 +49,6 @@
   "peerDependencies": {
     "@ant-design/icons": "^6.3.4",
     "@cdlab996/lowcode-engine": "workspace:^",
-    "@cdlab996/lowcode-types": "workspace:^",
-    "@cdlab996/lowcode-utils": "workspace:^",
     "antd": "^6.7.3",
     "react": "^19.3.1"
   },

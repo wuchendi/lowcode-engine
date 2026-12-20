@@ -551,13 +551,17 @@ Where a file has something else by the new name, it imports the type as
 
 Nothing in the engine used them, so they are gone without a replacement.
 
-| Package                         | Gone                                                                                   |
-| ------------------------------- | -------------------------------------------------------------------------------------- |
-| `@cdlab996/lowcode-engine-core` | `serialize`, `buildUrl`, `get`, `post`, `request`, `IHotKey`                           |
-| `@cdlab996/lowcode-types`       | `PackageJSON`, `ResultDir`, `ResultFile`, `ActivityType`, `EventNames`, `NodeDataType` |
-| `@cdlab996/lowcode-types`       | `GlobalEvent.Node.Rerender`, `GlobalEvent.Node.RerenderOptions`                        |
-| `@cdlab996/lowcode-designer`    | `Rects`, `GetDataType`, `LeafNode`                                                     |
-| `@cdlab996/lowcode-shell`       | `canvasSymbol`                                                                         |
+| Package                         | Gone                                                                                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `@cdlab996/lowcode-engine-core` | `serialize`, `buildUrl`, `get`, `post`, `request`, `IHotKey`                                                                           |
+| `@cdlab996/lowcode-engine-core` | `setGlobalEventFlag`, `switchGlobalEventOn`, `switchGlobalEventOff`, `isGlobalEventOn`, `runWithGlobalEventOff`, `wrapWithEventSwitch` |
+| `@cdlab996/lowcode-types`       | `PackageJSON`, `ResultDir`, `ResultFile`, `ActivityType`, `EventNames`, `NodeDataType`                                                 |
+| `@cdlab996/lowcode-types`       | `GlobalEvent.Node.Rerender`, `GlobalEvent.Node.RerenderOptions`                                                                        |
+| `@cdlab996/lowcode-designer`    | `Rects`, `GetDataType`, `LeafNode`                                                                                                     |
+| `@cdlab996/lowcode-shell`       | `canvasSymbol`                                                                                                                         |
 
 For requests there are `request`, `jsonp` and `buildUrl` of
 `@cdlab996/lowcode-protocol` (`./data-source`); `IHotKey` is the class `Hotkey`.
+The event switch belongs to each document now: a document drops the events
+of its listeners while it imports or restores a schema, and only its own.
+`@cdlab996/lowcode-types` has no `antd` peer dependency any more.

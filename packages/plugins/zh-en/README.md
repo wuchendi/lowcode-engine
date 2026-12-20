@@ -9,8 +9,7 @@ pnpm add @cdlab996/lowcode-plugin-zh-en
 ```
 
 Peer dependencies: `@ant-design/icons` (`^6.3.4`), `react` (`^19.3.1`),
-`@cdlab996/lowcode-engine`, `@cdlab996/lowcode-types`,
-`@cdlab996/lowcode-utils`.
+`@cdlab996/lowcode-engine`.
 
 ## Usage
 
