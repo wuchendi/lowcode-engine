@@ -134,8 +134,7 @@ playwright install chromium`, or the
   (`utils/src/icon-font.css`).
 - Styles are plain CSS (and Tailwind for new UI); no Less or Sass in the
   repository.
-- Our code avoids what React 19 removes: no `findDOMNode` from `react-dom`
-  (use `findDOMNode` from `@cdlab996/lowcode-utils`, a fiber lookup),
+- Our code avoids what React 19 removes: no `findDOMNode` from `react-dom`,
   `createRoot` instead of `render`, no `defaultProps` on function components.
 
 ### Designer plugins (`packages/plugins`)

@@ -2,6 +2,7 @@ import type { Container } from '@cdlab996/lowcode-shared'
 import '../fixtures/window'
 import { createServices } from '@cdlab996/lowcode-engine-core'
 import { DragObjectType } from '@cdlab996/lowcode-types'
+import { isShaken } from '@cdlab996/lowcode-utils'
 import { fireEvent } from '@testing-library/react'
 import { shellModelFactory } from '../../../engine/src/shell-model-factory'
 import { Designer } from '../../src/designer/designer'
@@ -10,7 +11,6 @@ import {
   isInvalidPoint,
   isLocateEvent,
   isSameAs,
-  isShaken,
   setShaken,
 } from '../../src/designer/dragon'
 import type { DocumentModel } from '../../src/document/document-model'
@@ -602,21 +602,6 @@ describe('the end of a drag', () => {
 describe('exported helpers', () => {
   it('isLocateEvent', () => {
     expect(isLocateEvent({ type: 'LocateEvent' })).toBeTruthy()
-  })
-  it('isShaken', () => {
-    expect(
-      isShaken(
-        { clientX: 1, clientY: 1, target: {} },
-        { clientX: 1, clientY: 1, target: { other: 1 } },
-      ),
-    ).toBeTruthy()
-    expect(isShaken({ shaken: true })).toBeTruthy()
-    expect(
-      isShaken({ clientX: 1, clientY: 1 }, { clientX: 2, clientY: 2 }),
-    ).toBeFalsy()
-    expect(
-      isShaken({ clientX: 1, clientY: 1 }, { clientX: 3, clientY: 5 }),
-    ).toBeTruthy()
   })
   it('setShaken', () => {
     const e = {}
