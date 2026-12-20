@@ -1,9 +1,6 @@
 import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
-import {
-  createModuleEventBus,
-  wrapWithEventSwitch,
-} from '@cdlab996/lowcode-engine-core'
+import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import type {
   ComponentAction,
   ComponentSchema,
@@ -737,7 +734,7 @@ export class Node<Schema extends NodeSchema = NodeSchema>
   }
 
   onVisibleChange(func: (flag: boolean) => any): () => void {
-    const wrappedFunc = wrapWithEventSwitch(func)
+    const wrappedFunc = this.document.wrapWithEventSwitch(func)
     this.emitter.on('visibleChange', wrappedFunc)
     return () => {
       this.emitter.removeListener('visibleChange', wrappedFunc)
@@ -1124,7 +1121,7 @@ export class Node<Schema extends NodeSchema = NodeSchema>
   onChildrenChange(
     fn: (param?: { type: string; node: INode }) => void,
   ): Dispose | undefined {
-    const wrappedFunc = wrapWithEventSwitch(fn)
+    const wrappedFunc = this.document.wrapWithEventSwitch(fn)
     return this.children?.onChange(wrappedFunc)
   }
 
@@ -1192,7 +1189,7 @@ export class Node<Schema extends NodeSchema = NodeSchema>
   }
 
   onPropChange(func: (info: PropChangeOptions) => void): Dispose {
-    const wrappedFunc = wrapWithEventSwitch(func)
+    const wrappedFunc = this.document.wrapWithEventSwitch(func)
     this.emitter.on('propChange', wrappedFunc)
     return () => {
       this.emitter.removeListener('propChange', wrappedFunc)

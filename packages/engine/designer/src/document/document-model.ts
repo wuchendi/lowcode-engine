@@ -3,8 +3,6 @@ import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import {
   AssetsToken,
   createModuleEventBus,
-  runWithGlobalEventOff,
-  wrapWithEventSwitch,
 } from '@cdlab996/lowcode-engine-core'
 import type {
   ComponentsMap,
@@ -113,6 +111,11 @@ export class DocumentModel
   private readonly nodes = shallowReactive(new Set<INode>())
 
   private seqId = 0
+
+  /**
+   * How many imports or restores are running: the listeners are off above 0.
+   */
+  private eventOffDepth = 0
 
   private emitter: IEventBus
 
@@ -467,7 +470,7 @@ export class DocumentModel
 
   import(schema: RootSchema, checkId = false) {
     const drillDownNodeId = this._drillDownNode.value?.id
-    runWithGlobalEventOff(() => {
+    this.runWithEventOff(() => {
       // TODO: remove exhaustively for now, because Slot nodes are not tree nodes and cannot be removed recursively
       this.nodes.forEach((node) => {
         if (node.isRoot()) return
@@ -490,7 +493,7 @@ export class DocumentModel
     const drillDownNodeId = this._drillDownNode.value?.id
     let applied = false
     try {
-      runWithGlobalEventOff(() => {
+      this.runWithEventOff(() => {
         applied = applySnapshot(this, schema)
       })
     } catch (e) {
@@ -722,8 +725,30 @@ export class DocumentModel
       }))
   }
 
+  /**
+   * Runs `fn` with the listeners of this document and of its nodes off.
+   */
+  private runWithEventOff(fn: () => void) {
+    this.eventOffDepth++
+    try {
+      fn()
+    } finally {
+      this.eventOffDepth--
+    }
+  }
+
+  /**
+   * Wraps a listener so that it is dropped while this document is importing
+   * or restoring a schema.
+   */
+  wrapWithEventSwitch<A extends any[]>(fn: (...args: A) => void) {
+    return (...args: A) => {
+      if (this.eventOffDepth === 0) fn(...args)
+    }
+  }
+
   onNodeCreate(func: (node: INode) => void) {
-    const wrappedFunc = wrapWithEventSwitch(func)
+    const wrappedFunc = this.wrapWithEventSwitch(func)
     this.emitter.on('nodecreate', wrappedFunc)
     return () => {
       this.emitter.removeListener('nodecreate', wrappedFunc)
@@ -731,7 +756,7 @@ export class DocumentModel
   }
 
   onNodeDestroy(func: (node: INode) => void) {
-    const wrappedFunc = wrapWithEventSwitch(func)
+    const wrappedFunc = this.wrapWithEventSwitch(func)
     this.emitter.on('nodedestroy', wrappedFunc)
     return () => {
       this.emitter.removeListener('nodedestroy', wrappedFunc)
