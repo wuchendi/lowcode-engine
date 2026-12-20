@@ -13,7 +13,6 @@ import type { INode } from './document'
 import type { IProject } from './project'
 
 export type AutoFit = '100%'
-// eslint-disable-next-line no-redeclare
 export const AutoFit = '100%'
 
 export interface IViewport extends Scrollable {

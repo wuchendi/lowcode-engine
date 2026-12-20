@@ -23,7 +23,6 @@ import type { IPropParent, Props } from './props'
 import { valueToSource } from './value-to-source'
 
 export const UNSET = Symbol.for('unset')
-// eslint-disable-next-line no-redeclare
 export type UNSET = typeof UNSET
 
 export interface IProp

@@ -14,7 +14,6 @@ export const getClosestClickableNode = (
   while (node) {
     // Check whether the current node is clickable
     let canClick = canClickNode(node, event)
-    // eslint-disable-next-line no-loop-func
     const lockedNode = getClosestNode(node!, (n) => {
       // If the current node itself is locked, start searching from its parent
       return !!(node?.isLocked ? n.parent?.isLocked : n.isLocked)

@@ -1,5 +1,3 @@
-/* eslint-disable max-len */
-
 import type {
   DocumentNode,
   DraggedObject,

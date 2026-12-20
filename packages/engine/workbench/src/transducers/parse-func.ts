@@ -33,7 +33,6 @@ function transformStringToFunction(str: string) {
     };
   `
   try {
-    // eslint-disable-next-line no-new-func
     fn = new Function(fnBody)()
   } catch (e) {
     logger.error(str)

@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable no-param-reassign */
 import { isObject } from './is-object'
 
 export type Level = 'debug' | 'log' | 'info' | 'warn' | 'error'

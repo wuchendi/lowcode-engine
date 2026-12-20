@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/indent */
 /**
  * Source import plugin
  * @todo link editor types and provide detailed error messages

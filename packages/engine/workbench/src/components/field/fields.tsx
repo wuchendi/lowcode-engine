@@ -54,7 +54,6 @@ export class Field extends Component<FieldProps> {
 
   private toggleExpand = () => {
     const { onExpandChange } = this.props
-    // eslint-disable-next-line react/no-access-state-in-setstate
     const collapsed = !this.state.collapsed
     this.setState({
       collapsed,

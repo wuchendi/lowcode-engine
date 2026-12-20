@@ -36,7 +36,6 @@ export class EventEmitter<Events extends EventMap = EventMap> {
       !this.#warned.has(event)
     ) {
       this.#warned.add(event)
-      // eslint-disable-next-line no-console
       console.warn(
         `Possible EventEmitter memory leak detected. ${count} ${String(event)} listeners added. Use setMaxListeners() to increase limit`,
       )

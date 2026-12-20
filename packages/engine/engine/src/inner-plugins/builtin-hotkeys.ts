@@ -41,7 +41,6 @@ function insertChildren(
   let index = at
   let node: any
   const results: DocumentNode[] = []
-  // eslint-disable-next-line no-cond-assign
   while ((node = nodes.pop())) {
     node = insertChild(container, node, index)
     results.push(node)

@@ -164,7 +164,6 @@ export class ComponentMeta implements IComponentMeta {
     // if _title is TitleConfig  get _title.icon
     return (
       this._transformedMetadata?.icon ||
-      // eslint-disable-next-line
       (this.componentName === 'Page'
         ? FileOutlined
         : this.isContainer
@@ -306,7 +305,6 @@ export class ComponentMeta implements IComponentMeta {
   }
 
   get availableActions() {
-    // eslint-disable-next-line prefer-const
     let { disableBehaviors, actions } =
       this._transformedMetadata?.configure.component || {}
     const disabled =

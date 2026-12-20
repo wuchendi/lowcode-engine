@@ -12,7 +12,6 @@ export class IndentTrack {
     this.indentStart = null
   }
 
-  // eslint-disable-next-line max-len
   getIndentParent(
     lastLoc: DropLocationWithSource,
     loc: DropLocationWithSource,

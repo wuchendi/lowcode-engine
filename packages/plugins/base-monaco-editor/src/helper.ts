@@ -1,5 +1,3 @@
-/* eslint-disable no-empty */
-
 import type { editor as oEditor } from 'monaco-editor'
 import type { CSSProperties, MutableRefObject } from 'react'
 import { useEffect, useRef, useState } from 'react'
@@ -248,7 +246,6 @@ export const useEditor = <T = IEditorInstance>(
         !decomposeRef.current && setIsEditorReady(true)
       })
       .catch((err: unknown) => {
-        // eslint-disable-next-line no-console
         console.error('Monaco Editor Load Error!', err)
       })
       .then(() => {
