@@ -161,7 +161,7 @@ schemas itself.
 
 - `types`: protocol and public API types.
 - `utils`: helpers shared by the engine packages (schema checks, logger,
-  context menu, `findDOMNode` as a fiber lookup).
+  context menu).
 - `core` (`engine-core`): event bus, config, plugin manager, commands, setters
   registry, hotkeys, intl and shared widgets.
 - `designer`: document model (project, documents, nodes, props, history),

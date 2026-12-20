@@ -26,6 +26,27 @@ the code of Vue pages: see [Schemas and page code](#schemas-and-page-code).
 | the context menu functions                       | `ContextMenu`, `openContextMenu` of `@cdlab996/lowcode-engine`   |
 | `isPluginEventName`, `cloneEnumerableProperty`   | gone                                                             |
 
+### Exports removed from `@cdlab996/lowcode-utils`
+
+The schema guards have one copy, in `@cdlab996/lowcode-protocol`; they take
+`unknown` and narrow to the schema types of that package. What nothing used is
+gone:
+
+| 3.x, from `@cdlab996/lowcode-utils`                                  | 4.0                                               |
+| -------------------------------------------------------------------- | ------------------------------------------------- |
+| `isJSExpression`, `isJSFunction`, `isJSSlot`, `isI18nData`,          | from `@cdlab996/lowcode-protocol`                 |
+| `isDOMText`, `isNodeSchema`                                          |                                                   |
+| `isInnerJsFunction`                                                  | gone: `isJSFunction` covers `extType: 'function'` |
+| `isI18NObject`                                                       | `isI18nData` of `@cdlab996/lowcode-protocol`      |
+| `isBasicPropType`, `isRequiredPropType`, `isComponentSchema`,        | gone                                              |
+| `isLowcodeProjectSchema`, `isLocationData`                           |                                                   |
+| `AppHelper`, `findDOMNode`, `setPrototypeOf`                         | gone                                              |
+| `waitForThing`, `arrShallowEquals`, `executePendingFn`, `invariant`, | gone                                              |
+| `isUseI18NSetter`, `convertToI18NObject`                             |                                                   |
+
+The code generator reads `{ type: 'JSExpression', extType: 'function' }` as a
+function, like the renderers.
+
 ## Creating the engine
 
 `createEngine` returns an engine in the place of the one engine of the module:
@@ -371,7 +392,8 @@ they are made:
 | ------------------------------------------------------------------------------------ | ------------------------------------------------- |
 | `common.utils.createIntl`, `intl`, `getLocale`, `setLocale`, `onChangeLocale`        | exports of the same names                         |
 | `common.utils.executeTransaction(fn)`                                                | `project.transaction(fn)`                         |
-| `common.utils.isNodeSchema`, `isFormEvent`, `getNodeSchemaById`                      | from `@cdlab996/lowcode-utils`                    |
+| `common.utils.isNodeSchema`                                                          | from `@cdlab996/lowcode-protocol`                 |
+| `common.utils.isFormEvent`, `getNodeSchemaById`                                      | from `@cdlab996/lowcode-utils`                    |
 | `common.utils.getConvertedExtraKey`, `getOriginalExtraKey`                           | gone: `node.getExtraProp` takes the plain name    |
 | `commonUI.Title`, `HelpTip`, `ContextMenu`, `PopupContext`, `createSettingFieldView` | exports of the same names                         |
 | `commonUI.ContextMenu.create(menus, event)`                                          | `openContextMenu(menus, event)`                   |

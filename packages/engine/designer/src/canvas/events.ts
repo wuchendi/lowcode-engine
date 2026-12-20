@@ -1,7 +1,6 @@
 import { DragObjectType } from '@cdlab996/lowcode-types'
-import { isFormEvent } from '@cdlab996/lowcode-utils'
+import { isFormEvent, isShaken } from '@cdlab996/lowcode-utils'
 import type { IDesigner } from '../designer'
-import { isShaken } from '../designer'
 import type { INode } from '../document'
 import { isLowCodeComponent } from '../document'
 import type { IProject } from '../project'
