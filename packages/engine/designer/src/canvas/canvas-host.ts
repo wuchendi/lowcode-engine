@@ -7,13 +7,13 @@ import type {
   CanvasState,
 } from '@cdlab996/lowcode-shared/canvas'
 import { TransformStage } from '@cdlab996/lowcode-types'
-import type { IDocumentModel, INode } from '../document'
+import type { DocumentModel, INode } from '../document'
 import type { CanvasController } from './controller'
 import type { CanvasFrame } from './frame'
 
 // One object per model: the canvases know the nodes by it
 const nodes = new WeakMap<INode, CanvasNode>()
-const documents = new WeakMap<IDocumentModel, CanvasDocument>()
+const documents = new WeakMap<DocumentModel, CanvasDocument>()
 
 export function canvasNode(node: INode): CanvasNode {
   let result = nodes.get(node)
@@ -43,7 +43,7 @@ export function canvasNode(node: INode): CanvasNode {
   return result
 }
 
-export function canvasDocument(document: IDocumentModel): CanvasDocument {
+export function canvasDocument(document: DocumentModel): CanvasDocument {
   let result = documents.get(document)
   if (!result) {
     result = {

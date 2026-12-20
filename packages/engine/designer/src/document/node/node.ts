@@ -1,4 +1,4 @@
-import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
+import type { SettingTopEntry } from '@cdlab996/lowcode-designer'
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import {
@@ -31,17 +31,15 @@ import type { NodeRemoveOptions } from '../../types'
 import { EDITOR_EVENT } from '../../types'
 import { includeSlot, removeSlot } from '../../utils/slot'
 import { foreachReverse } from '../../utils/tree'
-import type { IDocumentModel } from '../document-model'
+import type { DocumentModel } from '../document-model'
 import type { IExclusiveGroup } from './exclusive-group'
 import { ExclusiveGroup, isExclusiveGroup } from './exclusive-group'
-import type { INodeChildren } from './node-children'
 import { NodeChildren } from './node-children'
 
 /** The node whose snapshot is being built: other nodes give theirs */
 let snapshotting: unknown = null
 
 import type { IProp } from './props/prop'
-import type { IProps } from './props/props'
 import { getConvertedExtraKey, Props } from './props/props'
 
 export interface NodeStatus {
@@ -49,8 +47,6 @@ export interface NodeStatus {
   pseudo: boolean
   inPlaceEditing: boolean
 }
-
-export interface IBaseNode extends Node {}
 
 /**
  * Base node
@@ -104,12 +100,12 @@ export class Node<Schema extends NodeSchema = NodeSchema>
   implements
     Omit<
       IBaseModelNode<
-        IDocumentModel,
-        IBaseNode,
-        INodeChildren,
+        DocumentModel,
+        Node,
+        NodeChildren,
         IComponentMeta,
-        ISettingTopEntry,
-        IProps,
+        SettingTopEntry,
+        Props,
         IProp,
         IExclusiveGroup
       >,
@@ -159,9 +155,9 @@ export class Node<Schema extends NodeSchema = NodeSchema>
   /**
    * Props abstraction
    */
-  props: IProps
+  props: Props
 
-  protected _children?: INodeChildren
+  protected _children?: NodeChildren
 
   private readonly _parent = shallowRef<INode | null>(null)
   /**
@@ -174,7 +170,7 @@ export class Node<Schema extends NodeSchema = NodeSchema>
   /**
    * Children of the current node
    */
-  get children(): INodeChildren | null {
+  get children(): NodeChildren | null {
     return this._children || null
   }
 
@@ -209,9 +205,9 @@ export class Node<Schema extends NodeSchema = NodeSchema>
 
   isInited = false
 
-  _settingEntry?: ISettingTopEntry
+  _settingEntry?: SettingTopEntry
 
-  get settingEntry(): ISettingTopEntry {
+  get settingEntry(): SettingTopEntry {
     if (this._settingEntry) return this._settingEntry
     this._settingEntry = this.document.designer.createSettingEntry([this])
     return this._settingEntry
@@ -279,7 +275,7 @@ export class Node<Schema extends NodeSchema = NodeSchema>
   })
 
   constructor(
-    readonly document: IDocumentModel,
+    readonly document: DocumentModel,
     nodeSchema: Schema,
   ) {
     const { componentName, id, children, props, ...extras } = nodeSchema
@@ -855,7 +851,7 @@ export class Node<Schema extends NodeSchema = NodeSchema>
         (subNode: INode) => {
           subNode.remove(true, true)
         },
-        (iterable, idx) => (iterable as INodeChildren).get(idx),
+        (iterable, idx) => (iterable as NodeChildren).get(idx),
       )
     }
     if (this.isParental()) {
@@ -1169,7 +1165,7 @@ export class Node<Schema extends NodeSchema = NodeSchema>
   }
 }
 
-function ensureNode(node: any, document: IDocumentModel): INode {
+function ensureNode(node: any, document: DocumentModel): INode {
   let nodeInstance = node
   if (!isNode(node)) {
     if (node.getComponentName) {
@@ -1188,18 +1184,16 @@ export type PropChangeOptions = Omit<
   'node'
 >
 
-export interface ISlotNode extends Node<SlotSchema> {}
-export interface IPageNode extends Node<PageSchema> {}
-export interface IComponentNode extends Node<ComponentSchema> {}
-export interface IRootNode extends Node<PageSchema | ComponentSchema> {}
 export interface INode
   extends Node<PageSchema | SlotSchema | ComponentSchema | NodeSchema> {}
 
-export function isRootNode(node: INode): node is IRootNode {
+export function isRootNode(
+  node: INode,
+): node is Node<PageSchema | ComponentSchema> {
   return node && node.isRootNode
 }
 
-export function isLowCodeComponent(node: INode): node is IComponentNode {
+export function isLowCodeComponent(node: INode): node is Node<ComponentSchema> {
   return node.componentMeta?.getMetadata().devMode === 'lowCode'
 }
 
@@ -1284,7 +1278,7 @@ export function insertChild(
   at?: number | null,
   copy?: boolean,
 ): INode | null {
-  let node: INode | null | IRootNode | undefined
+  let node: INode | null | undefined
   let nodeSchema: NodeSchema
   if (isNode<INode>(thing) && (copy || thing.isSlot())) {
     nodeSchema = thing.export(TransformStage.Clone)

@@ -5,7 +5,7 @@ import type {
   NodeSchema,
   RootSchema,
 } from '@cdlab996/lowcode-types'
-import type { IDocumentModel } from './document-model'
+import type { DocumentModel } from './document-model'
 import type { INode } from './node/node'
 import type { IProp } from './node/props/prop'
 import { getConvertedExtraKey } from './node/props/props'
@@ -39,10 +39,7 @@ function ids(data: unknown, out: string[]) {
  * every node whose id and component stay. Returns false when the target
  * cannot be reached that way; the document is then left untouched.
  */
-export function applySnapshot(
-  doc: IDocumentModel,
-  target: RootSchema,
-): boolean {
+export function applySnapshot(doc: DocumentModel, target: RootSchema): boolean {
   const root = doc.rootNode
   if (
     !root ||

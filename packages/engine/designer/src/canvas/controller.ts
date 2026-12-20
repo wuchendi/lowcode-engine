@@ -12,11 +12,11 @@ import type {
   ComponentMetadata,
   NodeInstance,
   Rect,
+  Scroller,
 } from '@cdlab996/lowcode-types'
 import { shallowRef, watch } from '@vue/reactivity'
 import { debounce } from 'lodash'
 import type { Designer, ILocateEvent } from '../designer'
-import type { IScroller } from '../designer/scroller'
 import type { INode } from '../document'
 import type { IProject } from '../project'
 import type { Component, DropContainer, ISimulatorHost } from '../simulator'
@@ -41,7 +41,7 @@ export class CanvasController implements ISimulatorHost<CanvasProps> {
 
   readonly viewport = new Viewport()
 
-  readonly scroller: IScroller
+  readonly scroller: Scroller
 
   readonly liveEditing = new LiveEditing()
 

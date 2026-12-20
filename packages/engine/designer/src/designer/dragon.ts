@@ -20,7 +20,7 @@ import type { INode } from '../document'
 import type { ISimulatorHost } from '../simulator'
 import { isSimulatorHost } from '../simulator'
 import { makeEventsHandler } from '../utils/misc'
-import type { IDesigner } from './designer'
+import type { Designer } from './designer'
 import './dragon.css'
 
 /** What can be dragged: the shell's drag objects or the designer's own nodes. */
@@ -99,7 +99,7 @@ export class Dragon implements PublicDragon<INode, ILocateEvent> {
   /** Ends the drag in progress, nowhere */
   private cancel?: () => void
 
-  constructor(readonly designer: IDesigner) {
+  constructor(readonly designer: Designer) {
     this.viewName = designer.viewName
   }
 
@@ -630,5 +630,3 @@ export class Dragon implements PublicDragon<INode, ILocateEvent> {
     }
   }
 }
-
-export interface IDragon extends Dragon {}

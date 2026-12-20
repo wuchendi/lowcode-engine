@@ -1,16 +1,16 @@
 import classNames from 'classnames'
 import { Component } from 'react'
 import { ProjectView } from '../project'
-import type { DesignerProps, IDesigner } from './designer'
+import type { Designer, DesignerProps } from './designer'
 import BuiltinDragGhostComponent from './drag-ghost'
 import './designer.css'
 
 type IProps = Omit<DesignerProps, 'services' | 'shellModelFactory'> & {
-  designer: IDesigner
+  designer: Designer
 }
 
 export class DesignerView extends Component<IProps> {
-  readonly designer: IDesigner
+  readonly designer: Designer
 
   constructor(props: IProps) {
     super(props)

@@ -1,5 +1,5 @@
 import type {
-  IDocumentModel as InnerDocumentModel,
+  DocumentModel as InnerDocumentModel,
   IHistory as InnerHistory,
 } from '@cdlab996/lowcode-designer'
 import type { Dispose, UndoHistory } from '@cdlab996/lowcode-types'

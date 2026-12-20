@@ -1,10 +1,10 @@
 import type { Setters } from '@cdlab996/lowcode-types'
 import type { INode } from '../../document'
-import type { IDesigner } from '../designer'
-import type { ISettingField } from './setting-field'
+import type { Designer } from '../designer'
+import type { SettingField } from './setting-field'
 
 export interface ISettingEntry {
-  readonly designer: IDesigner | undefined
+  readonly designer: Designer | undefined
 
   readonly id: string
 
@@ -28,7 +28,7 @@ export interface ISettingEntry {
   /**
    * Get a child item
    */
-  get: (propName: string | number) => ISettingField | null
+  get: (propName: string | number) => SettingField | null
 
   readonly nodes: INode[]
 

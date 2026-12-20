@@ -12,7 +12,7 @@ import {
 } from '@cdlab996/lowcode-utils'
 import type { CanvasPoint, ILocateEvent } from '../designer'
 import { getRectTarget, isChildInline, isRowContainer } from '../designer'
-import type { IDocumentModel, INode } from '../document'
+import type { DocumentModel, INode } from '../document'
 import { contains, isRootNode } from '../document'
 import type { DropContainer } from '../simulator'
 import type { CanvasInstances } from './instances'
@@ -35,7 +35,7 @@ export function canMove(node: INode): boolean {
 /** Where a drop at the event goes: a container, and a place among its children. */
 export function locateDrop(
   e: ILocateEvent,
-  document: IDocumentModel,
+  document: DocumentModel,
   instances: CanvasInstances,
 ): LocationData<INode> | null {
   const found = findDropContainer(e, document, instances)
@@ -152,7 +152,7 @@ function besideChild(
  */
 export function findDropContainer(
   { target, dragObject }: ILocateEvent,
-  document: IDocumentModel,
+  document: DocumentModel,
   instances: CanvasInstances,
 ): DropContainer | null {
   if (isDragAnyObject(dragObject)) return null
@@ -187,7 +187,7 @@ export function findDropContainer(
 function accepts(
   container: INode,
   dragObject: ILocateEvent['dragObject'],
-  document: IDocumentModel,
+  document: DocumentModel,
 ): boolean {
   const focusNode = document.focusNode!
   if (isRootNode(container) || container.contains(focusNode))

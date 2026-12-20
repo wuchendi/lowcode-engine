@@ -1,4 +1,4 @@
-import type { ISettingField } from '@cdlab996/lowcode-designer'
+import type { SettingField as InnerSettingField } from '@cdlab996/lowcode-designer'
 import type {
   CompositeValue,
   CustomView,
@@ -22,13 +22,13 @@ import {
 } from './setting-top-entry'
 
 export class SettingField implements PublicSettingField {
-  private readonly [settingFieldSymbol]: ISettingField
+  private readonly [settingFieldSymbol]: InnerSettingField
 
-  constructor(prop: ISettingField) {
+  constructor(prop: InnerSettingField) {
     this[settingFieldSymbol] = prop
   }
 
-  static create(prop: ISettingField): PublicSettingField {
+  static create(prop: InnerSettingField): PublicSettingField {
     return new SettingField(prop)
   }
 

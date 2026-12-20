@@ -5,7 +5,7 @@ import type {
   DropLocation as PublicDropLocation,
   Rect,
 } from '@cdlab996/lowcode-types'
-import type { IDocumentModel, INode } from '../document'
+import type { DocumentModel, INode } from '../document'
 import type { ILocateEvent } from './dragon'
 
 export interface Point {
@@ -91,7 +91,7 @@ export interface IDropLocation
 
   get target(): INode
 
-  get document(): IDocumentModel | null
+  get document(): DocumentModel | null
 
   clone(event: LocateEvent): IDropLocation
 }
@@ -105,7 +105,7 @@ export class DropLocation implements IDropLocation {
 
   readonly source: string
 
-  get document(): IDocumentModel | null {
+  get document(): DocumentModel | null {
     return this.target.document
   }
 

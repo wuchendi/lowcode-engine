@@ -3,8 +3,8 @@ import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
 import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import type {
   FieldExtraProps,
+  SettingField as PublicSettingField,
   Setters,
-  SettingField,
   SetValueOptions,
 } from '@cdlab996/lowcode-types'
 import { GlobalEvent } from '@cdlab996/lowcode-types'
@@ -12,15 +12,15 @@ import { isSettingField, uniqueId } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
 import type { IComponentMeta } from '../../component-meta'
 import type { INode } from '../../document'
-import type { IDesigner } from '../designer'
+import type { Designer } from '../designer'
 import type { ISettingEntry } from './setting-entry-type'
-import type { ISettingField } from './setting-field'
-import type { ISettingTopEntry } from './setting-top-entry'
+import type { SettingField } from './setting-field'
+import type { SettingTopEntry } from './setting-top-entry'
 
 export interface ISettingPropEntry extends ISettingEntry {
   readonly isGroup: boolean
 
-  get props(): ISettingTopEntry
+  get props(): SettingTopEntry
 
   get name(): string | number | undefined
 
@@ -34,7 +34,7 @@ export interface ISettingPropEntry extends ISettingEntry {
 
   setUseVariable(flag: boolean): void
 
-  getProps(): ISettingTopEntry
+  getProps(): SettingTopEntry
 
   isUseVariable(): boolean
 
@@ -49,7 +49,7 @@ export interface ISettingPropEntry extends ISettingEntry {
     extraOptions?: SetValueOptions,
   ): void
 
-  internalToShellField(): SettingField
+  internalToShellField(): PublicSettingField
 }
 
 export class SettingPropEntry implements ISettingPropEntry {
@@ -66,9 +66,9 @@ export class SettingPropEntry implements ISettingPropEntry {
 
   readonly componentMeta: IComponentMeta | null | undefined
 
-  readonly designer: IDesigner | undefined
+  readonly designer: Designer | undefined
 
-  readonly top: ISettingTopEntry
+  readonly top: SettingTopEntry
 
   readonly isGroup: boolean
 
@@ -96,7 +96,7 @@ export class SettingPropEntry implements ISettingPropEntry {
   extraProps: FieldExtraProps = {}
 
   constructor(
-    readonly parent: ISettingTopEntry | ISettingField,
+    readonly parent: SettingTopEntry | SettingField,
     name: string | number | undefined,
     type?: 'field' | 'group',
   ) {
@@ -344,7 +344,7 @@ export class SettingPropEntry implements ISettingPropEntry {
     this.emitter.emit('valuechange', options)
 
     if (this.parent && isSettingField(this.parent)) {
-      ;(this.parent as ISettingField).valueChange(options)
+      ;(this.parent as SettingField).valueChange(options)
     }
   }
 
@@ -389,7 +389,7 @@ export class SettingPropEntry implements ISettingPropEntry {
     return v
   }
 
-  internalToShellField(): SettingField {
+  internalToShellField(): PublicSettingField {
     return this.designer!.shellModelFactory.createSettingField(this)
   }
 }

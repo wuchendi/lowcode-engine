@@ -1,4 +1,4 @@
-import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
+import type { SettingTopEntry as InnerSettingTopEntry } from '@cdlab996/lowcode-designer'
 import type {
   DocumentNode,
   SettingField as PublicSettingField,
@@ -9,13 +9,13 @@ import { Node as ShellNode } from './node'
 import { SettingField } from './setting-field'
 
 export class SettingTopEntry implements PublicSettingTopEntry {
-  private readonly [settingTopEntrySymbol]: ISettingTopEntry
+  private readonly [settingTopEntrySymbol]: InnerSettingTopEntry
 
-  constructor(prop: ISettingTopEntry) {
+  constructor(prop: InnerSettingTopEntry) {
     this[settingTopEntrySymbol] = prop
   }
 
-  static create(prop: ISettingTopEntry): PublicSettingTopEntry {
+  static create(prop: InnerSettingTopEntry): PublicSettingTopEntry {
     return new SettingTopEntry(prop)
   }
 

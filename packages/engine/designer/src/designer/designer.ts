@@ -38,7 +38,6 @@ import { CanvasOptions } from '../canvas/options'
 import { ComponentActions } from '../component-actions'
 import type { IComponentMeta } from '../component-meta'
 import { ComponentMeta } from '../component-meta'
-import type { IContextMenuActions } from '../context-menu-actions'
 import { ContextMenuActions } from '../context-menu-actions'
 import type { DocumentModel, INode, Node } from '../document'
 import { insertChildren } from '../document'
@@ -47,13 +46,11 @@ import { Project } from '../project'
 import type { Component, INodeSelector } from '../simulator'
 import { ActiveTracker } from './active-tracker'
 import { Detecting } from './detecting'
-import type { IDragon } from './dragon'
 import { Dragon } from './dragon'
 import { DropLocation } from './location'
 import type { OffsetObserver } from './offset-observer'
 import { createOffsetObserver } from './offset-observer'
 import { Scroller } from './scroller'
-import type { ISettingTopEntry } from './setting'
 import { SettingTopEntry } from './setting'
 
 const logger = new Logger({ level: 'warn', bizName: 'designer' })
@@ -72,7 +69,7 @@ export interface DesignerProps {
   viewName?: string
   simulatorProps?: Record<string, any> | ((document: DocumentModel) => object)
   simulatorComponent?: ComponentType<any>
-  dragGhostComponent?: ComponentType<{ designer: IDesigner }>
+  dragGhostComponent?: ComponentType<{ designer: Designer }>
   componentMetadatas?: ComponentMetadata[]
   globalComponentActions?: ComponentAction[]
   onMount?: (designer: Designer) => void
@@ -85,13 +82,13 @@ export interface DesignerProps {
 }
 
 export class Designer {
-  dragon: IDragon
+  dragon: Dragon
 
   readonly viewName: string | undefined
 
   readonly componentActions: ComponentActions
 
-  readonly contextMenuActions: IContextMenuActions
+  readonly contextMenuActions: ContextMenuActions
 
   readonly activeTracker = new ActiveTracker()
 
@@ -357,7 +354,7 @@ export class Designer {
     this.oobxList.forEach((item) => item.compute())
   }
 
-  createSettingEntry(nodes: INode[]): ISettingTopEntry {
+  createSettingEntry(nodes: INode[]): SettingTopEntry {
     return new SettingTopEntry(nodes)
   }
 
@@ -603,5 +600,3 @@ export class Designer {
     for (const observer of this.oobxList.splice(0)) observer.purge()
   }
 }
-
-export interface IDesigner extends Designer {}

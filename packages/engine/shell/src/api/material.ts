@@ -1,4 +1,4 @@
-import type { IDesigner } from '@cdlab996/lowcode-designer'
+import type { Designer } from '@cdlab996/lowcode-designer'
 import { AssetsToken } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
@@ -18,10 +18,10 @@ import { ComponentMeta as ShellComponentMeta } from '../model'
 import { designerSymbol } from '../symbols'
 
 export class Material implements PublicMaterial {
-  private readonly [designerSymbol]: IDesigner
+  private readonly [designerSymbol]: Designer
 
   constructor(
-    designer: IDesigner,
+    designer: Designer,
     private readonly disposables?: Disposables,
   ) {
     this[designerSymbol] = designer

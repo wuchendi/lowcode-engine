@@ -1,4 +1,7 @@
-import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
+import type {
+  INode,
+  SettingField as InnerSettingField,
+} from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
 import { createServices } from '@cdlab996/lowcode-engine-core'
 import type { IShellModelFactory, RootSchema } from '@cdlab996/lowcode-types'
@@ -9,7 +12,7 @@ import { SettingField } from '../src/model/setting-field'
 
 const shellModelFactory: IShellModelFactory = {
   createNode: (node: INode | null | undefined) => Node.create(node),
-  createSettingField: (prop: ISettingField) => SettingField.create(prop),
+  createSettingField: (prop: InnerSettingField) => SettingField.create(prop),
 }
 
 const pageSchema = (id: string): RootSchema => ({

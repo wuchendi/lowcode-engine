@@ -1,4 +1,7 @@
-import type { INode, ISettingField } from '@cdlab996/lowcode-designer'
+import type {
+  INode,
+  SettingField as InnerSettingField,
+} from '@cdlab996/lowcode-designer'
 import { Designer } from '@cdlab996/lowcode-designer'
 import { createServices, PluginEvents } from '@cdlab996/lowcode-engine-core'
 import { Canvas, Node, Project, SettingField } from '@cdlab996/lowcode-shell'
@@ -12,7 +15,7 @@ import { TreeMaster } from '../src/controllers/tree-master'
 
 const shellModelFactory: IShellModelFactory = {
   createNode: (node: INode | null | undefined) => Node.create(node),
-  createSettingField: (prop: ISettingField) => SettingField.create(prop),
+  createSettingField: (prop: InnerSettingField) => SettingField.create(prop),
 }
 
 const metas: ComponentMetadata[] = [

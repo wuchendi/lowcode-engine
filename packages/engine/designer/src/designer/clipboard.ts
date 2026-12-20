@@ -25,10 +25,8 @@ function getDataFromPasteEvent(event: ClipboardEvent) {
   }
 }
 
-export interface IClipboard extends NodeClipboard {}
-
 /** The system clipboard, through a hidden text area in each document used. */
-class Clipboard implements IClipboard {
+class Clipboard implements NodeClipboard {
   private copyPasters = new WeakMap<Document, HTMLTextAreaElement>()
 
   private waitFn?: (data: any, e: ClipboardEvent) => void

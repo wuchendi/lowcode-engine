@@ -7,8 +7,6 @@ import type {
 } from '@cdlab996/lowcode-types'
 import type { TransactionManager } from '@cdlab996/lowcode-utils'
 
-export interface ICommand extends Command {}
-
 export interface ICommandOptions {
   /** The name of the plugin */
   commandScope?: string

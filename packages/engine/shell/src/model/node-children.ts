@@ -1,6 +1,6 @@
 import type {
-  INodeChildren,
   INode as InnerNode,
+  NodeChildren as InnerNodeChildren,
 } from '@cdlab996/lowcode-designer'
 import type {
   DocumentNode,
@@ -12,13 +12,15 @@ import { nodeChildrenSymbol, nodeSymbol } from '../symbols'
 import { Node as ShellNode } from './node'
 
 export class NodeChildren implements PublicNodeChildren {
-  private readonly [nodeChildrenSymbol]: INodeChildren
+  private readonly [nodeChildrenSymbol]: InnerNodeChildren
 
-  constructor(nodeChildren: INodeChildren) {
+  constructor(nodeChildren: InnerNodeChildren) {
     this[nodeChildrenSymbol] = nodeChildren
   }
 
-  static create(nodeChildren: INodeChildren | null): PublicNodeChildren | null {
+  static create(
+    nodeChildren: InnerNodeChildren | null,
+  ): PublicNodeChildren | null {
     if (!nodeChildren) {
       return null
     }

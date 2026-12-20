@@ -11,9 +11,7 @@ export const defineSetter = <T, P extends object = {}>(
   setter: Setter<T, P>,
 ): Setter<T, P> => setter
 
-export interface ISetters extends PublicSetters {}
-
-export class Setters implements ISetters {
+export class Setters implements PublicSetters {
   /** The registrations of each name: the last one counts */
   private readonly registered = new Map<string, Setter[]>()
 

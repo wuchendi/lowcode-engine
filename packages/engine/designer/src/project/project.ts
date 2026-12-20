@@ -13,14 +13,13 @@ import {
   isProCodeComponentType,
 } from '@cdlab996/lowcode-utils'
 import { computed, ref, shallowReactive, shallowRef } from '@vue/reactivity'
-import type { IDesigner } from '../designer'
-import type { IDocumentModel } from '../document'
+import type { Designer } from '../designer'
 import { DocumentModel, isDocumentModel } from '../document'
 import type { ISimulatorHost } from '../simulator'
 
 export interface IProject
   extends Omit<
-    IBaseApiProject<IDocumentModel>,
+    IBaseApiProject<DocumentModel>,
     | 'importSchema'
     | 'exportSchema'
     | 'openDocument'
@@ -35,13 +34,13 @@ export interface IProject
     | 'createDocument'
     | 'getDocumentByFileName'
   > {
-  get designer(): IDesigner
+  get designer(): Designer
 
   get simulator(): ISimulatorHost | null
 
-  get currentDocument(): IDocumentModel | null | undefined
+  get currentDocument(): DocumentModel | null | undefined
 
-  get documents(): IDocumentModel[]
+  get documents(): DocumentModel[]
 
   get i18n(): {
     [local: string]: {
@@ -53,19 +52,19 @@ export interface IProject
 
   dispose(): void
 
-  open(doc?: string | IDocumentModel | RootSchema): IDocumentModel | null
+  open(doc?: string | DocumentModel | RootSchema): DocumentModel | null
 
-  getDocumentByFileName(fileName: string): IDocumentModel | null
+  getDocumentByFileName(fileName: string): DocumentModel | null
 
-  createDocument(data?: RootSchema): IDocumentModel
+  createDocument(data?: RootSchema): DocumentModel
 
   load(schema?: ProjectSchema, autoOpen?: boolean | string): void
 
   getSchema(stage?: TransformStage): ProjectSchema
 
-  getDocument(id: string): IDocumentModel | null
+  getDocument(id: string): DocumentModel | null
 
-  onCurrentDocumentChange(fn: (doc: IDocumentModel) => void): () => void
+  onCurrentDocumentChange(fn: (doc: DocumentModel) => void): () => void
 
   onRendererReady(fn: () => void): () => void
 
@@ -90,7 +89,7 @@ export interface IProject
 export class Project implements IProject {
   private emitter: IEventBus = createModuleEventBus('Project')
 
-  readonly documents: IDocumentModel[] = shallowReactive([])
+  readonly documents: DocumentModel[] = shallowReactive([])
 
   private data: ProjectSchema = {
     version: '1.0.0',
@@ -114,7 +113,7 @@ export class Project implements IProject {
     this.documents.find((doc) => doc.active),
   )
 
-  get currentDocument(): IDocumentModel | null | undefined {
+  get currentDocument(): DocumentModel | null | undefined {
     return this._currentDocument.value
   }
 
@@ -138,7 +137,7 @@ export class Project implements IProject {
   private documentsMap = new Map<string, DocumentModel>()
 
   constructor(
-    readonly designer: IDesigner,
+    readonly designer: Designer,
     schema?: ProjectSchema,
     readonly viewName = 'global',
   ) {
@@ -147,7 +146,7 @@ export class Project implements IProject {
 
   private getComponentsMap(): ComponentsMap {
     return this.documents.reduce<ComponentsMap>(
-      (componentsMap: ComponentsMap, curDoc: IDocumentModel): ComponentsMap => {
+      (componentsMap: ComponentsMap, curDoc: DocumentModel): ComponentsMap => {
         const curComponentsMap = curDoc.getComponentsMap()
         if (Array.isArray(curComponentsMap)) {
           curComponentsMap.forEach((item) => {
@@ -259,7 +258,7 @@ export class Project implements IProject {
     }
   }
 
-  removeDocument(doc: IDocumentModel) {
+  removeDocument(doc: DocumentModel) {
     const index = this.documents.indexOf(doc)
     if (index < 0) {
       return
@@ -299,23 +298,23 @@ export class Project implements IProject {
     return Reflect.get(this.data, key)
   }
 
-  getDocument(id: string): IDocumentModel | null {
+  getDocument(id: string): DocumentModel | null {
     // Cannot use this.documentsMap.get(id) here, because in the Lego rollback scenario document.id is changed to another value
     return this.documents.find((doc) => doc.id === id) || null
   }
 
-  getDocumentByFileName(fileName: string): IDocumentModel | null {
+  getDocumentByFileName(fileName: string): DocumentModel | null {
     return this.documents.find((doc) => doc.fileName === fileName) || null
   }
 
-  createDocument(data?: RootSchema): IDocumentModel {
+  createDocument(data?: RootSchema): DocumentModel {
     const doc = new DocumentModel(this, data || this?.data?.componentsTree?.[0])
     this.documents.push(doc)
     this.documentsMap.set(doc.id, doc)
     return doc
   }
 
-  open(doc?: string | IDocumentModel | RootSchema): IDocumentModel | null {
+  open(doc?: string | DocumentModel | RootSchema): DocumentModel | null {
     if (!doc) {
       const got = this.documents.find((item) => item.isBlank())
       if (got) {
@@ -399,7 +398,7 @@ export class Project implements IProject {
     }
   }
 
-  onCurrentDocumentChange(fn: (doc: IDocumentModel) => void): () => void {
+  onCurrentDocumentChange(fn: (doc: DocumentModel) => void): () => void {
     this.emitter.on('current-document.change', fn)
     return () => {
       this.emitter.removeListener('current-document.change', fn)

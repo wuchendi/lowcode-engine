@@ -1,4 +1,4 @@
-import type { ISetters } from '@cdlab996/lowcode-engine-core'
+import type { Setters as InnerSetters } from '@cdlab996/lowcode-engine-core'
 import type { Disposables } from '@cdlab996/lowcode-shared'
 import type {
   CustomView,
@@ -8,7 +8,7 @@ import type {
 
 export class Setters implements PublicSetters {
   constructor(
-    private readonly setters: ISetters,
+    private readonly setters: InnerSetters,
     private readonly disposables?: Disposables,
   ) {}
 
