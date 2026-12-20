@@ -1211,10 +1211,6 @@ function ensureNode(node: any, document: IDocumentModel): INode {
   return nodeInstance
 }
 
-export interface LeafNode extends Node {
-  readonly children: null
-}
-
 export type PropChangeOptions = Omit<
   GlobalEvent.Node.Prop.ChangeOptions,
   'node'

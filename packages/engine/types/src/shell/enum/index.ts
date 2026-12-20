@@ -1,5 +1,4 @@
 export * from './context-menu'
 export * from './drag-object-type'
-export * from './event-names'
 export * from './prop-value-changed-type'
 export * from './transform-stage'

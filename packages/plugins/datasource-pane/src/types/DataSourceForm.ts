@@ -9,9 +9,3 @@ export interface DataSourceFormProps {
   readonly?: boolean
   mode?: 'edit' | 'create'
 }
-
-export enum DataSourceFormMode {
-  EDIT = 'edit',
-  CREATE = 'create',
-  VIEW = 'view',
-}

@@ -3,7 +3,7 @@
  * @param  {Object} obj
  * @return {String}
  */
-export function stringifyQuery(obj: any): string {
+function stringifyQuery(obj: any): string {
   const param: string[] = []
   Object.keys(obj).forEach((key) => {
     let value = obj[key]
@@ -13,14 +13,6 @@ export function stringifyQuery(obj: any): string {
     param.push(`${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
   })
   return param.join('&')
-}
-
-export function uriEncode(uri: string) {
-  return encodeURIComponent(uri)
-}
-
-export function uriDecode(uri: string) {
-  return decodeURIComponent(uri)
 }
 
 export function withQueryParams(url: string, params?: object) {

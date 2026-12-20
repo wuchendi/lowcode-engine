@@ -339,8 +339,6 @@ function fireCallback(
   }
 }
 
-export interface IHotKey extends Hotkey {}
-
 export class Hotkey implements Omit<PublicHotkey, 'bind' | 'callbacks'> {
   callBacks: HotkeyCallbacks = {}
 

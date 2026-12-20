@@ -35,9 +35,6 @@ export interface ComponentInstance {
   [key: string]: any
 }
 
-/** Navigation guard callback, `next` style. */
-export type RouteGuard = (to: unknown, from: unknown, next: () => void) => void
-
 /**
  * Every slot of a native element as its children: elements have no slot
  * outlets. (Vnodes of the running Vue version.)
