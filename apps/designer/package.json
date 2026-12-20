@@ -24,9 +24,7 @@
     "@cdlab996/lowcode-plugin-project": "workspace:*",
     "@cdlab996/lowcode-plugin-schema": "workspace:*",
     "@cdlab996/lowcode-plugin-zh-en": "workspace:*",
-    "@cdlab996/lowcode-protocol": "workspace:*",
-    "@cdlab996/lowcode-types": "workspace:*",
-    "@cdlab996/lowcode-utils": "workspace:*"
+    "@cdlab996/lowcode-types": "workspace:*"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",

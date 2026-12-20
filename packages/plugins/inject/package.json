@@ -38,14 +38,12 @@
   "dependencies": {
     "@cdlab996/lowcode-protocol": "workspace:*",
     "case": "^1.6.3",
-    "lodash": "catalog:shared",
     "query-string": "^10.0.1"
   },
   "devDependencies": {
     "@cdlab996/lowcode-engine": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
-    "@types/lodash": "catalog:shared",
     "@types/react": "catalog:react",
     "antd": "catalog:ui",
     "react": "catalog:react",

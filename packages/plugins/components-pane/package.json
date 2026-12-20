@@ -37,7 +37,6 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "classnames": "catalog:shared",
     "lodash.debounce": "^4.0.8"
   },
   "devDependencies": {

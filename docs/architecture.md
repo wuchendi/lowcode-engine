@@ -57,30 +57,30 @@ code generator (protocol, types) is a runtime dependency of
 build-time dependency (materials, `engine`, `react`, `setters` and
 the root read its `globals` Vite plugin); `create-lowcode` stands alone.
 
-| Package                              | Workspace dependencies (runtime; dev-only in brackets)                                                                                 |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `protocol`                           | —                                                                                                                                      |
-| `types`                              | protocol                                                                                                                               |
-| `utils`                              | protocol, shared, types                                                                                                                |
-| `engine-core`                        | protocol, shared, types, utils                                                                                                         |
-| `designer`                           | engine-core, protocol, shared, types, utils                                                                                            |
-| `workbench`                          | designer, engine-core, shared, types, utils                                                                                            |
-| `shell`                              | designer, engine-core, workbench, shared, types, utils                                                                                 |
-| `plugin-command`                     | types, utils                                                                                                                           |
-| `plugin-designer`                    | designer, engine-core, protocol, types                                                                                                 |
-| `plugin-outline-pane`                | types, utils                                                                                                                           |
-| `engine`                             | designer, engine-core, workbench, plugin-command, plugin-designer, plugin-outline-pane, shared, shell, types, utils (material-builder) |
-| `shared`                             | protocol                                                                                                                               |
-| `renderer-core`                      | protocol, shared                                                                                                                       |
-| `react`                              | protocol, renderer-core, shared (material-builder)                                                                                     |
-| `vue-core`                           | protocol, renderer-core, shared, types                                                                                                 |
-| `vue2`                               | protocol, vue-core                                                                                                                     |
-| `vue3`                               | vue-core                                                                                                                               |
-| `code-generator`                     | protocol, types                                                                                                                        |
-| `plugin-*`, `setters`                | engine API, types, utils, protocol, base-monaco-editor, code-generator (see each `package.json`)                                       |
-| materials                            | (material-builder, types)                                                                                                              |
-| `material-builder`, `create-lowcode` | —                                                                                                                                      |
-| `designer-app`                       | the plugins, protocol, types, utils (engine, renderers, materials, setters, style)                                                     |
+| Package                              | Workspace dependencies (runtime; dev-only in brackets)                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `protocol`                           | —                                                                                                                                                |
+| `types`                              | protocol                                                                                                                                         |
+| `utils`                              | protocol, shared, types                                                                                                                          |
+| `engine-core`                        | protocol, shared, types, utils                                                                                                                   |
+| `designer`                           | engine-core, protocol, shared, types, utils                                                                                                      |
+| `workbench`                          | designer, engine-core, protocol, shared, types, utils                                                                                            |
+| `shell`                              | designer, engine-core, workbench, shared, types, utils                                                                                           |
+| `plugin-command`                     | engine-core, protocol, types, utils                                                                                                              |
+| `plugin-designer`                    | designer, engine-core, protocol                                                                                                                  |
+| `plugin-outline-pane`                | engine-core, protocol, types, utils                                                                                                              |
+| `engine`                             | designer, engine-core, workbench, plugin-command, plugin-designer, plugin-outline-pane, protocol, shared, shell, types, utils (material-builder) |
+| `shared`                             | protocol                                                                                                                                         |
+| `renderer-core`                      | protocol, shared                                                                                                                                 |
+| `react`                              | protocol, renderer-core, shared (material-builder)                                                                                               |
+| `vue-core`                           | protocol, renderer-core, shared, types                                                                                                           |
+| `vue2`                               | protocol, vue-core                                                                                                                               |
+| `vue3`                               | vue-core                                                                                                                                         |
+| `code-generator`                     | protocol, types                                                                                                                                  |
+| `plugin-*`, `setters`                | engine API, types, utils, protocol, base-monaco-editor, code-generator (see each `package.json`)                                                 |
+| materials                            | (material-builder, types)                                                                                                                        |
+| `material-builder`, `create-lowcode` | —                                                                                                                                                |
+| `designer-app`                       | the plugins, types (engine, renderers, materials, setters, style)                                                                                |
 
 - Inside one package, runtime imports stay acyclic and a package never
   imports its own entry at runtime (Biome sorts imports, so initialization

@@ -8,10 +8,10 @@ generator's result types. The data source types come from
 `@cdlab996/lowcode-protocol`.
 
 ```bash
-pnpm add @cdlab996/lowcode-types antd react
+pnpm add @cdlab996/lowcode-types react
 ```
 
-Peer dependencies: `antd` ^6.7.3, `react` ^19.3.1.
+Peer dependency: `react` ^19.3.1.
 
 ## Entries
 
