@@ -425,6 +425,19 @@ Each did the same as another one, or only made sense inside the engine.
 | `componentMeta.setNpm`, `isMinimalRenderUnit`                  | gone: they come from the metadata                 |
 | `modalNodesManager.setNodes()`                                 | gone: the engine keeps the list up to date        |
 
+The node of `@cdlab996/lowcode-designer` (the model behind `DocumentNode`)
+has no accessor methods beside its getters:
+
+| 3.x                       | 4.0                      |
+| ------------------------- | ------------------------ |
+| `node.getChildren()`      | `node.children`          |
+| `node.getComponentName()` | `node.componentName`     |
+| `node.getParent()`        | `node.parent`            |
+| `node.getId()`            | `node.id`                |
+| `node.getIndex()`         | `node.index`             |
+| `node.getRoot()`          | `node.document.rootNode` |
+| `node.getProps()`         | `node.props`             |
+
 ## Previews and renderers
 
 The renderers for React, Vue 2 and Vue 3 run on one runtime and take the same

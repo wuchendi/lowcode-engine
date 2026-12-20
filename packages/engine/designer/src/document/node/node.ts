@@ -1064,14 +1064,6 @@ export class Node<Schema extends NodeSchema = NodeSchema>
     return this.children ? this.children.isEmpty() : true
   }
 
-  getChildren() {
-    return this.children
-  }
-
-  getComponentName() {
-    return this.componentName
-  }
-
   insert(node: INode, ref?: INode, useMutator = true) {
     this.insertAfter(node, ref, useMutator)
   }
@@ -1094,28 +1086,8 @@ export class Node<Schema extends NodeSchema = NodeSchema>
     )
   }
 
-  getParent() {
-    return this.parent
-  }
-
-  getId() {
-    return this.id
-  }
-
-  getIndex() {
-    return this.index
-  }
-
   getNode() {
     return this
-  }
-
-  getRoot() {
-    return this.document.rootNode
-  }
-
-  getProps() {
-    return this.props
   }
 
   onChildrenChange(
@@ -1155,10 +1127,10 @@ export class Node<Schema extends NodeSchema = NodeSchema>
     const isContainerNode = this.isContainer()
     const isEmptyNode = this.isEmpty()
     const isRGLContainerNode = this.isRGLContainer
-    const isRGLNode = this.getParent()?.isRGLContainer as boolean
+    const isRGLNode = this.parent?.isRGLContainer as boolean
     const isRGL =
       isRGLContainerNode || (isRGLNode && (!isContainerNode || !isEmptyNode))
-    let rglNode = isRGLContainerNode ? this : isRGL ? this?.getParent() : null
+    let rglNode = isRGLContainerNode ? this : isRGL ? this.parent : null
     return {
       isContainerNode,
       isEmptyNode,

@@ -19,7 +19,7 @@ export const getClosestClickableNode = (
       // If the current node itself is locked, start searching from its parent
       return !!(node?.isLocked ? n.parent?.isLocked : n.isLocked)
     })
-    if (lockedNode && lockedNode.getId() !== node.getId()) {
+    if (lockedNode && lockedNode.id !== node.id) {
       canClick = false
     }
     if (canClick) {

@@ -275,7 +275,7 @@ export class Designer {
       this.simulatorProps?.designMode === 'live'
     ) {
       const rootNodeChildrens =
-        this.currentDocument?.rootNode?.getChildren()?.children
+        this.currentDocument?.rootNode?.children?.children
       if (rootNodeChildrens && rootNodeChildrens.length > 0) {
         currentSelection.select(rootNodeChildrens[0].id)
       }

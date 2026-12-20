@@ -131,7 +131,7 @@ describe('Node methods', () => {
     const form = doc.getNode('node_k1ow3cbo')
     form.insert({ componentName: 'Leaf', children: '111' })
 
-    const leaf = form.getChildren().get(2)
+    const leaf = form.children.get(2)
     expect(leaf.getPropValue('children')).toBe('111')
 
     leaf.import({ componentName: 'Leaf', children: '222' })
@@ -200,13 +200,13 @@ describe('Node methods', () => {
       props: { x: 1 },
     })
 
-    expect(firstBtn.parent?.getChildren()?.size).toBe(2)
-    expect(firstBtn.parent?.getChildren()?.get(0)?.getPropValue('x')).toBe(1)
+    expect(firstBtn.parent?.children?.size).toBe(2)
+    expect(firstBtn.parent?.children?.get(0)?.getPropValue('x')).toBe(1)
 
     const secondBtn = doc.getNode('node_k1ow3cbp')!
     secondBtn.replaceWith({ componentName: 'Button', props: { y: 1 } })
-    expect(firstBtn.parent?.getChildren()?.size).toBe(2)
-    expect(firstBtn.parent?.getChildren()?.get(1)?.getPropValue('y')).toBe(1)
+    expect(firstBtn.parent?.children?.size).toBe(2)
+    expect(firstBtn.parent?.children?.get(1)?.getPropValue('y')).toBe(1)
   })
 
   it('schema', () => {
@@ -231,7 +231,7 @@ describe('Node methods', () => {
         new Node(doc, { componentName: 'Button', props: { a: 1 } }),
         firstBtn,
       )
-      expect(btnParent.children.get(0)?.getProps().export().props).toEqual({
+      expect(btnParent.children.get(0)?.props.export().props).toEqual({
         a: 1,
       })
       expect(mockFn).toHaveBeenCalledTimes(1)
@@ -239,12 +239,12 @@ describe('Node methods', () => {
       // TODO: not supported yet
       // // NodeSchema
       // btnParent.insertBefore({ componentName: 'Button', props: { b: 1 } }, firstBtn);
-      // expect(btnParent.children.get(0)?.getProps().export().props).toEqual({ b: 1 });
+      // expect(btnParent.children.get(0)?.props.export().props).toEqual({ b: 1 });
       // expect(mockFn).toHaveBeenCalledTimes(2);
 
       // // getComponentName
       // btnParent.insertBefore({ getComponentName: () => 'Button', props: { c: 1 } }, firstBtn);
-      // expect(btnParent.children.get(0)?.getProps().export().props).toEqual({ c: 1 });
+      // expect(btnParent.children.get(0)?.props.export().props).toEqual({ c: 1 });
       // expect(mockFn).toHaveBeenCalledTimes(3);
     })
 
@@ -260,7 +260,7 @@ describe('Node methods', () => {
         new Node(doc, { componentName: 'Button', props: { a: 1 } }),
         firstBtn,
       )
-      expect(btnParent.children.get(1)?.getProps().export().props).toEqual({
+      expect(btnParent.children.get(1)?.props.export().props).toEqual({
         a: 1,
       })
       expect(mockFn).toHaveBeenCalledTimes(1)
@@ -270,14 +270,14 @@ describe('Node methods', () => {
         { componentName: 'Button', props: { b: 1 } },
         firstBtn,
       )
-      expect(btnParent.children.get(1)?.getProps().export().props).toEqual({
+      expect(btnParent.children.get(1)?.props.export().props).toEqual({
         b: 1,
       })
       expect(mockFn).toHaveBeenCalledTimes(2)
 
       // getComponentName
       btnParent.insertAfter({ getComponentName: () => 'Button' }, firstBtn)
-      expect(btnParent.children.get(1)?.getProps().export().props).toEqual({})
+      expect(btnParent.children.get(1)?.props.export().props).toEqual({})
       expect(mockFn).toHaveBeenCalledTimes(3)
     })
   })
@@ -370,8 +370,8 @@ describe('Node methods', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
     const secondBtn = doc.getNode('node_k1ow3cbp')!
 
-    firstBtn.setProps(secondBtn.getProps())
-    expect(firstBtn.getProps()).toBe(secondBtn.getProps())
+    firstBtn.setProps(secondBtn.props)
+    expect(firstBtn.props).toBe(secondBtn.props)
   })
 
   it('isValidComponent', () => {
@@ -399,12 +399,11 @@ describe('Node methods', () => {
     // expect(btn.title).toBe('title from descriptor');
   })
 
-  it('isEmpty / getIndex / getIcon', () => {
+  it('isEmpty / index / getIcon', () => {
     const firstBtn = doc.getNode('node_k1ow3cbn')!
     // expect(firstBtn.children).toBeNull();
     expect(firstBtn.isEmpty()).toBeTruthy()
     expect(firstBtn.index).toBe(0)
-    expect(firstBtn.getIndex()).toBe(0)
     expect(firstBtn.getIcon()).toHaveProperty('$$typeof')
     expect(doc.getNode('page')!.index).toBe(-1)
   })
@@ -415,7 +414,7 @@ describe('Node methods', () => {
   })
 
   it('internalSetParent / internalSetWillPurge', () => {
-    const firstChild = doc.rootNode?.getChildren()?.get(0)
+    const firstChild = doc.rootNode?.children?.get(0)
     firstChild?.internalSetParent(doc.rootNode)
 
     const firstBtn = doc.getNode('node_k1ow3cbn')!

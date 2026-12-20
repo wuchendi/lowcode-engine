@@ -59,7 +59,7 @@ function listenToPress(doc: Document, context: CanvasEventsContext) {
       node.internalToShellNode(),
     )
 
-    const rglNode = node.getParent()
+    const rglNode = node.parent
     const inGrid = !!rglNode?.isRGLContainer
     if (inGrid) {
       // The grid resizes the tile itself
@@ -90,8 +90,8 @@ function listenToPress(doc: Document, context: CanvasEventsContext) {
       }
       if (focusNode) {
         // Not the page itself in live mode, but the first node in it
-        const first = live && node.isPage() && node.getChildren()?.get(0)
-        const id = first ? first.getId() : node.id
+        const first = live && node.isPage() && node.children?.get(0)
+        const id = first ? first.id : node.id
         selection.select(node.contains(focusNode) ? focusNode.id : id)
       }
       designer.events.emit('canvas:select', {

@@ -120,7 +120,7 @@ export class BorderDetecting extends Component<{ host: CanvasController }> {
       // If the current node itself is locked, start searching from its parent
       return !!(current?.isLocked ? n.parent?.isLocked : n.isLocked)
     })
-    if (lockedNode && lockedNode.getId() !== current.getId()) {
+    if (lockedNode && lockedNode.id !== current.id) {
       // Select the locked ancestor node
       return (
         <BorderDetectingInstance
@@ -133,7 +133,7 @@ export class BorderDetecting extends Component<{ host: CanvasController }> {
             host.getComponentInstances(lockedNode)![0],
             lockedNode.componentMeta.rootSelector,
           )}
-          isLocked={lockedNode?.getId() !== current.getId()}
+          isLocked={lockedNode?.id !== current.id}
         />
       )
     }
