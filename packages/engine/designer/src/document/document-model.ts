@@ -41,14 +41,6 @@ import type { ISelection } from './selection'
 import { Selection } from './selection'
 import { applySnapshot } from './snapshot'
 
-export type GetDataType<T, NodeType> = T extends undefined
-  ? NodeType extends {
-      schema: infer R
-    }
-    ? R
-    : any
-  : T
-
 export class DocumentModel
   implements
     Omit<

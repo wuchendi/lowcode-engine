@@ -77,27 +77,6 @@ export function importName(
   return alias
 }
 
-/** Adds properties (their sources) at the end of an object literal. */
-export function addProperties(
-  s: MagicString,
-  code: string,
-  object: any,
-  properties: string[],
-) {
-  const last = object.properties[object.properties.length - 1]
-  if (!last) {
-    s.appendLeft(object.start + 1, ` ${properties.join(', ')} `)
-    return
-  }
-  const separator = code.slice(object.start, last.start).includes('\n')
-    ? `,\n${indentOf(code, last.start)}`
-    : ', '
-  s.appendLeft(
-    last.end,
-    properties.map((property) => separator + property).join(''),
-  )
-}
-
 const lineOf = (code: string, pos: number) =>
   code.slice(0, pos).split('\n').length
 

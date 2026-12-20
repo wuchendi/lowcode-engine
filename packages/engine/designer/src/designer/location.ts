@@ -18,10 +18,6 @@ export interface CanvasPoint {
   canvasY: number
 }
 
-export type Rects = DOMRect[] & {
-  elements: Array<Element | Text>
-}
-
 export function isRowContainer(container: Element | Text, win?: Window) {
   if (isText(container)) {
     return true
