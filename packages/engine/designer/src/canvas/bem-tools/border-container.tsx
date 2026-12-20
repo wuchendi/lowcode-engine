@@ -1,7 +1,7 @@
 import { intl as intlData, Title } from '@cdlab996/lowcode-engine-core'
+import { isI18nData } from '@cdlab996/lowcode-protocol'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type { I18nData, TitleContent } from '@cdlab996/lowcode-types'
-import { isI18nData } from '@cdlab996/lowcode-utils'
 import classNames from 'classnames'
 import type { ReactElement } from 'react'
 import { Component, Fragment, PureComponent } from 'react'

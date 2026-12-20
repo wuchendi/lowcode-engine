@@ -39,6 +39,7 @@
   "dependencies": {
     "@cdlab996/lowcode-designer": "workspace:*",
     "@cdlab996/lowcode-engine-core": "workspace:*",
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-shared": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",

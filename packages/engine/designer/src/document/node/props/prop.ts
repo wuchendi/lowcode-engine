@@ -1,3 +1,8 @@
+import {
+  isJSExpression,
+  isJSSlot,
+  isNodeSchema,
+} from '@cdlab996/lowcode-protocol'
 import type {
   CompositeValue,
   JSSlot,
@@ -8,9 +13,6 @@ import type {
 import { GlobalEvent, TransformStage } from '@cdlab996/lowcode-types'
 import {
   hasOwnProperty,
-  isJSExpression,
-  isJSSlot,
-  isNodeSchema,
   isPlainObject,
   uniqueId,
 } from '@cdlab996/lowcode-utils'

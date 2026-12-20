@@ -1,6 +1,11 @@
 import type { ISettingTopEntry } from '@cdlab996/lowcode-designer'
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
+import {
+  isDOMText,
+  isJSExpression,
+  isNodeSchema,
+} from '@cdlab996/lowcode-protocol'
 import type {
   ComponentAction,
   ComponentSchema,
@@ -18,12 +23,7 @@ import type {
   SlotSchema,
 } from '@cdlab996/lowcode-types'
 import { TransformStage } from '@cdlab996/lowcode-types'
-import {
-  isDOMText,
-  isJSExpression,
-  isNode,
-  isNodeSchema,
-} from '@cdlab996/lowcode-utils'
+import { isNode } from '@cdlab996/lowcode-utils'
 import { computed, shallowReactive, shallowRef, toRaw } from '@vue/reactivity'
 import type { ReactElement } from 'react'
 import type { IComponentMeta } from '../../component-meta'

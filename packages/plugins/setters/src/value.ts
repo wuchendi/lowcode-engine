@@ -1,11 +1,11 @@
-import type { SetterValueType, SettingField } from '@cdlab996/lowcode-types'
 import {
   isI18nData,
   isJSExpression,
   isJSFunction,
   isJSSlot,
-  isPlainObject,
-} from '@cdlab996/lowcode-utils'
+} from '@cdlab996/lowcode-protocol'
+import type { SetterValueType, SettingField } from '@cdlab996/lowcode-types'
+import { isPlainObject } from '@cdlab996/lowcode-utils'
 
 /** The kind of a schema value; undefined when there is none. */
 export function kindOf(value: unknown): SetterValueType | undefined {

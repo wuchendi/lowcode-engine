@@ -1,39 +1,11 @@
-export interface JSExpression {
-  type: 'JSExpression'
-  value: string
-}
-export interface JSFunction {
-  type: 'JSFunction'
-  value: string
-}
-export interface I18nData {
-  type: 'i18n'
-  key: string
-  params?: Record<string, unknown>
-}
-export interface JSSlot {
-  type: 'JSSlot'
-  value?: unknown
-  params?: string[]
-  name?: string
-}
-
-const typed =
-  <T>(type: string) =>
-  (value: unknown): value is T =>
-    !!value &&
-    typeof value === 'object' &&
-    (value as { type?: unknown }).type === type
-
-export const isJSExpression = typed<JSExpression>('JSExpression')
-export const isJSFunction = typed<JSFunction>('JSFunction')
-export const isI18nData = typed<I18nData>('i18n')
-export const isJSSlot = typed<JSSlot>('JSSlot')
-
-export const isPlainObject = (
-  value: unknown,
-): value is Record<string, unknown> =>
-  !!value && typeof value === 'object' && !Array.isArray(value)
+import type { JSSlot } from '@cdlab996/lowcode-protocol'
+import {
+  isI18nData,
+  isJSExpression,
+  isJSFunction,
+  isJSSlot,
+  isPlainObject,
+} from '@cdlab996/lowcode-protocol'
 
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/
 
@@ -54,7 +26,7 @@ export function toCode(value: unknown, options: CodeOptions = {}): string {
   if (isJSSlot(value)) return options.slot?.(value) ?? 'undefined'
   if (isI18nData(value)) {
     const params = value.params ? `, ${toCode(value.params, options)}` : ''
-    const key = value.key.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+    const key = (value.key ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")
     return `i18n('${key}'${params})`
   }
   if (Array.isArray(value)) {

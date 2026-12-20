@@ -1,5 +1,5 @@
+import { isJSSlot } from '@cdlab996/lowcode-protocol'
 import type { NodeSchema } from '@cdlab996/lowcode-types'
-import { isJSSlot } from './check-types'
 import { isPlainObject } from './is-plain-object'
 
 export function getNodeSchemaById(

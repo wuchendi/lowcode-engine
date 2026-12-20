@@ -5,6 +5,7 @@ import {
   PopupContext,
   Title,
 } from '@cdlab996/lowcode-engine'
+import { isI18nData } from '@cdlab996/lowcode-protocol'
 import type {
   CustomView,
   FieldConfig,
@@ -15,7 +16,7 @@ import type {
   SettingsPopup,
   TitleContent,
 } from '@cdlab996/lowcode-types'
-import { isI18nData, isSetterConfig } from '@cdlab996/lowcode-utils'
+import { isSetterConfig } from '@cdlab996/lowcode-utils'
 import { Button } from 'antd'
 import * as React from 'react'
 import { Component } from 'react'

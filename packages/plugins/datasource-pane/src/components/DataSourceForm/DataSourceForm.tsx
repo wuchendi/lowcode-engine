@@ -1,5 +1,5 @@
 import { PlusOutlined } from '@ant-design/icons'
-import { isJSExpression } from '@cdlab996/lowcode-utils'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import type { FormInstance } from 'antd'
 import { Button, Form, Input, InputNumber, Select, Space, Switch } from 'antd'
 import React, { createRef, PureComponent } from 'react'

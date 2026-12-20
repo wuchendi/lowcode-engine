@@ -1,4 +1,4 @@
-import { isJSExpression } from '@cdlab996/lowcode-utils'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import _cloneDeep from 'lodash/cloneDeep'
 import _get from 'lodash/get'
 import _isArray from 'lodash/isArray'

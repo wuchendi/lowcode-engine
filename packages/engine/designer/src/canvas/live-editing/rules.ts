@@ -1,4 +1,4 @@
-import { isJSExpression } from '@cdlab996/lowcode-utils'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import type { INode } from '../../document'
 import type { EditingTarget, SaveHandler } from './live-editing'
 

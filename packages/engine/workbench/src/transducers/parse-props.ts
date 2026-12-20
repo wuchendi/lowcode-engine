@@ -1,3 +1,4 @@
+import { isI18nData } from '@cdlab996/lowcode-protocol'
 import type {
   ArrayOf,
   ConfigureSupportEvent,
@@ -12,7 +13,6 @@ import type {
   SettingField,
   TransformedComponentMetadata,
 } from '@cdlab996/lowcode-types'
-import { isI18nData } from '@cdlab996/lowcode-utils'
 
 function propConfigToFieldConfig(propConfig: PropConfig): FieldConfig {
   const { name } = propConfig

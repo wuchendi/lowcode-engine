@@ -1,6 +1,6 @@
 import { definePlugin } from '@cdlab996/lowcode-engine-core'
+import { isNodeSchema } from '@cdlab996/lowcode-protocol'
 import type { NodeSchema } from '@cdlab996/lowcode-types'
-import { isNodeSchema } from '@cdlab996/lowcode-utils'
 
 /** `node:add`, `node:move`, `node:remove`, ... */
 export const nodeCommands = definePlugin({

@@ -1,7 +1,7 @@
+import { isString } from '@cdlab996/lowcode-protocol'
 import type { Material, RootSchema } from '@cdlab996/lowcode-types'
 import { generate } from 'short-uuid'
 import type { BlockCode, Framework } from './frameworks'
-import { isString } from './utils'
 
 /** The source of a page, or the code it starts with. */
 export function pageCode(framework: Framework, root: RootSchema) {

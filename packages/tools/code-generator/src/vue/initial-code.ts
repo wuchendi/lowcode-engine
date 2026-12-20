@@ -1,9 +1,10 @@
+import { isJSExpression, isJSFunction } from '@cdlab996/lowcode-protocol'
 import { parse } from 'acorn'
 import MagicString from 'magic-string'
 import type { AstNode } from '../expression'
 import { walk } from '../expression'
 import type { RootSchema } from '../script'
-import { isJSExpression, isJSFunction, toCode } from '../value'
+import { toCode } from '../value'
 
 /** The names of the page: how `this.<name>` reads in `setup()`. */
 interface Names {

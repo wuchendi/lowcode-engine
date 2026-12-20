@@ -4,6 +4,7 @@ import {
   ConfigToken,
   EventsToken,
 } from '@cdlab996/lowcode-engine-core'
+import { isNodeSchema } from '@cdlab996/lowcode-protocol'
 import type { Container } from '@cdlab996/lowcode-shared'
 import { createToken } from '@cdlab996/lowcode-shared'
 import type {
@@ -27,7 +28,6 @@ import {
   isDragNodeDataObject,
   isDragNodeObject,
   isLocationChildrenDetail,
-  isNodeSchema,
   Logger,
   mergeAssets,
 } from '@cdlab996/lowcode-utils'

@@ -42,6 +42,7 @@
   "dependencies": {
     "@cdlab996/lowcode-code-generator": "workspace:*",
     "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*",
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",
     "acorn": "^8.19.2",
     "magic-string": "^1.4.5",

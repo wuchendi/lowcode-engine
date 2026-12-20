@@ -1,5 +1,5 @@
 import type { InterpretDataSourceConfig } from '@cdlab996/lowcode-protocol'
-import { isJSFunction } from '@cdlab996/lowcode-utils'
+import { isJSFunction } from '@cdlab996/lowcode-protocol'
 import _isArray from 'lodash/isArray'
 import _isPlainObject from 'lodash/isPlainObject'
 

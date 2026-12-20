@@ -1,4 +1,5 @@
 import { intl } from '@cdlab996/lowcode-engine-core'
+import { isI18nData } from '@cdlab996/lowcode-protocol'
 import type {
   Dispose,
   DocumentNode,
@@ -7,7 +8,6 @@ import type {
 } from '@cdlab996/lowcode-types'
 import {
   EventEmitter,
-  isI18nData,
   isLocationChildrenDetail,
   uniqueId,
 } from '@cdlab996/lowcode-utils'

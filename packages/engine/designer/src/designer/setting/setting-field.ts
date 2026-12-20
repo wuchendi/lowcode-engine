@@ -1,4 +1,5 @@
 import { intl } from '@cdlab996/lowcode-engine-core'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import type {
   CustomView,
   Dispose,
@@ -12,7 +13,6 @@ import type {
 import {
   isCustomView,
   isDynamicSetter,
-  isJSExpression,
   isPlainObject,
 } from '@cdlab996/lowcode-utils'
 import {

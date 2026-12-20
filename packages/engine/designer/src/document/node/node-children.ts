@@ -1,12 +1,13 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
+import { isNodeSchema } from '@cdlab996/lowcode-protocol'
 import type {
   Dispose,
   NodeData,
   NodeChildren as PublicNodeChildren,
 } from '@cdlab996/lowcode-types'
 import { TransformStage } from '@cdlab996/lowcode-types'
-import { isNodeSchema, shallowEqual } from '@cdlab996/lowcode-utils'
+import { shallowEqual } from '@cdlab996/lowcode-utils'
 import { shallowReactive } from '@vue/reactivity'
 import type { NodeRemoveOptions } from '../../types'
 import { foreachReverse } from '../../utils/tree'
