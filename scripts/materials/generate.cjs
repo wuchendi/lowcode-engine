@@ -15,6 +15,7 @@ const { join } = require('node:path')
 const { checkDocs } = require('./check-docs.cjs')
 const { isContainer } = require('./containers.cjs')
 const { listsOf, plain } = require('./lists.cjs')
+const { NATIVE_ATTRS } = require('./native-attrs.cjs')
 const recipes = require('./recipes.cjs')
 
 const [lib, ...flags] = process.argv.slice(2)
@@ -814,35 +815,6 @@ const antd4Types = /^antd[14]$/.test(lib)
   : {}
 
 // ---------- doc rows -> meta ----------
-/** Native attributes the docs list and the components forward to their inner element. */
-const NATIVE_ATTRS = new Set([
-  'placeholder',
-  'maxlength',
-  'minlength',
-  'readonly',
-  'disabled',
-  'autofocus',
-  'autocomplete',
-  'name',
-  'rows',
-  'max',
-  'min',
-  'step',
-  'multiple',
-  'capture',
-  'accept',
-  'alt',
-  'referrerpolicy',
-  'referrerPolicy',
-  'inputmode',
-  'inputAlign',
-  'tabindex',
-  'form',
-  'resize',
-  'id',
-  'href',
-  'target',
-])
 const KIND_WORDS =
   /\b(attributes?|props?|events?|slots?|methods?|exposes?|api)\b|属性|事件|插槽|方法|参数/gi
 const zhOf = (title) => {

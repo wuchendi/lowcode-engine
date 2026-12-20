@@ -11,39 +11,14 @@ import {
 } from './coverage'
 import { auditSetters, listOf } from './setters'
 
-const { renderDir } = createRequire(import.meta.url)(
-  '../../scripts/materials/readme.cjs',
-) as { renderDir(dir: string): string }
-
-/** Native attributes the docs list and the components forward to an inner element. */
-const NATIVE_ATTRS = new Set([
-  'placeholder',
-  'maxlength',
-  'minlength',
-  'readonly',
-  'disabled',
-  'autofocus',
-  'autocomplete',
-  'name',
-  'rows',
-  'max',
-  'min',
-  'step',
-  'multiple',
-  'capture',
-  'accept',
-  'alt',
-  'referrerpolicy',
-  'referrerPolicy',
-  'inputmode',
-  'inputAlign',
-  'tabindex',
-  'form',
-  'resize',
-  'id',
-  'href',
-  'target',
-])
+const require = createRequire(import.meta.url)
+const { renderDir } = require('../../scripts/materials/readme.cjs') as {
+  renderDir(dir: string): string
+}
+const { NATIVE_ATTRS } =
+  require('../../scripts/materials/native-attrs.cjs') as {
+    NATIVE_ATTRS: Set<string>
+  }
 
 type Component = Record<string, any>
 const camel = (s: string) =>
