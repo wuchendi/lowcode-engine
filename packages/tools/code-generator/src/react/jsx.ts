@@ -2,19 +2,17 @@ import {
   fileClassNameOf,
   HTML_CONTENT,
   htmlContentProps,
+  isI18nData,
+  isJSExpression,
+  isJSFunction,
+  isJSSlot,
   isNodeSchemaLike,
+  isPlainObject,
   loopArgsOf,
   splitNodeSchema,
 } from '@cdlab996/lowcode-protocol'
 import type { ComponentResolver, ResolvedComponent } from '../components'
 import { BOUND_HANDLER } from '../template'
-import {
-  isI18nData,
-  isJSExpression,
-  isJSFunction,
-  isJSSlot,
-  isPlainObject,
-} from '../value'
 import type { ThisResolver } from './this'
 import { rewriteThisTo } from './this'
 

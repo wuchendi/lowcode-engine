@@ -612,6 +612,9 @@ importers:
       '@cdlab996/lowcode-plugin-outline-pane':
         specifier: workspace:*
         version: link:../plugin-outline-pane
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-shared':
         specifier: workspace:*
         version: link:../../shared
@@ -664,6 +667,9 @@ importers:
       '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
         version: link:../core
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
@@ -720,6 +726,9 @@ importers:
       '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
         version: link:../core
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-types':
         specifier: workspace:*
         version: link:../types
@@ -856,6 +865,9 @@ importers:
       '@cdlab996/lowcode-engine-core':
         specifier: workspace:*
         version: link:../core
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-shared':
         specifier: workspace:*
         version: link:../../shared
@@ -1114,6 +1126,9 @@ importers:
       '@cdlab996/lowcode-plugin-base-monaco-editor':
         specifier: workspace:*
         version: link:../base-monaco-editor
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-utils':
         specifier: workspace:*
         version: link:../../engine/utils
@@ -1523,6 +1538,9 @@ importers:
       '@cdlab996/lowcode-plugin-base-monaco-editor':
         specifier: workspace:*
         version: link:../base-monaco-editor
+      '@cdlab996/lowcode-protocol':
+        specifier: workspace:*
+        version: link:../../protocol
       '@cdlab996/lowcode-tsconfig':
         specifier: workspace:*
         version: link:../../tsconfig

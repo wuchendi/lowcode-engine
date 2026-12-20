@@ -7,6 +7,7 @@ import {
   PopupContext,
   Title,
 } from '@cdlab996/lowcode-engine'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import type {
   FieldConfig,
   SetterConfig,
@@ -15,11 +16,7 @@ import type {
   SettingField,
   SettingsPopup,
 } from '@cdlab996/lowcode-types'
-import {
-  isJSExpression,
-  isPlainObject,
-  isSetterConfig,
-} from '@cdlab996/lowcode-utils'
+import { isPlainObject, isSetterConfig } from '@cdlab996/lowcode-utils'
 import { Alert, Button } from 'antd'
 import * as React from 'react'
 import { Component, Fragment } from 'react'

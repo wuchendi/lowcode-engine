@@ -7,7 +7,7 @@ import type {
   NodeSchema,
 } from './types'
 
-// Schema type guards, matching @cdlab996/lowcode-utils.
+// Schema type guards; the only copy in the repository.
 
 /** A JSExpression; the internal `{ extType: 'function' }` form is a function. */
 export function isJSExpression(data: unknown): data is JSExpression {

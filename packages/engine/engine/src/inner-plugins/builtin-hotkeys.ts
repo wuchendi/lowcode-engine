@@ -1,4 +1,5 @@
 import { definePlugin } from '@cdlab996/lowcode-engine-core'
+import { isNodeSchema } from '@cdlab996/lowcode-protocol'
 import type {
   DocumentNode,
   DragNodeObject,
@@ -7,7 +8,7 @@ import type {
   PluginContext,
 } from '@cdlab996/lowcode-types'
 import { DragObjectType, TransformStage } from '@cdlab996/lowcode-types'
-import { isFormEvent, isNode, isNodeSchema } from '@cdlab996/lowcode-utils'
+import { isFormEvent, isNode } from '@cdlab996/lowcode-utils'
 
 function insertChild(
   container: DocumentNode,

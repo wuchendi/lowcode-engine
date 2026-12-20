@@ -4,6 +4,11 @@ import {
   AssetsToken,
   createModuleEventBus,
 } from '@cdlab996/lowcode-engine-core'
+import {
+  isDOMText,
+  isJSExpression,
+  isNodeSchema,
+} from '@cdlab996/lowcode-protocol'
 import type {
   ComponentsMap,
   Dispose,
@@ -18,12 +23,9 @@ import type {
 } from '@cdlab996/lowcode-types'
 import { TransformStage } from '@cdlab996/lowcode-types'
 import {
-  isDOMText,
   isDragNodeDataObject,
   isDragNodeObject,
-  isJSExpression,
   isNode,
-  isNodeSchema,
   uniqueId,
 } from '@cdlab996/lowcode-utils'
 import { shallowReactive, shallowRef } from '@vue/reactivity'

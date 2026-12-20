@@ -1,5 +1,5 @@
 import { DownOutlined } from '@ant-design/icons'
-import { isJSFunction } from '@cdlab996/lowcode-utils'
+import { isJSFunction } from '@cdlab996/lowcode-protocol'
 import { Button, Dropdown, Form } from 'antd'
 import _cloneDeep from 'lodash/cloneDeep'
 import React, { useState } from 'react'

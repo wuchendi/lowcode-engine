@@ -42,6 +42,7 @@
     "@cdlab996/lowcode-engine": "workspace:*",
     "@cdlab996/lowcode-material-builder": "workspace:*",
     "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*",
+    "@cdlab996/lowcode-protocol": "workspace:*",
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-utils": "workspace:*",

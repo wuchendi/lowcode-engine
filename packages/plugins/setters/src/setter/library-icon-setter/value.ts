@@ -1,4 +1,4 @@
-import { isJSSlot } from '@cdlab996/lowcode-utils'
+import { isJSSlot } from '@cdlab996/lowcode-protocol'
 import { LIBRARIES } from './libraries'
 
 /** How an icon is kept: a name or, with `component`, a slot. */

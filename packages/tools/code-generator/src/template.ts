@@ -1,10 +1,14 @@
-import type { SchemaSlot } from '@cdlab996/lowcode-protocol'
+import type { JSSlot, SchemaSlot } from '@cdlab996/lowcode-protocol'
 import {
   eventNameOf,
   fileClassNameOf,
   HTML_CONTENT,
   htmlContentProps,
   isEventKey,
+  isI18nData,
+  isJSExpression,
+  isJSFunction,
+  isPlainObject,
   loopArgsOf,
   modelOf,
   splitNodeSchema,
@@ -13,14 +17,7 @@ import type { ComponentResolver, ResolvedComponent } from './components'
 import { templateExpression } from './expression'
 import { APP_DIRECTIVES } from './project'
 import type { VueVersion } from './types'
-import type { JSSlot } from './value'
-import {
-  isI18nData,
-  isJSExpression,
-  isJSFunction,
-  isPlainObject,
-  toCode,
-} from './value'
+import { toCode } from './value'
 
 interface NodeSchema {
   componentName: string

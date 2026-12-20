@@ -1,10 +1,10 @@
+import { isJSSlot, isNodeSchema } from '@cdlab996/lowcode-protocol'
 import type {
   CompositeValue,
   NodeData,
   NodeSchema,
   RootSchema,
 } from '@cdlab996/lowcode-types'
-import { isJSSlot, isNodeSchema } from '@cdlab996/lowcode-utils'
 import type { IDocumentModel } from './document-model'
 import type { INode } from './node/node'
 import type { IProp } from './node/props/prop'

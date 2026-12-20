@@ -1,5 +1,6 @@
+import { isJSFunction } from '@cdlab996/lowcode-protocol'
 import type { TransformedComponentMetadata } from '@cdlab996/lowcode-types'
-import { getLogger, isJSFunction, isPlainObject } from '@cdlab996/lowcode-utils'
+import { getLogger, isPlainObject } from '@cdlab996/lowcode-utils'
 
 const leadingFnRe = /^function/
 const leadingFnNameRe = /^\w+\s*\(/

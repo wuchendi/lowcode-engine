@@ -1,6 +1,6 @@
 import { DownOutlined, SwapOutlined } from '@ant-design/icons'
 import type { JSExpression } from '@cdlab996/lowcode-protocol'
-import { isJSExpression } from '@cdlab996/lowcode-utils'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import {
   Button,
   Dropdown,

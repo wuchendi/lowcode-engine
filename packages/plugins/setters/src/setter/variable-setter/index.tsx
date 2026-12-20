@@ -1,6 +1,6 @@
 import { defineSetter } from '@cdlab996/lowcode-engine'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import type { SettingField } from '@cdlab996/lowcode-types'
-import { isJSExpression } from '@cdlab996/lowcode-utils'
 import React from 'react'
 import { intlNode } from '../mixed-setter/locale'
 

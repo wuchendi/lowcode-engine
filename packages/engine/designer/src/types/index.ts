@@ -1,8 +1,5 @@
-import {
-  getNodeSchemaById,
-  isFormEvent,
-  isNodeSchema,
-} from '@cdlab996/lowcode-utils'
+import { isNodeSchema } from '@cdlab996/lowcode-protocol'
+import { getNodeSchemaById, isFormEvent } from '@cdlab996/lowcode-utils'
 
 export type NodeRemoveOptions = {
   suppressRemoveEvent?: boolean

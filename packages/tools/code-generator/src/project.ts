@@ -1,3 +1,4 @@
+import { isJSFunction } from '@cdlab996/lowcode-protocol'
 import type { VueVersion } from './types'
 import { toCode } from './value'
 
@@ -266,7 +267,7 @@ export function projectContextSource(
         `  ${util.name}: ${local}${content.subName ? `.${content.subName}` : ''},`,
       )
       if (content.version) dependencies[content.package] = content.version
-    } else if (content.type === 'JSFunction' && content.value) {
+    } else if (isJSFunction(content) && content.value) {
       utils.push(`  ${util.name}: ${content.value},`)
     } else {
       warn(`Util "${util.name}" is not exported`)

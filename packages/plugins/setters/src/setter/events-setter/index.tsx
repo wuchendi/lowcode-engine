@@ -9,8 +9,8 @@ import {
   EngineContext,
   intl as textOf,
 } from '@cdlab996/lowcode-engine'
+import { isJSFunction } from '@cdlab996/lowcode-protocol'
 import type { Dispose, I18nData, SetterProps } from '@cdlab996/lowcode-types'
-import { isJSFunction } from '@cdlab996/lowcode-utils'
 import { Menu, Radio, Table } from 'antd'
 import React, { Component } from 'react'
 import nativeEvents from './native-events'

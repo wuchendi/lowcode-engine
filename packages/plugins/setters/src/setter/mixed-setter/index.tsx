@@ -6,6 +6,7 @@ import {
   intl,
   Title,
 } from '@cdlab996/lowcode-engine'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import type {
   CustomView,
   DynamicProps,
@@ -17,11 +18,7 @@ import type {
   SettingField,
   TitleContent,
 } from '@cdlab996/lowcode-types'
-import {
-  isDynamicSetter,
-  isJSExpression,
-  isSetterConfig,
-} from '@cdlab996/lowcode-utils'
+import { isDynamicSetter, isSetterConfig } from '@cdlab996/lowcode-utils'
 import { Dropdown } from 'antd'
 import type { ReactNode } from 'react'
 import React, { Component } from 'react'

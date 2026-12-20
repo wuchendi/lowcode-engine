@@ -1,5 +1,5 @@
+import { isJSExpression, isJSFunction } from '@cdlab996/lowcode-protocol'
 import type { RootSchema } from '../script'
-import { isJSExpression, isJSFunction } from '../value'
 
 /** Indents the lines after the first by `indent`, keeping their nesting. */
 function reindent(code: string, indent: string) {

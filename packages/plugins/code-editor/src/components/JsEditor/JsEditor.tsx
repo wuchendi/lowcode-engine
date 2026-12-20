@@ -3,6 +3,7 @@ import type {
   IEditorInstance,
   Monaco,
 } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
+import { isFunction } from '@cdlab996/lowcode-protocol'
 import type { editor as Editor } from 'monaco-editor'
 import type { MutableRefObject } from 'react'
 import React, {
@@ -13,7 +14,6 @@ import React, {
   useState,
 } from 'react'
 import type { Framework } from '../../frameworks'
-import { isFunction } from '../../utils'
 
 export interface JsEditorProps {
   jsCode: string

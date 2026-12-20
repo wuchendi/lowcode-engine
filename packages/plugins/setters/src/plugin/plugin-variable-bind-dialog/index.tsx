@@ -8,8 +8,8 @@ import type { Engine } from '@cdlab996/lowcode-engine'
 import { EngineContext } from '@cdlab996/lowcode-engine'
 import MonacoEditor from '@cdlab996/lowcode-plugin-base-monaco-editor'
 import type { IEditorInstance } from '@cdlab996/lowcode-plugin-base-monaco-editor/helper'
-import type { SettingField } from '@cdlab996/lowcode-types'
-import { isJSExpression } from '@cdlab996/lowcode-utils'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
+import type { CompositeValue, SettingField } from '@cdlab996/lowcode-types'
 import type { TreeProps } from 'antd'
 import {
   Button,
@@ -347,7 +347,8 @@ export default class VariableBindDialog extends Component<
     const { field } = this.state
     if (!field) return
     const fieldValue = field.getValue()
-    if (isJSExpression(fieldValue)) field.setValue(fieldValue.mock)
+    if (isJSExpression(fieldValue))
+      field.setValue(fieldValue.mock as CompositeValue)
     this.closeDialog()
   }
 

@@ -1,5 +1,6 @@
 import type { IEventBus } from '@cdlab996/lowcode-engine-core'
 import { createModuleEventBus } from '@cdlab996/lowcode-engine-core'
+import { isJSExpression } from '@cdlab996/lowcode-protocol'
 import type {
   FieldExtraProps,
   Setters,
@@ -7,11 +8,7 @@ import type {
   SetValueOptions,
 } from '@cdlab996/lowcode-types'
 import { GlobalEvent } from '@cdlab996/lowcode-types'
-import {
-  isJSExpression,
-  isSettingField,
-  uniqueId,
-} from '@cdlab996/lowcode-utils'
+import { isSettingField, uniqueId } from '@cdlab996/lowcode-utils'
 import { shallowRef } from '@vue/reactivity'
 import type { IComponentMeta } from '../../component-meta'
 import type { INode } from '../../document'

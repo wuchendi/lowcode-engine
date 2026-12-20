@@ -1,6 +1,6 @@
+import { isI18nData } from '@cdlab996/lowcode-protocol'
 import { observer } from '@cdlab996/lowcode-shared/react'
 import type { I18nData } from '@cdlab996/lowcode-types'
-import { isI18nData } from '@cdlab996/lowcode-utils'
 import { IntlMessageFormat } from 'intl-messageformat'
 import type { ReactNode } from 'react'
 import { Component, createElement } from 'react'
@@ -63,7 +63,10 @@ export function shallowIntl(data: any): any {
   return maps
 }
 
-export function intlNode(data: any, params?: object): ReactNode {
+export function intlNode(
+  data: I18nData | ReactNode,
+  params?: object,
+): ReactNode {
   if (isI18nData(data)) {
     if (data.intlNode) {
       return data.intlNode

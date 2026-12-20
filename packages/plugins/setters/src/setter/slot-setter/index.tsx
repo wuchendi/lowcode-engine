@@ -1,7 +1,7 @@
 import { CloseOutlined } from '@ant-design/icons'
 import { defineSetter } from '@cdlab996/lowcode-engine'
+import { isJSSlot } from '@cdlab996/lowcode-protocol'
 import type { JSSlot, SetterProps } from '@cdlab996/lowcode-types'
-import { isJSSlot } from '@cdlab996/lowcode-utils'
 import { Button, Input, Select, Space, Switch } from 'antd'
 import React, { Component } from 'react'
 import './index.css'
@@ -181,7 +181,9 @@ export default defineSetter({
   valueTypes: ['JSSlot'],
   accepts: isJSSlot,
   initialValue: (_field, value): SlotValue =>
-    isJSSlot(value) ? value : { type: 'JSSlot', value: value as never },
+    isJSSlot(value)
+      ? (value as JSSlot)
+      : { type: 'JSSlot', value: value as never },
   recommend: true,
   component: SlotSetter,
 })

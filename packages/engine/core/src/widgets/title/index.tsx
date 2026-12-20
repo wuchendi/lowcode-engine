@@ -1,10 +1,11 @@
+import { isI18nData } from '@cdlab996/lowcode-protocol'
 import type {
   I18nData,
   TipConfig,
   TitleConfig,
   TitleProps,
 } from '@cdlab996/lowcode-types'
-import { createIcon, isI18nData, isTitleConfig } from '@cdlab996/lowcode-utils'
+import { createIcon, isTitleConfig } from '@cdlab996/lowcode-utils'
 import { Tooltip } from 'antd'
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
