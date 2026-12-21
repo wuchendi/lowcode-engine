@@ -226,6 +226,41 @@ test.describe('workbench layout at 900x768', () => {
   })
 })
 
+test('titled panels cover the settings and open below the canvas', async ({
+  page,
+  runtime,
+}) => {
+  await openDesigner(page, runtime)
+  await page.evaluate(() => {
+    const { workbench } = window.lowcodeEngine
+    for (const area of ['right', 'bottom']) {
+      workbench
+        .add({
+          type: 'panel',
+          area,
+          name: `${area}Panel`,
+          title: `${area} title`,
+          content: () => `${area} content`,
+        })
+        .show()
+    }
+  })
+  // Clicking checks that nothing lies over the text and that it is in view
+  await page.getByText('right title', { exact: true }).click()
+  await page.getByText('right content', { exact: true }).click()
+  await page.getByText('bottom title', { exact: true }).click()
+  await page.getByText('bottom content', { exact: true }).click()
+
+  const right = await page.locator('.lc-right-area').boundingBox()
+  const panel = page.locator('.lc-right-area > .lc-titled-panel')
+  expect(await panel.boundingBox()).toEqual(right)
+  const bottom = (await page.locator('.lc-bottom-area').boundingBox())!
+  expect(bottom.height).toBeGreaterThan(200)
+  expect(bottom.y + bottom.height).toBeLessThanOrEqual(900)
+  const canvas = (await page.locator('.lc-main-area').boundingBox())!
+  expect(canvas.y + canvas.height).toBeLessThanOrEqual(bottom.y + 0.5)
+})
+
 test('the top bar shows the width of the canvas as it changes', async ({
   page,
   runtime,

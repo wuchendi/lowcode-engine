@@ -491,7 +491,7 @@ body {
   background-color: var(--color-background);
 }
 .lc-workbench .lc-workbench-body .lc-workbench-center .lc-bottom-area {
-  height: var(--bottom-area-height);
+  height: var(--bottom-area-height, 240px);
   background-color: var(--color-pane-background);
   display: none;
 }
@@ -511,7 +511,8 @@ body {
   display: none;
   position: relative;
 }
-.lc-workbench .lc-workbench-body .lc-right-area > .lc-panel {
+.lc-workbench .lc-workbench-body .lc-right-area > .lc-panel,
+.lc-workbench .lc-workbench-body .lc-right-area > .lc-titled-panel {
   position: absolute;
   background-color: var(
     --color-right-area-background,
