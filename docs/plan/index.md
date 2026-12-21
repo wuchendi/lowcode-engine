@@ -79,3 +79,4 @@ Each plan is a single line linking to its detail file. All detailed information 
 - [x] [**20261215-0531-v4-canvas-workbench 4.0 phase 5: canvas protocol, host split, workbench**](20261215-0531-v4-canvas-workbench.md) `2026-12-15`
 - [x] [**20261215-0928-v4-plugin-api 4.0 phase 6: plugin and setter interfaces, migration guide, release**](20261215-0928-v4-plugin-api.md) `2026-12-15`
 - [-] [**20261221-0714-docs-site Documentation site for 4.x**](20261221-0714-docs-site.md) `2026-12-21`
+- [ ] [**20261221-1010-page-protocol-2 Protocol 2: the page code is the source of the page logic**](20261221-1010-page-protocol-2.md) `2026-12-21`
