@@ -1,4 +1,9 @@
-# Migrating from 3.x to 4.0
+# Migrating to 4
+
+From 3.x to 4.0: everything up to [From 4.0 to 4.1](#from-40-to-41). 4.1
+removes exports of the engine's inner packages; code that uses the engine
+through `@cdlab996/lowcode-engine` and the plugin context needs no change for
+it.
 
 4.0 has no compatibility layer: the page that starts the designer, plugins,
 setters, previews and simulator bundles have to be changed. Material metas and
@@ -25,27 +30,6 @@ the code of Vue pages: see [Schemas and page code](#schemas-and-page-code).
 | `setNativeSelection`, `cursor`                   | `setNativeSelection`, `setDragCursor` of `lowcode-shared/canvas` |
 | the context menu functions                       | `ContextMenu`, `openContextMenu` of `@cdlab996/lowcode-engine`   |
 | `isPluginEventName`, `cloneEnumerableProperty`   | gone                                                             |
-
-### Exports removed from `@cdlab996/lowcode-utils`
-
-The schema guards have one copy, in `@cdlab996/lowcode-protocol`; they take
-`unknown` and narrow to the schema types of that package. What nothing used is
-gone:
-
-| 3.x, from `@cdlab996/lowcode-utils`                                  | 4.0                                               |
-| -------------------------------------------------------------------- | ------------------------------------------------- |
-| `isJSExpression`, `isJSFunction`, `isJSSlot`, `isI18nData`,          | from `@cdlab996/lowcode-protocol`                 |
-| `isDOMText`, `isNodeSchema`                                          |                                                   |
-| `isInnerJsFunction`                                                  | gone: `isJSFunction` covers `extType: 'function'` |
-| `isI18NObject`                                                       | `isI18nData` of `@cdlab996/lowcode-protocol`      |
-| `isBasicPropType`, `isRequiredPropType`, `isComponentSchema`,        | gone                                              |
-| `isLowcodeProjectSchema`, `isLocationData`                           |                                                   |
-| `AppHelper`, `findDOMNode`, `setPrototypeOf`                         | gone                                              |
-| `waitForThing`, `arrShallowEquals`, `executePendingFn`, `invariant`, | gone                                              |
-| `isUseI18NSetter`, `convertToI18NObject`                             |                                                   |
-
-The code generator reads `{ type: 'JSExpression', extType: 'function' }` as a
-function, like the renderers.
 
 ## Creating the engine
 
@@ -388,17 +372,16 @@ engine: another copy of `@vue/reactivity` does not see its models.
 What they had are exports of `@cdlab996/lowcode-engine`, or come from where
 they are made:
 
-| 3.x                                                                                  | 4.0                                               |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------- |
-| `common.utils.createIntl`, `intl`, `getLocale`, `setLocale`, `onChangeLocale`        | exports of the same names                         |
-| `common.utils.executeTransaction(fn)`                                                | `project.transaction(fn)`                         |
-| `common.utils.isNodeSchema`                                                          | from `@cdlab996/lowcode-protocol`                 |
-| `common.utils.isFormEvent`, `getNodeSchemaById`                                      | from `@cdlab996/lowcode-utils`                    |
-| `common.utils.getConvertedExtraKey`, `getOriginalExtraKey`                           | gone: `node.getExtraProp` takes the plain name    |
-| `commonUI.Title`, `HelpTip`, `ContextMenu`, `PopupContext`, `createSettingFieldView` | exports of the same names                         |
-| `commonUI.ContextMenu.create(menus, event)`                                          | `openContextMenu(menus, event)`                   |
-| `commonUI.Icon`                                                                      | `createIcon(icon)` from `@cdlab996/lowcode-utils` |
-| `commonUI.Button` and the other antd components                                      | from `antd`                                       |
+| 3.x                                                                                  | 4.0                                                                                    |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `common.utils.createIntl`, `intl`, `getLocale`, `setLocale`, `onChangeLocale`        | exports of the same names                                                              |
+| `common.utils.executeTransaction(fn)`                                                | `project.transaction(fn)`                                                              |
+| `common.utils.isNodeSchema`, `isFormEvent`, `getNodeSchemaById`                      | from `@cdlab996/lowcode-utils` (4.1: `isNodeSchema` from `@cdlab996/lowcode-protocol`) |
+| `common.utils.getConvertedExtraKey`, `getOriginalExtraKey`                           | gone: `node.getExtraProp` takes the plain name                                         |
+| `commonUI.Title`, `HelpTip`, `ContextMenu`, `PopupContext`, `createSettingFieldView` | exports of the same names                                                              |
+| `commonUI.ContextMenu.create(menus, event)`                                          | `openContextMenu(menus, event)`                                                        |
+| `commonUI.Icon`                                                                      | `createIcon(icon)` from `@cdlab996/lowcode-utils`                                      |
+| `commonUI.Button` and the other antd components                                      | from `antd`                                                                            |
 
 `ContextMenu` opens whatever `enableContextMenu` is: the option is about the
 menu of the canvas.
@@ -424,19 +407,6 @@ Each did the same as another one, or only made sense inside the engine.
 | `document.getComponentsMap()`                                  | `project.exportSchema(stage).componentsMap`       |
 | `componentMeta.setNpm`, `isMinimalRenderUnit`                  | gone: they come from the metadata                 |
 | `modalNodesManager.setNodes()`                                 | gone: the engine keeps the list up to date        |
-
-The node of `@cdlab996/lowcode-designer` (the model behind `DocumentNode`)
-has no accessor methods beside its getters:
-
-| 3.x                       | 4.0                      |
-| ------------------------- | ------------------------ |
-| `node.getChildren()`      | `node.children`          |
-| `node.getComponentName()` | `node.componentName`     |
-| `node.getParent()`        | `node.parent`            |
-| `node.getId()`            | `node.id`                |
-| `node.getIndex()`         | `node.index`             |
-| `node.getRoot()`          | `node.document.rootNode` |
-| `node.getProps()`         | `node.props`             |
 
 ## Previews and renderers
 
@@ -560,10 +530,49 @@ node rename-types-4.0.mjs src
 Where a file has something else by the new name, it imports the type as
 `Public<name>`.
 
+## From 4.0 to 4.1
+
+4.1 removes what the engine itself did not use or had twice. The public API
+(`@cdlab996/lowcode-engine`, the plugin context, the renderers, the code
+generator) is the same as in 4.0.
+
+### Schema guards
+
+The schema guards have one copy, in `@cdlab996/lowcode-protocol`; they take
+`unknown` and narrow to the schema types of that package.
+
+| 4.0, from `@cdlab996/lowcode-utils`                         | 4.1                                               |
+| ----------------------------------------------------------- | ------------------------------------------------- |
+| `isJSExpression`, `isJSFunction`, `isJSSlot`, `isI18nData`, | from `@cdlab996/lowcode-protocol`                 |
+| `isDOMText`, `isNodeSchema`                                 |                                                   |
+| `isInnerJsFunction`                                         | gone: `isJSFunction` covers `extType: 'function'` |
+| `isI18NObject`                                              | `isI18nData` of `@cdlab996/lowcode-protocol`      |
+
+The code generator reads `{ type: 'JSExpression', extType: 'function' }` as a
+function, like the renderers.
+
+### The node of the designer
+
+The node of `@cdlab996/lowcode-designer` (the model behind `DocumentNode`)
+has no accessor methods beside its getters. `DocumentNode`, which plugins
+get, never had them.
+
+| 4.0                       | 4.1                      |
+| ------------------------- | ------------------------ |
+| `node.getChildren()`      | `node.children`          |
+| `node.getComponentName()` | `node.componentName`     |
+| `node.getParent()`        | `node.parent`            |
+| `node.getId()`            | `node.id`                |
+| `node.getIndex()`         | `node.index`             |
+| `node.getRoot()`          | `node.document.rootNode` |
+| `node.getProps()`         | `node.props`             |
+
+### Alias interfaces
+
 The engine models have no interface that only repeats a class or a public
 type. Use the class, as a type (`import type`), or the public type:
 
-| 3.x                                            | 4.0                                                                   |
+| 4.0                                            | 4.1                                                                   |
 | ---------------------------------------------- | --------------------------------------------------------------------- |
 | `IDesigner`, `IDocumentModel`, `IDragon`       | `Designer`, `DocumentModel`, `Dragon`                                 |
 | `IBaseNode`                                    | `Node`                                                                |
@@ -580,12 +589,15 @@ All but the last row were exports of `@cdlab996/lowcode-designer`. `INode`
 and the interfaces with members of their own (`IProject`, `IProp`,
 `ISelection`, `IHistory`, ...) stay.
 
-## Exports without users
+### Exports without users
 
 Nothing in the engine used them, so they are gone without a replacement.
 
 | Package                         | Gone                                                                                                                                   |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `@cdlab996/lowcode-utils`       | `isBasicPropType`, `isRequiredPropType`, `isComponentSchema`, `isLowcodeProjectSchema`, `isLocationData`                               |
+| `@cdlab996/lowcode-utils`       | `AppHelper`, `findDOMNode`, `setPrototypeOf`                                                                                           |
+| `@cdlab996/lowcode-utils`       | `waitForThing`, `arrShallowEquals`, `executePendingFn`, `invariant`, `isUseI18NSetter`, `convertToI18NObject`                          |
 | `@cdlab996/lowcode-engine-core` | `serialize`, `buildUrl`, `get`, `post`, `request`, `IHotKey`                                                                           |
 | `@cdlab996/lowcode-engine-core` | `setGlobalEventFlag`, `switchGlobalEventOn`, `switchGlobalEventOff`, `isGlobalEventOn`, `runWithGlobalEventOff`, `wrapWithEventSwitch` |
 | `@cdlab996/lowcode-types`       | `PackageJSON`, `ResultDir`, `ResultFile`, `ActivityType`, `EventNames`, `NodeDataType`                                                 |
@@ -597,4 +609,9 @@ For requests there are `request`, `jsonp` and `buildUrl` of
 `@cdlab996/lowcode-protocol` (`./data-source`); `IHotKey` is the class `Hotkey`.
 The event switch belongs to each document now: a document drops the events
 of its listeners while it imports or restores a schema, and only its own.
-`@cdlab996/lowcode-types` has no `antd` peer dependency any more.
+
+### Dependencies
+
+- `@cdlab996/lowcode-types` has no `antd` peer dependency any more.
+- The peer ranges start at the versions the packages are built with:
+  `antd` ^6.7.4, `vue` ^3.5.48 (Vue 3).

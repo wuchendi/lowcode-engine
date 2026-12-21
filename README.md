@@ -43,7 +43,7 @@ that switches between them.
   2.7, Vue 3, React).
 
 See [docs/architecture.md](./docs/architecture.md); from 3.x, see
-[docs/migration-4.0.md](./docs/migration-4.0.md).
+[docs/migration-4.md](./docs/migration-4.md).
 
 ## Packages
 

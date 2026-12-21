@@ -606,3 +606,12 @@ A dependency no source file imports can still be needed: the declaration of
 `@cdlab996/lowcode-types`. Without the package TypeScript 7.0 wrote `any`
 into the declaration and said nothing; 7.1 reports TS2883. Before removing a
 dependency, read what the package's `dist/*.d.mts` imports.
+
+## 2026-12-21 04:00 [decision]
+
+The migration guide is `docs/migration-4.md` (it was `migration-4.0.md`):
+from 3.x to 4.0 as released, then one section per later 4.x release that
+breaks something ("From 4.0 to 4.1"). A breaking change made after a release
+goes into the section of the next one, not into the part of a version that is
+already published. The link of 4.0.0 (`v4.0.0/docs/migration-4.0.md`) stays
+valid by its tag.
