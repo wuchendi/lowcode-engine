@@ -44,12 +44,7 @@ updates:
       # the antd materials are regenerated from the docs of a new major
       - dependency-name: antd
         update-types: [version-update:semver-major]
-      # Inherited lines of the engine, upgraded with React
-      - dependency-name: mobx
-        update-types: [version-update:semver-major]
-      - dependency-name: mobx-react
-        update-types: [version-update:semver-major]
-      # The engine pins 9, the renderer uses 12: majors are upgraded by hand
+      # A major changes the message syntax it accepts: upgraded by hand
       - dependency-name: intl-messageformat
         update-types: [version-update:semver-major]
       # Pinned: 0.53 changed the AMD build the designer serves and 0.55 moved

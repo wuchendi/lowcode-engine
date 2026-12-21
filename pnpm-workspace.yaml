@@ -17,47 +17,47 @@ overrides:
 catalogs:
   dev:
     "@biomejs/biome": ^2.6.11
-    "@playwright/test": 1.66.0
+    "@playwright/test": 1.66.1
     "@testing-library/dom": ^10.4.2
     "@testing-library/jest-dom": ^8.0.0
     "@testing-library/react": ^16.3.3
     "@tailwindcss/postcss": ^4.3.5
     "@tailwindcss/vite": ^4.3.5
-    "@tsdown/css": ^0.23.10
+    "@tsdown/css": ^0.23.11
     "@types/node": ^26.6.12
     "@vitejs/plugin-react": ^6.3.1
     bumpp: ^12.3.0
-    jsdom: ^31.2.0
+    jsdom: ^31.3.0
     publint: ^0.3.25
     postcss: ^8.5.35
     postcss-import: ^17.0.1
     tailwindcss: ^4.3.5
-    tsdown: ^0.23.10
-    turbo: ^2.11.14
-    typescript: ^7.0.2
-    vite: ^8.4.2
+    tsdown: ^0.23.11
+    turbo: ^2.11.17
+    typescript: ^7.1.2
+    vite: ^8.4.4
     vitest: ^5.1.2
   react:
-    "@types/react": ^19.3.3
+    "@types/react": ^19.3.4
     "@types/react-dom": ^19.3.0
     react: ^19.3.1
     react-dom: ^19.3.1
   # Engine packages
   shared:
     # The engine's reactive layer; pinned with the vue3 catalog's vue
-    "@vue/reactivity": 3.5.47
+    "@vue/reactivity": 3.5.48
     "@types/lodash": ^4.17.28
     "@types/semver": ^7.8.0
     classnames: ^2.5.1
-    intl-messageformat: ^12.2.1
+    intl-messageformat: ^13.0.0
     lodash: ^4.18.1
     semver: ^7.8.6
   renderer:
-    intl-messageformat: ^12.2.1
+    intl-messageformat: ^13.0.0
   # The designer UI (plan 20261203-1300-designer-ui-antd)
   ui:
     "@ant-design/icons": ^6.3.4
-    antd: ^6.7.3
+    antd: ^6.7.4
     dayjs: ^1.11.23
   materials:
     lodash: ^4.17.21
@@ -65,8 +65,8 @@ catalogs:
     vue: 2.7.16
     vue-router: 3.6.5
   vue3:
-    vue: 3.5.47
-    vue-router: 5.7.1
+    vue: 3.5.48
+    vue-router: 5.7.6
 
 allowBuilds:
   "@parcel/watcher": true
@@ -78,16 +78,3 @@ allowBuilds:
   skills: false
   swiper: true
   tsdown: false
-
-minimumReleaseAgeExclude:
-  - "@biomejs/biome@2.6.11"
-  - "@biomejs/cli-android-arm64@2.6.11"
-  - "@biomejs/cli-android-x64@2.6.11"
-  - "@biomejs/cli-darwin-arm64@2.6.11"
-  - "@biomejs/cli-darwin-x64@2.6.11"
-  - "@biomejs/cli-linux-arm64-musl@2.6.11"
-  - "@biomejs/cli-linux-arm64@2.6.11"
-  - "@biomejs/cli-linux-x64-musl@2.6.11"
-  - "@biomejs/cli-linux-x64@2.6.11"
-  - "@biomejs/cli-win32-arm64@2.6.11"
-  - "@biomejs/cli-win32-x64@2.6.11"

@@ -58,7 +58,7 @@ describe('generateProject (Vue 3)', async () => {
     // Vue and the router at the versions the materials target
     expect(pkg.dependencies).toMatchObject({
       vant: '^4.8.10',
-      vue: '3.5.47',
+      vue: '3.5.48',
       'vue-router': '5.6.1',
     })
     expect(pkg.devDependencies).toHaveProperty('@vitejs/plugin-vue')

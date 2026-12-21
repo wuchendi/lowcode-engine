@@ -10,7 +10,7 @@ import { toCode } from './value'
  * to install.
  */
 export const VERSIONS = {
-  vue3: '3.5.47',
+  vue3: '3.5.48',
   vue2: '2.7.16',
   router3: '3.6.5',
   router5: '5.6.1',

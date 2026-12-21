@@ -60,7 +60,7 @@
     "@ant-design/icons": "^6.3.4",
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
-    "antd": "^6.7.3",
+    "antd": "^6.7.4",
     "react": "^19.3.1"
   },
   "publishConfig": {

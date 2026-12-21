@@ -1,6 +1,6 @@
 # lowcode-engine - Task List
 
-> Updated: 2026-12-20
+> Updated: 2026-12-21
 
 ## Usage
 
@@ -117,3 +117,4 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261215-0928-v4-plugin-api 4.0 phase 6: plugin and setter interfaces, migration guide, release**](20261215-0928-v4-plugin-api.md) `P1`
 - [x] [**20261216-0830-v4-review-fixes 4.0: fix the defects found by the review**](20261216-0830-v4-review-fixes.md) `P0`
 - [x] [**20261220-1130-v4-cleanup 4.0 cleanup: findings of the audit after 4.0**](20261220-1130-v4-cleanup.md) `P1`
+- [x] [**20261221-0200-deps-latest Every dependency on its latest version**](20261221-0200-deps-latest.md) `P2`

@@ -591,3 +591,18 @@ an engine type that should be narrowed by it has to extend that type
 (`I18nData` of `@cdlab996/lowcode-types` does). `scripts/materials/generate.cjs`
 runs on `require`, so what other files share with it lives in its own module
 (`native-attrs.cjs`).
+
+## 2026-12-21 03:00 [progress]
+
+Dependencies on their latest releases (TypeScript 7.1.2, vite 8.4.4, antd
+6.7.4, element-plus 2.14.10, vue 3.5.48, vue-router 5.7.6,
+intl-messageformat 13, short-uuid 7, Playwright 1.66.1, pnpm 12.30.1). Kept
+on purpose: the Vue 2 line, monaco-editor, TypeScript 5.9 in the templates.
+
+## 2026-12-21 03:00 [pitfall]
+
+A dependency no source file imports can still be needed: the declaration of
+`export default definePlugin(...)` names `Plugin` of
+`@cdlab996/lowcode-types`. Without the package TypeScript 7.0 wrote `any`
+into the declaration and said nothing; 7.1 reports TS2883. Before removing a
+dependency, read what the package's `dist/*.d.mts` imports.

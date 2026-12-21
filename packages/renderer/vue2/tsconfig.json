@@ -3,6 +3,9 @@
   "compilerOptions": {
     // The core's tests use Node (fs, path, process)
     "types": ["node"],
+    // A check only: the core's sources are read with this version's typings,
+    // which no declaration of the core could name (TS2883 since TypeScript 7.1)
+    "declaration": false,
     // The module mapping of the vue2 test project (vitest.config.ts): the core
     // is checked against this version's typings
     "paths": {
