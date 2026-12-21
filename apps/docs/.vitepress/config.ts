@@ -4,6 +4,17 @@ import { defineConfig } from 'vitepress'
 import reference from '../reference/typedoc-sidebar.json' with { type: 'json' }
 import { sections } from './sections.ts'
 
+/** The pages of a module of the reference, without the level of their kinds. */
+function group(name: string): DefaultTheme.SidebarItem {
+  const module = (reference as DefaultTheme.SidebarItem[]).find(
+    (item) => item.text === name,
+  )
+  return {
+    collapsed: name !== 'api',
+    items: module?.items?.flatMap((kind) => kind.items ?? []),
+  }
+}
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'LowCode Engine',
@@ -17,7 +28,11 @@ export default defineConfig({
       { text: '设计器', link: 'https://lowcode-engine.pages.dev/' },
     ],
     sidebar: {
-      '/reference/': reference as DefaultTheme.SidebarItem[],
+      '/reference/': [
+        { text: '接口', ...group('api') },
+        { text: '模型', ...group('model') },
+        { text: '类型', ...group('type') },
+      ],
       '/': sections,
     },
     outline: { level: [2, 3], label: '本页内容' },
@@ -35,6 +50,17 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        miniSearch: {
+          options: {
+            // The default splits at spaces, which Chinese has none of
+            tokenize: (text) =>
+              Array.from(
+                new Intl.Segmenter('zh', { granularity: 'word' }).segment(text),
+              )
+                .filter(({ isWordLike }) => isWordLike)
+                .map(({ segment }) => segment),
+          },
+        },
         translations: {
           button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
           modal: {

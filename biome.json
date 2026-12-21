@@ -79,7 +79,14 @@
     }
   ],
   "files": {
-    "includes": ["**", "!**/dist", "!**/build", "!apps/*/public", "!tmp"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/build",
+      "!apps/*/public",
+      "!apps/docs/index.md",
+      "!tmp"
+    ]
   },
   "css": {
     "parser": {
