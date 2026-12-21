@@ -15,9 +15,9 @@ The designer itself is a React 19 app and is the same for all: the parameter
 picks the renderer and simulator bundles (`/runtime/{vue2,vue3,react}/`),
 the materials, the sample project, the storage keys, the source panel
 syntax and the code generation target (`src/runtime.ts`, `src/project.ts`,
-`src/plugins/registry.ts`). Vue-only: the `v-loading` setting and the help
-button of the left bar, which opens the
-[usage guide](https://wcd.pages.dev/posts/lowcode-engine-vue-guide/)
+`src/plugins/registry.ts`). Vue-only: the `v-loading` setting. The help
+button of the left bar opens the
+[documentation](https://lowcode-engine-docs.pages.dev/guide/overview)
 (Chinese).
 
 ## Run, build, preview
