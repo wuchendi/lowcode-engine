@@ -28,4 +28,28 @@ export const sections = [
       { text: '设置器', link: '/extend/setters' },
     ],
   },
+  {
+    text: '物料',
+    items: [
+      { text: '第一个物料', link: '/materials/first-material' },
+      { text: '组件描述', link: '/materials/meta' },
+      { text: '资产包', link: '/materials/assets' },
+      { text: '构建器', link: '/materials/builder' },
+    ],
+  },
+  {
+    text: '运行',
+    items: [
+      { text: '项目存储', link: '/run/project' },
+      { text: '预览和渲染', link: '/run/render' },
+      { text: '出码', link: '/run/codegen' },
+    ],
+  },
+  {
+    text: '迁移',
+    items: [
+      { text: '从官方 1.x', link: '/migration/from-1x' },
+      { text: '从 3.x', link: '/migration/from-3x' },
+    ],
+  },
 ]
