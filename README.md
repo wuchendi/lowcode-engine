@@ -5,11 +5,12 @@ designer plugins, canvas renderers for **React** and for **Vue 2.7 / Vue 3**,
 component materials, a code generator for all three, and one designer app
 that switches between them.
 
-- Designer: <https://lowcode-engine.pages.dev/> (React) ·
-  <https://lowcode-engine.pages.dev/?runtime=vue3> (Vue 3) ·
-  <https://lowcode-engine.pages.dev/?runtime=vue2> (Vue 2.7)
-- Usage guide of the Vue designer (Chinese): <https://wcd.pages.dev/posts/lowcode-engine-vue-guide/>
-- Write-up of the Vue rebuild (Chinese): <https://wcd.pages.dev/posts/lowcode-engine-vue/>
+- Designer:
+  - React: https://lowcode-engine.pages.dev/
+  - Vue 3: https://lowcode-engine.pages.dev/?runtime=vue3
+  - Vue 2.7: https://lowcode-engine.pages.dev/?runtime=vue2
+- Documentation (Chinese): <https://lowcode-engine-docs.pages.dev/>
+- Write-up of 4.0 (Chinese): <https://wcd.pages.dev/posts/lowcode-engine-4/>
 
 ![The designer: components pane, canvas and settings pane](./docs/assets/designer.png)
 
@@ -43,7 +44,8 @@ that switches between them.
   2.7, Vue 3, React).
 
 See [docs/architecture.md](./docs/architecture.md); from 3.x, see
-[docs/migration-4.md](./docs/migration-4.md).
+[docs/migration-4.md](./docs/migration-4.md), or its
+[summary in Chinese](https://lowcode-engine-docs.pages.dev/migration/from-3x).
 
 ## Packages
 
