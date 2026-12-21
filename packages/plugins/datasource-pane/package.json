@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-plugin-datasource-pane",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "LowCode Engine designer plugin: the data source pane (create, edit, import and export data sources).",
   "keywords": [
     "lowcode",

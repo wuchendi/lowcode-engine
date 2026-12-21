@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-shared",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Shared foundation of the LowCode Engine: the reactive layer and its React bindings, the services and the canvas protocol.",
   "keywords": [
     "lowcode",

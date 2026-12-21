@@ -1,6 +1,6 @@
 {
   "name": "@cdlab996/lowcode-engine-core",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Services of the LowCode Engine: config, events, hotkeys, commands, setters, plugins, intl and shared widgets.",
   "keywords": [
     "lowcode",
