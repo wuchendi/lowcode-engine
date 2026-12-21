@@ -69,6 +69,15 @@ const designer = {
   },
 }
 
+/** The samples of the documentation. */
+const docs = {
+  test: {
+    name: 'docs',
+    environment: 'node',
+    include: ['apps/docs/tests/**/*.test.ts'],
+  },
+}
+
 /** Material metas checked against their component libraries. */
 const materials = {
   test: {
@@ -199,6 +208,7 @@ export default defineConfig({
       project('vue3'),
       plugins,
       designer,
+      docs,
       materials,
       tools,
       repo,

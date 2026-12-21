@@ -198,3 +198,7 @@ tmp
 # Playwright
 test-results/
 playwright-report/
+
+# Documentation site: generated reference and VitePress cache
+apps/docs/reference/
+apps/docs/.vitepress/cache/

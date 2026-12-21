@@ -1,0 +1,30 @@
+{
+  "name": "my-designer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch --mode development",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@cdlab996/lowcode-engine": "^4.1.0",
+    "@cdlab996/lowcode-materials-antd": "^4.1.0",
+    "@cdlab996/lowcode-plugin-components-pane": "^4.1.0",
+    "@cdlab996/lowcode-plugin-essentials": "^4.1.0",
+    "@cdlab996/lowcode-react": "^4.1.0",
+    "@cdlab996/lowcode-setters": "^4.1.0",
+    "antd": "^6.7.4",
+    "dayjs": "^1.11.23",
+    "lodash": "^4.18.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cdlab996/lowcode-material-builder": "^4.1.0",
+    "@cdlab996/lowcode-types": "^4.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

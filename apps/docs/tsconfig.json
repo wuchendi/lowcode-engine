@@ -1,0 +1,17 @@
+{
+  "extends": "@cdlab996/lowcode-tsconfig/base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "noUncheckedSideEffectImports": false,
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "./.vitepress/*.ts",
+    "./snippets/**/*.ts",
+    "./snippets/**/*.tsx",
+    "./tests",
+    "../../packages/plugins/code-editor/src/shims.d.ts"
+  ]
+}

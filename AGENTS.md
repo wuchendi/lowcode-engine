@@ -18,6 +18,8 @@ work on them.
 - Code, comments, docs and commit messages are in English. User-facing texts
   live in locale files (`locale/zh-CN.json` and `locale/en-US.json`, kept in
   sync; checked by `apps/designer/tests/locale.test.ts`).
+- The pages of the documentation site (`apps/docs`) and the comments of its
+  samples are in Chinese.
 - Conventional Commits (`feat(renderer): ...`, `fix(designer): ...`).
   Breaking changes are allowed (product-development stage): redesign freely,
   no compatibility shims, but mark them (`!`, `BREAKING CHANGE:`).
@@ -42,6 +44,7 @@ packages/
   style/        shared Tailwind entry (private)
   tsconfig/     shared tsconfig presets (private)
 apps/designer/  the designer, `?runtime=vue2|vue3|react`
+apps/docs/      the documentation site (VitePress); `snippets/` holds its samples
 e2e/            Playwright checks of the designer build
 scripts/        clean.sh, materials/ (meta generator), vite/designer.ts
 docs/           architecture, design notes, audits, tasks and plans
@@ -58,6 +61,7 @@ pnpm test               # Vitest: engine-* projects (engine packages, React rend
                         # protocol, shared, renderer-core, vue2, vue3, plugins, designer,
                         # materials, tools
 pnpm build:designer     # apps/designer/dist
+pnpm build:docs         # apps/docs/.vitepress/dist
 pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL),
                         # every runtime; --project=vue2|vue3|react for one
 pnpm check:publint      # packed manifests
@@ -218,6 +222,20 @@ playwright install chromium`, or the
   installs, builds and runs the generated project of the sample and the
   preset blocks. What else its page gets goes into `ADDITIONS`
   (`e2e/codegen-app.ts`), with its checks.
+
+### Documentation (`apps/docs`)
+
+- A change of the public API, the page code, the metas or the CLI options
+  changes the page about it too.
+- Samples are files in `snippets/`, included with `<<<`: type-checked by
+  `pnpm lint:type`, page code run through the source panel's readers by the
+  `docs` tests. Do not write longer samples into a page.
+- `reference/` is generated from `packages/engine/types` (`pnpm -C apps/docs
+  reference`) and not committed. TypeDoc does not support TypeScript 7: the
+  package has its own TypeScript 6.
+- `snippets/quick-start` is a whole project on the published packages. Vite's
+  dev server does not work with `globals()` for a project's own sources, so
+  it builds in watch mode, as `pnpm dev` does.
 
 ### Designer (`apps/designer`)
 

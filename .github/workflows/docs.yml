@@ -1,0 +1,73 @@
+name: Docs
+
+# Builds the documentation site (apps/docs) for changes that affect it, and
+# deploys it to Cloudflare Pages: with every release, so that it describes the
+# published version, or manually (Actions -> Docs -> Run workflow).
+#
+# Setup: the secrets of deploy.yml, and the optional variable
+# CLOUDFLARE_DOCS_PROJECT (default "lowcode-engine-docs").
+
+on:
+  pull_request:
+    paths:
+      - apps/docs/**
+      - packages/engine/types/**
+      - .github/workflows/docs.yml
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Documentation site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROJECT: ${{ vars.CLOUDFLARE_DOCS_PROJECT || 'lowcode-engine-docs' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # The site reads the sources: no package has to be built
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # Fails on dead links
+      - name: Build
+        run: pnpm build:docs
+
+      # Fails when the project exists already: then the deploy goes on
+      - name: Create the Pages project if missing
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          pnpm dlx wrangler@4 pages project create "$PROJECT"
+          --production-branch main || true
+
+      # A tag has no branch of its own: a release is the production site
+      - name: Deploy
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.ref_type == 'tag' && 'main' || github.ref_name }}
+        run: >-
+          pnpm dlx wrangler@4 pages deploy apps/docs/.vitepress/dist
+          --project-name "$PROJECT"
+          --branch "$BRANCH"
+          --commit-hash "$GITHUB_SHA"
