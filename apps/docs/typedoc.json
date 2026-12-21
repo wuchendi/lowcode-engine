@@ -1,0 +1,18 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "plugin": ["typedoc-plugin-markdown", "typedoc-vitepress-theme"],
+  "tsconfig": "../../packages/engine/types/tsconfig.json",
+  "entryPoints": [
+    "../../packages/engine/types/src/shell/api/index.ts",
+    "../../packages/engine/types/src/shell/model/index.ts",
+    "../../packages/engine/types/src/shell/type/index.ts"
+  ],
+  "out": "./reference",
+  "docsRoot": ".",
+  "readme": "none",
+  "skipErrorChecking": true,
+  "disableSources": true,
+  "hideBreadcrumbs": true,
+  "hidePageHeader": true,
+  "logLevel": "Error"
+}
