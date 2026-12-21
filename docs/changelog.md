@@ -742,3 +742,9 @@ Documentation site: descriptions, canonical addresses, link cards, a sitemap
 and `robots.txt` for `lowcode-engine-docs.pages.dev` (`.vitepress/seo.ts`),
 images that zoom, the date of the last commit on each page (`docs.yml` fetches
 the whole history for it) and a footer.
+
+## 2026-12-21 11:30 [progress]
+
+The help button and the callback options of a JSONP data source are there for
+every canvas; both were Vue only without a reason. The help button and the
+READMEs link to the documentation site.

@@ -2,7 +2,6 @@ import {
   clearPage,
   collectErrors,
   expect,
-  isVue,
   openDesigner,
   showPanel,
   test,
@@ -22,10 +21,9 @@ test('creates a data source in the data source pane', async ({
 
   const detail = page.locator('.lowcode-plugin-datasource-pane-detail')
   await expect(detail).toContainText('创建数据源 jsonp')
-  // the jsonp type of the Vue runtimes adds its own options to the base form
-  if (isVue(runtime)) {
-    await expect(detail.getByLabel('回调参数名')).toBeVisible()
-  }
+  // the jsonp type adds its own options to the base form
+  await expect(detail.getByLabel('回调参数名')).toBeVisible()
+  await expect(detail.getByLabel('回调函数名')).toBeVisible()
   await detail.getByLabel('数据源 ID').fill('users')
   await detail.getByLabel('请求地址').fill('/api/users')
   // no request from the canvas
@@ -78,6 +76,20 @@ test('creates a data source in the data source pane', async ({
   await detail.getByRole('button', { name: '创建' }).click()
   await expect(detail).toContainText('该数据源已存在')
   expect(errors).toEqual([])
+})
+
+test('the help button opens the documentation', async ({ page, runtime }) => {
+  await openDesigner(page, runtime)
+  await page.evaluate(() => {
+    window.open = (url) => {
+      document.title = String(url)
+      return null
+    }
+  })
+  await page.locator('.lc-left-area .anticon-question-circle').click()
+  await expect(page).toHaveTitle(
+    'https://lowcode-engine-docs.pages.dev/guide/overview',
+  )
 })
 
 test('resets the exported data sources, not another editor', async ({

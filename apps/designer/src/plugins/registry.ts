@@ -29,30 +29,28 @@ import RuntimeSwitch from './runtime-switch'
 const dataSourcePane = DataSourcePanePlugin.with({
   dataSourceTypes: [
     { type: 'fetch' },
-    isVue
-      ? {
-          type: 'jsonp',
-          // The JSONP options of the Vue renderer and the generated code
-          schema: {
+    {
+      type: 'jsonp',
+      // The JSONP options of the renderers and the generated code
+      schema: {
+        type: 'object',
+        properties: {
+          options: {
             type: 'object',
             properties: {
-              options: {
-                type: 'object',
-                properties: {
-                  jsonpCallback: {
-                    title: intl('JsonpCallbackParam'),
-                    type: 'string',
-                  },
-                  jsonpCallbackFunction: {
-                    title: intl('JsonpCallbackFunction'),
-                    type: 'string',
-                  },
-                },
+              jsonpCallback: {
+                title: intl('JsonpCallbackParam'),
+                type: 'string',
+              },
+              jsonpCallbackFunction: {
+                title: intl('JsonpCallbackFunction'),
+                type: 'string',
               },
             },
           },
-        }
-      : { type: 'jsonp' },
+        },
+      },
+    },
   ],
 })
 
@@ -96,14 +94,10 @@ export const plugins: Plugin[] = [
   // The schema panel
   SchemaPlugin,
 
-  // The user guide (Vue runtime guide only)
-  ...(isVue
-    ? [
-        ManualPlugin.with({
-          href: 'https://wcd.pages.dev/posts/lowcode-engine-vue-guide/',
-        }),
-      ]
-    : []),
+  // The documentation
+  ManualPlugin.with({
+    href: 'https://lowcode-engine-docs.pages.dev/guide/overview',
+  }),
 
   // Canvas switching
   SimulatorSelectPlugin,
