@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import type { DefaultTheme } from 'vitepress'
 import { defineConfig } from 'vitepress'
 // Written by `pnpm reference`
@@ -5,6 +7,14 @@ import reference from '../reference/typedoc-sidebar.json' with { type: 'json' }
 import { apiTables } from './api-tables.ts'
 import { readApi } from './api-types.ts'
 import { apiSections, sections } from './sections.ts'
+import {
+  DESCRIPTIONS,
+  pageHead,
+  SECTION_TITLES,
+  SITE_NAME,
+  SITE_URL,
+  summary,
+} from './seo.ts'
 
 /** The pages of a module of the reference, without the level of their kinds. */
 function group(name: string): DefaultTheme.SidebarItem {
@@ -19,12 +29,14 @@ function group(name: string): DefaultTheme.SidebarItem {
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'LowCode Engine',
+  title: SITE_NAME,
   description: '搭 React、Vue 3 和 Vue 2.7 页面的低代码引擎',
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
   ],
   cleanUrls: true,
+  lastUpdated: true,
+  sitemap: { hostname: SITE_URL },
   srcExclude: ['snippets/**', 'README.md'],
   markdown: {
     config: (md) => apiTables(md, readApi().types),
@@ -60,6 +72,16 @@ export default defineConfig({
     },
     outline: { level: [2, 3], label: '本页内容' },
     docFooter: { prev: '上一页', next: '下一页' },
+    lastUpdated: {
+      text: '最近更新',
+      formatOptions: { dateStyle: 'medium', forceLocale: true },
+    },
+    footer: {
+      message:
+        '基于 <a href="https://github.com/wuchendi/lowcode-engine/blob/main/LICENSE" target="_blank">AGPL-3.0</a> 协议开源',
+      copyright:
+        'Copyright © 2026-present <a href="https://github.com/WuChenDi" target="_blank">wudi</a>',
+    },
     darkModeSwitchLabel: '外观',
     lightModeSwitchTitle: '切换到浅色',
     darkModeSwitchTitle: '切换到深色',
@@ -109,10 +131,18 @@ export default defineConfig({
       text: '修改这一页',
     },
   },
-  transformPageData(page) {
+  transformPageData(page, { siteConfig }) {
+    const section = SECTION_TITLES[page.relativePath.split('/')[0]]
+    if (section) page.titleTemplate = `:title | ${section} | ${SITE_NAME}`
     // Generated: there is no file to edit
     if (page.relativePath.startsWith('reference/')) {
       page.frontmatter.editLink = false
+      page.description ||= `${page.title}，${SITE_NAME} 的类型参考（英文）。`
+    } else {
+      page.description ||=
+        DESCRIPTIONS[page.relativePath] ??
+        summary(readFileSync(join(siteConfig.srcDir, page.filePath), 'utf8'))
     }
   },
+  transformHead: pageHead,
 })

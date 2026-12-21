@@ -33,7 +33,10 @@ jobs:
     env:
       PROJECT: ${{ vars.CLOUDFLARE_DOCS_PROJECT || 'lowcode-engine-docs' }}
     steps:
+      # The pages show the date of their last commit
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lowcode-engine-docs.pages.dev/sitemap.xml
