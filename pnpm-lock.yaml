@@ -252,8 +252,8 @@ catalogs:
       version: 4.18.1
   react:
     '@types/react':
-      specifier: ^19.3.3
-      version: 19.3.3
+      specifier: ^19.3.4
+      version: 19.3.4
     '@types/react-dom':
       specifier: ^19.3.0
       version: 19.3.0
@@ -335,7 +335,7 @@ importers:
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.2.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
       '@testing-library/react':
         specifier: catalog:dev
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: catalog:dev
         version: 26.6.12
@@ -450,10 +450,10 @@ importers:
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -520,10 +520,10 @@ importers:
         version: 4.17.28
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -578,7 +578,7 @@ importers:
         version: 4.17.28
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -633,10 +633,10 @@ importers:
         version: link:../../tsconfig
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       '@vue/reactivity':
         specifier: catalog:shared
         version: 3.5.47
@@ -704,7 +704,7 @@ importers:
         version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -747,7 +747,7 @@ importers:
         version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -784,7 +784,7 @@ importers:
         version: link:../../tsconfig
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -803,7 +803,7 @@ importers:
         version: link:../../tsconfig
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -837,7 +837,7 @@ importers:
         version: 4.17.28
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -889,10 +889,10 @@ importers:
         version: 4.17.28
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -926,7 +926,7 @@ importers:
         version: link:../../engine/types
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -1089,7 +1089,7 @@ importers:
         version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       monaco-editor:
         specifier: 0.58.0
         version: 0.58.0
@@ -1141,7 +1141,7 @@ importers:
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       '@vitejs/plugin-react':
         specifier: catalog:dev
         version: 6.3.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -1193,7 +1193,7 @@ importers:
         version: link:../../engine/types
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1236,7 +1236,7 @@ importers:
         version: 4.0.9
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1275,13 +1275,13 @@ importers:
         version: 5.1.1(react@19.3.1)
       react-dnd:
         specifier: ^16.0.1
-        version: 16.0.1(@types/node@26.6.12)(@types/react@19.3.3)(react@19.3.1)
+        version: 16.0.1(@types/node@26.6.12)(@types/react@19.3.4)(react@19.3.1)
       react-dnd-html5-backend:
         specifier: ^16.0.1
         version: 16.0.1
       react-error-boundary:
         specifier: ^6.1.7
-        version: 6.1.7(@types/react@19.3.3)(react@19.3.1)
+        version: 6.1.7(@types/react@19.3.4)(react@19.3.1)
       xstate:
         specifier: ^5.33.5
         version: 5.33.5
@@ -1318,13 +1318,13 @@ importers:
         version: 4.17.28
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-copy-to-clipboard':
         specifier: ^5.0.7
         version: 5.0.7
       '@types/react-dom':
         specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1360,7 +1360,7 @@ importers:
         version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1394,7 +1394,7 @@ importers:
         version: link:../../engine/types
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1434,7 +1434,7 @@ importers:
         version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1474,7 +1474,7 @@ importers:
         version: link:../../engine/types
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1516,7 +1516,7 @@ importers:
         version: link:../../engine/utils
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1555,7 +1555,7 @@ importers:
         version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       antd:
         specifier: catalog:ui
         version: 6.7.3(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1626,7 +1626,7 @@ importers:
         version: link:../../tsconfig
       '@testing-library/react':
         specifier: catalog:dev
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tsdown/css':
         specifier: catalog:dev
         version: 0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)
@@ -1635,10 +1635,10 @@ importers:
         version: 4.17.28
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -1732,7 +1732,7 @@ importers:
         version: link:../tsconfig
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -1778,10 +1778,10 @@ importers:
         version: 26.6.12
       '@types/react':
         specifier: catalog:react
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:react
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -2810,8 +2810,8 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
@@ -5111,15 +5111,15 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@26.6.12)(jsdom@31.2.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.17
       '@testing-library/dom': 10.4.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
 
   '@tsdown/css@0.23.10(jiti@2.7.0)(postcss-import@17.0.1(postcss@8.5.35))(postcss@8.5.35)(tsdown@0.23.10)(yaml@2.9.1)':
     dependencies:
@@ -5182,13 +5182,13 @@ snapshots:
 
   '@types/react-copy-to-clipboard@5.0.7':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.4
 
@@ -6126,7 +6126,7 @@ snapshots:
     dependencies:
       dnd-core: 16.0.1
 
-  react-dnd@16.0.1(@types/node@26.6.12)(@types/react@19.3.3)(react@19.3.1):
+  react-dnd@16.0.1(@types/node@26.6.12)(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       '@react-dnd/invariant': 4.0.2
       '@react-dnd/shallowequal': 4.0.2
@@ -6136,18 +6136,18 @@ snapshots:
       react: 19.3.1
     optionalDependencies:
       '@types/node': 26.6.12
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-error-boundary@6.1.7(@types/react@19.3.3)(react@19.3.1):
+  react-error-boundary@6.1.7(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   react-is@16.13.1: {}
 
