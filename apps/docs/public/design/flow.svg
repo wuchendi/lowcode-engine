@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+<rect width="880" height="330" rx="8" fill="#fff"/>
+<g fill="#f3f6fb" stroke="#d5deeb"><rect x="24" y="84" width="220" height="92" rx="8"/></g>
+<rect x="340" y="84" width="180" height="92" rx="8" fill="#0057d9"/>
+<g fill="#fff" stroke="#b9c8de"><rect x="616" y="24" width="240" height="60" rx="6"/><rect x="616" y="100" width="240" height="60" rx="6"/><rect x="616" y="176" width="240" height="60" rx="6"/></g>
+<g font-size="16" font-weight="600" fill="#1f1f1f"><text x="134" y="124">设计器</text></g>
+<g font-size="12" fill="#5b6676"><text x="134" y="148">拖拽、属性、源码面板</text></g>
+<g fill="#fff"><text x="430" y="124" font-size="16" font-weight="600">schema</text><text x="430" y="148" font-size="13">一份 JSON</text></g>
+<g font-size="15" fill="#1f1f1f"><text x="736" y="50">画布</text><text x="736" y="126">线上渲染</text><text x="736" y="202">出码</text></g>
+<g font-size="12" fill="#5b6676"><text x="736" y="70">边改边看</text><text x="736" y="146">加载 schema，直接显示</text><text x="736" y="222">生成 Vite 项目</text></g>
+<g fill="none" stroke="#0057d9" stroke-width="2"><path d="M244 130H330"/><path d="M520 130H606"/><path d="M568 130V54H606"/><path d="M568 130V206H606"/></g>
+<g fill="#0057d9"><path d="m328 125 11 5-11 5z"/><path d="m604 125 11 5-11 5z"/><path d="m604 49 11 5-11 5z"/><path d="m604 201 11 5-11 5z"/></g>
+<g font-size="12" fill="#0057d9"><text x="286" y="120">修改</text><text x="544" y="120">读取</text></g>
+<rect x="24" y="262" width="832" height="44" rx="6" fill="#eaf2ff" stroke="#b7d1fb"/>
+<text x="440" y="289" font-size="14" fill="#1f1f1f">协议包：格式、表达式、插槽、循环、数据源。每一处都用同一份读法</text>
+</svg>

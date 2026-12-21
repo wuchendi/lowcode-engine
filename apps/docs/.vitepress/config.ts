@@ -2,7 +2,9 @@ import type { DefaultTheme } from 'vitepress'
 import { defineConfig } from 'vitepress'
 // Written by `pnpm reference`
 import reference from '../reference/typedoc-sidebar.json' with { type: 'json' }
-import { sections } from './sections.ts'
+import { apiTables } from './api-tables.ts'
+import { readApi } from './api-types.ts'
+import { apiSections, sections } from './sections.ts'
 
 /** The pages of a module of the reference, without the level of their kinds. */
 function group(name: string): DefaultTheme.SidebarItem {
@@ -19,21 +21,42 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'LowCode Engine',
   description: '搭 React、Vue 3 和 Vue 2.7 页面的低代码引擎',
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+  ],
   cleanUrls: true,
   srcExclude: ['snippets/**', 'README.md'],
+  markdown: {
+    config: (md) => apiTables(md, readApi().types),
+  },
   themeConfig: {
+    logo: { light: '/logo.svg', dark: '/logo-dark.svg', alt: '低代码引擎' },
+    siteTitle: false,
     nav: [
-      ...sections.map(({ text, items }) => ({ text, link: items[0].link })),
-      { text: '参考', link: '/reference/' },
+      {
+        text: '文档',
+        link: '/start/introduction',
+        activeMatch:
+          '^/(start|guide|page-code|extend|setters|materials|run|design|protocol|faq)',
+      },
+      { text: '教程', link: '/tutorial/table', activeMatch: '^/tutorial/' },
+      { text: 'API', link: '/api/', activeMatch: '^/(api|reference)/' },
+      {
+        text: '迁移',
+        link: '/migration/from-1x',
+        activeMatch: '^/migration/',
+      },
       { text: '设计器', link: 'https://lowcode-engine.pages.dev/' },
     ],
     sidebar: {
+      '/api/': apiSections,
       '/reference/': [
+        { text: '返回中文 API', link: '/api/' },
         { text: '接口', ...group('api') },
         { text: '模型', ...group('model') },
         { text: '类型', ...group('type') },
       ],
-      '/': sections,
+      '/': sections.map((section) => ({ ...section, collapsed: false })),
     },
     outline: { level: [2, 3], label: '本页内容' },
     docFooter: { prev: '上一页', next: '下一页' },

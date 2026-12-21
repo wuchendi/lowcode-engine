@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+<rect width="880" height="400" rx="8" fill="#fff"/>
+<g fill="#f3f6fb" stroke="#d5deeb"><rect x="24" y="24" width="400" height="280" rx="8"/><rect x="456" y="24" width="400" height="280" rx="8"/></g>
+<g font-size="16" font-weight="600" fill="#1f1f1f"><text x="224" y="54">设计器页面（React + antd）</text><text x="656" y="54">画布（iframe）</text></g>
+<g fill="#fff" stroke="#b9c8de"><rect x="44" y="74" width="172" height="64" rx="6"/><rect x="232" y="74" width="172" height="64" rx="6"/><rect x="476" y="154" width="360" height="64" rx="6"/><rect x="476" y="74" width="360" height="64" rx="6"/></g>
+<g fill="#0057d9"><rect x="44" y="154" width="360" height="130" rx="6"/></g>
+<g font-size="15" fill="#1f1f1f"><text x="130" y="102">插件</text><text x="318" y="102">设置器</text><text x="656" y="102">物料：真正的组件</text><text x="656" y="182">渲染器：React / Vue 3 / Vue 2.7</text></g>
+<g font-size="12" fill="#5b6676"><text x="130" y="122">组件库、源码、出码……</text><text x="318" y="122">属性面板里的控件</text><text x="656" y="122">antd、Element Plus、Vant 或你自己的组件</text><text x="656" y="202">把 schema 渲染成页面，并告诉引擎每个节点在哪</text></g>
+<g fill="#fff"><text x="224" y="190" font-size="16" font-weight="600">引擎</text><text x="224" y="218" font-size="13">文档模型 · 拖拽 · 撤销历史</text><text x="224" y="242" font-size="13">工作台 · 插件系统 · 事件和命令</text></g>
+<path d="M404 250H656V224" fill="none" stroke="#0057d9" stroke-width="2"/><path d="m651 232 5-10 5 10z" fill="#0057d9"/>
+<text x="560" y="272" font-size="12" fill="#0057d9">改动节点 → 画布更新</text>
+<path d="M224 304v30" stroke="#0057d9" stroke-width="2"/><path d="m219 330 5 10 5-10z" fill="#0057d9"/>
+<rect x="24" y="342" width="832" height="40" rx="6" fill="#eaf2ff" stroke="#b7d1fb"/>
+<text x="440" y="367" font-size="14" fill="#1f1f1f">schema（一份 JSON）→ 运行时渲染，或者出码成 Vite 项目</text>
+</svg>

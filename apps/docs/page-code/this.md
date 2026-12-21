@@ -32,7 +32,7 @@
 }
 ```
 
-循环里还可以用 `item` 和 `index`，名字由 `loopArgs` 决定：
+循环里还可以用 `item` 和 `index`，写成 `this.item` 也一样，名字由 `loopArgs` 决定：
 
 ```json
 {

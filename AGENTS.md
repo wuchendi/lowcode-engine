@@ -61,6 +61,7 @@ pnpm test               # Vitest: engine-* projects (engine packages, React rend
                         # protocol, shared, renderer-core, vue2, vue3, plugins, designer,
                         # materials, tools
 pnpm build:designer     # apps/designer/dist
+pnpm dev:docs           # the documentation site, with hot reload
 pnpm build:docs         # apps/docs/.vitepress/dist
 pnpm test:e2e           # Playwright against the designer build (or $DESIGNER_URL),
                         # every runtime; --project=vue2|vue3|react for one
@@ -230,9 +231,18 @@ playwright install chromium`, or the
 - Samples are files in `snippets/`, included with `<<<`: type-checked by
   `pnpm lint:type`, page code run through the source panel's readers by the
   `docs` tests. Do not write longer samples into a page.
+- `api/` describes the public API by hand: a table with the header `成员`
+  below `<!-- members: Type -->` names the members, the build adds their
+  parameters and types. A new or renamed member of an API or model needs its
+  row there (`tests/api.test.ts`).
+  `protocol/` does the same for the types of a schema.
 - `reference/` is generated from `packages/engine/types` (`pnpm -C apps/docs
   reference`) and not committed. TypeDoc does not support TypeScript 7: the
   package has its own TypeScript 6.
+- `screenshots/` follows the tutorials in a running designer and writes the
+  images of `public/guide` and `public/setters`: `DESIGNER_URL=<url> pnpm -C apps/docs
+  screenshots` (needs a browser and network access). Run it when a step of a
+  tutorial or the look of the designer changes, and change the page with it.
 - `snippets/quick-start` is a whole project on the published packages. Vite's
   dev server does not work with `globals()` for a project's own sources, so
   it builds in watch mode, as `pnpm dev` does.

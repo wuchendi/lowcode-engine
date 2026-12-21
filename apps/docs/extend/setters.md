@@ -1,32 +1,18 @@
-# 设置器
+# 写一个设置器
 
-设置器是属性面板里编辑一个值的控件。组件描述用名字引用它。
+自带的 [26 个设置器](/setters/)不够用时，自己写一个。设置器就是一个 React 组件，收到 `value`，改变时调用 `onChange`。
 
-## 自带的设置器
+下面用 antd 的评分组件编辑一个数字：
 
-由 `@cdlab996/lowcode-setters` 的 `SettersPlugin` 注册：
-
-| 类别       | 名字                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------ |
-| 文本和数字 | `StringSetter`、`TextAreaSetter`、`NumberSetter`、`I18nSetter`、`TitleSetter`        |
-| 选择       | `BoolSetter`、`SelectSetter`、`RadioGroupSetter`、`ColorSetter`、`CIconSetter`       |
-| 日期       | `DateSetter`、`DateYearSetter`、`DateMonthSetter`、`DateRangeSetter`、`TimePicker`   |
-| 列表和对象 | `ArraySetter`、`ObjectSetter`、`JsonSetter`                                          |
-| 样式       | `StyleSetter`、`ClassNameSetter`                                                     |
-| 插槽和代码 | `SlotSetter`、`FunctionSetter`、`EventsSetter`、`ExpressionSetter`、`VariableSetter` |
-| 组合       | `MixedSetter`                                                                        |
-
-各自的选项见[它的 README](https://github.com/wuchendi/lowcode-engine/tree/main/packages/plugins/setters)。
-
-## 写一个设置器
+![评分设置器](/setters/own.png){width=300}
 
 <<< @/snippets/extend/setter.tsx#setter{tsx}
 
-在组件描述里使用：
+把插件 `Setters` 交给引擎，在组件描述里就能用名字引用：
 
 <<< @/snippets/extend/setter.tsx#meta{tsx}
 
-`props` 里的内容会作为属性传给你的组件。注册同名的设置器会替换原来的，插件移除后恢复。
+`props` 里的内容会作为属性传给你的组件。点第四颗星，schema 里是 `{ score: 4 }`。
 
 ## 组件收到什么
 
@@ -36,17 +22,45 @@
 | `onChange(value)`   | 写入；传 `undefined` 是删除这个属性                               |
 | `field`             | 正在编辑的字段，`field.node` 是节点                               |
 | `mixed`             | 同时选中了多个节点，而且它们的值不同，这时 `value` 是 `undefined` |
-| `compact`           | 空间很小，例如在列表的一行里                                      |
+| `compact`           | 空间很小：`'row'` 是在列表的一行里，`'cell'` 是一行里的一格       |
+| `defaultValue`      | 字段的默认值                                                      |
+| `placeholder`       | 占位文字；`mixed` 时引擎会给一个提示                              |
 | `getInitialValue()` | 初始值的一份拷贝                                                  |
 
-::: tip
-默认值只用来显示，不会写进 schema。不要在组件挂载时调用 `onChange`，否则看一眼页面就会改动页面。
+::: warning 挂载时不要调用 onChange
+只是选中组件看一眼，不应该改动页面。需要初始值时，等用户第一次操作再写入。
 :::
 
-## 几个设置器切换
+## 定义时的选项
 
-`setter` 写成数组时，用户可以在它们之间切换。先显示哪个由 `accepts(value)` 和 `valueTypes` 决定：第一个能接受当前值的。
+`defineSetter()` 除了 `name` 和 `component`，还有：
 
-```ts
-{ name: 'width', setter: ['NumberSetter', 'StringSetter'] }
+| 选项           | 说明                                                        |
+| -------------- | ----------------------------------------------------------- |
+| `title`        | 切换菜单里的名字                                            |
+| `valueTypes`   | 能编辑哪些类型的值，如 `['number']`；不写时，除了变量都可以 |
+| `accepts`      | 和其他设置器放在一起时，返回 `true` 表示这个值归它          |
+| `initialValue` | 切换过来而还没有值时，写入的值                              |
+| `defaultProps` | `props` 的默认值                                            |
+| `open`         | 切换到它时执行，用来打开弹窗，不显示组件                    |
+
+## 读写其他属性
+
+`field.top` 代表选中的组件，可以读写它的任意属性：
+
+```tsx
+const size = field.top.getPropValue('size')
+field.top.setPropValue('width', 200)
 ```
+
+设置器要跟着别的属性更新时，用 `observer` 包起来，见[读取模型](/extend/plugins#读取模型)。
+
+## 替换自带的
+
+注册同名的设置器会替换原来的，插件移除后恢复：
+
+```tsx
+setters.register(defineSetter({ name: 'ColorSetter', component: BrandColors }))
+```
+
+所有使用 `ColorSetter` 的组件都会换成你的，物料不用改。

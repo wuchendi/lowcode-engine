@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+<rect width="880" height="300" rx="8" fill="#fff"/>
+<g fill="#f3f6fb" stroke="#d5deeb"><rect x="24" y="24" width="500" height="252" rx="8"/><rect x="556" y="24" width="300" height="252" rx="8"/></g>
+<g font-size="15" font-weight="600" fill="#1f1f1f"><text x="274" y="52">设计器页面</text><text x="706" y="52">画布（iframe）</text></g>
+<g fill="#fff" stroke="#b9c8de"><rect x="44" y="72" width="190" height="64" rx="6"/><rect x="44" y="190" width="190" height="64" rx="6"/><rect x="304" y="190" width="200" height="64" rx="6"/><rect x="576" y="72" width="260" height="64" rx="6"/><rect x="576" y="190" width="260" height="64" rx="6"/></g>
+<rect x="304" y="72" width="200" height="64" rx="6" fill="#0057d9"/>
+<g font-size="15" fill="#1f1f1f"><text x="139" y="100">设置器</text><text x="139" y="218">历史</text><text x="404" y="218">选中框</text><text x="706" y="100">这个节点的 schema</text><text x="706" y="218">React 或 Vue</text></g>
+<text x="404" y="100" font-size="15" font-weight="600" fill="#fff">节点</text>
+<g font-size="12" fill="#5b6676"><text x="139" y="120">用户改了一个值</text><text x="139" y="238">一秒内的修改合成一条</text><text x="404" y="238">按元素的新位置重画</text><text x="706" y="120">只导出变化的这一个</text><text x="706" y="238">更新读过它的组件</text></g>
+<text x="404" y="120" font-size="12" fill="#fff">保存新的属性值</text>
+<g fill="none" stroke="#0057d9" stroke-width="2"><path d="M234 104H294"/><path d="M504 104H566"/><path d="M706 136V180"/><path d="M576 222H514"/><path d="M344 136V163H139V180"/></g>
+<g fill="#0057d9"><path d="m292 99 11 5-11 5z"/><path d="m564 99 11 5-11 5z"/><path d="m701 178 5 11 5-11z"/><path d="m516 217-11 5 11 5z"/><path d="m134 178 5 11 5-11z"/></g>
+</svg>

@@ -10,6 +10,9 @@
   },
   "include": [
     "./.vitepress/*.ts",
+    "./.vitepress/theme",
+    "./playwright.config.ts",
+    "./screenshots",
     "./snippets/**/*.ts",
     "./snippets/**/*.tsx",
     "./tests",

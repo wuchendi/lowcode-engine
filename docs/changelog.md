@@ -642,3 +642,96 @@ a CORS error; Playwright needs the `local-network-access` permission.
 
 Biome's Markdown formatter breaks the nested YAML of a VitePress home page:
 `apps/docs/index.md` is excluded in `biome.json`.
+
+## 2026-12-21 08:40 [progress]
+
+Documentation site: new navigation and home page, one page per panel of the
+designer, and three tutorials (table with search, dialog form, list to
+detail), 34 written pages in all. `apps/docs/screenshots` follows the
+tutorials in a running designer, checks the results and takes the images, so
+a step that no longer works fails there.
+
+## 2026-12-21 08:40 [pitfall]
+
+The text of an antd button or tag is a child node without a field: only the
+schema panel changes it. The tutorials do it there.
+
+## 2026-12-21 09:00 [progress]
+
+Documentation site: the 26 setters (seven pages; the screenshot run enters a
+value in most of them and compares what the page stores), tutorials of a
+plugin and of a material (both built and loaded into the designer by the
+run), and deeper pages about setters, the workbench and metas. 43 written
+pages.
+
+## 2026-12-21 09:00 [pitfall]
+
+Found while following the pages, not fixed:
+
+- `SetterType` does not take names in a list of setters, the engine does.
+- `descendantWhitelist`, `descendantBlacklist`, `ancestorWhitelist` and
+  `onDblClickHook` are in the types only.
+- `document.nodesMap` is not reactive: an `observer` walks `root.children`.
+
+## 2026-12-21 09:10 [progress]
+
+Three bugs found by the documentation pages are fixed, with tests:
+
+- `SelectSetter` lists the options of a group (antd reads `options`, it was
+  given `children`).
+- `ExpressionSetter` completes `this.state.count`, and the data sources as
+  `this.state.<id>`; it offered `this.count`, which the scope does not have.
+- A `right` panel with a `title` covers the settings like one without, and
+  the `bottom` area is 240px high unless `--bottom-area-height` says
+  otherwise (E2E: `workbench-layout.spec.ts`).
+
+## 2026-12-21 10:00 [progress]
+
+Documentation site: 15 API pages in Chinese (`apps/docs/api`). A page names a
+member in a table below a `<!-- members: Type -->` marker; the parameters and
+the type come from the sources at build time (`.vitepress/api-types.ts`), and
+an unknown name fails the build. `tests/api.test.ts` fails when a member of an
+API or model is missing. The generated English reference stays below them.
+
+## 2026-12-21 10:00 [pitfall]
+
+The comments of the types are wrong or silent in places; the pages say what
+the code does. Not fixed:
+
+- `canvas.dragon.boost()` throws for `DragObjectType.NodeData`, which its type
+  allows: it maps `nodes`. `from()` works.
+- `project.importSchema()` without a page throws, though its parameter is
+  optional.
+- `node.insertBefore(node, ref)` and `insertAfter()` insert into the children
+  of the node, not next to it as their comments say.
+- `children.delete()` returns `false` always; `history.isSavePoint()` is
+  `true` when there are unsaved changes.
+- `project.exportSchema()` is of the `Render` stage without an argument, which
+  is not for saving.
+
+## 2026-12-21 10:10 [progress]
+
+Documentation site: design principles (`apps/docs/design`), the protocol
+(`apps/docs/protocol`) and a FAQ. The field tables of the protocol use the
+markers of the API pages, and `tests/api.test.ts` fails when a field of a
+schema type is missing. The example project
+(`snippets/protocol/project.json`) runs in the designer in
+`screenshots/protocol.spec.ts`.
+
+## 2026-12-21 10:10 [pitfall]
+
+Found while checking the protocol pages, not fixed:
+
+- The React code generator leaves `this` in a nested `function` as it is,
+  without a warning: the generated code fails where the renderer works.
+- In the types only, read by nothing: `css`, `dataSource`, `id` and `meta` of
+  a project, `defaultProps` of a root, `ignore` and `locked` of a node,
+  `visible` of a slot, `isCors` of a data source (the pane has a switch for
+  it).
+- The loop key of the settings (`props.key`) works in React only: the Vue
+  renderer keys the items by their index.
+- With the development build of Vue 3 a component that throws takes the whole
+  page with it (Vue rethrows); the production build leaves out the component.
+
+Biome's Markdown formatter also breaks the frontmatter of a page with a
+single key: it becomes a rule and a heading.

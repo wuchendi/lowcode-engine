@@ -526,12 +526,18 @@ importers:
       '@cdlab996/lowcode-vue3':
         specifier: workspace:*
         version: link:../../packages/renderer/vue3
+      '@playwright/test':
+        specifier: catalog:dev
+        version: 1.66.1
       '@types/react':
         specifier: catalog:react
         version: 19.3.4
       '@types/react-dom':
         specifier: catalog:react
         version: 19.3.0(@types/react@19.3.4)
+      '@vitejs/plugin-vue':
+        specifier: 6.1.2
+        version: 6.1.2(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       antd:
         specifier: catalog:ui
         version: 6.7.4(moment@2.31.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
