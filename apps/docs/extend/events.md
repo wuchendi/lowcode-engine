@@ -51,4 +51,4 @@ hotkey.bind('mod+d', (event) => {
 })
 ```
 
-`mod` 在 macOS 上是 `⌘`，其他系统上是 `Ctrl`。焦点在画布里时也有效。
+`mod` 在 macOS 上是 `⌘`，其他系统上是 `Ctrl`。焦点在画布里时也有效。焦点在输入框里时同样会触发，不需要的话在函数里判断 `event.target`。

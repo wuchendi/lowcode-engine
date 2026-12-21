@@ -21,6 +21,7 @@
     "check:publint": "pnpm -r --filter \"./packages/**\" --filter \"!@cdlab996/lowcode-tsconfig\" --filter \"!@cdlab996/lowcode-style\" exec publint --strict",
     "clean": "bash ./scripts/clean.sh",
     "dev": "turbo watch dev:build dev --filter=@cdlab996/lowcode-designer-app",
+    "dev:docs": "pnpm -C apps/docs dev",
     "format": "biome format --write",
     "lint": "biome check",
     "lint:type": "pnpm build && pnpm -r lint:type && tsc -p ./tsconfig.node.json && tsc -p ./e2e/tsconfig.json",

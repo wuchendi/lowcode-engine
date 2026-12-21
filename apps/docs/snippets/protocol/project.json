@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "componentsMap": [
+    {
+      "componentName": "Card",
+      "package": "@cdlab996/lowcode-materials-antd",
+      "version": "4.1.0",
+      "exportName": "Card",
+      "destructuring": true
+    },
+    {
+      "componentName": "Button",
+      "package": "@cdlab996/lowcode-materials-antd",
+      "version": "4.1.0",
+      "exportName": "Button",
+      "destructuring": true
+    },
+    { "componentName": "UserName", "devMode": "lowCode" }
+  ],
+  "componentsTree": [
+    {
+      "componentName": "Page",
+      "id": "page_users",
+      "fileName": "/users",
+      "state": { "keyword": "" },
+      "methods": {
+        "refresh": {
+          "type": "JSFunction",
+          "value": "function () { this.dataSourceMap.users.load() }"
+        }
+      },
+      "dataSource": {
+        "list": [
+          {
+            "id": "users",
+            "type": "fetch",
+            "isInit": true,
+            "options": {
+              "uri": "/api/users",
+              "params": {
+                "keyword": {
+                  "type": "JSExpression",
+                  "value": "this.state.keyword"
+                },
+                "size": {
+                  "type": "JSExpression",
+                  "value": "this.constants.pageSize"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "css": ".users { max-width: 720px; }",
+      "children": [
+        {
+          "componentName": "Card",
+          "id": "node_card",
+          "props": {
+            "className": "users",
+            "title": {
+              "type": "JSExpression",
+              "value": "this.i18n('users.title')"
+            },
+            "extra": {
+              "type": "JSSlot",
+              "value": [
+                {
+                  "componentName": "Button",
+                  "id": "node_refresh",
+                  "props": {
+                    "onClick": {
+                      "type": "JSFunction",
+                      "value": "function () { this.refresh() }"
+                    }
+                  },
+                  "children": "刷新"
+                }
+              ]
+            }
+          },
+          "children": [
+            {
+              "componentName": "UserName",
+              "id": "node_user",
+              "loop": { "type": "JSExpression", "value": "this.state.users" },
+              "loopArgs": ["item", "index"],
+              "condition": { "type": "JSExpression", "value": "item.active" },
+              "props": {
+                "name": { "type": "JSExpression", "value": "item.name" }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "componentName": "Component",
+      "id": "component_user_name",
+      "fileName": "UserName",
+      "meta": { "props": ["name"] },
+      "children": [
+        {
+          "componentName": "p",
+          "id": "node_name",
+          "children": { "type": "JSExpression", "value": "this.props.name" }
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "zh-CN": { "users.title": "用户" },
+    "en-US": { "users.title": "Users" }
+  },
+  "constants": { "pageSize": 20 }
+}

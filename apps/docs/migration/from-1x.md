@@ -23,7 +23,7 @@
 - 设置器的默认值只显示，不写入。重新保存一个页面后，以前“点过就被写进去”的值会消失。
 - 清空文本或数字，会删掉这个属性，而不是写成 `''` 或 `0`。
 - React 页面不再有 `shouldComponentUpdate`、`getDerivedStateFromProps`、`getSnapshotBeforeUpdate` 和 `render`。
-- 表达式统一通过 `this` 访问页面：`state.count` 要写成 `this.state.count`。
+- 表达式通过 `this` 访问页面，如 `this.state.count`。
 
 ## 组件
 

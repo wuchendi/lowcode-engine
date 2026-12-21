@@ -4,7 +4,7 @@ Vue 画布的源码面板里，页面写成 `defineComponent` 加 `setup()`：
 
 <<< @/snippets/page-code/vue.js
 
-![源码面板](/source.png)
+![源码面板](/guide/code.png)
 
 ## 保存时发生了什么
 

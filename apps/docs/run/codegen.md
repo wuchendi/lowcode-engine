@@ -62,6 +62,7 @@ src/
 - 物料里没有来源信息的组件，不会生成 `import`；
 - `v-loading` 以外的自定义指令，要在 `main.js` 里注册；
 - 写成相对地址的数据源，出码后相对的是生成的应用；
-- React 不生成 schema 里的 `computed` 和 `watch`。
+- React 不生成 schema 里的 `computed` 和 `watch`；
+- React 里，方法内层的普通函数中的 `this` 不转换，也没有警告，要写成箭头函数。
 
 出码是单向的：改了生成的代码，不能再导回设计器。

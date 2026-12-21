@@ -1,0 +1,64 @@
+/* The colours of the designer */
+:root {
+  --vp-c-brand-1: #0057d9;
+  --vp-c-brand-2: #006cff;
+  --vp-c-brand-3: #006cff;
+  --vp-c-brand-soft: rgb(0 108 255 / 12%);
+  --vp-home-hero-name-color: var(--vp-c-brand-2);
+}
+
+.dark {
+  --vp-c-brand-1: #6aa8ff;
+  --vp-c-brand-2: #3f8cff;
+  --vp-c-brand-3: #1f74f5;
+  --vp-c-brand-soft: rgb(63 140 255 / 18%);
+}
+
+.vp-doc img {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.VPHero.has-image .image-src {
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  box-shadow: var(--vp-shadow-3);
+}
+
+@media (min-width: 960px) {
+  .VPHero .name,
+  .VPHero .text {
+    font-size: 44px;
+    line-height: 1.3;
+  }
+
+  .VPHero.has-image .image-src {
+    width: 340px;
+    max-width: none;
+  }
+
+  .VPHero.has-image .tagline {
+    max-width: 500px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPHero.has-image .image-src {
+    width: 560px;
+  }
+}
+
+/* The type of a member, below its name (`api-tables.ts`) */
+.vp-doc .api-type {
+  display: block;
+  max-width: 340px;
+  margin-top: 4px;
+  color: var(--vp-c-text-3);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

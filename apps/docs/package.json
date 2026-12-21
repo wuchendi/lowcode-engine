@@ -12,7 +12,8 @@
     "dev:bare": "pnpm reference && vitepress dev --port 5578",
     "lint:type": "tsc -p ./tsconfig.json --noEmit",
     "preview": "vitepress preview --port 5578",
-    "reference": "typedoc"
+    "reference": "typedoc",
+    "screenshots": "playwright test"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
@@ -30,8 +31,10 @@
     "@cdlab996/lowcode-tsconfig": "workspace:*",
     "@cdlab996/lowcode-types": "workspace:*",
     "@cdlab996/lowcode-vue3": "workspace:*",
+    "@playwright/test": "catalog:dev",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
+    "@vitejs/plugin-vue": "6.1.2",
     "antd": "catalog:ui",
     "react": "catalog:react",
     "react-dom": "catalog:react",

@@ -4,6 +4,7 @@ import {
   observer,
   useEngine,
 } from '@cdlab996/lowcode-engine'
+import { TransformStage } from '@cdlab996/lowcode-types'
 
 // #region minimal
 const Hello = definePlugin({
@@ -23,7 +24,7 @@ interface AutoSaveOptions {
 const AutoSave = definePlugin({
   name: 'autoSave',
   setup(ctx, { save, interval = 10_000 }: AutoSaveOptions) {
-    const run = () => save(ctx.project.exportSchema())
+    const run = () => save(ctx.project.exportSchema(TransformStage.Save))
     const timer = setInterval(run, interval)
     ctx.onDispose(() => clearInterval(timer))
     // 返回值给别的插件用

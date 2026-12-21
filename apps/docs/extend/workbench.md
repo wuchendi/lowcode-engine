@@ -5,6 +5,10 @@
 - `panel`：能打开和关闭的面板；
 - `widget`：一直显示的内容，或者一个按钮。
 
+![各个位置](/guide/areas.png)
+
+图中黄色的块是插件加的，文字是它的 `area`；左侧栏的旗子是 `left`。
+
 ## 面板
 
 <<< @/snippets/extend/workbench.tsx#panel{tsx}
@@ -17,11 +21,15 @@
 | `bottom` | 画布下方，用 `show()` 打开                           |
 | `right`  | 盖在属性面板上，默认打开，`open: false` 改成默认关闭 |
 
+`bottom` 高 240px，用 CSS 变量修改：`:root { --bottom-area-height: 320px }`。
+
 其他选项：`width`、`pinned`（固定在画布旁边，不浮在上面）、`help`（标题旁的提示）、`hideTitleBar`、`align: 'bottom'`（按钮放在左侧栏底部）、`index`（排序，小的在前）。
 
 ## 按钮和内容
 
 <<< @/snippets/extend/workbench.tsx#widget{tsx}
+
+`contentProps` 会作为属性传给 `content`，面板也一样。
 
 不写 `content` 时是按钮，由 `icon`、`title` 和 `onClick` 决定；写了就显示你的组件。
 

@@ -28,10 +28,22 @@ if (child) node?.children?.insert(child, 0)
 
 改节点会自动记进撤销历史，画布也会跟着更新。
 
+监听页面的变化：
+
+```ts
+doc?.onChangeSelection((ids) => {}) // 选中的节点变了
+doc?.onChangeNodeProp(({ node, key, newValue }) => {}) // 属性变了
+doc?.onAddNode((node) => {})
+doc?.onRemoveNode((node) => {})
+project.onChangeDocument((doc) => {}) // 切换了页面
+```
+
+它们都返回取消监听的函数。只是为了显示时，用 [`observer`](/extend/plugins#读取模型) 更简单。
+
 读写 schema：
 
 ```ts
-project.exportSchema() // 整个项目
+project.exportSchema(TransformStage.Save) // 整个项目
 project.importSchema(schema)
 doc?.exportSchema(TransformStage.Save) // 一个页面
 ```
@@ -48,6 +60,10 @@ doc?.exportSchema(TransformStage.Save) // 一个页面
 
 <<< @/snippets/extend/canvas.ts#menu{ts}
 
+自带的操作有 `copy`、`remove`、`hide`（弹窗）、`lock` 和 `unlock`。
+
+只想限制某个组件，不用写插件，在它的描述里写 [`disableBehaviors`](/materials/meta#放置规则)。
+
 `remove…` 和 `modify…` 也返回一个函数，调用后恢复原样。
 
-全部成员见参考里的 [DocumentModel](/reference/model/interfaces/DocumentModel) 和 [DocumentNode](/reference/model/interfaces/DocumentNode)。
+全部成员见 [DocumentModel](/api/document) 和 [DocumentNode](/api/node)。

@@ -2,6 +2,8 @@
 
 每个组件一份，决定它在组件库里的样子、属性面板里有什么、能怎么拖。
 
+从头做一个带插槽、列表和事件的组件，见[做一个物料](/tutorial/material)。
+
 <<< @/snippets/materials/meta.ts
 
 ## 基础信息
@@ -28,24 +30,55 @@ title: { type: 'i18n', 'zh-CN': '按钮', 'en-US': 'Button' }
 
 `configure.props` 里每一项是一个字段：
 
-| 字段              | 说明                                                                      |
-| ----------------- | ------------------------------------------------------------------------- |
-| `name`            | 属性名，可以是路径，如 `style.width`                                      |
-| `title`           | 名字；写成 `{ label, tip }` 时 `tip` 是悬浮提示                           |
-| `setter`          | [设置器](/extend/setters)的名字、`{ componentName, props }`，或它们的数组 |
-| `defaultValue`    | 没有值时显示什么                                                          |
-| `supportVariable` | 是否能绑定变量                                                            |
-| `condition`       | 返回 `false` 时不显示                                                     |
-| `display`         | 排版：`inline`、`block`、`accordion`、`popup`、`plain`、`entry`           |
-| `extraProps`      | 自定义读写，见下                                                          |
+| 字段              | 说明                                                                |
+| ----------------- | ------------------------------------------------------------------- |
+| `name`            | 属性名，可以是路径，如 `style.width`                                |
+| `title`           | 名字；写成 `{ label, tip }` 时 `tip` 是悬浮提示                     |
+| `setter`          | [设置器](/setters/)的名字、`{ componentName, props }`，或它们的数组 |
+| `defaultValue`    | 没有值时显示什么                                                    |
+| `supportVariable` | 是否能绑定变量                                                      |
+| `condition`       | 返回 `false` 时不显示                                               |
+| `display`         | 排版：`inline`、`block`、`accordion`、`popup`、`plain`、`entry`     |
+| `extraProps`      | 自定义读写，见下                                                    |
 
-`type: 'group'` 加 `items` 可以把字段分组。
+### 分组
+
+<<< @/snippets/materials/advanced.ts#group
+
+分组只影响显示，`color` 和 `round` 仍然是组件自己的两个属性。
+
+### 按条件显示
+
+<<< @/snippets/materials/advanced.ts#condition
+
+`target.top` 代表选中的组件，用它读其他属性。
+
+### 改一个，联动另一个
+
+<<< @/snippets/materials/advanced.ts#on-change
+
+`onChange` 只在用户通过面板修改时执行。
+
+### 默认值
 
 ::: warning 默认值不会写进 schema
 `defaultValue` 只是显示，组件收不到它。希望拖进来就有的值，写在 `snippets` 的 `schema.props` 里。
 :::
 
-也可以不写 `configure.props`，只在 `props` 里写属性的类型，引擎会选合适的设置器：`string` 对应输入框，`bool` 对应开关，`oneOf` 对应下拉或单选。两者都有时用 `configure.props`。
+### 只写类型
+
+也可以不写 `configure.props`，只在 `props` 里写属性的类型，引擎会选合适的设置器：
+
+| `propType`                                  | 设置器                                               |
+| ------------------------------------------- | ---------------------------------------------------- |
+| `string`、`number`、`bool`、`color`、`func` | 对应的 `XxxSetter`                                   |
+| `{ type: 'oneOf', value: [...] }`           | 三个以内是 `RadioGroupSetter`，更多用 `SelectSetter` |
+| `node`、`element`                           | `SlotSetter`                                         |
+| `{ type: 'shape', value: [...] }`           | `ObjectSetter`                                       |
+| `{ type: 'arrayOf', value }`                | `ArraySetter`                                        |
+| `{ type: 'oneOfType', value: [...] }`       | `MixedSetter`                                        |
+
+两者都有时用 `configure.props`。
 
 ## 通用能力
 
@@ -79,7 +112,42 @@ configure: {
 }
 ```
 
-`configure.advanced` 里还有 `initialChildren`（拖入时自动加的子节点）和 `callbacks`（`onNodeAdd`、`onNodeRemove` 等）。
+名字里带点的子组件不用写：`Select.Option`、`Tree.Node`、`Form.Item` 默认只能放在 `.` 前面的组件里。
+
+写成函数时，参数是被检查的节点和当前节点，例如“面板里不能再放面板”：
+
+<<< @/snippets/materials/panel/meta.ts#component
+
+## 初始内容和回调
+
+标签页拖进来就该有两页，而且不能删光。这些写在 `configure.advanced` 里：
+
+<<< @/snippets/materials/advanced.ts#advanced
+
+常用的回调：
+
+| 回调                          | 什么时候                       |
+| ----------------------------- | ------------------------------ |
+| `onNodeAdd`、`onNodeRemove`   | 子节点增加、删除之后           |
+| `onSubtreeModified`           | 任意一层的后代变化之后         |
+| `onSelectHook`、`onHoverHook` | 返回 `false`，不能选中、不高亮 |
+| `onMoveHook`                  | 返回 `false`，不能拖动         |
+| `onChildMoveHook`             | 返回 `false`，子节点不能拖动   |
+
+## 在画布上双击改文字
+
+组件显示的文字和 `title`、`label`、`text`、`content` 或 `children` 属性的内容相同时，双击就能在画布上改，不用配置。
+
+其他名字的属性，在字段上写 `liveTextEditing`，`selector` 是文字所在的元素：
+
+```ts
+{
+  name: 'heading',
+  title: '标题',
+  setter: 'StringSetter',
+  liveTextEditing: { selector: '.card-heading' },
+}
+```
 
 ## 自定义读写
 
@@ -89,9 +157,14 @@ configure: {
 
 `setValue` 里要保留已有的子节点。整批重建的话，标签页里已经放好的内容会丢。
 
+另一种常见的情况，是一个控件编辑两个属性：
+
+<<< @/snippets/materials/advanced.ts#range
+
 ## 写描述的建议
 
 - 有固定选项的值用 `SelectSetter` 或 `oneOf`，不要用输入框。拼错了不会报错，只会显示不对。
+- 可以留空的选项，打开 `SelectSetter` 的 `hasClear`。
 - 说明太长时放进 `title.tip`。
 - `supports.events` 里的事件，确认组件真的会触发。
 
