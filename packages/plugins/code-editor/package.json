@@ -44,8 +44,8 @@
     "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*",
     "@cdlab996/lowcode-protocol": "workspace:*",
     "acorn": "^8.19.2",
-    "magic-string": "^1.4.5",
-    "short-uuid": "^6.0.3"
+    "magic-string": "^1.5.1",
+    "short-uuid": "^7.0.1"
   },
   "devDependencies": {
     "@ant-design/icons": "catalog:ui",
@@ -62,15 +62,15 @@
     "tailwindcss": "catalog:dev",
     "vite": "catalog:dev",
     "vue-2-7": "npm:vue@2.7.16",
-    "vue-3": "npm:vue@3.5.47",
+    "vue-3": "npm:vue@3.5.48",
     "vue-router-3": "npm:vue-router@3.6.5",
-    "vue-router-5": "npm:vue-router@5.7.1"
+    "vue-router-5": "npm:vue-router@5.7.6"
   },
   "peerDependencies": {
     "@ant-design/icons": "^6.3.4",
     "@cdlab996/lowcode-engine": "workspace:^",
     "@cdlab996/lowcode-types": "workspace:^",
-    "antd": "^6.7.3",
+    "antd": "^6.7.4",
     "react": "^19.3.1"
   },
   "publishConfig": {

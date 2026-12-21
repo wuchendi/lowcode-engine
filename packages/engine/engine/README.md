@@ -22,7 +22,7 @@ designer. This is the package applications and plugins use:
 pnpm add @cdlab996/lowcode-engine antd react react-dom
 ```
 
-Peer dependencies: `antd` ^6.7.3, `react` ^19.3.1, `react-dom` ^19.3.1.
+Peer dependencies: `antd` ^6.7.4, `react` ^19.3.1, `react-dom` ^19.3.1.
 
 ## Entries
 

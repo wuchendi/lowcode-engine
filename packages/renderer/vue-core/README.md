@@ -30,7 +30,7 @@ published package at the tsdown build in `dist`.
 | `./designer`      | `setupDesignerEnvironment(canvas, { vue })` for the designer page   |
 | `./simulator.css` | canvas styles                                                       |
 
-`vue` (`^2.7.16 || ^3.5.47`) is an optional peer dependency: `./designer` does
+`vue` (`^2.7.16 || ^3.5.48`) is an optional peer dependency: `./designer` does
 not import it.
 
 ## Layout

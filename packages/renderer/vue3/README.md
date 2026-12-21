@@ -63,7 +63,7 @@ root) and `design` (the canvas).
 
 ## Peer dependencies
 
-`vue` ^3.5.47 and `vue-router` ^5.6.1 (the simulator's in-memory router; the
+`vue` ^3.5.48 and `vue-router` ^5.6.1 (the simulator's in-memory router; the
 `./runtime` entry does not import it).
 
 ## License
