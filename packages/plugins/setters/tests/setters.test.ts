@@ -10,6 +10,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import CustomIcon from '../src/components/custom-icon'
 import BoolSetter from '../src/setter/bool-setter'
+import ExpressionSetter from '../src/setter/expression-setter'
 import { JsonEditor } from '../src/setter/json-setter'
 import NumberSetter from '../src/setter/number-setter'
 import RadioGroupSetter from '../src/setter/radiogroup-setter'
@@ -22,7 +23,15 @@ import { fieldOf } from './engine-mock'
 
 vi.mock('@cdlab996/lowcode-engine', async () => {
   const { engineMock } = await import('./engine-mock')
-  return engineMock()
+  return engineMock({
+    project: {
+      exportSchema: () => ({
+        componentsTree: [
+          { state: { count: 1 }, dataSource: { list: [{ id: 'users' }] } },
+        ],
+      }),
+    },
+  })
 })
 
 let container: HTMLDivElement | undefined
@@ -166,6 +175,44 @@ describe('setters', () => {
     fireEvent.mouseDown(clear)
     fireEvent.click(clear)
     expect(onChange.mock.lastCall![0]).toBeUndefined()
+  })
+
+  it('SelectSetter lists the options of a group', () => {
+    const onChange = vi.fn()
+    const root = render(SelectSetter, {
+      options: [
+        {
+          title: 'Edit',
+          children: [
+            { title: 'Copy', value: 'copy' },
+            { title: 'Paste', value: 'paste' },
+          ],
+        },
+      ],
+      onChange,
+    })
+    fireEvent.mouseDown(root.querySelector('input')!)
+    expect(document.querySelector('.ant-select-item-group')?.textContent).toBe(
+      'Edit',
+    )
+    const options = [
+      ...document.querySelectorAll('.ant-select-item-option-content'),
+    ]
+    expect(options.map((item) => item.textContent)).toEqual(['Copy', 'Paste'])
+    fireEvent.click(options[1])
+    expect(onChange).toHaveBeenCalledWith('paste')
+  })
+
+  it('ExpressionSetter completes the state and the data sources', () => {
+    const root = render(ExpressionSetter, { onChange() {} })
+    const input = root.querySelector('input')!
+    fireEvent.mouseDown(input)
+    fireEvent.mouseUp(input)
+    const items = document.querySelectorAll('.code-input-value')
+    expect([...items].map((item) => item.textContent)).toEqual([
+      'this.state.count',
+      'this.state.users',
+    ])
   })
 
   it('JsonSetter keeps a null, and removes the value without text', () => {

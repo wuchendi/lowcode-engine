@@ -18,7 +18,7 @@ interface SelectSetterProps extends SetterProps {
 const formateOptions = (options: any[]) => {
   return options.map((item: any) => {
     if (item.children) {
-      const children = item.children.map((child: any) => {
+      const options = item.children.map((child: any) => {
         return {
           label: child.title || child.label || '-',
           value: child.value,
@@ -27,7 +27,7 @@ const formateOptions = (options: any[]) => {
       })
       return {
         label: item.title || item.label || '-',
-        children,
+        options,
       }
     } else {
       return {

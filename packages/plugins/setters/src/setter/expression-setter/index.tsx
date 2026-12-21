@@ -102,12 +102,12 @@ class ExpressionView extends PureComponent<
     const list = datasourceMap?.list || []
 
     for (const key in stateMap) {
-      dataSource.push(`this.${key}`)
+      dataSource.push(`this.state.${key}`)
     }
 
     for (const item of list) {
       if (item && item.id) {
-        dataSource.push(`this.${item.id}`)
+        dataSource.push(`this.state.${item.id}`)
       }
     }
 
