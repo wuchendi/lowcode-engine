@@ -615,3 +615,30 @@ breaks something ("From 4.0 to 4.1"). A breaking change made after a release
 goes into the section of the next one, not into the part of a version that is
 already published. The link of 4.0.0 (`v4.0.0/docs/migration-4.0.md`) stays
 valid by its tag.
+
+## 2026-12-21 07:40 [progress]
+
+`apps/docs` is the documentation site for users: 22 written pages in Chinese,
+a reference generated from `packages/engine/types`, and samples that are
+type-checked or run through the page code readers. The quick start was
+followed from an empty directory with the published 4.1.0 packages, and a
+material made by `create-lowcode` loads in the deployed designer. Not
+deployed yet; the help button and the READMEs do not link to it yet.
+
+## 2026-12-21 07:40 [pitfall]
+
+`globals()` of the material builder does not work with the Vite dev server in
+an application's own sources either: the browser gets CommonJS modules and
+reports "does not provide an export". The quick start uses `vite build
+--watch` with `vite preview`.
+
+## 2026-12-21 07:40 [pitfall]
+
+Chrome asks before a page on a public address may load from `127.0.0.1`. A
+headless browser cannot answer, so assets of a local material fail there with
+a CORS error; Playwright needs the `local-network-access` permission.
+
+## 2026-12-21 07:40 [pitfall]
+
+Biome's Markdown formatter breaks the nested YAML of a VitePress home page:
+`apps/docs/index.md` is excluded in `biome.json`.
