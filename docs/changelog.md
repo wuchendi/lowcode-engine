@@ -735,3 +735,10 @@ Found while checking the protocol pages, not fixed:
 
 Biome's Markdown formatter also breaks the frontmatter of a page with a
 single key: it becomes a rule and a heading.
+
+## 2026-12-21 10:50 [progress]
+
+Documentation site: descriptions, canonical addresses, link cards, a sitemap
+and `robots.txt` for `lowcode-engine-docs.pages.dev` (`.vitepress/seo.ts`),
+images that zoom, the date of the last commit on each page (`docs.yml` fetches
+the whole history for it) and a footer.

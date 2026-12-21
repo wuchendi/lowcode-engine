@@ -36,6 +36,7 @@
     "@types/react-dom": "catalog:react",
     "@vitejs/plugin-vue": "6.1.2",
     "antd": "catalog:ui",
+    "medium-zoom": "1.1.2",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "typedoc": "0.28.20",
