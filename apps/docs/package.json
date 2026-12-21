@@ -10,7 +10,7 @@
     "build": "pnpm reference && vitepress build",
     "dev": "pnpm reference && nsl run -n lowcode-docs -c -- vitepress dev --port NSL_PORT --strictPort",
     "dev:bare": "pnpm reference && vitepress dev --port 5578",
-    "lint:type": "tsc -p ./tsconfig.json --noEmit",
+    "lint:type": "pnpm reference && tsc -p ./tsconfig.json --noEmit",
     "preview": "vitepress preview --port 5578",
     "reference": "typedoc",
     "screenshots": "playwright test"
