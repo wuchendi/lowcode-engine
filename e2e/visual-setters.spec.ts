@@ -824,3 +824,19 @@ test.describe('Icons', () => {
     await expectClean(page, errors)
   })
 })
+
+test('shows the controls of a list in full', async ({ page, runtime }) => {
+  const { field } = await edit(
+    page,
+    runtime,
+    select(runtime, [{ label: 'One', value: '1' }]),
+    'options',
+    optionsSetter,
+  )
+  const row = rows(field).first()
+  const control = (await input(row).boundingBox())!
+  // The body hides what is outside of it
+  const body = (await row.locator('.lc-listitem-body').boundingBox())!
+  expect(control.y).toBeGreaterThanOrEqual(body.y)
+  expect(control.y + control.height).toBeLessThanOrEqual(body.y + body.height)
+})

@@ -748,3 +748,10 @@ the whole history for it) and a footer.
 The help button and the callback options of a JSONP data source are there for
 every canvas; both were Vue only without a reason. The help button and the
 READMEs link to the documentation site.
+
+## 2026-12-22 01:00 [progress]
+
+The rows of `ArraySetter` grow with their controls: a fixed height of 28px
+cut 2px off the top and the bottom of the 32px antd inputs. Checked on the
+settings of every material component of the three canvases: no other control
+is cut.

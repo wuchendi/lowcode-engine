@@ -52,7 +52,7 @@
   outline: none;
   display: flex;
   align-items: stretch;
-  height: 28px;
+  min-height: 28px;
 }
 .lc-setter-list .lc-setter-list-card .lc-listitem .lc-listitem-actions {
   margin: 0 4px;
