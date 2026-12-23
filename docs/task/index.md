@@ -1,6 +1,6 @@
 # lowcode-engine - Task List
 
-> Updated: 2026-12-21
+> Updated: 2026-12-23
 
 ## Usage
 
@@ -118,5 +118,5 @@ Each task is a single line linking to its detail file. All detailed information 
 - [x] [**20261216-0830-v4-review-fixes 4.0: fix the defects found by the review**](20261216-0830-v4-review-fixes.md) `P0`
 - [x] [**20261220-1130-v4-cleanup 4.0 cleanup: findings of the audit after 4.0**](20261220-1130-v4-cleanup.md) `P1`
 - [x] [**20261221-0200-deps-latest Every dependency on its latest version**](20261221-0200-deps-latest.md) `P2`
-- [-] [**20261221-0714-docs-site Documentation site for 4.x**](20261221-0714-docs-site.md) `P1`
+- [x] [**20261221-0714-docs-site Documentation site for 4.x**](20261221-0714-docs-site.md) `P1`
 - [ ] [**20261221-1010-page-protocol-2 Protocol 2: the page code is the source of the page logic**](20261221-1010-page-protocol-2.md) `P1`

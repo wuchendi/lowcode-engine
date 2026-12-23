@@ -755,3 +755,10 @@ The rows of `ArraySetter` grow with their controls: a fixed height of 28px
 cut 2px off the top and the bottom of the 32px antd inputs. Checked on the
 settings of every material component of the three canvases: no other control
 is cut.
+
+## 2026-12-23 09:00 [progress]
+
+The documentation site is closed (task `20261221-0714-docs-site`): it is
+online with 240 pages, and the designer, the READMEs and the blog link to it.
+The deployment steps of `docs.yml` have not run yet; the first `v*` tag or a
+run by hand will show whether they work.
