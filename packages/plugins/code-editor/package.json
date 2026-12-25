@@ -44,7 +44,7 @@
     "@cdlab996/lowcode-plugin-base-monaco-editor": "workspace:*",
     "@cdlab996/lowcode-protocol": "workspace:*",
     "acorn": "^8.19.2",
-    "magic-string": "^1.5.1",
+    "magic-string": "^1.5.2",
     "short-uuid": "^7.0.1"
   },
   "devDependencies": {
