@@ -35,7 +35,7 @@ catalogs:
     tsdown: ^0.23.11
     turbo: ^2.11.17
     typescript: ^7.1.2
-    vite: ^8.4.4
+    vite: ^8.4.5
     vitest: ^5.1.2
   react:
     "@types/react": ^19.3.4
